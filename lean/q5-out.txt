@@ -1,0 +1,2 @@
+example <5,7>_24: ok=true n=2 L=12 d=5 W0=0 slack=0 slackRho=-1 a=(1,0,1,1,1)
+TOTAL concentrated depth-5: 98 bad(slack<0)=0 minSlack=0 minSlackRho=-1 argmin=[4, 0, 1, 5, 1]

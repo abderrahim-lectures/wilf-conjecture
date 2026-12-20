@@ -1,0 +1,8 @@
+$ENV{'TEXINPUTS'} = '../cls:' . ($ENV{'TEXINPUTS'} // '');
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error %O %S';
+$bibtex_use = 0;
+@default_files = ('wilf-depth4-concentrated.tex');
+$clean_ext = 'aux log out toc bbl blg bcf run.xml';
+$out_dir = 'build';
+$jobname = 'wilf-depth4-concentrated-v1';

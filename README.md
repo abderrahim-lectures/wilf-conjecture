@@ -1,0 +1,85 @@
+# Wilf's conjecture at depths four and five: Apéry algebras, Eliahou–Fromentin Conjecture 4.2, and a sharp depth-five bound
+
+Authors: Abderrahim Adrabi, Driss Bennis, Brahim Fahid.
+Year: 2026.
+
+Website: <https://abderrahim-lectures.github.io/wilf-conjecture/> · Interactive axiom path: <https://abderrahim-lectures.github.io/wilf-conjecture/axiom-path.html>
+
+Supported by the Open Math OS Ultramath (OMM) platform, team 1337_M4th.
+
+## The series
+
+The work is split into four self-contained papers, each on one problem:
+
+| Paper | Source | PDF |
+|---|---|---|
+| The depth-four bound for concentrated profiles: Apéry algebras and condensed Macaulay | [`paper/wilf-depth4-concentrated.tex`](paper/wilf-depth4-concentrated.tex) | [`pdf/wilf-depth4-concentrated-v1.pdf`](pdf/wilf-depth4-concentrated-v1.pdf) |
+| Depth-four counterexamples and a refutation of Eliahou–Fromentin Conjecture 4.3 | [`paper/wilf-depth4-examples.tex`](paper/wilf-depth4-examples.tex) | [`pdf/wilf-depth4-examples-v1.pdf`](pdf/wilf-depth4-examples-v1.pdf) |
+| A sharp bound at depth five for concentrated profiles | [`paper/wilf-depth5.tex`](paper/wilf-depth5.tex) | [`pdf/wilf-depth5-v1.pdf`](pdf/wilf-depth5-v1.pdf) |
+| No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth | [`paper/wilf-n2.tex`](paper/wilf-n2.tex) | [`pdf/wilf-n2-v1.pdf`](pdf/wilf-n2-v1.pdf) |
+
+The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
+
+## The idea
+
+A numerical semigroup $S$ is an additive submonoid of $\mathbb N$ with finite complement. Let $m$ be its multiplicity, $c$ its conductor, $P$ its primitive elements, $e=|P|$, $L=S\cap[0,c)$ and $n=|L|$. Wilf's conjecture asks whether $W(S)=e\,n-c\ge0$.
+
+Following Eliahou, write $q=\lceil c/m\rceil$ for the depth, $\rho=qm-c$, $D=S^*+S^*$ and $W_0(S)=n|L|-q|D\cap[c,c+m)|+\rho$. Then $W(S)=W_0(S)+|P_q|(|L|-q)$. Eliahou and Fromentin conjecture $W_0\ge-\binom n3$ at depth $q=4$ (Conjecture 4.2).
+
+**Paper 1** proves Conjecture 4.2 for every concentrated profile $(k,0,0)$ with $k\ge4$: $W_0(S)-\rho(S)\ge-\binom k3$. The key algebra is cumulative. It adds the zero generator and quotients by the sums that are not Apéry and by the sums above the interval. Its Hilbert function is $(1,k-1,\alpha_2,v-\mathrm{ov}_3,z-\mathrm{ov}_4,0,\dots)$. Condensed Macaulay yields $4(z-\mathrm{ov}_4)\le k(\alpha_2+v-\mathrm{ov}_3)$ and the overlap inequality $(k-4)\,\mathrm{ov}_3\le S_1+S_2+4\,\mathrm{ov}_4$. A finite enumeration of the Macaulay-feasible tuples independently confirms the bound for $k\le12$ and identifies the first tuple not excluded at $k=13$, which the cumulative algebra rules out.
+
+**Paper 2** gives depth-four counterexamples. The naive target $W_0\ge0$ fails at $\langle14,22,23\rangle\cup[56,\infty)$ with $W_0=-1$. Eliahou–Fromentin Conjecture 4.3 is false: for every $m\ge10$, the semigroup $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ has $W_0-\rho=-3$. A near-miss of genus $221$, $\langle60,91,94,98\rangle\cup[240,\infty)$, has $W_0=-4$.
+
+**Paper 3** treats depth five. The naive analogue $W_0\ge-\binom n4$ is false: for every odd $m\ge19$, the semigroup $\langle m,(3m-5)/2,(3m-3)/2\rangle\cup[5m-5,\infty)$ has $q=5$, $n=3$ and $W_0=-1$. The corrected bound $\Phi_5(n)=-\binom n4-\frac{n(n-1)^2}{2}$ is proved as $W_0(S)-\rho(S)\ge\Phi_5(n)$ for every concentrated profile, is sharp for every $n$, and has a clean equality case. The case $p_4>0$ reduces to $p_4=0$, and two further profiles are settled.
+
+**Paper 4** proves that no near-miss has $n=|P\cap L|=2$: if $q(S)\ge2$ and $|P\cap L|=2$, then $W_0(S)\ge0$. The proof writes $S=\langle m,y\rangle\cup[c,\infty)$ and uses the Apéry chain $y,2y,\dots,uy$ and a residue-pairing lemma; consequently $W(S)\ge0$ and the completion inequality hold for $n=2$.
+
+## The key lemma toward Wilf's conjecture
+
+Put $\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}$. The Key Lemma is: for every $q\ge4$ and every numerical semigroup $S$ with $q(S)=q$ and concentrated profile $(n,0,\dots,0)$,
+$$W_0(S)-\rho(S)\ge\Phi_q(n).$$
+The unshifted bound $W_0\ge\Phi_q(n)$ (all profiles) is proved for $q=4$, $q=5$, $q=6$ and $q=7$, and for every $q\ge6$ with $n\ge q+1$ (top-layer and truncation reductions and the Boolean truncation defect). The strong concentrated form $W_0-\rho\ge\Phi_q(n)$ is proved for $q=4,5,6,7$, for $n=2$ at every $q\ge4$, and for $n\ge q$ at every $q\ge4$; it is **false** for $q\ge8$, $3\le n<q$: the semigroup $\langle4677,5681,5682,5737,5747\rangle\cup[52794,\infty)$ has $q=12$, $\rho=3330$, $n=5$, $W_0-\rho=-1347<-1340=\Phi_{12}(5)$ and $W=7\,798\,779>0$. The ordinary bound $W_0\ge\Phi_q(n)$ stays open for $q\ge8$ with $n\le q$. The native Lean search `lean/keylemma_search.lean` is exhaustive over all subsets $B\subseteq[1,m-1]$ for $m\le20$ (1,048,574 subsets, 41,380 concentrated configurations with $q\ge4$): 0 violations, 759 equality cases (631 with $n=2$; 127 at $q=4,n=3,|L|=13$; 1 at $q=5,n=3$). The minimum positive slack is 1, attained by $\langle m,m+1\rangle\cup[4m+6,\infty)$ with $q=5$, $\rho=m-6$, $n=2$, $|L|=15$.
+
+## Scope
+
+The series proves the concentrated depth-four bound, the refutation of Conjecture 4.3, the sharp concentrated depth-five bound, and $W_0\ge0$ for $|P\cap L|=2$ at every depth. The general-profile bounds at depth four, five, six and seven, the refutation of the strong concentrated $\Phi_q$ bound at $(12,5)$, the improved sparse ranges and the remaining completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ are recorded in the project ledger. Wilf's conjecture in general remains open.
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `paper/wilf-depth4-concentrated.tex` | Paper 1 source |
+| `paper/wilf-depth4-examples.tex` | Paper 2 source |
+| `paper/wilf-depth5.tex` | Paper 3 source |
+| `paper/latexmkrc` | latexmk setup (class files in `cls/`) |
+| `pdf/` | PDFs of the four papers |
+| `archive/` | the earlier combined paper source and PDF |
+| `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
+| `lean-omm/` | Lean 4 + Mathlib files from the Open Math OS Ultramath workspace (61 files: Q4Bands, Q5Bands, Section5, GeneralQ4, Depth5General, NSBridge, Prop45, LocalLYM, HilbertBand, LevelAdditivity, N2Semigroup, KeyLemmaRangeWitness, ...) |
+| `axiom-path.json`, `axiom-path.html` | the path from axioms to results to conjectures (260 nodes; the HTML is a self-contained interactive app: search and facet filters, result cards, graph with four layouts, minimap and neighbour focus, linked results and references, KaTeX statements, Lean links, and a step-through debugger) |
+| `docs/` | GitHub Pages site: landing page, the interactive axiom path and the PDFs |
+| `writing-style.md` | the writing habits of the papers in scope, followed in the abstracts and introductions |
+
+Build the papers with
+
+```bash
+cd paper
+latexmk -pdf -jobname=wilf-depth4-concentrated-v1 -outdir=build wilf-depth4-concentrated.tex
+latexmk -pdf -jobname=wilf-depth4-examples-v1 -outdir=build wilf-depth4-examples.tex
+latexmk -pdf -jobname=wilf-depth5-v1 -outdir=build wilf-depth5.tex
+latexmk -pdf -jobname=wilf-n2-v1 -outdir=build wilf-n2.tex
+```
+
+Run a Lean check with `cd lean && lean --run keylemma_search.lean` (same for `completion.lean`, `witness.lean`, `hilbert.lean`, `general.lean`, `q5.lean`).
+
+## Citing this work
+
+```bibtex
+@misc{AdrabiBennisFahidWilfDepthFour,
+  author    = {Adrabi, Abderrahim and Bennis, Driss and Fahid, Brahim},
+  title     = {Wilf's conjecture at depths four and five: Apéry algebras, Eliahou--Fromentin Conjecture 4.2, and a sharp depth-five bound},
+  publisher = {GitHub},
+  year      = {2026},
+  url       = {https://github.com/abderrahim-lectures/wilf-conjecture}
+}
+```

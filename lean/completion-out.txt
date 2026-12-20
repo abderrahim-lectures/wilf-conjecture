@@ -1,0 +1,16 @@
+completion.lean:19:4: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+m=2 K=14 semigroups=14 q>=4=11 badB=0 badW=0 badW0=0 badId=0 minPhiSlack=0
+m=3 K=14 semigroups=118 q>=4=110 badB=75 badW=0 badW0=0 badId=0 minPhiSlack=0
+m=4 K=14 semigroups=1311 q>=4=1288 badB=392 badW=0 badW0=0 badId=0 minPhiSlack=0
+m=5 K=10 semigroups=2974 q>=4=2914 badB=585 badW=0 badW0=0 badId=0 minPhiSlack=0
+m=6 K=8 semigroups=9350 q>=4=9180 badB=1151 badW=0 badW0=0 badId=0 minPhiSlack=0
+TOTAL 13767 q>=4=13503 badB=2203 badW=0 badW0=0 badId=0
+
+real	0m10.084s
+user	0m8.113s
+sys	0m0.546s

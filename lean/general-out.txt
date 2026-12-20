@@ -1,0 +1,38 @@
+START
+m=5 total=13 bad=0
+m=6 total=32 bad=0
+m=7 total=53 bad=0
+m=8 total=75 bad=0
+m=9 total=95 bad=0
+m=10 total=123 bad=0
+m=11 total=149 bad=0
+m=12 total=187 bad=0
+m=13 total=230 bad=0
+m=14 total=271 bad=0
+m=15 total=311 bad=0
+m=16 total=350 bad=0
+m=18 total=395 bad=0
+m=20 total=433 bad=0
+m=22 total=475 bad=0
+m=25 total=522 bad=0
+m=28 total=566 bad=0
+m=30 total=613 bad=0
+random done: { total := 613,
+  good := 613,
+  bad := 0,
+  c42bad := 0,
+  minSlack := 0,
+  p2pos := 355,
+  p3pos := 390,
+  hilbbad := 0,
+  macbad := 0 }
+structured done: { total := 737,
+  good := 737,
+  bad := 0,
+  c42bad := 0,
+  minSlack := 0,
+  p2pos := 396,
+  p3pos := 435,
+  hilbbad := 0,
+  macbad := 0 }
+TOTAL=737 bad=0 c42bad=0 minSlack=0 p2>0=396 p3>0=435 hilbbad=0 macbad=0

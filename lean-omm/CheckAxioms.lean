@@ -1,0 +1,42 @@
+import NumericalSemigroup
+
+open NumericalSemigroup
+
+#print axioms NS.apery_card
+#print axioms NS.apery_max
+#print axioms NS.wilf_eq_pq_add_W0
+#print axioms svoray_identity
+#print axioms counterexample_conjecture_A
+#print axioms NumericalSemigroup.ef43_family
+#print axioms refute_EF43_conjecture
+#print axioms NumericalSemigroup.Section5.mem_cumulative_ideal_iff
+#print axioms NumericalSemigroup.Section5.Xlevel_inclusion
+#print axioms NumericalSemigroup.Section5.hilbert_cumulative_formula
+#print axioms NumericalSemigroup.Section5.theorem_C_arithmetic
+#print axioms NumericalSemigroup.Section5.theorem_C_concentrated
+#print axioms NumericalSemigroup.TauCetiPath.apery_card
+#print axioms NumericalSemigroup.TauCetiPath.W0
+#print axioms NumericalSemigroup.TauCetiPath.proposition_4_5_dq
+#print axioms NumericalSemigroup.TauCetiPath.proposition_4_5_L_card
+#print axioms NumericalSemigroup.LocalLYM.local_lym
+#print axioms NumericalSemigroup.HilbertBand.finrank_eq_card_leadSet
+#print axioms NumericalSemigroup.HilbertBand.band_of_submodules
+#print axioms NumericalSemigroup.ValueBand.band_of_good_values
+#print axioms NumericalSemigroup.Q4Bands.q4_bands
+#print axioms NumericalSemigroup.Q4Bands.theorem_C_concentrated_unconditional
+#print axioms NumericalSemigroup.Q4Bands.theorem_C_W0_sub_rho_tauCeti
+#print axioms NumericalSemigroup.Q5Bands.bandMacaulayFor_all
+#print axioms NumericalSemigroup.Q5Bands.depth5_concentrated_NS
+#print axioms NumericalSemigroup.Q5Bands.depth5_concentrated_statement_tauCeti
+#print axioms Depth5P4.corrected_transfer
+#print axioms Depth5Phi.integer_cases_nonneg
+#print axioms NumericalSemigroup.Depth5Bands.depth5concentrated
+#print axioms NumericalSemigroup.N2Semigroup.level_add_bounds
+#print axioms NumericalSemigroup.N2Semigroup.level_add_first_step
+#print axioms N2PathTheorem.concentrated_n_two_of_path
+#print axioms LevelAdditivity.pairwise_level_capacity
+#print axioms LevelAdditivityNS.beta_pairwise_level_capacity
+#print axioms LevelAdditivityTauCeti.beta_pairwise_level_capacity_tauCeti
+#print axioms ConcentratedTruncation.key_step_of_nonneg_defect
+#print axioms ConcentratedTruncationWitness.shifted_q8_zero_defect
+#print axioms ShiftedCompletion.W0_eq_left_deficit_add_correction

@@ -1,0 +1,221 @@
+% Version: v1 (2026-12-20) - no near-misses with n=2: W0 >= 0 for |P cap L| = 2 at every depth
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={No near-misses with two left primitives: W0 >= 0 for |P cap L| = 2 at every depth},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/20}
+
+\begin{document}
+\title{No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ is the number of decomposable elements in the last interval $I_q=[c,c+m)$. The number $W_0$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$. A near-miss is a semigroup with $W_0(S)<0$. We prove that no near-miss has $n=2$: if $|P\cap L|=2$ and $q\ge2$, then $W_0(S)\ge0$. The proof writes $S=\langle m,y\rangle\cup[c,\infty)$ and derives $W_0$ from the Ap\'ery chain $y,2y,\dots,uy$. A residue-pairing lemma on the remainders of $ra+\rho$ modulo $m$ gives the sign. Consequently $W(S)\ge0$ and the completion inequality $|L|W_0(S)\ge(|L|-q)(n|L|-c)$ hold for every semigroup with $n=2$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds \cite{Eliahou2018,Delgado2020Survey}; the quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$, $\rho=qm-c$, $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+The next recall relates $W_0$ and $W$.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+In particular $W(S)\ge W_0(S)$, and $W_0(S)\ge0$ implies the conjecture of Wilf. A near-miss is a numerical semigroup with $W_0(S)<0$ \cite{EliahouFromentin2019}. For $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}. Near-misses exist at depth four: the semigroup $\langle14,22,23\rangle\cup[56,\infty)$ has $q=4$, $n=3$ and $W_0=-1$ \cite[Section 3.5]{Eliahou2018}.
+
+Svoray \cite{Svoray2026} proves $W(S)\ge0$ whenever at most four primitive elements lie below $c$, and in particular for $n\le4$. The present note determines the sign of $W_0$ itself for $n=2$.
+
+\begin{theorem}
+\label{thm:n2}
+Let $S$ be a numerical semigroup with $q(S)\ge2$ and $|P\cap L|=2$. Then $W_0(S)\ge0$.
+\end{theorem}
+
+We also obtain the completion inequality
+\[
+|L|\,W_0(S)\ge(|L|-q)(n|L|-c).
+\]
+Section \ref{sec:proof} proves Theorem \ref{thm:n2} and Corollary \ref{cor:n2wilf}, which gives $W(S)\ge0$ and this inequality. Section \ref{sec:checks} lists the exact checks.
+
+\section{Notation and the theorem}
+\label{sec:setup}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Put $q=\lceil c/m\rceil$, $\rho=qm-c\in[0,m-1]$, $I_j=[jm-\rho,(j+1)m-\rho)$ for $j\ge0$, $L=S\cap[0,c)$, $n=|P\cap L|$, $D=S^*+S^*$ and $d_q=|D\cap I_q|$. Then $W_0(S)=n|L|-q\,d_q+\rho$, and $W(S)=W_0(S)+p_q(|L|-q)$ with $p_q=|P\cap[c,c+m)|$. We prove Theorem \ref{thm:n2}.
+
+\section{Proof of Theorem \ref{thm:n2}}
+\label{sec:proof}
+
+Write $P\cap L=\{m,y\}$. Since $m\in P\cap L$ and $c=qm-\rho>m$, the second primitive satisfies $m<y<c$. Every element of $S\cap[0,c)$ is a sum of primitive elements below $c$, so
+\[
+S\cap[0,c)=\langle m,y\rangle\cap[0,c),\qquad S=\langle m,y\rangle\cup[c,\infty).
+\]
+Write $y=\kappa m+a$ with $\kappa\ge1$ and $1\le a\le m-1$, and put $g=\gcd(m,a)=\gcd(m,y)$ and $d=m/g$. For $r\ge1$ define
+\[
+b_r=\Big\lfloor\frac{ra+\rho}{m}\Big\rfloor,\qquad R_r=ra+\rho-mb_r\in[0,m),
+\]
+so that the level of $ry$ is $j_r=\kappa r+b_r$; indeed $ry+\rho=(\kappa r+b_r)m+R_r$.
+
+\begin{lemma}[chain lemma]
+\label{lem:chain}
+Let $u=\max\{1\le r\le d-1:ry<c+m\}$. Then the Ap\'ery set $\Ap(S,m)$ consists of $0$, of $y,2y,\dots,uy$, and of the top primitives $P_q=P\cap[c,c+m)$.
+\end{lemma}
+
+\begin{proof}
+For $1\le r\le d-1$ with $ry<c+m$ we have $ry-m<c$ and $ry-m\notin\langle m,y\rangle$. Indeed, a representation $ry-m=im+sy$ with $i,s\ge0$ gives $s\equiv r\pmod d$; as $1\le r\le d-1$, either $s\ge r$, which forces $im+sy\ge ry>ry-m$, or $s\le r-d<0$. Hence $ry\notin S+m$, that is, $ry$ is an Ap\'ery element. Conversely, let $z\in\Ap(S,m)\cap[0,c+m)$ be neither $0$ nor a top primitive. If $z<c$, then $z\in\langle m,y\rangle$; if $z\ge c$, then $z\notin P$ and $z\in D\subset\langle m,y\rangle$. Write $z=im+sy$ with $s\ge1$. The condition $z-m\notin S$ forces $i=0$. If $s\ge d$, then $(s-d)y$ has the same residue as $z$ modulo $m$ and is smaller, contradicting $z\in\Ap(S,m)$. Hence $1\le s\le d-1$ and $z=sy$ with $sy<c+m$, that is, $s\le u$.
+\end{proof}
+
+Two consequences are
+\begin{equation}
+\label{eq:dq}
+d_q=m-p_q=u+1
+\end{equation}
+because $|\Ap(S,m)|=m=1+u+p_q$, and
+\begin{equation}
+\label{eq:L}
+|L|=q+\sum_{r=1}^{u}(q-j_r).
+\end{equation}
+Indeed $L$ is the disjoint union of the sets $\{x+jm:x\in X_i,\ 0\le j\le q-i-1\}$ over $0\le i\le q-1$, where $X_i=\Ap(S,m)\cap I_i$; for $r$ with $j_r=q$ the summand $q-j_r$ is $0$. Hence
+\begin{equation}
+\label{eq:W0}
+\begin{aligned}
+W_0-\rho&=2|L|-q\,d_q\\
+&=2q+2\sum_{r=1}^{u}(q-j_r)-q(u+1)\\
+&=(u+1)q-2\sum_{r=1}^{u}j_r\\
+&=(u+1)(q-\kappa u)-2\sum_{r=1}^{u}b_r .
+\end{aligned}
+\end{equation}
+Put $D_0=q-\kappa u$. Since $j_u=\kappa u+b_u\le q$ (as $uy<c+m$ gives $uy+\rho<(q+1)m$), we have $D_0\ge b_u$.
+
+\begin{lemma}[pairing lemma]
+\label{lem:pairing}
+Let $m\ge2$, $0\le\rho<m$, $1\le a<m$, $d=m/\gcd(m,a)$ and $2\le u\le d-1$. Then
+\[
+\sum_{r=1}^{u-1}(b_r+b_{u-r})\le(u-1)b_u+\rho,
+\]
+equivalently
+\[
+2\sum_{r=2}^{u-1}b_r\le b_u(u-1)+\rho-2b_1.
+\]
+\end{lemma}
+
+\begin{proof}
+The residues $R_1,\dots,R_u$ are pairwise distinct. If $R_r=R_s$ with $1\le r<s\le u$, then $m\mid(s-r)a$, so $d\mid(s-r)$, which is impossible as $0<s-r<u<d$. For $1\le r\le u-1$ put $x_r=(ra+\rho)/m$ and $y_r=(R_u-ra)/m$. Since $ua+\rho=b_um+R_u$,
+\[
+\begin{gathered}
+b_r+b_{u-r}=b_u+\lfloor x_r\rfloor+\lfloor y_r\rfloor,\\
+x_r+y_r=\frac{\rho+R_u}{m}=:\lambda\in[0,2).
+\end{gathered}
+\]
+If $\rho+R_u<m$, then $0\le\lambda<1$ and $\lfloor x_r\rfloor+\lfloor y_r\rfloor\le\lfloor\lambda\rfloor=0$. Thus $b_r+b_{u-r}\le b_u$ for each $r$, and adding over $r=1,\dots,u-1$ gives the claim.
+
+If $\rho+R_u\ge m$, then $1\le\lambda<2$; set $s=\rho+R_u-m\in[0,m-1]$. Then $\lfloor x_r\rfloor+\lfloor y_r\rfloor=1-\varepsilon_r$ with $\varepsilon_r\in\{0,1\}$, and a check of fractional parts gives $\varepsilon_r=1$ if and only if $R_r>s$. Among the $u-1$ distinct integers $R_1,\dots,R_{u-1}$, at most $s+1$ lie in $[0,s]$; hence
+\[
+\#\{r:\varepsilon_r=1\}\ge(u-1)-(s+1)=u-2-s=u-1-\rho+(m-1-R_u)\ge u-1-\rho.
+\]
+The last inequality is trivial when $u-2-s<0$, because then $u-1-\rho<0$. Therefore
+\[
+\sum_{r=1}^{u-1}(b_r+b_{u-r})\le(u-1)(b_u+1)-(u-1-\rho)=(u-1)b_u+\rho.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:n2}]
+If $u=1$, then \eqref{eq:W0} gives $W_0=\rho+2(q-\kappa)\ge0$, because $D_0=q-\kappa\ge b_1\ge0$. If $u\ge2$, then \eqref{eq:W0} and Lemma \ref{lem:pairing} give
+\[
+\begin{aligned}
+W_0&=\rho+(u+1)D_0-2b_u-2b_1-2\sum_{r=2}^{u-1}b_r\\
+&\ge\rho+(u+1)D_0-2b_u-2b_1-\bigl(b_u(u-1)+\rho-2b_1\bigr)\\
+&=(u+1)(D_0-b_u)\ge0 .
+\end{aligned}
+\]
+This proves the theorem.
+\end{proof}
+
+The theorem gives the following consequences.
+
+\begin{corollary}
+\label{cor:n2wilf}
+Let $S$ be a numerical semigroup with $q(S)\ge2$ and $|P\cap L|=2$. Then $W(S)\ge0$ and $|L|\,W_0(S)\ge(|L|-q)(n|L|-c)$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:n2}, $W_0(S)\ge0$. Since $|L|\ge q$, Proposition \ref{prop:22} gives $W(S)=W_0(S)+p_q(|L|-q)\ge0$. Put $d_q=|D\cap I_q|$ and recall $p_q=m-d_q$. Using $W_0=n|L|-q\,d_q+\rho$ and $c=qm-\rho$, we get $q\,p_q=qm-q\,d_q=c+\rho-q\,d_q=c-n|L|+W_0$. Then
+\[
+\begin{aligned}
+q\,W&=q\,W_0+q\,p_q(|L|-q)=q\,W_0+W_0(|L|-q)+(c-n|L|)(|L|-q)\\
+&=|L|W_0-(|L|-q)(n|L|-c).
+\end{aligned}
+\]
+Since $W\ge0$, the second claim follows.
+\end{proof}
+
+\section{Checks and comments}
+\label{sec:checks}
+
+The identities \eqref{eq:dq}--\eqref{eq:W0} and the inequality $W_0\ge0$ were checked by exact integer arithmetic. The check covered all semigroups $S=\langle m,y\rangle\cup[c,\infty)$ with $m\le18$, $q\le8$ and $|P\cap L|=2$: 37,298 semigroups, 4,582 of them concentrated. It also covered 7,027 random semigroups with $m\le150$ and $q\le14$. There were no failures. Lemma \ref{lem:pairing} was checked for all $m\le40$ and all $a$. The arithmetic core of the proof is also verified in Lean 4.
+
+The sign of $W_0$ matters: $W_0\ge0$ fails at $n=3$, as the near-miss $\langle14,22,23\rangle\cup[56,\infty)$ with $W_0=-1$ shows. For $n\ge3$ the number $W_0$ can be negative, and the completion inequality is still open. The theorem settles the case $n=2$ at every depth.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
+
+\end{thebibliography}
+
+\end{document}

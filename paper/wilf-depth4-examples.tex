@@ -1,0 +1,142 @@
+% Version: v2 (2026-12-20) - depth-five concentrated bound, sharpness, equality, p4 elimination, two subcases; writing habit; OMM support
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Depth-four counterexamples and a refutation of Eliahou-Fromentin Conjecture 4.3},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/20}
+
+\begin{document}
+\title{Depth-four counterexamples and a refutation of Eliahou--Fromentin Conjecture 4.3}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\begin{abstract}
+At depth four Eliahou and Fromentin conjecture the lower bound $W_0(S)\ge-\binom n3$ and describe the semigroups where the minimum of $W_0-\rho$ is attained. We show that the second conjecture is false. For every $m\ge10$ the semigroup $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ has $q=4$, $|P\cap L|=3$ and $W_0-\rho=-3$, while the predicted value is $-1$. We also record that the naive target $W_0\ge0$ fails at $\langle14,22,23\rangle\cup[56,\infty)$, where $W_0=-1$. A near-miss of genus $221$, $\langle60,91,94,98\rangle\cup[240,\infty)$, has $W_0=-4$. The first conjecture is not refuted by these examples.
+\end{abstract}
+
+\section{Introduction}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$, $n=|L|$, $q=\lceil c/m\rceil$ and $\rho=qm-c$. Write $S^*=S\setminus\{0\}$ and $D=S^*+S^*$ for the set of sums of two nonzero elements of $S$. Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, set $D_q=D\cap[c,c+m)$ and
+\[
+W_0(S)=|P\cap L|\,|L|-q\,|D_q|+\rho .
+\]
+Eliahou and Fromentin study the minimum of $W_0(S)-\rho$ at depth four \cite{EliahouFromentin2019}; see also \cite{Eliahou2018}.
+
+\section{Notation and recalled facts}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, and let $q=\lceil c/m\rceil$, $\rho=qm-c$. For $j\ge 0$ set
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap S_j,\qquad p_j=|P_j|.
+\]
+Then $S_0=\{0\}$, $S_1=P_1$, and the profile of $S$ is $(p_1,\dots,p_{q-1})$ \cite[Notation 3.7]{Eliahou2018}. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$, and set $X_j=X\cap S_j$, $\alpha_j=|X_j|$ for $j\le q-1$, $\alpha_q=|X_q\setminus P|$.
+
+\begin{conjecture}[{\cite[Conjecture 4.2]{EliahouFromentin2019}}]
+\label{conj:42}
+Let $S$ be a numerical semigroup with $q=4$ and $|P\cap L|=n$. Then $W_0(S)\ge -\binom n3$.
+\end{conjecture}
+
+They also conjecture where the minimum of $W_0-\rho$ is attained.
+
+\begin{conjecture}[{\cite[Conjecture 4.3]{EliahouFromentin2019}}]
+\label{conj:43}
+Let $S$ be a numerical semigroup of multiplicity $m$ with $q=4$ and $|P\cap L|=n$. Then the minimum of $W_0(S)-\rho$ is attained exactly when the following conditions hold simultaneously: (1) $P\cap L\subseteq S_1$; (2) $X_1$ induces a $B_3$ set in $\mathbb Z/m\mathbb Z$; (3) $X_2=\emptyset$, $X_3=2X_1$ and $X_4\cap D=3X_1$.
+\end{conjecture}
+
+This paper gives two counterexamples and a family at depth four. In Section \ref{sec:examples} we show that the naive target $W_0\ge0$ fails at $\langle14,22,23\rangle\cup[56,\infty)$ and we add a near-miss of genus $221$. In Section \ref{sec:families} we prove that Conjecture \ref{conj:43} is false: for every $m\ge10$ the semigroup $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ has $W_0-\rho=-3$. Conjecture \ref{conj:42} is not refuted by this family.
+
+\section{Examples and a refuted candidate}
+\label{sec:examples}
+
+\begin{example}
+\label{ex:counter-A}
+Let $S=\langle14,22,23\rangle\cup[56,\infty)$. Then $m=14$, $c=56$, $q=4$, $\rho=0$, $|L|=13$, $e=7$, the profile is $(3,0,0)$, $d_4=10$ and
+\[
+\Ap(S,14)=\{0,22,23,44,45,46,57,61,62,63,66,67,68,69\}.
+\]
+Hence $\alpha_2=0$, $\alpha_3=3$, $\alpha_4=4$, $W_0(S)=3\cdot13-4\cdot10=-1$ and $W(S)=7\cdot13-56=35$. This is the first of the five near-misses of genus at most $60$ in \cite[Section 3.5]{Eliahou2018} and \cite[Table 1]{EliahouFromentin2019}; it shows that $W_0\ge0$ fails in profile $(3,0,0)$ at depth four.
+\end{example}
+
+We add one more near-miss at genus $221$.
+
+\begin{example}
+\label{ex:genus221}
+Let $S=\langle60,91,94,98\rangle\cup[240,\infty)$. Then $m=60$, $c=240$, $q=4$, $\rho=0$, the profile is $(4,0,0)$, $\alpha=(1,3,0,6,10)$, $|L|=19$, $n=4$, $d_4=20$, $p_4=40$, $W_0(S)=-4=-\binom43$, $W(S)=596$ and the genus is $221$.
+\end{example}
+
+\section{A family at depth four}
+\label{sec:families}
+
+\begin{proposition}
+\label{prop:D}
+Let $m\ge10$ and let $S_m=\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$. Then $c(S_m)=3m+2$, $q=4$, $\rho=m-2$, $|P\cap L|=3$, the profile is $(1,2,0)$, $|L|=11$, $d_4=9$, $e(S_m)=m-6$, and
+\[
+W_0(S_m)=m-5,\qquad W_0(S_m)-\rho(S_m)=-3,\qquad W(S_m)=8m-68 .
+\]
+\end{proposition}
+
+\begin{proof}
+We have $3m+1\notin\langle m,m+2,m+3\rangle$: a sum of $j\le3$ generators has the form $jm+2b+3c$ with $b+c\le j\le3$ and $2b+3c\le9<m+1$, so $3m+1$ is not such a sum. Hence $c=3m+2$ and $\rho=4m-c=m-2$. The elements of $S_m$ below $c$ are
+\[
+0,\ m,\ m+2,\ m+3,\ 2m,\ 2m+2,\ 2m+3,\ 2m+4,\ 2m+5,\ 2m+6,\ 3m,
+\]
+eleven elements, and the primitive ones among them are $m,m+2,m+3$, so $|P\cap L|=3$ and $|L|=11$. The intervals are $I_1=[2,m+2)$, $I_2=[m+2,2m+2)$, $I_3=[2m+2,3m+2)$, $I_4=[3m+2,4m+2)$; hence $p_1=1$, $p_2=2$, $p_3=0$. The Ap\'ery set of $S_m$ with respect to $m$ consists of $0$, $m+2$, $m+3$, $2m+4$, $2m+5$, $2m+6$, and $3m+2+s$ for $s\in\{5,\dots,m-1\}\setminus\{m-2\}$. The excluded value $s=m-2$ gives $4m=0+4m$, which is not Ap\'ery. Its companion $4m+1$ is Ap\'ery. Hence $\alpha_0=1$, $\alpha_1=0$, $\alpha_2=2$, $\alpha_3=3$. The sums of two positive elements of $L$ that lie in $I_4=[3m+2,4m+2)$ are exactly $3m+2,\dots,3m+9$. They come from $m+(2m+j)$, $(m+2)+(2m+j)$ and $(m+3)+(2m+j)$ with $0\le j\le6$. Among the elements of $X_4$ this picks out $3m+7$, $3m+8$ and $3m+9$, so $\alpha_4=3$. Hence $d_4=1+0+2+3+3=9$ and $e=3+(m-6)=m-6$. Finally
+\[
+W_0(S_m)=3\cdot11-4\cdot9+(m-2)=m-5,\qquad W_0(S_m)-\rho=m-5-(m-2)=-3,
+\]
+and $W(S_m)=(m-6)\cdot11-(3m+2)=8m-68$.
+\end{proof}
+
+The family gives the following refutation.
+
+\begin{corollary}
+\label{cor:43false}
+Conjecture \ref{conj:43} is false. Proposition \ref{prop:D} gives $q=4$ and $|P\cap L|=3$ with $W_0-\rho=-3$, while every semigroup satisfying conditions (1)--(3) of Conjecture \ref{conj:43} has $W_0-\rho=-\binom33=-1$. Conjecture \ref{conj:42} is not refuted by this family: $W_0(S_m)=m-5\ge5$ for $m\ge10$.
+\end{corollary}
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\end{thebibliography}
+
+\end{document}
