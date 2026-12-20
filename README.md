@@ -9,7 +9,7 @@ Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
 ## The series
 
-The work is split into five self-contained papers, each on one problem:
+The work is split into six self-contained papers, each on one problem:
 
 | Paper | Source | PDF |
 |---|---|---|
@@ -18,6 +18,7 @@ The work is split into five self-contained papers, each on one problem:
 | A sharp bound at depth five for concentrated profiles | [`paper/wilf-depth5.tex`](paper/wilf-depth5.tex) | [`pdf/wilf-depth5-v1.pdf`](pdf/wilf-depth5-v1.pdf) |
 | No near-misses with two left primitives: $W_0(S)\ge0$ for $\lvert P\cap L\rvert=2$ at every depth | [`paper/wilf-n2.tex`](paper/wilf-n2.tex) | [`pdf/wilf-n2-v1.pdf`](pdf/wilf-n2-v1.pdf) |
 | General-profile bounds at depths five, six and seven | [`paper/wilf-general-profiles.tex`](paper/wilf-general-profiles.tex) | [`pdf/wilf-general-profiles-v1.pdf`](pdf/wilf-general-profiles-v1.pdf) |
+| The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth | [`paper/wilf-corrected-concentrated-bound.tex`](paper/wilf-corrected-concentrated-bound.tex) | [`pdf/wilf-corrected-concentrated-bound-v1.pdf`](pdf/wilf-corrected-concentrated-bound-v1.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
 
@@ -36,6 +37,8 @@ Following Eliahou, write $q=\lceil c/m\rceil$ for the depth, $\rho=qm-c$, $D=S^*
 **Paper 4** proves that no near-miss has $n=|P\cap L|=2$: if $q(S)\ge2$ and $|P\cap L|=2$, then $W_0(S)\ge0$. The proof writes $S=\langle m,y\rangle\cup[c,\infty)$ and uses the Apéry chain $y,2y,\dots,uy$ and a residue-pairing lemma; consequently $W(S)\ge0$ and the completion inequality hold for $n=2$.
 
 **Paper 5** proves the general-profile bound $W_0(S)\ge\Phi_q(n)$ at depths five, six and seven, with no restriction on the profile. Conductor truncation and top-layer transfer reduce a profile to the case with no primitive in the last interval. At depth five the two remaining cases ($p_1=1$ and $p_1\ge2$) are settled by exact identities; the paper also gives a family showing that the stronger form $W_0-\rho\ge\Phi_5(n)$ fails for non-concentrated profiles. At depths six and seven a Boolean truncation defect settles large $n$, and exact rational dual certificates settle the small values (2500 cases at depth six, 8064 and 2880 cases at depth seven). The Boolean defect is proved for every $q\ge4$, giving $W_0(S)\ge\Phi_q(n)$ for every $q\ge6$ at $p_{q-1}=0$ and $n\ge q+1$. The stronger form fails at $(8,3)$ (non-concentrated), $(12,5)$ and $(20,3)$ (concentrated).
+
+**Paper 6** asks what remains of the bound $\Phi_q$ at depth eight and beyond. Every numerical semigroup of depth eight satisfies $W_0(S)\ge\Phi_8(n)$, with no restriction on the profile; the proof uses top-layer reduction, the $n=2$ theorem, the large-$n$ Boolean defect and three exact rational certificate packages for $3\le n\le8$ ($61\,524$ profile-cell cases each). For concentrated profiles the bound fails from depth eight on: the strong form fails at $(12,5)$ with $\rho=3074$, at $(14,4)$ with $\rho=913$ and at $(20,3)$ with $\rho=278$, and the unshifted form fails at $(18,10)$ and $(78,5)$ by concentrated Bacher semigroups. The paper proves the corrected universal concentrated bound $W_0(S)-\rho(S)\ge\mathcal B_q(n):=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})\ge n^2-\binom{n+q-1}{q-1}$ for every concentrated semigroup of depth $q\ge4$, and records the additive constraints used in the certificates.
 
 ## The key lemma toward Wilf's conjecture
 
@@ -56,8 +59,9 @@ The series proves the concentrated depth-four bound, the refutation of Conjectur
 | `paper/wilf-depth5.tex` | Paper 3 source |
 | `paper/wilf-n2.tex` | Paper 4 source |
 | `paper/wilf-general-profiles.tex` | Paper 5 source |
+| `paper/wilf-corrected-concentrated-bound.tex` | Paper 6 source |
 | `paper/latexmkrc` | latexmk setup (class files in `cls/`) |
-| `pdf/` | PDFs of the five papers |
+| `pdf/` | PDFs of the six papers |
 | `archive/` | the earlier combined paper source and PDF |
 | `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
 | `lean-omm/` | 64 Lean 4 + Mathlib files from the Open Math Model workspace (Q4Bands, Q5Bands, Section5, GeneralQ4, Depth5General, NSBridge, Prop45, LocalLYM, HilbertBand, LevelAdditivity, N2Semigroup, KeyLemmaRangeWitness, ...) |
@@ -74,6 +78,7 @@ latexmk -pdf -jobname=wilf-depth4-examples-v1 -outdir=build wilf-depth4-examples
 latexmk -pdf -jobname=wilf-depth5-v1 -outdir=build wilf-depth5.tex
 latexmk -pdf -jobname=wilf-n2-v1 -outdir=build wilf-n2.tex
 latexmk -pdf -jobname=wilf-general-profiles-v1 -outdir=build wilf-general-profiles.tex
+latexmk -pdf -jobname=wilf-corrected-concentrated-bound-v1 -outdir=build wilf-corrected-concentrated-bound.tex
 ```
 
 Run a Lean check with `cd lean && lean --run keylemma_search.lean` (same for `completion.lean`, `witness.lean`, `hilbert.lean`, `general.lean`, `q5.lean`).
