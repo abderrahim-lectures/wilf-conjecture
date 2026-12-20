@@ -17,8 +17,8 @@ The work is split into six self-contained papers, each on one problem:
 | Depth-four counterexamples and a refutation of Eliahou–Fromentin Conjecture 4.3 | [`paper/wilf-depth4-examples.tex`](paper/wilf-depth4-examples.tex) | [`pdf/wilf-depth4-examples-v1.pdf`](pdf/wilf-depth4-examples-v1.pdf) |
 | A sharp bound at depth five for concentrated profiles | [`paper/wilf-depth5.tex`](paper/wilf-depth5.tex) | [`pdf/wilf-depth5-v1.pdf`](pdf/wilf-depth5-v1.pdf) |
 | No near-misses with two left primitives: $W_0(S)\ge0$ for $\lvert P\cap L\rvert=2$ at every depth | [`paper/wilf-n2.tex`](paper/wilf-n2.tex) | [`pdf/wilf-n2-v1.pdf`](pdf/wilf-n2-v1.pdf) |
-| General-profile bounds at depths five, six and seven | [`paper/wilf-general-profiles.tex`](paper/wilf-general-profiles.tex) | [`pdf/wilf-general-profiles-v1.pdf`](pdf/wilf-general-profiles-v1.pdf) |
-| The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth | [`paper/wilf-corrected-concentrated-bound.tex`](paper/wilf-corrected-concentrated-bound.tex) | [`pdf/wilf-corrected-concentrated-bound-v1.pdf`](pdf/wilf-corrected-concentrated-bound-v1.pdf) |
+| General-profile bounds at depths five, six and seven | [`paper/wilf-general-profiles.tex`](paper/wilf-general-profiles.tex) | [`pdf/wilf-general-profiles-v2.pdf`](pdf/wilf-general-profiles-v2.pdf) |
+| The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth | [`paper/wilf-corrected-concentrated-bound.tex`](paper/wilf-corrected-concentrated-bound.tex) | [`pdf/wilf-corrected-concentrated-bound-v2.pdf`](pdf/wilf-corrected-concentrated-bound-v2.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
 
@@ -77,8 +77,8 @@ latexmk -pdf -jobname=wilf-depth4-concentrated-v1 -outdir=build wilf-depth4-conc
 latexmk -pdf -jobname=wilf-depth4-examples-v1 -outdir=build wilf-depth4-examples.tex
 latexmk -pdf -jobname=wilf-depth5-v1 -outdir=build wilf-depth5.tex
 latexmk -pdf -jobname=wilf-n2-v1 -outdir=build wilf-n2.tex
-latexmk -pdf -jobname=wilf-general-profiles-v1 -outdir=build wilf-general-profiles.tex
-latexmk -pdf -jobname=wilf-corrected-concentrated-bound-v1 -outdir=build wilf-corrected-concentrated-bound.tex
+latexmk -pdf -jobname=wilf-general-profiles-v2 -outdir=build wilf-general-profiles.tex
+latexmk -pdf -jobname=wilf-corrected-concentrated-bound-v2 -outdir=build wilf-corrected-concentrated-bound.tex
 ```
 
 Run a Lean check with `cd lean && lean --run keylemma_search.lean` (same for `completion.lean`, `witness.lean`, `hilbert.lean`, `general.lean`, `q5.lean`).

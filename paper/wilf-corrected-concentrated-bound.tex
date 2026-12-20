@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-20) - depth-eight general bound, failure of the Phi_q bound, corrected concentrated bound
+% Version: v2 (2026-12-20) - fix the recalled Proposition 4.5 statement
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,7 +40,7 @@
 \allowdisplaybreaks
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/20}
 
 \begin{document}
@@ -104,9 +104,9 @@ We recall two identities of Eliahou and Fromentin.
 
 \begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
 \label{prop:45}
-For a numerical semigroup $S$, the Ap\'ery set is disjoint from $D$, and
+Let $S$ be a numerical semigroup. Then
 \[
-d_q=\sum_{i=0}^q\alpha_i,\qquad |L|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
 \]
 with $\alpha_0=1$.
 \end{proposition}
