@@ -16,7 +16,7 @@ The work is split into five self-contained papers, each on one problem:
 | The depth-four bound for concentrated profiles: Apéry algebras and condensed Macaulay | [`paper/wilf-depth4-concentrated.tex`](paper/wilf-depth4-concentrated.tex) | [`pdf/wilf-depth4-concentrated-v1.pdf`](pdf/wilf-depth4-concentrated-v1.pdf) |
 | Depth-four counterexamples and a refutation of Eliahou–Fromentin Conjecture 4.3 | [`paper/wilf-depth4-examples.tex`](paper/wilf-depth4-examples.tex) | [`pdf/wilf-depth4-examples-v1.pdf`](pdf/wilf-depth4-examples-v1.pdf) |
 | A sharp bound at depth five for concentrated profiles | [`paper/wilf-depth5.tex`](paper/wilf-depth5.tex) | [`pdf/wilf-depth5-v1.pdf`](pdf/wilf-depth5-v1.pdf) |
-| No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth | [`paper/wilf-n2.tex`](paper/wilf-n2.tex) | [`pdf/wilf-n2-v1.pdf`](pdf/wilf-n2-v1.pdf) |
+| No near-misses with two left primitives: $W_0(S)\ge0$ for $\lvert P\cap L\rvert=2$ at every depth | [`paper/wilf-n2.tex`](paper/wilf-n2.tex) | [`pdf/wilf-n2-v1.pdf`](pdf/wilf-n2-v1.pdf) |
 | General-profile bounds at depths five, six and seven | [`paper/wilf-general-profiles.tex`](paper/wilf-general-profiles.tex) | [`pdf/wilf-general-profiles-v1.pdf`](pdf/wilf-general-profiles-v1.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
