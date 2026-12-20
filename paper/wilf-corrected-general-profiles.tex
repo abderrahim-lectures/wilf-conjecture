@@ -1,0 +1,714 @@
+% Version: v1 (2026-12-20) - corrected general-profile bounds, sharpness of B_q, strong-failure threshold
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\C}{\binom}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\Cq}{\mathcal C}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/20}
+
+\begin{document}
+\title{Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$, and let $W(S)=|P|\,|L|-c$ be its Wilf number, where $L=S\cap[0,c)$. Write $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ is the number of decomposable elements in the last interval $I_q=[c,c+m)$. The candidate bound at depth $q\ge4$ is $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$. For concentrated profiles the corrected bound is $\Bq_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2-\binom{n+k-1}{k}\bigr)$. We prove for every profile of depth $q\ge4$ the band bound $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)$, where $L_p(S)=\sum_{j=1}^{q-1}(j-1)p_j$ is the profile weight. We deduce the profile-free bound $W_0(S)\ge n^2-\binom{n+q-1}{q-1}$ at every depth $q\ge5$. We show that $\Bq_q(n)$ equals $\Phi_q(n)$ exactly when $q\le6$, $n=1$ or $n\ge q$; equality in the concentrated bound forces this condition. For $q\ge7$ and $2\le n\le q-1$ the concentrated bound improves to $W_0(S)-\rho(S)\ge\Bq_q(n)+1$. We prove that the depth-nine corrected bound $W_0(S)\ge\Bq_9(n)$ holds for every profile with $1\le n\le8$. We also show that the minimal strong-failure value of $\rho$ is zero, and the smallest known strong-only failure has $\rho=278$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and set
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. Hence $W_0(S)$ is a lower bound for the Wilf number. At depth $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}.
+
+For every depth $q\ge4$ the candidate bound is
+\[
+\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}=n^2-\binom{n+q-2}{q-1}.
+\]
+At depth four the bound is $\Phi_4(n)=-\binom n3$, which is Conjecture 4.2 of Eliahou and Fromentin \cite{EliahouFromentin2019}. For concentrated profiles, where all primitive elements below $c$ lie in the first interval, the strong form $W_0(S)-\rho(S)\ge\Phi_q(n)$ was proved at depths four and five in \cite{WilfDepth4Concentrated,WilfDepth5}. For $n=2$ at every depth the bound $W_0(S)\ge0$ was proved in \cite{WilfN2}. For every profile the unshifted bound $W_0(S)\ge\Phi_q(n)$ was proved at depths five, six and seven in \cite{WilfGeneralProfiles} and at depth eight in \cite{WilfCorrectedConcentratedBound}. Svoray proves $W(S)\ge0$ when at most four primitive elements lie below the conductor \cite{Svoray2026}.
+
+The bound $\Phi_q$ fails for concentrated profiles from depth eight on \cite{WilfCorrectedConcentratedBound}. The strong form fails at $(q,n)=(12,5),(14,4),(20,3)$, and the unshifted form fails at $(18,10)$ and $(78,5)$. The corrected bound is
+\[
+\Bq_q(n):=\min_{1\le k\le q}(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr).
+\]
+It was proved for every concentrated numerical semigroup of depth $q\ge4$ in \cite{WilfCorrectedConcentratedBound}. The term $k=q-1$ of the minimum is $\Phi_q(n)$, so $\Bq_q(n)\le\Phi_q(n)$.
+
+We treat general profiles in this paper. We prove a band bound with the exact profile correction, and we derive a profile-free bound. We classify when $\Bq_q(n)$ equals $\Phi_q(n)$ and when the concentrated bound can be attained. We prove the depth-nine corrected bound for every profile with $1\le n\le8$ by exact rational certificates. We show that the minimal strong-failure defect is zero, and we recall the known cases of the completion inequality.
+
+Section \ref{sec:notation} fixes the notation, recalls the band identities and proves the expansion of $W_0$ in the band numbers. Section \ref{sec:band} proves the general-profile band bound and the profile-free corollary. Section \ref{sec:sharp} proves the sharpness criterion. Section \ref{sec:depth9} proves the depth-nine bound. Section \ref{sec:threshold} treats the strong-failure threshold. Section \ref{sec:completion} records the completion cases. Section \ref{sec:checks} lists the exact checks and the open remainder.
+
+\section{Notation and identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and embedding dimension $e=|P|$. Put $q=\lceil c/m\rceil$, $\rho=qm-c\in[0,m-1]$ and $L=S\cap[0,c)$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+We call $(p_1,\dots,p_{q-1})$ the profile of $S$; then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$. We say that the profile is concentrated when $(p_1,\dots,p_{q-1})=(n,0,\dots,0)$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, and set $\alpha_q=|X_q\setminus P|$ and $d_q=|D\cap I_q|$. Let $A=P\cap L$, let $B=A\setminus\{m\}$ and put
+\[
+L_p:=\sum_{j=1}^{q-1}(j-1)p_j.
+\]
+
+We recall two identities of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+We next recall the band numbers. For $r\ge2$ and $1\le j\le q$, let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$. For $j=q$ we take $X_q\setminus P$ in place of $X_j$. Put
+\[
+B_r=\binom{n+r-2}{r},\qquad h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}\quad(w\ge1).
+\]
+We recall the expansion of $W_0$ from the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 2.5]{WilfGeneralProfiles}}]
+\label{lem:expansion}
+Assume $q\ge4$. Put $b_j=\sum_{r\ge2}\beta_{j,r}$, $D=\sum_{j=2}^q b_j$ and $J=\sum_{j=2}^q j\,b_j$. Then
+\[
+W_0(S)-\rho=\sum_{i=0}^{q-1}\bigl(n(q-i)-q\bigr)\alpha_i-q\,\alpha_q
+=n(n-1)(q-1)-nL_p+(n-1)qD-nJ.
+\]
+\end{lemma}
+
+We recall the closed form of $\Phi_q$.
+
+\begin{lemma}[{\cite[Lemma 2.6]{WilfGeneralProfiles}}]
+\label{lem:phi}
+For $q\ge4$ and $n\ge1$,
+\[
+\Phi_q(n):=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}=n^2-\binom{n+q-2}{q-1}.
+\]
+\end{lemma}
+
+We next recall the band numbers that control the Capelli structure of the Ap\'ery levels. We recall their Hilbert function and the Macaulay bound.
+
+\begin{lemma}[{\cite[Lemma 2.7]{WilfGeneralProfiles}}]
+\label{lem:bands}
+The quotient algebra of the earlier paper has Hilbert function $h_0^{(w)}=1$, $h_1^{(w)}=\sum_{j=1}^{\min(w,q-1)}p_j-1$ and
+\[
+h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}\qquad(r\ge2).
+\]
+\end{lemma}
+
+We next recall the Macaulay bound for these bands.
+
+\begin{lemma}[{\cite[Lemma 2.8]{WilfGeneralProfiles}}]
+\label{lem:bandmac}
+For every $w\ge1$ one has $h_1^{(w)}\le n-1$. For $r\ge2$ one has
+\[
+r\,h_r^{(w)}\le\bigl(h_1^{(w)}+r-1\bigr)h_{r-1}^{(w)}.
+\]
+\end{lemma}
+
+We recall the normalized bands and their two identities.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfGeneralProfiles}}]
+\label{lem:lambda}
+Put $W_r=q+1-r$ and $\lambda_{r,w}=h_r^{(w)}/B_r$ for $2\le r\le q$ and $0\le w\le W_r$, with $\lambda_{r,0}=0$. Then
+\[
+0\le\lambda_{r,w}\le1,\qquad \lambda_{r,w}\le\lambda_{r,w+1},\qquad
+\lambda_{r,w}\le\lambda_{r-1,w}\ \ (r\ge3),
+\]
+and, with $C=\sum_{i=0}^{q-1}\alpha_i$,
+\[
+\alpha_q=\sum_{r=2}^q B_r\bigl(\lambda_{r,W_r}-\lambda_{r,W_r-1}\bigr),\qquad
+C=n+\sum_{r=2}^{q-1}B_r\lambda_{r,W_r-1}.
+\]
+\end{lemma}
+
+We also recall the top-layer transfer from the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 2.12]{WilfGeneralProfiles}}]
+\label{lem:toplayer}
+Let $q\ge4$, let $S$ have profile $(p_1,\dots,p_{q-1})$, put $n=\sum_{j<q}p_j$, $s=p_{q-1}$ and $k=n-s$. Assume that $s>0$ and let $U=\langle P_1\cup\cdots\cup P_{q-2}\rangle\cup[c,\infty)$. Then $U$ has the same $m,c,q,\rho$, its profile is $(p_1,\dots,p_{q-2},0)$, and
+\[
+W_0(S)-W_0(U)+\Phi_q(k)-\Phi_q(n)\ge\frac{s(3s+1)}2\ge2.
+\]
+\end{lemma}
+
+We write the expansion of Lemma \ref{lem:expansion} in the band numbers.
+
+\begin{lemma}
+\label{lem:bandexp}
+Assume $q\ge4$. Then
+\[
+W_0(S)-\rho+nL_p
+=n(n-1)(q-1)+\sum_{r=2}^q\Bigl(-q\,h_r^{(q+1-r)}+n\sum_{w=1}^{q-r}h_r^{(w)}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:expansion}, the left side equals $n(n-1)(q-1)+\sum_{j=2}^q(n(q-j)-q)b_j$. Substitute $b_j=\sum_{r=2}^q\beta_{j,r}$. The coefficient of $\beta_{j,r}$ on the right side is $-q+n\cdot\#\{w\in[1,q-r]:j\le r+w-1\}$. For $j\ge r$ this number is $q-j$, and for $j<r$ it is $0$. Hence the coefficient is $n(q-j)-q$. This proves the claim.
+\end{proof}
+
+We also use the min form
+\[
+\Bq_q^{(k)}(n):=(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr),\qquad
+\Bq_q(n)=\min_{1\le k\le q}\Bq_q^{(k)}(n).
+\]
+We next determine when the minimum is attained at $k=q-1$, that is, when $\Bq_q(n)=\Phi_q(n)$.
+
+\begin{lemma}
+\label{lem:criterion}
+For integers $q\ge4$ and $n\ge1$,
+\[
+\Bq_q(n)=\Phi_q(n)\quad\Longleftrightarrow\quad
+\bigl(q\in\{4,5,6\}\ \text{or}\ n=1\ \text{or}\ n\ge q\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $1\le k\le q-1$, using $\binom{n+k}{k+1}=\frac{n+k}{k+1}\binom{n+k-1}{k}$,
+\begin{equation}
+\label{eq:diff}
+\Bq_q^{(k)}(n)-\Bq_q^{(k+1)}(n)
+=n^2+\binom{n+k-1}{k}\Bigl(\frac{(q-k-1)(n+k)}{k+1}-(q-k)\Bigr).
+\end{equation}
+Suppose first that $n\ge q$ and $k\le q-2$. Then
+\[
+(q-k-1)(n+k)-(q-k)(k+1)=(q-k-1)n-q\ge0,
+\]
+because $n\ge q$ and $q-k-1\ge1$. Hence $\Bq_q^{(k)}(n)\ge\Bq_q^{(k+1)}(n)$ by \eqref{eq:diff}. The minimum over $1\le k\le q$ is therefore attained at $k=q-1$ or $k=q$. Since $\Bq_q^{(q)}(n)=0$ and $\Phi_q(n)=\Bq_q^{(q-1)}(n)<0$ for $n\ge q\ge4$, the minimum is $\Phi_q(n)$. To see the sign, note that
+\[
+\binom{n+q-2}{q-1}\ge\binom{n+2}{3}=\frac{(n+2)(n+1)n}{6}>n^2
+\]
+for $n\ge4$.
+
+Suppose next that $q\in\{4,5,6\}$ and $k\le q-2$. Direct expansion of \eqref{eq:diff} gives
+\[
+\begin{gathered}
+(q,k)=(4,1):2n(n-1),\qquad (4,2):\frac{n(n-1)(n+4)}6,\\
+(5,1):\frac{5n(n-1)}2,\qquad (5,2):\frac{n(n-1)(2n+5)}6,\qquad
+(5,3):\frac{n(n-1)(n^2-n+10)}{24},\\
+(6,1):3n(n-1),\qquad (6,2):\frac{n(n-1)(n+2)}2,\qquad
+(6,3):\frac{n(n-1)(n^2+n+6)}{12},\\
+(6,4):\frac{n(n-1)(n-2)(n-3)(n+6)}{120}.
+\end{gathered}
+\]
+Each expression is nonnegative for $n\ge2$. For $n=1$ all $\Bq_q^{(k)}(1)=0=\Phi_q(1)$. Hence $\Bq_q(n)=\Phi_q(n)$ when $q\le6$.
+
+Finally, let $q\ge7$ and $2\le n\le q-1$. Take $k=q-2$ in \eqref{eq:diff} with $k+1=q-1$. The difference from $\Phi_q(n)=\Bq_q^{(q-1)}(n)$ is
+\[
+\Bq_q^{(q-2)}(n)-\Phi_q(n)
+=n^2+\binom{n+q-3}{q-2}\frac{n-q}{q-1}<0.
+\]
+Here we use $\binom{n+q-3}{q-2}(q-n)>n^2(q-1)$. To prove this inequality, put $A(q)=\binom{n+q-3}{q-2}$. For fixed $n\ge2$, the product $A(q)\frac{q-n}{q-1}$ is increasing in $q\ge n+1$, because both factors are positive and nondecreasing. Hence it suffices to check $q=7$ for $2\le n\le6$ and $q=n+1$ for $n\ge7$. At $q=7$ the values of $A(7)(7-n)/6$ are $35/6,14,28,42,42$ for $n=2,\dots,6$, and each exceeds $n^2=4,9,16,25,36$. For $n\ge7$ and $q=n+1$ the inequality becomes $\binom{2n-2}{n-1}>n^3$. This holds at $n=7$, where $924>343$. It passes from $n$ to $n+1$ because
+\[
+\frac{\binom{2n}{n}}{\binom{2n-2}{n-1}}=\frac{2(2n-1)}{n}>\frac{(n+1)^3}{n^3}
+\]
+for $n\ge7$. Thus $\Bq_q(n)<\Phi_q(n)$, and the minimum is not attained at $k=q-1$.
+\end{proof}
+
+We record the values at depth nine:
+\begin{equation}
+\label{eq:B9}
+\Bq_9(1),\dots,\Bq_9(9)=(0,-9,-57,-208,-610,-1512,-3334,-6736,-12789).
+\end{equation}
+We record the minimizing indices: for $n=2,\dots,9$ they are $6,6,7,7,7,7,7,8$. Also
+\[
+\Phi_9(3),\dots,\Phi_9(9)=(-36,-149,-470,-1251,-2954,-6371,-12789).
+\]
+
+\section{The general-profile band bound}
+\label{sec:band}
+
+We prove the band bound with the profile correction.
+
+\begin{theorem}[general-profile band bound]
+\label{thm:band}
+Let $S$ be a numerical semigroup of depth $q\ge4$ and let $n=|P\cap L|\ge1$. Then
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:bandexp}, the left side is $F(\lambda)+n(n-1)(q-1)$, where $F$ is a linear function of the normalized table $\lambda$ of Lemma \ref{lem:lambda}. Lemma \ref{lem:bandmac} gives the three constraints of Lemma \ref{lem:lambda}. For $r=2$ the vertical constraint is $\lambda_{2,w}\le\lambda_{1,w}=h_1^{(w)}/(n-1)\le1$.
+
+For $0\le\theta<1$ define the Boolean table $\lambda^\theta_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$. Each threshold table satisfies the same three constraints and has entries in $\{0,1\}$. Also $\lambda_{r,w}=\int_0^1\lambda^\theta_{r,w}\,d\theta$. Since $F$ is affine, we get $F(\lambda)=\int_0^1F(\lambda^\theta)\,d\theta$.
+
+In a Boolean table, row $r$ is monotone in $w$. It therefore has a suffix of ones of length $t_r\in\{0,\dots,W_r\}$, where $W_r=q+1-r$. The vertical inequality forces $t_{r-1}\ge t_r+1$ whenever $t_r\ge1$. Hence the positive $t_r$ form an initial segment $t_2>t_3>\cdots>t_k\ge1$ for some $1\le k\le q$, with $k=1$ when no row is positive. All later $t_r$ vanish. Since $t_k\ge1=W_k$, induction gives $t_r\ge W_r$, and hence $t_r=W_r$ for $2\le r\le k$. In particular $\lambda^\theta_{r,W_r}=1$ for $2\le r\le k$ and the sum of row $r$ over $1\le w\le W_r-1$ is $t_r-1$.
+
+Substitution in the expression of Lemma \ref{lem:bandexp} gives
+\[
+F(\lambda^\theta)=n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(t_r-1)-q\bigr).
+\]
+Since $t_r=W_r=q+1-r\ge k+1-r$ and $B_r>0$,
+\[
+F(\lambda^\theta)\ \ge\ n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(k-r)-q\bigr).
+\]
+Put $U_k=\binom{n+k-1}{k}$. The hockey-stick identity and $rB_r=(n-1)\binom{n+r-2}{r-1}$ give
+\[
+\sum_{r=2}^k B_r=U_k-n,\qquad \sum_{r=2}^k rB_r=(n-1)\Bigl(\frac{k}{n}U_k-1\Bigr).
+\]
+Substitution yields
+\[
+n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(k-r)-q\bigr)=(q-k)(n^2-U_k)=\Bq_q^{(k)}(n).
+\]
+For $k=1$ the same formula holds with an empty sum. Hence $F(\lambda^\theta)\ge\Bq_q(n)$ for every $\theta$. Integration over $\theta$ gives $F(\lambda)\ge\Bq_q(n)$. This proves the theorem.
+\end{proof}
+
+We next prove a binomial inequality. We use it to remove the profile term when $p_{q-1}=0$.
+
+\begin{lemma}
+\label{lem:binom}
+For integers $q\ge5$, $n\ge1$ and $1\le k\le q$,
+\[
+(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr)-n(q-3)(n-1)\ \ge\ n^2-\binom{n+q-1}{q-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $U_j=\binom{n+j-1}{j}$ and $V_q=\sum_{j=0}^{q-1}U_j=\binom{n+q-1}{q-1}$. Let $D_k(q,n)$ be the left side minus the right side. Then
+\[
+D_k(q+1,n)-D_k(q,n)=n+U_q-U_k\ge n>0,
+\]
+because $U_j$ is nondecreasing in $j$. It therefore suffices to check $q=k$ for $k\ge5$ and $q=5$ for $k\le4$.
+
+For $q=5$ direct expansion gives $D_k(5,n)=P_k(n)/24$ with
+\[
+\begin{array}{ll}
+P_1(n)=n^4+10n^3+59n^2+2n+24, &P_2(n)=n^4+10n^3-n^2+62n+24,\\
+P_3(n)=n^4+2n^3-13n^2+82n+24, &P_4(n)=4n^3-24n^2+92n+24,\\
+P_5(n)=n^4+10n^3-37n^2+98n+24. &
+\end{array}
+\]
+Each polynomial is positive for $n\ge1$. For $P_1$ and $P_2$ this is immediate. For $P_3$ the values at $n=1,2$ are $96,168$, and for $n\ge3$ one has $n^4+2n^3-13n^2\ge0$. For $P_4$ the derivative of $n^3-6n^2+23n+6$ is $3(n-2)^2+11>0$, and its value at $n=1$ is $24$. For $P_5$ the values at $n=1,2,3$ are $96,168,336$, and for $n\ge4$ one has $n^4+10n^3-37n^2\ge0$.
+
+For $q=k\ge5$ one has
+\[
+D_k(k,n)=\binom{n+k-1}{k-1}+n(k-3)-n^2(k-2).
+\]
+We prove that this is nonnegative for $k\ge5$ and $n\ge1$ by induction on $n$. At $n=1$ it equals $k-1>0$, and at $n=2$ it equals $(k^2-3k+4)/2>0$. The difference between consecutive values is
+\[
+D_k(k,n+1)-D_k(k,n)=\binom{n+k-1}{k-2}-2n(k-2)-1.
+\]
+For $n=1$ this is $\binom{k}{2}-2k+3=(k-2)(k-3)/2\ge0$. For $n\ge2$ and $k\ge6$ the binomial coefficient is at least $\binom{n+5}{4}$, and $\binom{n+5}{4}\ge8n+1$. The increase of $\binom{n+k-1}{k-2}$ when $k$ grows by one is $\binom{n+k-1}{k-3}\ge2n$, so the inequality persists for all $k\ge6$. The case $k=5$ is included in the check at $q=5$. This proves the lemma.
+\end{proof}
+
+We next remove the profile term from Theorem \ref{thm:band}.
+
+\begin{corollary}[profile-free corrected bound]
+\label{cor:free}
+For every numerical semigroup $S$ of depth $q\ge5$ and every $n=|P\cap L|\ge1$,
+\[
+W_0(S)\ \ge\ \Cq_q(n):=n^2-\binom{n+q-1}{q-1}.
+\]
+\end{corollary}
+
+\begin{proof}
+We argue by induction on $n$. Suppose first that $p_{q-1}>0$. Let $s=p_{q-1}$ and $k=n-s$. Let $U=\langle P_1\cup\cdots\cup P_{q-2}\rangle\cup[c,\infty)$. By Lemma \ref{lem:toplayer}, $U$ has depth $q$, profile $(p_1,\dots,p_{q-2},0)$ and
+\[
+W_0(S)-W_0(U)\ge\Phi_q(n)-\Phi_q(k)+\frac{s(3s+1)}2.
+\]
+By induction $W_0(U)\ge\Cq_q(k)$. The difference $\Cq_q(m)-\Phi_q(m)=-\binom{m+q-2}{q-2}$ is nonincreasing in $m$. Since $k<n$, we get $\Cq_q(k)-\Phi_q(k)\ge\Cq_q(n)-\Phi_q(n)$. Therefore $W_0(S)\ge\Cq_q(n)$.
+
+Suppose next that $p_{q-1}=0$. Then every nonzero $p_j$ has $j\le q-2$. Since $p_1\ge1$, we get $L_p\le(q-3)(n-1)$. By Theorem \ref{thm:band} and $\rho(S)\ge0$,
+\[
+W_0(S)\ge\Bq_q(n)-nL_p\ge\Bq_q(n)-n(q-3)(n-1).
+\]
+Lemma \ref{lem:binom} says that each $\Bq_q^{(k)}(n)$ satisfies $\Bq_q^{(k)}(n)-n(q-3)(n-1)\ge\Cq_q(n)$. Taking the minimum over $k$ gives $W_0(S)\ge\Cq_q(n)$.
+\end{proof}
+
+We comment on the missing depth-four case.
+
+\begin{remark}
+\label{rem:q4}
+The proof of Corollary \ref{cor:free} uses $q\ge5$ in Lemma \ref{lem:binom}. For $q=4$ one has $\Cq_4(n)>\Phi_4(n)$ in the negative direction: $\Cq_4(n)\le\Phi_4(n)=-\binom n3$. The bound $\Cq_4(n)$ then follows from Conjecture 4.2, which is proved for concentrated profiles in \cite{WilfDepth4Concentrated}.
+\end{remark}
+
+\section{Sharpness of the concentrated bound}
+\label{sec:sharp}
+
+We now show that equality in the concentrated bound forces $\Bq_q(n)=\Phi_q(n)$.
+
+\begin{theorem}[equality characterization]
+\label{thm:equality}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ with $n=|P\cap L|\ge2$. Then $W_0(S)-\rho(S)\ge\Bq_q(n)$. If equality holds, then $\Bq_q(n)=\Phi_q(n)$.
+\end{theorem}
+
+\begin{proof}
+For a concentrated profile one has $L_p=0$, so Theorem \ref{thm:band} gives the inequality. Suppose that $W_0(S)-\rho(S)=\Bq_q(n)$. By the proof of Theorem \ref{thm:band}, the normalized table $\lambda$ of Lemma \ref{lem:lambda} satisfies $F(\lambda^\theta)\ge\Bq_q(n)$ for every $\theta$, and $F(\lambda)=\int_0^1F(\lambda^\theta)\,d\theta$. Hence $F(\lambda^\theta)=\Bq_q(n)$ for almost every $\theta$.
+
+Fix such a $\theta$. Equality in the chain of estimates of Theorem \ref{thm:band} forces two conditions. First, the positive suffix lengths satisfy $t_r=k+1-r$ for $2\le r\le k$. Second, the index $k$ minimizes $\Bq_q^{(k)}(n)$. The support of $\lambda^\theta$ is therefore the extremal array $E_k$ with ones at pairs $(r,w)$ such that $2\le r\le k$ and $q-k+1\le w\le q+1-r$.
+
+The arrays $E_k$ are nested, because $E_k\subset E_{k+1}$. Hence $\lambda$ is a convex combination of a chain $E_{k_1}\subset\cdots\subset E_{k_m}$ of extremal arrays with minimizing indices $k_i$. If $k_m\le q-2$, then row $2$ of $\lambda$ is positive at $w=q-k_m+1$ and zero at $w=q-k_m$. Since $\lambda_{2,w}=h_2^{(w)}/B_2$, this gives
+\[
+\beta_{q-k_m+2,2}=h_2^{(q-k_m+1)}-h_2^{(q-k_m)}>0.
+\]
+The level $q-k_m+2$ is at least $4$. But for a concentrated profile the set $B=P\cap L\setminus\{m\}$ lies in $I_1$. Every element of $B$ is larger than $m$ and smaller than $2m-\rho$. The sum of two elements of $B$ is therefore larger than $2m$ and smaller than $4m-2\rho<4m-\rho$. It lies in $I_2\cup I_3$. Hence $\beta_{j,2}=0$ for every $j\ge4$, a contradiction.
+
+Thus every minimizing index $k_i$ is at least $q-1$. In particular $k=q-1$ is a minimizing index, so $\Bq_q(n)=\Bq_q^{(q-1)}(n)=\Phi_q(n)$.
+\end{proof}
+
+We record the nonattainment corollary.
+
+\begin{corollary}
+\label{cor:nonattain}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge7$ with $2\le n\le q-1$. Then
+\[
+W_0(S)-\rho(S)\ge\Bq_q(n)+1.
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:equality}, equality would force $\Bq_q(n)=\Phi_q(n)$. By Lemma \ref{lem:criterion} this fails for $q\ge7$ and $2\le n\le q-1$. The number $W_0(S)-\rho(S)$ is an integer and is at least $\Bq_q(n)$, so it is at least $\Bq_q(n)+1$.
+\end{proof}
+
+We also record when the bound is attained.
+
+\begin{corollary}
+\label{cor:noattain}
+For $q\ge7$ and $2\le n\le q-1$ one has $\Bq_q(n)<\Phi_q(n)$, and no concentrated semigroup attains $\Bq_q(n)$.
+\end{corollary}
+
+\begin{proof}
+The first claim is Lemma \ref{lem:criterion}. If equality $W_0(S)-\rho(S)=\Bq_q(n)$ held, Theorem \ref{thm:equality} would force $\Bq_q(n)=\Phi_q(n)$, a contradiction.
+\end{proof}
+
+We record where the bound is attained.
+
+\begin{remark}
+\label{rem:attain}
+When $\Bq_q(n)=\Phi_q(n)$ the two bounds coincide. At depth five the bound $\Phi_5(n)$ is attained for every $n\ge2$ by a family constructed in \cite{WilfDepth5}. At $n=1$ every semigroup has $W_0(S)-\rho(S)=0=\Phi_q(1)$. For $q\ge7$ and $2\le n\le q-1$, Corollary \ref{cor:nonattain} shows that the sharp constant is strictly larger than $\Bq_q(n)$.
+\end{remark}
+
+\section{The depth-nine corrected bound}
+\label{sec:depth9}
+
+We prove the corrected bound $\Bq_9$ for every profile with $1\le n\le8$. We first recall the large-$n$ range and the $n=2$ theorem.
+
+\begin{corollary}[{\cite[Corollary 6.2]{WilfGeneralProfiles}}]
+\label{cor:largen}
+Let $q\ge6$, and let $S$ have depth $q$, $p_{q-1}=0$ and $n\ge q+1$. Then $W_0(S)\ge\Phi_q(n)$.
+\end{corollary}
+
+We also recall the two-point case.
+
+\begin{theorem}[{\cite[Theorem 1.2]{WilfN2}}]
+\label{thm:n2}
+Let $S$ be a numerical semigroup with $q(S)\ge2$ and $|P\cap L|=2$. Then $W_0(S)\ge0$.
+\end{theorem}
+
+We next treat $3\le n\le8$ with $p_8=0$. We use an exact linear relaxation. Let $S$ have $q=9$, $p_8=0$ and $3\le n\le8$. Fix a profile $p=(p_1,\dots,p_7)$ with $p_1+\cdots+p_7=n$ and $p_1\ge1$. Put $b_1=p_1-1$ and $b_u=p_u$ for $2\le u\le7$. We call a type $\tau$ a multiset of $r\in\{2,\dots,9\}$ levels from the active set $\{u:b_u>0\}$. Let $n_u(\tau)$ be the multiplicity of $u$ in $\tau$, put $S_\tau=\sum_u u\,n_u(\tau)$ and let $n_1(\tau)$ be the multiplicity of level $1$. Put
+\[
+c_\tau=\prod_u\binom{b_u+n_u(\tau)-1}{n_u(\tau)},\qquad B_r=\binom{n+r-2}{r}.
+\]
+We note that the number of distinct sums of type $\tau$ is at most $c_\tau$.
+
+We take the breakpoints to be the reduced fractions $a/b\in[0,1)$ with $1\le b\le8$. They split $[0,1)$ into $22$ closed points and $22$ open intervals, so there are $44$ cells. Fix a cell with left end $\lambda$ and right end $\mu$, and put $\alpha=\rho/m$. Introduce a nonnegative variable $x_{\tau,j}$ for every type $\tau$ and every level
+\[
+\max\bigl(r,t_{\min}(\tau),2\bigr)\le j\le\min\bigl(9,t_{\max}(\tau)\bigr),
+\]
+where
+\[
+\begin{gathered}
+c_1=n_1(\tau)+1-r,\qquad
+t_{\min}(\tau)=S_\tau+
+ \begin{cases}\lfloor c_1\lambda\rfloor,&c_1\ge0,\\
+ \lfloor c_1\mu\rfloor,&c_1<0,\end{cases}\\
+t_{\max}(\tau)=S_\tau+\bigl\lceil r-(r-1)\lambda\bigr\rceil-1.
+\end{gathered}
+\]
+We impose the type capacities $\sum_j x_{\tau,j}\le c_\tau$ and the degree caps $\sum_{|\tau|=r,j}x_{\tau,j}\le B_r$. We put $\beta_{j,r}=\sum_{\tau:|\tau|=r}x_{\tau,j}$, and put
+\[
+h_1^{(w)}=\sum_{j=1}^{\min(w,8)}p_j-1,\qquad
+h_r^{(w)}=\sum_{j=r}^{\min(9,r+w-1)}\beta_{j,r}.
+\]
+The variables satisfy the condensed Macaulay bands
+\begin{equation}
+\label{eq:lpcons9}
+r\,h_r^{(w)}\le\bigl(h_1^{(w)}+r-1\bigr)h_{r-1}^{(w)}
+\qquad(1\le w\le9,\ 2\le r\le9).
+\end{equation}
+Put $K_9(n)=n(n-1)\cdot8+\binom{n+7}{8}-n^2$ and $L_p=\sum_{j=1}^7(j-1)p_j$. The linear objective is
+\[
+\mathrm{Lin}:=K_9(n)-nL_p+\lambda n+\varepsilon
+\qquad+\sum_{\tau,j}\bigl(n(9-j)-9+\lambda\bigr)x_{\tau,j},
+\]
+where $\varepsilon=0$ on a closed cell, $\varepsilon=1$ on the open cell $(0,1/8)$, and $\varepsilon=1/\operatorname{den}(\lambda)$ on every other open cell.
+
+\begin{lemma}
+\label{lem:q9lp}
+Let $S$ have $q=9$, $p_8=0$ and $3\le n\le8$. Then $W_0(S)\ge\Bq_9(n)$, and in fact
+\[
+W_0(S)-\Bq_9(n)\ge \mu(n),
+\]
+where
+\[
+\mu(3)=\frac{27}{5},\quad \mu(4)=\frac{1264}{63},\quad
+\mu(5)=\frac{673}{14},\quad \mu(6)=90,\quad \mu(7)=147,\quad \mu(8)=224.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a profile and a cell. For a semigroup $S$, assign to each decomposable Ap\'ery element of exact length $r$ one representing multiset type $\tau$ and its actual level $j$. The number of elements of a fixed type is at most $c_\tau$. A level-$1$ element of $B$ is larger than $m$, and a level-$u\ge2$ element is at least $um-\rho$ and at most $(u+1)m-\rho-1$. Hence every sum of type $\tau$ lands at a level between $t_{\min}(\tau)$ and $t_{\max}(\tau)$. The sums also satisfy the degree caps and the band inequalities \eqref{eq:lpcons9} by Lemmas \ref{lem:bands} and \ref{lem:bandmac}. Therefore the semigroup gives a feasible point.
+
+Let $D=\sum_{\tau,j}x_{\tau,j}$. By Lemma \ref{lem:expansion}, with $b_j=\sum_r\beta_{j,r}$,
+\[
+W_0(S)-\Phi_9(n)=K_9(n)+\rho-nL_p-n^2+\sum_{\tau,j}\bigl(n(9-j)-9\bigr)x_{\tau,j}.
+\]
+Since $\rho=\alpha m$ and $m\ge n+D$, on a closed cell $\rho\ge\lambda(n+D)$. On an open cell, $\rho>\lambda m\ge\lambda(n+D)$ and $\rho$ is an integer, so $\rho\ge\lambda(n+D)+\varepsilon$. Therefore
+\[
+W_0(S)-\Phi_9(n)\ge\mathrm{Lin}.
+\]
+Two independent exact checkers reconstruct the model with rational arithmetic and verify a dual vector for every profile-cell case. There are $\sum_{n=3}^8\binom{n+5}{6}=3424$ profiles and $44$ cells, that is, $150\,656$ profile-cell cases. Each dual vector has nonpositive entries and satisfies the dual feasibility inequalities. Its exact weak-duality lower bound for $W_0(S)-\Bq_9(n)$ is larger than $-1$; in fact the minimum over all cases is $27/5$, at $n=3$, profile $(1,2,0,0,0,0,0)$, and the open cell $\alpha\in(2/5,3/7)$. The exact minima for each $n$ are the numbers $\mu(n)$ displayed above. Hence $W_0(S)-\Bq_9(n)\ge\mu(n)>-1$. Since $W_0(S)-\Bq_9(n)$ is an integer, this gives the bound.
+\end{proof}
+
+We now prove the depth-nine corrected bound.
+
+\begin{theorem}[depth-nine corrected bound]
+\label{thm:depth9}
+Let $S$ be a numerical semigroup with $q(S)=9$ and $1\le n=|P\cap L|\le8$. Then $W_0(S)\ge\Bq_9(n)$.
+\end{theorem}
+
+\begin{proof}
+We argue by strong induction on $n$. Suppose first that $p_8>0$. Let $U$ be the semigroup of Lemma \ref{lem:toplayer} with $s=p_8$ and $n_U=n-s$. Then $U$ has depth $9$, profile $(p_1,\dots,p_7,0)$ and $n_U<n$. By the transfer,
+\[
+W_0(S)\ \ge\ W_0(U)+\Phi_9(n)-\Phi_9(n_U)+\frac{s(3s+1)}2.
+\]
+For $n_U=1$ one has $W_0(U)=\rho(U)\ge0=\Bq_9(1)$ and $\mu(1)=0$. For $n_U=2$, Theorem \ref{thm:n2} gives $W_0(U)\ge0$, so $W_0(U)\ge\Bq_9(2)+9$ and $\mu(2)=9$. For $3\le n_U\le7$, the induction hypothesis and Lemma \ref{lem:q9lp} give $W_0(U)\ge\Bq_9(n_U)+\mu(n_U)$. Put $p=s$. It remains to check
+\begin{equation}
+\label{eq:propagate}
+\mu(n_U)+\Bq_9(n_U)+\Phi_9(n)-\Phi_9(n_U)+\frac{p(3p+1)}2\ \ge\ \Bq_9(n).
+\end{equation}
+Equivalently, the required margin is
+\[
+m_{\mathrm{req}}=\Bq_9(n)-\Bq_9(n_U)-\Phi_9(n)+\Phi_9(n_U)-\frac{p(3p+1)}2.
+\]
+A direct check of the $28$ pairs $n=n_U+p$ with $2\le n\le8$ gives $m_{\mathrm{req}}=13$ at $(n_U,p)=(7,1)$, and $m_{\mathrm{req}}\le-40$ for every other pair. Since $\mu(7)=147>13$ and every $\mu(n_U)$ is nonnegative, \eqref{eq:propagate} holds in every case. This proves the reduction to $p_8=0$.
+
+Assume now that $p_8=0$. For $n=1$ one has $P\cap L=\{m\}$, $|L|=9$ and $d_9=1$, so $W_0=\rho\ge0=\Bq_9(1)$. For $n=2$, Theorem \ref{thm:n2} gives $W_0\ge0\ge\Bq_9(2)=-9$. For $3\le n\le8$ the claim is Lemma \ref{lem:q9lp}. This proves the theorem.
+\end{proof}
+
+We comment on the cases not covered by the certificates.
+
+\begin{remark}
+\label{rem:depth9open}
+The cases $n=9$ at depth nine are not included in the certificates of Lemma \ref{lem:q9lp}. The corrected bound $\Bq_9$ at $n=9$ equals $\Phi_9(9)=-12\,789$, which is the depth-nine all-profile bound proved separately at depth nine in the project. The general case $q\ge10$ is open.
+\end{remark}
+
+\section{The strong-failure threshold}
+\label{sec:threshold}
+
+For concentrated profiles we compare the strong form $W_0(S)-\rho(S)\ge\Phi_q(n)$ with the corrected form. We call a failure of the strong form strong-only if the unshifted bound $W_0(S)\ge\Phi_q(n)$ still holds. We first record the literal minimum of $\rho$ over strong failures.
+
+\begin{proposition}
+\label{prop:rhomin}
+The minimum possible value of $\rho(S)$ at which the strong concentrated form $W_0(S)-\rho(S)\ge\Phi_q(n)$ fails is $0$.
+\end{proposition}
+
+\begin{proof}
+Recall the concentrated Bacher semigroups at $(q,n)=(18,10)$ and $(78,5)$ from \cite[Examples 4.5 and 4.6]{WilfCorrectedConcentratedBound}. Both have $\rho=0$, and
+\[
+W_0(18,10)=-3\,142\,150<-3\,124\,450=\Phi_{18}(10),
+\]
+\[
+W_0(78,5)=-1\,667\,445<-1\,663\,715=\Phi_{78}(5).
+\]
+At $\rho=0$ the strong and the unshifted forms coincide, so both are failures. Since $\rho\ge0$ always, the minimum is $0$.
+\end{proof}
+
+We next record the known strong-only failures and their restricted minimality.
+
+\begin{proposition}
+\label{prop:strongonly}
+The strong-only failures with smallest known $\rho$ are
+\[
+\begin{array}{c|c|c}
+(q,n)&\rho&\text{generators}\\ \hline
+(12,5)&3074&\langle4153,5025,5028,5083,5091\rangle\cup[46762,\infty)\\
+(14,4)&913&\langle1125,1316,1327,1330\rangle\cup[14837,\infty)\\
+(20,3)&278&\langle339,379,380\rangle\cup[6502,\infty).
+\end{array}
+\]
+Their strong defects $W_0-\rho-\Phi_q(n)$ are $-7,-14,-5$. The value $\rho=278$ is minimal in the saturated $P_{20}$ family, $\rho=913$ is minimal in the saturated $P_{14}$ family, and $\rho=3074$ is minimal in the saturated $P^*$ family.
+\end{proposition}
+
+\begin{proof}
+The invariants and the strong defects of the three witnesses are computed in exact integer arithmetic from the generators in \cite[Examples 4.1, 4.2 and 4.3]{WilfCorrectedConcentratedBound}. The restricted minimality statements are the searches of the project over the saturated families recorded in the project ledger. The smallest of the three values is $278$, at $(20,3)$.
+\end{proof}
+
+We comment on the global minimality question.
+
+\begin{remark}
+\label{rem:globalmin}
+Global minimality of $\rho=278$ over all $q,n$ and over non-saturated tables is open. Scaled versions of the three witnesses give strong failures at unboundedly large $\rho$ with the same strong defects. For example, the $(20,3)$ witness scales to $m=339k+1$ with shifts $k(40,41)$ and $\rho=278k$ for $k\ge3$.
+\end{remark}
+
+\section{Cases of the completion inequality}
+\label{sec:completion}
+
+Put $c=qm-\rho$. We recall the completion identity from the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 2.5]{WilfNearMissTruncation}}]
+\label{lem:completion}
+Let $S$ be a numerical semigroup with depth $q$ and let $p_q=|P\cap[c,c+m)|$. Then
+\[
+q\,W(S)=|L|\,W_0(S)-(|L|-q)(n|L|-c).
+\]
+\end{lemma}
+
+We next derive the sign criterion.
+
+\begin{corollary}[{\cite[Corollary 2.6]{WilfNearMissTruncation}}]
+\label{cor:sign}
+If $n|L|\ge c$, then $W(S)\ge0$ and $W_0(S)\ge0$. If $n|L|<c$, then $W(S)\ge0$ is equivalent to the completion inequality
+\[
+|L|\,W_0(S)\ \ge\ (|L|-q)(n|L|-c).
+\]
+\end{corollary}
+
+We recall the known cases of the completion inequality. We first recall the case of at most four left primitives.
+
+\begin{theorem}[{\cite[Theorem A(3)]{Svoray2026}}]
+\label{thm:svoray}
+Let $S$ be a numerical semigroup with at most four minimal generators smaller than its conductor. Then $W(S)\ge0$.
+\end{theorem}
+
+We next recall the two-point case.
+
+\begin{corollary}[{\cite[Corollary 3.3]{WilfN2}}]
+\label{cor:n2compl}
+Let $S$ be a numerical semigroup with $q(S)\ge2$ and $|P\cap L|=2$. Then $W(S)\ge0$ and $|L|\,W_0(S)\ge(|L|-q)(n|L|-c)$.
+\end{corollary}
+
+We also recall the sparse range of the companion paper.
+
+\begin{theorem}[{\cite[Theorem 1]{WilfTopHeavy}}]
+\label{thm:sparse}
+Let $S$ be a numerical semigroup with $4\le q(S)\le25$ and $|L(S)|\le3q(S)-1$. Then $W(S)\ge0$.
+\end{theorem}
+
+We comment on the remaining cases.
+
+\begin{remark}
+\label{rem:completionopen}
+By Corollary \ref{cor:sign}, the completion inequality is equivalent to $W(S)\ge0$ in the range $n|L|<c$. Theorem \ref{thm:svoray} covers $n\le4$, Corollary \ref{cor:n2compl} covers $n=2$, and Theorem \ref{thm:sparse} covers $4\le q\le25$ with $|L|\le3q-1$. The cases $n\ge5$ and $q\ge26$ with $|L|\ge3q$ remain open.
+\end{remark}
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We record the exact checks. The criterion of Lemma \ref{lem:criterion} was checked for $q\le30$ and $n\le40$. The binomial inequality of Lemma \ref{lem:binom} was checked for $5\le q\le80$, $1\le n\le80$ and $1\le k\le q$. The band inequality of Theorem \ref{thm:band} was checked on $24\,741$ enumerated semigroups with multiplicity $3\le m\le7$, with $71$ equality cases and minimum slack $0$. We checked the suffix minimizers for $q\le24$; all minimizing indices for $q\ge7$ and $2\le n\le q-1$ satisfy $k\le q-2$.
+
+For Lemma \ref{lem:q9lp} the two independent exact checkers reconstruct the model with rational arithmetic and verify all $150\,656$ dual vectors. We find the minimum lower bound $27/5$, at $n=3$, profile $(1,2,0,0,0,0,0)$ and the open cell $\alpha\in(2/5,3/7)$. We list the per-$n$ minima: $27/5,1264/63,673/14,90,147,224$ for $n=3,\dots,8$. We checked the top-layer propagation inequality \eqref{eq:propagate} for all pairs $2\le n\le8$.
+
+We recomputed the witnesses of Section \ref{sec:threshold} and the Bacher semigroups from the generators in exact integer arithmetic. We verified the depth-nine concentrated strong bound used in Remark \ref{rem:depth9open} by exact rational certificates over $308$ cases with minimum lower bound $-47/56$. We have proved the analytic layer of the present paper above. We list the remaining open targets: the corrected general-profile bound at depth $q\ge10$, the all-profile depth-nine bound at $n=9$, and the completion inequality in general.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfTopHeavy}
+% ours: companion paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Bacher(2026)]{Bacher2026}
+Bacher, A.: Families of Eliahou semigroups linked to Farey intervals. arXiv:2604.25051 (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
+
+\end{thebibliography}
+
+\end{document}
+

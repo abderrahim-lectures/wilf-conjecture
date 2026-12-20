@@ -9,7 +9,7 @@ Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
 ## The series
 
-The work is split into seven self-contained papers, each on one problem:
+The work is split into eight self-contained papers, each on one problem:
 
 | Paper | Source | PDF |
 |---|---|---|
@@ -20,6 +20,7 @@ The work is split into seven self-contained papers, each on one problem:
 | General-profile bounds at depths five, six and seven | [`paper/wilf-general-profiles.tex`](paper/wilf-general-profiles.tex) | [`pdf/wilf-general-profiles-v2.pdf`](pdf/wilf-general-profiles-v2.pdf) |
 | The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth | [`paper/wilf-corrected-concentrated-bound.tex`](paper/wilf-corrected-concentrated-bound.tex) | [`pdf/wilf-corrected-concentrated-bound-v2.pdf`](pdf/wilf-corrected-concentrated-bound-v2.pdf) |
 | Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle | [`paper/wilf-near-miss-truncation.tex`](paper/wilf-near-miss-truncation.tex) | [`pdf/wilf-near-miss-truncation-v1.pdf`](pdf/wilf-near-miss-truncation-v1.pdf) |
+| Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold | [`paper/wilf-corrected-general-profiles.tex`](paper/wilf-corrected-general-profiles.tex) | [`pdf/wilf-corrected-general-profiles-v1.pdf`](pdf/wilf-corrected-general-profiles-v1.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
 
@@ -43,6 +44,8 @@ Following Eliahou, write $q=\lceil c/m\rceil$ for the depth, $\rho=qm-c$, $D=S^*
 
 The paper proves the corrected universal concentrated bound $W_0(S)-\rho(S)\ge\mathcal B_q(n):=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})\ge n^2-\binom{n+q-1}{q-1}$ for every concentrated semigroup of depth $q\ge4$, and records the additive constraints used in the certificates.
 
+**Paper 8** studies the general-profile form of the corrected bound. It proves the band bound $W_0(S)-\rho(S)+nL_p(S)\ge\mathcal B_q(n)$ for every numerical semigroup of depth $q\ge4$, where $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ is the profile weight, and deduces the profile-free bound $W_0(S)\ge n^2-\binom{n+q-1}{q-1}$ for $q\ge5$. It shows that $\mathcal B_q(n)$ equals $\Phi_q(n)$ exactly when $q\le6$, $n=1$ or $n\ge q$, and that equality in the concentrated bound forces this condition; for $q\ge7$ and $2\le n\le q-1$ the bound improves by one. It proves the depth-nine corrected bound $W_0(S)\ge\mathcal B_9(n)$ for $1\le n\le8$ by exact rational certificates. It shows that the minimal strong-failure value of $\rho$ is zero and that the smallest known strong-only failure has $\rho=278$ at $(20,3)$.
+
 ## The key lemma toward Wilf's conjecture
 
 Put $\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}$. The Key Lemma is: for every $q\ge4$ and every numerical semigroup $S$ with $q(S)=q$ and concentrated profile $(n,0,\dots,0)$,
@@ -51,7 +54,7 @@ The unshifted bound $W_0\ge\Phi_q(n)$ (all profiles) is proved for $q=4$, $q=5$,
 
 ## Scope
 
-The series proves the concentrated depth-four bound, the refutation of Conjecture 4.3, the sharp concentrated depth-five bound, $W_0\ge0$ for $|P\cap L|=2$ at every depth, $W_0(S)\ge\Phi_q(n)$ for every profile at depths five, six, seven and eight (and for every $q\ge6$ at $p_{q-1}=0$, $n\ge q+1$), and the corrected universal concentrated bound $W_0-\rho\ge\mathcal B_q(n)$ at every depth. The strong and ordinary $\Phi_q$ bounds at $q\ge8$, $3\le n<q$ are refuted by explicit Bacher semigroups. The general-profile bounds at depth four, the corrected general-profile bound for $q\ge9$, the improved sparse ranges and the remaining completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ are recorded in the project ledger. Wilf's conjecture in general remains open.
+The series proves the concentrated depth-four bound, the refutation of Conjecture 4.3, the sharp concentrated depth-five bound, $W_0\ge0$ for $|P\cap L|=2$ at every depth, $W_0(S)\ge\Phi_q(n)$ for every profile at depths five, six, seven and eight (and for every $q\ge6$ at $p_{q-1}=0$, $n\ge q+1$), the corrected universal concentrated bound $W_0-\rho\ge\mathcal B_q(n)$ at every depth, and the general-profile band bound $W_0-\rho+nL_p\ge\mathcal B_q(n)$ at every depth with the depth-nine corrected bound for $1\le n\le8$. The strong and ordinary $\Phi_q$ bounds at $q\ge8$, $3\le n<q$ are refuted by explicit Bacher semigroups. The general-profile bounds at depth four, the corrected general-profile bound for $q\ge9$, the improved sparse ranges and the remaining completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ are recorded in the project ledger. Wilf's conjecture in general remains open.
 
 ## Repository layout
 
