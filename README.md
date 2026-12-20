@@ -80,9 +80,7 @@ Run a Lean check with `cd lean && lean --run keylemma_search.lean` (same for `co
 
 ## Contributors
 
-- **Abderrahim Adrabi** ([abderrahim-lectures](https://github.com/abderrahim-lectures)): author; papers, Lean checks, axiom path and website.
-- **Open Math Model (OMM)**, team 1337_M4th: platform for the AI-assisted proof search, formalization and verification.
-- **DeepSeek and Kimi models**: large language models used in the proof-search swarms.
+See [CONTRIBUTORS.md](CONTRIBUTORS.md): Abderrahim Adrabi ([abderrahim-lectures](https://github.com/abderrahim-lectures)), Open Math Model (OMM) team 1337_M4th, and the DeepSeek and Kimi models used in the proof-search swarms.
 
 ## Citing this work
 
