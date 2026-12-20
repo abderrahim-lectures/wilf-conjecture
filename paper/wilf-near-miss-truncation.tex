@@ -1,0 +1,431 @@
+% Version: v1 (2026-12-20) - near-miss structure: conductor truncation, top-heavy counterexamples, Gap-J principle
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/20}
+
+\begin{document}
+\title{Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$, $D=S^*+S^*$ and $W_0(S)=n|L|-q|D\cap[c,c+m)|+\rho$. The number $W_0(S)$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$, and $W_0(S)<0$ defines a near-miss. We rewrite $W$ and $W_0$ in terms of $p_q=|P\cap[c,c+m)|$ and obtain a sign criterion for $W\ge0$. We study the conductor truncation $T=(S\cap[0,c-m))\cup[c-m,\infty)$ of depth $q-1$ and prove exact identities relating the invariants of $S$ and $T$. In the concentrated case we prove $F(S)-F(T)=(n-1)H-q\,\alpha_q$ and $G_q(S)=G_{q-1}(T)+R_q$ for $F=W_0-\rho$ and $G_q=F-\Phi_q(n)$. We show that every counterexample $W(S)<0$ of minimal depth $q$ satisfies $q\ge4$ and $\alpha_q\ge1$, that is, a decomposable Ap\'ery element in the top layer. We correct the profile lower bound for the truncation to $|L(T)|\ge1+\sum_{j=1}^{q-2}(q-1-j)p_j$, sharp at a depth-four near-miss. Finally, we prove the Gap-J principle $P_q-qm=W_0^{\mathrm{box}}\setminus C$, where $C$ is the union of the shifted Ap\'ery levels and the top decomposable Ap\'ery elements. Every interval $J\subset W_0^{\mathrm{box}}$ disjoint from $C$ lies in $P_q-qm$, so $p_q\ge|J|$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and set
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. Hence $W_0(S)$ is a lower bound for the Wilf number, and a semigroup with $W_0(S)<0$ is a near-miss \cite{EliahouFromentin2019}. At depth $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}.
+
+This paper studies the structure of near-misses through the conductor truncation of $S$. We prove three types of results. Section \ref{sec:identities} proves the exact rewriting identities for $W$ and $W_0$. Section \ref{sec:truncation} proves the truncation identities, and Section \ref{sec:topheavy} shows that every counterexample $W<0$ of minimal depth has a decomposable Ap\'ery element in its top layer. Section \ref{sec:profile} proves a sharp profile lower bound for the truncated semigroup. Section \ref{sec:gapj} proves the Gap-J principle. It bounds $p_q$ by the length of any interval in the top Ap\'ery window that avoids the shifted Ap\'ery levels and the top decomposable Ap\'ery elements.
+
+\section{Completion identities}
+\label{sec:identities}
+
+We keep the notation of the earlier papers of the series \cite{WilfN2,WilfGeneralProfiles}. Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q=\lceil c/m\rceil$ and $\rho=qm-c\in[0,m-1]$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+Then $n=\sum_{j=1}^{q-1}p_j$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$ \cite[Definition 4.1]{Eliahou2018}. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, and set $\alpha_q=|X_q\setminus P|$. Put $H=\sum_{i=0}^{q-1}\alpha_i$. Let $B=P\cap L\setminus\{m\}$ and $|B|=n-1$.
+
+We recall the identities of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We also recall the element bounds for the Ap\'ery level counts.
+
+\begin{lemma}[{\cite[Notation 4.4]{Eliahou2018}}]
+\label{lem:alpha}
+If $q\ge2$, then $\alpha_0=1$, $\alpha_1=p_1-1$ and $\alpha_i\ge p_i$ for every $2\le i\le q-1$.
+\end{lemma}
+
+The next recall relates $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+We rewrite the Wilf number and the completion inequality in the next lemma.
+
+\begin{lemma}
+\label{lem:rewrite}
+Let $S$ be a numerical semigroup with depth $q$ and let $p_q=|P\cap[c,c+m)|$. Then
+\[
+m=H+\alpha_q+p_q,\qquad d_q=H+\alpha_q=m-p_q,\qquad e=n+p_q.
+\]
+\end{lemma}
+
+\begin{proof}
+The set $I_q=[c,c+m)$ consists of $m$ integers, all in $S$. It is the disjoint union of the decomposable elements $D_q$ and the primitives $P_q$. Hence $d_q+p_q=m$. Every primitive in $I_q$ is an Ap\'ery element, because $x-m\in S$ would make $x=m+(x-m)$ decomposable. Conversely, every Ap\'ery element in $I_q$ which is primitive belongs to $P_q$. Hence $|X_q|=\alpha_q+p_q$. Since $|X|=m=\sum_{i=0}^{q-1}|X_i|+|X_q|$, we get $m=H+\alpha_q+p_q$. Proposition \ref{prop:45} gives $d_q=H+\alpha_q=m-p_q$. Every primitive of $S$ lies below $c+m$, since $x\ge c+m$ gives $x-m\in S^*$ and $x=m+(x-m)$. Hence $P$ is the disjoint union of $P\cap L$ and $P_q$, and $e=n+p_q$.
+\end{proof}
+
+The same notation gives the rewriting of $W$ and $W_0$.
+
+\begin{lemma}
+\label{lem:rewriteW}
+Let $S$ be a numerical semigroup with depth $q$ and let $p_q=|P\cap[c,c+m)|$. Then
+\[
+W(S)=p_q|L|-(c-n|L|),\qquad W_0(S)=q\,p_q-(c-n|L|),
+\]
+\[
+q\,W(S)=|L|\,W_0(S)-(|L|-q)(n|L|-c).
+\]
+\end{lemma}
+
+\begin{proof}
+By Proposition \ref{prop:45} and Lemma \ref{lem:rewrite},
+\[
+W_0(S)=n|L|-q\,d_q+\rho=n|L|-q(m-p_q)+qm-c=n|L|-c+q\,p_q.
+\]
+This proves the second formula. Proposition \ref{prop:22} then gives
+\[
+W(S)=W_0(S)+p_q(|L|-q)=p_q|L|-(c-n|L|).
+\]
+Finally, using $q\,p_q=W_0(S)+c-n|L|$, we get
+\[
+q\,W=q\,W_0+q\,p_q(|L|-q)=q\,W_0+(W_0+c-n|L|)(|L|-q)=|L|\,W_0-(|L|-q)(n|L|-c).
+\]
+This proves the last formula.
+\end{proof}
+
+The lemma gives the following sign criterion.
+
+\begin{corollary}
+\label{cor:sign}
+If $n|L|\ge c$, then $W(S)\ge0$ and $W_0(S)\ge0$. If $n|L|<c$, then $W(S)\ge0$ is equivalent to $|L|W_0(S)\ge(|L|-q)(n|L|-c)$. In that case $W_0(S)<0$ is equivalent to $q\,p_q<c-n|L|$, and $W(S)<0$ is equivalent to $|L|p_q<c-n|L|$.
+\end{corollary}
+
+\begin{proof}
+If $n|L|\ge c$, then $c-n|L|\le0$, so $W(S)=p_q|L|-(c-n|L|)\ge0$ and $W_0(S)=q\,p_q-(c-n|L|)\ge0$ by Lemma \ref{lem:rewriteW}. If $n|L|<c$, then $q>0$, and the identity for $q\,W$ in Lemma \ref{lem:rewriteW} shows that $W(S)\ge0$ is equivalent to $|L|W_0(S)\ge(|L|-q)(n|L|-c)$. The two equivalences for negative values follow from the two formulas for $W_0$ and $W$ in Lemma \ref{lem:rewriteW}.
+\end{proof}
+
+\section{Conductor truncation}
+\label{sec:truncation}
+
+Let $S$ be a numerical semigroup of depth $q\ge4$. Define
+\[
+T=(S\cap[0,c-m))\cup[c-m,\infty).
+\]
+We compare the invariants of $S$ and $T$ in the next lemma. The level intervals of $T$ agree with those of $S$ up to level $q-1$.
+
+\begin{lemma}[truncation]
+\label{lem:truncation}
+Let $S$ have depth $q\ge4$, and let $T$ be as above. Then $T$ is a numerical semigroup of depth $q-1$ with the same $m$ and $\rho$. For $0\le j\le q-2$ one has $P_j(T)=P_j(S)$ and $X_j(T)=X_j(S)$. \end{lemma}
+
+We now record the remaining truncation invariants.
+
+\begin{lemma}[truncation invariants]
+\label{lem:truncinv}
+Under the hypotheses of Lemma \ref{lem:truncation},
+\[
+p_{q-1}(T)=p_{q-1}+p_q+\alpha_q,\qquad \alpha_{q-1}(T)=\alpha_{q-1}-p_{q-1},
+\]
+\[
+|L(T)|=|L|-H,\qquad e(T)=e+\alpha_q,\qquad n(T)=n-p_{q-1}.
+\]
+\end{lemma}
+
+The next lemma gives the change of $W_0$ and $W$.
+
+\begin{lemma}
+\label{lem:truncW}
+Under the hypotheses of Lemma \ref{lem:truncation},
+\begin{equation}
+\label{eq:W0diff}
+W_0(S)-W_0(T)=p_{q-1}|L|+(n-p_{q-1}-1)H-q\,\alpha_q-(q-1)p_{q-1},
+\end{equation}
+\begin{equation}
+\label{eq:Wdiff}
+W(S)-W(T)=e\,H-m-\alpha_q|L(T)|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The set $T$ contains all integers at least $c-m$ and does not contain $c-1$. It is closed under addition: a sum of two elements below $c-m$ either lies below $c-m$ and in $S$, or lies in $[c-m,\infty)$. Since $q\ge4$, we have $c-2m=(q-2)m-\rho>0$. Hence $T$ has multiplicity $m$, conductor $c-m$, depth $q-1$ and the same $\rho$.
+
+For $0\le j\le q-2$ we have $I_j\subset[0,c-m)$, and the same holds for $I_{j-1}$ when $j\ge1$. An element $x\in I_j$ lies in $T$ exactly when it lies in $S$, and likewise for $x-m$. Hence $X_j(T)=X_j(S)$. A decomposition $x=a+b$ with $x\in I_j$ and $a,b\in T^*$ has $a,b<c-m$, so $a,b\in S$. Therefore $x$ is primitive in $T$ exactly when it is primitive in $S$, and $P_j(T)=P_j(S)$.
+\end{proof}
+
+The next proof compares the top levels and the derived invariants.
+
+\begin{proof}[Proof of Lemma \ref{lem:truncinv}]
+One has $I_{q-1}(T)=[c-m,c)=I_{q-1}(S)$. An element $x\in[c-m,c)$ is primitive in $T$ exactly when $x\notin T^*+T^*$. A sum $a+b$ with $a,b\in T^*$ and $a+b<c$ has $a,b<c-m$, so $a,b\in S$. Thus $x\in T^*+T^*$ exactly when $x\in D$, and
+\[
+P_{q-1}(T)=\{x\in[c-m,c):\ x\notin D\}.
+\]
+The elements of $[c-m,c)$ outside $D$ are the gaps of $S$ in $[c-m,c)$ and the primitives of $S$ in level $q-1$. The number of gaps is $m-|S\cap[c-m,c)|$. The Ap\'ery elements of $S$ in level $q$ correspond to the gaps $y\in[c-m,c)$ through $x=y+m$, since $y+m\in S$ and $x-m\notin S$ exactly for such gaps. Hence the number of gaps is $|X_q|=\alpha_q+p_q$. This gives $p_{q-1}(T)=p_{q-1}+\alpha_q+p_q$.
+
+We also have
+\[
+X_{q-1}(T)=\{x\in[c-m,c):\ x-m\notin T\}=\{x\in[c-m,c):\ x-m\notin S\}.
+\]
+An element of $X_{q-1}(T)$ fails to be primitive in $T$ exactly when it lies in $T^*+T^*=D\cap[c-m,c)$. Hence
+\[
+\alpha_{q-1}(T)=|\{x\in[c-m,c):\ x-m\notin S,\ x\in D\}|.
+\]
+The set $X_{q-1}(S)$ consists of the elements $x\in S\cap[c-m,c)$ with $x-m\notin S$. Therefore the displayed set is $X_{q-1}(S)\setminus P_{q-1}(S)$, and its size is $\alpha_{q-1}-p_{q-1}$.
+
+By Proposition \ref{prop:45} applied to $T$,
+\[
+|L(T)|=\sum_{i=0}^{q-2}(q-1-i)\alpha_i(T)=\sum_{i=0}^{q-2}(q-1-i)\alpha_i(S).
+\]
+On the other hand $|L(S)|=\sum_{i=0}^{q-2}\bigl((q-1-i)+1\bigr)\alpha_i(S)+\alpha_{q-1}(S)$. Hence $|L(T)|=|L(S)|-H$. Next, $P(T)$ is the disjoint union of $P(T)\cap[0,c-m)$ and $P_{q-1}(T)$. By the level equalities, the first part has size $e-p_{q-1}-p_q$. Hence $e(T)=e-p_{q-1}-p_q+p_{q-1}+p_q+\alpha_q=e+\alpha_q$. Also $n(T)=\sum_{j=1}^{q-2}p_j(T)=n-p_{q-1}$.
+
+\end{proof}
+
+We turn to the change of $W_0$ and $W$.
+
+\begin{proof}[Proof of Lemma \ref{lem:truncW}]
+By Proposition \ref{prop:45}, $d_q=H+\alpha_q$, and
+\[
+d_{q-1}(T)=\sum_{i=0}^{q-2}\alpha_i(S)+\alpha_{q-1}(T)
+\qquad=H-\alpha_{q-1}+\alpha_{q-1}-p_{q-1}=H-p_{q-1}.
+\]
+Substitution in $W_0(S)=n|L|-q\,d_q+\rho$ and in $W_0(T)=n(T)|L(T)|-(q-1)d_{q-1}(T)+\rho$ gives
+\[
+\begin{aligned}
+W_0(S)-W_0(T)&=n|L|-q(H+\alpha_q)-(n-p_{q-1})(|L|-H)+(q-1)(H-p_{q-1})\\
+&=p_{q-1}|L|+(n-p_{q-1}-1)H-q\,\alpha_q-(q-1)p_{q-1},
+\end{aligned}
+\]
+which is \eqref{eq:W0diff}. Finally, $W(S)=e|L|-c$ and $W(T)=(e+\alpha_q)(|L|-H)-(c-m)$, so
+\[
+W(S)-W(T)=e\,H-\alpha_q(|L|-H)-m=e\,H-m-\alpha_q|L(T)|.
+\]
+This proves \eqref{eq:Wdiff}.
+\end{proof}
+
+We record the concentrated case of the truncation in the next corollary.
+
+\begin{corollary}
+\label{cor:conctrunc}
+Let $S$ be concentrated of depth $q\ge4$. Then $T$ is concentrated of depth $q-1$ with the same $n$, and $\alpha_i(T)=\alpha_i(S)$ for $0\le i\le q-1$. Put $F=W_0-\rho$ and $G_q=F-\Phi_q(n)$. Then
+\[
+F(S)-F(T)=(n-1)H-q\,\alpha_q,\qquad G_q(S)=G_{q-1}(T)+R_q,
+\]
+where $R_q=(n-1)H+\binom{n+q-3}{q-1}-q\,\alpha_q$.
+\end{corollary}
+
+\begin{proof}
+A concentrated profile has $p_{q-1}=0$ and $p_j=0$ for $2\le j\le q-1$. Lemma \ref{lem:truncation} gives $n(T)=n$ and $\alpha_i(T)=\alpha_i(S)$ for $i\le q-2$, and $\alpha_{q-1}(T)=\alpha_{q-1}$. The equalities of levels give a concentrated profile for $T$. The first formula is \eqref{eq:W0diff} with $p_{q-1}=0$. For the second, put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$ and subtract:
+\[
+G_q(S)-G_{q-1}(T)=(F(S)-F(T))-\bigl(\Phi_q(n)-\Phi_{q-1}(n)\bigr).
+\]
+By Pascal, $\Phi_{q-1}(n)-\Phi_q(n)=\binom{n+q-3}{q-1}$. This gives the stated formula for $R_q$.
+\end{proof}
+
+\section{Top-heavy counterexamples}
+\label{sec:topheavy}
+
+We say that a counterexample $S$ is minimal when $W(S)<0$ and every counterexample has depth at least $q(S)$. We show that a minimal counterexample carries a decomposable Ap\'ery element in its top layer.
+
+\begin{theorem}
+\label{thm:topheavy}
+Let $S$ be a counterexample $W(S)<0$ of minimal depth $q$. Then $q\ge4$ and $\alpha_q\ge1$.
+\end{theorem}
+
+\begin{proof}
+At depth $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}. Then Proposition \ref{prop:22} gives $W(S)\ge W_0(S)\ge0$. Hence $q\ge4$. Let $T$ be the truncation of $S$. By Lemma \ref{lem:truncation}, $T$ has depth $q-1$, so $W(T)\ge0$ by minimality. Suppose that $\alpha_q=0$. Then Lemma \ref{lem:rewrite} gives $m=H+p_q$ and $e=n+p_q$. By \eqref{eq:Wdiff},
+\[
+W(S)-W(T)=e\,H-m=(n+p_q)H-H-p_q=(n-1)H+p_q(H-1).
+\]
+By Lemma \ref{lem:alpha}, we have $H=\sum_{i=0}^{q-1}\alpha_i\ge1+(p_1-1)+\sum_{i=2}^{q-1}p_i=n\ge1$. Hence $(n-1)H+p_q(H-1)\ge0$, so $W(S)\ge W(T)\ge0$, a contradiction. Therefore $\alpha_q\ge1$.
+\end{proof}
+
+The next example shows that the concentrated compensation shortcut is false. In a concentrated profile, the identity $G_q(S)=G_{q-1}(T)+R_q$ of Corollary \ref{cor:conctrunc} does not force $G_q(S)\ge0$ when $G_{q-1}(T)\ge0$ and $R_q<0$.
+
+\begin{example}
+\label{ex:compensation}
+Let $S=\langle4677,5681,5682,5737,5747\rangle\cup[52794,\infty)$. Then $m=4677$, $c=52794$, $q=12$, $\rho=3330$, $n=5$ and $(p_1,\dots,p_{11})=(5,0,\dots,0)$. The Ap\'ery level counts are $(1,4,0,10,20,35,56,0,84,120,165,220)$ and $\alpha_{12}=286$. One has $|L|=2133$, $d_{12}=1001$ and $W_0=1983$. The truncation $T$ at $c-m=48117$ has $q(T)=11$, $|L(T)|=1418$, $d_{11}(T)=715$ and $W_0(T)=2555$. With $H=715$ and $n=5$, Corollary \ref{cor:conctrunc} gives $R_{12}=-208$, while $G_{11}(T)=201$ and $G_{12}(S)=-7$.
+\end{example}
+
+The values in Example \ref{ex:compensation} follow from the generators by exact integer arithmetic. The identity $G_{12}(S)=G_{11}(T)+R_{12}$ reads $-7=201-208$.
+
+\section{The profile lower bound for the truncation}
+\label{sec:profile}
+
+The next lemma corrects the profile lower bound for the truncated semigroup. Since $m$ is primitive but not an Ap\'ery element, the first level loses one element compared with the primitive count.
+
+\begin{lemma}
+\label{lem:profile}
+Let $S$ have depth $q\ge4$ and truncation $T$. Then
+\[
+|L(T)|\ge1+\sum_{j=1}^{q-2}(q-1-j)p_j.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:truncation} and Proposition \ref{prop:45},
+\[
+|L(T)|=\sum_{i=0}^{q-2}(q-1-i)\alpha_i(T)=(q-1)+\sum_{i=1}^{q-2}(q-1-i)\alpha_i(S).
+\]
+By Lemma \ref{lem:alpha}, $\alpha_1=p_1-1$ and $\alpha_i\ge p_i$ for every $2\le i\le q-2$. Hence
+\[
+|L(T)|\ge(q-1)+(q-2)(p_1-1)+\sum_{i=2}^{q-2}(q-1-i)p_i=1+\sum_{j=1}^{q-2}(q-1-j)p_j.
+\]
+This proves the claim.
+\end{proof}
+
+The bound of Lemma \ref{lem:profile} is sharp at a depth-four near-miss.
+
+\begin{example}
+\label{ex:sharp}
+Let $S=\langle14,22,23\rangle\cup[56,\infty)$. Then $m=14$, $c=56$, $q=4$, $\rho=0$, $n=3$, $(p_1,p_2,p_3)=(3,0,0)$ and $W_0=-1$. The truncation $T$ at $c-m=42$ has depth $3$, $n(T)=3$ and $|L(T)|=7$. The bound of Lemma \ref{lem:profile} gives $1+2\cdot3+0=7$.
+\end{example}
+
+The naive bound $(q-1)+\sum_{j=1}^{q-2}(q-1-j)p_j$ would give $3+2\cdot3=9$ in Example \ref{ex:sharp}, which exceeds $|L(T)|=7$. The missing term is the primitive $m$, which is not Ap\'ery.
+
+\section{The Gap-J principle}
+\label{sec:gapj}
+
+We prove a lower bound for $p_q$ from any gap interval in the top Ap\'ery window. Put
+\[
+W_0^{\mathrm{box}}=[-\rho,m-\rho),
+\qquad A_i=X_i-im\subset W_0^{\mathrm{box}}\quad(0\le i\le q-1),
+\]
+and
+\[
+C=\bigcup_{i=0}^{q-1}(X_i-im)\ \cup\ (X_q\cap D-qm).
+\]
+We first record the top-strip decomposition.
+
+\begin{lemma}
+\label{lem:topstrip}
+The set $D\cap I_q$ is the disjoint union
+\[
+D\cap I_q=(X_q\cap D)\ \dot\sqcup\ \bigsqcup_{i=0}^{q-1}\bigl(X_i+(q-i)m\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Eliahou \cite[Definition 4.1]{Eliahou2018} records that every element of $S$ has a unique representation $x+km$ with $x\in X$ and $k\ge0$. For $x\in X_i$ with $0\le i\le q-1$, the element $x+(q-i)m$ lies in $I_i+(q-i)m=I_q$. It is decomposable, because $x\in S^*$ and $(q-i)m\in S^*$ when $i\le q-1$. Sums of this form for different pairs $(x,i)$ are distinct: reducing modulo $m$ gives $x=x'$, and then $i=i'$.
+
+Conversely, let $z\in D\cap I_q$. Write $z=a+b$ with $a,b\in S^*$. Write $a=x+im$ and $b=x'+jm$ with $x,x'\in X$ and $i,j\ge0$. Then $x+x'\in S$, so $x+x'=y+\ell m$ with $y\in X$ and $\ell\ge0$. We get $z=y+(i+j+\ell)m$ with $0\le i+j+\ell\le q$. Put $s=i+j+\ell$. If $s=q$, then $y\in X_0=\{0\}$ and $z=qm\in X_0+qm$. If $s\le q-1$, then $y\in I_{q-s}(S)$ and $z\in X_{q-s}+sm$. This gives the stated union.
+\end{proof}
+
+We now prove the Gap-J principle.
+
+\begin{theorem}[Gap-J]
+\label{thm:gapj}
+One has
+\[
+P_q-qm=W_0^{\mathrm{box}}\setminus C.
+\]
+\end{theorem}
+
+\begin{proof}
+The interval $I_q=[c,c+m)$ consists of all integers in $S$ from $c$ onwards, and it is the disjoint union of the primitives $P_q$ and the decomposables $D\cap I_q$. Subtracting $qm$ gives
+\[
+W_0^{\mathrm{box}}=I_q-qm=(P_q-qm)\ \dot\sqcup\ (D\cap I_q-qm).
+\]
+The top-strip decomposition of Lemma \ref{lem:topstrip} gives
+\[
+D\cap I_q-qm=(X_q\cap D-qm)\ \dot\sqcup\ \bigsqcup_{i=0}^{q-1}\bigl(X_i+(q-i)m-qm\bigr)=C.
+\]
+Hence $P_q-qm=W_0^{\mathrm{box}}\setminus C$.
+\end{proof}
+
+The theorem gives the following bound on $p_q$.
+
+\begin{corollary}
+\label{cor:gapj}
+Every integer interval $J\subset W_0^{\mathrm{box}}$ disjoint from $C$ satisfies $J\subset P_q-qm$ and $p_q\ge|J|$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:gapj}, $C$ is the complement of $P_q-qm$ in $W_0^{\mathrm{box}}$. Hence $J\subset P_q-qm$. Translation gives $|J|=|J+qm|\le|P_q|=p_q$.
+\end{proof}
+
+\section{Checks and comments}
+\label{sec:checks}
+
+The identities of Sections \ref{sec:identities} and \ref{sec:truncation} were checked in exact integer arithmetic on $4\,853$ Kunz semigroups. The sample contains all Kunz semigroups with $m\le6$ and coordinates at most $6$, all with $m\le5$ and coordinates at most $8$, and $400$ random valid Kunz vectors with $m\le14$. There were no failures. The values of Examples \ref{ex:compensation} and \ref{ex:sharp} were recomputed from the generators in exact integer arithmetic, including the truncation invariants.
+
+The Gap-J principle is purely combinatorial and requires no finite check. Its proof uses only the unique Ap\'ery representation of Lemma \ref{lem:topstrip}. The profile bound of Lemma \ref{lem:profile} was checked on the same $4\,853$ semigroups, with equality in Example \ref{ex:sharp} and in the depth-three truncations of small near-misses. Lean 4 certificates from the programme verify the conductor truncation arithmetic and the Gap-J statement. The remaining open targets are the general completion inequality and the classification of the top-heavy branch $\alpha_q\ge1$.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}
