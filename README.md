@@ -5,7 +5,7 @@ Year: 2026.
 
 Website: <https://abderrahim-lectures.github.io/wilf-conjecture/> · Interactive axiom path: <https://abderrahim-lectures.github.io/wilf-conjecture/axiom-path.html>
 
-Supported by the Open Math OS Ultramath (OMM) platform, team 1337_M4th.
+Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
 ## The series
 
@@ -60,8 +60,8 @@ The series proves the concentrated depth-four bound, the refutation of Conjectur
 | `pdf/` | PDFs of the five papers |
 | `archive/` | the earlier combined paper source and PDF |
 | `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
-| `lean-omm/` | Lean 4 + Mathlib files from the Open Math OS Ultramath workspace (61 files: Q4Bands, Q5Bands, Section5, GeneralQ4, Depth5General, NSBridge, Prop45, LocalLYM, HilbertBand, LevelAdditivity, N2Semigroup, KeyLemmaRangeWitness, ...) |
-| `axiom-path.json`, `axiom-path.html` | the path from axioms to results to conjectures (260 nodes; the HTML is a self-contained interactive app: search and facet filters, result cards, graph with four layouts, minimap and neighbour focus, linked results and references, KaTeX statements, Lean links, and a step-through debugger) |
+| `lean-omm/` | 64 Lean 4 + Mathlib files from the Open Math Model workspace (Q4Bands, Q5Bands, Section5, GeneralQ4, Depth5General, NSBridge, Prop45, LocalLYM, HilbertBand, LevelAdditivity, N2Semigroup, KeyLemmaRangeWitness, ...) |
+| `axiom-path.json`, `axiom-path.html` | the path from axioms to results to conjectures (469 nodes, 1,114 dependency links and 327 citation links; the HTML is a self-contained interactive app: search with suggestions and facet filters, result cards with five sort orders, a layered map plus four graph layouts with minimap, semantic zoom and neighbour focus, linked results and references, KaTeX statements, Lean links, and a debugger with grouped steps, breakpoints, run-to-breakpoint and a neighbourhood mini-graph) |
 | `docs/` | GitHub Pages site: landing page, the interactive axiom path and the PDFs |
 | `writing-style.md` | the writing habits of the papers in scope, followed in the abstracts and introductions |
 
@@ -77,6 +77,12 @@ latexmk -pdf -jobname=wilf-general-profiles-v1 -outdir=build wilf-general-profil
 ```
 
 Run a Lean check with `cd lean && lean --run keylemma_search.lean` (same for `completion.lean`, `witness.lean`, `hilbert.lean`, `general.lean`, `q5.lean`).
+
+## Contributors
+
+- **Abderrahim Adrabi** ([abderrahim-lectures](https://github.com/abderrahim-lectures)): author; papers, Lean checks, axiom path and website.
+- **Open Math Model (OMM)**, team 1337_M4th: platform for the AI-assisted proof search, formalization and verification.
+- **DeepSeek and Kimi models**: large language models used in the proof-search swarms.
 
 ## Citing this work
 
