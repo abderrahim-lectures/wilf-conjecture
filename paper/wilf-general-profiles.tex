@@ -1,0 +1,904 @@
+% Version: v1 (2026-12-20) - general-profile bounds at depths five, six and seven
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={General-profile bounds at depths five, six and seven},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/20}
+
+\begin{document}
+\title{General-profile bounds at depths five, six and seven}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ counts the decomposable elements in the top interval $[c,c+m)$. By a result of Eliahou and Fromentin, $W_0(S)$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$. For every depth $q\ge4$ put $\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}$. We prove that every numerical semigroup of depth five, six or seven satisfies $W_0(S)\ge\Phi_q(n)$, with no restriction on the profile. The proof reduces a profile to the case with no primitive element in the last interval. At depth five this leaves two cases, according to whether the first level has one primitive element or more, and both cases are proved. At depths six and seven we prove a Boolean truncation defect for large $n$. We also prove $W_0(S)\ge\Phi_q(n)$ at depths six and seven for the small values $n\le7$. We prove the Boolean truncation defect for every depth $q\ge4$. For every depth $q\ge6$ the same truncation reduction and the defect bound give the bound when $n\ge q+1$ and no primitive lies in the last interval. We also show that the stronger form $W_0(S)-\rho(S)\ge\Phi_q(n)$ fails for non-concentrated profiles at depth five and at the points of depths eight, twelve and twenty with $n=3,5,3$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$ unless another meaning is stated. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Let $q=\lceil c/m\rceil$ and $\rho=qm-c$, so that $0\le\rho\le m-1$ and $c=qm-\rho$. Write $S^*=S\setminus\{0\}$ and $D=S^*+S^*$ for the set of sums of two nonzero elements of $S$. Following \cite[Notation 1.1]{EliahouFromentin2019}, set $D_q=D\cap[c,c+m)$ and
+\[
+W_0(S)=|P\cap L|\,|L|-q\,|D_q|+\rho.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. Hence $W(S)\ge W_0(S)$, and $W_0(S)\ge0$ implies the conjecture of Wilf. At depth $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}. At depth four Eliahou and Fromentin pose the following conjecture \cite[Conjecture 4.2]{EliahouFromentin2019}.
+
+\begin{conjecture}[{\cite[Conjecture 4.2]{EliahouFromentin2019}}]
+\label{conj:42}
+Let $S$ be a numerical semigroup with $q=4$ and $|P\cap L|=n$. Then $W_0(S)\ge-\binom n3$.
+\end{conjecture}
+
+For every depth $q\ge4$ the candidate bound is
+\[
+\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}=n^2-\binom{n+q-2}{q-1}.
+\]
+The two expressions agree by the hockey-stick identity, as Lemma \ref{lem:phi} shows. At depth four the bound is $\Phi_4(n)=-\binom n3$, which is Conjecture \ref{conj:42}. At depth five the concentrated form $W_0(S)-\rho(S)\ge\Phi_5(n)$ was proved in \cite{WilfDepth5}, and the profile $p_4>0$ reduces to $p_4=0$ there. For $n=2$ at every depth the stronger bound $W_0(S)\ge0$ was proved in \cite{WilfN2}. Svoray proves $W(S)\ge0$ when at most four primitive elements lie below the conductor \cite{Svoray2026}.
+
+We prove the bound for every profile at the three next depths. Section \ref{sec:notation} collects the general identities, the band Hilbert functions and the two reductions: conductor truncation and top-layer transfer. Section \ref{sec:depth5} proves $W_0(S)\ge\Phi_5(n)$ for every depth-five profile, and shows that the stronger form fails for non-concentrated profiles at that depth. Section \ref{sec:depth6} proves the depth-six bound and Section \ref{sec:depth7} the depth-seven bound. Section \ref{sec:general} proves the Boolean truncation defect for every depth. It derives a large-$n$ bound for every $q\ge6$ and records the failures of the stronger form at depths eight, twelve and twenty. Section \ref{sec:checks} lists the exact checks.
+
+\section{Notation and general identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, and let $q=\lceil c/m\rceil$, $\rho=qm-c$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap S_j,\qquad p_j=|P_j|.
+\]
+Then the profile of $S$ is $(p_1,\dots,p_{q-1})$ \cite[Notation 3.7]{Eliahou2018}. Let $X=\Ap(S,m)=\{x\in S:x-m\notin S\}$ be the Ap\'ery set of $S$ with respect to $m$. Set $X_j=X\cap I_j$ for $j\le q-1$ and $\alpha_j=|X_j|$. Set $\alpha_q=|X_q\setminus P|$, $D=S^*+S^*$ and $D_q=D\cap I_q$. Then $d_q=|D_q|$ and $W_0(S)=n|L|-q\,d_q+\rho$. The following facts are due to Eliahou.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+For a numerical semigroup $S$, the Ap\'ery set is disjoint from $D$, and
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We relate $W_0$ and $W$ in the next proposition.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+The proposition gives the following bound.
+
+\begin{remark}
+\label{rem:w0lower}
+Since $p_q\ge0$ and $|L|\ge q$, Proposition \ref{prop:22} gives $W_0(S)\le W(S)$. Hence $W_0(S)$ is a lower bound for the Wilf number $W(S)$.
+\end{remark}
+
+We also recall the condensed Macaulay theorem.
+
+\begin{theorem}[{\cite[Theorem 5.10]{Eliahou2018}}]
+\label{thm:macaulay}
+Let $R$ be a standard graded algebra over a field, and let $h_r$ be its Hilbert function. Then $r\,h_r\le(h_1+r-1)h_{r-1}$ for every $r\ge2$.
+\end{theorem}
+
+For $r\ge2$ and $1\le j\le q$ let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$. For $j=q$ we take $X_q\setminus P$ in place of $X_j$. Here $A=P\cap L$. Put $B_r=\binom{n+r-2}{r}$. We write $W_0$ in these numbers in the next lemma.
+
+\begin{lemma}
+\label{lem:expansion}
+Assume $q\ge4$. Put $b_j=\sum_{r\ge2}\beta_{j,r}$, $L_p=\sum_{j=1}^{q-1}(j-1)p_j$, $D=\sum_{j=2}^q b_j$ and $J=\sum_{j=2}^q j\,b_j$. Then
+\[
+W_0(S)-\rho=\sum_{i=0}^{q-1}\bigl(n(q-i)-q\bigr)\alpha_i-q\,\alpha_q
+=n(n-1)(q-1)-nL_p+(n-1)qD-nJ.
+\]
+\end{lemma}
+
+\begin{proof}
+The first equality is the substitution of Proposition \ref{prop:45} in $W_0=n|L|-q\,d_q+\rho$. A sum involving $m$ is never Ap\'ery, because $x-m\in S$ for every $x\in S$. Hence every decomposable Ap\'ery element is a sum of elements of $B=A\setminus\{m\}$, and it has a unique minimal length $r\ge2$. Therefore $\alpha_1=p_1-1$, $\alpha_j=p_j+b_j$ for $2\le j\le q-1$, and $\alpha_q=b_q$. Substitution gives the middle expression. Collecting the terms $b_j$ gives the last one, since $(n-1)qD-nJ=\sum_{j=2}^q(n(q-j)-q)b_j$.
+\end{proof}
+
+We obtain the closed form of $\Phi_q$ in the next lemma.
+
+\begin{lemma}
+\label{lem:phi}
+For $q\ge4$ and $n\ge1$,
+\[
+\Phi_q(n):=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}=n^2-\binom{n+q-2}{q-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+We argue by induction on $q$. For $q=4$ both sides equal $-\binom n3$. Let $F_q=-\Phi_q$ in the first form. Pascal and the hockey-stick identity give
+\[
+F_{q+1}(n)-F_q(n)=\binom{n+q-2}{q}.
+\]
+This is the difference of the closed form $n^2-\binom{n+q-2}{q-1}$ at $q+1$ and $q$. The claim follows.
+\end{proof}
+
+We define the band quotients that control the numbers $\beta_{j,r}$. Let $A=P\cap L$, $\widetilde A=\{0\}\cup A$ and $R=K[t^b u:b\in\widetilde A]$ with $\deg(t^bu)=1$. For $w\ge1$ put
+\[
+J_{\mathrm{Ap}}=(t^\nu u^r:\nu\in r\widetilde A,\ \nu-m\in S),\quad
+J_{\mathrm{hi}}^{(w)}=(t^\nu u^r:r\ge1,\ \nu\in rA,\ \nu\ge(r+w)m-\rho),
+\]
+and $I^{(w)}=J_{\mathrm{Ap}}+J_{\mathrm{hi}}^{(w)}+(U)$, where $U=t^0u$. We note that the quotient $R/I^{(w)}$ is generated in degree one.
+
+\begin{lemma}
+\label{lem:bands}
+The Hilbert function of $R/I^{(w)}$ is given by $h_0^{(w)}=1$, $h_1^{(w)}=\sum_{j=1}^{\min(w,q-1)}p_j-1$, and
+\[
+h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}\qquad(r\ge2).
+\]
+\end{lemma}
+
+\begin{proof}
+The definitions of $J_{\mathrm{Ap}}$, $J_{\mathrm{hi}}^{(w)}$ and $(U)$ give three conditions for survival. A degree-$r$ monomial $t^\nu u^r$ survives $I^{(w)}$ exactly when all three hold: $\nu\in rA$ has no representation with fewer than $r$ nonzero summands; $\nu-m\notin S$; and $\nu<(r+w)m-\rho$. These conditions say that $\nu$ is an Ap\'ery element of exact length $r$ in a level $j$ with $r\le j\le\min(q,r+w-1)$. Counting these elements gives the formula for $h_r^{(w)}$. For $r=1$ the same count gives $h_1^{(w)}=\sum_{j=1}^{\min(w,q-1)}p_j-1$, since $t^m u$ is killed by $J_{\mathrm{Ap}}$ and the elements of $A$ in levels up to $w$ survive.
+\end{proof}
+
+We next record the condensed Macaulay bound for the bands.
+
+\begin{lemma}
+\label{lem:bandmac}
+For every $w\ge1$ one has $h_1^{(w)}\le n-1$. For $r\ge2$ one has $r\,h_r^{(w)}\le(h_1^{(w)}+r-1)h_{r-1}^{(w)}$.
+\end{lemma}
+
+\begin{proof}
+The first claim follows from Lemma \ref{lem:bands}, since $\sum_{j=1}^{q-1}p_j=n$. The quotient $R/I^{(w)}$ is generated in degree one, so Theorem \ref{thm:macaulay} gives the second claim.
+\end{proof}
+
+We normalize the bands and record two sums.
+
+\begin{lemma}
+\label{lem:lambda}
+Put $W_r=q+1-r$ and $\lambda_{r,w}=h_r^{(w)}/B_r$ for $2\le r\le q$ and $0\le w\le W_r$, with $\lambda_{r,0}=0$. Then
+\[
+0\le\lambda_{r,w}\le1,\qquad \lambda_{r,w}\le\lambda_{r,w+1},\qquad
+\lambda_{r,w}\le\lambda_{r-1,w}\ \ (r\ge3),
+\]
+and, with $C=\sum_{i=0}^{q-1}\alpha_i$,
+\[
+\alpha_q=\sum_{r=2}^q B_r\bigl(\lambda_{r,W_r}-\lambda_{r,W_r-1}\bigr),\qquad
+C=n+\sum_{r=2}^{q-1}B_r\lambda_{r,W_r-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+The sum $T_r=\sum_{j=r}^q\beta_{j,r}=h_r^{(W_r)}$ counts exact $r$-fold sums, so $T_r\le B_r$ and $0\le\lambda_{r,w}\le1$. The inequalities in $w$ hold because the sum defining $h_r^{(w)}$ grows with $w$. The inequality in $r$ follows from $rB_r=(n+r-2)B_{r-1}$ and Lemma \ref{lem:bandmac}. Finally, $h_r^{(W_r)}-h_r^{(W_r-1)}=\beta_{q,r}$, so the first sum is $\sum_{r=2}^q\beta_{q,r}=\alpha_q$. The second sum is $\sum_{r=2}^{q-1}(T_r-\beta_{q,r})=\sum_{j=2}^{q-1}b_j$, and $C=1+(p_1-1)+\sum_{j=2}^{q-1}p_j+\sum_{j=2}^{q-1}b_j=n+\sum_{j=2}^{q-1}b_j$.
+\end{proof}
+
+We also use the two sumset caps
+\begin{equation}
+\label{eq:caps}
+\beta_{2,2}+\beta_{3,2}+\beta_{4,2}+\beta_{5,2}\le\binom n2,\qquad
+\beta_{3,3}+\beta_{4,3}+\beta_{5,3}\le\binom{n+1}3.
+\end{equation}
+They hold because the left sides count distinct exact $r$-fold sums of elements of $B$, whose number is at most the number of multisets of size $r$ from $B$.
+
+We use two reductions at every depth. We first remove the last layer when it is empty.
+
+\begin{lemma}[conductor truncation]
+\label{lem:truncate}
+Let $q\ge4$, and suppose that $p_{q-1}=0$. Put $T=(S\cap[0,c-m))\cup[c-m,\infty)$. Then $T$ is a numerical semigroup of multiplicity $m$, conductor $c-m$, depth $q-1$, the same $\rho$ and $n$, profile $(p_1,\dots,p_{q-2})$, and $\alpha_i(T)=\alpha_i(S)$ for $0\le i\le q-1$.
+\end{lemma}
+
+\begin{proof}
+Since $c-1\notin S$, we have $c-1\notin T$, and $T$ contains all integers at least $c-m$. Hence $T$ has conductor $c-m$, depth $q-1$ and the same $\rho$. The profile is unchanged below $c-m$: a decomposition in $T$ below $c-m$ would already be one in $S$. For $i\le q-2$ the Ap\'ery levels coincide because both $x$ and $x-m$ lie below $c-m$, where $T$ agrees with $S$. At the top level $I_{q-1}(S)=I_{q-1}(T)$, the semigroup $T$ fills the whole interval. Hence $X_{q-1}(T)$ consists of the elements $x\in I_{q-1}(S)$ with $x-m\notin S$. The new elements are exactly the top primitives of $T$. Therefore $|X_{q-1}(T)\setminus P(T)|=|X_{q-1}(S)|$, and $\alpha_{q-1}$ is unchanged.
+\end{proof}
+
+We define the gap of $S$ by $G_q(S)=W_0(S)-\Phi_q(n)$. We relate the gaps of $S$ and $T$ in the next lemma.
+
+\begin{lemma}
+\label{lem:gaprec}
+Under the hypotheses of Lemma \ref{lem:truncate}, put $C=\sum_{i=0}^{q-1}\alpha_i(S)$. Then
+\[
+W_0(S)-W_0(T)=(n-1)C-q\,\alpha_q(S),\qquad G_q(S)=G_{q-1}(T)+R_q,
+\]
+where $R_q=(n-1)C-q\,\alpha_q(S)+\binom{n+q-3}{q-1}$.
+\end{lemma}
+
+\begin{proof}
+By Proposition \ref{prop:45}, $|L(S)|-|L(T)|=\sum_{i=0}^{q-1}\alpha_i(S)=C$, and $d_q(S)=C+\alpha_q(S)$ while $d_{q-1}(T)=C$. Substitution in $W_0$ gives the first identity. The second follows from $\Phi_q(n)=\Phi_{q-1}(n)-\binom{n+q-3}{q-1}$ and Lemma \ref{lem:phi}.
+\end{proof}
+
+We next remove the last layer when it is not empty, and this reduction is valid at every depth.
+
+\begin{lemma}[top-layer transfer]
+\label{lem:toplayer}
+Let $q\ge4$, let $S$ have profile $(p_1,\dots,p_{q-1})$, put $n=\sum_{j<q}p_j$, $s=p_{q-1}$ and $k=n-s$. Assume that $s>0$ and let $U=\langle P_1\cup\cdots\cup P_{q-2}\rangle\cup[c,\infty)$. Then $U$ has the same $m,c,q,\rho$, its profile is $(p_1,\dots,p_{q-2},0)$, and
+\[
+W_0(S)-W_0(U)+\Phi_q(k)-\Phi_q(n)\ge\frac{s(3s+1)}2\ge2.
+\]
+\end{lemma}
+
+\begin{proof}
+First, $U\subseteq S$ contains $[c,\infty)$ and does not contain $c-1$, so $U$ has the same $m,c,q,\rho$. Every lower primitive stays primitive in $U$. No other element of $L(U)$ is primitive: a decomposition in $S$ would use a deleted top-layer generator and would reach at least $c$. This gives the stated profile. Put $\ell=|L(S)|$, $\ell_U=|L(U)|$ and $\delta=d_q(S)-d_q(U)$. No sum involving an element of $P_{q-1}$ and a positive element lies below $c$, so $L(S)=L(U)\sqcup P_{q-1}$ and $\ell=\ell_U+s$. Substitution in $W_0$ gives
+\[
+\Delta:=W_0(S)-W_0(U)=s(\ell+k)-q\delta.
+\]
+A new decomposable element of $I_q$ uses one summand in $P_{q-1}$ and one in $P_1\cup P_2$. Sums of the first type are at most $sp_1$, and sums of the second type lie in an interval of length $\rho$. Hence $0\le\delta\le s(p_1+p_2)$. The chains $a,a+m,\dots,a+(q-j-1)m$ for $a\in P_j$ are disjoint and give $\ell\ge1+\sum_{j=1}^{q-1}(q-j)p_j$. With $b=p_2$ and $k\ge p_1+b$ this yields $\Delta\ge s(1+s-b)$. On the other hand, Lemma \ref{lem:phi} gives
+\[
+\Phi_q(k)-\Phi_q(n)\ge\binom n3-\binom k3=\sum_{i=0}^{s-1}\binom{k+i}2\ge sk+\frac{s(s-1)}2-s.
+\]
+Using $b\le k-1$, we find $\Delta+\Phi_q(k)-\Phi_q(n)\ge s(3s+1)/2\ge2$.
+\end{proof}
+
+We use two consequences of Lemma \ref{lem:toplayer} below. If $W_0(U)\ge\Phi_q(k)$, then $W_0(S)\ge\Phi_q(n)$ by Lemma \ref{lem:toplayer}. If $W_0(U)-\rho\ge\Phi_q(k)$, then $W_0(S)-\rho\ge\Phi_q(n)$ by Lemma \ref{lem:toplayer} as well.
+
+\section{The bound at depth five}
+\label{sec:depth5}
+
+We now prove the depth-five bound for every profile. Let $S$ have $q=5$ and $n=|P\cap L|$. We first use the reductions of Section \ref{sec:notation}. If $p_4>0$, then Corollary 3.11 of \cite{WilfDepth5} reduces the bound to the profile $(p_1,p_2,p_3,0)$. If $p_4=0$ and $p_2=p_3=0$, the profile is concentrated, and Theorem 3.4 of \cite{WilfDepth5} gives $W_0(S)-\rho(S)\ge\Phi_5(n)$. For $n=1$ one has $P\cap L=\{m\}$, $|L|=5$ and $d_5=1$, so $W_0=\rho\ge0=\Phi_5(1)$. For $n=2$, Theorem 1.2 of \cite{WilfN2} gives $W_0(S)\ge0\ge\Phi_5(2)=-1$. We assume from now on that $q=5$, $p_4=0$, $p_2+p_3>0$ and $n\ge3$.
+
+Let $A=P\cap L$, $B=A\setminus\{m\}$ and $|B|=n-1$. For $2\le r\le j\le5$ let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$; for $j=5$ we take $X_5\setminus P$. Since a sum involving $m$ is never Ap\'ery, all decomposable Ap\'ery elements come from sums of elements of $B$. Lemma \ref{lem:expansion} with $q=5$ gives
+\begin{equation}
+\label{eq:d5id}
+W_0(S)-\rho=5(n-1)+(4n-5)\alpha_1+(3n-5)\alpha_2+(2n-5)\alpha_3+(n-5)\alpha_4-5\alpha_5.
+\end{equation}
+We split the proof according to the value of $p_1$.
+
+\subsection{The case $p_1=1$}
+
+We treat the case $p_1=1$ first.
+
+\begin{lemma}
+\label{lem:d5p1eq}
+Let $S$ have $q=5$, $p_4=0$, $p_1=1$ and $p_2+p_3>0$, and put $a=p_2$ and $z=p_3$, so that $a+z=n-1$. Put $b=\beta_{3,2}$, $u=\beta_{4,2}$, $v=\beta_{5,2}$, $d=\beta_{4,3}$, $e=\beta_{5,3}$ and $g=\beta_{5,4}$. Then
+\[
+\alpha_2=a,\qquad \alpha_3=z+b,\qquad \alpha_4=u+d,\qquad \alpha_5=v+e+g,
+\]
+and $W_0(S)-\Phi_5(n)=H_0-nz+(2n-5)b+(n-5)(u+d)-5(v+e+g)+\rho$, where $H_0=\binom n4+\frac{n(n-1)(n+5)}2$.
+\end{lemma}
+
+\begin{proof}
+Here $B=P_2\cup P_3\subseteq I_2\cup I_3$. Every element of $B$ is at least $2m-\rho$. Hence $2B\ge4m-2\rho>3m-\rho$, so no two-fold sum lands in $I_2$. Likewise $3B\ge6m-3\rho>4m-\rho$ excludes $I_3$, $4B\ge8m-4\rho>5m-\rho$ excludes $I_4$, and $5B\ge10m-5\rho>6m-\rho=c+m$ excludes the top band. This gives the four values of $\alpha$. We substitute them in \eqref{eq:d5id} and in $\Phi_5(n)=-\binom n4-\frac{n(n-1)^2}{2}$ and use $a=n-1-z$. The coefficient of $z$ is then $-n$, and the remaining terms give the stated identity.
+\end{proof}
+
+We also record the slacks that enter the proof. Put
+\[
+T_2=\binom n2-b-u-v,\qquad C_3=\binom{a+2}3+z\binom{a+1}2,\qquad T_3=C_3-d-e,
+\]
+and $Q=\binom{n+1}3-C_3=a\binom{z+1}2+\binom{z+2}3$. Then $T_2,T_3\ge0$ and $6Q=z(z+1)(2a+n+1)$. The triple types below $c+m$ are only $3P_2$ and $2P_2+P_3$, so $d+e\le C_3$. Lemma \ref{lem:bands} at $q=5$ gives
+\begin{equation}
+\label{eq:d5band}
+3d\le(a+2)b,\qquad 4g\le(a+3)d,\qquad 3(d+e)\le(n+1)(b+u),\qquad e\le2\rho.
+\end{equation}
+We get the first two inequalities from the band $w=2$, whose $h_1$ is $a$, and the third from $w=3$ with $h_1=n-1$. For the last one, if $2\rho\le m$, then $2P_2+P_3$ is at least $2(2m-\rho)+(3m-\rho)=7m-3\rho\ge6m-\rho=c+m$. Hence only $3P_2$ contributes. Then its sums in $I_5$ lie in $[6m-3\rho,6m-\rho)$, an interval of length $2\rho$. For $2\rho>m$ we have $e\le|I_5|=m<2\rho$.
+
+\begin{lemma}[depth five, $p_1=1$]
+\label{lem:d5p1}
+Let $S$ have $q=5$, $p_4=0$, $p_1=1$ and $p_2+p_3>0$. Then $W_0(S)\ge\Phi_5(n)$.
+\end{lemma}
+
+\begin{proof}
+We keep the notation of Lemma \ref{lem:d5p1eq} and put $G=W_0(S)-\Phi_5(n)$.
+
+\emph{Low case $3\rho\le2m$.} Then $4P_2\ge8m-4\rho\ge6m-\rho=c+m$, so $g=0$. Put
+\[
+\lambda_0=\frac{3(n+3)}{2(n+1)},\qquad R_0=\binom n4+\frac{n(n-1)(n-3)}4.
+\]
+A direct expansion gives
+\begin{equation}
+\label{eq:d5low}
+\begin{aligned}
+G={}&R_0-nz+\lambda_0 Q+nb+\bigl(n-\tfrac12\bigr)d+5T_2+\lambda_0 T_3\\
+ &+\frac{n}{n+1}\bigl((n+1)(b+u)-3(d+e)\bigr)+\tfrac12(2\rho-e).
+\end{aligned}
+\end{equation}
+We claim that $\lambda_0 Q\ge nz$. For $z=0$ this is clear. For $z\ge1$ put $f(a)=(n-a)(n+1+2a)$ with $a=n-1-z$. The claim is $\lambda_0 f(a)\ge6n$. The function $f$ is concave on $0\le a\le n-2$, so its minimum is at an end point. At $a=0$ we get $\lambda_0 f(a)=\frac{3n(n+3)}2\ge6n$. At $a=n-2$ we get $3(n+3)(n-1)-2n(n+1)=n^2+4n-9>0$ for $n\ge3$. Every term on the right of \eqref{eq:d5low} is nonnegative by \eqref{eq:d5band} and $T_2,T_3\ge0$. The term $-nz+\lambda_0Q$ is also nonnegative, so $G\ge R_0\ge0$.
+
+\emph{High case $3\rho>2m$.} Let $p_5=|P\cap I_5|$. Counting Ap\'ery elements gives $m=n+b+u+v+d+e+g+p_5$. The values counted by $g$ are distinct integers in $4P_2\cap I_5\subseteq[8m-4\rho,6m-\rho)$, an interval of length $3\rho-2m$. Hence $3\rho-2m-g\ge0$. Put
+\[
+\lambda_1=\frac{4n+13}{3(n+1)},\qquad R_1=\binom n4+\frac{5n^3-12n^2+19n}{18}.
+\]
+A direct expansion gives
+\begin{equation}
+\label{eq:d5high}
+\begin{aligned}
+G={}&R_1-nz+\lambda_1 Q+\frac{n-2}{3}b+\frac23 p_5+\frac{13}{3}T_2+\lambda_1 T_3\\
+ &+\frac13(3\rho-2m-g)+\frac23\bigl((a+2)b-3d\bigr)+\bigl((a+3)d-4g\bigr)\\
+ &+\frac{n}{n+1}\bigl((n+1)(b+u)-3(d+e)\bigr).
+\end{aligned}
+\end{equation}
+Again $\lambda_1Q\ge nz$. With $f$ as above, at $a=0$ we get $\lambda_1f(a)=\frac{n(4n+13)}3\ge6n$, and at $a=n-2$ we get $(4n+13)(n-1)-3n(n+1)=n^2+6n-13>0$ for $n\ge3$. Every term on the right of \eqref{eq:d5high} is nonnegative, so $G\ge R_1>0$. This proves the lemma.
+\end{proof}
+
+\subsection{The case $p_1\ge2$}
+
+We now assume that $k=p_1\ge2$ and put $s=p_2$, $t=p_3$ and $Q_0=k+s=n-t$. The ten decomposable strata are
+\[
+\begin{gathered}
+a=\beta_{2,2},\ b=\beta_{3,2},\ x=\beta_{4,2},\ y=\beta_{5,2},\ c=\beta_{3,3},\\
+d=\beta_{4,3},\quad e=\beta_{5,3},\quad f=\beta_{4,4},\quad g=\beta_{5,4},\quad h=\beta_{5,5}.
+\end{gathered}
+\]
+Hence $\alpha_1=k-1$, $\alpha_2=s+a$, $\alpha_3=t+b+c$, $\alpha_4=x+d+f$ and $\alpha_5=y+e+g+h$. Put
+\[
+K_n=\binom n4+\frac{n(n-1)(n+7)}2,
+\]
+\[
+\mathrm{Obj}=(3n-5)a+(2n-5)(b+c)+(n-5)(x+d+f)-5(y+e+g+h),
+\]
+and define the slacks
+\[
+\begin{gathered}
+T_{14}=(k+2)c-4f,\quad T_{15}=(k+3)f-5h,\quad T_{23}=(Q_0+1)(a+b)-3(c+d),\\
+T_{24}=(Q_0+2)(c+d)-4(f+g),\quad T_{33}=(n+1)(a+b+x)-3(c+d+e),\\
+T_2=\binom n2-a-b-x-y,\qquad T_3=\binom{n+1}3-c-d-e.
+\end{gathered}
+\]
+The band inequalities of Lemma \ref{lem:bands} give $T_{14},T_{15},T_{23},T_{24},T_{33}\ge0$. Indeed, the band $w=1$ has $h_1=k-1$, and gives $4f\le(k+2)c$ and $5h\le(k+3)f$. The band $w=2$ has $h_1=Q_0-1$, and gives $3(c+d)\le(Q_0+1)(a+b)$ and $4(f+g)\le(Q_0+2)(c+d)$. The band $w=3$ has $h_1=n-1$, and gives $3(c+d+e)\le(n+1)(a+b+x)$. The sumset caps \eqref{eq:caps} give $T_2,T_3\ge0$. Let $Q=a+b+x+y+c+d+e+f+g+h$ and $p_5=|P\cap I_5|$. Then $m=n+Q+p_5$.
+
+\begin{lemma}
+\label{lem:d5p1ge2eq}
+Let $S$ have $q=5$, $p_4=0$ and $p_1\ge2$. With the notation above,
+\[
+W_0(S)-\Phi_5(n)=K_n-n(s+2t)+\rho+\mathrm{Obj}.
+\]
+\end{lemma}
+
+\begin{proof}
+We substitute $\alpha_1=k-1$, $\alpha_2=s+a$, $\alpha_3=t+b+c$, $\alpha_4=x+d+f$ and $\alpha_5=y+e+g+h$ in \eqref{eq:d5id}. Using $n=k+s+t$ and \eqref{eq:caps}, the terms collect into the stated expression.
+\end{proof}
+
+We next treat the high regime $2\rho>m$.
+
+\begin{lemma}[high regime]
+\label{lem:d5highreg}
+Let $S$ have $q=5$, $p_4=0$, $p_1\ge2$ and $2\rho>m$. Then $W_0(S)\ge\Phi_5(n)$.
+\end{lemma}
+
+\begin{proof}
+Put $H=n+Q+2\bigl(W_0(S)-\rho-\Phi_5(n)\bigr)$. Since $2\rho>m=n+Q+p_5\ge n+Q$, we have $2(W_0(S)-\Phi_5(n))>H$, so it is enough to prove $H>0$. Define
+\[
+\begin{gathered}
+\mu_{H0}=\frac{2n(n+4)}{(n+1)(Q_0+2)},\quad \mu_H=\min\Bigl(\frac94,\mu_{H0}\Bigr),\\
+\tau_H=9-4\mu_H,\quad A=\max\Bigl(0,\frac{18-n}{20}\Bigr),\quad B=\frac95,\\
+C_{4H}=\binom{Q_0+2}4,\quad \Delta_H=\frac{2n(n+4)-\mu_H(n+1)(Q_0+2)}{n+1}.
+\end{gathered}
+\]
+Since $Q_0\le n$, one has $\mu_{H0}\ge2$. Hence $2\le\mu_H\le9/4$, $0\le\tau_H\le1$ and $\Delta_H\ge0$. Every fourfold sum involving $P_3$ is at least $3(m+1)+(3m-\rho)>6m-\rho=c+m$. Hence all fourfold Ap\'ery elements come from $X_1\cup P_2$, which has $Q_0-1$ elements, and $C_{4H}-f-g\ge0$. A direct expansion gives
+\begin{equation}
+\label{eq:d5H}
+\begin{aligned}
+H={}&M_H+A\,T_{14}+B\,T_{15}+\frac{2n}{n+1}(T_{23}+T_{33})+\mu_H T_{24}\\
+ &+9T_2+\frac{3(n+3)}{n+1}T_3+\tau_H(C_{4H}-f-g)+R_H,
+\end{aligned}
+\end{equation}
+where
+\[
+\begin{aligned}
+R_H={}&\frac{2n(2n-Q_0+1)}{n+1}a+\frac{2n(n-Q_0)}{n+1}b+(2n-A(k+2))c+\Delta_H(c+d)\\
+ &+(2n+4A-B(k+3))f+(5B-9)h,
+\end{aligned}
+\]
+and
+\[
+M_H=2K_n+n-2n(s+2t)-9\binom n2-\frac{3(n+3)}{n+1}\binom{n+1}3-\tau_H C_{4H}.
+\]
+All terms on the right of \eqref{eq:d5H} are nonnegative. Indeed, $2n-Q_0+1\ge n+1>0$ and $n-Q_0=t\ge0$. For $2n-A(k+2)\ge0$, note that for $n\le18$ it is at least $(20n-(18-n)(n+1))/20=(n+6)(n-3)/20\ge0$, since $k\le n-1$, and for $n\ge18$ one has $A=0$. Also $\Delta_H\ge0$. For $2n+4A-B(k+3)\ge0$, it is enough to check $(9/5)(k+3)\le2n+4A$ for $k\le n-1$. For $n\le18$ this is $9(k+3)\le9n+18$, and for $n\ge18$ it is $9(n+2)\le10n$. Finally $5B-9=0$.
+
+It remains to check $M_H\ge0$. Put
+\[
+T_H=2K_n+n-9\binom n2-\frac{3(n+3)}{n+1}\binom{n+1}3=\frac{n(n^3+17n-6)}{12}.
+\]
+Then $M_H=T_H-2n(s+2t)-\tau_H C_{4H}$. Since $k\ge2$, one has $s+2t\le2n-4$. Also $\tau_H\le1$ and $C_{4H}\le\binom{n+2}4$. Hence
+\begin{equation}
+\label{eq:d5MH}
+M_H\ge\frac{n(n-7)(n^2+5n-26)}{24}>0\qquad(n\ge8).
+\end{equation}
+For $3\le n\le7$, exact rational evaluation over all profiles gives the minima $M_H=6,10,25,60,126$ for $n=3,4,5,6,7$. Thus $H>0$, and the bound holds in the high regime.
+\end{proof}
+
+We turn to the low regime $2\rho\le m$.
+
+\begin{lemma}[fourfold cap]
+\label{lem:d5fourfold}
+Let $S$ have $q=5$, $p_4=0$, $p_1\ge2$ and $2\rho\le m$. Put $C_4=\binom{k+2}4+s\binom{k+1}3$ and $z=\max(0,\rho-2)$. Then $f+g\le C_4+z$.
+\end{lemma}
+
+\begin{proof}
+A fourfold sum involving $P_3$ is larger than $c+m$: the smallest such type is $3X_1+P_3>3m+(3m-\rho)=c+m$. Under $2\rho\le m$, the types $X_1+3P_2$ and $4P_2$ are also at least $c+m$, since $X_1+3P_2>m+3(2m-\rho)=7m-3\rho\ge6m-\rho$ and $4P_2\ge8m-4\rho\ge6m-\rho$. Thus only $4X_1$, $3X_1+P_2$ and $2X_1+2P_2$ can contribute to $f+g$. The first two have at most $\binom{k+2}4$ and $s\binom{k+1}3$ multiset representations. For a sum of type $2X_1+2P_2$, each element of $X_1$ is an integer larger than $m$, so $2X_1\ge2m+2$, while $2P_2\ge4m-2\rho$. Hence its values lie in $[6m-2\rho+2,6m-\rho)$, which contains $\max(0,\rho-2)=z$ integers. This proves the claim.
+\end{proof}
+
+We next define a constant and prove an arithmetic lemma.
+
+\begin{lemma}[arithmetic bound]
+\label{lem:d5ML}
+Let $n\ge3$, $k\ge2$, $s,t\ge0$, $k+s+t=n$ and $s+t\ge1$. Put $Q_0=k+s$ and
+\[
+\begin{gathered}
+\mu_0=\frac{n(n+4)}{(n+1)(Q_0+2)},\quad \mu=\min\Bigl(\frac54,\mu_0\Bigr),\quad \zeta=5-4\mu,\\
+\mathrm{ML}=K_n-ns-2nt-5\binom n2-\frac{2n+5}{n+1}\binom{n+1}3-\zeta C_4+2.
+\end{gathered}
+\]
+Then $\mathrm{ML}\ge2$ for every $n\ge6$. For $n\le5$ one has $\mathrm{ML}\ge2$ except for the five triples
+\[
+(n,k,s,t)\in\{(3,2,0,1),(3,2,1,0),(4,2,0,2),(4,2,1,1),(5,2,0,3)\},
+\]
+where respectively $\mathrm{ML}=0,\ \frac75,\ -3,\ 1,\ -3$.
+\end{lemma}
+
+\begin{proof}
+For $n\le11$ the claim is a finite exact rational table. We prove it for $n\ge12$. Since $Q_0\le n$, one has $\mu_0\ge1$, hence $1\le\mu\le5/4$ and $0\le\zeta\le1$.
+
+\emph{Case $\zeta=0$.} Here $\mathrm{ML}=T(n)-n(s+2t)$ with
+\[
+T(n)=\frac{(n^2-3n+8)(n^2+n+6)}{24}.
+\]
+If $k\ge3$, then $s+2t\le2(n-k)\le2n-6$, so
+\[
+\mathrm{ML}\ge T(n)-2n(n-3)=2+\frac{n(n^3-2n^2-37n+134)}{24}\ge2.
+\]
+If $k=2$ and $s\ge1$, then $s+2t\le2n-5$, so
+\[
+\mathrm{ML}\ge T(n)-n(2n-5)=2+\frac{n(n-5)(n^2+3n-22)}{24}\ge2.
+\]
+If $k=2$ and $s=0$, then $s+2t=2n-4$, so
+\[
+\mathrm{ML}\ge T(n)-2n(n-2)=2+\frac{n(n^3-2n^2-37n+86)}{24}\ge2.
+\]
+The three polynomials are positive for every $n\ge6$.
+
+\emph{Case $\zeta>0$.} Here
+\[
+\zeta=\frac{n^2-n+10-5t(n+1)}{(n+1)(n-t+2)}.
+\]
+We split according to the value of $t$.
+
+If $t=0$, then $Q_0=n$ and $\zeta=\frac{n^2-n+10}{(n+1)(n+2)}$. As $k$ increases from $2$ to $n-1$, one has
+\[
+\mathrm{ML}(k+1)-\mathrm{ML}(k)=n-\zeta\,\frac{k(k+1)(n-k)}2\le0.
+\]
+Indeed, $\frac{k(k+1)(n-k)}2\ge3(n-2)$ on this range, and $3(n-2)\zeta\ge n$ is equivalent to $2(n^3-6n^2+17n-30)\ge0$, which holds for $n\ge6$. Thus the minimum is at $k=n-1$ and $s=1$, where
+\[
+\begin{aligned}
+\mathrm{ML}&\ge\frac{n^4-4n^3+9n^2-2n+8}{2(n+1)(n+2)}\\
+&=2+\frac{n(n^3-4n^2+5n-14)}{2(n+1)(n+2)}\ge2.
+\end{aligned}
+\]
+If $t=1$, then $Q_0=n-1$ and $\zeta=\frac{(n-1)(n-5)}{(n+1)^2}$. For $n\ge12$, one has $3(n-3)\zeta\ge n$. This is equivalent to $2n^3-29n^2+68n-45\ge0$, whose value at $n=12$ is $51$ and whose derivative is positive for $n\ge12$. Hence $\mathrm{ML}(k+1)-\mathrm{ML}(k)\le0$ again, and the minimum is at $k=n-1$ and $s=0$, where
+\[
+\mathrm{ML}\ge\frac{(n-1)(2n^3-2n^2-7n-12)}{6(n+1)}=2+\frac{n(2n^3-4n^2-5n-17)}{6(n+1)}\ge2.
+\]
+For $6\le n\le11$ this case lies in the finite table. If $t\ge2$, the condition $\zeta>0$ implies $n\ge12$, and $5t(n+1)<n^2-n+10$ gives $t<n/5$. Since $C_4\le\binom{Q_0+2}4\le\binom{n-t+2}4$ and $s+2t\le n+t-2$, we obtain
+\[
+\mathrm{ML}\ge L(n,t):=K_n-n(n+t-2)-5\binom n2-\frac{2n+5}{n+1}\binom{n+1}3-\binom{n-t+2}4+2.
+\]
+Now $L(n,t)-L(n,2)=\frac{(t-2)B(n,t)}{24}$, where $B(n,t)=4n^3-6n^2t-6n^2+4nt^2+2nt-22n-t^3+t$. For $t\le n/5$ and $n\ge12$,
+\[
+B(n,t)\ge n\Bigl(\frac{14}5n^2-\frac{n^2}{125}-6n-22\Bigr)>0.
+\]
+Hence $L(n,t)\ge L(n,2)=\frac{n^3-6n^2-n+12}{6}=2+\frac{n(n^2-6n-1)}6\ge2$. This proves the lemma.
+\end{proof}
+
+In the low regime the identity of Lemma \ref{lem:d5p1ge2eq} takes the following form.
+
+\begin{lemma}[low-rho identity]
+\label{lem:d5lowrho}
+Let $S$ have $q=5$, $p_4=0$, $p_1\ge2$ and $2\rho\le m$. With $\mu,\zeta,\mathrm{ML}$ as in Lemma \ref{lem:d5ML} and $C_4,z$ as in Lemma \ref{lem:d5fourfold},
+\begin{equation}
+\label{eq:d5L}
+\begin{aligned}
+W_0(S)-\Phi_5(n)={}&\mathrm{ML}+(\rho-2-z)+\frac12 T_{14}+T_{15}\\
+ &+\frac{n}{n+1}(T_{23}+T_{33})+\mu T_{24}+5T_2+\frac{2n+5}{n+1}T_3\\
+ &+\zeta(C_4+z-f-g)+R_L,
+\end{aligned}
+\end{equation}
+where
+\[
+\begin{aligned}
+R_L={}&\frac{n(2n-Q_0+1)}{n+1}a+\frac{n(n-Q_0)}{n+1}b\\
+&-\frac{k(n+1)+2\mu(n+1)(Q_0+2)-4n^2-8n+2}{2(n+1)}\,c\\
+&+\frac{n(n+4)-\mu(Q_0+2)(n+1)}{n+1}d\\
+&+(n-k-1)f+(1-\zeta)z.
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+We expand \eqref{eq:d5id} with $\alpha_1=k-1$, $\alpha_2=s+a$, $\alpha_3=t+b+c$, $\alpha_4=x+d+f$ and $\alpha_5=y+e+g+h$. We then collect the slack terms $T_{14},T_{15},T_{23},T_{33},T_{24},T_2,T_3$ and $(C_4+z-f-g)$ with the stated coefficients. The remainder is $R_L$.
+\end{proof}
+
+Every term on the right of \eqref{eq:d5L}, except possibly $\mathrm{ML}+(\rho-2-z)$, is nonnegative. Indeed, $T_{14},T_{15},T_{23},T_{24},T_{33},T_2,T_3\ge0$, and $C_4+z-f-g\ge0$ by Lemma \ref{lem:d5fourfold} together with $\zeta\ge0$. The coefficients of $a$ and $b$ in $R_L$ are positive because $Q_0\le n$. The coefficient of $c$ is at least its value at $\mu_0$, since a smaller $\mu$ increases it, and that value is $\frac{2n^2-2-k(n+1)}{2(n+1)}\ge\frac{n-1}2\ge0$ because $k\le n-1$. We have $(Q_0+2)(\mu_0-\mu)\ge0$ for the coefficient of $d$. We also have $n-k-1=s+t-1\ge0$ and $1-\zeta\ge0$.
+
+\begin{lemma}[five exceptional profiles]
+\label{lem:d5five}
+Let $S$ have $q=5$, $p_4=0$, $p_1\ge2$, $2\rho\le m$ and $n\le5$. Then $W_0(S)\ge\Phi_5(n)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:d5ML} and \eqref{eq:d5L}, we only need the five triples in Lemma \ref{lem:d5ML}, with $\mathrm{ML}<2$. For them the exact triple-type caps below give extra slack in $T_3=\binom{n+1}3-c-d-e$. Throughout $2\rho\le m$.
+
+For $(n,k,s,t)=(3,2,0,1)$ we have $\mathrm{ML}=0$ and $\zeta=0$. Here $B=\{x,z\}$ with $x\in X_1$ and $z\in P_3$. The only triple types below $c+m$ are $3x$ and $2x+z$, so $c+d+e\le2$ and $T_3\ge\binom43-2=2$. Equation \eqref{eq:d5L} gives $W_0-\Phi_5(n)\ge0+(\rho-2-z)+\frac{11}4\cdot2>-2+\frac{11}2>0$.
+
+For $(n,k,s,t)=(3,2,1,0)$ we have $\mathrm{ML}=7/5$ and $\zeta=4/5$. Equation \eqref{eq:d5L} gives $W_0-\Phi_5(n)\ge\frac75+(\rho-2-z)$. For $\rho\ge1$ this is at least $\frac75-1=\frac25>0$. For $\rho=0$ it is at least $-3/5$. Since $W_0-\Phi_5(n)$ is an integer, it is at least $0$.
+
+For $(n,k,s,t)=(4,2,0,2)$ we have $\mathrm{ML}=-3$ and $\zeta=0$. The triple types below $c+m$ are $3x$ and $2x+z_i$ with $i=1,2$. Hence $c+d+e\le3$ and $T_3\ge\binom53-3=7$. Therefore $W_0-\Phi_5(n)\ge-3+(\rho-2-z)+\frac{13}5\cdot7\ge-5+\frac{91}5=\frac{66}5>0$.
+
+For $(n,k,s,t)=(4,2,1,1)$ we have $\mathrm{ML}=1$ and $\zeta=0$. Here $B=\{x,y,z\}$ with $x\in X_1$, $y\in P_2$ and $z\in P_3$. Under $2\rho\le m$, the triple types $x+2z,2y+z,y+2z,3z$ lie above $c+m$, so at most $6$ of the $\binom53=10$ multisets can be Ap\'ery. Hence $c+d+e\le6$ and $T_3\ge10-6=4$. Thus $W_0-\Phi_5(n)\ge1+(\rho-2-z)+\frac{13}5\cdot4\ge-1+\frac{52}5=\frac{47}5>0$.
+
+For $(n,k,s,t)=(5,2,0,3)$ we have $\mathrm{ML}=-3$ and $\zeta=0$. With $B=\{x,z_1,z_2,z_3\}$, the only triple types below $c+m$ are $3x$ and $2x+z_i$. Hence $c+d+e\le4$ and $T_3\ge\binom63-4=16$. Thus $W_0-\Phi_5(n)\ge-3+(\rho-2-z)+\frac{15}6\cdot16\ge-5+40=35>0$.
+\end{proof}
+
+We combine the two regimes.
+
+\begin{lemma}[depth five, $p_1\ge2$]
+\label{lem:d5p1ge2}
+Let $S$ have $q=5$, $p_4=0$ and $p_1\ge2$. Then $W_0(S)\ge\Phi_5(n)$.
+\end{lemma}
+
+\begin{proof}
+If $2\rho>m$, the claim is Lemma \ref{lem:d5highreg}. If $2\rho\le m$ and $n\ge6$, then \eqref{eq:d5L} and Lemma \ref{lem:d5ML} give $W_0-\Phi_5(n)\ge\mathrm{ML}+(\rho-2-z)\ge2-2=0$. If $2\rho\le m$ and $n\le5$, the claim is Lemma \ref{lem:d5five}.
+\end{proof}
+
+We now obtain the main result of this section.
+
+\begin{theorem}[depth-five bound]
+\label{thm:depth5}
+Let $S$ be a numerical semigroup with $q(S)=5$ and $n=|P\cap L|$. Then $W_0(S)\ge\Phi_5(n)$.
+\end{theorem}
+
+\begin{proof}
+The reductions at the start of Section \ref{sec:depth5} settle the cases $p_4>0$, concentrated profiles and $n\le2$. For $p_4=0$ and $p_2+p_3>0$, Lemma \ref{lem:d5p1} settles $p_1=1$, and Lemma \ref{lem:d5p1ge2} settles $p_1\ge2$.
+\end{proof}
+
+We close this section with the failure of the stronger form at depth five. We give the smallest witness in the next example.
+
+\begin{example}
+\label{ex:d5strong}
+Let $S=\langle22,24,27\rangle\cup[90,\infty)$. Then $m=22$, $c=90$, $q=5$, $\rho=20$, the profile is $(1,2,0,0)$, $n=3$ and $(\alpha_0,\dots,\alpha_5)=(1,0,2,3,4,5)$. Hence $|L|=21$, $d_5=15$, $W_0=8$ and $W=120$. Therefore $W_0-\rho-\Phi_5(3)=8-20+6=-6<0$, while $W_0-\Phi_5(3)=14>0$.
+\end{example}
+
+We give such a witness for every $n\ge3$ in the next proposition.
+
+\begin{proposition}
+\label{prop:d5strong}
+For every $n\ge3$ there is a numerical semigroup $S$ with $q(S)=5$, profile $(1,n-1,0,0)$ and $W_0(S)-\rho(S)<\Phi_5(n)$.
+\end{proposition}
+
+\begin{proof}
+Put $D=5^{n-3}$, $e_0=4D+1$, $m=20D+5$, $a=m+e_0$, $B=a+\{0,1,5,\dots,5^{n-3}\}$, $c=4m+e_0$ and $S=\langle\{m\}\cup B\rangle\cup[c,\infty)$. The sums of at most four elements of $B$ are collision free in base five. Hence $S$ has profile $(1,n-1,0,0)$, $\rho=16D+4$ and
+\[
+\alpha=(1,0,n-1,\binom n2,\binom{n+1}3,\binom{n+2}4).
+\]
+Substitution in \eqref{eq:d5id} gives $W_0-\rho-\Phi_5(n)=-n(n-1)<0$. It also gives $W_0-\Phi_5(n)=\rho-n(n-1)=16\cdot5^{n-3}+4-n(n-1)>0$. So the ordinary bound still holds in this family.
+\end{proof}
+
+\section{The bound at depth six}
+\label{sec:depth6}
+
+We prove the depth-six bound. By Lemma \ref{lem:toplayer} it is enough to treat the case $p_5=0$. We first bound the truncation defect $R_6$ for large $n$.
+
+\begin{lemma}[Boolean truncation defect at depth six]
+\label{lem:d6bool}
+Assume $q=6$, $p_5=0$ and $n\ge7$. Let $C=\sum_{i=0}^5\alpha_i(S)$ and $\alpha_6=|X_6(S)\setminus P|$. Then
+\[
+6\alpha_6\le(n-1)C+\binom{n+3}5.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $F_6(n)=6\alpha_6-(n-1)C-\binom{n+3}5$. By Lemma \ref{lem:lambda} at $q=6$, the numbers $\lambda_{r,w}$ are defined for the $15$ entries with $2\le r\le6$ and $1\le w\le7-r$. They satisfy $0\le\lambda_{r,w}\le1$, $\lambda_{r,w}\le\lambda_{r,w+1}$ and $\lambda_{r,w}\le\lambda_{r-1,w}$ for $r\ge3$. For $0\le\theta\le1$ the threshold table $\lambda^\theta_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$ has entries in $\{0,1\}$ and satisfies the same two inequalities. Since $F_6(n)$ is affine in the variable part of $\lambda$, it equals the integral over $\theta\in[0,1]$ of its values on these Boolean arrays. An exact enumeration finds $32$ feasible Boolean arrays. For each of them, $F_6(n)$ is one of ten polynomials. Six of them have the form $-\frac{n(n-1)(n+1)(n+2)(n+23)}{120}$ or $-\frac{n(n-7)(n-1)(n+1)(n+2)}{120}$. All ten are at most $0$ for every integer $n\ge7$, and four are zero for every $n$. Hence $F_6(n)\le0$.
+\end{proof}
+
+The defect bound gives the large-$n$ range at depth six.
+
+\begin{corollary}
+\label{cor:d6large}
+Let $S$ have $q=6$, $p_5=0$ and $n\ge7$. Then $W_0(S)\ge\Phi_6(n)$.
+\end{corollary}
+
+\begin{proof}
+Let $T$ be the truncation of $S$ from Lemma \ref{lem:truncate}. Then $T$ has depth five and the same $n$. By Lemma \ref{lem:gaprec}, $G_6(S)=G_5(T)+R_6$ with $R_6=(n-1)C-6\alpha_6(S)+\binom{n+3}5$. Lemma \ref{lem:d6bool} gives $R_6\ge0$, and Theorem \ref{thm:depth5} gives $G_5(T)\ge0$. Hence $G_6(S)\ge0$.
+\end{proof}
+
+We next treat the small values of $n$ by an exact linear relaxation.
+
+\begin{lemma}
+\label{lem:d6lp}
+Let $S$ have $q=6$, $p_5=0$ and $2\le n\le6$. Then $W_0(S)\ge\Phi_6(n)$.
+\end{lemma}
+
+\begin{proof}
+Fix a profile $(p_1,p_2,p_3,p_4)$ with $n=p_1+p_2+p_3+p_4$ and put $\alpha=\rho/m\in[0,1)$. Let $B$ have $b_1=p_1-1$ elements at level $1$ and $b_u=p_u$ elements at level $u\in\{2,3,4\}$. A multiset type $\tau$ is a multiset of $r\in\{2,\dots,6\}$ levels $u_i\in\{1,2,3,4\}$. Let $n_1$ be the number of level-$1$ summands, $S_\tau=\sum u_i$ and
+\[
+c_\tau=\prod_{u=1}^{4}\binom{b_u+n_u(\tau)-1}{n_u(\tau)},
+\]
+with $\binom{b+n-1}{n}=0$ if $b=0<n$. We assign to each decomposable Ap\'ery element of exact length $r$ one representing multiset type $\tau$ and its actual level $j$. For a fixed type, the number of distinct sums is at most $c_\tau$. Every sum of type $\tau$ lands in a level $j$ with
+\[
+\begin{gathered}
+t_{\min}(\tau)=\bigl\lfloor S_\tau+(n_1-r+1)\alpha\bigr\rfloor,\\
+t_{\max}(\tau)=\bigl\lceil S_\tau+r-(r-1)\alpha\bigr\rceil-1,\\
+t_{\min}(\tau)\le j\le t_{\max}(\tau),
+\end{gathered}
+\]
+and also $j\ge r$ and $j\le6$. For the lower bound we use that a level-$1$ element is larger than $m$, while a level-$u\ge2$ element is at least $um-\rho$. For the upper bound we use that every level-$u$ element is at most $(u+1)m-\rho-1$.
+
+Introduce nonnegative variables $x_{\tau,j}$ for $\max(r,t_{\min},2)\le j\le\min(6,t_{\max})$. They satisfy $\sum_j x_{\tau,j}\le c_\tau$, and we aggregate the sums $\sum_j x_{\tau,j}$ as $\beta_{\tau,j}$. We also have $\sum_j\beta_{j,r}\le\binom{n+r-2}{r}$ and the band inequalities
+\[
+r\,h_r^{(w)}\le\bigl(h_1^{(w)}+r-1\bigr)h_{r-1}^{(w)}\qquad(1\le w\le6,\ 2\le r\le6),
+\]
+where $h_1^{(w)}=\sum_{j=1}^{\min(w,4)}p_j-1$ and $h_r^{(w)}=\sum_{j=r}^{\min(6,r+w-1)}\beta_{j,r}$. The linear objective is
+\[
+\begin{aligned}
+\mathrm{Lin}:={}&\Bigl(n(n-1)(6-1)-\Phi_6(n)+\lambda n-nL_p\Bigr)\\
+&+\sum_{\tau,j}\bigl(c_j+\lambda\bigr)x_{\tau,j},
+\end{aligned}
+\]
+where $c_j=n(6-j)-6$ for $j\le5$, $c_6=-6$, and $\lambda$ is the left end of the $\alpha$-interval. For a semigroup, $\alpha=\rho/m$ lies at a rational breakpoint or in an open interval $(a,b)$ between consecutive elements of $\{k/d:1\le d\le5\}$. We set $\lambda=a$ and use the valid bounds $\rho\ge a(n+D)$ on a closed cell, where $D=\sum_{\tau,j}x_{\tau,j}$. On an open cell $(a,b)$ with $a>0$ we use $\rho\ge a(n+D)+1/\operatorname{den}(a)$, and for $a=0$ we use $\rho\ge1$. The second bound follows from $\rho>am\ge a(n+D)$ and integrality. For $a=u/v$ the fractional part of $a(n+D)$ is at most $(v-1)/v$. If $a=0$ and $\alpha>0$, then $\rho\ge1$. Thus $G_6(S)\ge\mathrm{Lin}$ plus the rounding correction for every profile and every cell.
+
+There are $2500$ profile-cell cases, namely $125$ profiles and $21$ cells each. For every case an exact rational dual certificate proves that $\mathrm{Lin}$ plus the rounding correction is larger than $-1$. The smallest exact dual lower bound is $-178/105$, on the open cell $\alpha\in(0,1/5)$ for the profile $(3,1,0,0)$. Adding the open-cell correction $1$ gives $-73/105>-1$. Since $G_6(S)$ is an integer, this gives $G_6(S)\ge0$.
+\end{proof}
+
+We now assemble the depth-six result.
+
+\begin{theorem}[depth-six bound]
+\label{thm:depth6}
+Let $S$ be a numerical semigroup with $q(S)=6$ and $n=|P\cap L|$. Then $W_0(S)\ge\Phi_6(n)$.
+\end{theorem}
+
+\begin{proof}
+We argue by induction on $n$. If $p_5>0$, let $U$ be the semigroup of Lemma \ref{lem:toplayer} with $s=p_5$ and $k=n-s$. Then $n_U=k<n$, and $W_0(U)\ge\Phi_6(k)$ implies $W_0(S)\ge\Phi_6(n)$ by the lemma. By induction this settles $p_5>0$. We assume that $p_5=0$. For $n=1$ one has $P\cap L=\{m\}$, $|L|=6$ and $d_6=1$, so $W_0=\rho\ge0=\Phi_6(1)$. For $n\ge7$ the claim is Corollary \ref{cor:d6large}, and for $2\le n\le6$ it is Lemma \ref{lem:d6lp}.
+\end{proof}
+
+\section{The bound at depth seven}
+\label{sec:depth7}
+
+We prove the depth-seven bound in the same way. We start with the Boolean defect for large $n$.
+
+\begin{lemma}[Boolean truncation defect at depth seven]
+\label{lem:d7bool}
+Assume $q=7$, $p_6=0$ and $n\ge8$. Let $C=\sum_{i=0}^6\alpha_i(S)$ and $\alpha_7=|X_7(S)\setminus P|$. Then
+\[
+7\alpha_7\le(n-1)C+\binom{n+4}6.
+\]
+\end{lemma}
+
+\begin{proof}
+The proof follows the lines of Lemma \ref{lem:d6bool}. The normalized band table has $21$ entries with $2\le r\le7$ and $1\le w\le8-r$. Thresholding reduces the functional $F_7(n)=7\alpha_7-(n-1)C-\binom{n+4}6$ to the feasible Boolean arrays. There are $64$ of them. For each array $F_7(n)$ is one of $12$ polynomials. All are at most $0$ for every integer $n\ge8$, and five are zero for every $n$. Hence $F_7(n)\le0$.
+\end{proof}
+
+We obtain the large-$n$ range at depth seven from this defect bound.
+
+\begin{corollary}
+\label{cor:d7large}
+Let $S$ have $q=7$, $p_6=0$ and $n\ge8$. Then $W_0(S)\ge\Phi_7(n)$.
+\end{corollary}
+
+\begin{proof}
+Let $T$ be the truncation of $S$ from Lemma \ref{lem:truncate}. Then $T$ has depth six and the same $n$. Lemma \ref{lem:gaprec} gives $G_7(S)=G_6(T)+R_7$ with $R_7=(n-1)C-7\alpha_7(S)+\binom{n+4}6\ge0$ by Lemma \ref{lem:d7bool}. Theorem \ref{thm:depth6} gives $G_6(T)\ge0$, so $G_7(S)\ge0$.
+\end{proof}
+
+For the small values of $n$ we need one more counting inequality. For $1\le r,s\le7$ and levels $u,v$, let $A_{u,r}$ denote the set of elements of exact $B$-length $r$ in level $u$. For $r=1$ this is the set of primitive generators in $B\cap I_u$, so $|A_{u,1}|=b_u$ with $b_1=p_1-1$ and $b_j=p_j$ for $2\le j\le5$. For $r\ge2$ it is the set counted by $\beta_{u,r}$.
+
+\begin{lemma}[pairwise sumset-capacity]
+\label{lem:d7capacity}
+Assume $q=7$ and $p_6=0$. Let $t=r+s$ and $B_t=\binom{n+t-2}{t}$. Then
+\[
+|A_{u,r}|+|A_{v,s}|+\sum_{\ell=t}^{\min(7,u+v-2)}\beta_{\ell,t}\le B_t+1.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $U=A_{u,r}$ and $V=A_{v,s}$. If either set is empty, the claim is the trivial bound $\beta_{\ell,t}\le B_t$. So suppose that both sets are not empty. Every element of $U\cup V$ has level at least $1$. Every element of $U+V$ has level at least $u+v-1$: for $a\in I_u$ and $b\in I_v$ we have $b\ge vm-\rho$ and $a\ge um-\rho$, so $a+b+\rho\ge(u+v)m-\rho\ge(u+v-1)m$. Since $U$ and $V$ are finite sets of integers that are not empty, $|U+V|\ge|U|+|V|-1$. For each $z\in U+V$ choose a witness $z=a+b$ with $a\in U$ and $b\in V$. Write $a$ as a multiset of $r$ elements of $B$ and $b$ as a multiset of $s$ elements of $B$, and take their union. This is a $t$-multiset of the $n-1=|B|$ generators in $B$. Distinct $z$ give distinct multisets, because the multiset determines its sum. Likewise, each element counted by $\beta_{\ell,t}$ with $\ell\le\min(7,u+v-2)$ is the sum of a $t$-multiset of $B$, and distinct elements give distinct multisets. A multiset from this second group cannot coincide with one from the sumset group, because the sums have levels at most $u+v-2$ and at least $u+v-1$, respectively. Hence
+\[
+\begin{aligned}
+&\bigl(|U|+|V|-1\bigr)+\sum_{\ell=t}^{\min(7,u+v-2)}\beta_{\ell,t}\\
+&\qquad\le\binom{(n-1)+t-1}{t}=\binom{n+t-2}{t}.
+\end{aligned}
+\]
+This proves the claim.
+\end{proof}
+
+We now treat the small values $n=2,6,7$.
+
+\begin{lemma}
+\label{lem:d7n267}
+Let $S$ have $q=7$, $p_6=0$ and $n\in\{2,6,7\}$. Then $W_0(S)\ge\Phi_7(n)$.
+\end{lemma}
+
+\begin{proof}
+For $n=2$, Theorem 1.2 of \cite{WilfN2} gives $W_0(S)\ge0$, and $\Phi_7(2)=-3$. For $n=6,7$ we use the linear relaxation of Lemma \ref{lem:d6lp} with $q=7$. The breakpoints are $\{k/d:1\le d\le6\}$, which give $24$ cells. Exact rational dual certificates over all profiles and all cells, $8064$ cases in total, prove the bound. The smallest lower bound is $-11/7$, on the open cell $\alpha\in(0,1/6)$ for the profile $(5,1,0,0,0)$. The open-cell correction $1$ gives $-4/7>-1$. Since $G_7(S)$ is an integer, $G_7(S)\ge0$.
+\end{proof}
+
+We next treat $n=3,4,5$ with the capacity inequality.
+
+\begin{lemma}
+\label{lem:d7n345}
+Let $S$ have $q=7$, $p_6=0$ and $n\in\{3,4,5\}$. Then $W_0(S)\ge\Phi_7(n)$.
+\end{lemma}
+
+\begin{proof}
+We use the linear relaxation of Lemma \ref{lem:d6lp} with $q=7$, and we add the constraints of Lemma \ref{lem:d7capacity}. We express these constraints with the variables $x_{\tau,j}$ and binary support indicators $z_{u,r}\in\{0,1\}$ such that $\beta_{u,r}\le B_rz_{u,r}$. We use big-$M$ rows, so a pair constraint is active exactly when both strata are supported. For fixed support variables this is a rational linear program. Branching on the finitely many $z_{u,r}$ partitions the binary supports, and at each leaf an exact rational dual proves the lower bound. There are $120$ profiles and $24$ cells per profile, that is, $2880$ cases. Of these, $2868$ are settled directly by a rational dual without the capacity constraints, and $12$ need the support-branch tree ($8$ at $n=3$, $2$ at $n=4$ and $2$ at $n=5$). The smallest exact lower bound is $-25/32>-1$. Since $G_7(S)$ is an integer, $G_7(S)\ge0$.
+\end{proof}
+
+We assemble the depth-seven result.
+
+\begin{theorem}[depth-seven bound]
+\label{thm:depth7}
+Let $S$ be a numerical semigroup with $q(S)=7$ and $n=|P\cap L|$. Then $W_0(S)\ge\Phi_7(n)$.
+\end{theorem}
+
+\begin{proof}
+We argue by induction on $n$. If $p_6>0$, Lemma \ref{lem:toplayer} with $s=p_6$ reduces to a semigroup $U$ with $n_U=n-s<n$. By induction this settles $p_6>0$. We assume that $p_6=0$. For $n=1$ we have $W_0=\rho\ge0=\Phi_7(1)$. For $n=2,6,7$ the claim is Lemma \ref{lem:d7n267}, for $n=3,4,5$ it is Lemma \ref{lem:d7n345}, and for $n\ge8$ it is Corollary \ref{cor:d7large}.
+\end{proof}
+
+\section{Every depth and the stronger form}
+\label{sec:general}
+
+We now prove the Boolean truncation defect for every depth. Let $q\ge4$ and $n\ge q+1$. Put $W_r=q+1-r$ and $B_r=\binom{n+r-2}{r}$. We call a family $\lambda=(\lambda_{r,w})$ with $\lambda_{r,w}\in\{0,1\}$ a Boolean table when $\lambda_{r,w}\le\lambda_{r,w+1}$ and $\lambda_{r,w}\le\lambda_{r-1,w}$ for $2\le r\le q$, $1\le w\le W_r$ and $r\ge3$. Put $\lambda_{r,0}=0$, and define
+\[
+\begin{gathered}
+\alpha_q(\lambda)=\sum_{r=2}^q B_r\bigl(\lambda_{r,W_r}-\lambda_{r,W_r-1}\bigr),\\
+C(\lambda)=n+\sum_{r=2}^{q-1}B_r\lambda_{r,W_r-1},
+\end{gathered}
+\]
+and $F_q(n;\lambda)=q\,\alpha_q(\lambda)-(n-1)C(\lambda)-\binom{n+q-3}{q-1}$.
+
+\begin{proposition}[Boolean truncation defect]
+\label{prop:boolallq}
+Let $q\ge4$ and $n\ge q+1$. For every Boolean table $\lambda$ one has $F_q(n;\lambda)\le0$. Equality holds at the table with all rows equal to $1\cdots1$, except row $q-1$ equal to $(0,1)$ and row $q$ equal to $(0)$.
+\end{proposition}
+
+\begin{proof}
+A row of width $W_r=q+1-r$ is monotone in $w$, so it has the form $0^{s_r}1^{W_r-s_r}$ for a unique cutoff $s_r\in\{0,\dots,W_r\}$. The inequality $\lambda_{r+1,w}\le\lambda_{r,w}$ for $w\le W_{r+1}=W_r-1$ is equivalent to
+\begin{equation}
+\label{eq:cutoff}
+s_{r+1}\ge\min(s_r,W_{r+1})\qquad(2\le r\le q-1).
+\end{equation}
+Call row $r$ type A if $s_r\le W_r-2$, type B if $s_r=W_r-1$, and type C if $s_r=W_r$. Type A is absent when $W_r=1$. If $s_r=W_r-1$ or $s_r=W_r$, then \eqref{eq:cutoff} forces $s_{r+1}=W_{r+1}$, so every later row is type C. If $s_r\le W_r-2$, then \eqref{eq:cutoff} says only $s_{r+1}\ge s_r$. Hence there is at most one B-row, all rows before it are A-rows, and all rows after it are C-rows.
+
+By Lemma \ref{lem:lambda}, a row contributes $\lambda_{r,W_r-1}=1$ and $\lambda_{r,W_r}-\lambda_{r,W_r-1}=0$ when it is type A. A B-row contributes $0$ and $1$, and a C-row contributes $0$ and $0$. Hence, if there is no B-row, then $\alpha_q(\lambda)=0$ and $C(\lambda)\ge n$, so $F_q(n;\lambda)<0$. If the unique B-row is row $k$ with $2\le k\le q$, then rows $2,\dots,k-1$ are A-rows. Therefore $\alpha_q(\lambda)=B_k$ and, by the hockey-stick identity,
+\[
+C(\lambda)=n+\sum_{r=2}^{k-1}B_r=n+\sum_{r=2}^{k-1}\binom{n+r-2}{r}=\binom{n+k-2}{k-1}.
+\]
+Consequently
+\begin{equation}
+\label{eq:Fqk}
+F_q^{(k)}(n):=q\binom{n+k-2}{k}-(n-1)\binom{n+k-2}{k-1}-\binom{n+q-3}{q-1}.
+\end{equation}
+Since $\binom{n+k-2}{k}=\frac{n-1}{k}\binom{n+k-2}{k-1}$, the difference of the first two terms is
+\begin{equation}
+\label{eq:Fqdiff}
+\frac{(n-1)(q-k)}{k}\binom{n+k-2}{k-1}.
+\end{equation}
+For $k=q$ the expression \eqref{eq:Fqdiff} is $0$, so $F_q^{(q)}(n)<0$. For $k=q-1$ it equals $\binom{n+q-3}{q-1}$, so $F_q^{(q-1)}(n)=0$. For $2\le k\le q-2$ define
+\[
+R_k=\frac{q-k}{k}\frac{(q-1)!}{(k-1)!}\frac{(n+k-2)!}{(n+q-3)!}.
+\]
+This is the ratio of \eqref{eq:Fqdiff} to $\binom{n+q-3}{q-1}$. Direct cancellation gives
+\[
+\frac{R_{k+1}}{R_k}=\frac{(q-k-1)(n+k-1)}{(k+1)(q-k)}.
+\]
+For $n\ge q+1$ the numerator minus the denominator is at least
+\[
+(q-k-1)(q+k)-(k+1)(q-k)=q(q-k-2)\ge0.
+\]
+Hence $R_2\le R_3\le\cdots\le R_{q-1}=1$, so $R_k\le1$ for every $2\le k\le q-2$. Together with the two boundary cases this gives $F_q^{(k)}(n)\le0$, and hence $F_q(n;\lambda)\le0$.
+
+For a real normalized table $\lambda_{r,w}\in[0,1]$ with the same monotonicities, the level sets $\lambda^{(\theta)}_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$ are Boolean tables and $\lambda_{r,w}=\int_0^1\lambda^{(\theta)}_{r,w}\,d\theta$. Since $F_q(n;\lambda)$ is affine in the variable part of $\lambda$, the same bound holds for real tables.
+\end{proof}
+
+The proposition gives a bound for every depth when $n$ is large.
+
+\begin{corollary}
+\label{cor:largen}
+Let $q\ge6$, and let $S$ have depth $q$, $p_{q-1}=0$ and $n\ge q+1$. Then $W_0(S)\ge\Phi_q(n)$.
+\end{corollary}
+
+\begin{proof}
+We argue by induction on $q$. For $q=6$ the claim is Theorem \ref{thm:depth6}. For $q\ge7$, let $T$ be the truncation of $S$ of Lemma \ref{lem:truncate}. Then $T$ has depth $q-1$ and the same $n$. Lemma \ref{lem:gaprec} gives $G_q(S)=G_{q-1}(T)+R_q$. By Lemma \ref{lem:lambda} and Proposition \ref{prop:boolallq}, the defect $R_q=(n-1)C-q\alpha_q(S)+\binom{n+q-3}{q-1}$ is nonnegative. Moreover $n\ge q+1\ge(q-1)+1$, so the induction hypothesis gives $G_{q-1}(T)\ge0$. Hence $G_q(S)\ge0$.
+\end{proof}
+
+We finish with the failures of the stronger form $W_0(S)-\rho(S)\ge\Phi_q(n)$ at depths eight, twelve and twenty. We give the three witnesses in the next examples.
+
+\begin{example}
+\label{ex:q12}
+Let $S=\langle4677,5681,5682,5737,5747\rangle\cup[52794,\infty)$. Then $m=4677$, $c=52794$, $q=12$, $\rho=3330$, $n=5$ and the profile is concentrated. The Ap\'ery level counts are $(\alpha_0,\dots,\alpha_{12})=(1,4,0,10,20,35,56,0,84,120,165,220,286)$. Hence $|L|=2133$, $d_{12}=1001$, $W_0=1983$ and $W(S)=7\,798\,779$. Therefore
+\[
+W_0(S)-\rho(S)=-1347<-1340=\Phi_{12}(5).
+\]
+The nonzero exact strata are $\beta_{3,2}=10$, $\beta_{4,3}=20$, $\beta_{5,4}=35$, $\beta_{6,5}=56$, $\beta_{8,6}=84$, $\beta_{9,7}=120$, $\beta_{10,8}=165$, $\beta_{11,9}=220$ and $\beta_{12,10}=286$; each value equals $B_r$ with $n=5$. Its truncation $T$ at $c-m=48117$ has $q(T)=11$, $|L(T)|=1418$, $d_{11}(T)=715$ and $G_{11}(T)=201$, while $R_{12}=-208$. Hence $G_{12}(S)=201-208=-7$.
+\end{example}
+
+We record a second concentrated witness, at depth twenty, next.
+
+\begin{example}
+\label{ex:q20}
+Let $S=\langle436,486,487\rangle\cup[8338,\infty)$. Then $q=20$, $\rho=382$, $n=3$ and $W_0(S)=176$. Since $\Phi_{20}(3)=-201$, we get $W_0(S)-\rho(S)=-206<-201=\Phi_{20}(3)$, while $W_0(S)-\Phi_{20}(3)=377$.
+\end{example}
+
+For a non-concentrated profile the failure already occurs at depth eight.
+
+\begin{example}
+\label{ex:q8}
+Let $S=\langle59,62,67\rangle\cup[419,\infty)$. Then $q=8$, $\rho=53$, the profile is $(2,1,0,\dots,0)$ and $W_0(S)=23$. Since $\Phi_8(3)=-27$, we get $W_0(S)-\rho(S)=-30<-27=\Phi_8(3)$, while $W_0(S)-\Phi_8(3)=50$.
+\end{example}
+
+By Examples \ref{ex:q12}--\ref{ex:q8} we obtain the following statement.
+
+\begin{proposition}
+\label{prop:strongfail}
+The stronger form $W_0(S)-\rho(S)\ge\Phi_q(n)$ fails at $(q,n)=(8,3),(12,5),(20,3)$. The profiles at $(12,5)$ and $(20,3)$ are concentrated, and the profile at $(8,3)$ is not.
+\end{proposition}
+
+\begin{proof}
+Examples \ref{ex:q12}, \ref{ex:q20} and \ref{ex:q8} give the three witnesses. In each case the stated values follow by direct computation of the Ap\'ery set and of $L$ from the displayed generators.
+\end{proof}
+
+\section{Checks}
+\label{sec:checks}
+
+We record the exact checks used in the proofs. The identities of Sections \ref{sec:notation} and \ref{sec:depth5}, including \eqref{eq:d5low}, \eqref{eq:d5high}, \eqref{eq:d5H} and \eqref{eq:d5L}, were checked by exact integer and rational arithmetic. The finite table of Lemma \ref{lem:d5ML} and the five exceptional profiles of Lemma \ref{lem:d5five} were also checked exactly.
+
+The linear programs of Lemmas \ref{lem:d6lp}, \ref{lem:d7n267} and \ref{lem:d7n345} were verified in exact rational arithmetic. We check each dual certificate against every constraint. We use no floating point number. The case counts are $2500$ for Lemma \ref{lem:d6lp}, $8064$ for Lemma \ref{lem:d7n267} and $2880$ for Lemma \ref{lem:d7n345}.
+
+The Boolean arrays of Lemmas \ref{lem:d6bool} and \ref{lem:d7bool} were counted exactly, with $32$ arrays and ten polynomials at depth six, and $64$ arrays and twelve polynomials at depth seven. The classification and the binomial ratio identity of Proposition \ref{prop:boolallq} were checked against brute force for $q\le12$ and for the stated range of $q$. Lean 4 certificates prove the depth-five identities and the finite table of Lemma \ref{lem:d5ML}, the general-profile arithmetic identities, and the Boolean truncation certificates at depths six and seven. The values of Examples \ref{ex:q12}--\ref{ex:q8} were computed in exact integer arithmetic, and Lean 4 certificates check the witness at $(12,5)$ and its truncation.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
+
+\end{thebibliography}
+
+\end{document}
+
+
