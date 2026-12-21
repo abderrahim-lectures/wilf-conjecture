@@ -1,4 +1,4 @@
-% Version: v4 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction
+% Version: v5 (2026-12-21) - refutation of the Cohen-Macaulay tangent-cone conjecture: family S_d, Lemmas A and B, second example
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these identities)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -46,7 +46,7 @@
 \newcommand{\C}{\binom}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\type}{\operatorname{type}}
-\newcommand{\paperversion}{4}
+\newcommand{\paperversion}{5}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -71,6 +71,11 @@ We give an exact criterion for the tangent cone to be Cohen--Macaulay. When it i
 When the tangent cone is Cohen--Macaulay, its Hilbert series is the sum of $t^{\operatorname{ord}(w)}$ over the Ap\'ery set divided by $1-t$. Its type counts the Ap\'ery elements $w$ with $w+p$ outside the Ap\'ery set for every primitive $p$.
 Every two-generated semigroup has a Cohen--Macaulay tangent cone and satisfies $W_0(S)=W(S)=0$.
 The criterion shows that the tangent cone of the depth-four near-miss $\langle14,22,23\rangle\cup[56,\infty)$ is not Cohen--Macaulay, although its Hilbert function is nondecreasing.
+We show that the implication from a Cohen--Macaulay tangent cone to $W_0(S)\ge0$ is false.
+The proof uses a lemma that $f(x+y)\ge f(x)+f(y)$ for a deficit function on residues modulo $14$, and that multiplication by the multiplicity element is one-to-one on every graded piece.
+For every $d\ge2$ the semigroup $S_d=\langle14,14d+8,14d+9\rangle\cup[14(3d+1),\infty)$ has $W_0(S_d)=-1$, $W(S_d)=28d+7$ and a Cohen--Macaulay tangent cone with $h$-vector $(1,6,3,4)$.
+The smallest member $\langle14,36,37\rangle\cup[98,\infty)$ has $W_0=-1$ and $W=63$.
+A second example $\langle77,193,198,202,205\rangle\cup[539,\infty)$ has $W_0=-10$ and a Cohen--Macaulay tangent cone with $h$-vector $(1,46,10,20)$.
 We also report exact counterexamples to several proposed bounds.
 We prove that every numerical semigroup of depth two satisfies $W_0\ge\rho\ge0$.
 We refute three conjectures of the incidence-algebra paper by explicit depth-two witnesses.
@@ -131,7 +136,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 Eliahou and Fromentin constructed near-misses with $W_0=-\binom n3$ from sets $A$ with distinct sums up to length three \cite[Proposition 3.3]{EliahouFromentin2019}. Their band quotients gave the concentrated depth-five bound \cite[Lemma 5.1]{WilfDepth5}. In this paper we compute these quotients in the extremal family of Eliahou and Fromentin and we study the tangent cone of the semigroup ring.
 
-Section \ref{sec:notation} fixes the notation and recalls the identities used later. Section \ref{sec:identities} proves the profile identities, the Hilbert series identity, the genus formula and the type bound. Section \ref{sec:ef} computes the type, the Ap\'ery quotients and the Betti numbers in the extremal family. Section \ref{sec:cone} proves the criterion for a Cohen--Macaulay tangent cone and the type formula. Section \ref{sec:refuted} lists the refuted statements. Section \ref{sec:compressed} proves compression at every depth and describes the hypotheses (H1) and (H2). Section \ref{sec:noncompressed} gives non-compressed depth-thirteen extremal profiles, the Delgado family and an odd-depth witness. Section \ref{sec:topbetti} proves the top Betti number, regularity and stabilization formulas. Section \ref{sec:typeequality} relates the type to the top level and shows that three conjectures of the incidence-algebra paper are false. Section \ref{sec:duplication} proves the duplication formulas and the preservation criterion. Section \ref{sec:symclasses} proves the bounds for symmetric, pseudo-symmetric, irreducible and almost symmetric semigroups. Section \ref{sec:checks} lists the exact checks.
+Section \ref{sec:notation} fixes the notation and recalls the identities used later. Section \ref{sec:identities} proves the profile identities, the Hilbert series identity, the genus formula and the type bound. Section \ref{sec:ef} computes the type, the Ap\'ery quotients and the Betti numbers in the extremal family. Section \ref{sec:cone} proves the criterion for a Cohen--Macaulay tangent cone and the type formula. Section \ref{sec:cmrefute} shows that the implication from a Cohen--Macaulay tangent cone to $W_0\ge0$ is false. Section \ref{sec:refuted} lists the refuted statements. Section \ref{sec:compressed} proves compression at every depth and describes the hypotheses (H1) and (H2). Section \ref{sec:noncompressed} gives non-compressed depth-thirteen extremal profiles, the Delgado family and an odd-depth witness. Section \ref{sec:topbetti} proves the top Betti number, regularity and stabilization formulas. Section \ref{sec:typeequality} relates the type to the top level and shows that three conjectures of the incidence-algebra paper are false. Section \ref{sec:duplication} proves the duplication formulas and the preservation criterion. Section \ref{sec:symclasses} proves the bounds for symmetric, pseudo-symmetric, irreducible and almost symmetric semigroups. Section \ref{sec:checks} lists the exact checks.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -480,14 +485,14 @@ Let $S=\langle14,22,23\rangle\cup[56,\infty)$. Its tangent cone has Hilbert func
 The numerical data are $m=14$, $c=56$, $q=4$, $\rho=0$, $e=7$, $n=3$, $|L|=13$, $d_4=10$, $W_0=-1$ and $W=35$. In degree $2$ the tangent cone has basis elements $t^{75},t^{76},t^{77}$, each of order $2$. But $75+14=89$ has $\ord(89)=4$, since $89=23+22+22+22$. Hence $\ord(75+14)=4>2+1$, and multiplication by the initial form of $t^{14}$ is not injective. The exact rank test shows that no other linear form is a nonzerodivisor either. Thus $G$ is not Cohen--Macaulay.
 \end{proof}
 
-We also check that four further tangent cones are not Cohen--Macaulay. These are the three remaining depth-four near-misses $\langle16,25,26\rangle\cup[64,\infty)$, $\langle17,26,28\rangle\cup[68,\infty)$ and $\langle17,27,28\rangle\cup[68,\infty)$. We also check the genus-$221$ example $\langle60,91,94,98\rangle\cup[240,\infty)$ and the depth-five family $\langle19,26,27\rangle\cup[90,\infty)$. We record the resulting conjecture. % claim-ok: exact checks of the paper's own certificates
+We also check that four further tangent cones fail to be Cohen--Macaulay. These are the three remaining depth-four near-misses $\langle16,25,26\rangle\cup[64,\infty)$, $\langle17,26,28\rangle\cup[68,\infty)$ and $\langle17,27,28\rangle\cup[68,\infty)$. We also check the genus-$221$ example $\langle60,91,94,98\rangle\cup[240,\infty)$ and the depth-five family $\langle19,26,27\rangle\cup[90,\infty)$. % claim-ok: exact checks of the paper's own certificates
 
-\begin{conjecture}
-\label{conj:cm}
-If the tangent cone $\operatorname{gr}_{\mathfrak m}(k[S])$ is Cohen--Macaulay, then $W_0(S)\ge0$.
-\end{conjecture}
+We record the resulting implication as a remark, since Section \ref{sec:cmrefute} shows that it is false.
 
-We check the conjecture on all $1\,926$ semigroups with $m\le7$ and $q\le5$. We also check it on the concentrated depth-five searches and on every known family with negative $W_0$. We know no proof of it. % claim-ok: exact checks of the paper's own certificates
+\begin{remark}
+\label{rem:cmconjecture}
+The implication that a Cohen--Macaulay tangent cone forces $W_0(S)\ge0$ holds on all $1\,926$ semigroups with $m\le7$ and $q\le5$, and on the concentrated depth-five searches. Section \ref{sec:cmrefute} gives counterexamples, so the implication fails in general.
+\end{remark}
 
 We show that the type does not control the sign of $W_0$ in the way one might hope. We put $\mathrm{extra}=t(S)-|X_q|$, which is nonnegative by Theorem \ref{thm:typebound}.
 
@@ -498,6 +503,181 @@ The inequality $W_0(S)\ge\mathrm{extra}(\mathrm{extra}+1)$ fails for $S=\langle3
 
 \begin{proof}
 Here $q=4$, $\rho=1$, $e=31$, $n=4$, $|L|=17$, $p=(0,3,1,0,27)$, $\alpha=(1,2,1,5,1)$ and $d_4=10$. Direct computation gives $W_0=29$, $W=380$ and $t=33$. Since $|X_4|=28$, we get $\mathrm{extra}=5$ and $\mathrm{extra}(\mathrm{extra}+1)=30>29=W_0$.
+\end{proof}
+
+\section{Counterexamples to the tangent-cone conjecture}
+\label{sec:cmrefute}
+
+Section \ref{sec:cone} asks whether a Cohen--Macaulay tangent cone forces $W_0(S)\ge0$. We give a negative answer with one infinite family and a second example. We also prove the required criteria.
+
+For $d\ge2$ we put
+\[
+S_d=\langle14,\,14d+8,\,14d+9\rangle\cup[14(3d+1),\infty).
+\]
+We first compute the numerical invariants of $S_d$.
+
+\begin{theorem}
+\label{thm:cmfamily}
+Let $d\ge2$ and let $S_d=\langle14,14d+8,14d+9\rangle\cup[14(3d+1),\infty)$. Then
+\[
+\begin{gathered}
+m=14,\quad c=42d+14,\quad q=3d+1,\quad \rho=0,\quad e=7,\quad n=3,\\
+|L|=10d+3,\quad d_q=10,\quad t=8.
+\end{gathered}
+\]
+Also $W_0(S_d)=-1$ and $W(S_d)=28d+7$.
+\end{theorem}
+
+\begin{proof}
+Put $A=14d+8$ and $B=14d+9$. An element of $S_d\cap[0,c)$ has the form $14t+u$, where $u\in\{0,A,B,2A,2B,A+B\}$ and $t\ge0$. Indeed, a sum of three elements from $\{A,B\}$ is at least $3A=42d+24>c$. The residues modulo $14$ of these six values $u$ are $0,8,9,2,4,3$. Hence the least element of $S_d$ in each residue class is
+\[
+\begin{array}{c|ccccccc}
+r&0&1&2&3&4&5&6\\\hline
+w_r&0&42d+15&28d+16&28d+17&28d+18&42d+19&42d+20
+\end{array}
+\]
+\[
+\begin{array}{c|ccccccc}
+r&7&8&9&10&11&12&13\\\hline
+w_r&42d+21&14d+8&14d+9&42d+24&42d+25&42d+26&42d+27.
+\end{array}
+\]
+The residues $1,5,6,7,10,11,12,13$ do not occur below $c$, so their least elements are $c+r$. This is the Ap\'ery set of $S_d$ with respect to $14$. Write $w_r=r+14k_r$. Then
+\[
+\begin{gathered}
+k_8=k_9=d,\qquad k_2=k_3=k_4=2d+1,\\
+k_1=k_5=k_6=k_7=k_{10}=\cdots=k_{13}=3d+1.
+\end{gathered}
+\]
+By Lemma \ref{lem:genus}, $g(S_d)=\sum_{r=1}^{13}k_r=32d+11$. Hence $|L|=c-g(S_d)=10d+3$.
+
+We next find the primitive set. An integer at least $c+14$ is a sum of $14$ and another element of $S_d$, so every primitive element lies below $c+14$. An element of $S_d\cap[0,c)$ with $u\in\{2A,A+B,2B\}$ is a sum of two elements of $\{A,B\}$. An element with $t\ge1$ is a sum involving $14$. Hence the primitive elements below $c$ are $14,A,B$. In $[c,c+14)$, the four elements $c+1,c+5,c+6,c+7$ are primitive. The other ten elements are sums of two elements of $S_d\cap[0,c)$:
+\[
+\begin{gathered}
+c=14+42d,\quad c+2=2A+14d,\quad c+3=A+B+14d,\quad c+4=2B+14d,\\
+c+8=A+14(2d+1),\quad c+9=B+14(2d+1),\quad c+10=A+2A,\\
+c+11=A+(A+B),\quad c+12=B+(A+B),\quad c+13=B+2B.
+\end{gathered}
+\]
+For the four primitive elements, note that if one summand is at least $c$, then the sum is at least $c+14$. Thus both summands lie below $c$. A sum $14(t_1+t_2)+u_1+u_2$ below $c+14$ has $u_1+u_2\in\{0,A,B,2A,A+B,2B,3A,2A+B,A+2B,3B\}$. The residues of these ten values are $0,8,9,2,3,4,10,11,12,13$. None is $1,5,6,7$. Hence $c+1,c+5,c+6,c+7$ are primitive, and
+\[
+P=\{14,A,B,42d+15,42d+19,42d+20,42d+21\}.
+\]
+Thus $e=7$, $n=3$ and $p_q=4$. By Proposition \ref{prop:45}, $d_q=14-p_q=10$. We have $q=3d+1$ and $\rho=14q-c=0$. Therefore
+\[
+W_0(S_d)=3(10d+3)-(3d+1)\cdot10=-1,\qquad W(S_d)=7(10d+3)-(42d+14)=28d+7.
+\]
+
+The orders of the Ap\'ery elements are
+\[
+(\ord(w_0),\dots,\ord(w_{13}))=(0,1,2,2,2,1,1,1,1,1,3,3,3,3).
+\]
+The six elements of order $1$ are primitive. The four primitive elements at least $c+1$ exceed $w_4$. The elements $w_2=2A$, $w_3=A+B$ and $w_4=2B$ have order $2$. A factorization of length at least three has either at most one element other than $14$, or at least two. In the first case its residue modulo $14$ is $0,8$ or $9$, which is not $2,3$ or $4$. In the second case its sum is at least $2A+14=28d+30>w_4$. Thus $\ord(w_2)=\ord(w_3)=\ord(w_4)=2$.
+
+The elements $w_{10}=3A$, $w_{11}=2A+B$, $w_{12}=A+2B$ and $w_{13}=3B$ have order $3$. The four primitive elements at least $c+1$ cannot occur in their factorizations. Indeed, each difference $w_r-(c+j)$ with $10\le r\le13$ and $j\in\{1,5,6,7\}$ lies in $\{3,\dots,12\}$, and $S_d$ contains no positive integer below $14$. A factorization using only $14,A,B$ has the form $kA+lB+14t$. Modulo $14$ this gives $8k+9l\equiv r$. Also $kA+lB\le w_r<42d+28<4A$, so $k+l\le3$. The cases $k+l\le2$ give residues $0,8,9,2,3,4$. Thus $k+l=3$, which gives $l=r-10$ and $k=13-r$. Then $kA+lB=w_r$ and $t=0$. Thus the length is $3$, and the order is $3$.
+
+By Lemma \ref{lem:pf}, the type $t$ is the number of maximal elements of $\Ap(S_d,14)$. No one of the eight elements $w_1,w_5,w_6,w_7,w_{10},w_{11},w_{12},w_{13}$ is below another under the order of Lemma \ref{lem:pf}. All differences between distinct ones lie in $\{1,\dots,12\}$, and $S_d$ contains no positive integer below $14$. Each of the other six elements is below one of them:
+\[
+w_{10}-w_8=2A,\quad w_{11}-w_9=2A,\quad w_{10}-w_2=A,\quad w_{11}-w_3=A,\quad w_{12}-w_4=A.
+\]
+Also $w_1\in S_d$. Hence the maximal elements are exactly these eight, and $t=8$.
+\end{proof}
+
+We next record a criterion for the multiplicity element to be regular.
+
+\begin{lemma}
+\label{lem:cmregular}
+Let $S$ be a numerical semigroup of multiplicity $m$ and let $G=\operatorname{gr}_{\mathfrak m}(k[S])$. Suppose that multiplication by $x_m$ is one-to-one on every graded piece $G_d$ and that $G/(x_m)$ is finite-dimensional. Then $G$ is Cohen--Macaulay.
+\end{lemma}
+
+\begin{proof}
+The map $g\mapsto x_m g$ is one-to-one on every graded piece, so $x_m$ is a nonzerodivisor. If $x_m g=0$ for a nonzero $g\in G$, choose a nonzero homogeneous component $g_d$ of $g$. The terms $x_m g_d$ lie in distinct degrees. Thus $x_m g_d=0$, a contradiction. By hypothesis, $G/(x_m)$ is finite-dimensional. We choose homogeneous lifts of a basis of $G/(x_m)$. Repeated division by $x_m$ writes every homogeneous element as a $k[x_m]$-linear combination of these lifts. Hence $G$ is a finite module over $k[x_m]$. Since $\dim G=\dim k[S]=1$, the regular element $x_m$ gives depth at least $1$. Thus $\operatorname{depth}G=\dim G=1$, and $G$ is Cohen--Macaulay.
+\end{proof}
+
+We also need a property of a deficit function on the residue classes modulo $14$.
+
+\begin{lemma}
+\label{lem:cmdeficit}
+Let $d\ge2$ and put
+\[
+\delta_0=0,\quad
+\delta_r=\begin{cases}
+3d,&r\in\{1,5,6,7\},\\
+2d-1,&r\in\{2,3,4\},\\
+d-1,&r\in\{8,9\},\\
+3d-2,&r\in\{10,11,12,13\}.
+\end{cases}
+\]
+Put $f(x)=\lfloor x/14\rfloor-\delta_{x\bmod 14}$ for $x\ge0$. Then $f(x+y)\ge f(x)+f(y)$ for all $x,y\ge0$.
+\end{lemma}
+
+\begin{proof}
+Write $x=14a+r$ and $y=14b+s$ with $0\le r,s\le13$. Put $\varepsilon=1$ if $r+s\ge14$ and $\varepsilon=0$ otherwise. Then
+\[
+f(x+y)-f(x)-f(y)=\delta_r+\delta_s+\varepsilon-\delta_{(r+s)\bmod 14}.
+\]
+We group the indices into the five sets
+\[
+Z=\{0\},\quad S_1=\{8,9\},\quad S_2=\{2,3,4\},\quad S_3=\{1,5,6,7\},\quad S_4=\{10,11,12,13\}.
+\]
+The next table gives the minimum of the right side over all pairs $(r,s)$ with $r$ in the row set and $s$ in the column set.
+\[
+\begin{array}{c|ccccc}
+ &Z&S_1&S_2&S_3&S_4\\\hline
+Z&0&0&0&0&0\\
+S_1&0&0&0&d&d-2\\
+S_2&0&0&d-2&2d-1&2d-2\\
+S_3&0&d&2d-1&3d&3d-1\\
+S_4&0&d-2&2d-2&3d-1&3d-3
+\end{array}
+\]
+This table covers all $196$ ordered pairs. Every entry is nonnegative for $d\ge2$. Hence $f(x+y)\ge f(x)+f(y)$.
+\end{proof}
+
+We now prove that the tangent cone of $S_d$ is Cohen--Macaulay.
+
+\begin{theorem}
+\label{thm:cmfamilycm}
+Let $d\ge2$. The tangent cone $\operatorname{gr}_{\mathfrak m}(k[S_d])$ is Cohen--Macaulay, and its $h$-vector is $(1,6,3,4)$.
+\end{theorem}
+
+\begin{proof}
+Write $w_r=r+14k_r$ as in the proof of Theorem \ref{thm:cmfamily}. Define $\delta_r=k_r-\ord(w_r)$ for $0\le r\le13$. The tables of $k_r$ and $\ord(w_r)$ give
+\[
+\delta_0=0,\quad \delta_r=3d\ (r\in\{1,5,6,7\}),\quad \delta_r=2d-1\ (r\in\{2,3,4\}),
+\]
+\[
+\delta_r=d-1\ (r\in\{8,9\}),\quad \delta_r=3d-2\ (r\in\{10,11,12,13\}).
+\]
+These are the values of Lemma \ref{lem:cmdeficit}. Put $f(x)=\lfloor x/14\rfloor-\delta_{x\bmod14}$. For each $r$ we have $f(w_r)=k_r-\delta_r=\ord(w_r)$. Also $f(14)=1$ and $f(p)=1$ for every primitive $p$.
+
+Let $s\in S_d$ and write $s=w_r+14k$ with $k\ge0$. Then $f(s)=k_r+k-\delta_r=\ord(w_r)+k$. A factorization of $w_r$ of length $\ord(w_r)$ and $k$ copies of $14$ show that $\ord(s)\ge f(s)$. For the reverse inequality, let $s=p_1+\cdots+p_q$ be a factorization into primitive elements. Iterating Lemma \ref{lem:cmdeficit} gives $f(s)\ge\sum_i f(p_i)=q$. Hence $f(s)\ge\ord(s)$, and therefore $\ord(s)=f(s)$ for every $s\in S_d$.
+
+Thus $\ord(w_r+14k)=\ord(w_r)+k$ for every $r$ and every $k\ge0$. This is the condition of Theorem \ref{thm:cmcriterion}. In particular, $\ord(s+14)=\ord(s)+1$ for every $s\in S_d$. Multiplication by $x_{14}$ sends the basis class $[t^s]$ of $G_{\ord(s)}$ to the basis class $[t^{s+14}]$. Distinct elements $s$ give distinct classes, so this map is one-to-one on every graded piece. Also the classes $[t^{w_r}]$ generate $G$ as a $k[x_{14}]$-module, because $x_{14}^k[t^{w_r}]=[t^{w_r+14k}]$. Hence $G/(x_{14})$ is finite-dimensional. Lemma \ref{lem:cmregular} now shows that $G$ is Cohen--Macaulay.
+
+By Theorem \ref{thm:cmhilbert}, the $h$-increments are $h_i=\#\{w\in\Ap(S_d,14):\ord(w)=i\}$. The order table gives $(h_0,h_1,h_2,h_3)=(1,6,3,4)$.
+\end{proof}
+
+We obtain the counterexample to the implication in the previous section.
+
+\begin{corollary}
+\label{cor:cmrefute}
+The implication that a Cohen--Macaulay tangent cone forces $W_0(S)\ge0$ is false. The semigroup $\langle14,36,37\rangle\cup[98,\infty)$ is a counterexample with $W_0=-1$ and $W=63$.
+\end{corollary}
+
+\begin{proof}
+Put $d=2$ in Theorem \ref{thm:cmfamily} and Theorem \ref{thm:cmfamilycm}. Then $S_2=\langle14,36,37\rangle\cup[98,\infty)$, $W_0=-1$ and $W=28\cdot2+7=63$. Its tangent cone is Cohen--Macaulay.
+\end{proof}
+
+We record a second example with smaller $W_0$.
+
+\begin{proposition}
+\label{prop:cmsecond}
+Let $S=\langle77,193,198,202,205\rangle\cup[539,\infty)$. Then $m=77$, $c=539$, $q=7$, $\rho=0$, $e=47$, $n=5$, $|L|=47$, $d_7=35$, $t=62$, $W_0=-10$ and $W=1670$. The tangent cone $\operatorname{gr}_{\mathfrak m}(k[S])$ is Cohen--Macaulay with $h$-vector $(1,46,10,20)$.
+\end{proposition}
+
+\begin{proof}
+An exact computation with integer arithmetic gives the Ap\'ery set and the primitive set of $S$. It yields $e=47$, $n=5$, $p_7=42$, $|L|=47$ and $g=492$. Hence $d_7=77-42=35$, $W_0=5\cdot47-7\cdot35=-10$ and $W=47\cdot47-539=1670$. It also gives $t=62$ and the order counts $1,46,10,20$ for orders $0,1,2,3$. For every Ap\'ery element $w$ and every $0\le k\le w$, the check confirms $\ord(w+77k)=\ord(w)+k$. By Theorem \ref{thm:cmcriterion}, the tangent cone is Cohen--Macaulay. Theorem \ref{thm:cmhilbert} then gives the $h$-vector $(1,46,10,20)$.
 \end{proof}
 
 \section{Statements shown to be false}
@@ -522,6 +702,7 @@ CM implies $S$ symmetric. & $\langle4,5,6\rangle$. & $q=2$, $W_0=4$, CM, $|\math
 Gorenstein cone implies $S$ symmetric. & $\langle3,4\rangle$. & $q=2$, $W_0=0$, $\type(G)=1$, $|\mathrm{PF}|=2$. \\
 $W_0\ge0$ implies CM. & $\langle4,5,11\rangle$. & $W_0=0$, non-CM, obstruction $(11,1,3,2)$. \\
 $W_0\ge0$ implies CM. & $\langle5,6,9,13\rangle$. & $W_0=1$, non-CM, obstruction $(13,1,3,2)$. \\
+CM implies $W_0\ge0$. & $\langle14,36,37\rangle_{98}$. & $W_0=-1$, $W=63$, CM, $h$-vector $(1,6,3,4)$. \\
 \hline
 \end{tabular}
 \caption{Refuted statements with exact witnesses. In the fourth column, an obstruction is a tuple $(w,k,\ord(w+km),\ord(w)+k)$ violating Theorem \ref{thm:cmcriterion}.}
@@ -883,7 +1064,7 @@ We also record that a Cohen--Macaulay tangent cone does not force $\alpha_q\le n
 \section{Numerical duplications}
 \label{sec:duplication}
 
-We now prove the exact formulas for numerical duplications. Let $S$ be a numerical semigroup, let $E\subseteq S$ be a nonempty $S$-ideal, and let $b\in S$ be odd. The numerical duplication is $T=S\bowtie^b E:=2S\cup(2E+b)$ \cite[\S 1]{DAnnaStrazzanti2013}. Put $m=m(S)$, $X=\Ap(S,m)$, and let $Y=\Ap(E,m)$ be the set of least elements of $E$ in each class modulo $m$. Put $c(E)=\max(\mathbb Z\setminus E)+1$ and $g(E)=c(E)-|E\cap[0,c(E))|$. For $E\ne S$ put $D=S\setminus E$, $d=|D|$, $h=c(E)-c$ and $\gamma=|\operatorname{gen}_S(E)|$, where $\operatorname{gen}_S(E)$ is the minimal set of $S$-ideal generators of $E$.
+We next test how numerical duplications affect the Wilf number $W$ and the lower bound $W_0$ of the paper. We recall that a numerical duplication builds a new semigroup $T$ from a semigroup $S$ and an $S$-ideal. We prove exact formulas for the main invariants and for $W$ and $W_0$. Let $S$ be a numerical semigroup, let $E\subseteq S$ be a nonempty $S$-ideal, and let $b\in S$ be odd. The numerical duplication is $T=S\bowtie^b E:=2S\cup(2E+b)$ \cite[\S 1]{DAnnaStrazzanti2013}. Put $m=m(S)$, $X=\Ap(S,m)$, and let $Y=\Ap(E,m)$ be the set of least elements of $E$ in each class modulo $m$. Put $c(E)=\max(\mathbb Z\setminus E)+1$ and $g(E)=c(E)-|E\cap[0,c(E))|$. For $E\ne S$ put $D=S\setminus E$, $d=|D|$, $h=c(E)-c$ and $\gamma=|\operatorname{gen}_S(E)|$, where $\operatorname{gen}_S(E)$ is the minimal set of $S$-ideal generators of $E$.
 
 We first determine the Ap\'ery set.
 
@@ -1183,6 +1364,10 @@ For Proposition \ref{prop:efquotients} and Theorem \ref{thm:nobetti}, the check 
 
 For Theorem \ref{thm:cmcriterion}, the independent checker equals the Cohen--Macaulay status, the obstruction tuples and the type formula on $16$ examples. It also checks the criterion against exact linear algebra over the rational numbers on $477$ semigroups of genus at most $10$ with no mismatch. We find $17\,119$ semigroups with Cohen--Macaulay tangent cone among the $20\,065$ with $q=4$ and $m\le9$, and none with $W_0<0$. We find $3\,446$ such semigroups among the $4\,106$ of genus at most $14$. We find that the $14$ with $W_0<0$ all have $q=1$ and none is Cohen--Macaulay. We find $20$ candidates with $W_0<0$ among the $10\,643$ concentrated ones with $q=4$, $n=3$ and $10\le m\le24$, and none has a Cohen--Macaulay tangent cone. We check all $142$ two-generator pairs against Theorem \ref{thm:twogen}. % claim-ok: exact checks of the paper's own certificates
 
+For Lemma \ref{lem:cmdeficit} and Theorems \ref{thm:cmfamily} and \ref{thm:cmfamilycm}, the exact check uses integer arithmetic. It verifies the Ap\'ery table, the primitive set, the order table and the deficit table for every $2\le d\le60$. It checks the carry inequality of Lemma \ref{lem:cmdeficit} for all $196$ pairs $(r,s)$ with $0\le r,s\le13$. It checks $\ord(w+14k)=\ord(w)+k$ for every Ap\'ery element $w$ and every $0\le k\le w$ in the same range. All checks pass. % claim-ok: exact checks of the paper's own certificates
+
+For Proposition \ref{prop:cmsecond}, the exact check computes the Ap\'ery set, the primitive set and the orders with integer arithmetic. It verifies $\ord(w+77k)=\ord(w)+k$ for every Ap\'ery element $w$ and every $0\le k\le w$. It confirms the type and the $h$-vector. All checks pass. % claim-ok: exact checks of the paper's own certificates
+
 For Theorem \ref{thm:q13extremal}, the nine explicit realizations are checked for their multiplicity, conductor, depth, $\rho$, profile, $e$, $W_0$ and for the Hilbert functions of $Q_1,Q_2,Q_{13}$. The nine profiles are the support-$\{1,2\}$ minimum-bound profiles at depth thirteen for $3\le n\le9$ and the boundary profiles at $n=12,13$. % claim-ok: exact checks of the paper's own certificates
 
 For Theorems \ref{thm:h1h2}, \ref{thm:delgado} and Propositions \ref{prop:delgadoquotients}, \ref{prop:oddwitness} and \ref{prop:compressedexamples}, the exact check computes the Ap\'ery set, the strata $\beta_{j,r}$, the sumsets and the Hilbert functions of $Q_w$. It covers the Delgado family for $p=4,6,\dots,16$, the witness $S_7$, and nine compressed examples. These examples are the Eliahou--Fromentin depth-four members with $n=3,4,5,6$, the genus-$221$ semigroup and the depth-five semigroups for $m=19,21,23,25$. % claim-ok: exact checks of the paper's own certificates
@@ -1191,7 +1376,7 @@ For Theorems \ref{thm:dupapery}--\ref{thm:dupES}, \ref{thm:dupprincipal} and Cor
 
 For Theorems \ref{thm:sym}, \ref{thm:psym}, \ref{thm:almostsym} and \ref{thm:tgeewitness}, Corollaries \ref{cor:symeq}, \ref{cor:irreducible} and \ref{cor:almostsymeq}, and Proposition \ref{prop:pfsym}, the exact check covers all $331\,053$ Kunz semigroups with $2\le m\le8$ and $2\le q\le8$. Among them are $1\,423$ symmetric, $441$ pseudo-symmetric, $1\,864$ irreducible and $8\,697$ almost symmetric semigroups. No identity or bound fails. The complete genus tree through genus 23 contains $38\,786$ almost symmetric semigroups, and each satisfies $W_0\ge0$ and $W_0\ge(e-2)(q-1)-1$. Equality $W_0=0$ occurs only for $e=2$. The finite check for $(e,q)=(3,2)$ covers all $63$ coprime triples. % claim-ok: exact checks of the paper's own certificates
 
-The open problems are Conjecture \ref{conj:cm} and the proof of the observations that $W_0<0$ forces $t=|X_q|$ and $\alpha_q\ge n+1$. They also include a homological argument for the completion inequality or the conjecture of Wilf, and a homological description of near-misses beyond the type equality and the identities above. We also leave open the inequality $(e+\gamma)d\le2\gamma|L(S)|+2h(e+\gamma-1)$ for every $S$-ideal. We leave open $W_0(T)\ge0$ and $W_0(T)\ge W_0(S)$ for every duplication. We leave open $|X_q|\le e-1$ for every almost symmetric semigroup. We leave open whether (H1) and (H2) can hold with $W_0<0$ at large depth. We leave the sharp bound for the band at higher depth unchanged.
+We leave open the proof of the observations that $W_0<0$ forces $t=|X_q|$ and $\alpha_q\ge n+1$. We also leave open a homological argument for the completion inequality or the conjecture of Wilf, and a homological description of near-misses beyond the type equality and the identities above. We also leave open the inequality $(e+\gamma)d\le2\gamma|L(S)|+2h(e+\gamma-1)$ for every $S$-ideal. We leave open $W_0(T)\ge0$ and $W_0(T)\ge W_0(S)$ for every duplication. We leave open $|X_q|\le e-1$ for every almost symmetric semigroup. We leave open whether (H1) and (H2) can hold with $W_0<0$ at large depth. We leave the sharp bound for the band at higher depth unchanged.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -1263,9 +1448,9 @@ Marashdeh, M. F.: An upper bound for the type of a numerical semigroup, and a re
 % ours: earlier paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: Incidence algebras of Ap\'ery posets and Eliahou's graph. Preprint (2026).
 
-\bibitem[Project record(2026)]{WilfProof}
-% ours: internal proof note of the project
-Adrabi, A., Bennis, D., Fahid, B.: New theorems, reductions and exact checks from the Ultramath swarm. Project record (2026).
+\bibitem[Adrabi, Bennis and Fahid(2026s)]{WilfProof}
+% ours: proof note of the series
+Adrabi, A., Bennis, D., Fahid, B.: New theorems, reductions and exact checks from an Ultramath proof search. Preprint (2026).
 
 \end{thebibliography}
 

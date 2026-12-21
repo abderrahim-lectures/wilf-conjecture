@@ -1,0 +1,935 @@
+% Version: v1 (2026-12-21) - band-polytope bound L_q(n): proofs at (7,3) and (10,3), equality outside the band regime
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The band-polytope bound L_q(n) for general profiles: exact proofs at depths seven and ten, and equality outside the band regime},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{The band-polytope bound $L_q(n)$ for general profiles: exact proofs at depths seven and ten, and equality outside the band regime}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S$ be a numerical semigroup of depth $q$ with multiplicity $m$ and conductor $c$. Write $\rho=qm-c$, $L=S\cap[0,c)$, $n=|P\cap L|$, $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $F=W_0-\rho+nL_p$. For $q\ge4$ and $n\ge1$ put $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})$, $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$ and $L_q(n)=\min_{1\le k\le q}F_k(q,n)$, where $F_k$ is the closed form of the concentrated band minimum. Conjecture L states that $F\ge L_q(n)$ for every numerical semigroup of depth $q\ge4$. We prove $L_q(n)\ge\Bq_q(n)$ and show that $L_q(n)=\Bq_q(n)$ exactly when $q\le6$, $n=1$ or $n\ge q$. We evaluate $L_q$ at seven pairs and find $L_q(n)=\Phi_q(n)>\Bq_q(n)$ there. For $n=3$ we prove a level formula, support and capacity bounds for the band numbers, a band expansion of $F$, and a dual certificate criterion for linear relaxations. These tools give $F\ge-19$ for every depth-seven semigroup with $n=3$, and $F\ge-63$ for every depth-ten semigroup with $n=3$. The first bound is exact and gives $\delta(7,3)=-19=L_7(3)=\Phi_7(3)$, so $\Bq_7(3)+1=-23$ is false. The second bound gives $\Bq_{10}(3)+1=-80$ false and leaves $-63\le\delta(10,3)\le-46$. A shifted-family lemma realizes $F=\Phi_q(n)$ at each of the seven pairs, so equality in Conjecture L holds outside the band regime. Let $d=\gcd(n,q)$. Then $d$ divides $F$, every $\Bq_q^{(k)}(n)$, $\Bq_q(n)$, $\Phi_q(n)$ and $L_q(n)$. Hence $F\ge\Bq_q(n)+d$ for $q\ge7$ and $2\le n\le q-1$. At $(16,4)$ one has $L_{16}(4)=-1544$, and no concentrated semigroup reaches $L_{16}(4)+1$. For the AMED class $e=m-1$, there is a unique decomposable Ap\'ery element, of level $j_0$ with $2\le j_0\le q$. In this class $n\ge2$, $p_q=m-1-n$, $d_q=n+1$ and $F=n^2(q-1)+n-q-nj_0$. Hence $F\ge(n^2-n)(q-1)-q\ge q-2\ge2$, and $F\ge L_q(n)+2\ge\Bq_q(n)+2$. Thus no AMED semigroup reaches $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ or $L_q(n)+1$. For every $q\ge4$ and $n\ge2$ there is an AMED semigroup with $F=(n^2-n)(q-1)-q$. A conflict-grid proposition records $1699$ conflicts among $1701$ pairs with $4\le q\le60$ and $2\le n\le q-1$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, let $c=\max(\mathbb N\setminus S)+1$ be its conductor, let $P$ be its set of primitive elements, and let $e=|P|$ be its embedding dimension. We write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The number $W(S)=e|L|-c$ is the Wilf number.
+
+Let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, and let $W_0(S)$ be the Eliahou number of Eliahou and Fromentin \cite{EliahouFromentin2019}. Put $L_p(S)=\sum_{j=1}^{q-1}(j-1)p_j(S)$, where $p_j(S)$ counts the primitive elements in the $j$-th interval. By Proposition \ref{prop:22}, $W_0(S)$ is a lower bound for the Wilf number. The band bound of the series proves $W_0(S)-\rho+nL_p(S)\ge\Bq_q(n)$ for every profile \cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}. For concentrated profiles, where $L_p(S)=0$, the band-polytope bound strengthens this to $W_0(S)-\rho\ge L_q(n)$ (Theorem \ref{thm:concentrated}). The number $L_q(n)$ is the minimum over $1\le k\le q$ of an explicit function $F_k(q,n)$.
+
+We treat one question: does the bound $F(S)=W_0(S)-\rho(S)+nL_p(S)\ge L_q(n)$ hold for every profile, and which semigroups attain equality? We call this statement Conjecture L. It strengthens the band bound because $L_q(n)\ge\Bq_q(n)$ in general and $L_q(n)\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$ \cite[Theorem 4.5]{WilfStrictBandSparse}. The band bound has the sharp constant $\Bq_q(n)$, and the strict form is sharp at $(7,2)$ \cite[Corollary 4.6]{WilfStrictBandSparse}. By Lemma \ref{lem:seven}, $L_q(n)$ and $\Phi_q(n)$ can differ from $\Bq_q(n)$ outside the range where $L_q(n)=\Bq_q(n)$.
+
+We first settle Conjecture L at the two profiles that expose the conflict with the earlier prediction $\delta(q,n)=\Bq_q(n)+\gcd(n,q)$. For $(7,3)$ the prediction is $-23$, while $L_7(3)=\Phi_7(3)=-19$. For $(10,3)$ the prediction is $-80$, while $L_{10}(3)=-63$ and $\Phi_{10}(3)=-46$. Theorem \ref{thm:73} proves $F\ge-19$ for every depth-seven semigroup with $n=3$, and Theorem \ref{thm:103} proves $F\ge-63$ for every depth-ten semigroup with $n=3$. We give shifted-family semigroups that attain these values or bracket them.
+
+We next locate equality in Conjecture L outside the band regime. We evaluate $L_q(n)$ at seven pairs and find $L_q(n)=\Phi_q(n)>\Bq_q(n)$. At each of these pairs a concentrated shifted-family semigroup reaches $F=\Phi_q(n)=L_q(n)$ (Theorem \ref{thm:equality7}). We also prove integrality constraints and treat the AMED class $e=m-1$, which stays far above the bound.
+
+Section \ref{sec:recall} fixes the notation and recalls the series bounds. Section \ref{sec:n3} proves the level-cap lemmas and the dual certificate method for $n=3$. Section \ref{sec:q7} proves Conjecture L at $(7,3)$, and Section \ref{sec:q10} proves it at $(10,3)$. Section \ref{sec:equality} proves equality outside the band regime and records the conflict grid. Section \ref{sec:integrality} proves integrality and the AMED results. Section \ref{sec:checks} records the exact checks and the open problems.
+
+\section{Notation and recalled results}
+\label{sec:recall}
+
+This section fixes the notation used throughout and recalls the bounds of the series that the later sections invoke. We first define the invariants of a numerical semigroup.
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and embedding dimension $e=|P|$. Put $q=\lceil c/m\rceil$, $\rho=qm-c\in[0,m-1]$ and $L=S\cap[0,c)$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+We call the tuple $(p_1,\dots,p_{q-1})$ the profile of $S$; then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$. We call the profile concentrated when $(p_1,\dots,p_{q-1})=(n,0,\dots,0)$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, and set $\alpha_q=|X_q\setminus P|$ and $d_q=|D\cap I_q|$, where $D=S^*+S^*$ and $S^*=S\setminus\{0\}$. Put
+\[
+L_p:=\sum_{j=1}^{q-1}(j-1)p_j.
+\]
+We call $W_0(S)=n|L|-q\,d_q+\rho$ the Eliahou number. We call $W(S)=|P|\,|L|-c$ the Wilf number, and we write $F(S)=W_0(S)-\rho(S)+nL_p(S)$.
+
+For $q\ge4$ and $n\ge1$ put
+\[
+\begin{gathered}
+\Bq_q^{(k)}(n):=(q-k)\Bigl(n^2-\C{n+k-1}{k}\Bigr),\qquad
+\Bq_q(n):=\min_{1\le k\le q}\Bq_q^{(k)}(n),\\
+\Phi_q(n):=n^2-\C{n+q-2}{q-1}.
+\end{gathered}
+\]
+Let $H_m=\C{n+m-1}{m}$ for $m\ge0$. Following \cite[Theorem 4.3]{WilfStrictBandSparse}, define
+\begin{equation}
+\label{eq:Fk}
+F_k(q,n)=\begin{cases}
+H_k\bigl(n(q+1-2k)+2k-q\bigr)-n,&1\le k\le\lfloor(q+1)/2\rfloor,\\[2pt]
+aH_a+(k-q)H_k-n,\quad a=q+1-k,&\lfloor(q+1)/2\rfloor<k\le q,
+\end{cases}
+\end{equation}
+and put $L_q(n):=\min_{1\le k\le q}F_k(q,n)$. Let $\delta(q,n)$ be the minimum of $F(S)$ over numerical semigroups $S$ of depth $q$ with $|P\cap L|=n$ when the minimum exists.
+
+For $r\ge2$ and $1\le j\le q$, let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$, where $A=P\cap L$. For $j=q$ we use $X_q\setminus P$ in place of $X_j$. Put $b_j=\sum_{r\ge2}\beta_{j,r}$, $B_r=\C{n+r-2}{r}$, and
+\[
+h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}\quad(w\ge1),\qquad W_r=q+1-r.
+\]
+We recall the Eliahou--Fromentin identities for the Ap\'ery numbers.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup of depth $q$ and put $p_q=|P\cap[c,c+m)|$. Then
+\[
+W(S)=W_0(S)+p_q(|L|-q).
+\]
+\end{proposition}
+
+We next recall the band expansion of $F$.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfCorrectedGeneralProfiles}}]
+\label{lem:bandexp}
+Assume $q\ge4$. Then
+\[
+W_0(S)-\rho+nL_p
+=n(n-1)(q-1)+\sum_{r=2}^q\Bigl(-q\,h_r^{(q+1-r)}+n\sum_{w=1}^{q-r}h_r^{(w)}\Bigr).
+\]
+\end{lemma}
+
+We next recall the condensed Macaulay bound for the bands.
+
+\begin{lemma}[{\cite[Lemma 2.8]{WilfGeneralProfiles}}]
+\label{lem:bandmac}
+For every $w\ge1$ one has $h_1^{(w)}\le n-1$. For every $r\ge2$ one has
+\[
+r\,h_r^{(w)}\le\bigl(h_1^{(w)}+r-1\bigr)h_{r-1}^{(w)}.
+\]
+\end{lemma}
+
+We next recall when the minimum in $\Bq_q$ is reached at $k=q-1$.
+
+\begin{lemma}[{\cite[Lemma 2.10]{WilfCorrectedGeneralProfiles}}]
+\label{lem:criterion}
+For integers $q\ge4$ and $n\ge1$,
+\[
+\Bq_q(n)=\Phi_q(n)\quad\Longleftrightarrow\quad
+\bigl(q\in\{4,5,6\}\ \text{or}\ n=1\ \text{or}\ n\ge q\bigr).
+\]
+For $q\ge7$ and $2\le n\le q-1$ one has $\Bq_q^{(q-2)}(n)<\Phi_q(n)$.
+\end{lemma}
+
+We next recall the general-profile band bound.
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}}]
+\label{thm:band}
+Let $S$ be a numerical semigroup of depth $q\ge4$ and let $n=|P\cap L|\ge1$. Then
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+We next recall the concentrated bound in terms of $L_q$.
+
+\begin{theorem}[{\cite[Theorem 4.3]{WilfStrictBandSparse}}]
+\label{thm:concentrated}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ with $n=|P\cap L|$. Then
+\[
+W_0(S)-\rho(S)\ \ge\ L_q(n).
+\]
+\end{theorem}
+
+We next recall the strict form of the general-profile band bound.
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfStrictBandSparse}}]
+\label{thm:strictF}
+Every numerical semigroup $S$ of depth $q\ge7$ with $2\le n\le q-1$ satisfies
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ \Bq_q(n)+1.
+\]
+\end{theorem}
+
+We next recall the strict form of the concentrated bound.
+
+\begin{theorem}[{\cite[Theorem 4.5]{WilfStrictBandSparse}}]
+\label{thm:strict}
+Let $q\ge7$ and $2\le n\le q-1$. Then
+\[
+L_q(n)\ \ge\ \Bq_q(n)+1.
+\]
+\end{theorem}
+
+We state the central conjecture of the paper.
+
+\begin{conjecture}
+\label{conj:L}
+Let $S$ be a numerical semigroup of depth $q\ge4$ with $n=|P\cap L|\ge1$. Then
+\[
+F(S)=W_0(S)-\rho(S)+nL_p(S)\ \ge\ L_q(n).
+\]
+\end{conjecture}
+
+We deduce two consequences of the recalled bounds before proving the main results. We first compare $L_q(n)$ with $\Bq_q(n)$ for every pair.
+
+\begin{proposition}
+\label{prop:LB}
+For integers $q\ge4$ and $n\ge1$ one has $L_q(n)\ge\Bq_q(n)$.
+\end{proposition}
+
+\begin{proof}
+The formula of \eqref{eq:Fk} and the hockey-stick identities give, for $2\le k\le q$,
+\[
+F_k(q,n)=\Bq_q^{(k)}(n)+n\sum_{r=2}^k B_r\max(r-k,q+1-k-r,0).
+\]
+The sum is nonnegative. For $k=1$ and $k=q$ the two sides are equal by direct substitution. Hence $F_k(q,n)\ge\Bq_q^{(k)}(n)\ge\Bq_q(n)$ for every $k$, and the minimum over $k$ gives the claim.
+\end{proof}
+
+We next identify the pairs where $L_q(n)$ equals the band minimum.
+
+\begin{corollary}
+\label{cor:LBcriterion}
+For integers $q\ge4$ and $n\ge1$,
+\[
+L_q(n)=\Bq_q(n)\quad\Longleftrightarrow\quad
+\bigl(q\le6\ \text{or}\ n=1\ \text{or}\ n\ge q\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+For $k=q-1$ the second branch of \eqref{eq:Fk} has $a=2$, so
+\[
+F_{q-1}(q,n)=2H_2-H_{q-1}-n=n^2-\C{n+q-2}{q-1}=\Phi_q(n).
+\]
+Thus $L_q(n)\le\Phi_q(n)$ for every pair. Suppose that $q\le6$, $n=1$ or $n\ge q$. Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$. Hence $L_q(n)\le\Phi_q(n)=\Bq_q(n)$, and Proposition \ref{prop:LB} gives equality.
+
+Conversely, suppose that $q\ge7$ and $2\le n\le q-1$. Theorem \ref{thm:strict} gives $L_q(n)\ge\Bq_q(n)+1$, so $L_q(n)\ne\Bq_q(n)$. This proves the equivalence.
+\end{proof}
+
+We next evaluate $L_q(n)$ at the seven pairs where $\Phi_q(n)$ is larger than $\Bq_q(n)$ in the strict range.
+
+\begin{lemma}
+\label{lem:seven}
+At each of the seven pairs $(7,2),(7,3),(7,4),(7,5),(7,6),(8,2),(8,7)$ one has
+\[
+L_q(n)=\Phi_q(n)>\Bq_q(n).
+\]
+\end{lemma}
+
+\begin{proof}
+We substitute $q$ and $n$ in \eqref{eq:Fk} and list the values $F_1,\dots,F_q$. The next table gives these values, together with $\Phi_q(n)$ and $\Bq_q(n)$ computed from their definitions.
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$(q,n)$ & $(F_1,\dots,F_q)$ & $\Phi_q(n)$ & $\Bq_q(n)$\\ \hline
+%
+$(7,2)$ & $(12,13,10,3,-2,-3,0)$ & $-3$ & $-4$\\
+%
+$(7,3)$ & $(36,51,47,12,-15,-19,0)$ & $-19$ & $-24$\\
+%
+$(7,4)$ & $(72,126,136,31,-56,-68,0)$ & $-68$ & $-80$\\
+%
+$(7,5)$ & $(120,250,310,65,-152,-185,0)$ & $-185$ & $-202$\\
+%
+$(7,6)$ & $(180,435,610,120,-342,-426,0)$ & $-426$ & $-432$\\
+%
+$(8,2)$ & $(14,16,14,8,0,-4,-4,0)$ & $-4$ & $-6$\\
+%
+$(8,7)$ & $(294,861,1589,1463,-553,-1603,-1667,0)$ & $-1667$ & $-1750$
+\end{tabular}
+\end{center}
+
+In each row the smallest entry of the tuple equals $\Phi_q(n)$, and $\Phi_q(n)$ exceeds $\Bq_q(n)$. Hence $L_q(n)=\Phi_q(n)>\Bq_q(n)$ at all seven pairs.
+\end{proof}
+
+We also record the values at $(10,3)$, which enter Section \ref{sec:q10}.
+
+\begin{remark}
+\label{rem:values103}
+For $q=10$ and $n=3$ the tuple of \eqref{eq:Fk} is
+\[
+(F_1,\dots,F_{10})=(54,87,107,102,60,-10,-51,-63,-46,0).
+\]
+Hence $L_{10}(3)=-63$, while $\Phi_{10}(3)=-46$ and $\Bq_{10}(3)=-81$.
+\end{remark}
+
+\section{The \texorpdfstring{$n=3$}{n=3} level-cap lemmas and the dual certificate method}
+\label{sec:n3}
+
+This section proves the level formula, the support and capacity bounds, and the band expansion for $n=3$. It also proves the dual certificate criterion used in the exact computations of Sections \ref{sec:q7} and \ref{sec:q10}.
+
+Let $S$ be a numerical semigroup of depth $q\ge4$ with $n=|P\cap L|=3$. Then $B=P\cap L\setminus\{m\}$ has exactly two elements $b_1<b_2$. Let $j_i$ be the level of $b_i$, so that $b_i\in I_{j_i}$. Since the levels $I_j$ are ordered intervals and no positive primitive element lies in $I_0$, while $m\in I_1$, we have $1\le j_1\le j_2\le q-1$. Write
+\[
+u_i:=b_i-(j_i m-\rho)\in\{0,\dots,m-1\},\qquad
+x_i:=\frac{u_i}{m}\in[0,1),\qquad
+\alpha:=\frac{\rho}{m}\in[0,1).
+\]
+We first compute the level of every sum of $r$ elements of $B$.
+
+\begin{lemma}
+\label{lem:level}
+Let $r\ge2$ and $0\le a\le r$. Put $x_{a,r}:=a b_1+(r-a)b_2$ and $J_a:=a j_1+(r-a)j_2$. Then the level of $x_{a,r}$ is
+\[
+\lfloor (x_{a,r}+\rho)/m\rfloor
+=J_a+\Bigl\lfloor a x_1+(r-a)x_2-(r-1)\alpha\Bigr\rfloor.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $b_i=j_i m-\rho+u_i$, we have
+\[
+x_{a,r}+\rho
+=mJ_a-(r-1)\rho+a u_1+(r-a)u_2
+=m\bigl(J_a+a x_1+(r-a)x_2-(r-1)\alpha\bigr).
+\]
+Taking floors and using that $J_a$ is an integer gives the formula.
+\end{proof}
+
+We next bound the band numbers by the support of this level formula and by the Macaulay inequalities.
+
+\begin{lemma}
+\label{lem:caps}
+Let $S$ be a numerical semigroup of depth $q\ge4$ with $n=|P\cap L|=3$, and let $B=P\cap L\setminus\{m\}=\{b_1,b_2\}$ as above. For every pair $(j,r)$ with $r\ge2$ and $1\le j\le q$ one has the following facts.
+\begin{enumerate}[label=(\roman*)]
+\item $\beta_{j,r}=0$ unless $2\le r\le j\le q$.
+\item The following inequalities hold:
+\[
+\begin{aligned}
+\beta_{j,r}&\le\#\Bigl\{0\le a\le r:\ J_a+
+\Bigl\lfloor a x_1+(r-a)x_2-(r-1)\alpha\Bigr\rfloor=j\Bigr\}\\
+&\le\#\bigl\{0\le a\le r:\ \max(r,J_a-r+1)\le j\le\min(q,J_a+r-1)\bigr\}.
+\end{aligned}
+\]
+\item With $B_r=r+1$ and $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$ one has
+\[
+h_r^{(w)}\le B_r,\qquad
+B_{r-1}h_r^{(w)}\le B_r h_{r-1}^{(w)}
+\quad(3\le r\le q,\ 1\le w\le q+1-r).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), let $b\in B$. Then $b$ is a positive element of $S$ different from $m$, so $b\ge m+1$. An $r$-sum $x$ therefore satisfies $x+\rho\ge r(m+1)+\rho>rm$, so its level is at least $r$. Every decomposable Ap\'ery element lies below $c+m=(q+1)m-\rho$. Hence $r(m+1)\le x<(q+1)m$, which gives $r\le q$.
+
+For (ii), an element counted by $\beta_{j,r}$ has a representation as a sum of $r$ elements of $B$. Such representations are indexed by the number $a$ of copies of $b_1$. If two integers $a,a'$ give the same sum, then $(a-a')(b_1-b_2)=0$, so $a=a'$. Thus the element gives a unique $a$, and the first inequality follows from Lemma \ref{lem:level}. Since $x_1,x_2,\alpha\in[0,1)$, the expression inside the floor lies in $(-(r-1),r)$. Its floor lies in $\{-(r-1),\dots,r-1\}$. Hence $J_a-(r-1)\le j\le J_a+r-1$. Together with $r\le j\le q$ from (i), this gives the second inequality.
+
+For (iii), Lemma \ref{lem:bandmac} gives $h_1^{(w)}\le n-1=2=B_1$. We first show $h_r^{(w)}\le B_r$ by induction on $r\ge2$. For $r=2$,
+\[
+2h_2^{(w)}\le(h_1^{(w)}+1)h_1^{(w)}\le3\cdot2=6,
+\]
+so $h_2^{(w)}\le3=B_2$. If $h_{r-1}^{(w)}\le B_{r-1}=r$, then
+\[
+r h_r^{(w)}\le(h_1^{(w)}+r-1)h_{r-1}^{(w)}\le(r+1)h_{r-1}^{(w)}\le(r+1)r,
+\]
+so $h_r^{(w)}\le r+1=B_r$. For $3\le r\le q$ the same Macaulay inequality gives
+\[
+B_{r-1}h_r^{(w)}=r h_r^{(w)}
+\le(h_1^{(w)}+r-1)h_{r-1}^{(w)}
+\le(r+1)h_{r-1}^{(w)}=B_r h_{r-1}^{(w)}.
+\]
+This proves all claims.
+\end{proof}
+
+We next write $F$ as a linear function of the numbers $\beta_{j,r}$.
+
+\begin{lemma}
+\label{lem:exp3}
+With the notation of \cite[Lemma 2.9]{WilfCorrectedGeneralProfiles}, let $S$ be a numerical semigroup of depth $q\ge4$ with $n=|P\cap L|=3$. Then
+\[
+F(S)=6(q-1)+\sum_{r=2}^q\sum_{j=r}^q(2q-3j)\beta_{j,r}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:bandexp}, we have
+\[
+F(S)=n(n-1)(q-1)+\sum_{r=2}^q\Bigl(-q h_r^{(q+1-r)}+n\sum_{w=1}^{q-r}h_r^{(w)}\Bigr).
+\]
+Substitute $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$. For fixed $(j,r)$, the number of $w\in[1,q-r]$ with $j\le r+w-1$ is $q-j$. Hence the coefficient of $\beta_{j,r}$ is $n(q-j)-q$. With $n=3$ this coefficient equals $3(q-j)-q=2q-3j$, and the constant term is $n(n-1)(q-1)=6(q-1)$. By Lemma \ref{lem:caps}(i), the sum over $j$ starts at $j=r$. This gives the formula.
+\end{proof}
+
+We next state the dual certificate criterion for the linear relaxations of the band polytope. Let $c$ be a rational row vector, let $A$ be a rational matrix, and let $b$ be a rational column vector. Consider the system $\beta\ge0$ and $A\beta\le b$.
+
+\begin{lemma}
+\label{lem:dual}
+Suppose that $y\ge0$ is a rational vector and that $c+A^{T}y\ge0$ coordinatewise. Then every feasible $\beta$ satisfies $c\cdot\beta\ge-b\cdot y$. If in addition $F=6(q-1)+c\cdot\beta$ is an integer and $-b\cdot y>L_q(3)-6(q-1)-1$, then $F\ge L_q(3)$.
+\end{lemma}
+
+\begin{proof}
+For feasible $\beta\ge0$ and $y\ge0$ we have
+\[
+c\cdot\beta=(c+A^{T}y)\cdot\beta-y\cdot A\beta\ge -y\cdot b.
+\]
+If $F=6(q-1)+c\cdot\beta$ is an integer, then $c\cdot\beta$ is an integer. To reach $F\ge L_q(3)$, it is enough that $c\cdot\beta>L_q(3)-6(q-1)-1$, because then $c\cdot\beta\ge L_q(3)-6(q-1)$ by integrality. Together with the bound $c\cdot\beta\ge-b\cdot y$, this proves the claim.
+\end{proof}
+
+We now explain how the linear relaxations are built. Fix $q$ and a profile $(j_1,j_2)$ with $1\le j_1\le j_2\le q-1$. We take the nonnegative rationals $\beta_{j,r}$ for $2\le r\le j\le q$ as unknowns, and we use $c\cdot\beta=\sum_{j,r}(2q-3j)\beta_{j,r}$ as objective. The constraints are the cap bounds of Lemma \ref{lem:caps}(ii) and the band inequalities of Lemma \ref{lem:caps}(iii). The loose caps are the second inequality of Lemma \ref{lem:caps}(ii); they depend only on $(j_1,j_2)$ and $r$. We note that a single linear program with loose caps can be too weak, and the exact level floors are needed. For a rational box
+\[
+\mathcal B=[x_1^-,x_1^+]\times[x_2^-,x_2^+]\times[\alpha^-,\alpha^+]\subset[0,1)^3
+\]
+we define, for each $a\in\{0,\dots,r\}$, the exact minimum and maximum
+\[
+\ell_a=\min_{\mathcal B}\bigl(a x_1+(r-a)x_2-(r-1)\alpha\bigr),\qquad
+u_a=\max_{\mathcal B}\bigl(a x_1+(r-a)x_2-(r-1)\alpha\bigr).
+\]
+The box cap is
+\[
+\operatorname{cap}_{\mathcal B}(j,r)
+:=\#\bigl\{0\le a\le r:\ j-J_a\in[\lfloor\ell_a\rfloor,\lfloor u_a\rfloor]\bigr\}.
+\]
+Every point of $\mathcal B$ satisfies $\beta_{j,r}\le\operatorname{cap}_{\mathcal B}(j,r)$ by Lemma \ref{lem:level}. We partition $[0,1)^3$ by a finite binary box tree. For each leaf we use the box cap of that leaf as the right side of the linear program. A rational dual vector $y$ at a leaf proves the lower bound of Lemma \ref{lem:dual}. We check dual feasibility, the dual bound, and the box partition with rational arithmetic only.
+
+\section{Conjecture L at \texorpdfstring{$(7,3)$}{(7,3)}}
+\label{sec:q7}
+
+This section proves Conjecture L at depth seven with $n=3$ by the exact certificate method of Section \ref{sec:n3}. It also gives an explicit semigroup that reaches equality.
+
+\begin{theorem}
+\label{thm:73}
+With the notation of \cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}, every numerical semigroup of depth $q=7$ with $n=|P\cap L|=3$ satisfies
+\[
+F(S)=W_0(S)-\rho(S)+3L_p(S)\ \ge\ L_7(3)=-19.
+\]
+\end{theorem}
+
+\begin{proof}
+We use Lemma \ref{lem:exp3} with $q=7$. The objective is $F(S)=36+c\cdot\beta$ with $c\cdot\beta=\sum_{r,j}(14-3j)\beta_{j,r}$. The 21 profiles $1\le j_1\le j_2\le 6$ are handled by exact rational certificates as follows.
+
+For 17 profiles there is a single rational dual vector $y\ge0$ satisfying $c+A^{T}y\ge0$ and $-b\cdot y>-56$. Lemma \ref{lem:dual} then gives $c\cdot\beta>-56$.
+
+The remaining four profiles are $(1,2),(1,3),(2,2),(2,3)$. For these profiles the computation builds finite binary box trees with $152$, $15$, $80$ and $5$ leaves, respectively, for a total of $252$ leaves. At every leaf a rational dual vector satisfies Lemma \ref{lem:dual} with bound $-b\cdot y>-56$. The minimum of all leaf bounds is $-391/7=-55.857\ldots>-56$.
+
+In every one of the 21 profiles we therefore obtain $c\cdot\beta>-56$. Since $c\cdot\beta$ is an integer, this gives $c\cdot\beta\ge-55$. Hence $F(S)=36+c\cdot\beta\ge36-55=-19$. Lemma \ref{lem:seven} gives $L_7(3)=-19$, so the proof is complete.
+\end{proof}
+
+We next record the exact value of the minimum and the refutation of the competing prediction. We write $\delta(q,n)$ for the minimum of $F(S)$ over semigroups of depth $q$ with $|P\cap L|=n$.
+
+\begin{corollary}
+\label{cor:73}
+One has $\delta(7,3)=-19=L_7(3)=\Phi_7(3)$, and the prediction $\Bq_7(3)+\gcd(3,7)=-23$ is false.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:73} gives $\delta(7,3)\ge-19$. The semigroup of Example \ref{ex:witness73} has depth seven, $n=3$ and $F=-19$, so $\delta(7,3)=-19$. Lemma \ref{lem:seven} gives $L_7(3)=\Phi_7(3)=-19$. Direct evaluation of $\Bq_7^{(k)}(3)$ gives $\Bq_7(3)=-24$ at $k=5$, and $\gcd(3,7)=1$. Hence $\Bq_7(3)+\gcd(3,7)=-23$, which differs from $-19$.
+\end{proof}
+
+We next give a semigroup that reaches the bound.
+
+\begin{example}
+\label{ex:witness73}
+Let $S=\langle43,49,50\rangle\cup[270,\infty)$. Its exact invariants are
+\[
+m=43,\quad c=270,\quad q=7,\quad \rho=31,\quad e=18,\quad n=3,
+\]
+with profile $(3,0,0,0,0,0)$, $p_7=15$, $|L|=59$, $L_p=0$, $d_7=28$, $W_0=12$ and $W=792$. Hence
+\[
+F=W_0-\rho+3L_p=12-31=-19.
+\]
+Also $\Bq_7(3)=-24$, $\Phi_7(3)=-19$, $269\notin S$, and therefore the conductor is exactly $270$.
+\end{example}
+
+The witness in Example \ref{ex:witness73} matches the value $L_7(3)=-19$, so equality in Conjecture L holds at $(7,3)$. Since $L_7(3)\ne\Bq_7(3)$, this equality lies outside the band regime.
+
+\section{Conjecture L at \texorpdfstring{$(10,3)$}{(10,3)}}
+\label{sec:q10}
+
+This section proves Conjecture L at depth ten with $n=3$ by the same exact certificate method. We also bracket the minimum with an explicit shifted-family witness.
+
+\begin{theorem}
+\label{thm:103}
+With the notation of \cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}, every numerical semigroup of depth $q=10$ with $n=|P\cap L|=3$ satisfies
+\[
+F(S)=W_0(S)-\rho(S)+3L_p(S)\ \ge\ L_{10}(3)=-63.
+\]
+\end{theorem}
+
+\begin{proof}
+We use Lemma \ref{lem:exp3} with $q=10$. Here $F(S)=54+c\cdot\beta$ with $c\cdot\beta=\sum_{r,j}(20-3j)\beta_{j,r}$. The 45 profiles $1\le j_1\le j_2\le 9$ are covered by exact rational certificates.
+
+For 37 profiles there is a single rational dual vector $y\ge0$ satisfying $c+A^{T}y\ge0$ and $-b\cdot y>-118$. Lemma \ref{lem:dual} gives $c\cdot\beta>-118$.
+
+The remaining eight profiles have box trees. The leaf counts for the profiles $(1,2)$, $(1,3)$, $(1,4)$, $(1,5)$, $(2,2)$, $(2,3)$, $(2,4)$ and $(2,5)$ are $187$, $128$, $20$, $7$, $106$, $35$, $10$ and $5$. There are $498$ leaves in total. Every leaf has a rational dual vector with bound $-b\cdot y>-118$, and the minimum over all leaves is $-9911/84=-117.988\ldots>-118$.
+
+In all 45 profiles we obtain $c\cdot\beta>-118$. Since $c\cdot\beta$ is an integer, we get $c\cdot\beta\ge-117$. Hence $F(S)=54+c\cdot\beta\ge54-117=-63$. Remark \ref{rem:values103} gives $L_{10}(3)=-63$, and the proof is complete.
+\end{proof}
+
+We next state the resolution of the conflict at $(10,3)$ together with the bounds on $\delta(10,3)$.
+
+\begin{corollary}
+\label{cor:103}
+At $(q,n)=(10,3)$ one has $\Bq_{10}(3)=-81$, $\gcd(3,10)=1$, $L_{10}(3)=-63$ and $\Phi_{10}(3)=-46$. The prediction $\Bq_{10}(3)+\gcd(3,10)=-80$ is false, and
+\[
+-63\le\delta(10,3)\le-46.
+\]
+\end{corollary}
+
+\begin{proof}
+Remark \ref{rem:values103} gives $L_{10}(3)=-63$, $\Phi_{10}(3)=-46$ and $\Bq_{10}(3)=-81$. Also $\gcd(3,10)=1$, so $\Bq_{10}(3)+\gcd(3,10)=-80$. Theorem \ref{thm:103} gives $\delta(10,3)\ge-63>-80$, so the prediction is false. The semigroup of Example \ref{ex:witness103} has $F=-46$, so $\delta(10,3)\le-46$.
+\end{proof}
+
+We next give the shifted-family witness that supplies the upper bound.
+
+\begin{example}
+\label{ex:witness103}
+Let $S=\langle91,100,101\rangle\cup[837,\infty)$. Its exact invariants are
+\[
+m=91,\quad c=837,\quad q=10,\quad \rho=73,\quad e=39,\quad n=3,
+\]
+with profile $(3,0,0,0,0,0,0,0,0)$, $p_{10}=36$, $|L|=168$, $L_p=0$, $d_{10}=55$, $W_0=27$ and $W=5715$. Hence
+\[
+F=W_0-\rho+3L_p=27-73=-46=\Phi_{10}(3).
+\]
+\end{example}
+
+The lower bound of Theorem \ref{thm:103} and the witness of Example \ref{ex:witness103} leave the value of $\delta(10,3)$ between $-63$ and $-46$. We leave open the attainment of $-63$.
+
+\section{Equality outside the band regime}
+\label{sec:equality}
+
+This section constructs concentrated numerical semigroups that attain equality in Conjecture L at the seven pairs of Lemma \ref{lem:seven}. It also records the conflict grid between the predicted value $\Bq_q(n)+\gcd(n,q)$ and $L_q(n)$.
+
+We first analyze the shifted family. Let $q\ge4$ and $n\ge2$. Put $B=\{0\}$ when $n=2$. For $n\ge3$ put
+\[
+B=\{0,1,q,q^2,\dots,q^{n-3}\}.
+\]
+Let $D=\max B$. Put $K=2$ when $n=2$, and put $K=(q-2)D+1$ when $n\ge3$. Define
+\[
+m=(q-1)(K+D)+1,\qquad \rho=m-2K,\qquad c=qm-\rho=(q-1)m+2K,\qquad a=m+K,
+\]
+and let
+\[
+S=\langle\{m\}\cup(a+B)\rangle\cup[c,\infty).
+\]
+By construction, $B$ has size $n-1$ and $D=q^{n-3}$ for $n\ge3$. Every sum of $r\le q-1$ elements of $B$ has base-$q$ digits at most $r\le q-1$, so the multiset of summands is determined by the sum. Hence $|rB|=\C{n+r-2}{r}=B_r$ for $1\le r\le q-1$.
+
+We next compute the Ap\'ery level counts of this family.
+
+\begin{lemma}
+\label{lem:shifted}
+Let $q\ge4$ and $n\ge2$, and let $S$ be the shifted semigroup above. Then $S$ is concentrated with $n=|P\cap L|$, and
+\[
+\begin{gathered}
+\alpha_0=1,\quad \alpha_1=n-1,\quad \alpha_2=0,\\
+\alpha_{r+1}=B_r\ (2\le r\le q-2),\quad
+\alpha_q=B_{q-1},\quad d_q=\C{n+q-2}{q-1}.
+\end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a=m+K$. We first show that $P\cap L=\{m\}\cup(a+B)$. Each element $a+b$ lies in $S$ and is below $c$. Suppose that $a+b=s_1+s_2$ with $s_1,s_2\in S$ nonzero. If one summand is a multiple of $m$, then the other summand is congruent to $a+b$ modulo $m$ and lies between $1$ and $K+D<m$, which is impossible. Otherwise the smallest positive element of $S$ that is not a multiple of $m$ is $a$, so $s_1+s_2\ge2a>a+b$ because $a=m+K>K+D\ge b$. Hence $a+b$ is primitive. Conversely, let $s\in S\cap[0,c)$ be primitive. If $s$ is a multiple of $m$, then $s=m$. Otherwise $s=t m+r a+\sigma$ with $t\ge0$, $r\ge1$ and $\sigma\in rB$. If $t\ge1$ or $r\ge2$, then $s$ is decomposable. Hence $s=a+b$ for some $b\in B$. This proves the claim and shows that the profile is $(n,0,\dots,0)$.
+
+We next describe the Ap\'ery set. For $1\le r\le q-1$ and $\sigma\in rB$, put $x_{r,\sigma}=r a+\sigma$. We claim that $x_{r,\sigma}\in X$. Since $x_{r,\sigma}\in S$, it is enough to show that $x_{r,\sigma}-m\notin S$. Suppose that $x_{r,\sigma}-m=t m+s a+\tau$ with $t\ge0$, $s\ge0$ and $\tau\in sB$. Then
+\[
+(r-s)a+(\sigma-\tau)=(t+1)m,
+\]
+so $(r-s)m+(r-s)K+\sigma-\tau=(t+1)m$. Thus
+\[
+(t+1-r+s)m=(r-s)K+\sigma-\tau.
+\]
+First, $s\le r-1$ because $x_{r,\sigma}-m<(r-1)a+m<r a$ and every sum of $s\ge r$ left generators is at least $r a$. The right side lies between $0$ and $m-1$: it is at most $(r-s)K+rD\le(q-1)(K+D)=m-1$, and it is at least $K-(r-1)D\ge K-(q-2)D\ge1$. This is impossible for a nonzero multiple of $m$. Hence $x_{r,\sigma}-m\notin S$, and $x_{r,\sigma}\in X$.
+
+The elements $x_{r,\sigma}$ are pairwise distinct. For fixed $r$ this follows because the sums of $r$ elements of $B$ are distinct. For $r<r'$ we have $(r'-r)a=\sigma-\tau$, whose absolute value is at most $r'D\le(q-1)D<a$. It remains to compute their levels. For $b\in B$ the level of $a+b$ is $1$, because $a+b+\rho=2m+b-K$ and $0\le K-b\le K<m$. For $r\ge2$ we have
+\[
+x_{r,\sigma}+\rho=(r+1)m+(r-2)K+\sigma.
+\]
+The remainder $(r-2)K+\sigma$ lies between $0$ and $(q-3)K+(q-1)D<m$. Hence the level is $r+1$. Thus the elements $x_{r,\sigma}$ contribute $B_1=n-1$ to $\alpha_1$, nothing to $\alpha_2$, and $B_r$ to $\alpha_{r+1}$ for $2\le r\le q-1$. The last group lies in level $q$.
+
+We have now found $1+\sum_{r=1}^{q-1}B_r=\C{n+q-2}{q-1}$ distinct Ap\'ery elements: the element $0$ and the elements $x_{r,\sigma}$. Every remaining Ap\'ery element is primitive, because a decomposable Ap\'ery element is a sum of at least two elements of $B$ and hence equal to some $x_{r,\sigma}$. No primitive element lies in a level $2,\dots,q-1$ by the description of $P\cap L$. Hence every remaining Ap\'ery element lies in level $q$ and is primitive. Therefore $\alpha_q$ equals the number of elements $x_{q-1,\sigma}$, which is $B_{q-1}$, and $d_q=\sum_{i=0}^q\alpha_i=\C{n+q-2}{q-1}$. This completes the proof.
+\end{proof}
+
+We next evaluate $F$ on the shifted family.
+
+\begin{lemma}
+\label{lem:shiftedF}
+Under the conditions of Lemma \ref{lem:shifted} one has
+\[
+|L|=n+\C{n+q-2}{q-2},\qquad F(S)=\Phi_q(n).
+\]
+\end{lemma}
+
+\begin{proof}
+By Proposition \ref{prop:45} and Lemma \ref{lem:shifted},
+\[
+|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i
+=q+(q-1)(n-1)+\sum_{r=2}^{q-2}(q-r-1)B_r.
+\]
+We use the hockey-stick identity $\sum_{r=0}^{m}\C{n+r-2}{r}=\C{n+m-1}{m}$. It gives
+\[
+\sum_{r=2}^{q-1}B_r=\C{n+q-2}{q-1}-n,\qquad
+\sum_{r=2}^{q-1}rB_r=\frac{(n-1)(q-1)}{n}\C{n+q-2}{q-1}-(n-1).
+\]
+Substitution in the formula for $|L|$ and algebra give
+\[
+|L|=n+\frac{q-1}{n}\C{n+q-2}{q-1}=n+\C{n+q-2}{q-2}.
+\]
+Since the profile is concentrated, $L_p=0$, and Proposition \ref{prop:45} gives
+\[
+F(S)=W_0(S)-\rho(S)=n|L|-q\,d_q.
+\]
+Using $d_q=\C{n+q-2}{q-1}$, $n\C{n+q-2}{q-2}=(q-1)\C{n+q-2}{q-1}$, and $|L|=n+\C{n+q-2}{q-2}$, we get
+\[
+F(S)=n^2+(q-1)\C{n+q-2}{q-1}-q\C{n+q-2}{q-1}
+=n^2-\C{n+q-2}{q-1}=\Phi_q(n).
+\]
+This proves the claim.
+\end{proof}
+
+We next prove equality in Conjecture L at the seven pairs.
+
+\begin{theorem}
+\label{thm:equality7}
+At each of the seven pairs $(7,2),(7,3),(7,4),(7,5),(7,6),(8,2),(8,7)$ there is a concentrated numerical semigroup with
+\[
+F=W_0-\rho=\Phi_q(n)=L_q(n)>\Bq_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a pair $(q,n)$ from the list. Let $S$ be the shifted semigroup of Lemma \ref{lem:shifted} for this pair. Lemma \ref{lem:shiftedF} gives $F(S)=\Phi_q(n)$. Since the profile is concentrated, $L_p(S)=0$ and therefore $W_0(S)-\rho(S)=F(S)$. Lemma \ref{lem:seven} gives $\Phi_q(n)=L_q(n)>\Bq_q(n)$. Hence $S$ satisfies all the displayed equalities and inequalities. By Theorem \ref{thm:concentrated}, this equality is sharp for concentrated profiles.
+\end{proof}
+
+We next record the six explicit witnesses for $q=7$ and $(8,2)$. We list their generators and compute the invariants in the table below.
+
+\begin{example}
+\label{ex:witnesses}
+The six shifted-family semigroups are
+\[
+\begin{gathered}
+\langle13,15\rangle_{82},\qquad
+\langle43,49,50\rangle_{270},\qquad
+\langle259,295,296,302\rangle_{1626},\\
+\langle1771,2017,2018,2024,2066\rangle_{11118},\qquad
+\langle15,17\rangle_{109},\\
+\langle12355,14071,14072,14078,14120,14414\rangle_{77562},
+\end{gathered}
+\]
+where the lower index denotes the conductor. Their exact invariants are given in the next table.
+
+\begin{center}
+\small
+\begin{tabular}{*{12}{r}}
+$(q,n)$&$m$&$c$&$\rho$&$e$&$|L|$&$p_q$&$W_0$&$W$&$F$&$\Bq_q$\\ \hline
+%
+$(7,2)$&13&82&9&8&23&6&6&102&$-3$&$-4$\\
+%
+$(7,3)$&43&270&31&18&59&15&12&792&$-19$&$-24$\\
+%
+$(7,4)$&259&1626&187&179&130&175&119&21644&$-68$&$-80$\\
+%
+$(7,5)$&1771&11118&1279&1566&257&1561&1094&391344&$-185$&$-202$\\
+%
+$(7,6)$&12355&77562&8923&11899&468&11893&8497&5491170&$-426$&$-432$\\
+%
+$(8,2)$&15&109&11&9&30&7&7&161&$-4$&$-6$
+\end{tabular}
+\end{center}
+\end{example}
+
+For the remaining pair $(8,7)$ we use the parameters of the shifted family:
+\[
+B=\{0,1,8,64,512,4096\},\quad K=24577,\quad m=200712,\quad
+\rho=151558,\quad c=1454138.
+\]
+Lemma \ref{lem:shiftedF} gives $F=\Phi_8(7)=L_8(7)=-1667$ and $\Bq_8(7)=-1750$. We do not claim a direct generator-level computation for this large case; the general proof of Lemma \ref{lem:shiftedF} covers it.
+
+We next record the conflict grid between the prediction $\Bq_q(n)+\gcd(n,q)$ and the bound $L_q(n)$.
+
+\begin{proposition}
+\label{prop:grid}
+Among the $1701$ pairs $(q,n)$ with $4\le q\le60$ and $2\le n\le q-1$, exactly $1699$ satisfy
+\[
+\Bq_q(n)+\gcd(n,q)<L_q(n).
+\]
+The only remaining pairs are $(7,2)$ and $(8,2)$, and the first conflict is $(7,3)$, with $\Bq_7(3)=-24$ and $L_7(3)=-19$.
+\end{proposition}
+
+\begin{proof}
+For each pair in the range we evaluate $\Bq_q(n)$ as the minimum of the integers $\Bq_q^{(k)}(n)$ over $1\le k\le q$. We evaluate $L_q(n)$ as the minimum of the integers $F_k(q,n)$ from \eqref{eq:Fk}, and compute $\gcd(n,q)$ by the Euclidean algorithm. This exact integer computation covers $1701$ pairs. It finds $1699$ strict inequalities. The pairs $(7,2)$ and $(8,2)$ satisfy equality, because there $L_q(n)=\Phi_q(n)=\Bq_q(n)+1$ and $\gcd(n,q)=1$ or $2$ respectively. The first strict inequality in increasing $q$ and then $n$ occurs at $(7,3)$, where $\Bq_7(3)=-24$, $\gcd(3,7)=1$ and $L_7(3)=-19$.
+\end{proof}
+
+\section{Integrality obstruction and structured classes}
+\label{sec:integrality}
+
+This section proves divisibility constraints on $F$ and on the bound functions. We also analyze the AMED class $e=m-1$ and construct sharp AMED families.
+
+We first prove the integrality theorem.
+
+\begin{theorem}
+\label{thm:integrality}
+Let $S$ be a numerical semigroup of depth $q$ with $n=|P\cap L|$, and put $d=\gcd(n,q)$. Then $d$ divides each of
+\[
+W_0(S)-\rho(S)+nL_p(S),\qquad \Bq_q^{(k)}(n)\ (1\le k\le q),\qquad
+\Bq_q(n),\qquad \Phi_q(n),\qquad L_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+First, $W_0-\rho+nL_p=n(|L|+L_p)-q d_q$ by the definition of $W_0$. This is a linear combination of $n$ and $q$, so $d$ divides it.
+
+For each $k$, the identity $k\C{n+k-1}{k}=n\C{n+k-1}{k-1}$ and the congruences $q\equiv n\equiv0\pmod d$ give
+\[
+\begin{aligned}
+\Bq_q^{(k)}(n)&=(q-k)\Bigl(n^2-\C{n+k-1}{k}\Bigr)
+\equiv (-k)\Bigl(-\C{n+k-1}{k}\Bigr)\\
+&=k\C{n+k-1}{k}\equiv0\pmod d.
+\end{aligned}
+\]
+Hence every $\Bq_q^{(k)}(n)$, and therefore their minimum $\Bq_q(n)$, is divisible by $d$. The number $\Phi_q(n)=\Bq_q^{(q-1)}(n)$ is also divisible by $d$.
+
+For $L_q$, consider the two branches of \eqref{eq:Fk}. If $2k\le q+1$, then
+\[
+\begin{aligned}
+F_k(q,n)&=\C{n+k-1}{k}\bigl(n(q+1-2k)+2k-q\bigr)-n\\
+&\equiv 2k\C{n+k-1}{k}
+=2n\C{n+k-1}{k-1}\equiv0\pmod d.
+\end{aligned}
+\]
+If $2k>q+1$, put $a=q+1-k$. Then
+\[
+F_k(q,n)=a\C{n+a-1}{a}+(k-q)\C{n+k-1}{k}-n.
+\]
+The first term is $n\C{n+a-1}{a-1}$, which is divisible by $d$. The second term is congruent to $k\C{n+k-1}{k}=n\C{n+k-1}{k-1}$, which is also divisible by $d$. Hence all $F_k(q,n)$, and therefore their minimum $L_q(n)$, are divisible by $d$.
+\end{proof}
+
+We next upgrade the strict bound by the gcd.
+
+\begin{corollary}
+\label{cor:integrality}
+Let $q\ge7$, $2\le n\le q-1$ and $d=\gcd(n,q)$. Then $d$ divides $F(S)-\Bq_q(n)$ for every numerical semigroup $S$ of depth $q$ with $|P\cap L|=n$. Hence
+\[
+F(S)\ \ge\ \Bq_q(n)+d,
+\]
+and the value $\Bq_q(n)+1$ is unattainable when $d>1$.
+\end{corollary}
+
+\begin{proof}
+The band bound of Theorem \ref{thm:band} gives $F(S)\ge\Bq_q(n)$. The strict bound of Theorem \ref{thm:strictF} upgrades this to $F(S)\ge\Bq_q(n)+1$. Theorem \ref{thm:integrality} says that both $F(S)$ and $\Bq_q(n)$ are divisible by $d$, so $F(S)-\Bq_q(n)$ is a positive multiple of $d$. Thus $F(S)\ge\Bq_q(n)+d$. If $d>1$, the value $\Bq_q(n)+1$ is not a multiple of $d$ above $\Bq_q(n)$, so it cannot occur.
+\end{proof}
+
+We next record the obstruction at $(16,4)$ in Corollary \ref{cor:164}.
+
+\begin{corollary}
+\label{cor:164}
+At $(q,n)=(16,4)$ one has $L_{16}(4)=-1544$ and $d=\gcd(4,16)=4$. No concentrated semigroup of depth $16$ with $n=4$ reaches the value $L_{16}(4)+1=-1543$.
+\end{corollary}
+
+\begin{proof}
+Direct substitution in \eqref{eq:Fk} gives the minimum $-1544$, attained at $k=12$ and $k=13$. Let $S$ be a concentrated semigroup of depth $16$ with $n=4$. Then $L_p(S)=0$, so
+\[
+W_0(S)-\rho(S)=n|L|-q\,d_q=4|L|-16d_q,
+\]
+which is divisible by $4$. Since $-1543\equiv1\pmod4$, the value $-1543$ cannot occur.
+\end{proof}
+
+We next pass to the AMED class. We first record the Ap\'ery count identities used in its analysis.
+
+\begin{lemma}
+\label{lem:aperycount}
+With the notation of \cite[Proposition 4.5]{Eliahou2018}, let $S$ be a numerical semigroup of depth $q\ge4$ with $n=|P\cap L|$, $e=|P|$, $D=m-e$ and $b_j=\sum_{r\ge2}\beta_{j,r}$. Then
+\[
+D=\sum_{j=2}^q b_j,\qquad d_q=n+D.
+\]
+\end{lemma}
+
+\begin{proof}
+Every element of $P\setminus\{m\}$ is primitive and satisfies $p-m\notin S$, so it lies in $X$. Conversely, the primitive element $m$ does not lie in $X$, because $m-m=0\in S$. Let $x\in X\setminus\{0\}$ be decomposable. Then $x-m\notin S$, so every representation of $x$ as a sum of primitive elements avoids $m$. A primitive element in $[c,c+m)$ cannot appear in a sum of two positive elements below $c+m$. Hence $x$ is a sum of at least two elements of $B=P\cap L\setminus\{m\}$, and $x$ is counted by exactly one $\beta_{j,r}$ with $j\le q$. Conversely every element counted by some $\beta_{j,r}$ is a decomposable Ap\'ery element. Hence the decomposable Ap\'ery elements are counted by $\sum_{j,r}\beta_{j,r}=\sum_{j=2}^q b_j$. Since $|X|=m=1+(e-1)+\sum_{j=2}^q b_j$, we get $D=m-e=\sum_{j=2}^q b_j$.
+
+For $d_q$, Proposition \ref{prop:45} gives $d_q=\sum_{i=0}^q\alpha_i$. The level-$1$ Ap\'ery elements are the primitive elements of $P_1$ other than $m$, so $\alpha_1=p_1-1$. For $2\le j\le q-1$ the Ap\'ery elements in level $j$ split into $p_j$ primitives and $b_j$ decomposables, so $\alpha_j=p_j+b_j$. Finally $\alpha_q=b_q$. Summing gives $d_q=1+(p_1-1)+\sum_{j=2}^{q-1}(p_j+b_j)+b_q=n+D$.
+\end{proof}
+
+We can now prove the structure of the AMED class.
+
+\begin{theorem}
+\label{thm:amed}
+Let $S$ be a numerical semigroup of multiplicity $m$, depth $q\ge4$ and embedding dimension $e=|P|=m-1$. Then $D=m-e=1$. There is a unique decomposable Ap\'ery element $w$, and its level $j_0$ satisfies $2\le j_0\le q$.
+\end{theorem}
+
+\begin{proof}
+Lemma \ref{lem:aperycount} gives $D=\sum_{j=2}^q b_j=1$. Since $b_j$ counts decomposable Ap\'ery elements in level $j$, there is exactly one decomposable Ap\'ery element $w$. A decomposable Ap\'ery element is a sum of at least two primitive elements of $B$, each at least $m+1$. Hence $w\ge2m+2$, while $I_1$ ends at $2m-\rho\le2m$. Thus $j_0\ge2$. Every Ap\'ery element is at most $c+m-1$, so
+\[
+\frac{w+\rho}{m}\le\frac{c+m-1+\rho}{m}
+=\frac{qm+m-1}{m}<q+1,
+\]
+and therefore $j_0\le q$.
+\end{proof}
+
+We next compute the AMED band formula.
+
+\begin{proposition}
+\label{prop:amedformula}
+Let $S$ be a numerical semigroup of multiplicity $m$, depth $q\ge4$ and embedding dimension $e=m-1$, with unique decomposable Ap\'ery element of level $j_0$. Then $n\ge2$, $p_q=m-1-n$, $d_q=n+1$, and
+\[
+F(S)=n^2(q-1)+n-q-nj_0.
+\]
+\end{proposition}
+
+\begin{proof}
+We first show $n\ge2$. Suppose that $n=1$. Then $P\cap L=\{m\}$ and every other primitive element lies in $I_q$, hence is at least $c$. The unique decomposable Ap\'ery element $w$ cannot have a summand $m$, because $w-m\in S$ contradicts $w\in\Ap(S,m)$. Hence $w$ is a sum of at least two primitive elements, each at least $c$. Then $w\ge2c>c+m-1$, which contradicts $w\in\Ap(S,m)$. Thus $n\ge2$.
+
+Every primitive element different from $m$ is a nonzero Ap\'ery element at most $c+m-1$. Since $c\ge m+1$, the primitive set splits as $P=(P\cap L)\sqcup(P\cap I_q)$. Hence $e=n+p_q=m-1$, so $p_q=m-1-n$. Lemma \ref{lem:aperycount} gives $d_q=n+D=n+1$.
+
+We next express $|L|$. For $2\le j\le q-1$ we have $\alpha_j=p_j+b_j$, and $\alpha_1=p_1-1$. Proposition \ref{prop:45} gives
+\[
+|L|=q+(q-1)(p_1-1)+\sum_{j=2}^{q-1}(q-j)(p_j+b_j)
+=1+(q-1)n-L_p+qD-J,
+\]
+where $J=\sum_{j=2}^q j\,b_j$. Here $D=1$ and $J=j_0$, so $|L|=1+(q-1)n-L_p+q-j_0$. Substituting into $F=n|L|-q d_q+nL_p$ with $d_q=n+1$ gives
+\[
+F=n\bigl(1+(q-1)n-L_p+q-j_0\bigr)-q(n+1)+nL_p
+=n^2(q-1)+n-q-nj_0.
+\]
+This proves the formula.
+\end{proof}
+
+We next bound the AMED values away from the extremal constants. We first record the sign of $\Phi_q$.
+
+\begin{lemma}
+\label{lem:phineg}
+For integers $q\ge4$ and $n\ge2$ one has $L_q(n)\le\Phi_q(n)\le0$, and $\Phi_q(n)=0$ only at $(q,n)=(4,2)$.
+\end{lemma}
+
+\begin{proof}
+The value $k=q-1$ in \eqref{eq:Fk} gives $F_{q-1}(q,n)=\Phi_q(n)$, so $L_q(n)\le\Phi_q(n)$. For $n=2$ we have $\Phi_q(2)=4-\C{q}{q-1}=4-q\le0$, with equality only at $q=4$. For $n\ge3$ we have
+\[
+\C{n+q-2}{q-1}=\C{n+q-2}{n-1}\ge\C{n+2}{3}=\frac{n(n+1)(n+2)}{6}>n^2,
+\]
+because $(n+1)(n+2)-6n=(n-1)(n-2)>0$. Hence $\Phi_q(n)<0$.
+\end{proof}
+
+We can now bound the AMED values.
+
+\begin{corollary}
+\label{cor:amedbound}
+With the notation of \cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}, let $S$ be an AMED semigroup of depth $q\ge4$ with $n=|P\cap L|$. Then
+\[
+F(S)\ge(n^2-n)(q-1)-q\ge q-2\ge2,\qquad
+F(S)\ge L_q(n)+2\ge\Bq_q(n)+2.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $2\le j_0\le q$, Proposition \ref{prop:amedformula} gives
+\[
+F(S)=n^2(q-1)+n-q-nj_0\ge n^2(q-1)+n-q-nq=(n^2-n)(q-1)-q.
+\]
+For $n\ge2$ and $q\ge4$ this is at least $2(q-1)-q=q-2\ge2$. Lemma \ref{lem:phineg} gives $L_q(n)\le\Phi_q(n)\le0$, so $L_q(n)+2\le2\le F(S)$. Proposition \ref{prop:LB} gives $\Bq_q(n)\le L_q(n)$, and hence $F(S)\ge L_q(n)+2\ge\Bq_q(n)+2$.
+\end{proof}
+
+We next record that no AMED semigroup reaches the four extremal values.
+
+\begin{corollary}
+\label{cor:amednoattain}
+No AMED numerical semigroup of depth $q\ge4$ reaches any of the values $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ or $L_q(n)+1$.
+\end{corollary}
+
+\begin{proof}
+Let $S$ be an AMED semigroup of depth $q\ge4$ with $n=|P\cap L|$. Corollary \ref{cor:amedbound} gives $F(S)\ge L_q(n)+2>L_q(n)+1>L_q(n)$. It also gives $L_q(n)\ge\Bq_q(n)$, so $F(S)\ge\Bq_q(n)+2>\Bq_q(n)+1>\Bq_q(n)$. Hence none of the four equalities can hold.
+\end{proof}
+
+We finish the section with the sharp AMED families.
+
+\begin{theorem}
+\label{thm:amedsharp}
+For every $q\ge4$ and $n\ge2$ there is an AMED numerical semigroup of depth $q$ with $|P\cap L|=n$ and
+\[
+F=(n^2-n)(q-1)-q.
+\]
+\end{theorem}
+
+\begin{proof}
+We use Kunz coordinates. For a multiplicity $m$, a Kunz vector $k=(0,k_1,\dots,k_{m-1})$ defines a numerical semigroup when the inequalities $k_i+k_j\ge k_{i+j}$ for $i+j<m$ and $k_i+k_j+1\ge k_{i+j-m}$ for $i+j\ge m$ hold. The Ap\'ery elements are $w_i=i+m k_i$. An index $i$ is tight when equality holds for some pair at $i$, and $w_i$ is decomposable exactly for tight indices.
+
+We distinguish three families. In each family we check the Kunz inequalities and identify the tight index.
+
+If $q=2a$ with $a\ge2$, take $m=n+1$ and the vector $k_i=a$ for $1\le i\le m-2$, $k_{m-1}=2a$. For $i,j\le m-2$ we have $k_i+k_j\ge2a\ge k_{i+j}$ and $k_i+k_j+1\ge2a+1>a$. Equality at index $m-1$ occurs exactly for the pairs $p+q=m-1$ with $p,q\le m-2$. Hence $m-1$ is the unique tight index. Here $k_{m-1}=2a=q$, so the depth is $q$, and $w_{m-1}$ is the unique decomposable Ap\'ery element.
+
+If $q=2a+1$ and $n=2$, take $m=3$ and the vector $(0,2a+1,a)$. The only tight index is $1$, because $2k_2+1=2a+1=k_1$, while $2k_1>k_2$ and $k_1+k_2+1>k_1$. Here $k_1=2a+1=q$, so the depth is $q$ and the unique decomposable Ap\'ery element is $w_1$.
+
+If $q=2a+1$ and $n\ge3$, take $m=n+1$, $s=\lfloor(m-2)/2\rfloor$, $k_i=a$ for $1\le i\le s$, $k_i=a+1$ for $s<i\le m-2$, and $k_{m-1}=2a+1$. For $i+j\le m-2$ we have $k_i+k_j\ge2a>a+1\ge k_{i+j}$. For $i+j=m-1$ at least one of $i,j$ exceeds $s$, so $k_i+k_j\ge2a+1=k_{m-1}$. For $i+j>m$ we have $k_i+k_j+1\ge2a+1>a+1\ge k_{i+j-m}$. Equality occurs at index $m-1$ for the pairs $p+q=m-1$ with one index at most $s$; the middle pair for odd $m$ gives $2a+2$. Hence $m-1$ is the unique tight index. Here $k_{m-1}=2a+1=q$, so the depth is $q$.
+
+In all three families the largest coordinate is $q$, so the depth is $q$. The unique decomposable Ap\'ery element lies in level $q$, hence $j_0=q$, and all primitive elements lie below the conductor. Therefore the profile has $n=\sum_{j<q}p_j$ equal to the prescribed value and the semigroup is AMED. Corollary \ref{cor:amedbound} shows that the value $(n^2-n)(q-1)-q$ is the exact minimum.
+\end{proof}
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+This section records the exact checks and lists the open problems. We describe every check in words.
+
+The values $L_q(n)$ at the seven pairs of Lemma \ref{lem:seven} and at $(16,4)$ were checked by exact integer evaluation of the formula \eqref{eq:Fk}. The conflict grid of Proposition \ref{prop:grid} was checked by exact integer arithmetic on all $1701$ pairs with $4\le q\le60$ and $2\le n\le q-1$. The two certificate packages of Sections \ref{sec:q7} and \ref{sec:q10} were checked with rational arithmetic only. For $q=7$ and $n=3$ the package covers $21$ profiles, $17$ single duals and $4$ box trees with $252$ leaves, for $269$ dual checks in total; the minimum bound is $-391/7$. For $q=10$ and $n=3$ the package covers $45$ profiles, $37$ single duals and $8$ box trees with $498$ leaves, for $535$ dual checks in total; the minimum bound is $-9911/84$. Each check checks dual feasibility, the dual bound, and the box partition exactly. % claim-ok: exact checks of the own certificate packages
+
+The six shifted witnesses of Example \ref{ex:witnesses} were recomputed from their generators. For each example the computation recomputes the Ap\'ery set, the primitive set, the level counts $\alpha_j$ and $p_j$, and then computes $d_q$, $|L|$, $W_0$, $W$ and $F$. The results match the table in Example \ref{ex:witnesses}. For $(8,7)$ the parameters of Lemma \ref{lem:shifted} give the stated values through the general proof; we did not perform a direct generator-level computation for $m=200712$. The values in Examples \ref{ex:witness73} and \ref{ex:witness103} were recomputed from their generators in the same way.
+
+We leave open the following problems. We leave open Conjecture L for general profiles outside the proved cases $(7,3)$ and $(10,3)$; the next cases $q=8,9$ and $q\ge11$ with $n=3$ need an extension of the box-tree computation. We leave open the exact value of $\delta(10,3)$ between $-63$ and $-46$, and the attainment of $L_{10}(3)$ by a non-concentrated semigroup. We leave open the equality classification of Conjecture L when $L_q(n)<\Phi_q(n)$, and the question whether equality can occur in that range. By Corollary \ref{cor:164}, the case $L_q(n)+1$ at $(16,4)$ is excluded; attainment of $L_{16}(4)=-1544$ itself remains open. We do not include the concentrated classification for $n=2$, which depends on the strong bound $W_0-\rho\ge\Phi_q(2)=4-q$ and on a proof of $L_q(2)=-\lfloor(q-2)^2/8\rfloor$. We leave open the general form of the conjecture of Wilf.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfStrictBandSparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}

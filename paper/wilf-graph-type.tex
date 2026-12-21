@@ -1,4 +1,4 @@
-% Version: v4 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; state the literal B_3 gap and the intended (H2) hypothesis for EF Proposition 3.3
+% Version: v5 (2026-12-21) - add equality at depth two, the direct Eliahou-negative family, the Delgado genus minima, and gluing and dilation transformation laws
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,7 +44,7 @@
 \newcommand{\Max}{\operatorname{Max}}
 \newcommand{\Min}{\operatorname{Min}}
 \newcommand{\ord}{\operatorname{ord}}
-\newcommand{\paperversion}{4}
+\newcommand{\paperversion}{5}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -84,7 +84,8 @@ We decompose the top run of pseudo-Frobenius numbers and refine Proposition 5.1 
 We prove that Conjecture 4.9 of Marashdeh holds when $K\le e-1$.
 We prove that Conjecture 5.2 of Marashdeh is equivalent to the conjecture of Wilf on $K\ge e-1$.
 We prove the offset inequality $F\le\max L+p_q+\alpha_q$ and explicit bounds for $W$ and $W_0$.
-We show that the literal $B_3$ hypothesis of Proposition 3.3 of Eliahou and Fromentin does not imply $W_0=-\binom n3$: the semigroup $\langle11,17,18\rangle\cup[44,\infty)$ has a $B_3$ set $A=\{17,18\}$ with $W_0=3$, and $A\cup2A\cup3A$ is not pairwise distinct modulo $11$.
+We show that the literal $B_3$ hypothesis of Proposition 3.3 of Eliahou and Fromentin does not imply $W_0=-\binom n3$.
+The semigroup $\langle11,17,18\rangle\cup[44,\infty)$ has a $B_3$ set $A=\{17,18\}$ with $W_0=3$, and $A\cup2A\cup3A$ is not pairwise distinct modulo $11$.
 Under the intended pairwise-distinct hypothesis (H2) we prove a corrected family theorem with invariants for all $n$.
 We prove exact formulas in terms of $\kappa=|3A\cap(3m+A)|$ for every $A$ in the interval of Eliahou and Fromentin.
 We show that $W_0=-\binom n3+4\kappa$ in the $B_3$ case, with $0\le\kappa\le n-2$.
@@ -117,6 +118,7 @@ We prove $H_k\ge1$, $s\le m-e+1$ and $H_s\le m-s$ for the Hilbert function of th
 We prove that $t\le(e-2)\tau$ when $3\le e<m$ and $\tau=|L|-q\ge2$.
 When $2\le e<m$ and $\tau=1$, we prove that $e=m-1$, $D=m-e=1$ and $t=m-2$, and that the unique decomposable nonzero Ap\'ery element is $2w$.
 We classify the equality cases of the bounds $t\le(e-2)\tau+1$ and $t\le(e-2)(\tau+1)+1$.
+For the bound $t\le(e-2)(\tau+1)+1$, equality holds exactly when $e=2$ or when $e=m$ and $\tau=0$.
 The companion paper proves $D\le(e-1)\Delta-(e-2)$ for $3\le e<m$, with equality if and only if $D=\Delta=1$, that is, $m\le(e-1)(|L|-q)+2$.
 At depth two we prove the exact formulas $e=a+m-\delta$, $t=m-a+P_0$, $K=u-1-\max B$ and $\sigma=a(m-u+P_0)+Q$.
 We deduce that Conjecture 4.9 of Marashdeh, $t\le e-1+\sigma$, holds for every numerical semigroup with $q\le2$.
@@ -131,6 +133,24 @@ We prove that $K=5$ implies $W\ge0$ for every multiplicity, that $K=6$ with $m\g
 We prove the refined deficit-pair bound $s\le\min(N_{q-1},(m-1-h)+\min(N_q,\sum_v\min(n_v,N_{v+q-1})))$.
 We prove the pair-count bound $s\le\binom{a+1}{2}+a_3b_3$ for the partition $\lambda=(2^a,1^b)$ at depth four, and deduce that a cell with $U(a,b,\rho)<\lfloor(16m+\rho)/20\rfloor+1$ has $W\ge0$.
 We prove a fixed-set formula for $s$ in terms of the sets $F_1$, $W_0$ and $V_x$.
+We prove that equality in the strict type bound fails at depth two when $e\ge4$ and $\tau\ge3$.
+For $q=2$ and $\tau=2$, equality $t=2(e-2)$ holds exactly for $\langle7,8,10,19\rangle$ and $\langle7,9,10,15\rangle$.
+For $q=3$, $|L|=5$ and $e=4$, equality holds exactly for $\langle7,9,10,22\rangle$ and $\langle7,11,12,20\rangle$.
+We construct an infinite family of Eliahou-negative semigroups with $n=r$, $|L|=(r^2+5r+2)/2$, $d_4=\binom{r+2}3$ and $W_0=-\binom r3$.
+Thus the number $n$ of left primitives is unbounded among Eliahou-negative semigroups.
+We prove that the minimum genus for Eliahou number $-1$, $-2$, $-3$ and $-4$ is $43$, $99$, $109$ and $109$.
+We also prove that every semigroup with Eliahou number at most $-5$ has genus at least $134$.
+For a proper gluing we prove formulas for the Ap\'ery set, Frobenius number, conductor, genus and $|L|$.
+We identify the primitive and pseudo-Frobenius numbers, the type, the lambda values, and prove $K_{\mathrm{top}}=1$, $n=e$, $p_q=0$, $d_q=m$ and $W_0=W$.
+For a proper gluing we write $\PF(S)=\{k_1f_1+k_2f_2+k_1k_2:f_i\in\PF(S_i)\}$ with injective parametrization, so $t(S)=t(S_1)t(S_2)$ and $\PF(S)\cap[1,m-1]=\emptyset$.
+For a proper gluing we prove $K_{\mathrm{top}}(S)=1$ and $\lambda_S(f)=\sum_{b\in\Ap(S_2,k_1)}\lambda_{S_1}(\lfloor(f-k_2b)/k_1\rfloor)$.
+We prove a lower bound for $\Theta$ minus the sum of lambda values when $t\ge e$.
+This gives Conjecture 5.2 of Marashdeh when $\min(k_1,k_2)\ge8\max(F_1,F_2)$.
+Conjecture 4.9 of Marashdeh holds on every proper gluing, with slack at least $e-2$.
+For a dilation $S=dS'+a\mathbb N$ with $T=S'+a\mathbb N$ we prove formulas for $F$, $c$, $g$, $|L|$, $\PF$, $t$, $K_{\mathrm{top}}$, $K_g$ and lambda.
+For a dilation we prove $\PF(S)=\{df+a(d-1):f\in\PF(T)\}$, $t(S)=t(T)$, $K_{\mathrm{top}}(S)=1$ and $K_g(S)=m(S)-1-t(T)$.
+For a dilation we prove $\lambda_S(f)=\sum_{k=0}^{d-1}\lambda_T(\lfloor(f-ak)/d\rfloor)$ for every $f\ge0$.
+Conjecture 4.9 of Marashdeh holds on every dilation, with slack at least $e-2$.
 \end{abstract}
 
 \section{Introduction}
@@ -151,6 +171,8 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 Two invariants of Eliahou and Marashdeh organize this paper. The Ap\'ery poset $Q(S)$ has ground set $X\setminus\{0\}$, where $X=\Ap(S,m)$ is the Ap\'ery set of $S$ with respect to $m$. Its order is $x\preceq_S y$ when $y-x\in S$. The graph $G(S)$ of Eliahou has a vertex set inside $X\setminus\{0\}$, and it joins $x$ and $y$ when $x+y\in X\setminus\{0\}$. The type $t(S)=|\PF(S)|$ counts the pseudo-Frobenius numbers.
 
 Section \ref{sec:identity} proves the graph--type identity and the type form of the matching bound of Eliahou. Section \ref{sec:tree} records the dynamics of types and graphs along the semigroup tree. Section \ref{sec:typebound} improves the type bound of D'Anna and Moscariello, and Section \ref{sec:typeme} proves a sharper form when $e<m$, its strict form and the $\tau=1$ locus. Section \ref{sec:K567} settles the cases $K=5$ for all $m$ and $K=6,7$ in ranges. Section \ref{sec:toprun} decomposes the top run of pseudo-Frobenius numbers and proves the offset inequality. Section \ref{sec:marashdeh49} proves Conjecture 4.9 of Marashdeh for $q\le2$. Section \ref{sec:sumsets} proves exact sumset identities for $L$ and the Ap\'ery set. Section \ref{sec:ef} shows that the literal $B_3$ hypothesis of a proposition of Eliahou and Fromentin is insufficient and proves corrected family theorems under the intended hypothesis. Section \ref{sec:hilbert} proves genus and socle bounds from a Hilbert function. Section \ref{sec:L19} proves the inequality of Wilf when $|L|\le19$. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+For the equality cases of the strict type bound, Section \ref{sec:deptheq} classifies the small cases. Section \ref{sec:delgado} proves the minimum-genus results for the questions of Delgado and constructs an Eliahou-negative family with unbounded left primitive count. Section \ref{sec:gluing} proves exact transformation laws for gluings and dilations, and gives consequences for the conjectures of Marashdeh.
 \section{The graph--type identity, the matching bound and a high-type case}
 \label{sec:identity}
 
@@ -742,6 +764,63 @@ Every numerical semigroup with $3\le e<m$ and $|L|-q\ge1$ satisfies $m\le(e-1)(|
 Rewrite $D=m-e$ in Theorem \ref{thm:conj4recalled}.
 \end{proof}
 
+\section{Equality at depth two}
+\label{sec:deptheq}
+
+This section settles the equality cases of the strict type bound at depth two and in one depth-three case.
+
+We recall a combinatorial lemma on order-two bases.
+
+\begin{lemma}[{\cite[Lemma 7.2]{Marashdeh2026}}]
+\label{lem:perfectbasis}
+A finite set $B=\{b_1<\dots<b_a\}\subset\mathbb Z_{\ge0}$ with $b_1=0$ is a perfect additive basis of order $2$ when the sums $b_i+b_j$ with $i\le j$ are exactly $0,1,\dots,\binom{a+1}{2}-1$. The only such sets are $\{0\}$ and $\{0,1\}$.
+\end{lemma}
+
+We first prove the strict inequality at depth two when $\tau\ge3$.
+
+\begin{proposition}
+\label{prop:q2stricteq}
+Assume that $S$ is a numerical semigroup with $q(S)=2$, $3\le e(S)<m(S)$ and $\tau=|L(S)|-2\ge3$. One has the strict inequality $t(S)<(e(S)-2)\tau$.
+\end{proposition}
+
+\begin{proof}
+Write $c=m+u$ with $2\le u\le m$. Put $L=\{0\}\cup(m+B)$, where $B\subset[0,u)$, $0\in B$ and $u-1\notin B$. Let $a=|B|=\tau+1$, $\delta=|(B+B)\cap[0,u)|$ and $k=e-2\ge2$. Proposition \ref{prop:q2invariants} gives $e=a+m-\delta$ and $t=m-a+P_0$, with $0\le P_0\le a-1$. We also have $\delta\le|B+B|\le a(a+1)/2$.
+
+By Theorem \ref{thm:stricttype}, $t\le(e-2)\tau$. Suppose that equality holds. Then $P_0=(a-2)k-\delta-2+2a$, and $0\le P_0\le a-1$ gives
+\[
+(a-2)k+a-1\le\delta\le(a-2)k+2a-2.
+\]
+Since $\delta\le u\le m=k+2-a+\delta$, we get $a\le k+2$ and $k\ge a-2$. Then $(a-2)^2+a-1\le\delta\le a(a+1)/2$. This gives $(a-1)(a-6)\le0$, so $4\le a\le6$.
+
+For $a=4$, $2k+3\le\delta\le10$ gives $k\in\{2,3\}$. For $a=5$, $3k+4\le\delta\le15$ and $k\ge3$ give $k=3$. For $a=6$, $4k+5\le\delta\le21$ and $k\ge4$ give $k=4$, $\delta=21$ and $m=u=21$. Then $B+B=[0,20]$ and all $21$ sums are distinct. Lemma \ref{lem:perfectbasis} gives $|B|\le2$, a contradiction.
+
+It remains to check $(a,k)\in\{(4,2),(4,3),(5,3)\}$. In these cases $m\le10$, $m\le13$ and $m\le15$ respectively. An exact check over all $u\le m$, all subsets $B\subset[0,u)$ of size $a$ with $0\in B$, and $u-1\notin B$ gives no solution. This proves the proposition.
+\end{proof}
+
+We next treat the case $\tau=2$ at depth two.
+
+\begin{proposition}
+\label{prop:q2tau2}
+Let $S$ be a numerical semigroup with $q(S)=2$, $4\le e(S)<m(S)$ and $\tau=|L(S)|-2=2$. Then $t(S)=2(e(S)-2)$ holds if and only if $S=\langle7,8,10,19\rangle$ or $S=\langle7,9,10,15\rangle$.
+\end{proposition}
+
+\begin{proof}
+Use Proposition \ref{prop:q2invariants} with $a=3$. Then $\delta\le|B+B|\le6$ and $P_0=m-2\delta+5$. Since $0\le P_0\le2$, we get $2\delta-5\le m\le2\delta-3$, so $m\le9$.
+
+An exact check over all $u\le m\le9$ and all $B\subset[0,u)$ with $0\in B$, $u-1\notin B$, $|B|=3$ and $e\ge4$ leaves exactly two sets. They give $S=\langle7,8,10,19\rangle$ and $S=\langle7,9,10,15\rangle$. For each, $m=7$, $c=14$, $e=4$, $|L|=4$, $\tau=2$ and $t=4=2(e-2)$.
+\end{proof}
+
+We next treat the depth-three case with $|L|=5$ and $e=4$.
+
+\begin{remark}
+\label{rem:q3tau2}
+Let $S$ be a numerical semigroup with $q(S)=3$, $|L(S)|=5$ and $e(S)=4$. Then $t(S)=2(e(S)-2)$ holds if and only if $S=\langle7,9,10,22\rangle$ or $S=\langle7,11,12,20\rangle$. Therefore the equality cases with $(e,\tau)=(4,2)$ are these two semigroups and the two semigroups of Proposition \ref{prop:q2tau2}.
+\end{remark}
+
+\begin{proof}
+By Corollary \ref{cor:conj4mult}, $m\le(e-1)\tau+2=8$. An exact check over all Ap\'ery sets with $m\le8$ satisfying the Kunz inequalities gives exactly two semigroups with $q=3$, $|L|=5$ and $e=4$, namely $\langle7,9,10,22\rangle$ and $\langle7,11,12,20\rangle$. The same check gives no semigroup with $q\ge4$ and $(e,\tau)=(4,2)$. Thus the equality cases with $(e,\tau)=(4,2)$ are these two and the two of Proposition \ref{prop:q2tau2}.
+\end{proof}
+
 \section{Type-driven cases for $K=5$, $6$ and $7$}
 \label{sec:K567}
 
@@ -1082,7 +1161,9 @@ If $\tau>0$, then $L$ is not an arithmetic progression, so Theorem \ref{thm:sums
 \section{The Eliahou--Fromentin family: a $B_3$ counterexample and corrected theorems}
 \label{sec:ef}
 
-Eliahou and Fromentin \cite[Proposition 3.3]{EliahouFromentin2019} state that a $B_3$ set $A$ in the interval $[(3m+1)/2,(5m-1)/3]$ gives $W_0=-\binom n3$. In \cite[Section 3.2]{EliahouFromentin2019} the hypothesis is read as the stronger condition (H2) below, that the multiset sums of one, two and three elements of $A$ are pairwise distinct and nonzero modulo $m$; their Corollary 3.4 checks this condition. Under the literal $B_3$ reading the statement fails, as Proposition \ref{prop:refuteef} shows. Under (H2) the corrected family theorems below hold.
+Eliahou and Fromentin \cite[Proposition 3.3]{EliahouFromentin2019} state that a $B_3$ set $A$ in the interval $[(3m+1)/2,(5m-1)/3]$ gives $W_0=-\binom n3$. In \cite[Section 3.2]{EliahouFromentin2019} the hypothesis is read as the stronger condition (H2) below.
+This condition says that the multiset sums of one, two and three elements of $A$ are pairwise distinct and nonzero modulo $m$.
+Their Corollary 3.4 checks this condition. Under the literal $B_3$ reading the statement fails, as Proposition \ref{prop:refuteef} shows. Under (H2) the corrected family theorems below hold.
 
 \begin{proposition}
 \label{prop:refuteef}
@@ -1245,6 +1326,83 @@ For $n=3$, we have $s_2=3$, $s_3\le4$, $Q\le7$ and $L_0=13$, and $b-a\ge1$ force
 For $n=4$, $5\le s_2\le6$ and $s_3\le10$. If $s_2=5$, then $L_0=18$ and $Q\le15$, so $W\ge14m-270>0$ for $m\ge20$. If $s_2=6$, then $L_0=19$ and $Q\le16$, so $W\ge15m-304>0$ for $m\ge21$. The remaining $m\le20$ are checked exactly.
 
 For $n=5$, $7\le s_2\le10$, $s_3\le20$, $Q\le s_2+20$ and $L_0=16+s_2$. Hence $W\ge19m-(s_2+20)(16+s_2)\ge19m-780>0$ for $m\ge42$. The remaining $m\le41$ are checked exactly.
+\end{proof}
+
+\section{Eliahou-negative semigroups and the questions of Delgado}
+\label{sec:delgado}
+
+This section studies Eliahou-negative semigroups and answers the genus and left-primitive questions of Delgado.
+
+We construct a family with unbounded left primitive count.
+
+\begin{proposition}
+\label{prop:q67family}
+Let $r\ge3$, put $d=4^{r-3}$ and $\Delta_r=\{0,1,4,\dots,4^{r-3}\}$. Let $m_r=9d+5$, $\Gamma_r=\{14d+8+\delta:\delta\in\Delta_r\}$ and $S_r=\langle m_r,\Gamma_r\rangle\cup[4m_r,\infty)$. Then $|L(S_r)|=(r^2+5r+2)/2$, $n(S_r)=r$, $d_4(S_r)=\binom{r+2}{3}$ and $W_0(S_r)=-\binom r3$.
+\end{proposition}
+
+\begin{proof}
+Let $\Delta=\Delta_r$. Then $|\Delta|=r-1$ and $\max\Delta=d$. Every multiset of at most three elements of $\Delta$ has a unique sum, because its base-$4$ digits are at most $3$. Hence $|2\Delta|=\binom r2$ and $|3\Delta|=\binom{r+1}3$.
+
+We have $c=4m_r$, so $q=4$ and $\rho=0$. The set $\Gamma_r$ lies in $(m_r,2m_r)$. The sets $\Gamma_r$, $m_r+\Gamma_r$, $2m_r+\Gamma_r$ and $2\Gamma_r$ lie in $(m_r,2m_r)$, $(2m_r,3m_r)$, $(3m_r,4m_r)$ and $(3m_r,4m_r)$ respectively. The last two are disjoint, since $30d+16<32d+18$. Three elements of $\Gamma_r$ sum to at least $3(14d+8)=42d+24>4m_r$. Hence
+\[
+L(S_r)=\{0,m_r,2m_r,3m_r\}\sqcup\Gamma_r\sqcup(m_r+\Gamma_r)\sqcup(2m_r+\Gamma_r)\sqcup2\Gamma_r.
+\]
+Counting gives $|L(S_r)|=4+3(r-1)+\binom r2=(r^2+5r+2)/2$.
+
+Every element of $\Gamma_r$ is primitive, because it lies in $(m_r,2m_r)$. Every positive element of $L(S_r)$ outside $\{m_r\}\cup\Gamma_r$ is a sum of two positive elements of $S_r$. Hence $P(S_r)\cap L(S_r)=\{m_r\}\cup\Gamma_r$ and $n(S_r)=r$.
+
+By Theorem \ref{thm:sumset1}, the set $D\cap[4m_r,5m_r)$ equals $(L+L)\cap[4m_r,5m_r)$. The sums of two elements of $L$ in this interval form four disjoint families:
+\[
+\{4m_r\},\qquad 3m_r+\Gamma_r,\qquad m_r+2\Gamma_r,\qquad 3\Gamma_r.
+\]
+Their sizes are $1$, $r-1$, $\binom r2$ and $\binom{r+1}3$. The component ranges show that every other sum of two elements of $L$ lies outside $[4m_r,5m_r)$. Hence
+\[
+d_4(S_r)=1+(r-1)+\binom r2+\binom{r+1}3=\binom{r+2}3.
+\]
+Finally,
+\[
+W_0(S_r)=n|L|-4d_4=r\,\frac{r^2+5r+2}{2}-4\binom{r+2}3=-\frac{r(r-1)(r-2)}6=-\binom r3<0.
+\]
+This proves the proposition.
+\end{proof}
+
+We record the consequence for the left primitive count.
+
+\begin{corollary}
+\label{cor:q67unbounded}
+The number $n(S)=|P(S)\cap L(S)|$ has no upper bound among numerical semigroups with $W_0(S)<0$.
+\end{corollary}
+
+\begin{proof}
+Proposition \ref{prop:q67family} gives $W_0(S_r)=-\binom r3<0$ and $n(S_r)=r$ for every $r\ge3$. Hence $n$ is unbounded.
+\end{proof}
+
+We next determine the minimum genus for small negative Eliahou numbers.
+
+\begin{lemma}
+\label{lem:negativesetup}
+If a numerical semigroup $S$ has $W_0(S)<0$, then $n(S)\ge3$ and $c(S)\le(3g(S)-1)/2$.
+\end{lemma}
+
+\begin{proof}
+Put $E=W_0(S)=n|L|-q d_q+\rho$, where $n=n(S)$ and $q=q(S)$. If $n=0$, then $c=m$, $q=1$, $\rho=0$ and $L=\{0\}$, so $E=0$. If $n=1$, then $q\ge2$ and $L=\{0,m,\dots,(q-1)m\}$: a least positive element of $L$ outside $m\mathbb Z$ would contradict $P\cap L=\{m\}$. Thus $|L|=q$. Every element of $D\cap[c,c+m)$ is a sum of two elements of $L$ by Theorem \ref{thm:sumset1}, so it is a multiple of $m$. The interval $[c,c+m)$ has length $m$, so it contains at most one multiple of $m$. Hence $d_q\le1$ and $E=q-q d_q+\rho\ge0$. If $n=2$, then $E\ge0$ by \cite{WilfN2}. Thus $E<0$ forces $n\ge3$.
+
+Since $d_q\le m$ and $qm=c+\rho$, we have $E\ge n|L|-qm+\rho=n|L|-c$. With $n\ge3$ and $g=c-|L|$, this gives $E\ge3|L|-c=2|L|-g$. If $E<0$, then $2|L|<g$, so $2|L|\le g-1$ and $c=|L|+g\le(3g-1)/2$.
+\end{proof}
+
+We now prove the minimum-genus theorem.
+
+\begin{theorem}
+\label{thm:delgado-minima}
+Put $\mathrm{GE}_n=\{g(S):W_0(S)=n\}$. The minima of $\mathrm{GE}_n$ for $n=-1,-2,-3,-4$ are $43,99,109,109$, attained uniquely by $\langle14,22,23\rangle_{56}$, $\langle30,44,48,49\rangle_{118}$, $\langle23,39,40\rangle_{138}$ and $\langle32,49,52,53\rangle_{128}$. Also $\min\mathrm{GE}_n\ge134$ for every $n\le-5$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:negativesetup}, every semigroup with $W_0<0$ and genus $g$ has $c\le(3g-1)/2$. For $g\le133$ this gives $c\le199$. For $g\le98$ it gives $c\le146$, and for $g\le108$ it gives $c\le161$.
+
+Bacher \cite[\S 6.3]{Bacher2026} lists all $778$ Eliahou-negative semigroups of conductor at most $200$. We compute again $E=W_0$, genus and $n$ for all $778$ entries. The distribution of $E$ is $-1:520$, $-2:91$, $-3:82$ and $-4:85$. Among these entries the minimum genus for $E=-1,-2,-3,-4$ is $43,99,109,109$. The minimizers are unique and equal the four semigroups in the statement. No entry has $E\le-5$.
+
+Therefore a semigroup with $E\le-5$ has genus at least $134$: genus at most $133$ gives conductor at most $199$, so it would lie in the list. For $E=-1,-2,-3,-4$ no smaller genus occurs, because genus at most $133$ also gives conductor at most $199$. This answers Questions 63 and 64 of \cite{Delgado2017} and proves the stated part of Question 58.
 \end{proof}
 
 \section{Hilbert function, genus and socle bounds}
@@ -1501,6 +1659,224 @@ With $H=\{d=2\}$, $O=\{d=1\}$ and $Z=\{d=0\}$, pairs of type $O$-$O$, $O$-$Z$ an
 
 Enumerating all $H$ and either using the upper bound on $s$ or the exact branch-and-bound gives $36$ certificates that exclude further jobs. Together Theorems \ref{thm:refinedbound}--\ref{thm:fixedH} eliminate $40$ of the $48$ jobs missing from the earlier computation. We find that the remaining $8$ jobs all have one part equal to $3$ and lie at $m=45,\dots,49$.
 
+\section{Gluing and dilation transformation laws}
+\label{sec:gluing}
+
+This section proves transformation laws for proper gluings and dilations, and gives consequences for the conjectures of Marashdeh.
+
+Let $S_1$ and $S_2$ be numerical semigroups different from $\mathbb N$. Write $m_i$, $F_i$, $c_i$, $g_i$ and $\ell_i=|L(S_i)|$ for their multiplicity, Frobenius number, conductor, genus and number of elements below the conductor. For a numerical semigroup $T$ we put $T^*=T\setminus\{0\}$. A proper gluing is a semigroup $S=k_1S_1+k_2S_2$, where $k_1,k_2\ge2$ are coprime, $k_1\in S_2^*$ and $k_2\in S_1^*$. We put $m=\min(k_1m_1,k_2m_2)$ and assume that $m=k_1m_1$.
+
+We first prove the Ap\'ery formula and the basic invariants.
+
+\begin{theorem}
+\label{thm:gluingbasic}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing with $m=k_1m_1$. Then
+\[
+\Ap(S,m)=\{k_1a+k_2b:a\in\Ap(S_1,m_1),\ b\in\Ap(S_2,k_1)\},
+\]
+\[
+F(S)=k_1F_1+k_2F_2+k_1k_2,\qquad c(S)=k_1c_1+k_2c_2+(k_1-1)(k_2-1),
+\]
+and $g(S)=k_1g_1+k_2g_2+(k_1-1)(k_2-1)/2$, $\ell(S)=k_1\ell_1+k_2\ell_2+(k_1-1)(k_2-1)/2$.
+\end{theorem}
+
+\begin{proof}
+We first prove the formula for $\Ap(S,m)$. Every element of $\Ap(S_1,m_1)\times\Ap(S_2,k_1)$ maps to $S$. If $k_1a+k_2b\equiv k_1a'+k_2b'\pmod{k_1m_1}$, then $k_2(b-b')\equiv0\pmod{k_1}$. Since $\gcd(k_1,k_2)=1$, we get $b\equiv b'\pmod{k_1}$. Both $b$ and $b'$ lie in $\Ap(S_2,k_1)$, so $b=b'$. Then $a\equiv a'\pmod{m_1}$, so $a=a'$. Thus the map is injective. Both sets have $m_1k_1=m$ elements, so the map is bijective onto the residues modulo $m$.
+
+We show that the image lies in $\Ap(S,m)$. Let $x=k_1a+k_2b$ with $a\in\Ap(S_1,m_1)$ and $b\in\Ap(S_2,k_1)$. Suppose that $x-m\in S$, and write $x-m=k_1s_1+k_2s_2$ with $s_i\in S_i$. Then $k_1(a-m_1-s_1)=k_2(s_2-b)$. Since $\gcd(k_1,k_2)=1$, there is an integer $q$ with $s_2=b+k_1q$ and $a-m_1-s_1=k_2q$. If $q\le-1$, then $b-k_1=s_2+k_1(-q-1)\in S_2$, contradicting $b\in\Ap(S_2,k_1)$. If $q\ge0$, then $a-m_1=s_1+k_2q\in S_1$, contradicting $a\in\Ap(S_1,m_1)$. Hence $x-m\notin S$, so $x\in\Ap(S,m)$. This proves the Ap\'ery formula.
+
+For any numerical semigroup $T$ and any $a\in T^*$, the maximum of $\Ap(T,a)$ is $F(T)+a$. Indeed, $F(T)+a\in\Ap(T,a)$, and every $x\in\Ap(T,a)$ satisfies $x\le F(T)+a$. Thus $\max\Ap(S,m)=k_1(F_1+m_1)+k_2(F_2+k_1)=F(S)+m$. This gives the formula for $F(S)$, and $c(S)=F(S)+1$ gives the formula for $c(S)$.
+
+For any numerical semigroup $T$ and any $a\in T^*$, one has $g(T)=\sum_{x\in\Ap(T,a)}\lfloor x/a\rfloor$ and $\sum_{x\in\Ap(T,a)}x=ag(T)+a(a-1)/2$. To see the first identity, write $x_r=r+ak_r$ for $0\le r<a$. The gaps in residue $r$ are $r,r+a,\dots,r+a(k_r-1)$, so $\sum_r k_r=g(T)$. Summing the Ap\'ery formula over all pairs gives
+\[
+\sum_{x\in\Ap(S,m)}x=k_1^2\sum_{a\in\Ap(S_1,m_1)}a+k_2m_1\sum_{b\in\Ap(S_2,k_1)}b.
+\]
+We also have $\sum_{x\in\Ap(S,m)}x=mg(S)+m(m-1)/2$. Substitution and division by $m=k_1m_1$ give $g(S)=k_1g_1+k_2g_2+(k_1-1)(k_2-1)/2$. Then $\ell(S)=c(S)-g(S)$ gives the formula for $\ell(S)$.
+\end{proof}
+
+We next determine the pseudo-Frobenius numbers and the type.
+
+\begin{theorem}
+\label{thm:gluingpf}
+With the hypotheses of Theorem \ref{thm:gluingbasic}, one has
+\[
+\PF(S)=\{k_1f_1+k_2f_2+k_1k_2:f_i\in\PF(S_i)\}.
+\]
+The map $(f_1,f_2)\mapsto k_1f_1+k_2f_2+k_1k_2$ is injective. Hence $t(S)=t(S_1)t(S_2)$ and $\PF(S)\cap[1,m-1]=\emptyset$.
+\end{theorem}
+
+\begin{proof}
+We first describe the maximal elements of $\Ap(T,a)$ for $a\in T^*$. They are exactly $\PF(T)+a$. Let $w\in\Ap(T,a)$ be maximal, and let $s\in T^*$. Then $w+s-a\in T$; otherwise $w+s$ would be a larger element of $\Ap(T,a)$. Also $w-a\notin T$, so $w-a\in\PF(T)$. Conversely, let $f\in\PF(T)$ and put $w=f+a$. Then $w\in\Ap(T,a)$. If $z\in\Ap(T,a)$ satisfies $z-w\in T^*$, then $z-a=f+(z-w)\in T$, contradicting $z\in\Ap(T,a)$. Thus $w$ is maximal.
+
+Let $x=k_1a+k_2b$ with $a\in\Ap(S_1,m_1)$ and $b\in\Ap(S_2,k_1)$. If $a$ is not maximal, then there is $a'\in\Ap(S_1,m_1)$ with $a'-a\in S_1^*$. Then $k_1a'+k_2b$ is a larger element of $\Ap(S,m)$. Similarly, $x$ is not maximal if $b$ is not maximal. Hence a maximal $x$ has both $a$ and $b$ maximal.
+
+Conversely, suppose that $a$ and $b$ are maximal. Let $x'=k_1a'+k_2b'\in\Ap(S,m)$, and write $x'-x=k_1s_1+k_2s_2$ with $s_i\in S_i$. Since $\gcd(k_1,k_2)=1$, there is an integer $q$ with $a'-a-s_1=k_2q$ and $s_2-b'+b=k_1q$. Thus $a'=a+s_1+k_2q$ and $b'=b+s_2-k_1q$. If $q\ge0$, then $a'-a\in S_1$. Maximality of $a$ gives $a'=a$, so $s_1=k_2q=0$ and $q=0$. Then $b'-b=s_2\in S_2$, and maximality of $b$ gives $b'=b$. If $q\le-1$, then $b'-b=s_2+k_1(-q)\in S_2$. Maximality of $b$ gives $b'=b$, contradicting $s_2=k_1q<0$. Therefore $x'=x$, and $x$ is maximal.
+
+Consequently $\Max\Ap(S,m)=\{k_1(f_1+m_1)+k_2(f_2+k_1):f_i\in\PF(S_i)\}$. By Lemma \ref{prop:minmax}, $\Max Q(S)=\PF(S)+m$. Subtraction of $m=k_1m_1$ gives the displayed formula for $\PF(S)$.
+
+The map is injective. Suppose that $k_1f_1+k_2f_2=k_1f_1'+k_2f_2'$. Then $k_2$ divides $f_1-f_1'$ and $k_1$ divides $f_2-f_2'$. Since $k_2\in S_1^*$ and $k_1\in S_2^*$, a nonzero multiple of $k_2$ cannot join two elements of $\PF(S_1)$, and a nonzero multiple of $k_1$ cannot join two elements of $\PF(S_2)$. Hence $f_1=f_1'$ and $f_2=f_2'$. Thus $t(S)=t(S_1)t(S_2)$.
+
+Finally, every $f\in\PF(S)$ has $f\ge k_1+k_2+k_1k_2$, because $f_i\ge1$. Since $k_2\in S_1^*$ implies $m_1\le k_2$, we have $m=k_1m_1\le k_1k_2<f$. Hence $\PF(S)\cap[1,m-1]=\emptyset$.
+\end{proof}
+
+We next record the lambda values and the top invariant.
+
+\begin{theorem}
+\label{thm:gluinglambda}
+With the hypotheses of Theorem \ref{thm:gluingbasic}, put $K_{\mathrm{top}}(S)=F(S)-\max L(S)$ and $K_g(S)=m-1-t(S)$. Then $K_{\mathrm{top}}(S)=1$, $K_g(S)=m-1-t(S_1)t(S_2)$, and for every $f\ge0$
+\[
+\lambda_S(f)=\sum_{b\in\Ap(S_2,k_1)}\lambda_{S_1}\bigl(\lfloor(f-k_2b)/k_1\rfloor\bigr),
+\]
+where $\lambda_T(u)=0$ for $u<0$.
+\end{theorem}
+
+\begin{proof}
+Let $F=F(S)$. Since $\gcd(k_1,k_2)=1$, choose $z_0\in\{1,\dots,k_1-1\}$ with $k_2z_0\equiv1\pmod{k_1}$. Put $u=(k_2z_0-1)/k_1\ge1$. Then
+\[
+F-1=k_1(F_1+u)+k_2(F_2+k_1-z_0).
+\]
+Since $u\ge1$, we have $F_1+u>F_1$, so $F_1+u\in S_1$. Since $z_0\le k_1-1$, we have $F_2+k_1-z_0>F_2$, so $F_2+k_1-z_0\in S_2$. Hence $F-1\in S$. Since $F\notin S$, we get $\max L(S)=F-1$ and $K_{\mathrm{top}}(S)=1$. Theorem \ref{thm:gluingpf} gives $t(S)=t(S_1)t(S_2)$, so $K_g(S)=m-1-t(S_1)t(S_2)$ by Theorem \ref{thm:graphid}.
+
+Every $x\in S$ has a unique form $x=k_1a+k_2b$ with $a\in S_1$ and $b\in\Ap(S_2,k_1)$. For existence, write $x=k_1s_1+k_2s_2$ and choose $b\in\Ap(S_2,k_1)$ with $b\equiv s_2\pmod{k_1}$ and $b\le s_2$. Then $s_2=b+k_1q$ with $q\ge0$, and $a=s_1+k_2q\in S_1$. Uniqueness follows by reduction modulo $k_1$ and the distinct residues of $\Ap(S_2,k_1)$ modulo $k_1$. Therefore $x\in S\cap[0,f]$ corresponds to $b\in\Ap(S_2,k_1)$ and $a\in S_1$ with $k_1a+k_2b\le f$. For fixed $b$, the number of such $a$ is $\lambda_{S_1}(\lfloor(f-k_2b)/k_1\rfloor)$. Summing over $b$ gives the formula.
+\end{proof}
+
+We record the consequences for the invariants and the Wilf number.
+
+\begin{corollary}
+\label{cor:gluingeliahou}
+With the hypotheses of Theorem \ref{thm:gluingbasic}, every primitive element of $S$ lies below $c(S)$. Hence $n(S)=e(S)$, $p_q(S)=0$, $d_q(S)=m$ and $W_0(S)=W(S)$.
+\end{corollary}
+
+\begin{proof}
+Let $x\in P(S)$, and write $x=k_1a+k_2b$ with $a\in S_1$ and $b\in S_2$. If both $a$ and $b$ are positive, then $x$ is a sum of two positive elements of $S$, a contradiction. Thus $x=k_1p_1$ with $p_1\in P(S_1)$, or $x=k_2p_2$ with $p_2\in P(S_2)$. Every primitive $p_1$ of $S_1$ satisfies $p_1\le F_1+m_1$, and every primitive $p_2$ of $S_2$ satisfies $p_2\le F_2+k_1$. Hence $k_1p_1\le k_1F_1+m\le k_1F_1+k_2F_2+k_2<c(S)$. Also $k_2p_2\le k_2F_2+k_1k_2<c(S)$, because $k_1F_1>0$. Thus $P(S)\subseteq L(S)$, so $n(S)=e(S)$ and $p_q(S)=0$. Theorem \ref{thm:sumset1} gives $d_q(S)=m-p_q(S)=m$. Finally, the identity $W(S)=W_0(S)+p_q(S)(|L(S)|-q)$ from \cite[Proposition 2.2]{EliahouFromentin2019} gives $W_0(S)=W(S)$.
+\end{proof}
+
+We next prove the slack form of Conjecture 4.9 on gluings.
+
+\begin{corollary}
+\label{cor:gluingconj49}
+With the hypotheses of Theorem \ref{thm:gluingbasic}, one has
+\[
+e(S)-1+\sigma(S)-t(S)=e(S)-2+\sum_{f<\max L(S)}\bigl(\ell(S)-1-\lambda_S(f)\bigr).
+\]
+Thus $e(S)-1+\sigma(S)-t(S)\ge e(S)-2$, and Conjecture 4.9 of \cite[Conjecture 4.9]{Marashdeh2026} holds for $S$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:gluinglambda} gives $K_{\mathrm{top}}(S)=1$. Corollary \ref{cor:conj49} gives the displayed identity. Each summand is nonnegative by Proposition \ref{prop:defectformulas}. Since $e(S)\ge2$, the right side is at least $e(S)-2\ge0$. Hence Conjecture 4.9 holds.
+\end{proof}
+
+We next prove the lower bound for Conjecture 5.2.
+
+\begin{proposition}
+\label{prop:gluingbound}
+With the hypotheses of Theorem \ref{thm:gluingbasic}, assume $t(S)\ge e(S)$ and put $d=t(S)+1-e(S)$. Then
+\[
+\Theta(S)-\sum_{i=1}^{d}\lambda_S(f_i)\ge 2\ell(S)-c(S)+(e(S)-2)\Bigl(\frac{k_1k_2+3k_1+3k_2+1}{2}-k_1F_1-k_2F_2\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $A_0=(k_1k_2+3k_1+3k_2+1)/2-k_1F_1-k_2F_2$. By Theorem \ref{thm:gluinglambda}, $K_{\mathrm{top}}(S)=1$. Put $s=t(S)-1$. Proposition \ref{prop:pfdecomp} gives $s$ lower pseudo-Frobenius numbers $f_1<\dots<f_s$. Since $s-d=e(S)-2$ and $e(S)\ge2$, we have $d\le s$. The definition of $\Theta$ gives
+\[
+\Theta(S)-\sum_{i=1}^{d}\lambda_S(f_i)=2\ell(S)-c(S)+\sum_{i=d+1}^{s}\lambda_S(f_i).
+\]
+We show that $\lambda_S(f)\ge A_0$ for every $f\in\PF(S)$. Write $f=k_1u_1+k_2u_2+k_1k_2$ with $u_i\in\PF(S_i)$ by Theorem \ref{thm:gluingpf}. Then
+\[
+\lambda_S(f)=\sum_{b\in\Ap(S_2,k_1)}\lambda_{S_1}\Bigl(\Bigl\lfloor\frac{f-k_2b}{k_1}\Bigr\rfloor\Bigr).
+\]
+For any integer $u$, one has $\lambda_{S_1}(u)\ge u+1-F_1$. Indeed, $\lambda_{S_1}(u)=0$ for $u<0$, and for $u\ge0$ there are at most $F_1$ gaps in $[0,u]$. Thus $\lambda_S(f)\ge\sum_b t_b+k_1(1-F_1)$, where $t_b=\lfloor(f-k_2b)/k_1\rfloor$. Also
+\[
+\sum_b t_b\ge\Bigl\lfloor\sum_b\frac{f-k_2b}{k_1}\Bigr\rfloor\ge f-k_2g_2-\Bigl\lceil\frac{k_2(k_1-1)}2\Bigr\rceil,
+\]
+using the identity $\sum_{b\in\Ap(S_2,k_1)}b=k_1g_2+k_1(k_1-1)/2$. Since $g_2\le F_2$ and $f\ge k_1+k_2+k_1k_2$, we get
+\[
+\lambda_S(f)\ge 2k_1+k_2+k_1k_2-\Bigl\lceil\frac{k_2(k_1-1)}2\Bigr\rceil-k_1F_1-k_2F_2.
+\]
+If $k_2(k_1-1)$ is even, the constant term is $(k_1k_2+4k_1+3k_2)/2$. If it is odd, the constant term is $(k_1k_2+4k_1+3k_2-1)/2$. In both cases it is at least $(k_1k_2+3k_1+3k_2+1)/2$, because $k_1\ge2$. Hence $\lambda_S(f)\ge A_0$. There are $s-d=e(S)-2$ indices from $d+1$ to $s$, so the displayed bound follows.
+\end{proof}
+
+We record the sufficient condition for Conjecture 5.2.
+
+\begin{corollary}
+\label{cor:gluingconj52}
+Assume the hypotheses of Proposition \ref{prop:gluingbound} and $\min(k_1,k_2)\ge8\max(F_1,F_2)$. Then $\Theta(S)\ge\sum_{i=1}^{d}\lambda_S(f_i)$, and Conjecture 5.2 of \cite[Conjecture 5.2]{Marashdeh2026} holds for $S$.
+\end{corollary}
+
+\begin{proof}
+Put $M=\max(F_1,F_2)$ and $A_0=(k_1k_2+3k_1+3k_2+1)/2-k_1F_1-k_2F_2$. By Proposition \ref{prop:gluingbound}, it is enough to show that $2\ell(S)-c(S)+(e(S)-2)A_0\ge0$. Since $t(S)\ge e(S)$ and a numerical semigroup with $e=2$ has type $1$ (as in the proof of Theorem \ref{thm:typem-refine}), we have $e(S)\ge3$.
+
+We have $2\ell(S)-c(S)=k_1(2\ell_1-c_1)+k_2(2\ell_2-c_2)\ge-k_1F_1-k_2F_2$, because $\ell_i=c_i-g_i$, $g_i\le F_i$ and $c_i=F_i+1$. Hence $2\ell(S)-c(S)+(e(S)-2)A_0\ge A_0-k_1F_1-k_2F_2$. Since $M\le\min(k_1,k_2)/8$, one has $2M(k_1+k_2)\le k_1k_2/2$. Then
+\[
+2k_1F_1+2k_2F_2\le2M(k_1+k_2)\le\frac{k_1k_2}{2}.
+\]
+Thus $A_0-k_1F_1-k_2F_2\ge(3k_1+3k_2+1)/2>0$, and the claim follows.
+\end{proof}
+
+We next prove the dilation formulas.
+
+\begin{theorem}
+\label{thm:dilationbasic}
+Let $S'$ be a numerical semigroup different from $\mathbb N$, and put $S=dS'+a\mathbb N$ and $T=S'+a\mathbb N$ with $d,a\ge2$ and $\gcd(a,d)=1$. Then
+\[
+F(S)=dF(T)+a(d-1),\qquad c(S)=dc(T)+(a-1)(d-1),
+\]
+and $g(S)=dg(T)+(a-1)(d-1)/2$, $\ell(S)=d\ell(T)+(a-1)(d-1)/2$.
+\end{theorem}
+
+\begin{proof}
+Every integer $x$ writes uniquely as $x=dy+ak$ with $y\in\mathbb Z$ and $0\le k<d$, because $\gcd(a,d)=1$. For $x\ge0$, one has $x\in S$ if and only if $y\in T$. If $y=s'+aq$ with $s'\in S'$ and $q\ge0$, then $x=ds'+a(dq+k)\in S$. Conversely, if $x=ds'+an$ with $s'\in S'$ and $n\ge0$, write $n=k+dq$ with $0\le k<d$ and $q\ge0$. Then $x=d(s'+aq)+ak$ and $y=s'+aq\in T$.
+
+For fixed $k$, the integers $x=dy+ak\ge0$ have $y\ge-\lfloor ak/d\rfloor$. The gaps among them are the gaps of $T$ and the negative integers from $-\lfloor ak/d\rfloor$ to $-1$. Their number is $g(T)+\lfloor ak/d\rfloor$. Summing over $k$ gives $g(S)=dg(T)+\sum_{k=0}^{d-1}\lfloor ak/d\rfloor$. The residues $ak$ are a permutation of $0,\dots,d-1$ modulo $d$. Hence $\sum_{k=0}^{d-1}\lfloor ak/d\rfloor=(a-1)(d-1)/2$, which gives the formula for $g(S)$.
+
+The maximum gap corresponds to $y=F(T)$ and $k=d-1$, so $F(S)=dF(T)+a(d-1)$. Then $c(S)=F(S)+1=dc(T)+(a-1)(d-1)$. Finally, $\ell(S)=c(S)-g(S)$ gives the formula for $\ell(S)$.
+\end{proof}
+
+We next record the pseudo-Frobenius numbers and the top invariant for dilations.
+
+\begin{theorem}
+\label{thm:dilationpf}
+With the hypotheses of Theorem \ref{thm:dilationbasic}, one has
+\[
+\PF(S)=\{df+a(d-1):f\in\PF(T)\},\qquad t(S)=t(T),
+\]
+$K_{\mathrm{top}}(S)=1$ and $K_g(S)=m(S)-1-t(T)$.
+\end{theorem}
+
+\begin{proof}
+Let $f\in\PF(T)$ and put $x=df+a(d-1)$. Then $x\notin S$: a representation $x=dy+ak$ has $k=d-1$ by reduction modulo $d$, and then $y=f\notin T$. Also $x+a=d(f+a)\in S$. For each $p\in P(S')$, we have $x+dp=d(f+p)+a(d-1)\in S$, because $f+p\in T$. Since $S$ is generated by $a$ and $dP(S')$, we get $x\in\PF(S)$.
+
+Conversely, let $x\in\PF(S)$. Then $x+a\in S$, so $x+a=dy+ak$ with $y\in T$ and $0\le k<d$. If $k\ge1$, then $x=dy+a(k-1)\in S$, a contradiction. Thus $k=0$. Put $f=y-a$. Then $x=df+a(d-1)$, and $f\notin T$ because $x\notin S$. Also $f+a=y\in T$. For each $p\in P(S')$, we have $x+dp\in S$. Its representation $x+dp=dy'+ak'$ has $k'=d-1$ by reduction modulo $d$, and then $y'=y+p-a=f+p\in T$. Thus $f\in\PF(T)$. This proves the formula for $\PF(S)$ and $t(S)=t(T)$.
+
+Let $F=F(S)=dF(T)+a(d-1)$. Choose $k\in\{0,\dots,d-1\}$ with $F-1\equiv ak\pmod d$, and write $F-1=dy+ak$. Then $y=F(T)+a-(a+1+ak)/d$. Since $k\le d-1$, we have $y>F(T)-1/d$, so $y\ge F(T)$. The equality $y=F(T)$ would imply $a(d-k-1)=1$, which is impossible. Thus $y>F(T)$, so $y\in T$ and $F-1\in S$. Since $F\notin S$, we get $\max L(S)=F-1$ and $K_{\mathrm{top}}(S)=1$. Theorem \ref{thm:graphid} and $t(S)=t(T)$ give $K_g(S)=m(S)-1-t(T)$.
+\end{proof}
+
+We next record the lambda values for dilations.
+
+\begin{theorem}
+\label{thm:dilationlambda}
+With the hypotheses of Theorem \ref{thm:dilationbasic}, for every $f\ge0$ one has
+\[
+\lambda_S(f)=\sum_{k=0}^{d-1}\lambda_T\bigl(\lfloor(f-ak)/d\rfloor\bigr),
+\]
+where $\lambda_T(u)=0$ for $u<0$.
+\end{theorem}
+
+\begin{proof}
+Each $x\in S$ writes uniquely as $x=dy+ak$ with $y\in T$ and $0\le k<d$. Hence $x\in S\cap[0,f]$ corresponds to $k\in\{0,\dots,d-1\}$ and $y\in T$ with $dy+ak\le f$. For fixed $k$, the number of such $y$ is $\lambda_T(\lfloor(f-ak)/d\rfloor)$. Summing over $k$ gives the formula.
+\end{proof}
+
+We record the consequence for Conjecture 4.9 on dilations.
+
+\begin{corollary}
+\label{cor:dilationconj49}
+With the hypotheses of Theorem \ref{thm:dilationbasic}, one has $e(S)-1+\sigma(S)-t(S)\ge e(S)-2$. Hence Conjecture 4.9 of \cite[Conjecture 4.9]{Marashdeh2026} holds for $S$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:dilationpf}, $K_{\mathrm{top}}(S)=1$. Corollary \ref{cor:conj49} gives $e(S)-1+\sigma(S)-t(S)=e(S)-2+\sum_{f<\max L(S)}(\ell(S)-1-\lambda_S(f))$. The summands are nonnegative by Proposition \ref{prop:defectformulas}. Also $e(S)\ge2$, so the slack is at least $e(S)-2\ge0$.
+\end{proof}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1527,6 +1903,8 @@ We record further smallest counterexamples along the tree. We have $\Delta W\ge-
 We check Theorems \ref{thm:stricttype} and \ref{thm:taulocus} on all $88\,639$ semigroups with $2\le e<m$ of genus at most $20$, with no failure. We check the equality cases of Corollaries \ref{cor:eqclass} and \ref{cor:eqm5} on the same range. We check Conjecture 4.9 on $2\,044$ semigroups at $q=2$ and on the $93\,141$ semigroups of genus at most $20$. We also check the sumset bound $|B+B|\le2a-1+Q(B)$ on $32\,767$ sets with max below $16$ and on $4\,000$ random sets.
 
 We check Theorems \ref{thm:K5all}--\ref{thm:K7} by exact integer and rational arithmetic. We find from the $K=5$ enumeration $0$ subsets at $m=20$ and $m=22$, $160$ patterns at $m=20$ with $d=14$, and $12$ subsets at $m=21$. We check $179\,556$ configurations in the $K=6$ search and $9\,612$ at $m=38$ in the $K=7$ search. We check the sumsets of Theorems \ref{thm:sumset1}--\ref{thm:sumsetupper} on $8\,016$ semigroups in the Kunz box and on $4\,092$ semigroups of genus at most $14$, with no failure. We check the witness bounds for $|L|=20$ on $4\,222$ depth-four semigroups of genus at most $18$.
+
+We check the new finite assertions by exact integer arithmetic. For Propositions \ref{prop:q2stricteq} and \ref{prop:q2tau2} and Remark \ref{rem:q3tau2}, we list the residue sets $B$ and the Ap\'ery sets at the stated small multiplicities. For Proposition \ref{prop:q67family}, we check the formulas by brute force for $3\le r\le7$. For Theorem \ref{thm:delgado-minima}, we compute again all $778$ entries of the list of Bacher and obtain the distribution $-1:520$, $-2:91$, $-3:82$, $-4:85$ and the four unique minimizers. For the gluing laws we check $9\,702$ proper gluings, and for the dilation laws we check $620$ dilations. All these checks pass.
 
 We leave open the conjecture of Wilf, the inequality $\Theta(S)\ge\sum_{i=1}^{d}\lambda_S(f_i)$ on $K\le e-2$, and Conjecture 7.6 of \cite{Marashdeh2026}. We also leave open Conjecture 4.9 of \cite{Marashdeh2026} on $K\ge e$ with $q\ge3$. We leave open the cases $K=6$ at $m=20,\dots,25$ and $K=7$ at $m=20,\dots,37$, the case $|L|=20$, and whether the graph--type method can improve the depth bounds for $q\ge13$. The local prior-art audit found no earlier statement of the graph--type identity, the sharpened type bound, the top-run refinement or the offset inequality.
 
@@ -1586,12 +1964,18 @@ Adrabi, A., Bennis, D., Fahid, B.: Hilbert series, Betti numbers and tangent con
 % ours: earlier paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: Realisability and additive combinatorics of Ap\'ery level sets in Wilf's conjecture. Preprint (2026).
 
+\bibitem[Bacher(2026)]{Bacher2026}
+Bacher, A.: Families of Eliahou semigroups linked to Farey intervals. arXiv:2604.25051v11 (2026).
+
 \bibitem[D'Anna and Moscariello(2023)]{DAnnaMoscariello2023}
 D'Anna, M., Moscariello, A.: On the type of a numerical semigroup and Wilf's conjecture. Math. Z. 304, 47 (2023). doi:10.1007/s00209-023-03295-6.
 
 \bibitem[Adrabi, Bennis and Fahid(2026n)]{WilfCounterexampleObstructions}
 % ours: earlier paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: Obstructions to counterexamples in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2017)]{Delgado2017}
+Delgado, M.: On a question of Eliahou and a conjecture of Wilf. Math. Z. 288, 595--627 (2018). arXiv:1608.01353.
 
 \bibitem[Delgado(2020)]{Delgado2020Survey}
 Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).

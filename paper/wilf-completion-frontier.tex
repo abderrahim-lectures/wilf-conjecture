@@ -1,4 +1,4 @@
-% Version: v4 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction
+% Version: v5 (2026-12-21) - middle-depth extension at depths nineteen to twenty-five, K2 and P3 filters, and non-realisability of the concentrated family
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,7 +40,7 @@
 \allowdisplaybreaks
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
-\newcommand{\paperversion}{4}
+\newcommand{\paperversion}{5}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -58,7 +58,7 @@ Write $L=S\cap[0,c)$, $n=|P\cap L|$ and $q=\lceil c/m\rceil$.
 The completion inequality relates the Wilf number $W(S)=|P|\,|L|-c$ to the arithmetic of $|L|$ and $c$.
 We prove that every numerical semigroup with $|L|\le3q-1$ satisfies the completion inequality.
 We prove that every semigroup with $q\ge12$ and $|L|\le2q+18$ satisfies it, and every one with $q\ge10$ and $|L|\le2q+13$.
-We prove that every semigroup with $q\ge26$ and $|L|\le2q+50$ satisfies it, and we give the exact small-depth frontier for $4\le q\le25$, including $|L|\le19$ at every depth.
+We prove that every semigroup with $q\ge26$ and $|L|\le2q+50$ satisfies it, and we give the small-depth frontier for $4\le q\le25$, including $|L|\le19$ at every depth.
 For $q\ge41$, $k\in\{2,3,4\}$ and $A_2\le2A_1+2$, we prove the dominance-failing inequality
 \[
 \binom{k+1}{2}+R\sum_{i=1}^k g(A_i)\ \le\ \frac{20(\Delta_0+R)}{q+\Delta_0+R}
@@ -72,6 +72,10 @@ We prove the completion inequality at depths six to nine up to $|L|\le20,22,28,2
 We prove it at depths ten to eighteen up to $|L|\le40,43,47,48,51,54,57,60,63$.
 For a minimal-depth counterexample with $p_q=1$ we prove $e=n+1$, $m=H+\alpha_q+1$, $H=m-1-\alpha_q$, $\alpha_q(|L|-H+1)\ge nH$, $D\le P_{\mathrm{pos}}+\alpha_q$ and $|L|\ge2q+46$ when $q\ge26$.
 We prove that every numerical semigroup with $q=26$, $m=21$, $|L|=88$ and $h=17$ satisfies the completion inequality, so the formal frontier signature at $q=26$ and $|L|=88$ does not occur.
+We improve the middle-depth range: every numerical semigroup with $19\le q\le25$ and $|L|\le2q+44$ satisfies the completion inequality, so every counterexample with $19\le q\le25$ has $|L|\ge2q+45$.
+The proof uses a doubling bound for Ap\'ery deficits, restrictions on the top two deficit placements, a torsion-class bound at $m=3k$, and an exact Kunz check of the new layers.
+We also prove that no numerical semigroup realizes the concentrated family of formal signatures at every depth $q\ge4$ and every $A\ge2$ with $p_q=0$.
+Its proof uses a perfect-multiset basis for the level-one offsets, pair and triple saturation, and a residue count in the interval $[m/2,m)$.
 \end{abstract}
 
 \section{Introduction}
@@ -105,9 +109,13 @@ which is equivalent to $W(S)\ge0$ by the third identity.
 
 We also improve the frontier of counterexamples at every depth. We prove that every counterexample satisfies $|L|\ge20$ when $q\in\{4,5\}$ and $|L|\ge3q+7$ when $q\ge26$. For $q=41$ a counterexample satisfies $|L|\ge142$, and for $42\le q\le50$ it satisfies $|L|\ge3q+18$. We prove that a dominance-failing counterexample with $q\ge41$ satisfies $|L|\ge\lfloor(7q-5)/2\rfloor$.
 
-Section \ref{sec:notation} fixes the notation and recalls the sparse inputs and the bound of Svoray. Section \ref{sec:deficit} proves the deficit relaxation. Section \ref{sec:sparse} proves the all-depth sparse theorem and the boundary ranges. Section \ref{sec:dominance} proves the order-three coset bound, the closure--subgroup bound and the dominance-failing boundary at depth at least forty-one. Section \ref{sec:smalldepths} proves the layers at depths four to nine and the frontier at depths ten to eighteen. Section \ref{sec:largeC} proves the frontier at large $C$.
+We strengthen the frontier at depths nineteen to twenty-five. We prove that every numerical semigroup with $19\le q\le25$ and $|L|\le2q+44$ satisfies $W(S)\ge0$. Hence every counterexample with $19\le q\le25$ satisfies $|L|\ge2q+45$, that is, $|L|\ge83,85,87,89,91,93,95$. The proof combines a doubling bound for deficit coordinates, restrictions on the top two deficit placements, a torsion-class bound at multiplicity $3k$, and exact Kunz checks of the new layers.
 
-Section \ref{sec:pq1} records the branch $p_q=1$, the sharper positive-target bound and the frontier signature. Section \ref{sec:pq} records the completion threshold and exact patterns. Section \ref{sec:checks} lists the exact checks and the open problems.
+We also study the concentrated family of formal signatures of \cite[Definition 11.12]{WilfTopheavyBoundary}. We prove that no numerical semigroup realizes this family at every depth $q\ge4$ and every $A\ge2$. The proof rests on a perfect-multiset basis for the level-one offsets, pair and triple saturation, and a residue count in the interval $[m/2,m)$.
+
+Section \ref{sec:notation} fixes the notation and recalls the sparse inputs and the bound of Svoray. Section \ref{sec:deficit} proves the deficit relaxation. Section \ref{sec:sparse} proves the all-depth sparse theorem and the boundary ranges. Section \ref{sec:dominance} proves the order-three coset bound, the closure--subgroup bound and the dominance-failing boundary at depth at least forty-one. Section \ref{sec:smalldepths} proves the layers at depths four to nine and the frontier at depths ten to eighteen. Section \ref{sec:mid} proves the middle-depth extension at depths nineteen to twenty-five. Section \ref{sec:largeC} proves the frontier at large $C$.
+
+Section \ref{sec:pq1} records the branch $p_q=1$, the sharper positive-target bound and the frontier signature. Section \ref{sec:pq} records the completion threshold and exact patterns. Section \ref{sec:nonreal} proves the non-realisability of the concentrated family. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled results}
 \label{sec:notation}
@@ -885,6 +893,77 @@ For $q=41$ use Theorem \ref{thm:domq41}. For $42\le q\le50$ use Theorem \ref{thm
 For $q\ge51$ use Corollary \ref{cor:domfrontier}, which gives $|L|\ge3q+7$.
 \end{proof}
 
+\section{The middle-depth extension}
+\label{sec:mid}
+
+We extend the frontier at depths nineteen to twenty-five. We work with the deficit coordinates of Section \ref{sec:deficit}: $d_r=b_r-k_r$, $\lambda=(d_r:d_r>0)$, $\Delta=\sum d_r$, and $T=\lfloor m\Delta/(q+\Delta)\rfloor+1$. We first record a doubling bound.
+
+\begin{lemma}
+\label{lem:k2doubling}
+Let $d_r=q-A$, and let $r'=2r\bmod m$ with $r'\ne0$. Then $d_{r'}\ge q-2A-2$.
+\end{lemma}
+
+\begin{proof}
+We have $k_r=b_r-d_r\le q-(q-A)=A$. The Kunz inequality for the pair $(r,r)$ gives
+\[
+k_{r'}\le 2k_r+\varepsilon\le 2A+1,
+\]
+where $\varepsilon=1$ if $2r\ge m$ and $\varepsilon=0$ otherwise. Since $b_{r'}\ge q-1$, we get $d_{r'}=b_{r'}-k_{r'}\ge(q-1)-(2A+1)=q-2A-2$.
+\end{proof}
+
+We next restrict the placements of the largest parts of the deficit partition. We write $\lambda_1\ge\lambda_2\ge\cdots$ for the parts of $\lambda$. A zero part means that the position is absent.
+
+\begin{lemma}
+\label{lem:k2top}
+Let $A=q-\lambda_1$ and $t_1=q-2A-2$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\lambda_1$ is unique at residue $i$, $t_1>0$ and $\lambda_2<t_1$, then $2i\equiv0\pmod m$; hence $m$ is even and $i=m/2$.
+\item If $\lambda_1=q-A$ occurs at $i$ and $\lambda_2=q-A_2$ occurs at $j\ne i$, with $t_1,t_2>0$ where $t_2=q-2A_2-2$, and every later part is below $\min(t_1,t_2)$, then $2i\equiv0$ or $2i\equiv j$ with $\lambda_2\ge t_1$, and $2j\equiv0$ or $2j\equiv i$ with $\lambda_1\ge t_2$.
+\item If $\lambda_1$ occurs at two distinct residues $i$ and $j$, $t_1>0$, and every later part is below $t_1$, then $2i,2j\in\{0,i,j\}\pmod m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $r\in\{i,j\}$ and $d_r=q-A_r$. If $2r\bmod m\ne0$, then Lemma \ref{lem:k2doubling} gives $d_{2r\bmod m}\ge q-2A_r-2$. Also $2r\equiv r\pmod m$ is impossible because $1\le r\le m-1$. For (a), the only part at least $t_1$ is $\lambda_1$, so the index $2i$ must equal $i$, a contradiction; hence $2i\equiv0\pmod m$. For (b), the indices with deficit at least $t_1$ are $i$ and possibly $j$. If $2i\not\equiv0$, then $2i$ must be $j$ and $\lambda_2=d_j\ge t_1$. Similarly, if $2j\not\equiv0$, then $2j$ must be $i$ and $\lambda_1=d_i\ge t_2$. For (c), the only indices with deficit at least $t_1$ are $i$ and $j$. Thus $2i\in\{0,j\}$ and $2j\in\{0,i\}$, and both lie in $\{0,i,j\}$.
+\end{proof}
+
+We next bound the decomposable residues in the torsion case.
+
+\begin{lemma}
+\label{lem:p3torsion}
+Let $m=3k$, and suppose the two largest parts of $\lambda$ occupy the distinct residues $k$ and $2k$. Let $P_{ss}$ be the number of admissible source-pair occurrences among the remaining part occurrences, counting a part with itself. Then $D\le2(k-1)+1+P_{ss}$.
+\end{lemma}
+
+\begin{proof}
+Put $H=\{0,k,2k\}$ and $T_0=\{r\in[1,m-1]:w_r\in S^*+S^*\text{ has a witnessing pair with a source in }\{k,2k\}\}$. For a coset $C$ of $H$ put $T_C=T_0\cap C$. If $C\ne H$ and $|T_C|=3$, choose for each $r\in C$ a decomposition $w_r=w_u+w_v$ with $u\in\{k,2k\}$. Then $v=r-u\in C$. The map $r\mapsto v$ sends the finite set $C$ into itself, so it has a cycle $r_1\mapsto r_2\mapsto\cdots\mapsto r_\ell\mapsto r_1$. Put $u_i=r_i-r_{i+1}\in\{k,2k\}$ and write $u_i+r_{i+1}=r_i+\varepsilon_i m$ with $\varepsilon_i\in\{0,1\}$. Summing the equalities $k_{r_i}=k_{u_i}+k_{r_{i+1}}+\varepsilon_i$ gives $0=\sum_i(k_{u_i}+\varepsilon_i)>0$, a contradiction. Hence $|T_C|\le2$ for each of the $k-1$ cosets distinct from $H$. The same cycle argument on the two-element set $T_H\subseteq\{k,2k\}$ shows that $|T_H|\le1$. Thus $|T_0|\le2(k-1)+1$.
+
+For $r\in T\setminus T_0$, every witnessing decomposition has both sources among the remaining part occurrences. Each such residue gives a distinct admissible source-pair occurrence among those parts, so $|T\setminus T_0|\le P_{ss}$. Therefore $D=|T|\le2(k-1)+1+P_{ss}$.
+\end{proof}
+
+We can now prove the middle-depth extension.
+
+\begin{theorem}
+\label{thm:mid2q44}
+Every numerical semigroup $S$ with $19\le q(S)\le25$ and $|L(S)|\le2q(S)+44$ satisfies $W(S)\ge0$. Equivalently, every counterexample with $19\le q\le25$ has $|L|\ge2q+45$.
+\end{theorem}
+
+\begin{proof}
+Write $|L|=2q+C$, so $\Delta=q+C$ and $C\le44$. For $C\le41$ the exact partition evaluation of \eqref{eq:B3margin} at the critical multiplicity, together with the matching and Kunz-CNF checks, leaves no negative case. Assume $C\in\{42,43,44\}$. The exact partition scan over $19\le q\le25$ enumerates every partition $\lambda\vdash\Delta$ with parts at most $q-1$. It computes $(P_{\mathrm{pos}},P_{\mathrm{any}})$, the exact $B_3$ margin and the matching bound $B_{\mathrm{match}}$, and applies the structural kills. It finds $36\,407\,914$ partitions, $543\,450$ crude negative pairs and $8\,575$ residual pairs.
+
+We apply Lemma \ref{lem:k2top} to every residual pair. If no distinct residues satisfy the alternatives of part (b) or (c), the pair is impossible. If part (a) holds with $m$ odd, then $2i\equiv0\pmod m$ has no solution; this kills the odd involution case. In the remaining cases the lemma restricts the top placement. The involution bound and the coset bound are exact checks recorded in Section \ref{sec:checks}. They leave $1\,179$ residual pairs. Lemma \ref{lem:p3torsion} then kills $143$ pairs in which the top two deficits occupy the torsion pair $\{k,2k\}$. The remaining $1\,036$ pairs give $20\,502$ Kunz-CNF tasks over all $\rho\in[0,m-2]$. Every task is UNSAT or has empty domain: $20\,422$ tasks are UNSAT, $80$ have empty domain, and no task has a satisfying assignment. Hence $W(S)\ge0$. The negation gives $|L|\ge2q+45$.
+\end{proof}
+
+The next statement records the numerical values for counterexamples.
+
+\begin{corollary}
+\label{cor:midfrontier}
+Every counterexample to the conjecture of Wilf with $19\le q\le25$ satisfies $|L|\ge83,85,87,89,91,93,95$ for $q=19,\dots,25$.
+\end{corollary}
+
+\begin{proof}
+The values are $2q+45$ for $q=19,\dots,25$. Theorem \ref{thm:mid2q44} gives this bound.
+\end{proof}
+
 \section{The frontier at large $C$}
 \label{sec:largeC}
 
@@ -1127,6 +1206,71 @@ The smallest members are $q=26$, with $|L|=74$ and $|L|=77$. This is why Theorem
 
 We also record that the pointwise carry method cannot reach the boundary. At $n=5$ and $p_q=1$, the semigroup with $m=10$ and Kunz vector $w=(3,3,3,1,1,3,3,1,1)$ has $c=28$, $e=6$, $n=5$, $p_q=1$, $|L|=9$ and $W=26$. The canonical diagram has generators $(14,15,18,19)$ and at $y=18$ one has $\sigma(18)=3/2>1$, which shows that the pointwise capacity inequality fails at $p_q=1$.
 
+\section{Non-realisability of the concentrated family}
+\label{sec:nonreal}
+
+The relaxation of the earlier sections admits an infinite family of formal signatures at depths four, five and six. We recall this family.
+
+\begin{definition}[{\cite[Definition 11.12]{WilfTopheavyBoundary}}]
+\label{def:lpfamily}
+For $q\in\{4,5,6\}$ and $A\ge4$ put $C_r=\binom{A+r-1}{r}$ for $1\le r\le q-1$. Put $\alpha_0=1$, $\alpha_1=A$, $\alpha_2=0$ and $\alpha_j=C_{j-1}$ for $3\le j\le q$. Put $p_1=A+1$ and $p_j=0$ for $2\le j\le q$, and put $n=A+1$, $e=n$, $H=\sum_{i=0}^{q-1}\alpha_i$, $m=H+\alpha_q$ and $\rho=0$. Put $\delta=\sum_{i=1}^{q-2}(q-1-i)\alpha_i$ and $|L|=q+\sum_{i=1}^{q-1}(q-i)\alpha_i$.
+\end{definition}
+
+We prove that this signature is never realized, and that the same holds at every depth at least four.
+
+\begin{theorem}
+\label{thm:nonrealisable}
+Let $q\ge4$, $A\ge2$, $C_0=1$ and $C_r=\binom{A+r-1}{r}$ for $r\ge1$, and put $m_0=\sum_{r=0}^{q-1}C_r$. No numerical semigroup realizes the signature with $\rho=0$, $m=m_0$, $P(S)=\{m\}\cup\{m+d:d\in\Delta\}$ with $\Delta\subseteq\{1,\dots,m-1\}$ and $|\Delta|=A$, $p_1=A+1$, $p_j=0$ for $2\le j\le q$, $\alpha_1=A$, $\alpha_2=0$ and $\alpha_j=C_{j-1}$ for $3\le j\le q$.
+\end{theorem}
+
+We first prove a basis lemma for the level-one offsets.
+
+\begin{lemma}
+\label{lem:multisetbasis}
+Let $S$ have the signature of Theorem \ref{thm:nonrealisable}. Then the sums $y_M=\sum_{d\in M}(m+d)$ over nonempty multisets $M$ of $\Delta$ of size at most $q-1$ are exactly the nonzero Ap\'ery elements of $S$, each taken once. Their level is $|M|+\lfloor(\sum_{d\in M}d)/m\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Put $X=\Ap(S,m)$ and $X_1=\{m+d:d\in\Delta\}$. Every nonzero Ap\'ery element $w$ is a sum of elements of $X_1$. Indeed, $w$ is generated by $P(S)=\{m\}\cup X_1$, and no summand can equal $m$, because then $w-m\in S$. Write $w=y_M$ for a nonempty multiset $M$ of $\Delta$, and put $s=\sum_{d\in M}d$. Since $w\in X$, we have $w<c+m=(q+1)m$.
+
+We claim that $s\ge m$ when $|M|\ge2$. Suppose that $s<m$. We first show that $s\in\Delta$. For $|M|=2$, the element $y_M=2m+s$ lies in $S$ and has residue $s$. Its Ap\'ery element $w_s$ satisfies $w_s\le y_M<3m$. Since $X_2=\emptyset$, the element $w_s$ lies in $X_0\cup X_1$. As $s>0$, we have $w_s=m+s'\in X_1$ with $s'\in\Delta$ and $s'\equiv s\pmod m$, so $s'=s\in\Delta$. For $|M|>2$, write $s=s'+d$ with $d\in\Delta$ and $s'$ a sum of fewer offsets. Then $s'<m$, so induction gives $s'\in\Delta$, and the pair case gives $s\in\Delta$. Hence $m+s\in X_1\subseteq S$. Then
+\[
+y_M-m=(|M|-2)m+(m+s)\in S,
+\]
+a contradiction. This proves the claim.
+
+The claim gives $y_M=|M|m+s\ge(|M|+1)m$ for $|M|\ge2$. Since $y_M<(q+1)m$, we get $|M|\le q-1$. Thus every nonzero Ap\'ery element is $y_M$ for a multiset of size at most $q-1$. The map $M\mapsto y_M$ is surjective onto $X\setminus\{0\}$. The number of such multisets is $\sum_{r=1}^{q-1}C_r=m_0-1=|X|-1$, so the map is bijective. The level of $y_M$ is $\lfloor y_M/m\rfloor=|M|+\lfloor s/m\rfloor$.
+\end{proof}
+
+We can now prove the non-realisability theorem.
+
+\begin{proof}[Proof of Theorem \ref{thm:nonrealisable}]
+Assume that a numerical semigroup $S$ realizes the signature. By Lemma \ref{lem:multisetbasis} the map from multisets of $\Delta$ of size at most $q-1$ to $X\setminus\{0\}$ is bijective and preserves levels.
+
+The $C_2$ multisets of size two have level $2+\lfloor s/m\rfloor$. Since no Ap\'ery element has level two, every pair sum satisfies $s\ge m$. Hence $d\ge m/2$ for every $d\in\Delta$. Every pair sum is below $2m$, so all size-two multisets have level three.
+
+The $C_3$ multisets of size three have level $3+\lfloor s/m\rfloor$. They cannot have level three, because the $C_2$ size-two multisets occupy the $C_2$ level-three elements. They are the only possible source of level-four elements, because size-one multisets have level one and size-four multisets have level at least $4+2=6$. Hence every size-three multiset has level four. Thus every triple sum lies in $[m,2m)$, and $d<2m/3$ for every $d\in\Delta$.
+
+Suppose that $q\ge5$. A size-four multiset has sum $s\in[2m,8m/3)$, so its level is $4+2=6$. Every size-five multiset has level at least $5+2=7$. Hence no multiset has level five, and the bijection gives $\alpha_5=0$. This contradicts $\alpha_5=C_4>0$.
+
+It remains to take $q=4$. Then $m=m_0=1+A+C_2+C_3$. The level-one residues are $\Delta$, and the $C_3$ size-three multisets have residues $s-m$. Every element of $\Delta$ lies in $[m/2,m)$, and every triple residue $s-m$ also lies in $[m/2,m)$. These residues are distinct by Lemma \ref{lem:multisetbasis}. They are disjoint from $\Delta$: if $s-m=d\in\Delta$, then $m+d\in X_1\subseteq S$ and $y_M-m=3m+d=(m+d)+2m\in S$, contradicting $y_M\in X$. Thus $\Delta$ and the $C_3$ triple residues are disjoint subsets of the $\lfloor m/2\rfloor$ integers in $[m/2,m)$. Therefore
+\[
+A+C_3\le\Bigl\lfloor\frac m2\Bigr\rfloor\le\frac m2=\frac{1+A+C_2+C_3}{2}.
+\]
+Hence $A+C_3-C_2-1\le0$. On the other hand,
+\[
+A+C_3-C_2-1=\frac{(A-1)(A^2+A+6)}{6}>0,
+\]
+a contradiction.
+\end{proof}
+
+We record the scope of the depth-four argument.
+
+\begin{remark}
+\label{rem:nonrealP}
+For $q\ge5$ the proof above works for any $p_q=P\ge0$ with $m=m_0+P$ and $P_q$ of size $P$; the multiset basis excludes only $P_q$. For $q=4$ the residue count gives $P\ge(A-1)(A^2+A+6)/6$. The case $q=4$ with $P>0$ remains open.
+\end{remark}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1165,7 +1309,11 @@ We record a correction of an earlier auxiliary scan, which printed the frontier 
 
 We correct two details of the earlier proof of Theorem \ref{thm:dom3q6} in this paper. We first note that the ten residual pairs listed there omit $(r,A_1,A_2,\mu,m)=(6,1,2,(2,2,1^5),22)$. Its margin is $42-q$, and the closure argument kills it since $3\nmid22$. We next note that the bound $|U|\le3$ holds only for $A\ge2$; at $(A_1,A_2,r)=(1,5,6)$ we have $|U|=4$, but the pair $(a_2,a_2)$ is not admissible and at most three cross pairs remain. Thus the statement is unchanged, and the proof above includes both repairs.
 
-We leave open the completion inequality for $|L|\ge L_{\max}(q)+1$ when $4\le q\le25$. We also leave open the range $|L|\ge2q+51$ when $26\le q\le40$, the range $|L|\ge142$ at $q=41$, the range $|L|\ge3q+18$ when $42\le q\le50$, and the range $|L|\ge3q+7$ when $q\ge51$. For dominance-failing partitions at $q\ge41$ the open range starts at $|L|=\lfloor(7q-5)/2\rfloor$. We record that the first open crude enumeration at large $C$ is $C=51$. We also leave open the layer $q=4,5$ with $|L|=20$, the branch $p_q=1$ beyond $C=45$, the top-heavy branch in general, and the conjecture of Wilf itself.
+The middle-depth extension is checked by exact integer arithmetic. The scan over the $21$ layers $19\le q\le25$ and $C=42,43,44$ enumerates $36\,407\,914$ partitions of $\Delta=q+C$ with parts at most $q-1$, and finds $543\,450$ crude negative pairs and $8\,575$ residual pairs. The K2 filters kill $377$ pairs by the odd involution case and $875$ by the involution bound. They kill $2\,892$ pairs by the coset bound and $3\,252$ by the absence of an allowed top placement, leaving $1\,179$ pairs. The involution bound and the coset bound are applied only as exact checks; the proved lemmas provide the doubling bound and the top-placement restrictions. The torsion bound of Lemma \ref{lem:p3torsion} kills $143$ further pairs ($8$, $43$ and $92$ at $C=42,43,44$), leaving $1\,036$ pairs. The exact Kunz-CNF check over all $\rho\in[0,m-2]$ has $20\,502$ tasks: $20\,422$ tasks are UNSAT and $80$ have empty domain, and no task has a satisfying assignment. The base layers $19\le q\le25$ and $|L|\le2q+41$ are closed by the same exact partition scan and matching check. A small-universe audit enumerates $25\,097$ valid Kunz vectors for $2\le m\le8$, $2\le q\le5$ and all $\rho$, and checks $86\,250$ instances of the K2 doubling bound, with no counterexample.
+
+For Theorem \ref{thm:nonrealisable}, exact integer and rational arithmetic verifies the polynomial identity $A+C_3-C_2-1=(A-1)(A^2+A+6)/6$ and its positivity for $A\ge2$. Exhaustive subset searches over $36$, $969$, $46\,376$, $91$ and $5\,984$ offset subsets find no realization. A forced-range check at $q=5$ and $A=4$ covers $495$ subsets. A separate check verifies the pure perfect-basis condition and the residue count in $[m/2,m)$.
+
+We leave open the completion inequality for $|L|\ge L_{\max}(q)+1$ when $4\le q\le18$, and for $|L|\ge2q+45$ when $19\le q\le25$. We also leave open the realisability of concentrated signatures with $p_q>0$ at depth four. We also leave open the range $|L|\ge2q+51$ when $26\le q\le40$, the range $|L|\ge142$ at $q=41$, the range $|L|\ge3q+18$ when $42\le q\le50$, and the range $|L|\ge3q+7$ when $q\ge51$. For dominance-failing partitions at $q\ge41$ the open range starts at $|L|=\lfloor(7q-5)/2\rfloor$. We record that the first open crude enumeration at large $C$ is $C=51$. We also leave open the layer $q=4,5$ with $|L|=20$, the branch $p_q=1$ beyond $C=45$, the top-heavy branch in general, and the conjecture of Wilf itself.
 
 The local prior-art audit found no earlier statement of the all-depth sparse completion bound, the dominance-failing boundary, the small-depth frontier or the large-$C$ frontier.
 
