@@ -1,0 +1,567 @@
+% Version: v1 (2026-12-21) - sparse ranges up to depth forty and the matching relaxation
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{10pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ counts the decomposable elements in the last interval $I_q=[c,c+m)$.
+The number $W_0$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$.
+Let $\Delta=|L|-q$ and let $s$ be the number of decomposable nonzero Ap\'ery elements, so that $W(S)=m\Delta+\rho-s(q+\Delta)$.
+The companion paper bounds $s$ by a value-level matching number and proves $W(S)\ge0$ when $4\le q\le25$ and $|L|\le3q-1$.
+We prove $W(S)\ge0$ when $4\le q\le40$ and $|L|\le3q-1$.
+At depth twenty-six the matching bound fails only at the parameter pairs $(48,20)$ and $(51,21)$, with one failing partition each.
+For depths twenty-six to forty the failure partitions have largest part $q-1$ or $q-2$ with multiplicity one. Their second largest part is below both $(q-1)/2$ and $q-2A-2$, and there are $29\,959$ in total.
+Let $\mathcal L=\{r:d_r\ge(q-1)/2\}$. If $w_u+w_v=w_r$, then at least one of $u$ and $v$ lies in $\mathcal L$.
+If the largest deficit $q-A$ occurs once and the second largest deficit is below $q-2A-2$, the index of the largest deficit satisfies $2i\equiv0\pmod m$.
+For every failure partition, either no numerical semigroup realizes it or the residue-aware cycle computation gives $s\le\lfloor m\Delta/(q+\Delta)\rfloor$.
+We show that the value-level relaxation fails for every $q\ge26$, through two explicit infinite families of partitions.
+We also prove that $s\le\lfloor m\Delta/(q+\Delta)\rfloor$ for all $q\ge26$ when a unique deficit is at least $(q-1)/2$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and set
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. Hence $W_0(S)$ is a lower bound for the Wilf number. A near-miss is a semigroup with $W_0(S)<0$ \cite{EliahouFromentin2019}. For $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}.
+
+The earlier papers of the series prove the concentrated bounds at depths four and five \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the near-miss truncation identities \cite{WilfNearMissTruncation} and the general-profile band bound \cite{WilfCorrectedGeneralProfiles}. A sparse range is a bound on $|L|$ in terms of $q$. The paper \cite[Theorem 6.3]{WilfTopheavySparse} proves $W(S)\ge0$ when $4\le q\le25$ and $|L|\le3q-1$, by a value-level relaxation of the Ap\'ery deficits. The paper \cite[Theorem 5.3]{WilfStrictBandSparse} proves $W(S)\ge0$ when $q\ge12$ and $|L|\le2q+11$.
+
+This paper extends the sparse range to depth forty and records a limit of the value-level relaxation. Section \ref{sec:notation} fixes the notation and recalls the deficit identities and the matching bound. Section \ref{sec:failures} studies the partitions where the matching relaxation fails and shows that the relaxation fails for every $q\ge26$. Section \ref{sec:residue} proves the residue-aware bounds and the exact cycle verification for $26\le q\le40$. Section \ref{sec:sparse40} proves the sparse range $4\le q\le40$ and $|L|\le3q-1$. Section \ref{sec:caseone} proves an analytic exclusion for all $q\ge26$ when a unique deficit is at least $(q-1)/2$. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and recalled identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Put $q=\lceil c/m\rceil$, $\rho=qm-c$ and $L=S\cap[0,c)$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+We call $(p_1,\dots,p_{q-1})$ the profile of $S$; then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, and set $\alpha_q=|X_q\setminus P|$ and $d_q=|D\cap I_q|$. Write $\ell=|L|$.
+
+We recall two identities of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+Thus $W_0(S)$ is a lower bound for $W(S)$ when $|L|\ge q$, and $|L|\ge q$ by Proposition \ref{prop:45}.
+
+We also recall the cases of small depth.
+
+\begin{theorem}[{\cite[Theorem 1.3]{EliahouFromentin2019}}]
+\label{thm:depth3}
+Let $S$ be a numerical semigroup with $q\le3$. Then $W_0(S)\ge0$.
+\end{theorem}
+
+We now recall the deficit coordinates of the companion paper. Write
+\[
+\Ap(S,m)=\{w_0=0,w_1,\dots,w_{m-1}\},\qquad w_r=r+mk_r\quad(1\le r\le m-1).
+\]
+Put $r^*=m-1-\rho$, $b_r=q$ for $1\le r\le r^*$, $b_r=q-1$ for $r^*<r\le m-1$, and $d_r=b_r-k_r\ge0$. Then $d_{r^*}=0$, $d_r\le q-1$, $\ell=q+\Delta$ with $\Delta=\sum_{r=1}^{m-1}d_r$, and every nonzero Ap\'ery element satisfies $w_r\in I_{q-d_r}$. Let $s=|\{r:w_r\in S^*+S^*\}|$ be the number of decomposable nonzero Ap\'ery elements. Then
+\begin{equation}
+\label{eq:deficitW}
+W(S)=e\ell-c=(m-s)(q+\Delta)-(qm-\rho)=m\Delta+\rho-s(q+\Delta).
+\end{equation}
+For $x\in\{1,\dots,m-1\}$ put $\delta_x=\mathbf 1_{x>r^*}$, so $b_x=q-\delta_x$. We note that $\delta_x=0$ whenever $d_x=q-1$.
+
+We recall the deficit identity and the order constraints.
+
+\begin{lemma}[{\cite[Lemma 6.1]{WilfTopheavySparse}}]
+\label{lem:deficit}
+Suppose $1\le i,j,r\le m-1$ and $w_i+w_j=w_r$. Put $\varepsilon=1$ if $i+j\ge m$ and $\varepsilon=0$ otherwise, so $r=i+j-\varepsilon m$. Then
+\[
+d_i,d_j>0,\qquad
+d_i+d_j-d_r=q+\varepsilon+\delta_r-\delta_i-\delta_j\in\{q-1,q,q+1\},
+\]
+and
+\[
+\varepsilon=0,\ \delta_i+\delta_j\ge1\ \Longrightarrow\ \delta_r=1,\qquad
+\varepsilon=1,\ \neg(\delta_i=\delta_j=1)\ \Longrightarrow\ \delta_r=0.
+\]
+\end{lemma}
+
+We next recall the value-level bound. Fix $q,m,\Delta$, and let $\lambda=(\lambda_1,\dots,\lambda_h)$ be a partition of $\Delta$ with parts at most $q-1$. Take an unordered pair of part occurrences $i\le j$ with values $a=\lambda_i$ and $b=\lambda_j$. Let $c\in\{\lambda_1,\dots,\lambda_h\}\cup\{0\}$ be a target value. We call $(a,b;c)$ admissible if there exist $\delta_a,\delta_b,\delta_c,\varepsilon\in\{0,1\}$ with
+\[
+a+b-c=q+\varepsilon+\delta_c-\delta_a-\delta_b,\qquad
+\delta_x=0\text{ whenever }x=q-1,
+\]
+and the order implications
+\[
+\varepsilon=0,\ \delta_a+\delta_b\ge1\ \Longrightarrow\ \delta_c=1,\qquad
+\varepsilon=1,\ \neg(\delta_a=\delta_b=1)\ \Longrightarrow\ \delta_c=0
+\]
+hold; if $i=j$ we require $\delta_a=\delta_b$. Let $P_{\mathrm{pos}}(\lambda)$ be the number of unordered pair occurrences $i\le j$ that are admissible for at least one positive part value $c\in\{\lambda_1,\dots,\lambda_h\}$, and $P_{\mathrm{any}}(\lambda)$ the number admissible for some $c\in\{\lambda_1,\dots,\lambda_h\}\cup\{0\}$. For $m\ge h+2$, put
+\[
+B_3(q,\Delta,m):=\max_{\substack{\lambda\vdash\Delta,\ \lambda_i\le q-1,\ h(\lambda)\le m-2}}
+\min\Bigl(P_{\mathrm{any}}(\lambda),\,P_{\mathrm{pos}}(\lambda)+m-1-h(\lambda)\Bigr).
+\]
+
+\begin{lemma}[{\cite[Lemma 6.2]{WilfTopheavySparse}}]
+\label{lem:B3}
+Let $S$ have depth $q$, $\Delta=\ell-q$ and deficit partition $\lambda$. Then
+\[
+s\le B_3(q,\Delta,m),
+\]
+and consequently
+\[
+W(S)\ge m\Delta-B_3(q,\Delta,m)(q+\Delta).
+\]
+\end{lemma}
+
+For the finitely many cases where the $B_3$ bound is not enough, the companion paper uses a matching bound. Form the bipartite multigraph with left vertices the unordered pair occurrences $i\le j$ and right vertices one for each positive-deficit residue together with $m-1-h$ zero-deficit targets. Join a pair to a target value $c$ when the triple is admissible. Let $M(\lambda,q,m)$ be the size of a maximum matching of this graph.
+
+\begin{lemma}[{\cite[\S 6]{WilfTopheavySparse}}]
+\label{lem:match}
+Let $S$ have depth $q$, $\Delta=\ell-q$ and deficit partition $\lambda$ with $h$ parts. Define
+\[
+B_{\mathrm{match}}(q,\Delta,m):=
+\max_{\substack{\lambda\vdash\Delta,\ \lambda_i\le q-1,\ h(\lambda)\le m-2}}M(\lambda,q,m).
+\]
+Then $s\le B_{\mathrm{match}}(q,\Delta,m)$ and $W(S)\ge m\Delta-B_{\mathrm{match}}(q,\Delta,m)(q+\Delta)$.
+\end{lemma}
+
+We also recall the sparse range and the small-multiplicity range of the companion paper.
+
+\begin{theorem}[{\cite[Theorem 6.3]{WilfTopheavySparse}}]
+\label{thm:sparse}
+Let $S$ be a numerical semigroup with $4\le q(S)\le25$ and $|L(S)|\le3q(S)-1$. Then $W(S)\ge0$.
+\end{theorem}
+
+We also recall the extended sparse range of the companion paper.
+
+\begin{theorem}[{\cite[Theorem 5.3]{WilfStrictBandSparse}}]
+\label{thm:sparse2}
+Let $S$ be a numerical semigroup with $q(S)\ge12$ and $|L(S)|\le2q(S)+11$. Then $W(S)\ge0$.
+\end{theorem}
+
+We also recall the small-multiplicity range of the companion paper.
+
+\begin{proposition}[{\cite[Proposition 2.11]{WilfTopheavySparse}}]
+\label{prop:kliem}
+Every numerical semigroup of multiplicity at most $19$ satisfies $W(S)\ge0$.
+\end{proposition}
+
+\section{Partitions where the matching relaxation fails}
+\label{sec:failures}
+
+We study the partitions where the value-level bound of Lemma \ref{lem:match} exceeds the threshold that gives $W(S)\ge0$. Let $q\ge26$, $1\le\Delta\le2q-1$ and $m\ge20$. We say that a partition $\lambda$ of $\Delta$ with parts at most $q-1$ and $h(\lambda)\le m-2$ is a \emph{failure} for $(q,\Delta,m)$ if % ours: definition introduced in this paper
+\[
+M(\lambda,q,m)>\Big\lfloor\frac{m\Delta}{q+\Delta}\Big\rfloor.
+\]
+The next proposition determines the failures at $q=26$.
+
+\begin{proposition}
+\label{prop:q26}
+Let $q=26$, $m\ge20$ and $1\le\Delta\le51$. Then $B_{\mathrm{match}}(26,\Delta,m)\le\lfloor26\Delta/(26+\Delta)\rfloor$ except at $(\Delta,m)=(48,20)$ and $(51,21)$. In these two cases the failing partition is unique, namely
+\[
+(24,3,3,3,2,2,2,2,2,1,1,1,1,1)\quad\text{and}\quad
+(24,3,3,3,3,2,2,2,2,2,1,1,1,1,1),
+\]
+with $B_{\mathrm{match}}=13$ and $B_{\mathrm{match}}=14$, respectively.
+\end{proposition}
+
+\begin{proof}
+The verification is an exact enumeration of every partition $\lambda$ of every $\Delta\le2q-1$ with parts at most $q-1$. It computes $P_{\mathrm{any}}$ and $P_{\mathrm{pos}}$ from the admissibility predicate of Section \ref{sec:notation}. It computes $M(\lambda,q,m)$ by an exact integer maximum flow. Recall the quantity $B_3(q,\Delta,m)$ and the bound $s\le B_3(q,\Delta,m)$ of Lemma \ref{lem:B3}. For $m\ge m_{\mathrm{crit}}:=\max(3,\lceil P_0(q+\Delta)/\Delta\rceil)$, where $P_0=\max_\lambda P_{\mathrm{any}}(\lambda)$, one has $B_3\le P_0\le\lfloor m\Delta/(q+\Delta)\rfloor$ for every partition. Hence only $20\le m<m_{\mathrm{crit}}$ need the matching check. At $q=26$ the enumeration gives exactly the two pairs above. An independent enumeration for $q=26$ gives the same result.
+\end{proof}
+
+The next proposition records the complete failure table for $26\le q\le40$.
+
+\begin{proposition}
+\label{prop:failuretable}
+Let $26\le q\le40$, $m\ge20$ and $1\le\Delta\le2q-1$. The number of failure partitions of $(q,\Delta,m)$ is given by the following table.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l|rrrrrrrrrrrrrrr}
+$q$ & 26 & 27 & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40\\
+\hline
+failures & 2 & 8 & 14 & 36 & 79 & 159 & 279 & 502 & 860 & 1293 & 2000 & 3134 & 4744 & 7057 & 9792
+\end{tabular}
+\end{center}
+The total is $29\,959$. Every failure partition has a largest part $q-1$ or $q-2$ with multiplicity one, a second largest part $a_2<(q-1)/2$, and $a_2<q-2A-2$, where $A=q-a_1$.
+\end{proposition}
+
+\begin{proof}
+The enumeration of Proposition \ref{prop:q26} is repeated for every $q$ with $26\le q\le40$ and every $1\le\Delta\le2q-1$. It writes one line for each failure partition. The counts are the row in the table, and their sum is $29\,959$. The verifier also checks for every failure partition that the largest part is $q-1$ or $q-2$ with multiplicity one. It checks that $a_2<(q-1)/2$ and that $a_2<q-2A-2$. Its output records no exception to these structural properties.
+\end{proof}
+
+We now show that the value-level relaxation fails for every $q\ge26$.
+
+\begin{theorem}
+\label{thm:families}
+For every integer $q\ge26$ the following two partitions are failures. First, for $m=20$ and $\Delta=q+22$,
+\[
+\begin{aligned}
+\lambda_1&=(q-2,3,3,3,2,2,2,2,2,1,1,1,1,1),\\
+B_{\mathrm{match}}(q,\Delta,20)&=13>12=\Big\lfloor\frac{20(q+22)}{2q+22}\Big\rfloor.
+\end{aligned}
+\]
+Second, for $m=21$ and $\Delta=q+25$,
+\[
+\begin{aligned}
+\lambda_2&=(q-2,3,3,3,3,2,2,2,2,2,1,1,1,1,1),\\
+B_{\mathrm{match}}(q,\Delta,21)&=14>13=\Big\lfloor\frac{21(q+25)}{2q+25}\Big\rfloor.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Both partitions have largest part $q-2$ and small parts in $\{1,2,3\}$. A pair of two small parts has sum at most $6$, so it is not admissible. A self-pair of $q-2$ has no admissible target, because the deficit identity forces a target value in $\{q-3,q-4,q-5\}$. For a pair $(q-2,b;c)$ with $b\in\{1,2,3\}$ and $c=b-1$, one has $(q-2)+b-c=q-1$. The triple is admissible: take $\varepsilon=0$ and $\delta_{q-2}=\delta_b=\delta_c=1$. The deficit identity forces $b-c\in\{1,2,3\}$ for every admissible pair $(q-2,b;c)$.
+
+In $\lambda_1$ the small parts are five $1$'s, five $2$'s and three $3$'s. There are $13$ pairs with a fixed largest part, so at most $13$ pairs are admissible and $B_{\mathrm{match}}\le13$. Match the five $1$'s to the five zero targets. Match the five $2$'s to the five $1$-targets. Match the three $3$'s to three of the five $2$-targets. This matching has size $13$, so $B_{\mathrm{match}}=13$. In $\lambda_2$ the small parts are five $1$'s, five $2$'s and four $3$'s. The same argument gives $B_{\mathrm{match}}=14$. Finally, $\frac{20(q+22)}{2q+22}=10+\frac{110}{q+11}<13$ and $\frac{21(q+25)}{2q+25}=10.5+\frac{262.5}{2q+25}<14$ for $q\ge26$. This proves the theorem.
+\end{proof}
+
+\section{Residue-aware bounds}
+\label{sec:residue}
+
+We now prove bounds that keep the residue arithmetic of the Kunz coordinates. We use the deficit notation of Section \ref{sec:notation}. We first bound the sum of two deficits.
+
+\begin{lemma}
+\label{lem:pairsumbound}
+Let $u,v,r\in\{1,\dots,m-1\}$ satisfy $w_u+w_v=w_r$. Then $d_u+d_v\ge q-1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:deficit}, $d_u+d_v-d_r=q+\eta$ with $\eta=\varepsilon+\delta_r-\delta_u-\delta_v\in\{-1,0,1\}$. Since $d_r\ge0$, we get $d_u+d_v=q+\eta+d_r\ge q-1$.
+\end{proof}
+
+We next define the set of large deficits. Put
+\[
+\mathcal L=\{r\in\{1,\dots,m-1\}:d_r\ge(q-1)/2\}.
+\]
+Every decomposable pair contains an index in $\mathcal L$.
+
+\begin{corollary}
+\label{cor:large}
+If $w_u+w_v=w_r$ with $u,v,r\in\{1,\dots,m-1\}$, then at least one of $u$ and $v$ lies in $\mathcal L$.
+\end{corollary}
+
+\begin{proof}
+If neither $u$ nor $v$ lies in $\mathcal L$, then $d_u<(q-1)/2$ and $d_v<(q-1)/2$. Hence $d_u+d_v<q-1$, contradicting Lemma \ref{lem:pairsumbound}.
+\end{proof}
+
+We record the bound on the number of large deficits.
+
+\begin{remark}
+\label{rem:four}
+Suppose $\Delta\le2q-1$ and $q\ge4$. Then $|\mathcal L|\le4$.
+\end{remark}
+
+\begin{proof}
+By definition, $\Delta=\sum_r d_r\ge|\mathcal L|(q-1)/2$. Hence $|\mathcal L|\le2(2q-1)/(q-1)=4+2/(q-1)<5$.
+\end{proof}
+
+We next bound the deficit of the double of a residue.
+
+\begin{lemma}
+\label{lem:selfpair}
+Let $i\in\{1,\dots,m-1\}$ and $A\ge1$ satisfy $d_i=q-A$. If $2i\not\equiv0\pmod m$, then
+\[
+d_{2i\bmod m}\ \ge\ q-2A-2.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $r_0=2i\bmod m\in\{1,\dots,m-1\}$ and $\varepsilon_0=\lfloor2i/m\rfloor\in\{0,1\}$. The element $w_i+w_i=2i+2mk_i=r_0+m(2k_i+\varepsilon_0)$ lies in $S$ and has residue $r_0$. Since $w_{r_0}$ is the least element of $S$ in this residue class, $k_{r_0}\le2k_i+\varepsilon_0$. Now $k_i=b_i-d_i=q-\delta_i-(q-A)=A-\delta_i\le A$. Hence $k_{r_0}\le2A+1$ and
+\[
+d_{r_0}=b_{r_0}-k_{r_0}\ge(q-1)-(2A+1)=q-2A-2.
+\]
+This proves the lemma.
+\end{proof}
+
+We deduce the forced reflection for the largest deficit.
+
+\begin{corollary}
+\label{cor:selfpair}
+Let $a_1\ge a_2\ge\cdots$ be the positive deficits of $S$ and put $A=q-a_1$. Suppose that a residue $i$ has $d_i=a_1$ and that $a_2<q-2A-2$. Then $2i\equiv0\pmod m$, so $m$ is even and $i=m/2$.
+\end{corollary}
+
+\begin{proof}
+If $2i\not\equiv0\pmod m$, then Lemma \ref{lem:selfpair} gives $d_{2i\bmod m}\ge q-2A-2>a_2$. The residue $2i\bmod m$ is not $i$, because $i\not\equiv0\pmod m$. Hence $d_{2i\bmod m}\le a_2$, a contradiction. Therefore $2i\equiv0\pmod m$. Since $1\le i\le m-1$, this means that $m$ is even and $i=m/2$.
+\end{proof}
+
+We next bound the number of decomposable residues through the two-cycles of the involution $j\mapsto i+j\bmod m$.
+
+\begin{lemma}
+\label{lem:cycle}
+Suppose that $i=m/2$ and that every decomposable residue $r$ has a witnessing pair $w_i+w_j=w_r$ that involves $i$. Then
+\[
+s\le\frac m2-1.
+\]
+\end{lemma}
+
+\begin{proof}
+The map $\sigma_i(j)=i+j\bmod m$ is an involution on $\{0,1,\dots,m-1\}$. Its cycle $\{0,i\}$ has two elements, and the remaining $m-2$ residues split into $(m-2)/2$ two-cycles $\{x,y\}$. Let $r\in\{1,\dots,m-1\}$ be a decomposable residue. The case $r=i$ is impossible because $w_j>0$. A witnessing pair $w_i+w_j=w_r$ has $j=\sigma_i(r)$, because $i+j\equiv r\pmod m$ and $2i\equiv0\pmod m$. Suppose that both directions in a two-cycle $\{x,y\}$ occur, namely $w_i+w_x=w_y$ and $w_i+w_y=w_x$. By Lemma \ref{lem:deficit}, the two deficit identities hold with parameters $(\varepsilon_1,\eta_1)$ and $(\varepsilon_2,\eta_2)$, where $\eta_t=\varepsilon_t+\delta_{\mathrm{target}}-\delta_i-\delta_{\mathrm{source}}\in\{-1,0,1\}$. Adding them gives
+\[
+2d_i=2q+\varepsilon_1+\varepsilon_2-2\delta_i.
+\]
+With $d_i=q-A$ this becomes $2\delta_i-2A=\varepsilon_1+\varepsilon_2$. The left side is at most $0$, because $\delta_i\in\{0,1\}$ and $A\ge1$. The right side is at least $0$, so both sides are $0$. Thus $\delta_i=1$, $A=1$ and $\varepsilon_1=\varepsilon_2=0$. Since $d_i\le q-1-\delta_i$, the equality $d_i=q-1$ forces $\delta_i=0$, a contradiction. Hence at most one direction occurs in each two-cycle, and $s\le(m-2)/2=m/2-1$.
+\end{proof}
+
+We next bound the decomposable residues through the drop of the deficit along a decomposition.
+
+\begin{lemma}
+\label{lem:drop}
+Suppose that $i$ is the unique residue with $d_i\ge(q-1)/2$ and that every decomposition involves $i$. Put $A=q-d_i$ and $\sigma=\Delta-d_i$. If $A\ge2$, then
+\[
+s\le\frac{\sigma+d_i}{A-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $r$ be a decomposable residue and choose a witnessing pair $w_i+w_j=w_r$. By Lemma \ref{lem:deficit}, $d_j-d_r=A+\eta$ with $\eta\in\{-1,0,1\}$. Hence $d_j-d_r\ge A-1$. Distinct targets $r$ give distinct sources $j=j(r)$, because $j\equiv r-i\pmod m$. Summing over all $s$ decomposable residues gives
+\[
+s(A-1)\le\sum_{j\in J}d_j-\sum_{r}d_r\le\sum_{j\ne i}d_j+d_i=\sigma+d_i,
+\]
+where $J$ is the set of sources. Hence $s\le(\sigma+d_i)/(A-1)$.
+\end{proof}
+
+We also record the refinement when $2i\equiv0\pmod m$.
+
+\begin{lemma}
+\label{lem:dropzero}
+Suppose that $i$ is the unique residue with $d_i\ge(q-1)/2$, that every decomposition involves $i$, and that $2i\equiv0\pmod m$. Put $A=q-d_i$ and $\sigma=\Delta-d_i$. If $A\ge2$, then
+\[
+s\le\frac{\sigma}{A-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+We repeat the proof of Lemma \ref{lem:drop}. A source $j=i$ would give a target with residue $2i\equiv0\pmod m$, which is not a residue in $\{1,\dots,m-1\}$. Hence $i\notin J$ and $\sum_{j\in J}d_j\le\sum_{j\ne i}d_j=\sigma$. This gives $s(A-1)\le\sigma$.
+\end{proof}
+
+We now prove the exact cycle verification for the failure partitions.
+
+\begin{proposition}
+\label{prop:dp}
+Let $26\le q\le40$, $m\ge20$, $1\le\Delta\le2q-1$, and let $\lambda$ be a failure partition for $(q,\Delta,m)$. Then either no numerical semigroup of multiplicity $m$ and depth $q$ has deficit partition $\lambda$, or every such semigroup satisfies $s\le\lfloor m\Delta/(q+\Delta)\rfloor$.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be a numerical semigroup of multiplicity $m$ and depth $q$ with deficit partition $\lambda$. By Proposition \ref{prop:failuretable}, $\lambda$ has a largest part $a_1=q-A$ with $A\in\{1,2\}$, and $a_1$ has multiplicity one. Let $i$ be the residue with $d_i=a_1$. By Corollary \ref{cor:selfpair}, $2i\equiv0\pmod m$; hence $m$ is even and $i=m/2$. Every decomposable residue has a witnessing pair involving $i$. Indeed, a pair avoiding $i$ has both deficits at most $a_2<(q-1)/2$, so its sum is at most $2a_2<q-1$, contradicting Lemma \ref{lem:pairsumbound}. Hence Lemma \ref{lem:cycle} applies.
+
+We now describe the exact cycle computation. Fix $\rho\in[0,m-2]$ and put $r^*=m-1-\rho$ and $\delta_t=\mathbf 1_{t>r^*}$. The data is an assignment of the deficit multiset to the residues $\{1,\dots,m-1\}$. The $h$ positive parts are assigned with one copy of $a_1$ fixed at $i$, and the $z=m-1-h$ zeros with one zero fixed at $r^*$. When $r^*=i$ no assignment exists. The residues other than $i$ split into the $(m-2)/2$ two-cycles $\{x,y\}$ of $\sigma_i$, where $y=x+m/2$. In the cycle $\{x,y\}$ the only possible sums are $w_i+w_x=w_y$ and $w_i+w_y=w_x$. By Lemma \ref{lem:deficit}, each direction requires the admissibility of the triple $(d_i,d_x;d_y)$ or $(d_i,d_y;d_x)$ for the fixed bits $\delta_i,\delta_x,\delta_y$. The two directions cannot both be admissible, by the addition argument of Lemma \ref{lem:cycle}. Hence a cycle with labels $(d_x,d_y)$ contributes $1$ if one direction is admissible and $0$ otherwise. A dynamic program over the cycles, which stores the counts of remaining labels, computes the maximum of $s$ over all assignments and all $\rho\in[0,m-2]$. It also detects when no assignment exists.
+
+Running this computation on the $29\,959$ failures of Proposition \ref{prop:failuretable} gives $14\,997$ partitions with no assignment. For the remaining $14\,962$ partitions, the maximum $s_{\max}$ satisfies $s_{\max}\le\lfloor m\Delta/(q+\Delta)\rfloor$. The margin $\lfloor m\Delta/(q+\Delta)\rfloor-s_{\max}$ has the distribution $2:54$, $3:4\,632$, $4:8\,024$, $5:1\,773$, $6:371$, $7:87$, $8:14$, $9:6$ and $10:1$. Therefore every numerical semigroup with a failure partition satisfies $s\le s_{\max}\le\lfloor m\Delta/(q+\Delta)\rfloor$. This proves the proposition.
+\end{proof}
+
+\section{The sparse range up to depth forty}
+\label{sec:sparse40}
+
+We now prove the extended sparse range.
+
+\begin{theorem}
+\label{thm:sparse40}
+Let $S$ be a numerical semigroup with $4\le q(S)\le40$ and $|L(S)|\le3q(S)-1$. Then $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Put $q=q(S)$, $\ell=|L|$ and $\Delta=\ell-q$. If $q\le25$, Theorem \ref{thm:sparse} gives $W(S)\ge0$. Suppose that $26\le q\le40$. By Proposition \ref{prop:45}, $\ell\ge q$, so $0\le\Delta\le2q-1$. If $\Delta=0$, then $s=0$ and $W(S)=\rho\ge0$ by \eqref{eq:deficitW}. Suppose that $\Delta\ge1$. If $m\le19$, Proposition \ref{prop:kliem} gives $W(S)\ge0$. Suppose that $m\ge20$. Let $\lambda$ be the deficit partition of $S$.
+
+If $\lambda$ is not a failure, then $M(\lambda,q,m)\le\lfloor m\Delta/(q+\Delta)\rfloor$. Since $s\le M(\lambda,q,m)$ by Lemma \ref{lem:match}, we get $s\le\lfloor m\Delta/(q+\Delta)\rfloor$. If $\lambda$ is a failure, Proposition \ref{prop:dp} gives $s\le\lfloor m\Delta/(q+\Delta)\rfloor$, because a numerical semigroup with deficit partition $\lambda$ exists. In both cases \eqref{eq:deficitW} gives
+\[
+W(S)=m\Delta+\rho-s(q+\Delta)\ge\rho\ge0.
+\]
+This proves the theorem.
+\end{proof}
+
+We record the consequence for counterexamples.
+
+\begin{corollary}
+\label{cor:consequence}
+Every counterexample $W(S)<0$ satisfies $4\le q(S)$ and either $q(S)\le40$ and $|L(S)|\ge3q(S)$, or $q(S)\ge41$.
+\end{corollary}
+
+\begin{proof}
+Let $S$ be a counterexample. If $q(S)\le3$, then $W_0(S)\ge0$ by Theorem \ref{thm:depth3}. Proposition \ref{prop:45} gives $|L(S)|\ge q(S)$, and Proposition \ref{prop:22} gives $W(S)=W_0(S)+p_q(|L|-q)\ge0$, a contradiction. Hence $q(S)\ge4$. If $4\le q(S)\le40$ and $|L(S)|\le3q(S)-1$, then Theorem \ref{thm:sparse40} gives $W(S)\ge0$, a contradiction. This proves the corollary.
+\end{proof}
+
+We compare the new range with the earlier sparse ranges.
+
+\begin{remark}
+\label{rem:compare}
+Theorem \ref{thm:sparse} covers $4\le q\le25$ and $|L|\le3q-1$. Theorem \ref{thm:sparse2} covers $q\ge12$ and $|L|\le2q+11$. For $26\le q\le40$ one has $2q+11\le3q-1$, so Theorem \ref{thm:sparse40} is stronger in this range. Theorem \ref{thm:families} shows that the value-level matching relaxation fails for every $q\ge26$. Hence the extension past depth twenty-five needs a residue-aware argument, such as the cycle computation of Proposition \ref{prop:dp}.
+\end{remark}
+
+\section{The analytic case of one large deficit}
+\label{sec:caseone}
+
+We now prove an analytic exclusion for all $q\ge26$ when there is a unique large deficit. Throughout this section $S$ has depth $q\ge26$, multiplicity $m\ge20$ and $\Delta\le2q-1$. Recall that $\mathcal L=\{r:d_r\ge(q-1)/2\}$ and $|\mathcal L|\le4$ by Remark \ref{rem:four}.
+
+\begin{theorem}
+\label{thm:case1}
+Let $S$ be a numerical semigroup with $q\ge26$, $m\ge20$ and $\Delta=|L|-q\le2q-1$. Suppose that $|\mathcal L|=1$. Then
+\[
+s\le\Big\lfloor\frac{m\Delta}{q+\Delta}\Big\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal L=\{i\}$ and $a_1=d_i=q-A$. Since $d_i\ge(q-1)/2$, we have $1\le A\le(q+1)/2$. Every decomposition involves $i$. If a pair avoids $i$, both indices have deficit at most $a_2<(q-1)/2$, so their sum is less than $q-1$; this contradicts Lemma \ref{lem:pairsumbound}. Put $\sigma=\Delta-a_1=\sum_{j\ne i}d_j$.
+
+We treat two cases.
+
+\emph{Case 1: $a_2<q-2A-2$.} By Corollary \ref{cor:selfpair}, $2i\equiv0\pmod m$. If $m$ is odd, this is impossible, so no such semigroup exists. Let $m$ be even. By Lemma \ref{lem:cycle}, $s\le h:=m/2-1$.
+
+\emph{Subcase 1a: $A\ge2$.} By Lemma \ref{lem:dropzero}, $s\le\sigma/(A-1)$. We show that $\min(h,\sigma/(A-1))\le m\Delta/(q+\Delta)$, where $\Delta=q-A+\sigma$ and $0\le\sigma\le q+A-1$. Put $\sigma_*=(A-1)h$. If $\sigma\ge\sigma_*$, then $\Delta\ge\Delta_*:=q-A+(A-1)(m/2-1)$. We have
+\[
+\Delta_*-\frac{q(m-2)}{m+2}=\frac{4q-A(m+2)+(A-1)(m^2/2-2)}{m+2}>0.
+\]
+The numerator is increasing in $m$ for $m\ge20$ and $A\ge2$, and at $m=20$ it equals $4q+176A-198>0$. Hence $\Delta_*>q(m-2)/(m+2)$, and therefore $m\Delta_*/(q+\Delta_*)>h$. Since $\Delta\mapsto m\Delta/(q+\Delta)$ is increasing, $m\Delta/(q+\Delta)\ge m\Delta_*/(q+\Delta_*)>h$.
+
+If $\sigma\le\sigma_*$, the left side is $\sigma/(A-1)$. Consider
+\[
+R(\sigma):=\frac{\sigma/(A-1)}{m(q-A+\sigma)/(2q-A+\sigma)}
+=\frac{\sigma(2q-A+\sigma)}{(A-1)m(q-A+\sigma)}.
+\]
+Its derivative has the sign of $(q-A)(2q-A+2\sigma)+\sigma^2>0$, so $R$ is increasing. It is enough to check $R\le1$ at the largest $\sigma$ in $[0,\min(\sigma_*,q+A-1)]$. If $\sigma_*\le q+A-1$, this is $\sigma_*$, and $R(\sigma_*)=h/(m\Delta_*/(q+\Delta_*))<1$ because $m\Delta_*/(q+\Delta_*)>h$. If $\sigma_*>q+A-1$, the largest $\sigma$ is $q+A-1$, where $\Delta=2q-1\ge q$. Then $m\Delta/(q+\Delta)\ge m(2q-1)/(3q-1)>m/2=h+1$, while $\sigma/(A-1)=(q+A-1)/(A-1)<h$ because $(A-1)h=\sigma_*>q+A-1$. Hence $R<h/(h+1)<1$. Thus $\min(h,\sigma/(A-1))\le m\Delta/(q+\Delta)$. Since $s$ and $h$ are integers, $s\le\lfloor m\Delta/(q+\Delta)\rfloor$.
+
+\emph{Subcase 1b: $A=1$.} Then $d_i=q-1$, and $d_i\le q-1-\delta_i$ gives $\delta_i=0$. By Lemma \ref{lem:cycle}, $s\le h=m/2-1$. If $m\le4q-2$, then $h=m/2-1\le m(q-1)/(2q-1)\le m\Delta/(q+\Delta)$, because $\Delta\ge a_1=q-1$. If $m\ge4q-1$, then every source $j$ is different from $i$ (since $2i\equiv0\pmod m$), and each source has $d_j\ge1$. Hence $s\le\sigma\le q$. For $0\le\sigma\le q$ we have
+\[
+m(q-1+\sigma)-\sigma(2q-1+\sigma)\ge(4q-1)(q-1)+2q\sigma-\sigma^2\ge0.
+\]
+Hence $s\le\sigma\le m\Delta/(q+\Delta)$. Since $s$ is an integer, $s\le\lfloor m\Delta/(q+\Delta)\rfloor$.
+
+\emph{Case 2: $a_2\ge q-2A-2$.} Since $a_2<(q-1)/2$, we get $q-2A-2<(q-1)/2$, that is, $A>(q-3)/4$. In particular $A\ge2$. By Lemma \ref{lem:drop}, $s\le(\sigma+d_i)/(A-1)=\Delta/(A-1)$. Now $A-1\ge(q-7)/4$ and $m\ge20$, so $(A-1)m\ge5(q-7)\ge3q-1$ for $q\ge26$. Since $q+\Delta\le3q-1$, we obtain $(A-1)m\ge q+\Delta$, and hence $\Delta/(A-1)\le m\Delta/(q+\Delta)$. Therefore $s\le\lfloor m\Delta/(q+\Delta)\rfloor$. This proves the theorem.
+\end{proof}
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All are exact integer or rational computations.
+
+The partition enumeration behind Propositions \ref{prop:q26} and \ref{prop:failuretable} lists every partition $\lambda\vdash\Delta$ with parts at most $q-1$. It computes the admissibility predicate of Section \ref{sec:notation} and the matching number by an exact integer maximum flow. At $q=26$ it finds the two failures with matching values $13$ and $14$. For $26\le q\le40$ it finds the $29\,959$ failures of the table. An independent implementation of the same enumeration for $q=26$ agrees. The verifier also checks for every failure that the largest part is $q-1$ or $q-2$ with multiplicity one, that $a_2<(q-1)/2$, and that $a_2<q-2A-2$. The infinite families of Theorem \ref{thm:families} are checked in exact rational arithmetic for $26\le q\le2000$; the two displayed inequalities prove them for every $q\ge26$.
+
+The cycle verifier of Proposition \ref{prop:dp} computes the maximum of $s$ over all assignments and all $\rho\in[0,m-2]$ for each of the $29\,959$ failures. It finds $14\,997$ partitions with no assignment and $14\,962$ feasible ones. For the feasible ones the margin $\lfloor m\Delta/(q+\Delta)\rfloor-s_{\max}$ has the distribution $2:54$, $3:4\,632$, $4:8\,024$, $5:1\,773$, $6:371$, $7:87$, $8:14$, $9:6$ and $10:1$. Hence no failure violates the bound.
+
+The exact checks of the lemmas run over all $14\,010$ numerical semigroups with $m\le7$ and $q\le6$. They compare the cycle bound with a brute-force enumeration of all decomposable pairs and find no mismatch on $12\,770$ decomposable pairs and on the $21$ structural cases in range. They also check Lemma \ref{lem:pairsumbound} on the same $14\,010$ semigroups, with no failure. The proof of Theorem \ref{thm:case1} is analytic, and every step is an elementary inequality.
+
+The open problems include the case $|\mathcal L|\ge2$ with dominance failing for $q\ge41$. They include the exclusion of top-heavy counterexamples beyond the proved sparse ranges. They also include the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$ and the conjecture of Wilf itself.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfTopheavySparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026i)]{WilfStrictBandSparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Kliem and Stump(2022)]{KliemStump2022}
+Kliem, M., Stump, C.: A new face iterator for polyhedra and for more general finite locally branched lattices. Preprint (2022).
+
+\end{thebibliography}
+
+\end{document}
