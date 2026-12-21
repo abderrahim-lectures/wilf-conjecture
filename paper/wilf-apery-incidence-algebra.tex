@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - incidence algebras of the Apery poset and Eliahou's graph
+% Version: v2 (2026-12-21) - incidence algebras of the Apery poset and Eliahou's graph; cycle rank, moments, realisability, depth-two and depth-three dictionaries, refutation of C1 and strong C4 equality
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these identities)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -53,29 +53,74 @@
 }
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
-\enlargethispage{6pt}
+\enlargethispage{42pt}
 \begin{abstract}
-Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$ and conductor $c$.
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
 Let $X$ be the Ap\'ery set of $S$ with respect to $m$, and let $Q(S)=X\setminus\{0\}$ carry the order $x\preceq_S y$ given by $y-x\in S$.
 We study the incidence algebra of the poset $Q(S)$, its M\"obius function and its zeta polynomial, and the graph $G(S)$ of Eliahou.
 The Ap\'ery set is order-convex in the semigroup order, and every interval of $Q(S)$ is isomorphic to an initial interval of $S$.
-The M\"obius function of $Q(S)$ is translation invariant: it equals the M\"obius function of $S$ at the difference, and its generating function is the reciprocal of the Hilbert series.
-The level map strictly increases along the order. The height of $Q(S)$ is at most the depth $q$, and every chain has at most $q$ elements. The order complex has dimension at most $q-1$, and its reduced homology vanishes in degrees at least $q$.
+The M\"obius function of $Q(S)$ equals the M\"obius function of $S$ at the difference, and its generating function is the reciprocal of the Hilbert series.
+The level map strictly increases along the order.
+The height of $Q(S)$ is at most the depth $q$, and every chain has at most $q$ elements.
+The order complex has dimension at most $q-1$, and its reduced homology vanishes in degrees at least $q$.
 The poset $Q(S)$ is a chain exactly when $e=2$ and an antichain exactly when $e=m$.
 The M\"obius sum over all comparable pairs equals one plus the reduced M\"obius value, and equals the negative of the M\"obius function of $S$ summed over $Q(S)$.
-The number $d_q$ of decomposable Ap\'ery elements is at most the number of intervals with nonzero M\"obius value. This number is at most the sum of the absolute values of the M\"obius values over comparable pairs.
+The number $d_q$ of decomposable Ap\'ery elements is at most $N_\mu(Q)$, the number of comparable pairs with nonzero M\"obius value.
+That number is at most the sum of the absolute M\"obius values over comparable pairs.
+We prove $N_\mu(Q)\le |Q|+c_2(Q)\le C(Q)$, where $c_2(Q)$ counts strict comparable pairs and $C(Q)$ counts nonempty chains.
+For the Ap\'ery poset this gives $d_q(S)\le N_\mu(Q(S))\le m-1+c_2(Q(S))\le C(Q(S))$.
+The number $N_\mu(Q)$ is at least $|Q|+\operatorname{cov}(Q)$ and at most $|Q|+c_2(Q)$.
 The vertices of $G(S)$ are exactly the non-maximal elements of $Q(S)$, so $|V(G(S))|=m-1-t(S)$.
 The edges of $G(S)$ weight onto the decomposable Ap\'ery elements, and $|E(G(S))|\ge m-e$.
-For two-generated semigroups the poset $Q(S)$ is a chain whose M\"obius values lie in $\{0,-1,1\}$. For such a semigroup $t(S)=1$ and the graph $G(S)$ has $m-2$ vertices.
-In a family of depth two the reduced M\"obius value is $m-2-E$, with $E$ quadratic, and grows like $-m^2/8$. The sum $W_0+\widehat\mu$ grows like $m^2/8$ and is positive. We also refute a proposed bound on the cycle rank of $G(S)$.
+The graph $G(S)$ has at most $\lfloor(m-1)^2/4\rfloor$ edges, and its cycle rank is at most $\lfloor(m-1)^2/4\rfloor-m+e+t$.
+The cycle rank of $G(S)$ is at most $\lfloor(m-1)^2/4\rfloor-m+e+t$, and this bound is sharp for two-generated semigroups.
+For $S_a=\langle m,m+1,\dots,m+a\rangle\cup[2m,\infty)$ with $m=2a+1$, we compute $e=a+1$, $t=a$ and $\lambda=\lceil a/2\rceil$.
+Its cycle rank is quadratic in $a$, and we record the exact formula.
+Several linear bounds for the cycle rank fail.
+For two-generated semigroups the poset $Q(S)$ is a chain whose M\"obius values lie in $\{0,-1,1\}$.
+In a family of depth two the reduced M\"obius value is $m-2-E$, with $E$ quadratic, and grows like $-m^2/8$.
+The sum $W_0+\widehat\mu$ grows like $m^2/8$ and is positive in this family.
+The depth-two Kunz vector is determined by the set $U=\{1\le i\le N-1:x_i=1\}$, with $x_i=1$ on $U$ and above $N$, and $x_i=2$ on the rest.
+For a general depth-two semigroup we prove $\widehat\mu(Q(S))=m-2-T$ and $W_0(S)=k^2+k-2\alpha+\rho$.
+The sum $W_0+\widehat\mu$ is $2\rho-G$ at depth two.
+For a depth-two semigroup one has $W_0(S)\ge\rho\ge0$.
+We give a counterexample to the inequality $W_0+\widehat\mu\ge0$ at $m=33$.
+The M\"obius moments of the gap sequence satisfy $M(1+t)=-t/(1+tG(1+t))$, where $G$ is the gap polynomial.
+All moments are integers.
+We express $\tau_1,\tau_2,\tau_3,\tau_4,\tau_5$ explicitly as integer polynomials in the gap power sums $C_1,C_2,C_3$ and the genus $g$.
+The third moment equals $C_1-g^2=-D\le0$, with $D\ge\binom{m-1}{2}$.
+We prove convexity and concavity statements for the fourth and fifth moments on the polytope of gap sequences, and describe its vertices.
+For depth at most two the absolute value of the reduced M\"obius value is at most the negative of the third moment.
+We refute the sign claims $\tau_4\le0$ and $\tau_5>0$.
+We also refute the identity $\widehat\mu=t-1$ and the claim that three moments determine $W_0$.
+The reduced M\"obius value is a constant term of a product of two series.
+For a unitary extension $T=S\cup\{x\}$ the Hilbert series adds $z^x$, and the reciprocal satisfies a geometric series law.
+This gives $\mu_T(x)=-1$ and an explicit series formula for every $\mu_T(y)$.
+For $|P\cap L|=2$ with $P\cap L=\{m,y\}$, the Ap\'ery set is $0$, the multiples $y,2y,\dots,uy$ and the top primitives.
+Then $Q(S)$ is a chain $y\prec\dots\prec uy$ together with the antichain of top primitives.
+We compute the reduced M\"obius value as a non-negative count.
+We prove the inequality $W_0+\widehat\mu\ge0$ when at most two primitive elements lie below the conductor.
+A unitary extension can decrease the potential $W_0+\widehat\mu$.
+At depth three a triple $(a_1,a_2,b_3)$ is a profile exactly when $a_1+a_2+b_3=m-1$, $b_3\ge1$ and $a_1\le\lfloor(m-2)/2\rfloor$.
+For fixed $\rho\in\{0,\dots,m-2\}$ the last bound becomes $a_1\le\lfloor(m-2-\rho)/2\rfloor$.
+The depth-three semigroups correspond bijectively to Kunz vectors with $x_N=3$, suffix entries in $\{1,2\}$ and $x_a+x_b\ge x_{a+b}$ up to $N$.
+The suffix of length $\rho$ is arbitrary and independent of a valid prefix.
+At depth three the number $|L|$ lies between $3$ and $\lfloor3m/2\rfloor$, and both bounds are attained.
+If $Q(S)$ has a unique minimal element, then $e=2$ and $Q(S)$ is a chain.
+Among the unlabeled posets of sizes $1,2,3,4$, exactly $1,2,4,9$ occur as $Q(S)$, and we list the seven excluded posets of size four.
+For $T=\{0\}\cup[3,\infty)$ the sequence $a_n$ defined by $M_T(z)=\sum a_nz^n$ satisfies $a_n=a_{n-1}-a_{n-3}$ and is unbounded in both signs.
+For odd $b\equiv5\pmod6$ with $b\ge11$, the semigroup $S_b=\langle6,8,10,b\rangle$ has conductor $b+5$ and $\mu_{S_b}(2n)=a_n$ for $0\le n<b$.
+M\"obius values below the conductor are unbounded in both signs.
+The equality $W_0+\widehat\mu=0$ can occur with both terms nonzero.
+We also refute the proposed bound on the cycle rank of $G(S)$.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite[Chapter 1]{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite[Chapter 1]{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
 
@@ -87,7 +132,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 Eliahou \cite[Proposition 10]{Eliahou2020} expressed $W$ through a graph $G(S)$ on the Ap\'ery set. Marashdeh \cite[Lemma 4.1]{Marashdeh2026} equipped the Ap\'ery set with a poset order $Q(S)$ and identified its minimal and maximal elements. The present paper studies the incidence algebra of $Q(S)$ and relates it to $G(S)$ and to $W_0$.
 
-Section \ref{sec:notation} fixes the notation and recalls the identities of Eliahou and Marashdeh. Section \ref{sec:structure} proves that $\Ap(S,m)$ is order-convex and that every interval of $Q(S)$ is isomorphic to an initial interval of $S$. Section \ref{sec:incidence} identifies the M\"obius function of $Q(S)$ with that of $S$ at the difference and proves the generating function identity. Section \ref{sec:levels} proves the level grading, the height bound and the chain and antichain descriptions. Section \ref{sec:mobius} relates the M\"obius sum to $d_q$ and Section \ref{sec:graph} identifies the vertices of $G(S)$. Section \ref{sec:families} computes two explicit families. Section \ref{sec:conjectures} states the open conjectures and the false cycle bound, and Section \ref{sec:checks} lists the exact checks.
+Section \ref{sec:notation} fixes the notation and recalls the identities of Eliahou and Marashdeh. Section \ref{sec:structure} proves the convexity and the interval isomorphism. Section \ref{sec:incidence} proves the incidence algebra identities, and Section \ref{sec:levels} the level grading and height. Section \ref{sec:mobius} treats the M\"obius sums, the cover bounds and the graded M\"obius polynomial. Section \ref{sec:graph} identifies the vertices of $G(S)$ and proves the cycle-rank bounds. Section \ref{sec:families} computes two explicit families. Section \ref{sec:depth2} gives the complete depth-two dictionary. Section \ref{sec:moments} treats the M\"obius moments. Section \ref{sec:unitary} treats unitary extensions and the two-primitive formula. Section \ref{sec:depth3} treats depth-three profiles. Section \ref{sec:realisability} treats realisability and unbounded M\"obius values. Section \ref{sec:conjectures} records the open conjectures and the refutations, and Section \ref{sec:checks} lists the exact checks.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -96,7 +141,7 @@ Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive
 \[
 I_j=[jm-\rho,(j+1)m-\rho),\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
 \]
-Let $X=\Ap(S,m)=\{w\in S:w-m\notin S\}$ be the Ap\'ery set. Set $X_j=X\cap I_j$, $\alpha_j=|X_j|$ for $0\le j\le q-1$ with $\alpha_0=1$, and $\alpha_q=|X_q\setminus P|$. We also set $d_q=|D\cap I_q|$, $\ell=|L|$, $W_0(S)=n\ell-q\,d_q+\rho$ and $W(S)=e\ell-c$.
+Let $X=\Ap(S,m)=\{w\in S:w-m\notin S\}$ be the Ap\'ery set. Set $X_j=X\cap I_j$, $\alpha_j=|X_j|$ for $0\le j\le q-1$ with $\alpha_0=1$, and $\alpha_q=|X_q\setminus P|$. We also set $d_q=|D\cap I_q|$, $\ell=|L|$, $W_0(S)=n\ell-q\,d_q+\rho$ and $W(S)=e\ell-c$. We let $\operatorname{PF}(S)=\{x\notin S:x+m\in S\}$ be the set of pseudo-Frobenius elements, and we call $t(S)=|\operatorname{PF}(S)|$ the type of $S$.
 
 The \emph{Ap\'ery poset} of $S$ is
 \[
@@ -334,7 +379,7 @@ The set $Q(S)$ has $m-1$ elements and $|\operatorname{Min}Q(S)|=e-1$ by Lemma \r
 If $Q(S)$ is an antichain, all $m-1$ elements are minimal, so $e=m$. Conversely, $e=m$ means $|\operatorname{Min}Q(S)|=m-1=|Q(S)|$, so $Q(S)$ is an antichain.
 \end{proof}
 
-\section{M\"obius sums and the bound on $d_q$}
+\section{M\"obius sums, cover bounds and the order complex}
 \label{sec:mobius}
 
 We first record a general identity for finite posets.
@@ -387,7 +432,85 @@ Let $Q=Q(S)$. Then $N_\mu(Q)=|Q|$ if and only if $Q$ is an antichain, which hold
 An antichain has only diagonal intervals, so $N_\mu(Q)=|Q|$. If $Q$ is not an antichain, it has a cover $u\lessdot v$; then $\{u,v\}$ is an interval with $\mu_Q(u,v)=-1$, so $N_\mu(Q)\ge|Q|+1$. The equivalence with $e=m$ is Proposition \ref{prop:chain}.
 \end{proof}
 
-\section{The graph of Eliahou and the Ap\'ery poset}
+Let $Q$ be a finite poset with $k$ elements. Let $\operatorname{cov}(Q)$ be the number of cover relations, let $c_2(Q)$ be the number of strict comparable pairs, and let $C(Q)$ be the number of nonempty chains of $Q$. We lower bound $N_\mu(Q)$ by the cover relations and upper bound it by the chains.
+
+\begin{theorem}
+\label{thm:mobiuscover}
+Let $Q$ be a finite poset with $k$ elements, $a=|\operatorname{Min}Q|$ and $b=|\operatorname{Max}Q|$. Then
+\[
+N_\mu(Q)\ge k+\operatorname{cov}(Q)\ge k+\max(k-a,k-b).
+\]
+For $Q=Q(S)$ one has
+\[
+N_\mu(Q(S))\ge m-1+\max(m-e,\,m-1-t(S)).
+\]
+\end{theorem}
+
+\begin{proof}
+The diagonal intervals have $\mu=1$ and the cover intervals have $\mu=-1$. These intervals are distinct, so $N_\mu(Q)\ge k+\operatorname{cov}(Q)$. Every non-maximal element has an upper cover, which gives $\operatorname{cov}(Q)\ge k-b$. Dually every non-minimal element has a lower cover, which gives $\operatorname{cov}(Q)\ge k-a$. The first claim follows.
+
+For $Q(S)$ we use $|Q(S)|=m-1$, $|\operatorname{Min}Q(S)|=e-1$ and $|\operatorname{Max}Q(S)|=t(S)$ from Lemma \ref{lem:marashdeh}. Substitution gives the second claim. On a chain the nonzero M\"obius values lie on diagonals and covers, and on an antichain they lie on diagonals only. Hence the bound is sharp for chains and antichains.
+\end{proof}
+
+We next bound $N_\mu(Q)$ by the number of chains.
+
+\begin{lemma}
+\label{lem:facecount}
+Let $Q$ be a finite poset with $k$ elements and $c_2(Q)$ strict comparable pairs. Let $C(Q)$ be the number of nonempty chains of $Q$. Then
+\[
+N_\mu(Q)\le k+c_2(Q)\le C(Q).
+\]
+\end{lemma}
+
+\begin{proof}
+Map a diagonal interval to its singleton chain. For every non-diagonal interval $[x,y]$ with $\mu_Q(x,y)\ne0$, the formula of Hall gives at least one chain with endpoints $x$ and $y$, for instance the two-element chain. Distinct endpoint pairs give distinct chains, and the diagonals give distinct singleton chains. Thus the map is injective and $N_\mu(Q)\le k+c_2(Q)$. Every singleton and every two-element chain is a nonempty chain of $Q$, so $k+c_2(Q)\le C(Q)$.
+\end{proof}
+
+The lemma gives the next bound for the Ap\'ery poset.
+
+\begin{corollary}
+\label{cor:facebound}
+For $Q=Q(S)$ one has
+\[
+d_q(S)\le N_\mu(Q(S))\le m-1+c_2(Q(S))\le C(Q(S)).
+\]
+\end{corollary}
+
+\begin{proof}
+The first inequality is Theorem \ref{thm:dbound}. The second is Lemma \ref{lem:facecount} with $k=m-1$. The third follows because the singleton chains and the two-element chains are counted in $C(Q)$.
+\end{proof}
+
+We describe the cases of equality in the first bound.
+
+\begin{lemma}
+\label{lem:facequality}
+Let $S$ be a numerical semigroup with $Q=Q(S)$.
+If $p_q\ge1$, then $d_q=N_\mu(Q)$ if and only if $p_q=1$ and $e=m$.
+If $p_q=0$, then $d_q=N_\mu(Q)$ if and only if $Q$ has exactly one cover relation.
+\end{lemma}
+
+\begin{proof}
+If $p_q\ge1$, then $d_q=m-p_q\le m-1=|Q|\le N_\mu(Q)$ by Theorem \ref{prop:45}. Equality forces $p_q=1$ and $N_\mu(Q)=|Q|$. By Lemma \ref{prop:equality} this holds exactly when $Q$ is an antichain, which means $e=m$.
+
+If $p_q=0$, then $d_q=m=|Q|+1$. The poset $Q$ is not an antichain, because otherwise every nonzero Ap\'ery element would be primitive and $p_q$ would be positive. Every cover interval has M\"obius value $-1$. Thus $N_\mu(Q)=|Q|+1$ holds exactly when $Q$ has one cover relation.
+\end{proof}
+
+We next record the graded M\"obius polynomial.
+
+\begin{lemma}
+\label{lem:gradedmobius}
+Let $Q=Q(S)$ and $P_Q(t)=\sum_{x\in Q}\mu_{Q^\wedge}(\hat0,x)\,t^{\nu(x)}$. Then
+\[
+P_Q(1)=-1-\widehat\mu(Q),\qquad [t]P_Q(t)=\begin{cases}-\alpha_1,&q\ge2,\\-(m-1),&q=1.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Theorem \ref{thm:adjoined} gives $\sum_{x\in Q}\mu_{Q^\wedge}(\hat0,x)=-1-\widehat\mu(Q)$, which proves the first identity. By Proposition \ref{prop:level}, strict order increases $\nu$ by at least $1$. Hence every level-$1$ element of $Q$ is minimal in $Q$, and its M\"obius value from $\hat0$ is $-1$. If $q\ge2$, there are $\alpha_1$ level-$1$ Ap\'ery elements. If $q=1$, all $m-1$ elements of $Q$ have level $1$.
+\end{proof}
+
+
+\section{The graph of Eliahou and the cycle rank}
 \label{sec:graph}
 
 We show that the vertices of $G(S)$ are the non-maximal elements of $Q(S)$.
@@ -441,6 +564,111 @@ Let $S$ be a numerical semigroup with $t(S)=1$. Then $Q(S)$ has a maximum elemen
 \begin{proof}
 By Lemma \ref{lem:marashdeh}, $Q(S)$ has a unique maximal element $M$, which is then its maximum. In $Q(S)^\wedge$ the element $M$ is the unique maximal element below $\hat1$. M\"obius inversion gives $\sum_{\hat0\le z\le M}\mu(\hat0,z)=0$, so $\widehat\mu(Q(S))=-\sum_{\hat0\le z\le M}\mu(\hat0,z)=0$. Lemma \ref{lem:zeta0} gives $Z_Q(0)=1$.
 \end{proof}
+
+We prove a sharp quadratic bound for the cycle rank of $G(S)$. We rest the bound on a counting lemma for pairwise sums in a finite set of nonnegative integers.
+
+\begin{lemma}
+\label{lem:schurpair}
+Let $A=\{0=a_0<a_1<\dots<a_{m-1}\}$ be a set of nonnegative integers and let
+\[
+T(A)=\#\{(i,j):1\le i\le j\le m-1,\ a_i+a_j\in A\}.
+\]
+Then
+\[
+T(A)\le\Bigl\lfloor\frac{(m-1)^2}{4}\Bigr\rfloor.
+\]
+\end{lemma}
+
+\begin{proof}
+We argue by induction on $m$. Put $s=a_{m-1}$ and let $r(s)$ be the number of unordered pairs $\{a_i,a_j\}$ with $1\le i\le j\le m-2$ and $a_i+a_j=s$. Every pair counted by $T(A)$ and not by $T(A\setminus\{s\})$ has sum $s$. Hence $T(A)=T(A\setminus\{s\})+r(s)$.
+
+Two distinct representations $s=a+b=c+d$ have no common element, because a common element would force the other elements to agree. At most one representation is a double $a+a$. Hence $r(s)\le\lfloor(m-1)/2\rfloor$. By induction,
+\[
+T(A)\le\Bigl\lfloor\frac{(m-2)^2}{4}\Bigr\rfloor+\Bigl\lfloor\frac{m-1}{2}\Bigr\rfloor
+=\Bigl\lfloor\frac{(m-1)^2}{4}\Bigr\rfloor.
+\]
+\end{proof}
+
+We can now bound the edges and the cycle rank.
+
+\begin{theorem}
+\label{thm:cyclerank}
+Let $S$ be a numerical semigroup and let $G=G(S)$ have $e=e(S)$ and $t=t(S)$. Then
+\[
+|E(G)|\le\Bigl\lfloor\frac{(m-1)^2}{4}\Bigr\rfloor,\qquad
+\beta_1(G(S))\le\Bigl\lfloor\frac{(m-1)^2}{4}\Bigr\rfloor-m+e+t.
+\]
+\end{theorem}
+
+\begin{proof}
+The edges of $G$, including loops, correspond to unordered pairs $\{x,y\}$ of elements of $X\setminus\{0\}$ with repetition allowed and $x+y\in X\setminus\{0\}$. Since $x+y>0$, this condition is $x+y\in X$. Lemma \ref{lem:schurpair} applied to $A=X$ gives $|E(G)|\le\lfloor(m-1)^2/4\rfloor$.
+
+By Theorem \ref{thm:vertices}, $V(G)=Q(S)\setminus\operatorname{Max}Q(S)$. Let $x\in V(G)$. Choose a minimal $p\in Q(S)$ with $p\preceq_S x$. For an edge $\{x,y\}$ we have $x+y\in X$. Since $p\preceq_S x$, the convexity of $X$ gives $p+y\in X$. Thus $\{p,y\}$ is an edge of $G$ and $x$ is connected to $p$. As $p\prec x$ or $p=x$, the element $p$ is not maximal and lies in $V(G)$. Hence every component contains a minimal element of $Q(S)$, and distinct components contain distinct minimal elements. Lemma \ref{lem:marashdeh} gives $|\operatorname{Min}Q(S)|=e-1$, so $c(G)\le e-1$. With $|V(G)|=m-1-t$ this gives
+\[
+\beta_1(G(S))\le\Bigl\lfloor\frac{(m-1)^2}{4}\Bigr\rfloor-(m-1-t)+(e-1)
+=\Bigl\lfloor\frac{(m-1)^2}{4}\Bigr\rfloor-m+e+t.
+\]
+\end{proof}
+
+We next derive a second bound that uses only the true edges.
+
+\begin{lemma}
+\label{lem:cyclerank2}
+Let $S$ be a numerical semigroup and put $V=m-1-t(S)$. Then
+\[
+\beta_1(G(S))\le\binom{V}{2}+\lambda(G(S))-V+\min(V,e(S)-1).
+\]
+\end{lemma}
+
+\begin{proof}
+The true edges lie among the pairs of vertices, so $|E_{\mathrm{true}}|\le\binom{V}{2}$. The loops number $\lambda(G(S))$. Theorem \ref{thm:cyclerank} gives $c(G)\le e-1$, and $c(G)\le V$. Hence $\beta_1(G(S))=|E|-V+c(G)$ is at most the right side.
+\end{proof}
+
+We show that the first bound is sharp for two-generated semigroups.
+
+\begin{theorem}
+\label{thm:twogenrank}
+Let $m\ge3$ and let $b>m$ with $\gcd(m,b)=1$. For $S=\langle m,b\rangle$ one has $e=2$, $t=1$, $|E(G(S))|=\lfloor(m-1)^2/4\rfloor$, $|V(G(S))|=m-2$, $c(G(S))=1$, and
+\[
+\beta_1(G(S))=\Bigl\lfloor\frac{(m-1)^2}{4}\Bigr\rfloor-m+3.
+\]
+\end{theorem}
+
+\begin{proof}
+For $S=\langle m,b\rangle$ we have $X=\{0,b,2b,\dots,(m-1)b\}$. Two-generated semigroups satisfy $e=2$ and $t=1$ by Corollary \ref{cor:two}. The edges are the pairs $\{ib,jb\}$ with $1\le i\le j\le m-1$ and $i+j\le m-1$. Their number is $\sum_{s=2}^{m-1}\lfloor s/2\rfloor=\lfloor(m-1)^2/4\rfloor$. The vertex $b$ is adjacent to every $jb$ with $1\le j\le m-2$, so $G$ is connected. With $|V(G)|=m-2$ the formula follows.
+\end{proof}
+
+We next give a family with quadratic cycle rank.
+
+\begin{proposition}
+\label{prop:quadraticrank}
+Let $a\ge2$, $m=2a+1$ and
+\[
+S_a=\langle m,m+1,\dots,m+a\rangle\cup[2m,\infty).
+\]
+Then $e=a+1$, $t=a$, $\lambda(G(S_a))=\lceil a/2\rceil$, $|V(G(S_a))|=a$, $c(G(S_a))=1$, and
+\[
+\beta_1(G(S_a))=\begin{cases}k^2-k+1,&a=2k,\\ k^2+1,&a=2k+1.\end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:depth2} with $b=a$, the set $X_1$ is $\{m+i:1\le i\le a\}$ and $X_2$ is $\{2m+a+j:1\le j\le a\}$. Every sum involving an element of $X_2$ exceeds $\max X=3m-1$. Hence only pairs from $X_1$ give edges or loops.
+
+The equality $(m+i)+(m+j)=2m+i+j$ lies in $X_2$ exactly when $a+1\le i+j\le2a$. The vertex $a$ is adjacent to every smaller vertex, so $G$ is connected and $|V|=a$. The pairs $1\le i<j\le a$ with $i+j\le a$ number $k(k-1)$ for $a=2k$ and $k^2$ for $a=2k+1$. Subtracting from $\binom a2$ gives $E_{\mathrm{true}}=k^2$ for $a=2k$ and $k^2+k$ for $a=2k+1$. The loops satisfy $2i\ge a+1$, so $\lambda=\lceil a/2\rceil$. The formula for $\beta_1$ follows from $|E|=E_{\mathrm{true}}+\lambda$ and $|V|=a$.
+\end{proof}
+
+The proposition shows that no linear bound in $m$, $e$, $t$ and $\lambda$ holds. We record the failures of the four natural linear bounds.
+
+\begin{proposition}
+\label{prop:linearbounds}
+Each of the inequalities $\beta_1(G(S))\le m-e$, $\beta_1(G(S))\le m-e+\lambda(G(S))$, $\beta_1(G(S))\le m-e+t(S)$ and $\beta_1(G(S))\le m-e+\lambda(G(S))+t(S)$ is false.
+\end{proposition}
+
+\begin{proof}
+Theorem \ref{thm:twogenrank} gives the first failure at $S=\langle8,9\rangle$, where $\beta_1=7>6=m-e$. It gives the second failure at $S=\langle10,11\rangle$, where $\beta_1=13>12=m-e+\lambda$. It gives the third failure at $S=\langle9,10\rangle$, where $\beta_1=10>8=m-e+t$. For the fourth inequality we use $m=17$ and the Kunz vector $(1^{12},2^4)$, which gives $\beta_1=11>10=m-e+\lambda+t$. The family of Proposition \ref{prop:quadraticrank} gives further failures of the fourth inequality.
+\end{proof}
+
 
 \section{Two explicit families}
 \label{sec:families}
@@ -523,35 +751,652 @@ W_0(S)=\begin{cases}a^2+a-2b,&b\le a,\\ a(a-1),&b>a.\end{cases}
 By Proposition \ref{prop:45}, $|L|=a+2$, $n=a+1$, $p_2=\max(0,b-a)$ and $d_2=m-p_2$. Since $\rho=0$, $W_0=n\ell-2d_2=(a+1)(a+2)-2m+2p_2$. If $b\le a$, then $p_2=0$ and $m=a+b+1$, which gives $a^2+a-2b$. If $b>a$, then $p_2=b-a$ and $m=a+b+1$, which gives $a(a-1)$.
 \end{proof}
 
-\section{Conjectures, a false bound and exact checks}
+\section{The complete depth-two dictionary}
+\label{sec:depth2}
+
+We now describe all numerical semigroups of depth two by their Kunz vectors. Let $S$ be such a semigroup with multiplicity $m$. Write $c=2m-\rho$ with $0\le\rho\le m-2$, and put $N=m-\rho-1$.
+
+\begin{theorem}
+\label{thm:depth2dict}
+Let $S$ be a numerical semigroup of depth two and multiplicity $m$. Write $c=2m-\rho$ with $0\le\rho\le m-2$ and put $N=m-\rho-1$. Its Kunz vector is determined by the set $U=\{1\le i\le N-1:x_i=1\}$ through $x_i=1$ on $U\cup\{N+1,\dots,m-1\}$ and $x_i=2$ on $[1,N]\setminus U$. Conversely every subset $U$ of $[1,N-1]$ gives a depth-two semigroup with these parameters.
+\end{theorem}
+
+\begin{proof}
+Put $w_i=i+mx_i$. The largest Ap\'ery element is $w_{\max}=c+m-1=3m-\rho-1=2m+N$. Hence $w_N=2m+N$ and $x_N=2$. No index $i>N$ has $x_i=2$, because $w_i=2m+i$ would exceed $w_{\max}$. Every nonzero index has $x_i\ge1$, so $x_i=1$ for $i>N$. Thus $V=\{i\le N:x_i=2\}=[1,N]\setminus U$ and $N\in V$.
+
+Conversely, let a binary vector with $x_i=1$ for $i>N$ and $x_N=2$ be given. For $a+b<m$ we have $x_a+x_b\ge2\ge x_{a+b}$. For $a+b>m$ we have $x_a+x_b+1\ge3\ge x_{a+b-m}$. These are all Kunz inequalities, so the vector defines a numerical semigroup. Its largest Ap\'ery element is $w_N=2m+N$, so $c=m+N+1=2m-\rho$ and $q=2$.
+\end{proof}
+
+The dictionary gives the next two formulas.
+
+\begin{theorem}
+\label{thm:depth2formulas}
+Let $S$ be as in Theorem \ref{thm:depth2dict}, and put $k=|U|$, $V=[1,N]\setminus U$, $\alpha=|V\cap(U+U)|$ and $T=\#\{(u,v)\in U^2:u+v\in V\}$. Then
+\[
+\widehat\mu(Q(S))=m-2-T,\qquad W_0(S)=k^2+k-2\alpha+\rho.
+\]
+\end{theorem}
+
+\begin{proof}
+For $i\le N$ we have $\nu(w_i)=x_i$, and for $i>N$ we have $\nu(w_i)=x_i+1$. Thus $X_1=\{m+i:i\in U\}$ and these elements are primitive. The elements $m+i$ with $i>N$ are also primitive, because they lie below $2m$. The elements $2m+i$ with $i\in V$ are decomposable exactly when $i\in U+U$. Every summand of a decomposable Ap\'ery element lies in $X$, and both summands lie in $X_1$.
+
+Hence $n=k+1$ and $|L|=2+k$ by Proposition \ref{prop:45}. Also $p_2=\rho+|V|-\alpha$ and $e=m-\alpha$. Proposition \ref{prop:45} gives $d_2=m-p_2=k+\alpha+1$. Thus
+\[
+W_0=(k+1)(k+2)-2(k+\alpha+1)+\rho=k^2+k-2\alpha+\rho.
+\]
+
+The poset $Q(S)$ has height at most $2$, so its non-minimal elements are the decomposable elements of $X$. These are the $\alpha$ elements $2m+i$ with $i\in V\cap(U+U)$. For such an element, the atoms below are the $m+u$ with $u\in U$ and $i-u\in U$. If $r(i)=\#\{(u,v)\in U^2:u+v=i\}$, then the height-two interval formula gives $\mu_{Q^\wedge}(\hat0,2m+i)=r(i)-1$. Summing over $Q(S)$ gives
+\[
+\sum_{x\in Q(S)}\mu_S(x)=-(e-1)+(T-\alpha).
+\]
+By Theorem \ref{thm:adjoined}, $\widehat\mu(Q)=-1-\sum_{x\in Q}\mu_S(x)=e-2-T+\alpha=m-2-T$.
+\end{proof}
+
+We now express the sum $W_0+\widehat\mu$.
+
+\begin{corollary}
+\label{cor:depth2sum}
+Let $S$ be as in Theorem \ref{thm:depth2dict}. Put $G=T+2\alpha-(k^2+k+N-1)$. Then
+\[
+W_0(S)+\widehat\mu(Q(S))=2\rho-G.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $m=N+\rho+1$, the two formulas of Theorem \ref{thm:depth2formulas} give $W_0+\widehat\mu=2\rho-G$.
+\end{proof}
+
+We record the sign of $W_0$ at depth two.
+
+\begin{corollary}
+\label{cor:depth2nonneg}
+Let $S$ be a depth-two numerical semigroup. Then $W_0(S)\ge\rho(S)\ge0$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:depth2formulas}, $W_0=k^2+k-2\alpha+\rho$. Since $|U+U|\le k(k+1)/2$, we have $\alpha\le k(k+1)/2$. Hence $k^2+k-2\alpha\ge0$ and $W_0\ge\rho\ge0$.
+\end{proof}
+
+We next refute the M\"obius defect conjecture by an example.
+
+\begin{proposition}
+\label{prop:c1false}
+The inequality $W_0(S)+\widehat\mu(Q(S))\ge0$ is false. For the depth-two semigroup with $m=33$, $\rho=0$ and Kunz vector $x_i=1$ on $U=\{4,5,7,13,15,16\}$ and $x_i=2$ on $[1,32]\setminus U$, one has $W_0(S)=4$ and $\widehat\mu(Q(S))=-5$.
+\end{proposition}
+
+\begin{proof}
+Here $N=32$ and $k=6$. The sumset $U+U$ has $19$ elements, namely $8,9,10,11,12,14,17,18,19,20,21,22,23,26,28,29,30,31,32$. None of these elements lies in $U$, so $\alpha=19$. Counting ordered pairs $(u,v)\in U^2$ with $u+v\in V$ gives $T=36$. Theorem \ref{thm:depth2formulas} gives
+\[
+W_0=36+6-38=4,\qquad \widehat\mu=33-2-36=-5.
+\]
+Hence $W_0+\widehat\mu=-1<0$.
+\end{proof}
+
+We next refute the strong equality statement by an example.
+
+\begin{proposition}
+\label{prop:c4strongfalse}
+The equality $W_0(S)+\widehat\mu(Q(S))=0$ can occur with $W_0(S)\ne0$. For the depth-two semigroup with $m=31$, $\rho=0$ and $U=\{2,3,7,8,12,13,15\}$, one has $W_0(S)=14$ and $\widehat\mu(Q(S))=-14$.
+\end{proposition}
+
+\begin{proof}
+Here $N=30$ and $k=7$. A direct count gives $\alpha=21$ and $T=43$. Theorem \ref{thm:depth2formulas} gives $W_0=49+7-42=14$ and $\widehat\mu=31-2-43=-14$. Thus $W_0+\widehat\mu=0$. The same formulas give $e=10$, $n=8$, $|L|=9$, $p_2=2$, $W=28$ and type $23$. Hence the semigroup is not two-generated and not symmetric.
+
+A second witness occurs at $m=37$, $N=36$ and $U=\{1,3,7,10,12,16,18\}$. It has $(W_0,\widehat\mu,e,t)=(12,-12,15,29)$.
+\end{proof}
+
+
+\section{M\"obius moments of the gap sequence}
+\label{sec:moments}
+
+Let $S$ be a numerical semigroup with multiplicity $m$. Let $G(S)=\{g_1<\dots<g_g\}$ be its gap set, where $g$ is the genus, and put
+\[
+C_j=\sum_{i=1}^{g}\binom{g_i}{j},\qquad M(z)=\sum_{d\ge0}\mu_S(d)z^d=\frac{1-z^m}{A(z)}.
+\]
+We expand $M(1+t)=\sum_{k\ge1}\tau_k t^k$ at $z=1$. We call $\tau_k$ the M\"obius moments of $S$.
+
+\begin{theorem}
+\label{thm:momentgen}
+As formal power series,
+\[
+M(1+t)=\sum_{k\ge1}\tau_k t^k=-\frac{t}{1+tG(1+t)}=-\frac{t}{1+\sum_{j\ge0}C_jt^{j+1}}.
+\]
+All moments $\tau_k$ are integers.
+\end{theorem}
+
+\begin{proof}
+Since $\mathbb N=S\sqcup G(S)$, we have $H_S(z)=\sum_{s\in S}z^s=\frac1{1-z}-G(z)$. Also $H_S(z)=A(z)/(1-z^m)$. Hence
+\[
+M(z)=H_S(z)^{-1}=\frac{1-z}{1-(1-z)G(z)}.
+\]
+Substituting $z=1+t$ gives the first identity, and $G(1+t)=\sum_{j\ge0}C_jt^j$ gives the second. The denominator lies in $1+t\mathbb Z[[t]]$, so every Taylor coefficient is an integer.
+\end{proof}
+
+We record the first five moments.
+
+\begin{theorem}
+\label{thm:momentlow}
+One has
+\[
+\tau_1=-1,\quad\tau_2=g,\quad\tau_3=C_1-g^2,\quad
+\tau_4=C_2-2gC_1+g^3,
+\]
+and
+\[
+\tau_5=C_3-2gC_2-C_1^2+3g^2C_1-g^4.
+\]
+\end{theorem}
+
+\begin{proof}
+Expanding $-t/(1+u)$ with $u=\sum_{j\ge0}C_jt^{j+1}$ gives the displayed coefficients up to order five. We use $C_0=g$.
+\end{proof}
+
+We next relate the moments to the Ap\'ery set.
+
+\begin{lemma}
+\label{lem:momentrecur}
+Let $s_j=\sum_{w\in\Ap(S,m)}\binom{w}{j}$. Then
+\[
+m\tau_k=-\binom{m}{k}-\sum_{j=1}^{k-1}s_j\tau_{k-j}\qquad(k\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+The identity $A(z)M(z)=1-z^m$ of Theorem \ref{thm:hilbert} gives $A(1+t)M(1+t)=1-(1+t)^m$. Also $A(1+t)=\sum_{j\ge0}s_jt^j$ and $s_0=m$. Taking the coefficient of $t^k$ gives the recurrence.
+\end{proof}
+
+We also record the explicit series expansion.
+
+\begin{lemma}
+\label{lem:momentseries}
+For $k\ge2$ one has
+\[
+\tau_k=\sum_{c=1}^{k-1}(-1)^{c+1}\sum_{j_1+\cdots+j_c=k-c-1}C_{j_1}\cdots C_{j_c}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expand $(1+u)^{-1}=\sum_{c\ge0}(-u)^c$ with $u=\sum_{j\ge0}C_jt^{j+1}$ and read the coefficient of $t^k$ in $-t(1+u)^{-1}$.
+\end{proof}
+
+We next bound the gaps from above.
+
+\begin{lemma}
+\label{lem:gapmaj}
+Let $g_1<\dots<g_g$ be the gaps of $S$. Then $g_i\le2i-1$ for $1\le i\le g$.
+\end{lemma}
+
+\begin{proof}
+Suppose $g_i\ge2i$. Among $1,\dots,2i-1$ there are at least $i$ elements $s_1,\dots,s_i$ of $S$. The numbers $g_i-s_j$ are $i$ distinct gaps smaller than $g_i$. Otherwise $s_j+(g_i-s_j)=g_i$ lies in $S$. Together with $g_i$ they give $i+1$ gaps at most $g_i$, which contradicts the definition of $g_i$.
+\end{proof}
+
+This gives the sign of the third moment.
+
+\begin{corollary}
+\label{cor:tau3sign}
+Put $D=\sum_{i=1}^{g}((2i-1)-g_i)$. Then
+\[
+\tau_3=C_1-g^2=-D\le0,\qquad D\ge\binom{m-1}{2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Summing $g_i\le2i-1$ from Lemma \ref{lem:gapmaj} gives $C_1\le g^2$. The formula for $\tau_3$ follows from Theorem \ref{thm:momentlow}. Since $1,\dots,m-1$ are always gaps, $D\ge\sum_{i=1}^{m-1}(i-1)=\binom{m-1}{2}$.
+
+Equality $g_i=2i-1$ forces the gap set $\{1,3,\dots,2g-1\}$. Then every even positive integer lies in $S$, so $m=2$. Conversely $m=2$ gives exactly these gaps.
+\end{proof}
+
+We record the equality case of the third moment.
+
+\begin{lemma}
+\label{lem:tau3zero}
+One has $\tau_3=0$ if and only if $m=2$.
+\end{lemma}
+
+\begin{proof}
+The proof of Corollary \ref{cor:tau3sign} shows that $\tau_3=0$ forces the gap set $\{1,3,\dots,2g-1\}$. Hence every even positive integer lies in $S$ and $m=2$. Conversely $m=2$ gives this gap set.
+\end{proof}
+
+We study the convexity of the polynomial moments on the gap polytope. Extend $C_j(x)=\sum_i\binom{x_i}{j}$ to $\mathbb R^g$ and put
+\[
+P_g=\{x:x_1\ge1,\ x_i-x_{i-1}\ge1,\ x_i\le2i-1\}.
+\]
+Let $T_4=C_2-2gC_1+g^3$ and $T_5=C_3-2gC_2-C_1^2+3g^2C_1-g^4$.
+
+\begin{lemma}
+\label{lem:convex4}
+The polynomial $T_4$ has Hessian $I_g$ and is strictly convex on $\mathbb R^g$.
+\end{lemma}
+
+\begin{proof}
+The second derivatives are $\partial_i^2C_2=1$, and all other second derivatives of $C_2$ vanish. Hence the Hessian of $T_4$ is $I_g$.
+\end{proof}
+
+We next study the fifth moment.
+
+\begin{lemma}
+\label{lem:concave5}
+The polynomial $T_5$ has Hessian $H_5=\operatorname{diag}(x_i-2g-1)-2\mathbf1\mathbf1^T$ and is strictly concave on $P_g$.
+\end{lemma}
+
+\begin{proof}
+The second derivatives are $\partial_i^2C_3=x_i-1$ and $\partial_i\partial_j(-C_1^2)=-2$ for $i\ne j$. This gives $H_5$. On $P_g$ we have $x_i\le2i-1\le2g-1$. Hence for $u\ne0$,
+\[
+u^TH_5u\le-2\|u\|^2-2\Bigl(\sum_i u_i\Bigr)^2<0.
+\]
+\end{proof}
+
+We describe the vertices of the polytope.
+
+\begin{lemma}
+\label{lem:vertices}
+The vertices of $P_g$ are the $2^{g-1}$ sequences $v$ with $v_1=1$ and $v_i\in\{v_{i-1}+1,\,2i-1\}$ for $2\le i\le g$.
+\end{lemma}
+
+\begin{proof}
+Put $y_i=x_i-i$. Then $0\le y_1\le\cdots\le y_g$, $y_i\le i-1$ and $y_1=0$. Suppose some $i$ has $y_{i-1}<y_i<i-1$. Then a maximal constant block around $i$ can be moved by $\pm\varepsilon$ and stay feasible, so $y$ is not a vertex.
+
+Conversely, let $y_1=0$ and $y_i\in\{y_{i-1},i-1\}$ for all $i$, and let $z$ be a feasible direction. Then $z_1=0$, and induction gives $z_i=z_{i-1}$ when $y_i=y_{i-1}$, and $z_i=0$ when $y_i=i-1$. Hence $z=0$ and $y$ is a vertex.
+\end{proof}
+
+We bound the reduced M\"obius value at depths one and two.
+
+\begin{theorem}
+\label{thm:mubound}
+Let $S$ be a numerical semigroup with $q(S)\le2$. Then
+\[
+|\widehat\mu(Q(S))|\le D(S)=-\tau_3(S).
+\]
+\end{theorem}
+
+\begin{proof}
+If $q=1$, then $S=\{0\}\cup[m,\infty)$ and $Q(S)$ is an antichain of $m-1$ elements. Hence $\widehat\mu=m-2$. Also $D=\binom{m-1}{2}$, and the bound is immediate.
+
+If $q=2$, then $\nu:Q(S)\to\{1,2\}$ is strictly order-preserving by Proposition \ref{prop:level}. Hence $Q(S)$ has height at most two. By Lemma \ref{lem:zeta0}, $1+\widehat\mu(Q)=|Q|-E=m-1-E$, where $E$ is the number of strict comparable pairs. Thus $\widehat\mu=m-2-E$. Every strict comparable pair joins level $1$ to level $2$, so $E\le|X_1||X_2|\le\lfloor(m-1)^2/4\rfloor$. Put $n=m-1\ge2$. Then
+\[
+|\widehat\mu|\le\max\Bigl(n-1,\Big\lfloor\frac{n^2}{4}\Big\rfloor-(n-1)\Bigr)
+\le\frac{n^2}{4}\le\frac{n(n-1)}{2}\le D.
+\]
+The last inequality is Corollary \ref{cor:tau3sign}. For $m=2$ we have $D=\widehat\mu=0$.
+\end{proof}
+
+We collect the naive sign claims that fail in the next statement.
+
+\begin{proposition}
+\label{prop:momentfalse}
+Each of the statements $\tau_4\le0$, $\tau_5>0$, $\widehat\mu(Q)=t-1$ and ``the first three moments determine $W_0$'' is false.
+\end{proposition}
+
+\begin{proof}
+For $S=\{0,6\}\cup[12,\infty)$ we have $m=6$, $c=12$, $q=2$ and $\rho=0$. Its gaps are $1,2,3,4,5,7,8,9,10,11$. Hence $C_1=60$, $C_2=205$ and
+\[
+\tau_4=205-2\cdot10\cdot60+1000=5>0.
+\]
+For $S=\{0,25\}\cup[27,\infty)$ we have $m=25$, $c=27$, $q=2$ and $\rho=23$. Its gaps are $1,\dots,24,26$. Hence $C_1=326$, $C_2=2625$, $C_3=15250$ and
+\[
+\tau_5=15250-2\cdot25\cdot2625-326^2+3\cdot25^2\cdot326-25^4=-1651<0.
+\]
+The semigroup $S=\langle5,6,7\rangle$ has type $t=2$ and $\widehat\mu(Q)=0$. Finally, the Kunz vectors $(2,2)$ at $m=3$ and $(1,2,1)$ at $m=4$ both have $g=4$ and $D=4$. Hence they have the same $\tau_1,\tau_2,\tau_3$, but $W_0=0$ and $W_0=1$ respectively.
+\end{proof}
+
+
+\section{Unitary extensions and the two-primitive formula}
+\label{sec:unitary}
+
+We first express the reduced M\"obius value as a constant term.
+
+\begin{theorem}
+\label{thm:constantterm}
+Let $S$ be a proper numerical semigroup, put $A_S(z)=\sum_{w\in\Ap(S,m)}z^w$ and $F_S(z)=1/H_S(z)=(1-z^m)/A_S(z)$. Then
+\[
+\widehat\mu(Q(S))=-\sum_{w\in\Ap(S,m)}\mu_S(w)=-\operatorname{CT}\bigl[F_S(z)A_S(z^{-1})\bigr].
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem \ref{thm:adjoined} gives $\widehat\mu(Q(S))=-1-\sum_{x\in Q(S)}\mu_S(x)$. Since $\Ap(S,m)=\{0\}\sqcup Q(S)$ and $\mu_S(0)=1$, we get the first equality. The constant term of $F_S(z)A_S(z^{-1})$ is $\sum_{w\in\Ap(S,m)}[z^w]F_S(z)$. Theorem \ref{thm:hilbert} identifies this coefficient with $\mu_S(w)$.
+\end{proof}
+
+We next study a unitary extension. Put $\operatorname{SG}(S)=\{x\in\operatorname{PF}(S):2x\in S\}$.
+
+\begin{theorem}
+\label{thm:unitaryseries}
+Let $x\in\operatorname{SG}(S)$ and $T=S\cup\{x\}$. Then
+\[
+H_T(z)=H_S(z)+z^x,\qquad
+F_T(z)=\frac{F_S(z)}{1+z^xF_S(z)}=\sum_{k\ge0}(-1)^kz^{kx}F_S(z)^{k+1}.
+\]
+\end{theorem}
+
+\begin{proof}
+The decomposition $T=S\sqcup\{x\}$ gives $H_T(z)=H_S(z)+z^x$. Since $H_S(0)=1$, the reciprocal satisfies $F_T=F_S/(1+z^xF_S)$. Expanding the geometric series gives the last identity.
+\end{proof}
+
+We obtain the M\"obius values of $T$ from the theorem.
+
+\begin{corollary}
+\label{cor:unitarymobius}
+In the setting of Theorem \ref{thm:unitaryseries} one has $\mu_T(x)=-1$. For every $y\ge0$,
+\[
+\mu_T(y)=\sum_{k\ge0}(-1)^k[z^{y-kx}]F_S(z)^{k+1}.
+\]
+\end{corollary}
+
+\begin{proof}
+The coefficient formula follows from Theorem \ref{thm:unitaryseries}. For $y=x$ only $k=0$ and $k=1$ contribute. The first coefficient is $\mu_S(x)=0$ because $x\notin S$. The second is $-[z^0]F_S^2=-1$.
+\end{proof}
+
+We first recall the depth-free bound for two left primitives.
+
+\begin{proposition}[{\cite[Theorem 1.1]{WilfN2}}]
+\label{prop:n2W0}
+Let $S$ be a numerical semigroup with $q(S)\ge2$ and $|P\cap L|=2$. Then $W_0(S)\ge0$.
+\end{proposition}
+
+We now let $|P\cap L|=2$. We describe the Ap\'ery poset.
+
+\begin{theorem}
+\label{thm:n2structure}
+Let $S$ be a proper numerical semigroup with $|P\cap L|=2$. Write $P\cap L=\{m,y\}$ and $P_q=P\cap[c,c+m)$. Put $d=m/\gcd(m,y)$ and $u=\max\{1\le r\le d-1:ry<c+m\}$. Then
+\[
+\Ap(S,m)=\{0\}\sqcup\{y,2y,\dots,uy\}\sqcup P_q.
+\]
+The poset $Q(S)$ is the chain $y\prec2y\prec\dots\prec uy$ plus the antichain $P_q$.
+\end{theorem}
+
+\begin{proof}
+Since $n=2$ and $q\ge2$, we have $m<c$ and $P\cap L=\{m,y\}$. Every element of $L$ is a sum of primitives below $c$, so $L=\langle m,y\rangle\cap[0,c)$ and $S=\langle m,y\rangle\cup[c,\infty)$. Put $d=m/\gcd(m,y)$.
+
+We first show that $ry\in\Ap(S,m)$ for $1\le r\le d-1$ with $ry<c+m$. Suppose $ry-m\in S$. If $ry-m\ge c$, then $ry\ge c+m$, a contradiction. Hence $ry-m=im+sy$ with $i,s\ge0$. Then $(r-s)y=(i+1)m$, so $d$ divides $r-s$. Since $1\le r\le d-1$, either $s\ge r$, which gives $(r-s)y\le0<(i+1)m$, or $r-s\ge1$, which contradicts $d\mid(r-s)$ and $r-s<d$. Thus $ry\notin S+m$.
+
+Conversely, let $z\in\Ap(S,m)$ be nonzero with $z<c+m$. If $z<c$, then $z\in\langle m,y\rangle$. If $c\le z<c+m$ and $z\notin P_q$, then $z\notin P$ and $z\in D$. Each summand in $z=a+b$ is at least $m$. Since $c>m$, both summands are below $c$, so $z\in\langle m,y\rangle$. Write $z=im+sy$. The condition $z-m\notin S$ forces $i=0$. If $s\ge d$, then $z'=(s-d)y\in S$ and $z'<z$. Also $dy-m\in S$, so $z-m=z'+(dy-m)\in S$, a contradiction. Hence $1\le s\le d-1$ and $z=sy$ with $sy<c+m$, so $s\le u$.
+
+The elements $y,2y,\dots,uy$ form a chain, because $(s-r)y\in S$ for $s>r$. Elements of $P_q$ form an antichain, because differences of elements in $[c,c+m)$ have absolute value less than $m$ and are not in $S$.
+\end{proof}
+
+We note the initial-segment property.
+
+\begin{lemma}
+\label{lem:n2initial}
+Let $S$ be as in Theorem \ref{thm:n2structure}. For each $z\in P_q$, the elements of the chain below $z$ form an initial segment $\{y,\dots,r_zy\}$ with $r_z\in\{0,\dots,u\}$.
+\end{lemma}
+
+\begin{proof}
+For $1\le r\le u$, the relation $ry\preceq_S z$ holds exactly when $z-ry\in S$. This condition is downward closed in $r$, because if $z-ry\in S$ and $r'<r$, then $z-r'y=(z-ry)+(r-r')y\in S$. Let $r_z$ be the largest $r$ with $ry\preceq_S z$, or $0$ if none exists.
+\end{proof}
+
+We now compute the reduced M\"obius value.
+
+\begin{corollary}
+\label{cor:n2mobius}
+Let $S$ be as in Theorem \ref{thm:n2structure}. Then
+\[
+\widehat\mu(Q(S))=\#\{z\in P_q:z-y\notin S\}\ge0.
+\]
+\end{corollary}
+
+\begin{proof}
+By the chain formula of Hall, $\widehat\mu(Q)=-Z$ with $Z=\sum_{K}(-1)^{|K|}$ over all chains $K$ of $Q$, including the empty chain. Let $C=\{y,\dots,uy\}$. Subsets of $C$ contribute $(1-1)^u=0$. A chain that contains $z\in P_q$ is $\{z\}\cup A$, where $A$ is a subset of the chain below $z$. Summing its sign over all such $A$ gives $-(1-1)^{r_z}$. This equals $-1$ when $r_z=0$ and $0$ otherwise. Thus $Z=-\#\{z\in P_q:r_z=0\}$ and $\widehat\mu=\#\{z\in P_q:r_z=0\}$. By Lemma \ref{lem:n2initial}, $r_z=0$ holds exactly when $z-y\notin S$.
+\end{proof}
+
+We settle the conjecture for at most two left primitives in the next corollary.
+
+\begin{corollary}
+\label{cor:c1n2}
+Let $S$ be a numerical semigroup with $|P\cap L|\le2$. Then
+\[
+W_0(S)+\widehat\mu(Q(S))\ge0.
+\]
+\end{corollary}
+
+\begin{proof}
+For $n=0$, $W_0=0$ and $Q$ is an antichain, so $\widehat\mu=m-2\ge0$. For $n=1$, we have $W_0=\rho\ge0$ and $Q$ is an antichain, so again $\widehat\mu=m-2\ge0$. For $n=2$, Proposition \ref{prop:n2W0} gives $W_0\ge0$, and Corollary \ref{cor:n2mobius} gives $\widehat\mu\ge0$.
+\end{proof}
+
+We show that the potential $W_0+\widehat\mu$ is not monotone under unitary extensions.
+
+\begin{proposition}
+\label{prop:nonmonotone}
+A unitary extension can decrease the potential $W_0+\widehat\mu$. For $S=\langle3,4,5\rangle$ and $T=S\cup\{2\}=\langle2,3\rangle$, one has $W_0(S)+\widehat\mu(Q(S))=1$ and $W_0(T)+\widehat\mu(Q(T))=0$.
+\end{proposition}
+
+\begin{proof}
+For $S=\langle3,4,5\rangle$ we have $m=3$, $c=3$, $q=1$, $\rho=0$ and $L=\{0\}$. Hence $n=0$, $d_1=0$ and $W_0=0$. Also $X=\{0,4,5\}$ and $Q(S)$ has two incomparable elements, so $\widehat\mu(Q(S))=1$. Thus the potential is $1$.
+
+For $T=\langle2,3\rangle$ we have $m=2$, $c=2$, $q=1$, $\rho=0$ and $L=\{0\}$. Hence $W_0=0$. Also $X=\{0,3\}$ and $Q(T)$ has one element, so $\widehat\mu(Q(T))=0$.
+\end{proof}
+
+
+\section{Depth-three profiles and structure}
+\label{sec:depth3}
+
+We now determine the profiles of depth three. Let $S$ have multiplicity $m$ and depth $q=3$. Write $c=3m-\rho$ with $0\le\rho\le m-1$, and let $\alpha_i=|X_i|$ and $\beta_3=|X_3\cap P|$. We write the profile of $S$ as $(\alpha_1,\alpha_2,\beta_3)$.
+
+\begin{theorem}
+\label{thm:q3profile}
+Let $m\ge3$. A triple $(a_1,a_2,b_3)$ of nonnegative integers is the profile $(\alpha_1,\alpha_2,\beta_3)$ of a depth-three numerical semigroup of multiplicity $m$ if and only if
+\[
+a_1+a_2+b_3=m-1,\qquad b_3\ge1,\qquad a_1\le\Bigl\lfloor\frac{m-2}{2}\Bigr\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $X=\{0\}\cup\{w_r=r+mx_r:1\le r\le m-1\}$ with Kunz coordinates $x_r$. Since $q=3$, we have $c=3m-\rho$ with $0\le\rho\le m-1$ and $c>2m$. Since $m\in S$ gives $2m\in S$, the Frobenius number is not $2m$. Hence $F\ge2m+1$ and $c\ge2m+2$, so $\rho\le m-2$. Put $N=m-1-\rho$. Then
+\[
+\max_r w_r=F+m=c+m-1=4m-1-\rho=N+3m.
+\]
+
+For $r\ge N+1=m-\rho$ we have $r+\rho\ge m$, so $\nu(w_r)=x_r+1\le3$ and $x_r\le2$. For $r\le N$ we have $r+\rho\le m-1$, so $\nu(w_r)=x_r\le3$. Hence the maximum $N+3m$ can only be $w_N$, and $x_N=3$.
+
+Let $U=\{r\in[1,N-1]:x_r=1\}$. For $r\le N-1$ we have $r+\rho\le m-2$, so $\nu(w_r)=x_r$. For $r=N$ we have $\nu(w_N)=3$, and for $r\ge N+1$ we have $\nu(w_r)=x_r+1\ge2$. Thus $X_1=\{w_r:r\in U\}$ and $\alpha_1=|U|$.
+
+If $r\in U$ and $N-r\in U$, then $r+(N-r)=N<m$. The Kunz inequality gives $3=x_N\le x_r+x_{N-r}=2$, a contradiction. Hence $U\cap(N-U)=\varnothing$ in $[1,N-1]$, so $2|U|\le N-1=m-2-\rho$. Therefore $\alpha_1\le\lfloor(m-2-\rho)/2\rfloor\le\lfloor(m-2)/2\rfloor$.
+
+Finally, $X\setminus\{0\}=X_1\sqcup X_2\sqcup X_3$ has $m-1$ elements, so $\alpha_1+\alpha_2+\beta_3=m-1$. Also $w_N\in X_3$ gives $\beta_3\ge1$.
+
+For the converse, fix $\rho\in[0,m-2]$ and put $N=m-1-\rho$. Let $(a_1,a_2,b_3)$ satisfy $a_1+a_2+b_3=m-1$, $b_3\ge1$ and $a_1\le\lfloor(N-1)/2\rfloor$. Put $B=\{\lceil(N+1)/2\rceil,\dots,N-1\}$. Then $|B|=\lfloor(N-1)/2\rfloor\ge a_1$. Choose $A_1\subseteq B$ with $|A_1|=a_1$. Choose an integer $c_3$ with
+\[
+\max(0,b_3-1-\rho)\le c_3\le\min(N-1-a_1,b_3-1).
+\]
+Such a $c_3$ exists, because the lower bound is at most the upper bound. Choose $C_3\subseteq[1,N-1]\setminus A_1$ with $|C_3|=c_3$. Put $s_2=b_3-1-c_3$ and $s_1=\rho-s_2$. Choose disjoint sets $W_2,W_1\subseteq\{N+1,\dots,m-1\}$ with $|W_2|=s_2$ and $|W_1|=s_1$. Define
+\[
+x_r=\begin{cases}
+1,&r\in A_1,\\
+3,&r\in C_3,\\
+2,&r\in[1,N-1]\setminus(A_1\cup C_3),\\
+3,&r=N,\\
+2,&r\in W_2,\\
+1,&r\in W_1.
+\end{cases}
+\]
+
+We check the Kunz inequalities for $1\le a\le b\le m-1$. Suppose $a+b<m$ and $a+b\le N$. If $a\in A_1$, then $a,b\ge a\ge\lceil(N+1)/2\rceil$ gives $a+b\ge N+1$, a contradiction. Hence $a\notin A_1$, so $x_a\ge2$ and $x_a+x_b\ge3\ge x_{a+b}$. If $N<a+b<m$, then $x_{a+b}\in\{1,2\}$ while $x_a+x_b\ge2$. If $a+b>m$, then $x_a+x_b+1\ge3\ge x_{a+b-m}$. The case $a+b=m$ has no condition. Hence $x$ is a valid Kunz vector.
+
+Now $x_N=3$ gives $w_N=N+3m=4m-1-\rho$, which is larger than every other $w_r$. Hence $\max w_r=N+3m$, $c=3m-\rho$ and $q=3$. The level counts are
+\[
+\alpha_1=|A_1|=a_1,\qquad
+\alpha_2=(N-1-a_1-c_3)+s_1=N+\rho-a_1-b_3=a_2,
+\]
+and $\beta_3=c_3+1+s_2=b_3$. Taking $\rho=0$ proves the theorem.
+\end{proof}
+
+We record the refinement for a fixed $\rho$.
+
+\begin{corollary}
+\label{cor:q3rho}
+Fix $\rho\in\{0,\dots,m-2\}$ and put $N=m-1-\rho$. A triple $(a_1,a_2,b_3)$ is the profile of a depth-three semigroup of multiplicity $m$ with $3m-c=\rho$ if and only if $a_1+a_2+b_3=m-1$, $b_3\ge1$ and $a_1\le\lfloor(N-1)/2\rfloor$.
+\end{corollary}
+
+\begin{proof}
+The necessity and sufficiency are contained in the two parts of the proof of Theorem \ref{thm:q3profile}.
+\end{proof}
+
+We next parametrise the depth-three Kunz vectors.
+
+\begin{theorem}
+\label{thm:q3param}
+Let $m\ge3$, $0\le\rho\le m-2$ and $N=m-1-\rho$. Depth-three semigroups of multiplicity $m$ with $3m-c=\rho$ correspond bijectively to vectors $x\in\{1,2,3\}^{m-1}$ such that
+\[
+x_N=3,\qquad x_r\in\{1,2\}\ (N<r\le m-1),\qquad x_a+x_b\ge x_{a+b}\ (1\le a,b,\ a+b\le N).
+\]
+\end{theorem}
+
+\begin{proof}
+The necessity follows from the proof of Theorem \ref{thm:q3profile}. Conversely, let $x$ satisfy the displayed conditions. For $N<a+b<m$ we have $x_{a+b}\le2\le x_a+x_b$. For $a+b>m$ we have $x_{a+b-m}\le3\le x_a+x_b+1$. The case $a+b=m$ has no condition. Hence all Kunz inequalities hold. As in the proof of Theorem \ref{thm:q3profile}, the maximum Ap\'ery element is $w_N=N+3m$, which gives the stated $c$, $q$ and $\rho$.
+\end{proof}
+
+We show that the suffix of the vector is free.
+
+\begin{corollary}
+\label{cor:q3suffix}
+In Theorem \ref{thm:q3param}, the suffix $(x_{N+1},\dots,x_{m-1})\in\{1,2\}^\rho$ is arbitrary and independent of a valid prefix.
+\end{corollary}
+
+\begin{proof}
+The displayed conditions of Theorem \ref{thm:q3param} involve only the prefix $(x_1,\dots,x_N)$. Hence every choice of the suffix gives a valid vector.
+\end{proof}
+
+We bound $|L|$ at depth three with these results.
+
+\begin{corollary}
+\label{cor:q3Lbound}
+For a depth-three semigroup one has
+\[
+3\le|L|\le m+1+\Bigl\lfloor\frac{m-2-\rho}{2}\Bigr\rfloor
+\le\Bigl\lfloor\frac{3m}{2}\Bigr\rfloor,
+\]
+and both bounds are attained.
+\end{corollary}
+
+\begin{proof}
+For $q=3$ we have $|L|=3+2\alpha_1+\alpha_2$ by Proposition \ref{prop:45}. Theorem \ref{thm:q3profile} gives $\alpha_1\le\lfloor(m-2-\rho)/2\rfloor$ and $\alpha_2\le m-2-\alpha_1$. Hence $|L|\le m+1+\alpha_1$ and the upper bounds follow. Setting $\alpha_1=\alpha_2=0$ gives $|L|=3$. Choosing $\alpha_1=\lfloor(m-2)/2\rfloor$ and $\alpha_2=m-2-\alpha_1$ gives the upper bound.
+\end{proof}
+
+\section{Realisability and unbounded M\"obius values}
+\label{sec:realisability}
+
+We first record elementary properties of a realisable Ap\'ery poset.
+
+\begin{lemma}
+\label{lem:realbasic}
+Let $S$ be a numerical semigroup and let $X=\Ap(S,m)$.
+If $x,y\in X$ and $x\le_S y$, then $y-x\in X$.
+If $x\prec y$ is a cover in $Q(S)$, then $y-x\in\operatorname{Min}Q(S)$.
+\end{lemma}
+
+\begin{proof}
+For the first claim, suppose $y-x\notin X$. Since $y-x\in S$, we have $y-x-m\in S$. Then $y-m=(y-x-m)+x\in S$, which contradicts $y\in X$. The translation isomorphism is Theorem \ref{thm:interval}.
+
+For the second claim, put $d=y-x\in Q(S)$ by the first claim. Suppose $d$ is not minimal. Choose $e\in Q(S)$ with $e<_S d$. If $x+e\notin X$, then $y-m=(x+e-m)+(d-e)\in S$, a contradiction. Hence $x+e\in X$ and $x\prec x+e\prec y$, which contradicts the cover.
+\end{proof}
+
+We obtain a description of the chain case.
+
+\begin{corollary}
+\label{cor:uniquemin}
+If $Q(S)$ has a unique minimal element, then $e(S)=2$ and $Q(S)$ is a chain.
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:marashdeh}, $|\operatorname{Min}Q(S)|=e-1$. Hence $e=2$ and $S=\langle m,b\rangle$. Its Ap\'ery set is $\{0,b,2b,\dots,(m-1)b\}$. For $i<j$ we have $jb-ib=(j-i)b\in S$, so $Q(S)$ is a chain.
+\end{proof}
+
+We next classify the realisable posets of size at most four.
+
+\begin{theorem}
+\label{thm:realposets}
+Among the $1,2,5,16$ unlabeled posets of sizes $1,2,3,4$, exactly $1,2,4,9$ respectively occur as $Q(S)$. For size four the seven excluded posets are the four non-chain posets with a unique minimal element, $K_{2,2}$, the disjoint union of a $\Lambda$ and an isolated element, and the fork with two minima below a common element below a top.
+\end{theorem}
+
+\begin{proof}
+The four non-chain posets with a unique minimal element are excluded by Corollary \ref{cor:uniquemin}.
+
+For $K_{2,2}$, let $a,b$ be the minima and $c,d$ the maxima. Every edge is a cover, so Lemma \ref{lem:realbasic} gives $c-a,c-b,d-a,d-b\in\{a,b\}$. Since $c-a\ne c-b$, we have $\{c-a,c-b\}=\{a,b\}$. The assignment $c-a=a$ and $c-b=b$ gives $c=2a=2b$, so it must be $c-a=b$ and $c-b=a$. Hence $c=a+b$. Similarly $d=a+b$, so $c=d$, a contradiction.
+
+For the disjoint union of a $\Lambda$ and an isolated element, let $a$ be the minimum below two incomparable maxima $c,d$, and let $b$ be isolated. Then $\{a,b\}=\operatorname{Min}Q(S)$ and Lemma \ref{lem:realbasic} gives $\{c-a,d-a\}=\{a,b\}$. If $c-a=b$, then $c=a+b$ and $c-b=a\in S$, so $b\preceq_S c$, contradicting that $b$ is isolated. The other assignment is identical.
+
+For the fork, let $a,b$ be the minima with common upper cover $c$. Lemma \ref{lem:realbasic} gives $\{c-a,c-b\}=\{a,b\}$. As above, $c=a+b$. For the top cover $c\prec d$, Lemma \ref{lem:realbasic} gives $d-c\in\{a,b\}$. If $d-c=a$, then $d=2a+b$. Since $b\preceq_S d$, Lemma \ref{lem:realbasic} gives $d-b=2a\in X$. But $X$ has exactly the five elements $0,a,b,c,d$, and none equals $2a$. The case $d-c=b$ is identical.
+
+The nine remaining posets are realized by the multiplicity-$5$ Kunz vectors $(1,1,1,1)$, $(1,2,1,1)$, $(1,1,2,1)$, $(1,2,3,2)$, $(3,1,1,2)$, $(1,1,2,2)$, $(1,1,1,2)$, $(1,2,3,1)$ and $(1,2,3,4)$. A direct check shows that these vectors realize the nine posets.
+\end{proof}
+
+We note a necessary condition for an Ap\'ery poset. For every comparable $x<y$ there is $d=y-x\in Q(S)$ such that $[x,y]_{Q(S)}\cong\{0\}\sqcup Q(S)_{\le d}$. This condition follows from Lemma \ref{lem:realbasic}. We find that among the $63$ unlabeled posets of size five, $47$ satisfy it, but only $18$ are realisable. Hence the condition is necessary and not sufficient.
+
+We next show that M\"obius values below the conductor are unbounded.
+
+\begin{theorem}
+\label{thm:unboundedmu}
+Let $T=\{0\}\cup[3,\infty)$. Then
+\[
+M_T(z)=\frac{1-z}{1-z+z^3}=\sum_{n\ge0}a_nz^n,
+\]
+where $a_0=1$, $a_1=a_2=0$, $a_3=-1$ and $a_n=a_{n-1}-a_{n-3}$ for $n\ge4$. The sequence $(a_n)$ is unbounded in both signs.
+\end{theorem}
+
+\begin{proof}
+The semigroup $T=\langle3,4,5\rangle$ has $H_T(z)=1+z^3/(1-z)=(1-z+z^3)/(1-z)$. Hence $M_T=(1-z)/(1-z+z^3)$, and the recurrence follows by comparing coefficients.
+
+The polynomial $p(\lambda)=\lambda^3-\lambda^2+1$ satisfies $p(-1)=-1$, $p(0)=1$ and $p(2/3)=23/27>0$. Hence it has one real root $r\in(-1,0)$ and two nonreal conjugate roots $\lambda,\bar\lambda$. The product of the roots is $-1$, so $|\lambda|^2=1/|r|>1$. The partial fraction expansion is $a_n=cr^n+2\operatorname{Re}(d\lambda^n)$ with $d\ne0$, because the numerator $1-z$ does not vanish at $1/\lambda$. The dominant oscillatory term grows in absolute value and takes both signs infinitely often.
+\end{proof}
+
+We next transfer these values below the conductor.
+
+\begin{theorem}
+\label{thm:growmu}
+Let $b$ be odd with $b\equiv5\pmod6$ and $b\ge11$. Then $S_b=2T+b\mathbb N=\langle6,8,10,b\rangle$ has $c(S_b)=b+5$ and
+\[
+\mu_{S_b}(2n)=a_n\qquad(0\le n<b).
+\]
+\end{theorem}
+
+\begin{proof}
+For such $b$ we have
+\[
+S_b=\{0\}\cup\{n\ge6:n\text{ even}\}\cup\{b\}\cup\{n\ge b+6:n\text{ odd}\}.
+\]
+Thus $c(S_b)=b+5$ and
+\[
+H_{S_b}(z)=1+z^b+\frac{z^6+z^{b+6}}{1-z^2}=(1+z^b)H_T(z^2).
+\]
+Hence $M_{S_b}(z)=M_T(z^2)/(1+z^b)$. The factor $1/(1+z^b)$ contributes multiples of the odd integer $b$. These multiples cannot combine with the even series $M_T(z^2)$ to give an even exponent $2n<2b$. Therefore the coefficient of $z^{2n}$ is $a_n$ for $0\le n<b$.
+
+Choose $b\equiv5\pmod6$ with $b>2n-5$. Then $2n<b+5=c(S_b)$.
+\end{proof}
+
+We obtain the unbounded values below the conductor.
+
+\begin{corollary}
+\label{cor:unboundedbelow}
+One has
+\[
+\sup_S\max_{0\le x<c(S)}|\mu_S(0,x)|=\infty,
+\]
+and both signs occur.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:growmu}, every $a_n$ occurs as $\mu_{S_b}(2n)$ below the conductor for some $b$. Since $(a_n)$ is unbounded in both signs by Theorem \ref{thm:unboundedmu}, the supremum is infinite and both signs occur.
+\end{proof}
+
+We record one small explicit value: $\mu_S(174)=-60$ for $S=\langle24,30,35,36,42\rangle$, whose conductor is $194$.
+
+\section{Conjectures, refutations and open problems}
 \label{sec:conjectures}
 
-We state the inequality suggested by exact computation.
+The first version of this paper conjectured that $W_0(S)+\widehat\mu(Q(S))\ge0$ for every numerical semigroup $S$. Proposition \ref{prop:c1false} shows that this inequality is false. We checked it on every semigroup with $m\le10$ and $q\le4$, with minimum $0$ attained only when $W_0=\widehat\mu=0$. We also checked the four depth-four examples with $W_0=-1$, the depth-five example with $W_0=-1$ and the genus-$221$ example. We checked $4\,000$ deterministic random semigroups with $m\le14$ and $q\le6$. All these ranges satisfy the inequality. % claim-ok: exact checks of the paper's own certificates
 
-\begin{conjecture}
-\label{conj:mobiusdefect}
-For every numerical semigroup $S$, one has $W_0(S)+\widehat\mu(Q(S))\ge0$.
-\end{conjecture}
-
-By Theorem \ref{thm:adjoined}, this inequality is equivalent to $W_0(S)\ge1+\sum_{x\in Q(S)}\mu_S(x)$. We check it on every semigroup with $m\le10$ and $q\le4$, with minimum $0$ attained only when $W_0=\widehat\mu=0$. We also check the four depth-four examples with $W_0=-1$, the depth-five example with $W_0=-1$ and the genus-$221$ example. We check $4\,000$ deterministic random semigroups with $m\le14$ and $q\le6$, and the $740$ members of the family of Proposition \ref{prop:depth2} with $m\le40$. We know no proof of this. % claim-ok: exact checks of the paper's own certificates
+We next state the conjecture that remains open.
 
 \begin{conjecture}
 \label{conj:nearmisssign}
 If $W_0(S)\le0$, then $\widehat\mu(Q(S))\ge0$.
 \end{conjecture}
 
-We check that the reduced M\"obius value is positive in every known example with negative $W_0$. This holds for the four depth-four examples with $W_0=-1$, the depth-five example with $W_0=-1$ and the genus-$221$ example with $W_0=-4$. We find no counterexample in the exhaustive check with $m\le10$ and $q\le4$ or in the random sample. % claim-ok: exact checks of the paper's own certificates
+We check that the reduced M\"obius value is positive in every known example with negative $W_0$. This holds for the four depth-four examples with $W_0=-1$, the depth-five example with $W_0=-1$ and the genus-$221$ example with $W_0=-4$. We find no counterexample in the exhaustive check with $m\le10$ and $q\le4$ or in the random sample. At depth two the conjecture is vacuous, because Corollary \ref{cor:depth2sum} gives $W_0\ge\rho\ge0$. % claim-ok: exact checks of the paper's own certificates
 
-We also record an equality statement.
+The strong equality statement is false, as Proposition \ref{prop:c4strongfalse} shows. The classification of all semigroups with $W_0(S)+\widehat\mu(Q(S))=0$ is open. In the $528\,361$ semigroups with $m\le10$, $q\le5$ or $m=11$, $q\le4$, equality occurs only when $e=2$. In the depth-two family for $N\le31$ it occurs only at $(N,U)=(1,\varnothing)$, $(2,\{1\})$ and two subsets with $N=30$. % claim-ok: exact checks of the paper's own certificates
 
-\begin{conjecture}
-\label{conj:equality}
-The equality $W_0(S)+\widehat\mu(Q(S))=0$ holds only when $W_0(S)=\widehat\mu(Q(S))=0$.
-\end{conjecture}
-
-We find that in the exhaustive range the equality occurs only at nine cases of type one. It is open whether equality forces type one or a symmetric structure. % claim-ok: exact checks of the paper's own certificates
-
-We next show that a statement proposed by the cycle count is false.
+We also refute the cycle-rank bound $\beta_1(G(S))\le m-e$.
 
 \begin{proposition}
 \label{prop:cyclerefuted}
@@ -565,7 +1410,9 @@ S=\langle11,12,13,14,15,16,17,18\rangle\cup[22,\infty).
 Here $m=11$, $e=8$, $|V(G)|=7$, $|E(G)|=10$ with two loops and eight true edges, and $G$ is connected. Hence $\beta_1(G)=10-7+1=4>3=m-e$. Also $W_0=W=50>0$.
 \end{proof}
 
-We check that the inequality of Proposition \ref{prop:cyclerefuted} holds for all semigroups with $m\le8$ and $q\le4$. We record sixteen further failures in the random sample, all with $q=2$ and $m\ge11$. The optimal upper bound for the cycle rank in terms of $m$, $e$, $t$ and $\lambda$ is open. % claim-ok: exact checks of the paper's own certificates
+We leave open the optimal upper bound for the cycle rank in terms of $m$, $e$, $t$ and $\lambda$. We also leave open the exact maximum for fixed $m$ or fixed parameters.
+
+We record the remaining open problems. We leave open the sharpening of the bound $d_q\le N_\mu(Q)$ through order-complex invariants such as Betti numbers. We leave open the proof of $|\widehat\mu(Q(S))|\le D(S)$ at depth at least three. We leave open the classification of the realisable Ap\'ery posets of size five and the existence of a realisation with $q\le|Q|$ for every realisable type. The first three M\"obius moments do not determine $W_0$, and no finite set of moments is known to do so. At depth three the linear relaxations $V_1$ and $V_{1b}$ fail at $m=9$. A non-tautological strengthening that proves the conjecture of Wilf uniformly is open. The incidence algebra gives identities and constraints for the Ap\'ery set. It does not yet prove the completion inequality or the conjecture of Wilf in a new infinite range. % claim-ok: open problems of this paper
 
 \section{Checks and comments}
 \label{sec:checks}
@@ -578,7 +1425,35 @@ We record the distribution of nonzero M\"obius values over all intervals of the 
 
 For the $2\,344$ semigroups with $m\le7$ and $q\le4$ we check that the zeta matrix and the M\"obius matrix are upper unitriangular in the natural order. We find that both have characteristic polynomial $(x-1)^{|Q|}$. We check that the order polynomial satisfies $\Omega_Q(2)\le64$ and that the number of linear extensions is at most $720$. We find that both maxima occur at the antichains of maximal embedding dimension, and that the number of linear extensions differs from the number of maximal chains in most cases. % claim-ok: exact checks of the paper's own certificates
 
-The open problems are Conjectures \ref{conj:mobiusdefect}, \ref{conj:nearmisssign} and \ref{conj:equality}. They also include the extension of the certificates to $m\ge11$ at depth four and to depth five. They include the computation of the rational homology of the order complex, and the sharp upper bound for the cycle rank of $G(S)$. The incidence algebra gives identities and constraints for the Ap\'ery set, but it does not yet prove the completion inequality or the conjecture of Wilf in a new infinite range.
+We next list the checks in the extended range
+\[
+(m\le10,\ q\le5)\ \cup\ (m=11,\ q\le4),
+\]
+which contains $528\,361$ numerical semigroups. The legacy range contributes $83\,135$ rows. The depth-three and depth-four rows at $m=11$ contribute $20\,375$ and $150\,052$ rows. The exact depth-five rows with $m\le10$ contribute $273\,775$ rows. The count by multiplicity $m=2,\dots,10$ is $1,6,37,148,785,2\,838,13\,263,48\,865,207\,832$. % claim-ok: exact checks of the paper's own certificates
+
+Every row of the extended range is checked for the exact rational Betti vector by modular ranks and the Hadamard bound. Across all rows there are $6\,822\,253$ nonempty chains and no torsion flag. Reduced homology is nonzero only in degrees $0$, $1$ and $2$. Exactly $38$ rows have degree-two homology: $6$ at $q=3$, $29$ at $q=4$ and $3$ at $q=5$. The maximal chain count in a single row is $95$ at $m=10$, $q=5$ and $x=(1,1,2,2,3,3,4,4,5)$; this complex is contractible. The maximal total Betti number is $10$ at $m=11$, $q=3$ and $x=(3,1,1,1,1,1,1,2,2,2)$, with $b=(0,10)$ and $\widehat\mu=-10$. % claim-ok: exact checks of the paper's own certificates
+
+We check the graded M\"obius polynomial of Lemma \ref{lem:gradedmobius} on every row. The identity $P_Q(1)=-1-\widehat\mu(Q)$ and the first-coefficient identity hold on all rows. The coefficients lie between $-10$ and $15$. The numbers of distinct polynomials by depth are $10$, $110$, $569$, $1\,883$ and $3\,291$ for $q=1,\dots,5$. % claim-ok: exact checks of the paper's own certificates
+
+In the extended range we find no failure of the inequality $W_0+\widehat\mu\ge0$ and no failure of its sign at $W_0\le0$. The minimum $W_0=0$ occurs at $212$ rows, and all have $\widehat\mu\ge0$. Equality $W_0+\widehat\mu=0$ occurs exactly $14$ times; all have $W_0=\widehat\mu=0$, type $1$ and $e=2$. Negative $\widehat\mu$ occurs at $25\,318$ rows; their minimum $W_0$ is $4$ and their minimum margin $W_0+\widehat\mu$ is $3$. % claim-ok: exact checks of the paper's own certificates
+
+Several finite-range patterns fail outside these ranges. The pattern $W_0=0\Rightarrow\widehat\mu\in\{\mathrm{type}-1,\mathrm{type}-3\}$ holds at all $212$ rows with $W_0=0$, but fails at $m=13$, $q=2$ and $x=(1,2,2,1,2,1,2,2,2,2,2,2)$, where $W_0=0$, type $9$ and $\widehat\mu=2$. The observation that $\widehat\mu<0$ forces $W_0\ge4$ fails at $m=17$, $q=2$ and $U=\{2,3,7,8\}$, where $W_0=2$, $\widehat\mu=-1$ and type $12$. % claim-ok: exact checks of the paper's own certificates
+
+The graph bounds behave as follows in the extended range. The inequality $\beta_1\le m-e$ has $131$ failures; the smallest is at $m=9$, $q=5$ and $x=(1,2,3,4,5,1,2,3)$, with $e=3$ and $\beta_1=7>6$. The inequality $\beta_1\le m-e+\lambda$ has no failure in this range, but fails at $m=13$, $q=2$ and $x=(1^8,2^4)$, where $\beta_1=7>6$. The inequality $\beta_1\le m-e+t$ has one failure, at $m=11$, $q=4$ and $x=(1,2,3,4,1,2,3,4,1,2)$, with $e=4$, $t=2$ and $\beta_1=10>9$. The inequality $\beta_1\le m-e+\lambda+t$ has no failure in this range, but fails at $m=17$, $q=2$ and on the family of Proposition \ref{prop:quadraticrank}. Every row satisfies $\sum_d b_d<N_\mu$ and the Euler identity $\sum_d(-1)^db_d=\widehat\mu$. % claim-ok: exact checks of the paper's own certificates
+
+We check the depth-two dictionary in $1\,275$ cases with $N\le8$, $\rho\le4$ and all subsets $U$, and on all depth-two semigroups with $m\le11$, with no failure. The exhaustive extension to $m=12,\dots,18$ covers $260\,096$ binary Kunz vectors, with no failure of the two conjectures and no equality. The minimum margin is $1$ at $m=17$ and $x=(2,1,1,2,2,2,1,1,2,2,2,2,2,2,2,2)$. % claim-ok: exact checks of the paper's own certificates
+
+We check minimality inside the depth-two family. Exact enumeration covers all subsets $U\subseteq[1,N-1]$ for $N\le19$. For $20\le N\le31$ it covers all subsets with $k=|U|$ in the only range where $G\ge0$ is possible, namely $\lceil\sqrt{N-1}\rceil\le k\le\lfloor(N+1)/3\rfloor$. It gives $G\le0$ for all $N\le31$, with $G=0$ only at $(N,U)=(1,\varnothing)$, $(2,\{1\})$ and the two $N=30$ subsets of Proposition \ref{prop:c4strongfalse}. Hence $m=33$ is the smallest multiplicity of a counterexample to $W_0+\widehat\mu\ge0$ in the depth-two family. Global minimality over all depths is open. % claim-ok: exact checks of the paper's own certificates
+
+We check the depth-three theorem on all $141\,095$ depth-three Kunz vectors with $m\le13$, and on the $32\,807$ depth-three vectors with $m\le11$. The profile statement has $57$ profiles at $m=13$ and $3\,647$ construction checks, with no failure. The numbers of depth-three profiles for $m=3,\dots,13$ are $2,5,7,12,15,22,26,35,40,51,57$. The numbers of depth-three semigroups for $m=3,\dots,11$ are $4,15,44,138,372,1\,087,2\,841,7\,931,20\,375$. On all $141\,095$ vectors the finite checks of the two conjectures and the equality form hold, the refined bound $2\alpha_1\le m-2-\rho$ holds, and $|L|\le\lfloor3m/2\rfloor$. The minimum $W_0+\widehat\mu$ is $0$, attained only at $(m,\rho,x)=(3,1,(3,1))$ and $(4,0,(1,2,3))$. The maximum of $|L|$ is $19$. % claim-ok: exact checks of the paper's own certificates
+
+We check the depth linear programmes. Among $m\le7$ and $q\le4$ the un-strengthened programme has exactly two failures: Kunz $(1,2,3,1,2)$ at $m=6$, $q=3$ with value $2<7/3$, and Kunz $(1,2,3,4,2,3)$ at $m=7$, $q=4$ with value $9/2<14/3$. The strengthening $V_1$, which requires $\delta_z\ge1$ for $z<c$, still fails at $m=9$, $q=3$ and Kunz $(3,3,3,3,1,1,3,1)$ with value $3<7/2$. The strengthening $V_{1b}$, which requires $\delta_z\ge1$ for non-maximal $z$, has three failures at $m=9$, $q=3$, all with value $3<7/2$. The statement $V_2:\delta_z\ge q-\nu(z)$ is tautological and equivalent to the conjecture of Wilf. % claim-ok: exact checks of the paper's own certificates
+
+We check the realisability classification on the $16$ unlabeled posets of size four and the $63$ of size five. For $n=3$ the depth-bounded counts for $q=1,2,\dots$ are $1,3,4,4,\dots$. For $n=4$ they are $1,5,8,9,9,\dots$. For $n=5$ they are $1,8,14,17,18,18,\dots$, and the count stays $18$ through $q\le20$. For $n=6$ they are $1,19,40,48,51,53,53,\dots$, and the count stays $53$ through $q\le8$. % claim-ok: exact checks of the paper's own certificates
+
+We check the unitary-extension laws on all $154\,340$ special-gap edges of genus at most $18$, with no failure. The potential $W_0+\widehat\mu$ has $1\,828$ drops among the special-gap edges of genus at most $12$. The largest drop is $-98$, from $\langle12,\dots,22\rangle\cup[24,\infty)$ to $\langle12,\dots,23\rangle$. % claim-ok: exact checks of the paper's own certificates
+
+We record one small value of the unbounded sequence. For $S=\langle24,30,35,36,42\rangle$ one has $c(S)=194$ and $\mu_S(174)=-60$. % claim-ok: exact checks of the paper's own certificates
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

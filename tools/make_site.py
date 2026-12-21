@@ -47,7 +47,7 @@ PAPERS = [
     ("wilf-topheavy-boundary", "Paper 15", "Top-heavy exclusion at depths five and six",
      "Every minimal-depth counterexample has $|L|\\ge25$ at $q=5$ and $|L|\\ge29$ at $q=6$. No semigroup with $|L|=15,\\dots,24$ at $q=5$ or $|L|=18,\\dots,28$ at $q=6$ satisfies the top-heavy signature conditions; residual type-I signatures at $q=4,n=7,8$ are excluded; and every concentrated depth-four semigroup with five left primitives satisfies Wilf's inequality."),
     ("wilf-apery-incidence-algebra", "Paper 16", "Incidence algebras of the Apéry poset and Eliahou's graph",
-     "The Apéry set is order-convex and every interval of $Q(S)$ is isomorphic to an initial interval of $S$. The Möbius function of $Q(S)$ is $\\mu_Q(x,y)=\\mu_S(y-x)$, with generating function $(1-z^m)/A(z)$; the height is at most $q$; $V(G(S))=Q(S)\\setminus\\operatorname{Max}Q(S)$ and $|V(G)|=m-1-t(S)$."),
+     "The Apéry set is order-convex and every interval of $Q(S)$ is isomorphic to an initial interval of $S$. The Möbius function of $Q(S)$ is $\\mu_Q(x,y)=\\mu_S(y-x)$; the height is at most $q$; $V(G(S))=Q(S)\\setminus\\operatorname{Max}Q(S)$ and $|V(G)|=m-1-t(S)$. Version 2 adds the sharp cycle-rank bound, the complete depth-two dictionary, the Möbius moments, unitary extensions and the depth-three profile theorem, and refutes the Möbius-defect conjecture and the strong equality statement."),
     ("wilf-homology-resolutions", "Paper 17", "Hilbert series, Betti numbers and tangent cones",
      "An exact Hilbert series identity and genus formula for the graded Betti numbers; the type bound $t(S)\\ge|X_q|$; compressed Apéry quotients at every depth; top Betti and regularity formulas; a Cohen–Macaulay criterion for the tangent cone with its type formula; and exact refutations of the converse type implications and of three incidence-algebra conjectures."),
     ("wilf-apery-realisability", "Paper 18", "Realisability and additive combinatorics of Apéry level sets",
@@ -219,7 +219,7 @@ SIMPLE_PROVED = [
     r"**Two left primitives:** if $|P\cap L|=2$, then $W_0\ge0$ at every depth, so $W\ge0$ (Paper 4).",
     r"**Near-miss structure and top-heavy exclusion:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; every minimal-depth counterexample has $|L|\ge25$ at $q=5$ and $|L|\ge29$ at $q=6$ (Paper 15); the residual type-I signatures at $q=4$, $n=7,8$ are excluded; every concentrated depth-four semigroup with five left primitives satisfies $W\ge0$ (Paper 15); the depth-four classification with three left primitives is complete (Paper 7, Paper 9, Paper 10, Paper 15).",
     r"**Eliahou–Fromentin Conjecture 4.2** [[ef2019]] is proved for concentrated profiles (Paper 1) and for all profiles (Paper 14).",
-    r"**Incidence algebra and graph (Paper 16):** $Q(S)=\\operatorname{Ap}(S,m)\\setminus\\{0\\}$ has interval isomorphism to initial intervals of $S$, translation-invariant Möbius function $\\mu_Q(x,y)=\\mu_S(y-x)$, height at most $q$, $d_q\\le N_\\mu\\le S_\\mu$, and $G(S)$ has $m-1-t(S)$ vertices.",
+    r"**Incidence algebra and graph (Paper 16):** $Q(S)=\\operatorname{Ap}(S,m)\\setminus\\{0\\}$ has interval isomorphism to initial intervals of $S$, translation-invariant Möbius function $\\mu_Q(x,y)=\\mu_S(y-x)$, height at most $q$, $d_q\\le N_\\mu\\le S_\\mu$, and $G(S)$ has $m-1-t(S)$ vertices. Version 2 proves the sharp cycle-rank bound $\\beta_1(G(S))\\le\\lfloor(m-1)^2/4\\rfloor-m+e+t$, the bounds $N_\\mu(Q)\\ge|Q|+\\operatorname{cov}(Q)$ and $d_q\\le N_\\mu(Q)\\le m-1+c_2(Q)\\le C(Q)$, the complete depth-two dictionary, the Möbius moments, the unitary-extension and two-primitive Möbius formulas, the depth-three profile theorem and Kunz parametrisation, the realisability classification up to size four, and unbounded Möbius values below the conductor.",
     r"**Homology and tangent cones (Paper 17):** exact Hilbert series and genus formulas for the graded Betti numbers, the type bound $t(S)\\ge|X_q|$, compressed Apéry quotients with explicit Betti numbers in the extremal family, and a Cohen–Macaulay criterion for the tangent cone.",
     r"**Realisability of Apéry levels (Paper 18):** a carry-form Kunz criterion, the Kneser divisor criterion for the level sumsets, non-realisability of the formal type-II depth-five signature at $m=71$, and 51/51 realised depth-nine support-$\\{1,2\\}$ cells.",
 ]
@@ -231,7 +231,9 @@ SIMPLE_REFUTED = [
     r"**The naive $B_3$ pattern at depth four is false** at $K=4$ and $K=5$, and for every $K\ge7$ through the Region-B near-miss family (Paper 9, Paper 10).",
     r"**The value-level matching relaxation cannot pass depth 25:** it fails at $(q,48,20)$ and $(q,51,21)$ for every $q\ge26$ (Paper 13).",
     r"**The earlier $p_q=1$ argument using Eliahou's $e\ge m/3$ is withdrawn as stated;** a counterexample satisfies $e<m/3$.",
-    r"**Cycle-rank bound $\beta_1(G)\le m-e$ is false** at $S=\langle11,12,13,14,15,16,17,18\rangle\cup[22,\infty)$: $\beta_1(G)=4>3=m-e$ (Paper 16).",
+    r"**Cycle-rank bound $\beta_1(G)\le m-e$ is false** at $S=\langle11,12,13,14,15,16,17,18\rangle\cup[22,\infty)$: $\beta_1(G)=4>3=m-e$, and the four linear cycle-rank bounds in $m,e,t,\lambda$ fail (Paper 16 v2).",
+    r"**The Möbius-defect conjecture $W_0+\widehat\mu(Q)\ge0$ is false:** at depth two with $m=33$ one has $W_0=4$ and $\widehat\mu=-5$ (Paper 16 v2).",
+    r"**The strong equality statement is false:** the equality $W_0+\widehat\mu(Q)=0$ occurs at $m=31$ with $W_0=14$ and $\widehat\mu=-14$, so the semigroup is neither two-generated nor symmetric (Paper 16 v2).",
     r"**Naive Cauchy–Davenport fails for composite $m$:** at $q=9$, $m=10$, $\rho=7$ one has $|L_4+L_4|=2<3=|L_4|+|L_4|-1$ (Paper 18).",
     r"**No universal Betti strengthening of the condensed Macaulay bound at depth four** (Paper 17).",
     r"**Nondecreasing Hilbert function does not imply a Cohen–Macaulay tangent cone:** witness $\langle14,22,23\rangle\cup[56,\infty)$ (Paper 17).",
@@ -247,7 +249,7 @@ SIMPLE_OPEN = [
     r"**Sharp profile-dependent constant and realisability:** the sharp constant for general profiles at $q\ge10$, the residual type-I signatures at $q=4$ with $n\ge9$, the surviving $q=5$ ($|L|\ge25$) and $q=6$ ($|L|\ge29$) rows, and the sharp constant for non-concentrated profiles at $q\ge10$.",
     r"**General top-heavy exclusion:** the next frontiers $q=5$, $|L|\ge25$ and $q=6$, $|L|\ge29$, and clean allocations with $K\ge4$, $r\ge3$.",
     r"**Sparse boundary:** the completion inequality for $|L|\ge L_{\max}(q)+1$ when $4\le q\le25$ and for $|L|\ge2q+26$ when $q\ge26$; the dominance-failing case $|L|\ge3q+2$ for $q\ge41$.",
-    r"**Open conjectures from the new papers:** $W_0+\widehat\mu(Q)\ge0$ and $W_0\le0\Rightarrow\widehat\mu(Q)\ge0$ (Paper 16); a Cohen–Macaulay tangent cone forces $W_0\ge0$ (Paper 17).",
+    r"**Open conjectures and problems:** $W_0\le0\Rightarrow\widehat\mu(Q)\ge0$ (Paper 16 v2); the classification of $W_0+\widehat\mu(Q)=0$, the bound $|\widehat\mu|\le-\tau_3$ at depth at least three, the realisable posets of size five, and a non-tautological depth-three linear strengthening; a Cohen–Macaulay tangent cone forces $W_0\ge0$ (Paper 17).",
 ]
 
 QNOTE = ""
@@ -281,7 +283,7 @@ RANGES = [
 MILESTONES = [
     r"**December 19–20, 2026.** Depth four: Paper 1 (concentrated bound) and Paper 2 (Conjecture 4.3 refuted).",
     r"**December 20, 2026.** Papers 3–11 added: depth-five sharp bound, the $n=2$ theorem, depths 5–7 for all profiles, depth 8 for all profiles and the corrected concentrated bound, near-miss truncation, the band bound, top-heavy near-misses and the sparse range $4\le q\le25$, the depth-four classification and Region-B family, the strict band bound and the sparse range $q\ge12$, $|L|\le2q+12$.",
-    r"**December 21, 2026.** Papers 12–15 added: depth ten for every $n$ and the strong-failure threshold $\\rho_{\\min}=1$; the sparse range to depth 40; the depth-four bound for every profile; top-heavy exclusion at $q=5$ and $q=6$. Papers 16–18 added: incidence algebras of the Apéry poset, homology and tangent cones, and realisability of Apéry levels. The axiom path stands at __NODES__ nodes.",
+    r"**December 21, 2026.** Papers 12–15 added: depth ten for every $n$ and the strong-failure threshold $\\rho_{\\min}=1$; the sparse range to depth 40; the depth-four bound for every profile; top-heavy exclusion at $q=5$ and $q=6$. Papers 16–18 added: incidence algebras of the Apéry poset, homology and tangent cones, and realisability of Apéry levels. Paper 16 updated to v2 with cycle-rank bounds, Möbius moments, realisability and the refutation of the Möbius-defect conjecture. The axiom path stands at __NODES__ nodes.",
 ]
 
 CONJECTURES = [

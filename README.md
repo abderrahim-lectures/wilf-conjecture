@@ -28,7 +28,7 @@ The work is split into twenty-one self-contained papers, each on one problem:
 | Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation | [`paper/wilf-sparse-q40.tex`](paper/wilf-sparse-q40.tex) | [`pdf/wilf-sparse-q40-v2.pdf`](pdf/wilf-sparse-q40-v2.pdf) |
 | The depth-four bound for every profile: a proof of Eliahou–Fromentin Conjecture 4.2 | [`paper/wilf-general-q4.tex`](paper/wilf-general-q4.tex) | [`pdf/wilf-general-q4-v1.pdf`](pdf/wilf-general-q4-v1.pdf) |
 | Top-heavy exclusion at depths five and six in Wilf's conjecture | [`paper/wilf-topheavy-boundary.tex`](paper/wilf-topheavy-boundary.tex) | [`pdf/wilf-topheavy-boundary-v2.pdf`](pdf/wilf-topheavy-boundary-v2.pdf) |
-| Incidence algebras of Apéry posets and Eliahou's graph in Wilf's conjecture | [`paper/wilf-apery-incidence-algebra.tex`](paper/wilf-apery-incidence-algebra.tex) | [`pdf/wilf-apery-incidence-algebra-v1.pdf`](pdf/wilf-apery-incidence-algebra-v1.pdf) |
+| Incidence algebras of Apéry posets and Eliahou's graph in Wilf's conjecture | [`paper/wilf-apery-incidence-algebra.tex`](paper/wilf-apery-incidence-algebra.tex) | [`pdf/wilf-apery-incidence-algebra-v2.pdf`](pdf/wilf-apery-incidence-algebra-v2.pdf) |
 | Hilbert series, Betti numbers and tangent cones in Wilf's conjecture | [`paper/wilf-homology-resolutions.tex`](paper/wilf-homology-resolutions.tex) | [`pdf/wilf-homology-resolutions-v2.pdf`](pdf/wilf-homology-resolutions-v2.pdf) |
 | Realisability and additive combinatorics of Apéry level sets in Wilf's conjecture | [`paper/wilf-apery-realisability.tex`](paper/wilf-apery-realisability.tex) | [`pdf/wilf-apery-realisability-v2.pdf`](pdf/wilf-apery-realisability-v2.pdf) |
 | Graph and type invariants in Wilf's conjecture | [`paper/wilf-graph-type.tex`](paper/wilf-graph-type.tex) | [`pdf/wilf-graph-type-v1.pdf`](pdf/wilf-graph-type-v1.pdf) |
@@ -63,6 +63,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 - **Near-miss structure and top-heavy exclusion:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; every minimal-depth counterexample has $\lvert L\rvert\ge25$ at $q=5$ and $\lvert L\rvert\ge29$ at $q=6$ ([Paper 15](paper/wilf-topheavy-boundary.tex)); the depth-four classification with three left primitives is complete ([Paper 7](paper/wilf-near-miss-truncation.tex), [Paper 9](paper/wilf-topheavy-sparse.tex), [Paper 10](paper/wilf-depth4-regionb.tex)).
 - **Eliahou–Fromentin Conjecture 4.2** ([Eliahou–Fromentin 2019](https://arxiv.org/abs/1710.03623)) is proved for concentrated profiles ([Paper 1](paper/wilf-depth4-concentrated.tex)) and for all profiles ([Paper 14](paper/wilf-general-q4.tex)).
 - **Incidence algebra and Eliahou's graph** ([Paper 16](paper/wilf-apery-incidence-algebra.tex)): the Apéry poset has intervals isomorphic to initial intervals of $S$, Möbius function $\mu_Q(x,y)=\mu_S(y-x)$, height at most $q$, $d_q\le N_\mu\le S_\mu$, and the graph $G(S)$ has $m-1-t(S)$ vertices.
+- **Incidence algebra continued** ([Paper 16](paper/wilf-apery-incidence-algebra.tex) v2): the sharp cycle-rank bound $\beta_1(G(S))\le\lfloor(m-1)^2/4\rfloor-m+e+t$ with equality for two-generated semigroups, $N_\mu(Q)\ge|Q|+\operatorname{cov}(Q)$ and $d_q\le N_\mu(Q)\le m-1+c_2(Q)\le C(Q)$, the complete depth-two dictionary, the Möbius moments of the gap sequence, unitary extensions and the two-primitive Möbius formula, the depth-three profile characterisation and Kunz parametrisation, the realisability classification up to size four, and unbounded Möbius values below the conductor.
 - **Homology, Betti numbers and tangent cones** ([Paper 17](paper/wilf-homology-resolutions.tex)): an exact Hilbert series identity and genus formula for the graded Betti numbers, the type bound $t(S)\ge\lvert X_q\rvert$, the compressed Apéry quotients of the extremal family, and a Cohen–Macaulay criterion for the tangent cone with its type formula.
 - **Realisability of Apéry levels** ([Paper 18](paper/wilf-apery-realisability.tex)): a carry-form Kunz criterion, the stabilizer form of the Kneser divisor criterion, the refutation of the support-$\{1,2\}$ conjecture $W_0\ge0$ by two infinite families, the exact extremal sumset formula, and the exact depth-$11/12$ support LP formula.
 - **Graph and type invariants** ([Paper 19](paper/wilf-graph-type.tex)): the graph--type identity $|V(G)|=m-1-t$, the type form of Eliahou's matching bound, tree-edge dynamics, the sharpened D'Anna--Moscariello type bound, the offset inequality, the refutation of Eliahou--Fromentin Proposition 3.3, and Wilf throughout the Eliahou--Fromentin interval.
@@ -77,7 +78,8 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 - The naive $B_3$ pattern at depth four is false at $K=4$ and $K=5$, and for every $K\ge7$ through the Region-B near-miss family ([Paper 9](paper/wilf-topheavy-sparse.tex), [Paper 10](paper/wilf-depth4-regionb.tex)).
 - The value-level matching relaxation cannot pass depth 25: it fails at $(q,48,20)$ and $(q,51,21)$ for every $q\ge26$ ([Paper 13](paper/wilf-sparse-q40.tex)).
 - The earlier $p_q=1$ argument using Eliahou's $e\ge m/3$ is withdrawn as stated; a counterexample satisfies $e<m/3$.
-- The cycle-rank bound $\beta_1(G)\le m-e$ is false at $\langle11,12,13,14,15,16,17,18\rangle\cup[22,\infty)$ ([Paper 16](paper/wilf-apery-incidence-algebra.tex)).
+- The cycle-rank bound $\beta_1(G)\le m-e$ is false at $\langle11,12,13,14,15,16,17,18\rangle\cup[22,\infty)$, and the four linear cycle-rank bounds in $m,e,t,\lambda$ fail ([Paper 16](paper/wilf-apery-incidence-algebra.tex) v2).
+- The Möbius-defect conjecture $W_0+\widehat\mu(Q)\ge0$ is false at $m=33$, where $W_0=4$ and $\widehat\mu=-5$; the strong equality statement is false at $m=31$, where $W_0=14$ and $\widehat\mu=-14$ ([Paper 16](paper/wilf-apery-incidence-algebra.tex) v2).
 - The naive Cauchy–Davenport inequality for the level sumsets fails for composite $m$ ([Paper 18](paper/wilf-apery-realisability.tex)).
 - No universal Betti strengthening of the condensed Macaulay bound at depth four, and nondecreasing Hilbert function does not imply a Cohen–Macaulay tangent cone ([Paper 17](paper/wilf-homology-resolutions.tex)).
 
@@ -88,7 +90,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 - The sharp profile-dependent constant for general profiles at $q\ge10$, the residual type-I signatures at $q=4$, $n\ge7$, the surviving $q=5$ ($\lvert L\rvert=21$) and $q=6$ ($\lvert L\rvert=27$) rows, and the support-$\{1,2\}$ conjecture $W_0\ge0$ with $p_2\ge1$.
 - General top-heavy exclusion: the $q=5$ ($\lvert L\rvert=21$) and $q=6$ ($\lvert L\rvert=27$) frontiers, and clean allocations with $K\ge4$, $r\ge3$.
 - The sparse boundary $\lvert L\rvert\ge2q+13$ for $q\ge12$, the dominance-failing case for $q\ge41$, and the Lean formalization of the LP semantics and the Macaulay/band layer.
-- Open conjectures from the new papers: $W_0+\widehat\mu(Q)\ge0$ and $W_0\le0\Rightarrow\widehat\mu(Q)\ge0$ ([Paper 16](paper/wilf-apery-incidence-algebra.tex)); a Cohen–Macaulay tangent cone forces $W_0\ge0$ ([Paper 17](paper/wilf-homology-resolutions.tex)).
+- Open conjectures and problems: $W_0\le0\Rightarrow\widehat\mu(Q)\ge0$ ([Paper 16](paper/wilf-apery-incidence-algebra.tex) v2); the classification of $W_0+\widehat\mu(Q)=0$, the bound $|\widehat\mu|\le-\tau_3$ at depth at least three, the realisable posets of size five, and a non-tautological depth-three linear strengthening; a Cohen–Macaulay tangent cone forces $W_0\ge0$ ([Paper 17](paper/wilf-homology-resolutions.tex)).
 
 ## Conjectures of other authors and their state
 
@@ -244,7 +246,7 @@ latexmk -pdf -jobname=wilf-apery-realisability-v2 -outdir=build wilf-apery-reali
 latexmk -pdf -jobname=wilf-graph-type-v1 -outdir=build wilf-graph-type.tex
 latexmk -pdf -jobname=wilf-completion-frontier-v1 -outdir=build wilf-completion-frontier.tex
 latexmk -pdf -jobname=wilf-counterexample-obstructions-v1 -outdir=build wilf-counterexample-obstructions.tex
-latexmk -pdf -jobname=wilf-apery-incidence-algebra-v1 -outdir=build wilf-apery-incidence-algebra.tex
+latexmk -pdf -jobname=wilf-apery-incidence-algebra-v2 -outdir=build wilf-apery-incidence-algebra.tex
 latexmk -pdf -jobname=wilf-homology-resolutions-v1 -outdir=build wilf-homology-resolutions.tex
 latexmk -pdf -jobname=wilf-apery-realisability-v1 -outdir=build wilf-apery-realisability.tex
 ```
