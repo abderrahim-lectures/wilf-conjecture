@@ -44,6 +44,8 @@ PAPERS = [
      "Every numerical semigroup with $4\\le q\\le40$ and $|L|\\le3q-1$ satisfies $W\\ge0$; the value-level matching relaxation fails for every $q\\ge26$."),
     ("wilf-general-q4", "Paper 14", "Depth-four bound · every profile",
      "Every numerical semigroup of depth four satisfies $W_0\\ge-\\binom n3$, with no restriction on the profile. This proves Eliahou–Fromentin Conjecture 4.2 in full, using three graded quotient algebras and condensed Macaulay."),
+    ("wilf-topheavy-boundary", "Paper 15", "Top-heavy exclusion at depths five and six",
+     "Every minimal-depth counterexample has $|L|\\ge21$ at $q=5$ and $|L|\\ge27$ at $q=6$. No semigroup in the smaller ranges $|L|=15,\\dots,20$ at $q=5$ or $|L|=18,\\dots,26$ at $q=6$ satisfies the top-heavy signature conditions."),
 ]
 
 DEFS = [
@@ -203,7 +205,7 @@ SIMPLE_PROVED = [
     r"**Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups [[bacher2026]]).",
     r"**Sparse ranges:** $W\ge0$ for $|L|\le17$, for $4\le q\le40$ with $|L|\le3q-1$ (Paper 13), and for $q\ge12$ with $|L|\le2q+11$ (Paper 11).",
     r"**Two left primitives:** if $|P\cap L|=2$, then $W_0\ge0$ at every depth, so $W\ge0$ (Paper 4).",
-    r"**Near-miss structure:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; top-heavy exclusion holds at $q=5$ for $|L|\ge21$ and at $q=6$ for $|L|\ge27$; the depth-four classification with three left primitives is complete (Paper 7, Paper 9, Paper 10).",
+    r"**Near-miss structure and top-heavy exclusion:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; every minimal-depth counterexample has $|L|\ge21$ at $q=5$ and $|L|\ge27$ at $q=6$ (Paper 15); the depth-four classification with three left primitives is complete (Paper 7, Paper 9, Paper 10, Paper 15).",
     r"**Eliahou–Fromentin Conjecture 4.2** [[ef2019]] is proved for concentrated profiles (Paper 1) and for all profiles (Paper 14).",
 ]
 
@@ -251,12 +253,12 @@ RANGES = [
 MILESTONES = [
     r"**December 19–20, 2026.** Depth four: Paper 1 (concentrated bound) and Paper 2 (Conjecture 4.3 refuted).",
     r"**December 20, 2026.** Papers 3–11 added: depth-five sharp bound, the $n=2$ theorem, depths 5–7 for all profiles, depth 8 for all profiles and the corrected concentrated bound, near-miss truncation, the band bound, top-heavy near-misses and the sparse range $4\le q\le25$, the depth-four classification and Region-B family, the strict band bound and the sparse range $q\ge12$, $|L|\le2q+11$.",
-    r"**December 21, 2026.** Papers 12–14 added: depth ten for every $n$ and the strong-failure threshold $\\rho_{\\min}=1$; the sparse range to depth 40; the depth-four bound for every profile. Top-heavy exclusion at $q=5$ and $q=6$; the axiom path stands at __NODES__ nodes.",
+    r"**December 21, 2026.** Papers 12–15 added: depth ten for every $n$ and the strong-failure threshold $\\rho_{\\min}=1$; the sparse range to depth 40; the depth-four bound for every profile; top-heavy exclusion at $q=5$ and $q=6$. The axiom path stands at __NODES__ nodes.",
 ]
 
 CONJECTURES = [
     (r"**Wilf's conjecture:** $W(S)=e|L|-c\ge0$ for every numerical semigroup $S$.", r"[[wilf1978]]", "open",
-     r"Fourteen papers: bounds through depth $10$, sparse ranges $4\le q\le40$ with $|L|\le3q-1$ and $|L|\le17$, refutations of stronger bounds, and an axiom path with one missing node (the completion inequality)."),
+     r"Fifteen papers: bounds through depth $10$, sparse ranges $4\le q\le40$ with $|L|\le3q-1$ and $|L|\le17$, refutations of stronger bounds, and an axiom path with one missing node (the completion inequality)."),
     (r"**Eliahou–Fromentin Conjecture 4.2:** at depth $q=4$, $W_0(S)\ge-\binom n3$ for every profile.", r"[[ef2019]]", "proved",
      r"Concentrated profiles in Paper 1; all profiles in Paper 14."),
     (r"**Eliahou–Fromentin Conjecture 4.3:** the description of the semigroups where the minimum of $W_0-\rho$ is attained [[ef2019]].", r"[[ef2019]]", "refuted",
@@ -562,9 +564,9 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="description" content="Fourteen self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
+<meta name="description" content="Fifteen self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
 <meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="Fourteen papers, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
+<meta property="og:description" content="Fifteen papers, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
@@ -689,7 +691,7 @@ footer .omm b{color:var(--ink)}
   <div class="wrap">
     <span class="eyebrow">Research series · 2026</span>
     <h1>__TITLE__</h1>
-    <p class="sub">Fourteen self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, exact refutations, near-miss structure, and sparse ranges up to depth forty — with an interactive axiom path, Lean checks and exact certificates.</p>
+    <p class="sub">Fifteen self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, exact refutations, near-miss structure, and sparse ranges up to depth forty — with an interactive axiom path, Lean checks and exact certificates.</p>
     <div class="authors">Abderrahim Adrabi, Driss Bennis, Brahim Fahid <span>· Mohammed V University in Rabat</span></div>
     <div class="hero-actions">
       <a class="btn primary" href="#results">Results in simple terms</a>

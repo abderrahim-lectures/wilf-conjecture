@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; adds the base bound at depths eleven and twelve
+% Version: v4 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; extends the independent certificate audit to n = 9
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{3}
+\newcommand{\paperversion}{4}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -169,7 +169,7 @@ Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ and let $n=|P\cap
 \section{Top-layer profiles at depths 10, 11 and 12}
 \label{sec:toplayer}
 
-Let $S$ have depth $q\ge4$, profile $(p_1,\dots,p_{q-1})$, and put $n=\sum_{j=1}^{q-1}p_j$, $s=p_{q-1}$ and $k=n-s$. Assume that $s>0$, and define
+This section proves the top-layer theorem that the abstract states for $q\in\{10,11,12\}$: if the top layer is not empty, then $W_0(S)\ge\Bq_q(n)$ for every $n$. The theorem is needed for the corrected general-profile bound at depth ten and for the base bound at depths eleven and twelve. Let $S$ have depth $q\ge4$, profile $(p_1,\dots,p_{q-1})$, and put $n=\sum_{j=1}^{q-1}p_j$, $s=p_{q-1}$ and $k=n-s$. Assume that $s>0$, and define
 \[
 U=\langle P_1\cup\cdots\cup P_{q-2}\rangle\cup[c,\infty).
 \]
@@ -467,7 +467,7 @@ For Theorem \ref{thm:toplayer}, the verifier checks the coefficient comparisons,
 
 For Theorem \ref{thm:depth10}, the base certificate package covers $24\,293$ profiles and $1\,360\,408$ profile-cell cases, with $1\,360\,408$ sparse duals. The independent checker builds all $56$ cells from the definitions, verifies every dual inequality and reports the per-$n$ margins. A separate cell-free package verifies all $12\,870$ profiles with $p_9>0$ and $n=10$; its minimum exact lower bound is $34\,240$. The Lean checker verifies the soundness of the exact rational dual checker, the arithmetic of $\Bq_{10}$ and $\Phi_{10}$, the top-layer margin requirements, and $12$ concrete base certificates.
 
-A second exact certificate package covers $3\le n\le8$ for every profile, including the concentrated profiles. It gives an exact rational dual vector for each of the $359\,856$ profile-cell cases. The audit reports a minimum exact lower bound of $25/2$ on $W_0(S)-\Bq_{10}(n)$ and confirms the top-layer propagation inequalities for $n=3,\dots,8$. A separate exact check confirms the values of $\Bq_{10}(n)$ and $\Phi_{10}(n)$ for $1\le n\le10$ and the identity $\Bq_{10}(n)=\Phi_{10}(n)$ for $n\ge10$. % claim-ok: exact checks of the paper's own certificate packages
+A second exact certificate package covers $3\le n\le9$ for every profile, including the concentrated profiles. It gives an exact rational dual vector for each of the $720\,216$ profile-cell cases. The audit reports a minimum exact lower bound of $25/2$ on $W_0(S)-\Bq_{10}(n)$ for $3\le n\le8$ and $324$ for $n=9$. It also confirms the top-layer propagation inequalities for $n=3,\dots,9$. A separate exact check confirms the values of $\Bq_{10}(n)$ and $\Phi_{10}(n)$ for $1\le n\le10$ and the identity $\Bq_{10}(n)=\Phi_{10}(n)$ for $n\ge10$. % claim-ok: exact checks of the paper's own certificate packages
 
 For Theorem \ref{thm:threshold}, two independent exact checkers verify the generator list $\Gamma$ and the conductor $c$. They also check the residue distinctness of the $2\,035\,800$ multiset sums, the Ap\'ery level counts and the invariants $|L|$, $d_{25}$, $p_{25}$ and $W_0$. The Python checker also recounts $|L|$ by listing all elements of $L(S)$.
 
