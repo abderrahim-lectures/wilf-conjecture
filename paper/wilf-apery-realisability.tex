@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-21) - realisability and additive combinatorics of Apery level sets; corrected Kneser criterion, sumset formula, support-{1,2} refutation
+% Version: v3 (2026-12-21) - two-cluster family and the sharp support-{1,2} constant
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these criteria)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,7 +44,7 @@
 \newcommand{\C}{\binom}
 \newcommand{\level}{\operatorname{level}}
 \newcommand{\Stab}{\operatorname{Stab}}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -76,6 +76,15 @@ We prove an exact depth-four criterion: every pair in $X_2\times X_2$ with carry
 We prove the exact linear-programming optimum for every support-$\{1,2\}$ profile at depths eleven and twelve.
 The optimum is $n(T_{p_1}-n)$ when $n<q$ and $-q(q-p_1)$ when $n=q$.
 We also record the exact divisor screens of the open signature lists and a correction to the depth-four residual count.
+For every depth we define a two-cluster numerical semigroup with multiplicity $m$, conductor $c$ and $\rho=0$.
+Its primitive elements below the conductor are $m$, the $G_i$ and the $H_j$, its profile is $(a+1,b,0,\dots,0)$ and $n=a+b+1$.
+We express $|L|$ and $d_q$ as explicit binomial sums and record $W_0$ and $W$.
+We prove an explicit lower bound for $W_0$ at a fixed support-$\{1,2\}$ profile.
+We deduce that the values of $W_0$ at a fixed profile attain a minimum.
+We prove that the bound $B_q(n)$ has the correct leading term on support-$\{1,2\}$ profiles, with an explicit expansion of $W_0$.
+We deduce that the ratio $W_0/B_q(n)$ tends to one as $n$ grows with $q$ fixed.
+We show that the two-cluster family gives $W_0=-36$ at depth twenty-eight, below the value $-3$ of the family $S_T$.
+At depth seven the family improves on the family $S_{b,m}$ for every $8\le n\le25$.
 \end{abstract}
 
 \section{Introduction}
@@ -91,11 +100,11 @@ Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\r
 \[
 W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
 \]
-By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. The earlier papers of the series prove concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove general-profile bounds \cite{WilfGeneralProfiles,WilfCorrectedGeneralProfiles} and near-miss truncation identities \cite{WilfNearMissTruncation}. They also prove sparse ranges \cite{WilfTopheavySparse,WilfStrictBandSparse,WilfSparseQ40} and top-heavy exclusion at depths five and six \cite{WilfTopheavyBoundary}.
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. The earlier papers of the series prove concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove general-profile bounds \cite{WilfGeneralProfiles,WilfCorrectedGeneralProfiles} and near-miss truncation identities \cite{WilfNearMissTruncation}. They also prove sparse ranges \cite{WilfTopheavySparse,WilfStrictBandSparse,WilfSparseQ40}, top-heavy exclusion at depths five and six \cite{WilfTopheavyBoundary} and the corrected general-profile bound at depths ten, eleven and twelve \cite{WilfDepth10Threshold}.
 
-We call the list of primitive counts $p_j$ and Ap\'ery counts $\alpha_j$ a \emph{signature} at depth $q$. We recall that the earlier papers reduce many questions to the existence of a numerical semigroup with a given signature. We settle when a level function realises a signature and study the level sets $L_r$ by additive combinatorics.
+We call the list of primitive counts $p_j$ and Ap\'ery counts $\alpha_j$ a \emph{signature} at depth $q$. We recall that the earlier papers reduce many questions to the existence of a numerical semigroup with a given signature. We settle when a function on the Ap\'ery residues realises a signature and study the sets $L_r$ by additive combinatorics. We also construct a two-cluster family of semigroups with exact length and top-layer counts. The family shows that the bound $\Bq_q(n)$ has the correct leading term on support-$\{1,2\}$ profiles and that the earlier families are not optimal.
 
-Section \ref{sec:carry} proves the carry-form criterion and the decomposition criterion. Section \ref{sec:kneser} proves the level sumset inclusion, the Kneser divisor criterion and its corollaries. Section \ref{sec:identities} records the level identities. Section \ref{sec:typeii} proves that the formal type-II signature at depth five is not realisable. Section \ref{sec:topfill} proves the top-fill construction and realises the three residual depth-nine cells. Section \ref{sec:screens} screens the open lists and corrects the depth-four count, and Section \ref{sec:checks} lists the exact checks.
+Section \ref{sec:carry} proves the carry-form criterion and the decomposition criterion. Section \ref{sec:kneser} proves the sumset inclusion for the sets $L_r$, the Kneser divisor criterion and its corollaries. Section \ref{sec:identities} records the identities for $|L|$, the genus and the profile. Section \ref{sec:typeii} proves that the formal type-II signature at depth five is not realisable. Section \ref{sec:topfill} proves the top-fill construction and realises the three residual depth-nine cells. Section \ref{sec:screens} screens the open lists and corrects the depth-four count. Section \ref{sec:sumset} proves the extremal sumset formula. Section \ref{sec:support12} shows that the support-$\{1,2\}$ conjecture is false. Section \ref{sec:twocluster} proves the two-cluster formulas and the sharp support-$\{1,2\}$ results. Section \ref{sec:checks} lists the exact checks.
 
 \section{The carry-form realisability criterion}
 \label{sec:carry}
@@ -582,7 +591,7 @@ The condition of Proposition \ref{prop:q4criterion} is needed in addition to the
 \section{The support-$\{1,2\}$ conjecture is false}
 \label{sec:support12}
 
-We prove that the proposed inequality $W_0(S)\ge0$ for support-$\{1,2\}$ profiles with $p_2\ge1$ is false. We first record three lemmas on truncation and on three-generator semigroups.
+The support-$\{1,2\}$ profiles are the case $P\cap L\subseteq I_1\cup I_2$ of the Ap\'ery level sets studied in this paper. We prove that the proposed inequality $W_0(S)\ge0$ for support-$\{1,2\}$ profiles with $p_2\ge1$ is false. We first record three lemmas on truncation and on three-generator semigroups.
 
 \begin{lemma}
 \label{lem:truncreal}
@@ -636,7 +645,7 @@ Then $S_T$ has multiplicity $m$, conductor $c$, depth $q$, profile $(2,1,0,\dots
 \begin{proof}
 Put $U=(T+1)(T+2)/2$. We first collect the facts about $T$ and $c$. Direct calculation gives $c+m-1=(2T-1)m-6T-2=T v=T(y+2)$.
 
-By Lemma \ref{lem:familyinject}, the $U$ pairs $(t,b)$ with $0\le b\le t\le T$ give distinct residues modulo $m$. Each $ty+2b$ is at most $T(y+2)=c+m-1$. Hence the least element of $T$ in each of these residues lies in $[0,c+m)$. Also $c-1=Tv\bmod m$ is represented only by the pair $(t,b)=(T,T)$, giving values at least $T v>c-1$. So $c-1\notin T$.
+By Lemma \ref{lem:normalform}, every element of the generated semigroup has the form $ty+2b+km$ with $0\le b\le t$ and $k\ge0$. By Lemma \ref{lem:familyinject}, the $U$ pairs $(t,b)$ with $0\le b\le t\le T$ give distinct residues modulo $m$. Each $ty+2b$ is at most $T(y+2)=c+m-1$. Hence the least element of $T$ in each of these residues lies in $[0,c+m)$. Also $c-1=Tv\bmod m$ is represented only by the pair $(t,b)=(T,T)$, giving values at least $T v>c-1$. So $c-1\notin T$.
 
 For $0\le t\le T-1$ and $0\le b\le t$, put $A_t(b)=(6T+1)(t-1)+2(t-b)$. One has $0\le A_t(b)\le6T^2-9T-4<m$, and $A_t(b)=0$ only for $(t,b)=(1,1)$. Therefore
 \[
@@ -695,7 +704,185 @@ The upper bound is given by an integer primal solution. It reaches the type capa
 \end{proof}
 
 At $q=11$ the minimum over profiles with $7\le n\le10$ is $n(10-n)$, attained uniquely at $(4,n-3,0^8)$; at $q=12$ the minima at $n=7,8$ are $21,16$, attained at $(4,3)$ and $(4,4)$. % claim-ok: exact primal and dual certificates of Theorem \ref{thm:lpformula}
-The bound is compatible with $W_0(S)\ge B_q(n)$, while $W_0$ can be negative. % claim-ok: exact certificate check of Theorem \ref{thm:lpformula}
+The bound is compatible with $W_0(S)\ge\Bq_q(n)$, while $W_0$ can be negative. % claim-ok: exact certificate check of Theorem \ref{thm:lpformula}
+
+\section{The two-cluster family and the sharp support-$\{1,2\}$ constant}
+\label{sec:twocluster}
+
+We construct semigroups whose primitive elements below the conductor lie in two levels. We control their offset sums with a strong distinctness property. The family gives exact formulas for the length and the top-level count.
+
+\begin{lemma}
+\label{lem:strongoffset}
+Let $K\ge1$ and $h\ge1$ be the parameters of the two-cluster construction. Put $C=1+K(K+1)^h$ and $\omega_i=C+(K+1)^i$ for $1\le i\le h$. The offsets $\omega_1,\dots,\omega_h$ are $K$-distinct: every multiset of size at most $K$ from them has a sum that determines the multiset.
+\end{lemma}
+
+\begin{proof}
+A multiset with multiplicities $c_1,\dots,c_h$ has size $j=\sum_i c_i\le K$ and sum
+\[
+jC+\sum_{i=1}^h c_i(K+1)^i=j+\sum_{i=1}^{h-1}c_i(K+1)^i+jK(K+1)^h.
+\]
+The last term is a multiple of $(K+1)^h$. Reducing modulo $(K+1)^h$ gives a base-$(K+1)$ expansion. Its digits are $j,c_1,\dots,c_{h-1}$, because $0\le j,c_i\le K$. Hence the residue determines $j$ and $c_1,\dots,c_{h-1}$, and then $c_h=j-\sum_{i<h}c_i$. Thus the sum determines the multiset.
+\end{proof}
+
+We now fix the data of the two-cluster construction. Let $q\ge4$, $\mathrm{den}\ge2$ and $0\le p,r\le\mathrm{den}-1$. Let $a,b\ge0$ with $a+b\ge1$. Put $\ell_1=\mathrm{den}+p$, $\ell_2=2\mathrm{den}+r$ and
+\[
+K=\max\{r'+s':\ r',s'\ge0,\ \ell_1r'+\ell_2s'\le\mathrm{den}(q+1)-1\}.
+\]
+Choose offsets $\omega_1<\dots<\omega_{a+b}$ with the property of Lemma \ref{lem:strongoffset}. We call the numbers $\omega_t$ the offsets. Choose $M\ge\mathrm{den}\,K\,\omega_{a+b}+1$, put $m=\mathrm{den}\,M$ and $c=qm$, and define
+\[
+S=\langle m,\ G_1,\dots,G_a,\ H_1,\dots,H_b\rangle\cup[c,\infty),
+\]
+where $G_i=\ell_1M+\omega_i$ for $1\le i\le a$ and $H_j=\ell_2M+\omega_{a+j}$ for $1\le j\le b$. We call $S$ a two-cluster semigroup with data $(q,\mathrm{den},p,r,a,b)$.
+
+\begin{proposition}
+\label{prop:twocluster}
+The two-cluster semigroup $S$ is a numerical semigroup with multiplicity $m$, conductor $c$, depth $q$ and $\rho=0$. Its primitive elements below $c$ are $m$, the $G_i$ and the $H_j$, its profile is $(a+1,b,0,\dots,0)$ and $n=a+b+1$.
+\end{proposition}
+
+\begin{proof}
+Every sum of generators has the form $x=(\mathrm{den}\,k+\ell_1r'+\ell_2s')M+\sigma$. Here $k,r',s'\ge0$ and $\sigma$ is a multiset sum of $r'+s'$ offsets. If $x<c+m$, then the coefficient is at most $\mathrm{den}(q+1)-1$. Hence $r'+s'\le K$ by the definition of $K$. Lemma \ref{lem:strongoffset} and the bound on $M$ give $0\le\sigma<M/\mathrm{den}$. Write the coefficient as $\mathrm{den}\,j+u$ with $0\le u\le\mathrm{den}-1$. Then
+\[
+\level(x)=\Bigl\lfloor\frac{(\mathrm{den}\,j+u)+\sigma/M}{\mathrm{den}}\Bigr\rfloor=j,
+\]
+because $u+\sigma/M<\mathrm{den}$. In particular the level of a generator is $\lfloor\ell_1/\mathrm{den}\rfloor=1$ for $G_i$, $\lfloor\ell_2/\mathrm{den}\rfloor=2$ for $H_j$, and $1$ for $m$.
+
+The element $c-1=(\mathrm{den}\,q-1)M+(M-1)$ is not a sum of generators, because $\sigma<M/\mathrm{den}<M-1$. Every integer at least $c$ lies in $S$. Hence $c$ is the conductor, the depth is $q$, and $\rho=qm-c=0$.
+
+Every generator is primitive. The coefficients of $m$ and of the $G_i$ are at most $2\mathrm{den}-1$, while a sum of two positive generators has coefficient at least $2\mathrm{den}$. For $H_j$, a sum of two generators with the same coefficient uses two generators $G_i,G_{i'}$, or $m$ and $G_i$ with $p=r$, or $m+m$ when $r=0$. The offset sums are at least $2C$, equal to some $\omega_i\ne\omega_{a+j}$, or equal to $0$. None equals $\omega_{a+j}$. Thus no generator is a sum of two positive elements of $S$. Every other element of $S$ below $c$ is a sum of at least two generators, so it is not primitive. The profile is therefore $(a+1,b,0,\dots,0)$ and $n=a+b+1$.
+\end{proof}
+
+We next record the invariants of the family.
+
+\begin{proposition}
+\label{prop:twoclusterinv}
+For the two-cluster semigroup $S$, put $N(k,r',s')=\binom{a+r'-1}{r'}\binom{b+s'-1}{s'}$, with $\binom{-1}{0}=1$ and $\binom{a+r'-1}{r'}=0$ if $a=0<r'$. Then
+\[
+|L|=\sum_{\substack{k,r',s'\ge0\\
+\mathrm{den}\,k+\ell_1r'+\ell_2s'\le\mathrm{den}\,q-1}}N(k,r',s'),
+\]
+\[
+d_q=\sum_{\substack{k,r',s'\ge0\\
+\mathrm{den}\,q\le\mathrm{den}\,k+\ell_1r'+\ell_2s'\le\mathrm{den}(q+1)-1\\
+k+r'+s'\ge2}}N(k,r',s').
+\]
+Also $W_0=(a+b+1)|L|-q\,d_q$ and $W=W_0+(m-d_q)(|L|-q)$. If $|L|>q$, then $W>0$ for all sufficiently large $M$.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition \ref{prop:twocluster} shows that every sum of generators below $c+m$ has coefficient at most $\mathrm{den}(q+1)-1$ and offset sum below $M/\mathrm{den}$. Suppose that two triples with multisets give the same value. Then $(\mathrm{coeff}-\mathrm{coeff}')M=\sigma'-\sigma$. Since $|\sigma'-\sigma|<M$, we get equal coefficients and equal offsets. Lemma \ref{lem:strongoffset} gives equal multisets, and then equal triples. Hence distinct triples with distinct multisets give distinct elements.
+
+An element of $S\cap[0,c)$ is a sum of generators with coefficient at most $\mathrm{den}\,q-1$. For fixed $(k,r',s')$ there are $\binom{a+r'-1}{r'}$ multisets of $r'$ offsets from the $a$ level-one offsets and $\binom{b+s'-1}{s'}$ from the $b$ level-two offsets. This gives the formula for $|L|$.
+
+An element of $D\cap I_q$ is a sum of at least two generators. Indeed, write $x=y+z$ with $y,z\in S^*$. If $y\ge c$, then $x\ge c+m$. So $y,z<c$, and both are sums of generators. Conversely, such a sum lies in $D$. Counting the triples in $I_q=[c,c+m)$ with $k+r'+s'\ge2$ gives the formula for $d_q$.
+
+The formulas for $W_0$ and $W$ follow from Proposition \ref{prop:45} and $W=W_0+p_q(|L|-q)$. Finally, $|L|$ and $d_q$ do not depend on $M$. Hence $p_q=m-d_q=\mathrm{den}\,M-d_q$ tends to infinity with $M$, and $W>0$ for large $M$ when $|L|>q$.
+\end{proof}
+
+We next bound the values at a fixed profile.
+
+\begin{proposition}
+\label{prop:support12finiteness}
+Let $q\ge4$ and let $S$ be a support-$\{1,2\}$ numerical semigroup with profile $(p_1,p_2,0,\dots,0)$. Put $a=p_1-1$, $b=p_2$ and $n=a+b+1$. Then
+\[
+W_0(S)\ \ge\ n\bigl((q-1)a+(q-2)b\bigr)-q\Bigl(\binom{n+q-1}{q}-n\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\eta_j=\alpha_j-p_j$ for $2\le j\le q-1$ and $\eta_q=\alpha_q$. By Lemma \ref{thm:profilecarry} we have $\alpha_1=p_1-1=a$ and $p_j=0$ for $j\ge3$. By Proposition \ref{prop:45},
+\[
+|L|=q+(q-1)a+(q-2)b+\sum_{j=2}^{q-1}(q-j)\eta_j,\qquad d_q=n+\sum_{j=2}^q\eta_j.
+\]
+Hence
+\[
+W_0(S)=n\bigl((q-1)a+(q-2)b\bigr)+\sum_{j=2}^{q-1}\bigl(n(q-j)-q\bigr)\eta_j-q\eta_q+\rho.
+\]
+Each coefficient of $\eta_j$ is at least $-q$, and $\rho\ge0$. Thus $W_0\ge n((q-1)a+(q-2)b)-q\sum_{j=2}^q\eta_j$.
+
+Every element counted by $\eta_j$ is an exact sum of $r\ge2$ elements of $B=P\cap L\setminus\{m\}$. The set $B$ has $n-1$ elements. Such a sum is at least $rm$, and it is Ap\'ery, so it is below $c+m<(q+1)m$. Hence $r\le q$. Thus $\sum_{j=2}^q\eta_j$ is at most the number of multisets of size $r$ from $B$ with $2\le r\le q$. That number is
+\[
+\sum_{r=2}^q\binom{n+r-2}{r}=\binom{n+q-1}{q}-n
+\]
+by the hockey-stick identity. This proves the bound.
+\end{proof}
+
+The next corollary follows from Propositions \ref{prop:support12finiteness} and \ref{prop:twocluster}.
+
+\begin{corollary}
+\label{cor:support12minimum}
+For every $q\ge4$ and every support-$\{1,2\}$ profile, the values $W_0(S)$ are bounded below and attain a minimum.
+\end{corollary}
+
+\begin{proof}
+The lower bound is Proposition \ref{prop:support12finiteness}. For $n=1$ the profile is concentrated and $\rho=0$ gives $W_0=0$. For $n\ge2$ or $p_2\ge1$, Proposition \ref{prop:twocluster} with $\mathrm{den}=2$ and $p=r=0$ gives a semigroup with the profile. Hence the set is not empty, and a set of integers that is not empty and bounded below has a minimum.
+\end{proof}
+
+We next evaluate the family along a diagonal of profiles.
+
+\begin{theorem}
+\label{thm:support12asymptotic}
+For every $q\ge4$ and $n\ge2$, put $\mathrm{den}=\lceil q/2\rceil$, $p=1$, $r=0$, $a=n-2$ and $b=1$. Then the two-cluster semigroup $S$ has profile $(n-1,1,0,\dots,0)$, $\rho=0$ and
+\[
+W_0(S)=n\binom{n+q-5}{q-2}-q\binom{n+q-4}{q-1}+O_q(n^{q-2}).
+\]
+\end{theorem}
+
+\begin{proof}
+Here $\ell_1=\mathrm{den}+1$ and $\ell_2=2\mathrm{den}$. Put $c_L(r',s')=\max(0,\lfloor(\mathrm{den}\,q-1-\ell_1r'-\ell_2s')/\mathrm{den}\rfloor+1)$. Put
+\[
+c_D(r',s')=\#\Bigl\{k\ge0:\ \mathrm{den}\,q\le\mathrm{den}\,k+\ell_1r'+\ell_2s'
+\le\mathrm{den}(q+1)-1\Bigr\}.
+\]
+Summing the formulas of Proposition \ref{prop:twoclusterinv} over $k$ gives
+\[
+|L|=\sum_{r',s'\ge0}\binom{a+r'-1}{r'}c_L(r',s'),\qquad
+d_q=\sum_{r',s'\ge0}\binom{a+r'-1}{r'}c_D(r',s').
+\]
+For $s'=0$, the largest $r'$ with $c_L(r',0)>0$ is $q-2$, and $c_L(q-2,0)=1$. For $s'\ge1$ one has $\ell_1r'\le\mathrm{den}(q+1)-1-\ell_2\le\mathrm{den}(q-1)-1$, so $r'\le q-3$. The largest $r'$ with $c_D(r',0)>0$ is $q-1$, and $c_D(q-1,0)=1$ because a half-open interval of $\mathrm{den}$ integers contains one multiple of $\mathrm{den}$. For $s'\ge1$ one has $r'\le q-2$.
+
+Hence every term of $|L|$ except $(q-2,0)$ has $r'\le q-3$, and every term of $d_q$ except $(q-1,0)$ has $r'\le q-2$. Since $a=n-2$, we have $\binom{a+r'-1}{r'}=O_q(n^{q-3})$ for $r'\le q-3$ and $=O_q(n^{q-2})$ for $r'=q-2$. The sums over $s'$ and $k$ are bounded by a constant that depends only on $q$. Thus
+\[
+|L|=\binom{n+q-5}{q-2}+O_q(n^{q-3}),\qquad d_q=\binom{n+q-4}{q-1}+O_q(n^{q-2}).
+\]
+Substitution in $W_0=n|L|-q\,d_q$ gives the stated expansion.
+\end{proof}
+
+The expansion gives the following ratio.
+
+\begin{corollary}
+\label{cor:support12ratio}
+For every fixed $q\ge4$, the two-cluster semigroups of Theorem \ref{thm:support12asymptotic} satisfy $W_0(S)/\Bq_q(n)\to1$ as $n\to\infty$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Lemma 2.10]{WilfCorrectedGeneralProfiles}, $\Bq_q(n)=\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$ for $n\ge q$. Also $\binom{n+q-2}{q-1}=n^{q-1}/(q-1)!(1+O(1/n))$. The expansion of Theorem \ref{thm:support12asymptotic} has the same leading term $-n^{q-1}/(q-1)!$, because
+\[
+n\binom{n+q-5}{q-2}-q\binom{n+q-4}{q-1}=-\frac{n^{q-1}}{(q-1)!}+O_q(n^{q-2}).
+\]
+Hence the ratio tends to one.
+\end{proof}
+
+We next compare the two-cluster family with the families $S_T$ and $S_{b,m}$ of Section \ref{sec:support12}.
+
+\begin{proposition}
+\label{prop:stnotoptimal}
+Let $T=15$. The semigroup $S_T$ of Theorem \ref{thm:support12family} has $q=28$, $n=3$ and $W_0(S_T)=-3$. The two-cluster semigroup with data $(28,9,0,8,0,2)$ has profile $(1,2,0,\dots,0)$, $|L|=604$, $d_{28}=66$ and $W_0=-36$.
+\end{proposition}
+
+\begin{proof}
+The value $W_0(S_T)=-(T^2-15T+6)/2=-3$ is Theorem \ref{thm:support12family}. For the two-cluster data, $a=0$ forces $r'=0$ in the sums of Proposition \ref{prop:twoclusterinv}. Summing $c_L(0,s')$ with multiplicities $s'+1$ gives $|L|=604$. The same computation for $c_D(0,s')$ gives $d_{28}=66$. Thus $W_0=3\cdot604-28\cdot66=-36$.
+\end{proof}
+
+We next compare the family with $S_{b,m}$.
+
+\begin{proposition}
+\label{prop:sbmnotoptimal}
+Let $q=7$. Over the two-cluster semigroups with profile $(1,b,0,\dots,0)$, $b=n-1\ge1$, and denominator $\mathrm{den}\le16$, the minimum of $W_0$ equals $-\binom n3$ for $2\le n\le7$ and is strictly smaller for $8\le n\le25$. At $n=8$ the data $(7,4,6,6,1)$ give $W_0=-135$.
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:twoclusterinv}, each value is an exact finite sum over the parameters. Evaluation over all $\mathrm{den}\le16$, all $0\le p,r<\mathrm{den}$, and all splits $a+b=n-1$ with $b\ge1$ gives the stated minima. For $2\le n\le7$ the minimum $-\binom n3$ is attained by the family $S_{b,m}$ of Theorem \ref{thm:support12q7}. For $n=8$ the data $(7,4,6,6,1)$ give $W_0=-135<-\binom83=-56$. For $n=12$ the data $(4,1,2,10,1)$ give $W_0=-3040<-220$. For $n=25$ the data $(4,1,2,23,1)$ give $W_0=-341872<-2300$.
+\end{proof}
 
 \section{Checks and comments}
 \label{sec:checks}
@@ -704,11 +891,15 @@ We list the exact checks behind the finite assertions. All of them use exact int
 
 We check Theorem \ref{thm:carrykunz} and Theorem \ref{thm:carry} on $300$ random numerical semigroups. We verify the carry-form inequalities, the carry formula, the decomposition criterion and the primitive criterion. We also verify the counterexample of Proposition \ref{prop:naivecd}. % claim-ok: exact checks of the paper's own certificates
 
-For Theorem \ref{thm:kneser} we save each failing row of Table \ref{tab:kneser} with the multiset $\lambda$ and the allowed divisors $d\mid m$ together with their right-hand sides. We re-check that every allowed divisor fails. We find no violation of the sharpened capacity of Proposition \ref{prop:sharpcapacity} on $43\,874$ pairs from the enumerated semigroups or on $1\,845$ small-box pairs. We remove $72$ of the $178$ rows at $q=4$, $n=7$ by the $\alpha_2=0$ closure obstruction. At $q=5$, $|L|=21$ we remove one of $267$ rows before the capacity cut and none after. At $q=6$, $|L|=27$ we remove $257$ of $1\,573$ rows before the cut and $226$ rows ($26$ signatures) after it. % claim-ok: exact checks of the paper's own certificates
+For Theorem \ref{thm:kneser} we save each failing row of Table \ref{tab:kneser} with the multiset $\lambda$ and the allowed divisors $d\mid m$ together with their right-hand sides. We re-check that every allowed divisor fails. We find no violation of the sharpened capacity of Proposition \ref{prop:sharpcapacity} on $43\,874$ pairs from the enumerated semigroups or on $1\,845$ small-box pairs. We check Proposition \ref{prop:correction} against the exact depth-four enumeration. We remove $72$ of the $178$ rows at $q=4$, $n=7$ by the $\alpha_2=0$ closure obstruction. At $q=5$, $|L|=21$ we remove one of $267$ rows before the capacity cut and none after. At $q=6$, $|L|=27$ we remove $257$ of $1\,573$ rows before the cut and $226$ rows ($26$ signatures) after it. % claim-ok: exact checks of the paper's own certificates
 
-We check the three witnesses of Corollary \ref{cor:51cells} for their minimal generators, conductor, profile, level counts, $W_0$ and $W$. We check the top-fill theorem on $100$ random configurations. We check the offset bound of Proposition \ref{prop:typeiioffset} by an exhaustive enumeration of $163\,185$ quadruples. We check the closure bound of Proposition \ref{prop:typeiclosure} by an exhaustive enumeration of $163\,185$ subsets. % claim-ok: exact checks of the paper's own certificates
+We check the three witnesses of Corollary \ref{cor:51cells} for their minimal generators, conductor, profile, level counts, $W_0$ and $W$. We check Theorem \ref{thm:topfill} on $100$ random configurations. We check the offset bound of Proposition \ref{prop:typeiioffset} by an exhaustive enumeration of $163\,185$ quadruples. We check the closure bound of Proposition \ref{prop:typeiclosure} by an exhaustive enumeration of $163\,185$ subsets. % claim-ok: exact checks of the paper's own certificates
 
-We leave open the conjecture $W_0\ge0$ for support $\{1,2\}$ with $p_2\ge1$, and the realisability of the surviving rows at $q=4$, $q=5$ and $q=6$. We also leave open a sharpening of the Kneser criterion by stabilizer branching, the completion inequality and the conjecture of Wilf itself. The located sources contain no Kneser or Freiman level-set results, so novelty beyond the local record is not claimed.
+The two-cluster formulas were checked against the direct invariants of explicit witnesses. The structural facts and the bound of Proposition \ref{prop:support12finiteness} were checked for $q<30$ and $n<25$. The expansion of Theorem \ref{thm:support12asymptotic} was checked for $q=4,\dots,16$ and $q\le n\le300$. Exact rational ratios at $n=1000$ for $q=4,\dots,12$ all exceed $9/10$. For $q=12$ the ratio is $539490362698145879047369/551322954181405840932625>9/10$. Explicit generator-level witnesses for $(q,n)=(4,4),(5,3),(5,4),(6,3)$ were checked by exact shortest paths. % claim-ok: exact checks of the paper's own certificates
+
+The primal and dual certificates of Theorem \ref{thm:lpformula} were checked for all $102$ support profiles. The scan behind Proposition \ref{prop:sbmnotoptimal} covers $\mathrm{den}\le16$ and $2\le n\le25$ at $q=7$. For $n=8$ the minimum is $-135$ at $(7,4,6,6,1)$. The scan also gives $-3040$ at $n=12$ and $-341872$ at $n=25$. For Proposition \ref{prop:stnotoptimal} the exact arithmetic gives $|L|=604$, $d_{28}=66$ and $W_0=-36$. The same family at $(q,n)=(30,3)$ gives $-33$, against $-11$ for $S_T$. At $(q,n)=(40,3)$ it gives $-78$, against $-66$ for $S_T$. % claim-ok: exact checks of the paper's own certificates
+
+We leave open the exact minimum of $W_0$ at a fixed support-$\{1,2\}$ profile. We also leave open the bound $W_0(S)\ge\Bq_q(n)$ for all profiles at depths $q\ge13$, and the attainment of $\Bq_q(n)$ there. The realisability of the surviving rows at $q=4$, $q=5$ and $q=6$ remains open. % claim-ok: open problem recorded in Section \ref{sec:screens} We also leave open a sharpening of the Kneser criterion by stabilizer branching, the completion inequality and the conjecture of Wilf itself. The located sources contain no Kneser or Freiman level-set results, so novelty beyond the local record is not claimed.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -753,6 +944,10 @@ Adrabi, A., Bennis, D., Fahid, B.: Sparse ranges in Wilf's conjecture up to dept
 \bibitem[Adrabi, Bennis and Fahid(2026j)]{WilfTopheavyBoundary}
 % ours: earlier paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026k)]{WilfDepth10Threshold}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The corrected general-profile bound at depth ten and the strong-failure threshold. Preprint (2026).
 
 \bibitem[Eliahou(2018)]{Eliahou2018}
 Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.

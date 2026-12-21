@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-21) - strict profile-corrected bounds and extended sparse ranges; sparse range to |L| <= 2q+12
+% Version: v4 (2026-12-21) - exact band minimum for concentrated profiles and equality classification; sparse range to |L| <= 2q+12
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{3}
+\newcommand{\paperversion}{4}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -62,7 +62,16 @@ For a profile $p=(p_1,\dots,p_{q-1})$ put $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $\B
 The band bound says $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)$.
 We prove the strict form $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ for every $q\ge7$ and $2\le n\le q-1$.
 The constant $+1$ is sharp at $(q,n)=(7,2)$.
+For a concentrated profile we prove the sharper bound $W_0(S)-\rho(S)\ge L_q(n)$, where $L_q(n)$ is the minimum over $1\le k\le q$ of an explicit closed-form expression in $n$ and $q$.
 We deduce that the profile-corrected inequality is never attained, and that an equality $W_0(S)=\Bq_q(n)$ forces $L_p(S)\ge1$.
+We prove that $L_q(n)\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$, and that equality holds only at $(q,n)=(7,2)$.
+We prove the Boolean defect identity $F_q(n;\lambda)=\int_0^1F_q(n;\lambda^\theta)\,d\theta$ for every $q\ge4$ and $n\ge2$.
+For a concentrated semigroup of depth $q\ge5$ with $n\ge2$, we prove that $W_0(S)-\rho(S)=\Bq_q(n)$ forces $\lambda_{r,w}=1$ for $2\le r\le q-1$ and $2\le w\le W_r$.
+We prove $W_0(S)\ge\Bq_q(n)+1$ for every concentrated semigroup of depth $q\ge5$ with $n\ge2$, and in particular when $\rho(S)=0$.
+At depth twelve we prove the truncation-defect bound $R_{12}\ge-\mathrm{Slack}_{12}(n)$ for $7\le n\le10$.
+We prove the top-layer margin bound that reduces the strict form at depths eleven and twelve to the residual profiles.
+We prove $W_0(S)\ge\Bq_q(n)+1$ for every semigroup of depth eleven or twelve with $7\le n\le11$.
+For the profile $(4,6,0^{q-3})$ we prove $W_0(S)\ge\Bq_q(10)+1$ for $11\le q\le24$.
 For a fixed profile $p$ we prove the profile bound $W_0(S)-\rho(S)\ge I_{\mathrm{full}}(p)-nL_p(S)$, and $I_{\mathrm{full}}(p)\ge\Bq_q(n)$.
 We prove that every numerical semigroup with $q\ge12$ and $|L|\le2q+12$ satisfies $W(S)\ge0$.
 Thus every counterexample satisfies $q\le11$ and $|L|\ge3q$, or $q\ge12$ and $|L|\ge2q+13$.
@@ -87,7 +96,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 The earlier papers of the series prove the depth-four and depth-five concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the near-miss truncation identities \cite{WilfNearMissTruncation}, the top-heavy criterion and the sparse range $4\le q\le25$, $|L|\le3q-1$ \cite{WilfTopheavySparse}, and the band bound $W_0-\rho+nL_p\ge\Bq_q(n)$ \cite{WilfCorrectedGeneralProfiles}.
 
-We strengthen the band bound and extend the sparse range in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:strict} proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ and its consequences. Section \ref{sec:fullmac} proves a profile-dependent bound that keeps all rows of the band table. Section \ref{sec:sparse2} proves $W(S)\ge0$ for $q\ge12$ and $|L|\le2q+12$. Section \ref{sec:restriction} restricts minimal-depth counterexamples outside the sparse ranges and corrects the earlier case $p_q=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
+We strengthen the band bound and extend the sparse range in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:strict} proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ and its consequences. Section \ref{sec:bandmin} determines the exact band minimum for concentrated profiles and classifies its equality case. Section \ref{sec:strictresidual} proves strict non-attainment at depths eleven and twelve and for the profile $(4,6,0^{q-3})$. Section \ref{sec:fullmac} proves a profile-dependent bound that keeps all rows of the band table. Section \ref{sec:sparse2} proves $W(S)\ge0$ for $q\ge12$ and $|L|\le2q+12$. Section \ref{sec:restriction} restricts minimal-depth counterexamples outside the sparse ranges and corrects the earlier case $p_q=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -121,12 +130,19 @@ Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $
 
 Thus $W_0(S)$ is a lower bound for $W(S)$ when $|L|\ge q$, and $|L|\ge q$ by Proposition \ref{prop:45}.
 
+We recall the bound of Eliahou for large embedding dimension.
+
+\begin{theorem}[{\cite[Theorem 1]{Eliahou2020}}]
+\label{thm:eliahou}
+Let $S$ be a numerical semigroup with multiplicity $m$ and embedding dimension $e=|P|$. If $e\ge m/3$, then $W(S)\ge0$.
+\end{theorem}
+
 We also recall the stronger bound at small depth.
 
-\begin{proposition}[{\cite[Theorem 1.3]{EliahouFromentin2019}}]
+\begin{theorem}[{\cite[Theorem 1.3]{EliahouFromentin2019}}]
 \label{prop:depth3}
 Let $S$ be a numerical semigroup of depth $q\le3$. Then $W_0(S)\ge0$.
-\end{proposition}
+\end{theorem}
 
 We next recall the band numbers. For $r\ge2$ and $1\le j\le q$, let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$, where $A=P\cap L$. For $j=q$ we take $X_q\setminus P$ in place of $X_j$. Put
 \[
@@ -495,6 +511,199 @@ We record the cases where the bound is attained outside the range.
 When $n\ge q$ one has $\Bq_q(n)=\Phi_q(n)$ by Lemma \ref{lem:criterion}, and the shifted concentrated family reaches $W_0-\rho=\Phi_q(n)$. At $q=6$ and $n=3$ the non-concentrated profile $(1,2,0,0,0)$ of $S=\langle31,36,37\rangle\cup[160,\infty)$ reaches $W_0-\rho+nL_p=-12=\Bq_6(3)$. Thus $q\ge7$ is a genuine threshold for the strict gap.
 \end{remark}
 
+\section{The exact band minimum for concentrated profiles}
+\label{sec:bandmin}
+
+Let $S$ be a concentrated numerical semigroup of depth $q\ge4$. Then $p_2=\dots=p_{q-1}=0$, so $n=|P\cap L|=p_1$ and $A=P\cap L=\{m\}\cup B$ with $B=X_1\setminus\{m\}$ of size $n-1$. We keep the notation of Section \ref{sec:notation}. Put
+\[
+H_m:=\binom{n+m-1}{m}\qquad(m\ge0).
+\]
+We first restrict the possible levels of the band numbers.
+
+\begin{lemma}
+\label{lem:window}
+Assume that $S$ is concentrated of depth $q\ge4$. Let $2\le r\le q$. Then $\beta_{j,r}=0$ unless $r\le j\le2r-1$. Put $T_r:=\sum_{j=r}^{q}\beta_{j,r}$. Then $h_r^{(w)}=T_r$ for every $r\le w\le q+1-r$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in X_j$ be counted by $\beta_{j,r}$. Then $x$ is a sum of $r$ elements of $A$. No summand equals $m$, because $x-m\in S$ would contradict $x\in\Ap(S,m)$. Hence $x=b_1+\dots+b_r$ with $b_i\in B$. Since $m$ is the least positive element of $S$, we have $m+1\le b_i\le2m-\rho-1$. Thus
+\[
+r(m+1)\le x\le r(2m-\rho-1).
+\]
+By definition $j=\lfloor(x+\rho)/m\rfloor$. The lower bound gives $x+\rho\ge rm$, so $j\ge r$. The upper bound gives $x+\rho\le2rm-(r-1)\rho-r<2rm$, so $j\le2r-1$.
+
+Now let $w\ge r$ with $w\le q+1-r$. Then $r+w-1\ge2r-1$. Every index $j$ with $\beta_{j,r}\ne0$ satisfies $j\le2r-1$ and $j\le q$. Hence $j\le\min(q,r+w-1)$. Therefore
+\[
+h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}=\sum_{j=r}^{q}\beta_{j,r}=T_r.
+\]
+\end{proof}
+
+We rewrite the expansion of Lemma \ref{lem:bandexp} for a concentrated profile.
+
+\begin{lemma}
+\label{lem:concexp}
+Let $S$ be concentrated of depth $q\ge4$. Put $W_r=q+1-r$. Then
+\[
+\begin{aligned}
+W_0(S)-\rho(S)&=n(n-1)(q-1)\\
+&\quad+\sum_{r=2}^{q}B_r\Bigl(-q\,\lambda_{r,W_r}+n\sum_{w=1}^{W_r-1}\lambda_{r,w}\Bigr).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+A concentrated profile has $L_p=0$. Lemma \ref{lem:bandexp} gives
+\[
+\begin{aligned}
+W_0(S)-\rho(S)&=n(n-1)(q-1)\\
+&\quad+\sum_{r=2}^{q}\Bigl(-q\,h_r^{(W_r)}+n\sum_{w=1}^{q-r}h_r^{(w)}\Bigr).
+\end{aligned}
+\]
+By definition $h_r^{(W_r)}=\sum_{j=r}^{\min(q,r+W_r-1)}\beta_{j,r}=T_r$, because $r+W_r-1=q$. Also $q-r=W_r-1$ and $h_r^{(w)}=B_r\lambda_{r,w}$.
+\end{proof}
+
+We define the closed-form minimum.
+
+\begin{theorem}
+\label{thm:bandmin}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ with $n=|P\cap L|$. Then
+\[
+W_0(S)-\rho(S)\ \ge\ L_q(n):=\min_{1\le k\le q}F_k(q,n),
+\]
+where
+\[
+F_k(q,n)=\begin{cases}
+H_k\bigl(n(q+1-2k)+2k-q\bigr)-n,&1\le k\le\lfloor(q+1)/2\rfloor,\\[2pt]
+aH_a+(k-q)H_k-n,\quad a=q+1-k,&\lfloor(q+1)/2\rfloor<k\le q.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:concexp} we have $W_0(S)-\rho(S)=E(\lambda)$, where
+\[
+\begin{aligned}
+E(\lambda)&:=n(n-1)(q-1)\\
+&\quad+\sum_{r=2}^{q}B_r\Bigl(-q\,\lambda_{r,W_r}+n\sum_{w=1}^{W_r-1}\lambda_{r,w}\Bigr).
+\end{aligned}
+\]
+The map $E$ is affine in $\lambda$. By Lemma \ref{lem:lambda}, every entry satisfies $0\le\lambda_{r,w}\le1$, and the entries increase in $w$ and decrease in $r$. For $\theta\in(0,1]$ put $\lambda^\theta_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$. Then $E(\lambda)=\int_0^1E(\lambda^\theta)\,d\theta$.
+
+Fix $\theta$ outside the finite set of values $\lambda_{r,w}$. Suppose first that $\lambda^\theta=0$. Then $E(\lambda^\theta)=n(n-1)(q-1)=F_1(q,n)$ by the first formula. Otherwise let $k\in\{2,\dots,q\}$ be the largest row index with an entry equal to $1$. Row $r$ has $W_r$ entries. Its ones form a suffix of some length $t_r\in\{0,\dots,W_r\}$. The inequality $\lambda_{r,w}\le\lambda_{r-1,w}$ of Lemma \ref{lem:lambda} gives $t_{r-1}\ge t_r+1$ for $3\le r\le k$, and $t_k\ge1$. Hence $t_r\ge k+1-r$ for $2\le r\le k$. By Lemma \ref{lem:window}, the entries of row $r$ with $w\ge r$ are equal. If $t_r\ge1$, then this gives $t_r\ge W_r-r+1=q+2-2r$. Therefore
+\[
+t_r\ge t_r^{\min}(k):=\max(1,k+1-r,q+2-2r)\qquad(2\le r\le k).
+\]
+Also $\lambda^\theta_{r,W_r}=1$ and $\sum_{w=1}^{W_r-1}\lambda^\theta_{r,w}=t_r-1$ for $2\le r\le k$. Thus
+\[
+E(\lambda^\theta)=n(n-1)(q-1)+\sum_{r=2}^{k}B_r\bigl(n(t_r-1)-q\bigr).
+\]
+The coefficient $nB_r$ is positive, so
+\[
+E(\lambda^\theta)\ \ge\ G_k:=n(n-1)(q-1)+\sum_{r=2}^{k}B_r\bigl(n(t_r^{\min}(k)-1)-q\bigr).
+\]
+We set $G_1:=n(n-1)(q-1)$.
+
+We evaluate $G_k$ with the hockey-stick identities
+\begin{equation}
+\label{eq:hockey}
+\begin{aligned}
+\sum_{r=2}^{m}B_r&=H_m-n,\\
+\sum_{r=2}^{m}rB_r&=(n-1)\Bigl(\frac{m}{n}H_m-1\Bigr)\qquad(1\le m\le q),
+\end{aligned}
+\end{equation}
+where the sums are empty for $m=1$. They follow from $B_r=\binom{n+r-2}{n-2}$ and $rB_r=(n-1)\binom{n+r-2}{r-1}$.
+
+Suppose that $1\le k\le\lfloor(q+1)/2\rfloor$. Then $q+2-2r\ge k+1-r\ge1$ for $2\le r\le k$. Hence $t_r^{\min}(k)=q+2-2r$ in the sum, and substitution of \eqref{eq:hockey} gives $G_k=H_k(n(q+1-2k)+2k-q)-n=F_k(q,n)$. For $k=1$ this reads $G_1=F_1(q,n)=n(n-1)(q-1)$.
+
+Suppose next that $\lfloor(q+1)/2\rfloor<k\le q$. Put $a:=q+1-k$. Then $1\le a<k$. For $2\le r\le a$ we have $q+2-2r\ge k+1-r$, so $t_r^{\min}(k)=q+2-2r$. For $a<r\le k$ we have $k+1-r>q+2-2r\ge1$, so $t_r^{\min}(k)=k+1-r$. Substitution of \eqref{eq:hockey} gives $G_k=aH_a+(k-q)H_k-n=F_k(q,n)$.
+
+Thus $E(\lambda^\theta)\ge\min_{1\le k\le q}F_k(q,n)$ for almost every $\theta$. Integration gives the claim.
+\end{proof}
+
+We record the exact gap at the minimizer $q-2$.
+
+\begin{lemma}
+\label{lem:q2gap}
+Let $q\ge7$ and $2\le n\le q-1$. Put $g(q,n):=\Phi_q(n)-\Bq_q^{(q-2)}(n)$. Then
+\[
+g(q,n)=H_{q-2}\frac{q-n}{q-1}-n^2>0.
+\]
+For fixed $n\ge2$ the number $g(q,n)$ increases with $q$. At $q_0=\max(7,n+1)$ it takes the values $1,5,12,17$ for $n=2,3,4,5$, and it is at least $6$ for $n\ge6$.
+\end{lemma}
+
+\begin{proof}
+By definition $\Bq_q^{(q-2)}(n)=2(n^2-\binom{n+q-3}{q-2})$ and $H_{q-2}=\binom{n+q-3}{q-2}$. Also
+\[
+\binom{n+q-2}{q-1}=\frac{n+q-2}{q-1}H_{q-2}.
+\]
+Hence
+\[
+g(q,n)=n^2-\binom{n+q-2}{q-1}-2n^2+2H_{q-2}
+=H_{q-2}\frac{q-n}{q-1}-n^2.
+\]
+Both $H_{q-2}=\binom{n+q-3}{n-1}$ and $(q-n)/(q-1)=1-(n-1)/(q-1)$ are positive and nondecreasing in $q$ for $q>n$. So $g(q,n)$ increases with $q$.
+
+For $n=2,3,4,5$ we have $q_0=7$, and direct substitution gives $g(7,2)=1$, $g(7,3)=5$, $g(7,4)=12$ and $g(7,5)=17$. For $n\ge6$ we have $q_0=n+1$, hence $H_{q_0-2}=\binom{2n-2}{n-1}$ and $(q_0-n)/(q_0-1)=1/n$. Thus
+\[
+g(q_0,n)=\frac{1}{n}\binom{2n-2}{n-1}-n^2=n^2\Bigl(\frac{1}{n^3}\binom{2n-2}{n-1}-1\Bigr).
+\]
+At $n=6$ this equals $42-36=6$. The ratio $\binom{2n}{n}/(n+1)^3$ divided by $\binom{2n-2}{n-1}/n^3$ is $2(2n-1)n^2/(n+1)^3$. It exceeds $1$ for $n\ge6$, because $3n^3-5n^2-3n-1>0$. Hence $g(q_0,n)\ge6$ for $n\ge6$.
+\end{proof}
+
+We can now prove the strict minimum and its equality case.
+
+\begin{theorem}
+\label{thm:bandminstrict}
+Let $q\ge7$ and $2\le n\le q-1$. Then
+\[
+L_q(n)\ \ge\ \Bq_q(n)+1.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:bandmin}, it is enough to show $F_k(q,n)\ge\Bq_q(n)+1$ for $1\le k\le q$.
+
+We first note that $\Phi_q(n)\le-3$. For $n=2$ this is $\Phi_q(2)=4-q\le-3$. For fixed $n\ge3$ the number $\Phi_q(n)$ decreases with $q$. At $q=7$ its values for $n=3,4,5,6$ are $-19,-68,-175,-426$. For $n\ge7$ we have $q\ge n+1$, so $\Phi_q(n)\le n^2-\binom{2n-1}{n-1}\le-3$. Since $\Bq_q(n)\le\Bq_q^{(q-1)}(n)=\Phi_q(n)$, we get $\Bq_q(n)+1\le-2$.
+
+For $k=1$ we have $F_1(q,n)=(q-1)n(n-1)>0>\Bq_q(n)+1$. For $k=q$ we have $F_q(q,n)=0>\Bq_q(n)+1$.
+
+We next compare $F_k$ with $\Bq_q^{(k)}$ for $2\le k\le q-2$. By the proof of Theorem \ref{thm:bandmin},
+\[
+F_k(q,n)=\Bq_q^{(k)}(n)+n\sum_{r=2}^{k}B_r\bigl(t_r^{\min}(k)-(k+1-r)\bigr).
+\]
+Here $t_r^{\min}(k)-(k+1-r)=\max(r-k,q+1-k-r,0)$. For $r=2$ this is $q-k-1\ge1$. Hence
+\[
+F_k(q,n)\ \ge\ \Bq_q^{(k)}(n)+nB_2(q-k-1)\ \ge\ \Bq_q(n)+2.
+\]
+For $k=q-1$ the second formula of Theorem \ref{thm:bandmin} with $a=2$ gives
+\[
+F_{q-1}(q,n)=2H_2-H_{q-1}-n=n^2-\binom{n+q-2}{q-1}=\Phi_q(n).
+\]
+By Lemma \ref{lem:q2gap} and $\Bq_q(n)\le\Bq_q^{(q-2)}(n)$ we get $\Phi_q(n)\ge\Bq_q(n)+1$.
+
+All cases give $F_k(q,n)\ge\Bq_q(n)+1$. Hence $L_q(n)\ge\Bq_q(n)+1$.
+\end{proof}
+
+We classify the equality case.
+
+\begin{corollary}
+\label{cor:bandmineq}
+Let $q\ge7$ and $2\le n\le q-1$. Then the equality $L_q(n)=\Bq_q(n)+1$ holds only at $(q,n)=(7,2)$, and it holds there.
+\end{corollary}
+
+\begin{proof}
+By the proof of Theorem \ref{thm:bandminstrict}, we have $F_k(q,n)\ge\Bq_q(n)+2$ for $2\le k\le q-2$, and $F_1(q,n),F_q(q,n)>\Bq_q(n)+1$. So equality $L_q(n)=\Bq_q(n)+1$ forces $F_{q-1}(q,n)=\Phi_q(n)=\Bq_q(n)+1$. By Lemma \ref{lem:q2gap}, $g(q,n)\ge1$ with equality only at $(q,n)=(7,2)$. Since $\Bq_q(n)\le\Bq_q^{(q-2)}(n)$, equality $\Phi_q(n)=\Bq_q(n)+1$ forces $g(q,n)=1$. Hence $(q,n)=(7,2)$.
+
+At $(q,n)=(7,2)$ we have $\Bq_7(2)=\Bq_7^{(5)}(2)=-4$ and $\Phi_7(2)=-3$. Thus $F_6(7,2)=-3$, $F_k(7,2)\ge-2$ for $2\le k\le5$, and $F_1(7,2),F_7(7,2)>-3$. Hence $L_7(2)=-3=\Bq_7(2)+1$.
+\end{proof}
+
+We record the realization of the minimum.
+
+\begin{remark}
+\label{rem:bandminreal}
+At $(q,n)=(7,2)$ the semigroup $S=\langle9,11,59,61\rangle\cup[58,\infty)$ of Example \ref{ex:sharp7} has profile $(2,0,0,0,0,0)$ and $W_0(S)-\rho(S)=-3=L_7(2)$. At $q=10$ and $n=3$ one has $\Bq_{10}(3)=-81$, $L_{10}(3)=-63$ and $\Phi_{10}(3)=-46$, so the three numbers differ. Whether a concentrated semigroup reaches $L_q(n)$ when $L_q(n)<\Phi_q(n)$ is open.
+\end{remark}
+
 \section{A profile bound with all Macaulay rows}
 \label{sec:fullmac}
 
@@ -649,7 +858,7 @@ where $D$ is the number of decomposable nonzero Ap\'ery elements. By \eqref{eq:d
 \[
 W(S)<0\quad\Longrightarrow\quad m\Delta<D(q+\Delta),
 \]
-and the theorem of Eliahou \cite[Theorem 1]{Eliahou2020} gives
+and Theorem \ref{thm:eliahou} gives
 \[
 e<m/3\quad\Longleftrightarrow\quad D>2m/3.
 \]
@@ -679,7 +888,7 @@ We record the closure of the boundary case.
 
 \begin{remark}
 \label{rem:boundary2q12}
-The earlier version of Theorem \ref{thm:sparse2} reached the boundary $|L|=2q+12$ in all cases except the shape $q\ge121$, $m=21$, $\lambda=(q-2,2,2,2,1^8)$. That case is now closed. In this shape, a counterexample would force $D=11$, hence $e=21-D=10\ge21/3$, and the theorem of Eliahou \cite[Theorem 1]{Eliahou2020} gives $W(S)\ge0$. The completion inequality for $|L|\ge2q+13$ remains open, as does the conjecture of Wilf.
+The earlier version of Theorem \ref{thm:sparse2} reached the boundary $|L|=2q+12$ in all cases except the shape $q\ge121$, $m=21$, $\lambda=(q-2,2,2,2,1^8)$. That case is now closed. In this shape, a counterexample would force $D=11$, hence $e=21-D=10\ge21/3$, and Theorem \ref{thm:eliahou} gives $W(S)\ge0$. The completion inequality for $|L|\ge2q+13$ remains open, as does the conjecture of Wilf.
 \end{remark}
 
 \section{Restrictions on counterexamples outside the sparse ranges}
@@ -768,6 +977,332 @@ It was claimed that $p_q=1$ implies $e=n+1$, and that $W<0$ gives $\ell<3q$ from
 The valid statements for $p_q=1$ are the following. Theorem \ref{thm:sparse2} covers $q\ge12$ and $\ell\le2q+12$, and Theorem \ref{thm:sparse} covers $12\le q\le25$ and $\ell\le3q-1$. For $n\le4$ the result follows from Svoray \cite[Theorem A(3)]{Svoray2026}, and for $e=4$ from \cite[Proposition 4.11]{Svoray2026}. In any minimal-depth counterexample with $p_q=1$ and $q>n+1$, Proposition \ref{prop:restriction} gives $q\alpha_q>n^2-1$. Every minimal-depth counterexample is top-heavy by Theorem \ref{thm:topheavy}, so Proposition \ref{prop:restriction} applies to it. Excluding top-heavy counterexamples beyond the proved sparse ranges remains open.
 \end{remark}
 
+\section{Strict non-attainment of the band bound through Ap\'ery level counts}
+\label{sec:strictresidual}
+
+For the Ap\'ery level sets of a numerical semigroup, the band bound $W_0\ge\Bq_q(n)$ controls the normalized table $\lambda$ built from the level counts $\beta_{j,r}$ of the level sets $X_j$. We prove in this section the strict non-attainment of the band bound for concentrated profiles of depth at least five and for the residual depths eleven and twelve, which settles the realisability of the extremal level configurations. The question of this section is exactly which Ap\'ery level configurations can attain the bound. We prove that concentrated profiles of depth at least five, and the residual depths eleven and twelve, never attain it, and we identify the unique zero-margin profile $(4,6,0^{q-3})$ at the residual depths.
+This answers the attainment question for the Ap\'ery level table $\lambda$, which is the main object of this paper. We first recall the band objects of the earlier papers.
+
+Let $S$ be a numerical semigroup of depth $q\ge4$ with primitive set $P$ below the conductor. Put $A=P\cap L$, $B_r=\binom{n+r-2}{r}$ and $W_r=q+1-r$. For $r\ge2$ and $1\le j\le q$, let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$. For $j=q$ we use $X_q\setminus P$ in place of $X_j$. Put $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$ for $r\ge2$ and $1\le w\le W_r$. Put $\lambda_{r,w}=h_r^{(w)}/B_r$ and $\lambda_{r,0}=0$. Put $L_p(S)=\sum_{j=1}^{q-1}(j-1)p_j$ and
+\[
+\Bq_q(n)=\min_{1\le k\le q}(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr),\qquad
+\Phi_q(n)=n^2-\binom{n+q-2}{q-1}.
+\]
+Put $\Delta_q(n)=\Phi_q(n)-\Bq_q(n)$ and $G_q(S)=W_0(S)-\Phi_q(n)$.
+
+We recall the band quotients and their Hilbert functions.
+
+\begin{lemma}[{\cite[Lemma 2.7]{WilfGeneralProfiles}}]
+\label{lem:bandsrecall}
+The band quotient $R/I^{(w)}$ has Hilbert function $h_0^{(w)}=1$, $h_1^{(w)}=\sum_{j=1}^{\min(w,q-1)}p_j-1$, and $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$ for $r\ge2$.
+\end{lemma}
+
+We recall the condensed Macaulay bound for these bands.
+
+\begin{lemma}[{\cite[Lemma 2.8]{WilfGeneralProfiles}}]
+\label{lem:bandmacrecall}
+For every $w\ge1$ one has $h_1^{(w)}\le n-1$. For every $r\ge2$ one has $r\,h_r^{(w)}\le(h_1^{(w)}+r-1)h_{r-1}^{(w)}$.
+\end{lemma}
+
+We next record the normalized band table.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfGeneralProfiles}}]
+\label{lem:lambdarecall}
+With $\lambda_{r,w}=h_r^{(w)}/B_r$ one has $0\le\lambda_{r,w}\le1$, $\lambda_{r,w}\le\lambda_{r,w+1}$ and $\lambda_{r,w}\le\lambda_{r-1,w}$ for $r\ge3$. With $C=\sum_{i=0}^{q-1}\alpha_i$ one has
+\[
+\alpha_q=\sum_{r=2}^q B_r(\lambda_{r,W_r}-\lambda_{r,W_r-1}),
+\]
+\[
+C=n+\sum_{r=2}^{q-1}B_r\lambda_{r,W_r-1}.
+\]
+\end{lemma}
+
+We recall the band expansion of $W_0$.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfCorrectedGeneralProfiles}}]
+\label{lem:bandexprecall}
+Assume $q\ge4$. Then
+\[
+W_0(S)-\rho(S)+nL_p(S)=n(n-1)(q-1)
++\sum_{r=2}^{q}\Bigl(-q\,h_r^{(q+1-r)}
++n\sum_{w=1}^{q-r}h_r^{(w)}\Bigr).
+\]
+\end{lemma}
+
+We recall the general-profile band bound.
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}}]
+\label{thm:bandrecall}
+Let $S$ be a numerical semigroup of depth $q\ge4$ and $n=|P\cap L|\ge1$. Then $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)$.
+\end{theorem}
+
+We recall the equality characterization of the band bound.
+
+\begin{theorem}[{\cite[Theorem 4.1]{WilfCorrectedGeneralProfiles}}]
+\label{thm:equalityrecall}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ with $n=|P\cap L|\ge2$. Then $W_0(S)-\rho(S)\ge\Bq_q(n)$. If equality holds, then $\Bq_q(n)=\Phi_q(n)$.
+\end{theorem}
+
+We recall when the band bound equals $\Phi_q$.
+
+\begin{lemma}[{\cite[Lemma 2.10]{WilfCorrectedGeneralProfiles}}]
+\label{lem:criterionrecall}
+For integers $q\ge4$ and $n\ge1$ one has $\Bq_q(n)=\Phi_q(n)$ if and only if $q\in\{4,5,6\}$, $n=1$ or $n\ge q$.
+\end{lemma}
+
+We recall the gap recurrence for the conductor truncation.
+
+\begin{lemma}[{\cite[Lemma 2.11]{WilfGeneralProfiles}}]
+\label{lem:gaprecall}
+Let $S$ have depth $q\ge4$ with $p_{q-1}=0$, and let $T=(S\cap[0,c-m))\cup[c-m,\infty)$. Put $C=\sum_{i=0}^{q-1}\alpha_i(S)$. Then $W_0(S)-W_0(T)=(n-1)C-q\,\alpha_q(S)$ and $G_q(S)=G_{q-1}(T)+R_q$, where $R_q=(n-1)C-q\,\alpha_q(S)+\binom{n+q-3}{q-1}$.
+\end{lemma}
+
+Let $S$ have depth $q\ge4$ and profile $(p_1,\dots,p_{q-1})$. Put $n=\sum_{j=1}^{q-1}p_j$, $s=p_{q-1}$ and $k=n-s$. Assume that $s>0$, and put $U=\langle P_1\cup\cdots\cup P_{q-2}\rangle\cup[c,\infty)$. We first recall the deletion identity.
+
+\begin{lemma}[{\cite[Lemma 3.1]{WilfDepth10Threshold}}]
+\label{lem:deletionrecall}
+The semigroup $U$ has the same $m,c,q,\rho$, and its profile is $(p_1,\dots,p_{q-2},0)$. Put $\ell=|L(S)|$, $\ell_U=|L(U)|$ and $\delta=d_q(S)-d_q(U)$. Then $L(S)=L(U)\dot\sqcup P_{q-1}$, $\ell=\ell_U+s$, and $W_0(S)-W_0(U)=s(\ell_U+n)-q\delta$.
+\end{lemma}
+
+We recall the two transfer bounds for $U$.
+
+\begin{lemma}[{\cite[Lemma 3.2]{WilfDepth10Threshold}}]
+\label{lem:transferrecall}
+Under the hypotheses of Lemma \ref{lem:deletionrecall}, one has $0\le\delta\le s(p_1+p_2)$ and $\ell_U\ge1+\sum_{j=1}^{q-2}(q-j)p_j$.
+\end{lemma}
+
+We recall the level window of a multiset type.
+
+\begin{lemma}[{\cite[Lemma 5.3]{WilfDepth10Threshold}}]
+\label{lem:windowrecall}
+Let $q\in\{11,12\}$ and let $p=(p_1,\dots,p_{q-2})$ with $p_1\ge1$, $\sum_{j=1}^{q-2}p_j=n$ and $p_{q-1}=0$. Put $b_1=p_1-1$ and $b_u=p_u$ for $2\le u\le q-2$. Let $\tau$ be a multiset of $r\ge2$ levels from $b$, with multiplicities $n_u$, $S_\tau=\sum_u u\,n_u$ and $c_1=n_1+1-r$. Let $x_{\tau,j}$ count the elements of $X_j$ that are sums of exactly $r$ elements of $B_0=(P\cap L)\setminus\{m\}$ with level multiset $\tau$. If $x_{\tau,j}>0$, then
+\[
+\max\bigl(r,\ S_\tau+\min(0,c_1),\ 2\bigr)\le j\le\min\bigl(q,\ S_\tau+r-1\bigr).
+\]
+\end{lemma}
+
+For a table $\lambda=(\lambda_{r,w})$ with $2\le r\le q$ and $1\le w\le W_r$, put
+\[
+\alpha(\lambda)=\sum_{r=2}^q B_r(\lambda_{r,W_r}-\lambda_{r,W_r-1}),\qquad
+C(\lambda)=n+\sum_{r=2}^{q-1}B_r\lambda_{r,W_r-1},
+\]
+and $F_q(n;\lambda)=q\,\alpha(\lambda)-(n-1)C(\lambda)-\binom{n+q-3}{q-1}$. For $0<\theta\le1$ put $\lambda^\theta_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$. For $2\le k\le q$ put
+\[
+F_q^{(k)}(n)=q\binom{n+k-2}{k}-(n-1)\binom{n+k-2}{k-1}-\binom{n+q-3}{q-1}.
+\]
+
+\begin{lemma}
+\label{lem:booleandefect}
+Let $q\ge4$ and $n\ge2$. Let $\lambda$ satisfy $0\le\lambda_{r,w}\le1$, $\lambda_{r,w}\le\lambda_{r,w+1}$ and $\lambda_{r,w}\le\lambda_{r-1,w}$ for $r\ge3$, with $\lambda_{r,0}=0$. Then $F_q(n;\lambda)=\int_0^1F_q(n;\lambda^\theta)\,d\theta$. For each $\theta$, either $F_q(n;\lambda^\theta)\le-(n-1)n-\binom{n+q-3}{q-1}$, or there is a unique $k\in\{2,\dots,q\}$ with $F_q(n;\lambda^\theta)=F_q^{(k)}(n)$.
+\end{lemma}
+
+\begin{proof}
+The map $\lambda\mapsto F_q(n;\lambda)$ is affine, and $\lambda_{r,w}=\int_0^1\lambda^\theta_{r,w}\,d\theta$. This gives the integral identity.
+
+Fix a Boolean table $\mu$. Row $r$ of $\mu$ is monotone in $w$, so it has the form $0^{s_r}1^{W_r-s_r}$ for a unique $s_r\in\{0,\dots,W_r\}$. Call row $r$ type A if $s_r\le W_r-2$, type B if $s_r=W_r-1$, and type C if $s_r=W_r$. The vertical inequality for $r\ge3$ is $s_r\ge\min(s_{r-1},W_r)$. It holds for all $r$ if and only if it holds for each $r$. A row of type B or C forces every later row to be type C. A row of type A forces only $s_{r+1}\ge s_r$. Hence there is at most one B-row, all rows before it are type A, and all rows after it are type C.
+
+A type A row contributes $\mu_{r,W_r-1}=1$ and $\mu_{r,W_r}-\mu_{r,W_r-1}=0$. A B-row contributes $0$ and $1$. A C-row contributes $0$ and $0$. If there is no B-row, then $\alpha(\mu)=0$ and $C(\mu)\ge n$, so $F_q(n;\mu)\le-(n-1)n-\binom{n+q-3}{q-1}$.
+
+If the unique B-row is row $k$, then rows $2,\dots,k-1$ are type A. Hence $\alpha(\mu)=B_k$, and the hockey-stick identity gives $C(\mu)=n+\sum_{r=2}^{k-1}B_r=\binom{n+k-2}{k-1}$. Substitution gives $F_q(n;\mu)=F_q^{(k)}(n)$.
+\end{proof}
+
+We next record the equality structure of the band bound for concentrated profiles.
+
+\begin{lemma}
+\label{lem:eqstruct}
+Suppose that $q\ge5$ and $n\ge2$. For a concentrated numerical semigroup $S$ of depth $q$ with $n=|P\cap L|$, equality $W_0(S)-\rho(S)=\Bq_q(n)$ forces $\lambda_{r,w}=1$ for $2\le r\le q-1$ and $2\le w\le W_r$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:bandexprecall} and $L_p(S)=0$,
+\[
+W_0(S)-\rho(S)=n(n-1)(q-1)
++\sum_{r=2}^q B_r\Bigl(-q\lambda_{r,W_r}
++n\sum_{w=1}^{W_r-1}\lambda_{r,w}\Bigr).
+\]
+Put $G(\lambda)$ for the sum. This function is affine in $\lambda$. For $0<\theta\le1$ put $\lambda^\theta_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$. Then $\lambda_{r,w}=\int_0^1\lambda^\theta_{r,w}\,d\theta$, and
+\[
+W_0(S)-\rho(S)=n(n-1)(q-1)+\int_0^1G(\lambda^\theta)\,d\theta.
+\]
+Fix $\theta$ and write $\mu=\lambda^\theta$. By Lemma \ref{lem:lambdarecall}, row $r$ of $\mu$ is monotone in $w$. It has a suffix of ones of length $t_r\in\{0,\dots,W_r\}$. The vertical inequality gives $t_{r-1}\ge t_r+1$ whenever $t_r\ge1$. Hence the positive lengths are $t_2>\dots>t_k\ge1$ for some $k$, with $k=1$ when no row is positive. Also $\mu_{r,W_r}=1$ for $2\le r\le k$ and $\mu_{r,W_r}=0$ for $r>k$. For $r\le k$ we have $\sum_{w=1}^{W_r-1}\mu_{r,w}=t_r-1$. Hence
+\[
+G(\mu)=\sum_{r=2}^k B_r\bigl(n(t_r-1)-q\bigr).
+\]
+Since $t_r\ge k+1-r$, this is at least $\sum_{r=2}^k B_r(n(k-r)-q)$. The hockey-stick sums $\sum_{r=2}^kB_r=\binom{n+k-1}{k}-n$ and $\sum_{r=2}^krB_r=(n-1)(\frac kn\binom{n+k-1}{k}-1)$ give
+\[
+n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(k-r)-q\bigr)
+=(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr)\ge\Bq_q(n).
+\]
+Thus $W_0(S)-\rho(S)\ge\Bq_q(n)$. Equality forces equality at almost every $\theta$.
+
+For such $\theta$ there is a unique $k$ with $t_r=k+1-r$ for $2\le r\le k$ and $\Bq_q^{(k)}(n)=\Bq_q(n)$, where $\Bq_q^{(k)}(n)=(q-k)(n^2-\binom{n+k-1}{k})$. Thus $\lambda^\theta=E_k$, the array with ones at pairs $(r,w)$ such that $2\le r\le k$ and $q-k+1\le w\le q+1-r$. The arrays $E_k$ are nested. Hence $\lambda$ is a convex combination of finitely many arrays $E_{k_i}$ with minimizing indices $k_i$.
+
+We show that every $k_i$ satisfies $k_i\ge q-1$. Suppose that some $k_i\le q-2$. Let $k_m$ be the largest index in the support. Since the arrays are nested, $E_{k_m}$ is the largest. Row $2$ of $\lambda$ is positive at $w=q-k_m+1$ and zero at $w=q-k_m$. Hence
+\[
+\beta_{q-k_m+2,2}=h_2^{(q-k_m+1)}-h_2^{(q-k_m)}=B_2(\lambda_{2,q-k_m+1}-\lambda_{2,q-k_m})>0.
+\]
+This is an exact pair sum in level $q-k_m+2\ge4$. But $S$ is concentrated, so $B=P\cap L\setminus\{m\}\subset I_1$. Each element of $B$ is at least $m+1$ and below $2m-\rho$. A sum of two elements of $B$ lies in $[2m+2,4m-2\rho)\subset I_2\cup I_3$. Hence $\beta_{j,2}=0$ for $j\ge4$, a contradiction.
+
+Thus every $k_i\ge q-1$. Since $q\ge5$ and $n\ge2$, one has $\Phi_q(n)<0$. Also $\Bq_q(n)\le\Bq_q^{(q-1)}(n)=\Phi_q(n)<0$, so $k=q$ is not minimizing. Therefore the only minimizing index in the support is $k=q-1$, and $\lambda=E_{q-1}$. This proves the claim.
+\end{proof}
+
+We now show that the bound cannot be attained at zero shift.
+
+\begin{theorem}
+\label{thm:concentratedrho0}
+Suppose that $q\ge5$ and $n\ge2$. For every concentrated numerical semigroup $S$ of depth $q$ with $n=|P\cap L|$ and $\rho(S)=0$, one has $W_0(S)\ge\Bq_q(n)+1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:bandrecall} and $L_p(S)=0$, we have $W_0(S)\ge\Bq_q(n)$. Suppose that $W_0(S)=\Bq_q(n)$. Then $W_0(S)-\rho(S)=\Bq_q(n)$, and Theorem \ref{thm:equalityrecall} gives $\Bq_q(n)=\Phi_q(n)$. Lemma \ref{lem:eqstruct} gives $\lambda=E_{q-1}$. Hence $\beta_{3,2}=B_2=\binom n2$ and $\beta_{q,q-1}=B_{q-1}=\binom{n+q-3}{q-1}$.
+
+The set $B=P\cap L\setminus\{m\}$ has $n-1$ elements. There are $\binom n2$ multisets of size two from $B$. Since $\beta_{3,2}=\binom n2$, all these pair sums are distinct Ap\'ery elements in level $3$. With $\rho=0$ we have $I_3=[3m,4m)$, so every pair sum is at least $3m$. Summing over all multiset pairs gives
+\[
+n\sum_{b\in B}b=\sum_{\{b,b'\}}(b+b')\ \ge\ 3m\binom n2=\frac{3m\,n(n-1)}2.
+\]
+Hence $\sum_{b\in B}b\ge\frac{3m(n-1)}2$.
+
+There are $\binom{n+q-3}{q-1}$ multisets of size $q-1$ from $B$. Since $\beta_{q,q-1}=\binom{n+q-3}{q-1}$, all these sums are distinct Ap\'ery elements in level $q$. Hence each lies in $I_q=[qm,(q+1)m)$ and is below $(q+1)m$. By symmetry, the average of these sums is $\frac{q-1}{n-1}\sum_{b\in B}b$. Therefore
+\[
+\frac{q-1}{n-1}\sum_{b\in B}b<(q+1)m,
+\qquad\text{so}\qquad
+\sum_{b\in B}b<\frac{(n-1)(q+1)m}{q-1}.
+\]
+Combining the two bounds and cancelling $(n-1)m>0$ gives $\frac32<\frac{q+1}{q-1}$. This is equivalent to $3(q-1)<2(q+1)$, that is, $q<5$. This contradicts $q\ge5$. Hence $W_0(S)\ne\Bq_q(n)$, and integrality gives $W_0(S)\ge\Bq_q(n)+1$.
+\end{proof}
+
+We record the consequence for every concentrated semigroup.
+
+\begin{corollary}
+\label{cor:concentratedstrict}
+For every $q\ge5$, every $n\ge2$ and every concentrated numerical semigroup $S$ of depth $q$ with $n=|P\cap L|$, one has $W_0(S)\ge\Bq_q(n)+1$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:bandrecall} and $L_p(S)=0$, we have $W_0(S)\ge\Bq_q(n)+\rho(S)$. If $\rho(S)\ge1$, this gives the claim. If $\rho(S)=0$, Theorem \ref{thm:concentratedrho0} gives the claim. For $q\ge7$ and $2\le n\le q-1$ this strengthens Corollary 4.2 of \cite{WilfCorrectedGeneralProfiles}.
+\end{proof}
+
+We next bound the truncation defect at depth twelve. Put $\mathrm{Slack}_{12}(n)=\Delta_{12}(n)-\Delta_{11}(n)$.
+
+\begin{lemma}
+\label{lem:slack12}
+Let $S$ have depth $12$ with $p_{11}=0$ and $n=|P\cap L|$. Then $R_{12}\ge-\mathrm{Slack}_{12}(n)$ for $7\le n\le10$. The same holds for $n=11$ if $P_3=p_1+p_2+p_3<11$ or $p_3\ge1$. Here $\mathrm{Slack}_{12}(7),\dots,\mathrm{Slack}_{12}(11)=(1638,3640,7072,11934,16675)$.
+\end{lemma}
+
+\begin{proof}
+Put $C=\sum_{i=0}^{11}\alpha_i(S)$ and $\alpha_{12}=|X_{12}\setminus P|$. By Lemma \ref{lem:gaprecall}, $R_{12}=(n-1)C-12\alpha_{12}+\binom{n+9}{11}$. Hence $F:=-R_{12}=F_{12}(n;\lambda)$, where $\lambda$ is the normalized band table of Lemma \ref{lem:lambdarecall}. The table $\lambda$ satisfies the hypotheses of Lemma \ref{lem:booleandefect} with $q=12$ and $n$. Therefore $F_{12}(n;\lambda)=\int_0^1F_{12}(n;\lambda^\theta)\,d\theta$.
+
+For $n=7,8,9,10$, exact evaluation gives $\max_{2\le k\le12}F_{12}^{(k)}(n)=1638,3640,7072,11934$. The no-B-row bound $-(n-1)n-\binom{n+9}{11}$ equals $-4410,-12432,-31896,-75672$, which is negative. Hence $F\le\mathrm{Slack}_{12}(n)$.
+
+For $n=11$, we have $F_{12}^{(11)}(11)=0$, $F_{12}^{(10)}(11)=16796$ and $F_{12}^{(k)}(11)\le M_{\mathrm{neg}}:=-22100$ for $k\notin\{10,11\}$. Put $\rho=\lambda_{10,3}$. The measure of the angles with B-row $10$ or $11$ is at most $\rho$. Indeed, B-row $10$ requires $\theta\in(\lambda_{10,2},\lambda_{10,3}]$, B-row $11$ requires $\theta\in(\lambda_{11,2},\lambda_{11,3}]$, and $\lambda_{11,2}\le\lambda_{10,2}$. Hence
+\[
+F\ \le\ M_{\mathrm{neg}}(1-\rho)+16796\,\rho.
+\]
+Since $16796>M_{\mathrm{neg}}$, this is at most $16675$ whenever $\rho\le\rho_{\mathrm{req}}:=3525/3536$.
+
+We bound $\rho$. If $P_3<11$, then $h_1^{(3)}=P_3-1\le9=n-2$ by Lemma \ref{lem:bandsrecall}. Lemma \ref{lem:bandmacrecall} gives $h_2^{(3)}\le\binom{h_1^{(3)}+1}{2}$, so $\lambda_{2,3}\le\binom{n-1}{2}/\binom n2=(n-2)/n=9/11$. For $3\le r\le10$, Lemma \ref{lem:bandmacrecall} gives $\lambda_{r,3}\le\frac{h_1^{(3)}+r-1}{n+r-2}\lambda_{r-1,3}$. Telescoping gives
+\[
+\rho=\lambda_{10,3}\le\frac{9}{11}\prod_{r=3}^{10}\frac{n+r-3}{n+r-2}
+=\frac{9}{11}\cdot\frac{11}{19}
+\]
+\[
+=\frac9{19}<\rho_{\mathrm{req}}.
+\]
+If $P_3=11$ and $p_3\ge1$, let $b_3=p_3$ and $b_{12}=10-b_3$. Every element counted by $h_{10}^{(3)}$ is a sum of $10$ elements of $B$ in a level $j\le12$. Its level multiset uses levels $1,2,3$, and its value is determined by a multiset of $10$ elements of $B$. If the multiset has $n_3\ge2$ level-three elements, then Lemma \ref{lem:windowrecall} gives $j\ge S_\tau+\min(0,c_1)=11+n_3\ge13$, a contradiction. Thus $n_3\in\{0,1\}$. The number of such multisets is at most $\binom{b_{12}+9}{10}+b_3\binom{b_{12}+8}{9}$. Therefore
+\[
+\rho=\lambda_{10,3}=\frac{h_{10}^{(3)}}{B_{10}}
+\le\frac{\binom{b_{12}+9}{10}+b_3\binom{b_{12}+8}{9}}{\binom{19}{10}}.
+\]
+Exact evaluation over $1\le b_3\le10$ gives the maximum $14/19$, attained at $b_3=1$. Since $14/19<3525/3536$, we get $\rho<\rho_{\mathrm{req}}$. In both cases $F\le M_{\mathrm{neg}}(1-\rho)+16796\rho\le16675$. This proves the lemma.
+\end{proof}
+
+We next bound the top-layer contribution. For integers $k\ge1$, $s\ge1$ and $q\in\{10,11,12\}$ put
+\[
+\mathrm{LB}_2(k,s)=\Bq_q(k)-k(k-1)+s(s+2-k),
+\]
+\[
+\mathrm{LB}_{q-2}(k,s)=\Bq_q(k)-k(q-3)(k-1)+s(3k-2+s).
+\]
+\begin{lemma}
+\label{lem:toplayermargin}
+Let $q\in\{10,11,12\}$ and let $S$ have depth $q$ with $p_{q-1}=s>0$. Put $n=\sum_{j=1}^{q-1}p_j$ and $k=n-s$. Then $W_0(S)-\rho(S)\ge\min(\mathrm{LB}_2(k,s),\mathrm{LB}_{q-2}(k,s))$.
+\end{lemma}
+
+\begin{proof}
+Let $U$ be as before Lemma \ref{lem:deletionrecall}. By Lemmas \ref{lem:deletionrecall} and \ref{lem:transferrecall},
+\[
+W_0(S)-\rho(S)\ \ge\ \Bq_q(k)-kL_p(U)+s(\ell_U+n)-qs(p_1+p_2)=:\mathrm{LB}(p).
+\]
+Here we used Theorem \ref{thm:bandrecall} for $U$. Substitute $\ell_U\ge1+\sum_{j=1}^{q-2}(q-j)p_j$ and $L_p(U)=\sum_{j=2}^{q-2}(j-1)p_j$. With $\sum_{j=1}^{q-2}p_j=k$ we get
+\[
+\mathrm{LB}(p)\ge\Bq_q(k)+s(1+n)+c_1p_1+c_2p_2+\sum_{j=3}^{q-2}c_jp_j,
+\]
+where $c_1=-s$, $c_2=-k-2s$ and $c_j=-k(j-1)+s(q-j)$ for $j\ge3$. Since $c_2<c_1$ and $c_{j+1}-c_j=-(k+s)<0$, the linear function is minimized at a vertex of the simplex $p_1\ge1$, $p_j\ge0$, $\sum_{j=1}^{q-2}p_j=k$. The vertex with $p_1=k$ gives at least the value at $p_1=1$, $p_2=k-1$. Among the vertices with $p_1=1$ and one further nonzero entry, the smallest coefficient is $c_{q-2}$. Substitution gives $\mathrm{LB}_2(k,s)$ and $\mathrm{LB}_{q-2}(k,s)$. This proves the bound.
+\end{proof}
+
+We now prove the strict bound at depths eleven and twelve.
+
+\begin{theorem}
+\label{thm:strictq1112}
+Let $q\in\{11,12\}$ and let $S$ have depth $q$ with $7\le n=|P\cap L|\le11$. Then $W_0(S)\ge\Bq_q(n)+1$.
+\end{theorem}
+
+\begin{proof}
+First suppose that $p_{q-1}>0$. Put $s=p_{q-1}$ and $k=n-s$. Since $p_1\ge1$, we have $1\le k\le n-1$. Lemma \ref{lem:toplayermargin} gives $W_0-\rho\ge\min(\mathrm{LB}_2(k,s),\mathrm{LB}_{q-2}(k,s))$. Exact evaluation over $1\le s\le n-1$ gives
+\[
+\min_{\mathrm{all}\ s}\bigl(\min(\mathrm{LB}_2,\mathrm{LB}_{q-2})-\Bq_q(n)\bigr)
+\]
+\[
+\ge5757,12524,25281,48032,86904.
+\]
+for $q=11$ and $n=7,\dots,11$, and $\ge9731,22492,48105,96580,183933$ for $q=12$ and $n=7,\dots,11$. These numbers are positive. Hence $W_0\ge W_0-\rho\ge\Bq_q(n)+1$. Assume now that $p_{q-1}=0$.
+
+Let $q=11$. For $n=7,8,9$, the exact cell-free dual certificates give $W_0(S)-\Bq_{11}(n)\ge21,16,9$. For $n=10$, the unique profile of zero cell-free margin is $p_1=4$, $p_2=6$ and $p_j=0$ for $j\ge3$. Every other profile has a positive integer margin and gives $W_0\ge\Bq_{11}(10)+1$. For that profile, the cell-free bound gives $W_0-\Bq_{11}(10)\ge\rho$. If $\rho\ge1$, this gives the claim. If $\rho=0$, the exact cell-$[0,0]$ dual certificate gives $W_0-\Bq_{11}(10)\ge13715706/221>0$, and integrality gives the claim. For $n=11$, the unique profile of zero cell-free margin is the concentrated profile $p_1=11$ and $p_j=0$ for $j\ge2$. Corollary \ref{cor:concentratedstrict} gives the claim there. Every other profile has a positive integer margin.
+
+Let $q=12$. For $n=7,8$, the exact cell-free dual certificates give $W_0(S)-\Bq_{12}(n)\ge21,16$. For $n=9,10$, let $T$ be the truncation of $S$. Then $T$ has depth $11$ and the same $n$, so $W_0(T)\ge\Bq_{11}(n)+1$ by the depth-eleven case. By Lemmas \ref{lem:gaprecall} and \ref{lem:slack12},
+\[
+G_{12}(S)=G_{11}(T)+R_{12}
+\ge\Bq_{11}(n)+1-\Phi_{11}(n)-\mathrm{Slack}_{12}(n)
+\]
+\[
+=-\Delta_{12}(n)+1.
+\]
+Hence $W_0(S)=\Phi_{12}(n)+G_{12}(S)\ge\Bq_{12}(n)+1$.
+
+For $n=11$, suppose first that $P_3<11$ or $p_3\ge1$. Then Lemma \ref{lem:slack12} gives $R_{12}\ge-\mathrm{Slack}_{12}(11)=-16675$, and the same argument gives $W_0(S)\ge\Bq_{12}(11)+1$. If $P_3=11$, $p_3=0$ and $p_2=0$, then $S$ is concentrated, and Corollary \ref{cor:concentratedstrict} gives the claim. If $P_3=11$, $p_3=0$ and $p_2\ge1$, the profile is support-$\{1,2\}$ with $p_2\ge1$. There are $10$ such profiles. Their exact cell-free dual certificates give $W_0(S)-\Bq_{12}(11)\ge1211449857/167960>0$. Since $\Bq_{12}(11)$ is an integer, this gives $W_0(S)\ge\Bq_{12}(11)+1$.
+\end{proof}
+
+We next treat one profile at depths eleven to twenty-four.
+
+\begin{proposition}
+\label{prop:profile460}
+Suppose that $11\le q\le24$ and that $S$ is a numerical semigroup of depth $q$ with $p_1=4$, $p_2=6$ and $p_j=0$ for $j\ge3$. Then $W_0(S)\ge\Bq_q(10)+1$.
+\end{proposition}
+
+\begin{proof}
+Exact cell-free dual certificates for this profile give $W_0(S)-\Bq_q(10)\ge\rho$ for $11\le q\le20$. They give $W_0(S)\ge\Bq_q(10)+340$ for $21\le q\le24$. Hence the claim holds for $21\le q\le24$.
+
+Let $11\le q\le20$. If $\rho\ge1$, then $W_0(S)\ge\Bq_q(10)+1$. Suppose that $\rho=0$. The exact cell-$[0,0]$ dual certificates give $W_0(S)-\Bq_q(10)\ge L_q$, where
+\[
+(L_{11},\dots,L_{20})=\Bigl(\frac{13715706}{221},\frac{2055984}{17},
+\frac{945755002}{4199},\frac{296966366}{741},
+\frac{511761710}{741},
+\]
+\[
+\frac{1112116411}{969},\frac{41363418691}{22287},
+\frac{2831101568}{969},\frac{33464935422}{7429},
+\frac{1968316734404}{289731}\Bigr).
+\]
+Every $L_q$ is positive. Since $W_0(S)$ and $\Bq_q(10)$ are integers, $W_0(S)\ge\Bq_q(10)+1$.
+\end{proof}
+
+We record the limits of this result.
+
+\begin{remark}
+\label{rem:profile460open}
+The general bound $W_0(S)\ge\Bq_q(n)$ for all profiles at depths $q\ge13$ is not proved here. For $q\ge13$ the bounds above concern only the profile $(4,6,0^{q-3})$ relative to the number $\Bq_q(10)$. The question of attainment of $\Bq_q(n)$ for all profiles at $q\ge13$ remains open.
+\end{remark}
+
 \section{Checks and comments}
 \label{sec:checks}
 
@@ -775,11 +1310,19 @@ We list the exact checks behind the finite assertions. All are exact integer com
 
 For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the bound $(q-k)(k-2)\ge k$ for $7\le q\le150$ and $2\le n\le q-1$. It checks the ratio identity and the endpoint inequality $(k-2)(q-k-2)\ge4$ for $9\le q<500$. It checks by exact integer evaluation that no two consecutive minimizers occur for $q=7,8$ and $3\le n\le q-1$. For $q\le150$ and $n\ge3$, the only multiple minimizers are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$. % claim-ok: exact checks of the paper's own certificates
 
+For Lemma \ref{lem:window}, Lemma \ref{lem:q2gap}, Theorem \ref{thm:bandmin}, Theorem \ref{thm:bandminstrict} and Corollary \ref{cor:bandmineq}, the exact verifier checks the closed form of $F_k(q,n)$ against direct Boolean optimization for $q\le14$ and $n\le8$. It checks $L_q(n)\ge\Bq_q(n)+1$ for all $11\,016$ pairs with $7\le q\le150$ and $2\le n\le q-1$. The smallest gap is $1$, and it occurs only at $(7,2)$. It checks the criterion $\Bq_q(n)=\Phi_q(n)$ for $q\le30$ and $n\le40$, the shifted-family rows for $7\le q\le10$ and $2\le n\le4$, and the values at $q=10$ and $n=3$. It confirms the gap values of Lemma \ref{lem:q2gap} at $n=2,3,4,5$ and the equality $g(7,2)=1$. % claim-ok: exact checks of the paper's own certificates
+
 For the saved enumeration, the verifier reads $63$ rows for $m\le10$ and $q\le10$, which cover $52\,441\,296$ semigroups. Every row satisfies $\min W_0\ge\Bq_q(n)$ and the strict gap $W_0-\rho+nL_p\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$. A second enumeration covers $m\le8$ and $q\le12$. % claim-ok: exact checks of the paper's own certificates
 
 For Theorem \ref{thm:sparse2}, the verifier checks the $21$ shapes of Case 3 for $C=8,9,10,11$ and all margins for $q\ge26$ and $m\ge20$; the smallest margin is $100$. For the boundary $|L|=2q+12$, it checks the partitions at $q=12,26,27$ ($1\,303$, $25\,743$ and $30\,913$ partitions, no survivors). It checks the $19$ residual shapes for $q\ge28$: all margins are positive except the single shape at $m=21$ with margin $120-q$. It also checks the inequality $e=10\ge21/3$ in that exceptional case. % claim-ok: exact checks of the paper's own certificates It checks the elementary partition bound of Case 1 and the factor identity of Proposition \ref{prop:restriction} with its edge cases. It also checks the identities of Section \ref{sec:notation} on $1\,720$ valid Kunz vectors with $m\le6$ and coordinates at most $5$.
 
-We leave open the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. We also leave open the sharp profile-dependent constant and the conjecture of Wilf itself. % claim-ok: open problems
+For Lemma \ref{lem:slack12} we checked the values of $\Bq_q(n)$, $\Phi_q(n)$, $\Delta_q(n)$ and $\mathrm{Slack}_q(n)$ for $q=11,12$ and $7\le n\le11$. We checked the Boolean values $F_{12}^{(k)}(n)$ and the no-row bound exactly. The inequality $3(q-1)\ge2(q+1)$ of Theorem \ref{thm:concentratedrho0} was checked for $5\le q<400$. % claim-ok: exact checks of the paper's own certificates
+
+For Theorem \ref{thm:strictq1112} we evaluated the top-layer margins exactly for $q=11,12$ and $7\le n\le11$. The smallest margins are $5757$ at $q=11$ and $9731$ at $q=12$. The cell-free certificates at $q=11$ have smallest margins $21,16,9,0,0$ for $n=7,\dots,11$. At $q=12$ they have smallest margins $21,16$ for $n=7,8$. The zero-margin profiles at $q=11$ are $p_1=4,p_2=6$ at $n=10$ and $p_1=11$ at $n=11$. The cell-$[0,0]$ certificate at $q=11$, $n=10$ gives $13715706/221$. At $q=12$, $n=11$ the $10$ support-$\{1,2\}$ profiles have minimum certified bound $1211449857/167960$. The independent re-run checks $27$ programs and $109\,971$ certificate records at $q=11,12$. % claim-ok: exact checks of the paper's own certificates
+
+For Proposition \ref{prop:profile460} the cell-free certificates give the lower bound $0$ for $11\le q\le20$ and $340$ for $21\le q\le24$. The cell-$[0,0]$ certificates at $q=11,\dots,20$ give the ten positive rational values $L_q$ listed in the proof. The genus census covers $38\,858\,195$ semigroups of genus at most $32$. It finds minimum $W_0=0$ and no support-$\{1,2\}$ row with $W_0<0$ outside the criterion. % claim-ok: exact checks of the paper's own certificates
+
+We leave open the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. We also leave open the realization of $L_q(n)$ by a concentrated semigroup when $L_q(n)<\Phi_q(n)$, the sharp profile-dependent constant and the conjecture of Wilf itself. % claim-ok: open problems
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -816,6 +1359,10 @@ Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wi
 \bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfCorrectedGeneralProfiles}
 % ours: earlier paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026i)]{WilfDepth10Threshold}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The corrected general-profile bound at depth ten and the strong-failure threshold. Preprint (2026).
 
 \bibitem[Delgado(2020)]{Delgado2020Survey}
 Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).

@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-21) - top-heavy exclusion at depths five and six; extended frontier, type-I exclusion and concentrated realisability
+% Version: v3 (2026-12-21) - top-heavy exclusion extended to |L|>=27 at q=5 and |L|>=31 at q=6; Kneser screen correction and infinite formal signatures
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these boundaries)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -52,24 +52,32 @@
 }
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
-\enlargethispage{6pt}
+\enlargethispage{10pt}
 \begin{abstract}
 Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
 Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W(S)=|P|\,|L|-c$.
 A minimal-depth counterexample to Wilf's conjecture is a semigroup with $W(S)<0$ whose conductor truncation has nonnegative Wilf number.
-We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge25$, and every one with $q=6$ satisfies $|L|\ge29$.
-More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,24$, or of depth $6$ with $|L|=18,\dots,28$, satisfies the necessary top-heavy signature conditions.
+We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge27$, and every one with $q=6$ satisfies $|L|\ge31$.
+More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,26$, or of depth $6$ with $|L|=18,\dots,30$, satisfies the necessary top-heavy signature conditions.
 The proof enumerates the signatures and runs a level-freezing exact search over the choices of primitive residues.
 We prove that every row of the fifteen signature tables admits no realized signature.
+For the four extended cases we enumerate the sharp signatures and run the same search.
 We prove that every nonzero level-$\ell$ primitive is Ap\'ery and that the number of residues in $I_\ell$ equals $d_\ell=\alpha_\ell-p_\ell$.
 We prove that the number of top-level primitives equals $\#\{r:\operatorname{dist}(r)>\operatorname{tail}(r)\}=p_q$.
 The search rests on a level-freezing lemma and a monotone top-level pruning rule.
-We prove a sharpened capacity bound for the counts $\eta_j$ by summing over level multisets.
+For the counts $\eta_j$ we prove the sharpened capacity bound $\eta_j\le\sum_\lambda\min(C(\lambda),|J'_{\lambda,j}\cap\mathbb Z|)$ by summing over level multisets.
+We correct the divisor screen of Kneser type, because only the minimum over admissible divisors is necessary.
+We exhibit a realizable depth-four semigroup for which the all-divisor test fails.
 We also exclude the residual type-I signatures at depth four for $n=7$ and $n=8$.
 For concentrated profiles at depth four we show that the signature $(1,10,20)$ is realized and is never a near-miss.
 We classify the nineteen abstract near-miss signatures for $K=5$.
 We exclude six of them as near-misses and realize exactly twelve non-clean ones.
 We show that every concentrated semigroup with five left primitives satisfies the inequality of Wilf.
+For every $t\ge1$ we define a formal signature $\sigma_5(t)$ at depth five with $m\ge20$ and $e<m/3$.
+Each $\sigma_5(t)$ satisfies the exact criterion of the top-layer count, the conditions (N1)--(N5) and the sharpened capacity.
+For every $t\ge1$ we define a formal signature $\sigma_6(t)$ at depth six with $m\ge20$ and $e<m/3$.
+Each $\sigma_6(t)$ satisfies the exact criterion, the conditions (N1)--(N5) and the sharpened capacity.
+Both families have $|L|\to\infty$ and $W_0<0$, and their truncations have positive $W_0$.
 Multiplicity coverage uses the theorem of Kliem and Stump and the value-level matching bound of the series.
 \end{abstract}
 
@@ -98,10 +106,10 @@ The present paper improves these boundaries at depths five and six.
 
 \begin{theorem}
 \label{thm:boundary}
-Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=5$, then $|L(S)|\ge21$. If $q(S)=6$, then $|L(S)|\ge27$.
+Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=5$, then $|L(S)|\ge27$. If $q(S)=6$, then $|L(S)|\ge31$.
 \end{theorem}
 
-The proof rests on a stronger finite statement. Conditions (N1)--(N5) below are necessary conditions on the invariants of a minimal-depth counterexample. They are stated in Section \ref{sec:signatures} and proved there.
+The proof rests on two finite statements. Conditions (N1)--(N5) below are necessary conditions on the invariants of a minimal-depth counterexample. They are stated in Section \ref{sec:signatures} and proved there.
 
 \begin{theorem}
 \label{thm:empty}
@@ -112,9 +120,15 @@ For every pair $(q,L_0)$ in
 there is no numerical semigroup $S$ of depth $q$ and $|L(S)|=L_0$ whose invariants satisfy (N1)--(N5).
 \end{theorem}
 
-We derive Theorem \ref{thm:boundary} from Theorem \ref{thm:empty}. A minimal-depth counterexample satisfies (N1)--(N5) by Lemma \ref{prop:N1N3} and Lemma \ref{prop:N4} below. At depth $5$ the sparse range excludes $|L|\le14$, and Theorem \ref{thm:empty} excludes $15\le|L|\le20$. At depth $6$ the sparse range excludes $|L|\le17$, and Theorem \ref{thm:empty} excludes $18\le|L|\le26$.
+The second statement excludes the next cases by a level-freezing search. Theorem \ref{thm:extfrontier} in Section \ref{sec:freezing} states it.
 
-Section \ref{sec:notation} fixes the notation and recalls the truncation identities, the exact criterion for the top-layer count and the depth bounds. Section \ref{sec:signatures} proves the conditions (N1)--(N5) and states the signature list. Section \ref{sec:search} proves the completeness of the primitive-residue search and records its outcome. Section \ref{sec:coverage} records the multiplicity coverage. Section \ref{sec:checks} lists the exact checks and the open frontier.
+We derive Theorem \ref{thm:boundary} from Theorem \ref{thm:empty} and Theorem \ref{thm:extfrontier}. A minimal-depth counterexample satisfies (N1)--(N5) by Lemma \ref{prop:N1N3} and Lemma \ref{prop:N4} below, and the sharpened capacity by Proposition \ref{prop:sharpcap}. At depth $5$ the sparse range excludes $|L|\le14$, Theorem \ref{thm:empty} excludes $15\le|L|\le20$, and Theorem \ref{thm:extfrontier} excludes $21\le|L|\le26$. At depth $6$ the sparse range excludes $|L|\le17$, Theorem \ref{thm:empty} excludes $18\le|L|\le26$, and Theorem \ref{thm:extfrontier} excludes $27\le|L|\le30$.
+
+We also correct a divisor screen of Kneser type that was used for the residual type-I signatures at depth four. The screen requires a level-set inequality for every admissible divisor of $m$. The theorem of Kneser gives the inequality only for the order of the actual stabilizer. Lemma \ref{lem:kneserscreen} states the valid minimum screen and a realizable counterexample to the all-divisor form.
+
+We next exhibit infinite families of formal top-heavy signatures at depths five and six. These signatures satisfy (N1)--(N5), the sharpened capacity, the exact criterion and the depth bounds, and they have $|L|\to\infty$ and $W_0<0$. Hence the arithmetic and capacity layer alone cannot bound $|L|$. Excluding general top-heavy counterexamples requires realisability or additive arguments.
+
+Section \ref{sec:notation} fixes the notation and recalls the truncation identities, the exact criterion for the top-layer count and the depth bounds. Section \ref{sec:signatures} proves the conditions (N1)--(N5) and states the signature list. Section \ref{sec:search} proves the completeness of the primitive-residue search and records its outcome. Section \ref{sec:coverage} records the multiplicity coverage. Section \ref{sec:freezing} proves the level-freezing lemmas and the extended frontier. Section \ref{sec:typeI} treats the residual type-I signatures at depth four. Section \ref{sec:k45} treats concentrated profiles at depth four. Section \ref{sec:formal} gives the infinite formal top-heavy signatures. Section \ref{sec:checks} lists the exact checks and the open frontier.
 
 \section{Notation and recalled results}
 \label{sec:notation}
@@ -500,9 +514,9 @@ We can now prove Theorem \ref{thm:boundary}.
 \begin{proof}[Proof of Theorem \ref{thm:boundary}]
 Let $S$ be a minimal-depth counterexample. By Theorem \ref{thm:topheavy}, $q\ge4$ and $\alpha_q\ge1$. By Lemmas \ref{prop:N1N3} and \ref{prop:N4}, conditions (N1)--(N4) hold.
 
-If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). Hence $|L|\ge21$.
+If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $21\le|L|\le26$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). Hence $|L|\ge27$.
 
-If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). Hence $|L|\ge27$. This proves the theorem.
+If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). Hence $|L|\ge31$. This proves the theorem.
 \end{proof}
 
 
@@ -515,7 +529,8 @@ We next prove that the search of Section \ref{sec:search} can be restricted leve
 \label{lem:offsetlevel}
 Let $W=\sum_{t=1}^r p_t$ be a sum of $r$ nonzero primitives. Put $L=\sum l_t$ and $U=\sum u_t$. Then
 \[
-\operatorname{lev}(W)=\left\lfloor\frac{W+\rho}{m}\right\rfloor=L+\left\lfloor\frac{U+\rho}{m}\right\rfloor.
+\operatorname{lev}(W)=\left\lfloor\frac{W+\rho}{m}\right\rfloor
+=L+\left\lfloor\frac{U+\rho}{m}\right\rfloor .
 \]
 If all $l_t\ge\ell+1$, then $\operatorname{lev}(W)\ge\ell+1$. If $\min l_t=\ell$ and $r\ge2$, then $\operatorname{lev}(W)\ge\ell+1$.
 \end{lemma}
@@ -583,7 +598,7 @@ The exact search uses these lemmas. It chooses the level-one primitives from off
 
 \begin{theorem}
 \label{thm:extfrontier}
-No numerical semigroup of depth $5$ with $|L|\in\{21,22,23,24\}$, or of depth $6$ with $|L|\in\{27,28\}$, satisfies the necessary conditions (N1)--(N5). Hence every minimal-depth counterexample satisfies $|L|\ge25$ at $q=5$ and $|L|\ge29$ at $q=6$.
+No numerical semigroup of depth $5$ with $|L|\in\{21,\dots,26\}$, or of depth $6$ with $|L|\in\{27,\dots,30\}$, satisfies the necessary conditions (N1)--(N5). Hence every minimal-depth counterexample satisfies $|L|\ge27$ at $q=5$ and $|L|\ge31$ at $q=6$.
 \end{theorem}
 
 \begin{proof}
@@ -595,11 +610,15 @@ The independent enumeration gives the following sharp lists and exact search out
 (5,22)&23\,008&11\,031&26\,014\,395&(0,0)\\
 (5,23)&39\,850&19\,344&54\,638\,156&(0,0)\\
 (5,24)&66\,181&33\,232&341\,796\,835&(0,0)\\
+(5,25)&107\,330&56\,122&787\,468\,671&(0,0)\\
+(5,26)&170\,871&88\,330&4\,645\,034\,729&(0,0)\\
 (6,27)&35\,205&14\,791&5\,065\,520&(0,0)\\
-(6,28)&66\,105&27\,451&11\,096\,614&(0,0)
+(6,28)&66\,105&27\,451&11\,096\,614&(0,0)\\
+(6,29)&116\,347&48\,657&31\,350\,813&(0,0)\\
+(6,30)&199\,374&83\,926&85\,802\,139&(0,0)
 \end{array}
 \]
-The search is sound and complete by Lemmas \ref{lem:freezing}--\ref{cor:topcount}. The positive controls and the $4\,008$ small Kunz signatures are realized as expected. Theorem \ref{thm:boundary} gave $|L|\ge21$ at $q=5$ and $|L|\ge27$ at $q=6$; the new rows exclude $21,\dots,24$ and $27,28$.
+The search is sound and complete by Lemmas \ref{lem:freezing}--\ref{cor:topcount}. The sharp rows are the rows that satisfy the sharpened capacity of Proposition \ref{prop:sharpcap}. A separate enumeration lists each sharp list again from the defining inequalities. It matches by exact set equality and by equal SHA-256 values. The positive controls and the $4\,008$ small Kunz signatures are realized as expected. Theorem \ref{thm:empty} excludes $|L|\le20$ at $q=5$ and $|L|\le26$ at $q=6$; the rows exclude $21,\dots,26$ and $27,\dots,30$. This proves the claim.
 \end{proof}
 
 We also record the sharpened capacity used to reduce the lists.
@@ -625,13 +644,38 @@ Every element counted by $\eta_j$ is a sum of $r\ge2$ primitives from $P\cap L\s
 
 For a minimal counterexample of critical type I, the semigroup $R=S\cup\{c-1\}$ has $W(R)=0$, $c(R)=c-1\in P(R)$ and $\rho(R)=\rho+1\le m-2$. The semigroup $R$ and $S$ have identical level data. Type I at $q=4$ is impossible for $n\le6$, so any type-I counterexample at $q=4$ has $n\ge7$ and $p_4\ge2$.
 
+We first recall the valid divisor screen and its all-divisor form. For $0\le r\le q$ let $L_r=\{i\in\mathbb Z/m\mathbb Z:\ell_i\le r\}$ be the level sets, where $\ell_i=\lfloor(w_i+\rho)/m\rfloor$ and $w_i\in X$ is the Ap\'ery element of residue $i$. Then $|L_r|=1+\sum_{j=1}^r\alpha_j$.
+
+\begin{corollary}[{\cite[Corollary 3.3]{WilfAperyRealisability}}]
+\label{lem:kneserscreen}
+Let $q\ge4$ and $a_1,\dots,a_k\ge1$ with $r=\sum_{t=1}^k a_t+k-1\le q-1$. Put $r^*=m-1-\rho$. If
+\[
+|L_r|<\min_{\substack{d\mid m,\ d<m\\ (m/d)\nmid r^*}}\ d
+\Bigl(\sum_{t=1}^k\Bigl\lceil\frac{|L_{a_t}|}{d}\Bigr\rceil-(k-1)\Bigr),
+\]
+then the signature is not realized by any numerical semigroup.
+\end{corollary}
+
+The next lemma recalls that the screen with every admissible divisor is not necessary.
+
+\begin{lemma}[{\cite[Lemma 3.4]{WilfAperyRealisability}}]
+\label{lem:kneserfalse}
+Let $q=4$, $m=4$, $\rho=0$, and let $S=\langle4,6,17,19\rangle$. Then $\Ap(S,4)=\{0,17,6,19\}$, $|L_1|=|L_3|=2$ and $r^*=3$. The divisor $d=1$ is admissible and fails the inequality of Lemma \ref{lem:kneserscreen}. The stabilizer of $L_1+L_1$ has order $d=2$, and the inequality holds for $d=2$.
+\end{lemma}
+
+We record the consequence for the screen. We apply the minimum form of Lemma \ref{lem:kneserscreen} with $k=2$ and $a_1=a_2=1$.
+
 \begin{theorem}
 \label{thm:typeIq4}
 None of the signatures in the $n=7$ or $n=8$ residual type-I lists is realizable by a numerical semigroup. Hence any type-I counterexample at $q=4$ satisfies $n\ge9$ and $p_4\ge2$.
 \end{theorem}
 
 \begin{proof}
-The $n=7$ list has $1\,748$ rows and the $n=8$ list has $28\,405$ rows. The sharpened capacity, the level-pair caps and the Kneser screen reduce them to $12$ and $892$ rows. The level-freezing search on the full $n=7$ list visits $18\,775\,974$ nodes and returns valid $=0$ and found $=0$. On the reduced lists it visits $35\,306$ nodes at $n=7$ and $279\,075\,961$ nodes at $n=8$, again with no realization. An independent search on the full lists visits $1\,091\,857\,237$ and $1\,304\,880\,009$ nodes with the same outcome.
+The $n=7$ list has $1\,748$ rows. The $n=8$ list has $28\,405$ rows, and the proved depth-four bound leaves $24\,533$ strict rows. The sharpened capacity of Proposition \ref{prop:sharpcap} leaves $833$ rows at $n=7$ and $11\,489$ rows at $n=8$. The caps (N5) leave $39$ rows at $n=7$ and $3\,142$ rows at $n=8$. The valid Kneser screen of Lemma \ref{lem:kneserscreen} removes none of these rows. The all-divisor form would remove $15$ rows at $n=7$ and $1\,038$ rows at $n=8$; Lemma \ref{lem:kneserfalse} shows that this form is not necessary.
+
+The level-freezing search on the full $n=7$ list visits $18\,775\,974$ nodes. It returns valid $=0$ and found $=0$. The search on all $3\,142$ surviving rows at $n=8$ visits $989\,155\,149$ nodes. It also returns valid $=0$ and found $=0$. This excludes both lists.
+
+A second exact route avoids the Kneser screen. It lists the $1\,748$ rows at $n=7$ and the $28\,405$ rows at $n=8$ again. Strengthened profile bounds remove all $1\,748$ rows at $n=7$ and $24\,339$ of the $24\,533$ strict rows at $n=8$. The $194$ remaining rows split into $163$ central rows and $31$ further rows. A Macaulay bound removes the $163$ central rows. A primitive-offset search on the $31$ further rows reports found $=0$. This gives a second proof of the exclusion for $n=7$ and $n=8$.
 \end{proof}
 
 \section{Concentrated realisability at depth four}
@@ -689,6 +733,117 @@ Every concentrated depth-four numerical semigroup with $K=5$ satisfies $W\ge0$.
 If $W_0\ge0$, then $W=W_0+p_4(|L|-4)\ge0$. If $W_0<0$, the signature is among the $19$ signatures of Theorem \ref{thm:k5signatures}; the six excluded signatures cannot occur, so it is one of the remaining $13$. Here $|L|-4\ge29$ and $-W_0=20-\mathrm{defect}-\rho\le20$. If $W<0$, then $p_4(|L|-4)<-W_0\le20$ forces $p_4=0$. Hence $m=d_4\in\{50,52,\dots,58\}$ and $0\le\rho\le19-\mathrm{defect}$: $108$ finite cases. Exhaustive exact enumeration of all $\binom{\tau-1}{5}$ sets $\Delta$ over these cases gives $207\,737\,039$ candidates, $16\,001$ with $p_4=0$ and none with $W_0<0$.
 \end{proof}
 
+\section{Infinite formal top-heavy signatures}
+\label{sec:formal}
+
+We next show that the arithmetic and capacity conditions alone admit top-heavy signatures at depths five and six with unbounded $|L|$ and $W_0<0$. We use the notation of Sections \ref{sec:notation} and \ref{sec:signatures}. In particular, $\alpha_0=1$, $H=\sum_{i=0}^{q-1}\alpha_i$, $\delta=\sum_{i=1}^{q-2}(q-1-i)\alpha_i$ and $|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i$.
+
+We first give the family at depth five. For every integer $t\ge1$ put $A=600t$ and
+\[
+B=\frac{A^2}{4},\qquad C=\frac{A^3}{6},\qquad D=\frac{A^4}{24}-\frac{A^3}{100},
+\]
+\[
+n=A+1,\quad H=1+A+B+C+D,\quad \delta=3A+2B+C,\quad |L|=5+4A+3B+2C+D,
+\]
+\[
+E=\frac{n|L|-5H}{5}+\frac{A^4}{240},\quad m=H+E,\quad e=n,\quad \rho=0.
+\]
+Let $\sigma_5(t)$ be the signature of depth $5$, profile $p=(A+1,0,0,0)$, $p_5=0$ and level counts $(\alpha_0,\alpha_1,\dots,\alpha_5)=(1,A,B,C,D,E)$.
+
+\begin{proposition}
+\label{prop:formalq5}
+For every integer $t\ge1$, the signature $\sigma_5(t)$ consists of integers with $m\ge20$ and $e<m/3$. It satisfies the exact criterion of Theorem \ref{thm:criterion}, the conditions (N1)--(N5) and the sharpened capacity of Proposition \ref{prop:sharpcap}.
+\end{proposition}
+
+\begin{proof}
+For $t\ge1$ the numbers $A=600t$, $B=90\,000t^2$, $C=36\,000\,000t^3$ and $D=5\,400\,000\,000t^4-2\,160\,000t^3$ are integers. The identity $|L|=\sum_{i=0}^{4}(5-i)\alpha_i$ holds by construction. Since $d_5=m-p_5=m=H+E$, the identity $W_0=n|L|-5d_5+\rho$ gives $W_0=n|L|-5H-5E=-A^4/48$. The exact criterion of Theorem \ref{thm:criterion} holds because $p_5=0$ lies in the interval $[p_{\min},p_{\max}]$. Conditions (N1)--(N5) and the sharpened capacity of Proposition \ref{prop:sharpcap} hold by exact integer verification. To cover all $t\ge1$, put $t=s+1$ with $s\ge0$. Each required inequality becomes a polynomial in $s$. Its coefficients are nonnegative integers, and at least one is positive. The branches of the minima in (N5) and in Proposition \ref{prop:sharpcap} are fixed by exact integer comparisons. This proves the claim for every $t\ge1$.
+\end{proof}
+
+We next compute the Wilf numbers of this signature.
+
+\begin{proposition}
+\label{prop:formalq5W}
+For every integer $t\ge1$, the signature $\sigma_5(t)$ has
+\[
+W_0=W=-\frac{A^4}{48}=-2\,700\,000\,000\,t^4<0.
+\]
+\end{proposition}
+
+\begin{proof}
+The computation of $W_0$ in the proof of Proposition \ref{prop:formalq5} gives $W_0=-A^4/48$. Proposition \ref{prop:22} and $p_5=0$ give $W=W_0$. Substitution of $A=600t$ gives $-2\,700\,000\,000\,t^4$.
+\end{proof}
+
+We next compute its truncation values.
+
+\begin{proposition}
+\label{prop:formalq5T}
+For every integer $t\ge1$, the truncation $T$ of the signature $\sigma_5(t)$ satisfies
+\[
+W_0(T)=1800t(4800t^2+500t+1)>0,\qquad W(T)>0.
+\]
+\end{proposition}
+
+\begin{proof}
+We use the truncation invariants of Lemmas \ref{lem:truncation} and \ref{lem:truncinv}. A direct substitution in the formulas of Theorem \ref{thm:criterion} gives $W_0(T)=1800t(4800t^2+500t+1)>0$. Also $|L(T)|-4=\delta=3A+2B+C>0$ and $E>0$. Since $W(T)=W_0(T)+E(|L(T)|-4)$, we get $W(T)>0$.
+\end{proof}
+
+We next give the family at depth six. For every integer $t\ge1$ put $A=3600t$ and
+\[
+B=\frac{A^2}{4},\quad C=\frac{A^3}{6}-\frac{A^2}{100},\quad
+D=\frac{3A^4}{80}-\frac{A^3}{100},\quad F=\frac{A^5}{150}-\frac{A^4}{100},
+\]
+\[
+n=A+1,\quad H=1+A+B+C+D+F,\quad \delta=4A+3B+2C+D,
+\]
+\[
+|L|=6+5A+4B+3C+2D+F,\quad E=\frac{n|L|-6H}{6}+\frac{A^4}{240},
+\]
+\[
+m=H+E,\quad e=n,\quad \rho=0.
+\]
+Let $\sigma_6(t)$ be the signature of depth $6$, profile $p=(A+1,0,0,0,0)$, $p_6=0$ and level counts $(\alpha_0,\alpha_1,\dots,\alpha_6)=(1,A,B,C,D,F,E)$.
+
+\begin{proposition}
+\label{prop:formalq6}
+For every integer $t\ge1$, the signature $\sigma_6(t)$ consists of integers with $m\ge20$ and $e<m/3$. It satisfies the exact criterion of Theorem \ref{thm:criterion}, the conditions (N1)--(N5) and the sharpened capacity of Proposition \ref{prop:sharpcap}.
+\end{proposition}
+
+\begin{proof}
+The argument is the same as in the proof of Proposition \ref{prop:formalq5}. The displayed numbers are integers for $t\ge1$. The level identity $|L|=\sum_{i=0}^{5}(6-i)\alpha_i$ holds by construction. The exact criterion holds with $p_6=0$ in $[p_{\min},p_{\max}]$. Conditions (N1)--(N5) and the sharpened capacity of Proposition \ref{prop:sharpcap} hold by exact integer verification. After the substitution $t=s+1$ with $s\ge0$, each required inequality is a polynomial in $s$ with nonnegative integer coefficients, and at least one coefficient is positive.
+\end{proof}
+
+We next compute the Wilf numbers of the depth-six signature.
+
+\begin{proposition}
+\label{prop:formalq6W}
+For every integer $t\ge1$, the signature $\sigma_6(t)$ has
+\[
+W_0=W=-4\,199\,040\,000\,000\,t^4<0.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $d_6=m=H+E$, the identity $W_0=n|L|-6d_6+\rho$ gives $W_0=n|L|-6H-6E=-A^4/40$. Proposition \ref{prop:22} and $p_6=0$ give $W=W_0$. Substitution of $A=3600t$ gives $-4\,199\,040\,000\,000\,t^4$.
+\end{proof}
+
+We next compute its truncation value.
+
+\begin{proposition}
+\label{prop:formalq6T}
+For every integer $t\ge1$, the truncation $T$ of the signature $\sigma_6(t)$ satisfies $W_0(T)>0$.
+\end{proposition}
+
+\begin{proof}
+The argument is the same as in the proof of Proposition \ref{prop:formalq5T}. A direct substitution in the formulas of Theorem \ref{thm:criterion} gives $W_0(T)>0$.
+\end{proof}
+
+We record the consequence for the arithmetic and capacity layer.
+
+\begin{remark}
+\label{rem:formalconsequence}
+Propositions \ref{prop:formalq5} and \ref{prop:formalq6} give formal signatures at $q=5$ and $q=6$ with $|L|$ arbitrarily large and $W_0<0$. These signatures satisfy (N1)--(N5), the sharpened capacity of Proposition \ref{prop:sharpcap}, the exact criterion of Theorem \ref{thm:criterion} and the depth bounds of Theorems \ref{thm:depth4}--\ref{thm:depth6}. Hence an argument that uses only these conditions cannot bound $|L|$. A proof of general top-heavy exclusion needs realisability or additive structure.
+\end{remark}
+
 \section{Checks and comments}
 \label{sec:checks}
 
@@ -700,7 +855,34 @@ The search program is exact integer code. Its saved outputs report valid $=0$ an
 
 The coverage thresholds and failing multiplicities of Table \ref{tab:coverage} were recomputed with exact integer arithmetic. In particular, at $(q,L_0)=(5,17)$ the threshold is $30$ and the matching-failing values are $20,21,22,24,\dots,29$; the largest signature multiplicity is $24$. At $(5,16)$ the threshold is $22$ and the failing values are $20,21$; the largest signature multiplicity is $22$.
 
-The open frontier is as follows. At $q=5$, $|L|=21$ has $12\,906$ rows and $1\,252$ distinct signatures, with $m\le40$ and $271\,386\,842\,663$ primitive choices; the $B_3$ threshold is $48$ and the matching-failing values are $20,\dots,47$. At $q=6$, $|L|=27$ has $35\,205$ rows and $3\,048$ distinct signatures, with $m\le41$ and $249\,986\,297\,245$ primitive choices; the threshold is $43$ and the failing values are $20,\dots,42$. These next cases are open. General top-heavy exclusion at $q=5,6$ for all $|L|$ remains open, and the conjecture of Wilf itself remains open.
+The sharp lists of Theorem \ref{thm:extfrontier} at $(5,25)$, $(5,26)$, $(6,29)$ and $(6,30)$ have $56\,122$, $88\,330$, $48\,657$ and $83\,926$ rows. The level-freezing search visits $787\,468\,671$, $4\,645\,034\,729$, $31\,350\,813$ and $85\,802\,139$ nodes. All four searches report valid $=0$ and found $=0$. A separate exact enumeration lists the four sharp lists again from the defining inequalities. It matches by set equality and by equal SHA-256 values.
+
+The divisor screen check counts $3\,084$ failures among $69\,680$ realizable depth-four semigroups with $m\le10$. On the residual type-I lists the all-divisor test removes $15$ of $39$ rows at $n=7$ and $1\,038$ of $3\,142$ rows at $n=8$. The valid minimum screen removes none. For $n=7$ the full $1\,748$-row search visits $18\,775\,974$ nodes. For $n=8$ the search on all $3\,142$ rows visits $989\,155\,149$ nodes. Both report valid $=0$ and found $=0$. The second route lists $1\,748$ rows at $n=7$ and $28\,405$ rows at $n=8$ again. It removes all $1\,748$ rows at $n=7$ and $24\,339$ of the $24\,533$ strict rows at $n=8$ by strengthened profile bounds. Of the $194$ remaining rows, a Macaulay bound removes $163$ and a primitive-offset search on $31$ rows reports found $=0$.
+
+The identities and inequalities of Propositions \ref{prop:formalq5}--\ref{prop:formalq6T} were checked as exact polynomials in $t$ after the substitution $t=s+1$ with $s\ge0$. Every coefficient is a nonnegative integer, and at least one is positive. The branches of the minima in (N5) and in Proposition \ref{prop:sharpcap} were fixed by exact integer comparisons. No floating point occurs.
+
+The carry-charging bound $p_q<M(n-1)$, with $M(s)=\max_{1\le r\le s-1}r(s-r)/(r+1)$, is Theorem 3.3 of \cite{WilfCounterexampleObstructions}. We also record the published filters $g=c-|L|\le100$, $g\le120$ when $\rho=0$, and $c\le200$ of \cite{Bacher2026}; the last has an external completeness caveat. Table \ref{tab:screens} lists the surviving row counts. These screens are separate from the exact-search certificates.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{*{7}{r}}
+$(q,L)$ & sharp rows & carry & genus/special & Bacher & exact (carry) & published\\ \hline
+$(5,21)$ & 6\,204 & 172 & 2\,091 & 6\,204 & 6\,032 & 0\\
+$(5,22)$ & 11\,031 & 351 & 2\,360 & 11\,031 & 10\,680 & 0\\
+$(5,23)$ & 19\,344 & 693 & 2\,330 & 19\,283 & 18\,651 & 25\\
+$(5,24)$ & 33\,232 & 1\,399 & 1\,567 & 31\,975 & 31\,833 & 918\\
+$(5,25)$ & 56\,122 & 2\,604 & 71 & 46\,697 & 53\,518 & 7\,630\\
+$(5,26)$ & 88\,330 & 4\,274 & 115 & 62\,555 & 84\,056 & 22\,184\\
+$(6,27)$ & 14\,791 & 137 & 13 & 14\,747 & 14\,654 & 24\\
+$(6,28)$ & 27\,451 & 484 & 15 & 26\,500 & 26\,967 & 631\\
+$(6,29)$ & 48\,657 & 1\,303 & 0 & 42\,841 & 47\,354 & 4\,513\\
+$(6,30)$ & 83\,926 & 3\,083 & 0 & 63\,763 & 80\,843 & 17\,080
+\end{tabular}
+\caption{Additional screens of the sharp lists. The third and fourth columns count rows removed by the carry bound and by the published genus filters. The last two columns count survivors.}\label{tab:screens}
+\end{table}
+
+The open frontier is as follows. The next cases are $|L|=27$ at $q=5$ and $|L|=31$ at $q=6$. Their signatures are not listed here. General top-heavy exclusion at $q=5,6$ for all $|L|$ remains open. Type-I exclusion at $q=4$ for $n\ge9$ remains open. Critical-edge types I and II in general remain open. The concentrated classification for $K\ge6$ remains open. The completion inequality and the conjecture of Wilf itself remain open.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -721,6 +903,17 @@ Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six an
 \bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralQ4}
 % ours: earlier paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for every profile: a proof of Eliahou--Fromentin Conjecture 4.2. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfAperyRealisability}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Realisability and additive combinatorics of Ap\'ery level sets in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfCounterexampleObstructions}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Obstructions to counterexamples in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Bacher(2026)]{Bacher2026}
+Bacher, A.: Families of Eliahou semigroups linked to Farey intervals. arXiv:2604.25051 (2026).
 
 \bibitem[Delgado(2020)]{Delgado2020Survey}
 Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).

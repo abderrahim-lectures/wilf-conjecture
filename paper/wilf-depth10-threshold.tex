@@ -1,4 +1,4 @@
-% Version: v6 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; all profiles at depths eleven and twelve; profile-dependent constants
+% Version: v7 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; all profiles at depths eleven to fifteen; profile-dependent constants
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{6}
+\newcommand{\paperversion}{7}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -70,6 +70,9 @@ We prove a type-window bound $W_0-\rho\ge C_T(p)$ for non-concentrated profiles.
 We prove $C_T(p)\ge I_{\mathrm{full}}(p)-nL_p$ for every $q\ge4$ and $n\ge2$.
 We prove an exact identity $W_0-\rho=n(n-1)(q-1)-nL_p$ for high-level profiles with $p_1=1$ and $2(J-1)\ge q$.
 We prove that $W_0(S)-\rho(S)\ge\Bq_q(n)$ for every depth $q\ge10$ with $p_{q-1}>0$ and $n\ge2$.
+We prove $W_0(S)\ge\Bq_{13}(n)$ for every numerical semigroup of depth $13$ and every $n\ge1$.
+We prove $W_0(S)\ge\Bq_q(n)$ for every numerical semigroup of depth $14$ or $15$ and every $n\ge1$.
+Hence the corrected general-profile bound holds for every profile at every depth at most $15$.
 \end{abstract}
 
 \section{Introduction}
@@ -89,7 +92,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 The earlier papers of the series prove the depth-four and depth-five concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the band bound $W_0-\rho+nL_p\ge\Bq_q(n)$ with its strict form and the extended sparse range \cite{WilfCorrectedGeneralProfiles,WilfStrictBandSparse}.
 
-We settle depth ten and the strong-failure threshold in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:q1112} proves the base bound at depths eleven and twelve for $n\le6$ and then the bound for every profile and every $n$. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
+We settle depth ten, the strong-failure threshold and the next three depths in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:q1112} proves the base bound at depths eleven and twelve for $n\le6$ and then the bound for every profile and every $n$. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:profile} proves the profile-dependent constants and the top-layer bound at every depth at least ten. Section \ref{sec:q131415} proves the corrected bound at depths thirteen, fourteen and fifteen. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -399,7 +402,7 @@ We now extend the certificates to the residual profiles.
 
 \begin{lemma}
 \label{lem:window}
-Let $q\in\{11,12\}$, let $p=(p_1,\dots,p_{q-2})$ with $p_1\ge1$, $\sum_{j=1}^{q-2}p_j=n$ and $p_{q-1}=0$, and put $b_1=p_1-1$ and $b_u=p_u$ for $2\le u\le q-2$. Let $\tau$ be a multiset of $r\ge2$ levels from $b$, with multiplicities $n_u$, $S_\tau=\sum_u u\,n_u$ and $c_1=n_1+1-r$. Let $x_{\tau,j}$ count the elements of $X_j$ that are sums of exactly $r$ elements of $B_0=(P\cap L)\setminus\{m\}$ with level multiset $\tau$. If $x_{\tau,j}>0$, then
+Let $q\ge4$, let $p=(p_1,\dots,p_{q-2})$ with $p_1\ge1$, $\sum_{j=1}^{q-2}p_j=n$ and $p_{q-1}=0$, and put $b_1=p_1-1$ and $b_u=p_u$ for $2\le u\le q-2$. Let $\tau$ be a multiset of $r\ge2$ levels from $b$, with multiplicities $n_u$, $S_\tau=\sum_u u\,n_u$ and $c_1=n_1+1-r$. Let $x_{\tau,j}$ count the elements of $X_j$ that are sums of exactly $r$ elements of $B_0=(P\cap L)\setminus\{m\}$ with level multiset $\tau$. If $x_{\tau,j}>0$, then
 \[
 \max\bigl(r,\ S_\tau+\min(0,c_1),\ 2\bigr)\le j\le \min\bigl(q,\ S_\tau+r-1\bigr).
 \]
@@ -621,7 +624,7 @@ We next extend the top-layer theorem to all depths at least ten.
 
 \begin{theorem}
 \label{thm:toplayerallq}
-Let $q\ge10$ and let $S$ be a depth-$q$ numerical semigroup with $p_{q-1}=s>0$ and $n\ge2$. Then
+Every numerical semigroup $S$ of depth $q\ge10$ with $p_{q-1}=s>0$ and $n\ge2$ satisfies
 \[
 W_0(S)-\rho(S)\ \ge\ \Bq_q(n).
 \]
@@ -636,6 +639,291 @@ where $M_q(k)=\max_j(q-j)\binom{k+j-1}{j}$. The inequality follows from unimodal
 \end{proof}
 
 The exact verifier for Theorem \ref{thm:toplayerallq} checks the increments, the reduction to $s=1$ and the binomial inequality on the finite range. The case $s=1$ was already covered by Theorem \ref{thm:toplayer}; the new content is the reduction for all $s$ and all $q\ge10$.
+
+\section{The corrected bound at depths thirteen, fourteen and fifteen}
+\label{sec:q131415}
+
+We extend the corrected general-profile bound to depths thirteen, fourteen and fifteen. Put
+\[
+\Delta_q(n):=\Phi_q(n)-\Bq_q(n),\qquad \mathrm{Slack}_q(n):=\Delta_q(n)-\Delta_{q-1}(n).
+\]
+We first recall the truncation identity and the band table of the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 2.10]{WilfGeneralProfiles}}]
+\label{lem:trunc}
+Let $q\ge4$, and let $S$ have depth $q$ with $p_{q-1}=0$. Put $T=(S\cap[0,c-m))\cup[c-m,\infty)$. Then $T$ is a numerical semigroup of multiplicity $m$, conductor $c-m$, depth $q-1$, the same $\rho$ and $n$, and profile $(p_1,\dots,p_{q-2})$. Also $\alpha_i(T)=\alpha_i(S)$ for $0\le i\le q-1$.
+\end{lemma}
+
+We next recall the gap recurrence for this truncation.
+
+\begin{lemma}[{\cite[Lemma 2.11]{WilfGeneralProfiles}}]
+\label{lem:gaprec}
+Under the hypotheses of Lemma \ref{lem:trunc}, put $C:=\sum_{i=0}^{q-1}\alpha_i(S)$ and $G_q(S):=W_0(S)-\Phi_q(n)$. Then $C=d_{q-1}(T)$ and
+\[
+G_q(S)=G_{q-1}(T)+R_q,\qquad
+R_q=(n-1)C-q\,\alpha_q(S)+\binom{n+q-3}{q-1}.
+\]
+\end{lemma}
+
+We next recall the band counts of the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 2.7]{WilfGeneralProfiles}}]
+\label{lem:bands}
+Let $S$ have depth $q\ge4$, and put $A=P\cap L$. For $r\ge2$ and $1\le j\le q$ let $\beta_{j,r}$ count the elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$. For $j=q$ we take $X_q\setminus P$ in place of $X_j$. Then $h_1^{(w)}=\sum_{j=1}^{\min(w,q-1)}p_j-1$ and $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$ for $r\ge2$ and $w\ge1$.
+\end{lemma}
+
+We next recall the condensed Macaulay bound for the bands.
+
+\begin{lemma}[{\cite[Lemma 2.8]{WilfGeneralProfiles}}]
+\label{lem:bandmac}
+Let $w\ge1$. Then $h_1^{(w)}\le n-1$. For $r\ge2$ one has $r\,h_r^{(w)}\le(h_1^{(w)}+r-1)h_{r-1}^{(w)}$.
+\end{lemma}
+
+We next normalize the bands and record two sums.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfGeneralProfiles}}]
+\label{lem:bandq}
+Put $B_r:=\binom{n+r-2}{r}$, $W_r:=q+1-r$ and $\lambda_{r,w}:=h_r^{(w)}/B_r$ for $2\le r\le q$ and $0\le w\le W_r$, with $\lambda_{r,0}:=0$. Then $0\le\lambda_{r,w}\le1$, $\lambda_{r,w}\le\lambda_{r,w+1}$, and $\lambda_{r,w}\le\lambda_{r-1,w}$ for $r\ge3$. Also
+\[
+\alpha_q(S)=\sum_{r=2}^q B_r\bigl(\lambda_{r,W_r}-\lambda_{r,W_r-1}\bigr),\qquad
+C=n+\sum_{r=2}^{q-1}B_r\lambda_{r,W_r-1}.
+\]
+\end{lemma}
+
+We next record the values of the defect function on Boolean tables.
+
+\begin{lemma}
+\label{lem:boolval}
+Let $q\ge4$ and $n\ge2$. Put $F_q(n;\lambda):=q\,\alpha_q(S)-(n-1)C-\binom{n+q-3}{q-1}$ and $M_{\mathrm{neg}}^{\mathrm{noB}}(q,n):=-(n-1)n-\binom{n+q-3}{q-1}$. For $0\le\theta\le1$ put $\lambda^\theta_{r,w}:=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$. Then
+\[
+F_q(n;\lambda)=\int_0^1F_q(n;\lambda^\theta)\,d\theta.
+\]
+Every Boolean table $\lambda^\theta$ either has no B-row, with $F_q(n;\lambda^\theta)\le M_{\mathrm{neg}}^{\mathrm{noB}}(q,n)$, or has a unique B-row $k\in\{2,\dots,q\}$, with
+\[
+F_q(n;\lambda^\theta)=F_q^{(k)}(n):=q\binom{n+k-2}{k}
+-(n-1)\binom{n+k-2}{k-1}-\binom{n+q-3}{q-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:bandq}, $F_q(n;\lambda)$ is affine in the entries $\lambda_{r,w}$. The integral identity follows from $\lambda_{r,w}=\int_0^1\lambda^\theta_{r,w}\,d\theta$.
+
+A Boolean table has monotone rows, so row $r$ has the form $0^{s_r}1^{W_r-s_r}$ for a unique cutoff $s_r\in\{0,\dots,W_r\}$. Call row $r$ type A if $s_r\le W_r-2$, type B if $s_r=W_r-1$, and type C if $s_r=W_r$. The vertical inequality forces $s_{r+1}\ge\min(s_r,W_{r+1})$. Hence every row after a B-row or C-row is type C, and there is at most one B-row.
+
+A type A row contributes $\lambda_{r,W_r-1}=1$ and $\lambda_{r,W_r}-\lambda_{r,W_r-1}=0$. A B-row contributes $0$ and $1$, and a C-row contributes $0$ and $0$. If there is no B-row, then $\alpha_q=0$ and $C\ge n$, which gives the bound $M_{\mathrm{neg}}^{\mathrm{noB}}(q,n)$. If the unique B-row is $k$, then rows $2,\dots,k-1$ are type A, so $\alpha_q=B_k$ and the hockey-stick identity gives $C=\binom{n+k-2}{k-1}$. Substitution gives the formula for $F_q^{(k)}(n)$. Since $\binom{n+k-2}{k}=\frac{n-1}{k}\binom{n+k-2}{k-1}$, the case $k=q-1$ gives $F_q^{(q-1)}(n)=0$.
+\end{proof}
+
+We next record the base certificates at depth thirteen.
+
+\begin{lemma}
+\label{lem:baseq13}
+Let $S$ have depth $13$, $p_{12}=0$ and $3\le n\le9$. Then $W_0(S)\ge\Bq_{13}(n)$.
+\end{lemma}
+
+\begin{proof}
+We use the base relaxation of Lemma \ref{lem:basecert} at depth $13$. Exact rational dual certificates cover $75\,570$ profiles: $66$, $286$, $1\,001$, $3\,003$, $8\,008$, $19\,448$ and $43\,758$ for $n=3,\dots,9$. They cover $6\,952\,440$ profile-cell cases with no missing profile, no bad coverage and no duplicate. The minimum exact lower bounds on $W_0(S)-\Bq_{13}(n)$ are $3$, $18$, $15$, $81/5$, $21$, $16$ and $9$ for $n=3,\dots,9$. All are larger than $-1$. Weak duality and integrality give $W_0(S)\ge\Bq_{13}(n)$.
+\end{proof}
+
+We next bound the normalized band at level three in terms of the first three levels.
+
+\begin{lemma}
+\label{lem:rhobound}
+Let $q\ge4$, let $S$ have depth $q$ with $p_{q-1}=0$, put $r:=q-2$ and $\rho:=\lambda_{r,3}$, and put $P_3:=p_1+p_2+p_3$.
+\begin{enumerate}[label=(\roman*)]
+\item If $P_3<n$, then
+\[
+\rho\le\frac{n-2}{n+q-4}.
+\]
+\item If $P_3=n$ and $p_3\ge1$, then
+\[
+\rho\le\max_{1\le b_3\le n-1}
+\frac{\binom{b_{12}+r-1}{r}+b_3\binom{b_{12}+r-2}{r-1}}
+{\binom{n+r-2}{r}},
+\qquad b_{12}:=n-1-b_3.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $B:=P\cap L\setminus\{m\}$. For (i), Lemma \ref{lem:bands} gives $h_1^{(3)}=P_3-1\le n-2$. Lemma \ref{lem:bandmac} gives $u\,h_u^{(3)}\le(h_1^{(3)}+u-1)h_{u-1}^{(3)}$ for $u\ge2$. Divide by $uB_u=(n+u-2)B_{u-1}$ to get
+\[
+\lambda_{u,3}\le\frac{h_1^{(3)}+u-1}{n+u-2}\,\lambda_{u-1,3}
+\le\frac{n+u-3}{n+u-2}\,\lambda_{u-1,3}.
+\]
+Also $h_2^{(3)}\le\binom{h_1^{(3)}+1}{2}\le\binom{n-1}{2}$, so $\lambda_{2,3}\le(n-2)/n$. Multiplication over $3\le u\le r$ gives
+\[
+\rho=\lambda_{r,3}\le\frac{n-2}{n}\prod_{u=3}^{r}\frac{n+u-3}{n+u-2}
+=\frac{n-2}{n+r-2}=\frac{n-2}{n+q-4}.
+\]
+For (ii), let $x$ be an element counted by $h_r^{(3)}$. It is a sum of $r$ elements of $B$ in levels at least $1$. Let $n_u$ be the number of summands in level $u$, and put $S_\tau:=\sum_u u\,n_u$ and $c_1:=n_1+1-r$. The window computation of Lemma \ref{lem:window} shows that the level of $x$ is at least $S_\tau+\min(0,c_1)$. Since $\sum_u n_u=r$, we have
+\[
+S_\tau+c_1=r+1+\sum_{u\ge2}(u-2)n_u.
+\]
+If $n_3\ge2$ or some summand has level at least $4$, then $S_\tau+c_1\ge r+3=q+1$. If instead $c_1\ge0$, then $S_\tau\ge r+3$ in the same two cases. Hence the level of $x$ is at least $q+1$ whenever $n_3\ge2$ or a summand has level at least $4$. This is impossible for an Ap\'ery element of level at most $q$. Hence every contributing multiset uses only levels $1,2,3$, with at most one element of level $3$. The number of such multisets of size $r$ from $B$ is at most $\binom{b_{12}+r-1}{r}+b_3\binom{b_{12}+r-2}{r-1}$, with $b_3:=p_3$ and $b_{12}:=n-1-b_3$. Distinct multisets give distinct Ap\'ery elements, so $h_r^{(3)}$ is at most this number. Division by $B_r=\binom{n+r-2}{r}$ proves the claim.
+\end{proof}
+
+We next record the support-$\{1,2\}$ boundary certificates at depth thirteen.
+
+\begin{lemma}
+\label{lem:support12q13}
+Let $S$ have depth $13$ with $p_{12}=0$, $p_3=0$, $p_1+p_2=n\in\{12,13\}$ and $p_2\ge1$. Then $W_0(S)\ge\Bq_{13}(n)$.
+\end{lemma}
+
+\begin{proof}
+There are $23$ such profiles, $11$ at $n=12$ and $12$ at $n=13$. Exact rational dual certificates cover all of them on $92$ Farey cells each. The package has $1\,479$ records, with $7$ free records and $1\,472$ cell records, and covers $2\,116$ profile-cell cases. An independent exact verifier rebuilds the cell-free and cell-wise programs from the definitions. It finds $23$ profiles, no missing profile, no bad coverage and no duplicate. The minimum exact lower bounds are $36$ at $n=12$, for the profile $(5,7)$, and $70\,582\,395\,623/1\,560\,090>45\,242$ at $n=13$, for the profile $(12,1)$. All bounds are larger than $-1$. Weak duality and integrality give $W_0(S)\ge\Bq_{13}(n)$.
+\end{proof}
+
+We can now prove the depth-thirteen bound.
+
+\begin{theorem}
+\label{thm:q13all}
+Let $S$ be a numerical semigroup of depth $13$. For every $n\ge1$,
+\[
+W_0(S)\ \ge\ \Bq_{13}(n).
+\]
+\end{theorem}
+
+\begin{proof}
+If $n=1$, then $P\cap L=\{m\}$, $d_{13}=1$ and $|L|=13$ by Proposition \ref{prop:45}. Hence $W_0=\rho\ge0=\Bq_{13}(1)$. If $n=2$, then $W_0(S)\ge0$ by Theorem \ref{thm:n2}, and the index $k=3$ gives $\Bq_{13}(2)\le0$. Hence $W_0(S)\ge\Bq_{13}(2)$.
+
+If $p_{12}>0$, then Theorem \ref{thm:toplayerallq} with $q=13$ gives $W_0(S)\ge\Bq_{13}(n)$ for $n\ge2$. Assume now that $p_{12}=0$. If $n\ge14$, then Corollary \ref{cor:largen} gives $W_0(S)\ge\Phi_{13}(n)$, and Lemma \ref{lem:criterion} gives $\Bq_{13}(n)=\Phi_{13}(n)$ because $n\ge13$. Hence $W_0(S)\ge\Bq_{13}(n)$.
+
+It remains to treat $p_{12}=0$ and $3\le n\le13$. For $3\le n\le7$ the bound is Lemma \ref{lem:baseq13}. We next prove the case $8\le n\le11$. Let $T$ be the truncation of Lemma \ref{lem:trunc}; then $T$ has depth $12$. Theorem \ref{thm:q1112all} gives $W_0(T)\ge\Bq_{12}(n)$, so $G_{12}(T)\ge-\Delta_{12}(n)$. Lemma \ref{lem:trunc} and $R_{13}=-F_{13}(n;\lambda)$ give
+\[
+W_0(S)-\Bq_{13}(n)=G_{12}(T)-F_{13}(n;\lambda)+\Delta_{13}(n)
+\ge\mathrm{Slack}_{13}(n)-F_{13}(n;\lambda).
+\]
+By Lemma \ref{lem:boolval}, $F_{13}(n;\lambda)$ is an average of Boolean values. Hence it is enough to bound every Boolean value at $q=13$ by $\mathrm{Slack}_{13}(n)$. The exact evaluation is given in Table \ref{tab:q13caseA}. For $n=8,9,10,11$ the maximum $6\,188$, $13\,260$, $25\,194$, $41\,990$ equals $\mathrm{Slack}_{13}(n)$, and the no-B-row bound is negative. Hence $F_{13}(n;\lambda)\le\mathrm{Slack}_{13}(n)$, and $W_0(S)\ge\Bq_{13}(n)$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{c r r r r}
+\hline
+$n$ & $\Delta_{13}(n)$ & $\mathrm{Slack}_{13}(n)$ & $\max_{2\le k\le13}F_{13}^{(k)}(n)$ & $M_{\mathrm{neg}}^{\mathrm{noB}}(13,n)$ \\
+\hline
+8 & $13\,196$ & $6\,188$ & $6\,188$ & $-18\,620$ \\
+9 & $25\,113$ & $13\,260$ & $13\,260$ & $-50\,460$ \\
+10 & $41\,890$ & $25\,194$ & $25\,194$ & $-126\,060$ \\
+11 & $58\,665$ & $41\,990$ & $41\,990$ & $-294\,040$ \\
+\hline
+\end{tabular}
+\caption{Exact values for the Case A table at $q=13$.}
+\label{tab:q13caseA}
+\end{table}
+
+We next treat $n\in\{12,13\}$. Put $\rho:=\lambda_{11,3}$ and $F:=F_{13}^{(11)}(n)$. Lemma \ref{lem:boolval} gives $F>0$ and $F_{13}^{(12)}(n)=0$. Put
+\[
+M_{\mathrm{neg}}:=\max\Bigl(
+\max_{2\le k\le10}F_{13}^{(k)}(n),\
+M_{\mathrm{neg}}^{\mathrm{noB}}(13,n)\Bigr).
+\]
+
+For $0\le\theta\le1$ let $\mu_k$ be the measure of the set where $\lambda^\theta$ has B-row $k$. B-row $12$ requires $\theta\in(\lambda_{12,1},\lambda_{12,2}]$. B-row $11$ requires $\theta\in(\lambda_{11,2},\lambda_{11,3}]$. Since $\lambda_{12,2}\le\lambda_{11,2}$, we get $\mu_{11}+\mu_{12}\le\lambda_{11,3}=\rho\le1$. Every other Boolean value is at most $M_{\mathrm{neg}}<0$. Lemma \ref{lem:boolval} therefore gives
+\[
+F_{13}(n;\lambda)\le M_{\mathrm{neg}}(1-\rho)+F\rho.
+\]
+Put $\rho_{\mathrm{req}}:=(\mathrm{Slack}_{13}(n)-M_{\mathrm{neg}})/(F-M_{\mathrm{neg}})$. Then $F_{13}(n;\lambda)\le\mathrm{Slack}_{13}(n)$ whenever $\rho\le\rho_{\mathrm{req}}$. Table \ref{tab:q13caseBC} lists the exact constants.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{c r r r r}
+\hline
+$n$ & $M_{\mathrm{neg}}$ & $F$ & $\mathrm{Slack}_{13}(n)$ & $\rho_{\mathrm{req}}$ \\
+\hline
+12 & $-92\,378$ & $58\,786$ & $58\,642$ & $4\,195/4\,199$ \\
+13 & $-293\,930$ & $58\,786$ & $0$ & $5/6$ \\
+\hline
+\end{tabular}
+\caption{Exact constants for the Case B/C argument at $q=13$.}
+\label{tab:q13caseBC}
+\end{table}
+
+If $P_3<n$, then Lemma \ref{lem:rhobound}(i) gives $\rho\le10/21$ at $n=12$ and $\rho\le1/2$ at $n=13$. If $P_3=n$ and $p_3\ge1$, then Lemma \ref{lem:rhobound}(ii) gives $\rho\le31/42$ at $n=12$ and $\rho\le16/21$ at $n=13$, with equality at $b_3=1$. In both cases $\rho\le\rho_{\mathrm{req}}$ by Table \ref{tab:q13caseBC}. Hence $F_{13}(n;\lambda)\le\mathrm{Slack}_{13}(n)$ and $W_0(S)\ge\Bq_{13}(n)$.
+
+Suppose finally that $P_3=n$ and $p_3=0$. Then the profile is support-$\{1,2\}$ with $p_1+p_2=n$. If $p_2=0$, then $S$ is concentrated, and Theorem \ref{thm:concband} gives $W_0(S)\ge\Bq_{13}(n)+\rho\ge\Bq_{13}(n)$. If $p_2\ge1$, then Lemma \ref{lem:support12q13} gives $W_0(S)\ge\Bq_{13}(n)$. These cases cover the statement.
+\end{proof}
+
+We record the values at depth thirteen.
+
+\begin{remark}
+\label{rem:q13values}
+The values of $\Bq_{13}(n)$ for $n=1,\dots,14$ are
+\[
+0,\ -25,\ -184,\ -816,\ -2\,928,\ -8\,901,\ -24\,654,\ -63\,520,
+\]
+\[
+-151\,002,\ -335\,720,\ -705\,190,\ -1\,410\,576,\ -2\,703\,987,\ -5\,200\,104.
+\]
+\end{remark}
+
+We next record the base certificates at depths fourteen and fifteen.
+
+\begin{lemma}
+\label{lem:baseq1415}
+Let $q\in\{14,15\}$ and let $S$ have depth $q$ with $p_{q-1}=0$. Then $W_0(S)\ge\Bq_q(n)$ for $q=14$ and $n\in\{3,4,5,7\}$, and for $q=15$ and $n\in\{3,4,5,7,8\}$.
+\end{lemma}
+
+\begin{proof}
+We use the base relaxation of Lemma \ref{lem:basecert} at depths $14$ and $15$. The interval $[0,1)$ of $\alpha=\rho/m$ is cut at the Farey breakpoints $\{a/b:1\le b\le13\}$ for $q=14$ and $\{a/b:1\le b\le14\}$ for $q=15$. This gives $116$ cells at $q=14$ and $128$ cells at $q=15$. For every profile in the stated ranges the package gives an exact rational dual vector $y\le0$ with $A^Ty\le c$ and certified lower bound $L_B>-1$. Weak duality and integrality give $W_0(S)\ge\Bq_q(n)$.
+
+At $q=14$ the package covers $78$ profiles at $n=3$ ($9\,048$ profile-cell cases), $364$ at $n=4$, $1\,365$ at $n=5$ and $12\,376$ at $n=7$. The smallest certified lower bounds are $5$, $12$, $15$ and $21$. At $q=15$ the package covers $91$ profiles at $n=3$, $455$ at $n=4$, $1\,820$ at $n=5$, $18\,564$ at $n=7$ and $50\,388$ at $n=8$. The smallest certified lower bounds are $12$, $12$, $15$, $21$ and $16$. The case $q=15$, $n=8$ covers $6\,449\,664$ profile-cell cases. All bounds are larger than $-1$. An independent exact checker verifies every dual inequality and the full coverage.
+\end{proof}
+
+We next record the support-$\{1,2\}$ boundary certificates at depths fourteen and fifteen.
+
+\begin{lemma}
+\label{lem:support12q1415}
+Let $q\in\{14,15\}$ and let $S$ have depth $q$ with $p_{q-1}=0$, $p_3=0$, $p_1+p_2=n\in\{q-1,q\}$ and $p_2\ge1$. Then $W_0(S)\ge\Bq_q(n)$.
+\end{lemma}
+
+\begin{proof}
+There are $25$ profiles at $q=14$ and $27$ profiles at $q=15$. Exact rational dual certificates cover them on $116$ cells at $q=14$ and $128$ cells at $q=15$, giving $2\,900$ and $3\,456$ profile-cell cases. The minimum exact lower bounds are $26$ and $1\,115\,574\,507\,976/6\,128\,925$ at $q=14$, and $14$ and $24\,537\,405\,881/33\,649$ at $q=15$. All bounds are larger than $-1$. An independent exact checker verifies every dual inequality and the full coverage. Weak duality and integrality give $W_0(S)\ge\Bq_q(n)$.
+\end{proof}
+
+We can now prove the bound at depths fourteen and fifteen.
+
+\begin{theorem}
+\label{thm:q1415}
+Let $q\in\{14,15\}$ and let $S$ be a numerical semigroup of depth $q$. For every $n\ge1$,
+\[
+W_0(S)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+We first treat $q=14$. The cases $n=1$, $n=2$, $p_{13}>0$ and $n\ge15$ are as in the proof of Theorem \ref{thm:q13all}. Assume that $p_{13}=0$ and $3\le n\le14$. For $n\in\{3,4,5,7\}$ the bound is Lemma \ref{lem:baseq1415}.
+
+For $n\in\{6,8,9,10,11,12\}$ let $T$ be the truncation of Lemma \ref{lem:trunc}. Then $T$ has depth $13$, so Theorem \ref{thm:q13all} gives $G_{13}(T)\ge-\Delta_{13}(n)$. As in the proof of Theorem \ref{thm:q13all},
+\[
+W_0(S)-\Bq_{14}(n)\ge\mathrm{Slack}_{14}(n)-F_{14}(n;\lambda).
+\]
+The exact check gives $\max_{2\le k\le14}F_{14}^{(k)}(n)=\mathrm{Slack}_{14}(n)$ for these $n$, with values $1\,715$, $9\,996$, $23\,256$, $48\,450$, $90\,440$ and $149\,226$. Also $M_{\mathrm{neg}}^{\mathrm{noB}}(14,n)<0$. Hence Lemma \ref{lem:boolval} gives $F_{14}(n;\lambda)\le\mathrm{Slack}_{14}(n)$ and $W_0(S)\ge\Bq_{14}(n)$.
+
+For $n\in\{13,14\}$ we repeat the Case B/C argument with $q=14$, $r:=12$ and $\rho:=\lambda_{12,3}$. Put $F:=F_{14}^{(12)}(n)$ and $M_{\mathrm{neg}}:=\max(\max_{2\le k\le11}F_{14}^{(k)}(n),M_{\mathrm{neg}}^{\mathrm{noB}}(14,n))$. Lemma \ref{lem:boolval} gives $F>0$ and $F_{14}^{(13)}(n)=0$. The measure argument gives $F_{14}(n;\lambda)\le M_{\mathrm{neg}}(1-\rho)+F\rho$. Table \ref{tab:q1415boundary} lists the exact constants. By Lemma \ref{lem:rhobound}, $\rho$ is at most $\rho_0$ or at most the maximum in part (ii). Both bounds are at most $\rho_{\mathrm{req}}$ in every row. Hence $\rho\le\rho_{\mathrm{req}}$ and $F_{14}(n;\lambda)\le\mathrm{Slack}_{14}(n)$. If $P_3=n$ and $p_3=0$, then $S$ is concentrated or Lemma \ref{lem:support12q1415} applies. This proves the theorem for $q=14$.
+
+We now take $q=15$. The cases $n=1$, $n=2$, $p_{14}>0$ and $n\ge16$ are the same as for $q=14$. Assume that $p_{14}=0$ and $3\le n\le15$. For $n\in\{3,4,5,7,8\}$ the bound is Lemma \ref{lem:baseq1415}. For $n\in\{6,9,10,11,12,13\}$ the truncation recurrence with the depth-$14$ bound just proved gives $W_0(S)-\Bq_{15}(n)\ge\mathrm{Slack}_{15}(n)-F_{15}(n;\lambda)$. The exact check gives $\max_{2\le k\le15}F_{15}^{(k)}(n)=\mathrm{Slack}_{15}(n)$ for these $n$, with values $2\,400$, $38\,760$, $87\,210$, $177\,650$, $326\,876$ and $534\,888$. Also $M_{\mathrm{neg}}^{\mathrm{noB}}(15,n)<0$. Hence $W_0(S)\ge\Bq_{15}(n)$. For $n\in\{14,15\}$ the Case B/C argument with $r:=13$ applies, with the rows $(15,14)$ and $(15,15)$ of Table \ref{tab:q1415boundary}. Lemma \ref{lem:rhobound} and Lemma \ref{lem:support12q1415} finish as before. This proves the theorem.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{c c r r r r r}
+\hline
+$(q,n)$ & $\mathrm{Slack}_q(n)$ & $M_{\mathrm{neg}}$ & $F$ & $\rho_{\mathrm{req}}$ & $\rho_0$ & $\max\mathrm{Inc}/B_r$ \\
+\hline
+$(14,13)$ & $207\,843$ & $-379\,848$ & $208\,012$ & $45\,207/45\,220$ & $11/23$ & $17/23$ \\
+$(14,14)$ & $0$ & $-1\,144\,066$ & $208\,012$ & $11/13$ & $1/2$ & $35/46$ \\
+$(15,14)$ & $742\,704$ & $-1\,545\,232$ & $742\,900$ & $81\,712/81\,719$ & $12/25$ & $37/50$ \\
+$(15,15)$ & $0$ & $-4\,457\,400$ & $742\,900$ & $6/7$ & $1/2$ & $19/25$ \\
+\hline
+\end{tabular}
+\caption{Exact constants for the boundary cases at depths $14$ and $15$.}
+\label{tab:q1415boundary}
+\end{table}
+
+Together with Theorem \ref{thm:depth10} and Theorem \ref{thm:q1112all}, this proves the corrected general-profile bound for every profile at every depth $q\le15$. By the exact checks of Section \ref{sec:checks}, the certificates at depth $16$ cover $n=3,\dots,6$ and the boundary $n=15,16$. The same checks of Section \ref{sec:checks} show that the Boolean condition fails at $n=8$. Hence the case $q=16$, $n=8$ and all depths $q\ge17$ remain open.
 
 \section{Checks and comments}
 \label{sec:checks}
@@ -652,7 +940,9 @@ For Theorem \ref{thm:threshold}, two independent exact checkers verify the gener
 
 We record two further exact checks. In the realizability analysis, the level filtration holds and the theorem of Kneser applies, while the naive Cauchy-Davenport inequality for $L_a+L_b$ is false; the exact check records $119\,273$ failures. For Lemma \ref{lem:baseq1112}, the exact checker verifies all $378\,224$ profile-cell cases at depths $11$ and $12$ with rational arithmetic and exact margins. For Lemma \ref{lem:cellfree1112} and Lemma \ref{lem:residual1112}, an independent exact checker re-implements the model from the definitions with its own type enumeration and integer arithmetic. It verifies every dual inequality, every stored bound and full profile coverage, and it prints the exact per-$n$ margins. The package contains $90\,376$ profiles and $1\,024$ cell records at $q=11$, and $349\,713$ profiles and $1\,764$ cell records at $q=12$. % claim-ok: exact checks of the paper's own certificates
 
-We leave open the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. We also leave open the nonattainment of $\Bq_q(n)$ for $q>150$, the support-$\{1,2\}$ conjecture with $p_2\ge1$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself. % claim-ok: open problems
+We record the exact checks for depths $13$, $14$ and $15$. At depth $13$, exact rational dual certificates cover $75\,570$ profiles and $6\,952\,440$ profile-cell cases with $p_{12}=0$ and $3\le n\le9$. The exact checks for $n=8,\dots,11$ verify the values of $\Delta_{13}$, $\mathrm{Slack}_{13}$ and every $F_{13}^{(k)}(n)$ in Table \ref{tab:q13caseA}. For $n=12,13$ they verify the constants in Table \ref{tab:q13caseBC} and the bounds of Lemma \ref{lem:rhobound}. The $23$ support-$\{1,2\}$ profiles at depth $13$ have $1\,479$ dual records: $7$ free records and $1\,472$ cell records on $92$ cells each. They cover $2\,116$ profile-cell cases, with minimum exact lower bounds $36$ and $70\,582\,395\,623/1\,560\,090$. At depths $14$ and $15$ the base packages use $116$ and $128$ cells. The profile counts and minimum bounds are those of Lemma \ref{lem:baseq1415}, with $6\,449\,664$ profile-cell cases at $q=15$, $n=8$. The propagated Boolean checks verify the six values of $\mathrm{Slack}_q(n)$ in the proof of Theorem \ref{thm:q1415}. The boundary certificates cover $25$ profiles and $2\,900$ cases at $q=14$, and $27$ profiles and $3\,456$ cases at $q=15$. The minimum exact lower bounds are $26$ and $1\,115\,574\,507\,976/6\,128\,925$ at $q=14$, and $14$ and $24\,537\,405\,881/33\,649$ at $q=15$. An independent exact checker rebuilds the programs from the definitions. It verifies every dual inequality, every stored bound and the full coverage. At depth $16$ the generated certificates cover $n=3,\dots,6$ and the boundary $n=15,16$. The exact check shows that the Boolean condition fails at $n=8$. % claim-ok: exact checks of the paper's own certificate packages
+
+We leave open the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. We also leave open the corrected general-profile bound at $q=16$, $n=8$ and at all depths $q\ge17$. We leave open the nonattainment of $\Bq_q(n)$ for $q>150$, the support-$\{1,2\}$ conjecture with $p_2\ge1$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself. % claim-ok: open problems
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

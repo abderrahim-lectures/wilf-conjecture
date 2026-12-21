@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - depth-four classification and Region-B near-misses
+% Version: v2 (2026-12-21) - depth-four classification and Region-B near-misses; sharpness of the clean-allocation bound
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -90,6 +90,9 @@ We also prove $(r+1)X_1\subset X_q$.
 We derive $|L|=2r+T$, $p_q=m-1-\sum_{s=1}^{r+1}a_s$, $e=K+1+p_q$ and $W=(K+1+p_q)T-2rA+\rho$.
 We prove $W(S)\ge0$ for clean allocations with $K=1$ and with $K=2$.
 We record an exact check of clean allocations with $r=2$ in a small box.
+For every $w\ge1$ we construct a clean allocation with $K=w+1$, $\Delta=\{2w+1,\dots,3w+1\}$, $m=9w+4$ and $\rho=5w+2$.
+It has $|L|=5w+8$, $p_4=3w=3K-3$, $W_0=5w^2-w+2>0$ and $W=20w^2+11w+2>0$.
+Hence the bound $p_4\ge3K-3$ for $r=2$ is sharp for every $K\ge2$.
 We show that the conductor truncation identities fail at depth two.
 \end{abstract}
 
@@ -1003,6 +1006,46 @@ We record the exact check for the small range.
 The exact enumeration for $r=2$, $4\le m\le80$ and $1\le K\le6$ covers $747\,356$ clean allocations. All satisfy $W\ge0$, and the minimum $W=4$ occurs at $m=5$, $\rho=0$, $K=1$, $p_4=1$ and $\Delta=\{3\}$. All satisfy $p_4\ge3K-3$, with equality at $m=13$, $\rho=4$, $K=2$, $p_4=3$ and $\Delta=(5,7)$. The bound was also checked on $18\,003$ random clean allocations with $r=2$, $m\le250$ and $K\le6$. The general case $K\ge4$, $r\ge3$ remains open. In all searches the ratio $e/m$ stayed at least $0.3617>1/3$, attained at $r=3$, $m=47$, $K=4$ and $\Delta=(27,28,29,30)$.
 \end{remark}
 
+We now prove that the bound of Conjecture \ref{conj:clean} is sharp for every $K\ge2$.
+
+\begin{proposition}
+\label{prop:cleansharp}
+For every integer $w\ge1$, put $K=w+1$, $\Delta=\{2w+1,\dots,3w+1\}$, $m=9w+4$ and $\rho=5w+2$. Then $(r,m,\rho,\Delta)=(2,m,\rho,\Delta)$ is a clean allocation with depth $q=4$, and
+\[
+|L|=5w+8,\qquad p_4=3w=3K-3,\qquad e=4w+2,
+\]
+\[
+W_0=5w^2-w+2>0,\qquad W=20w^2+11w+2>0.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\alpha=2w+1$ and $\beta=3w+1$. Then $m-\rho=4w+2=2\alpha$. Conditions (A) and (B) reduce to the inequalities $-\rho\le\alpha$, $\beta<m-\rho$, $m-\rho\le2\alpha$, $2\beta<2m-\rho$, $m-\rho\le3\alpha$ and $3\beta<2m-\rho$. Direct substitution gives $4w+2\le4w+2$, $6w+2<13w+6$ and $9w+3<13w+6$, so they hold.
+
+For (C), the set $S_\infty$ contains no element in $[1,m-1]$. Its elements in $[m,2m)$ are $m$ and $m+\Delta$. Also $m+2\Delta$ lies in $[13w+6,15w+6]$ and $2m+3\Delta$ lies in $[24w+11,27w+11]$. None of these intervals meets $S_\infty$, so none of the values $(s-1)m+\sigma$ lies in $S_\infty$. For (D), we have $4m-\rho-1=31w+13$. An element of $S_\infty$ below $4m$ has the form $tm+\sigma$ with $0\le t\le3$ and $\sigma\in\bigcup_{j=0}^{t}j\Delta$. For $t=0,1,2$ this gives the values $\sigma=31w+13$, $22w+9$ and $13w+5$, which exceed $t\beta$. For $t=3$ it gives $\sigma=4w+1$. The sets $\Delta$, $2\Delta$ and $3\Delta$ are $[2w+1,3w+1]$, $[4w+2,6w+2]$ and $[6w+3,9w+3]$, so $4w+1\notin\bigcup_{j\le3}j\Delta$. Thus $4m-\rho-1\notin S_\infty$, and (D) holds.
+
+We have $|2\Delta|=2w+1$, $|3\Delta|=3w+1$ and $K=w+1$. By Proposition \ref{prop:cleaninv} with $r=2$,
+\[
+T=3|\Delta|+|2\Delta|=3(w+1)+(2w+1)=5w+4.
+\]
+Hence $|L|=4+T=5w+8$ and
+\[
+p_4=m-1-K-|2\Delta|-|3\Delta|=9w+4-1-(w+1)-(2w+1)-(3w+1)=3w=3K-3.
+\]
+Also $e=K+1+p_4=4w+2$. The formula of Proposition \ref{prop:cleaninv} gives $W=20w^2+11w+2$. Finally, with $n=K+1=w+2$, $d_4=m-p_4=6w+4$ and $\rho=5w+2$, the identity $W_0=n|L|-4d_4+\rho$ gives $W_0=5w^2-w+2$. Both values are positive for $w\ge1$.
+\end{proof}
+
+The proposition implies that the bound is sharp.
+
+\begin{corollary}
+\label{cor:cleansharp}
+The bound $p_4\ge3K-3$ of Conjecture \ref{conj:clean} is sharp for every $K\ge2$.
+\end{corollary}
+
+\begin{proof}
+Given $K\ge2$, take $w=K-1\ge1$ in Proposition \ref{prop:cleansharp}. Then $p_4=3K-3$.
+\end{proof}
+
 \section{The boundary of the truncation identities at depth two}
 \label{sec:boundary}
 
@@ -1041,7 +1084,7 @@ For Section \ref{sec:profiles}, the verifier checks the level tables for both pr
 
 For Section \ref{sec:concentrated}, the exact enumeration for $K=3$ covers $64\,446\,098$ semigroups with $m\le100$. It finds $27\,748$ near-misses, all of the rigid shape $(1,3,0,6,10)$, and none with $W<0$. The check for $m\le29$ covers $65\,805$ semigroups and finds none. For $K=4$, the enumeration with $m\le60$ covers $31\,436\,465$ semigroups and finds $33$ near-misses in three shapes, none with $W<0$, and the first near-miss at $m=55$. The clean region for $K=4$ with $m\le130$ covers $2\,080\,124$ semigroups and $356\,158$ near-misses. The clean region for $K=5$ with $m\le150$ covers $38\,824\,227$ semigroups and $675\,792$ near-misses. The exact Macaulay tables and the six $K=4$ signatures come from a separate exact enumeration.
 
-For Section \ref{sec:regionb}, the verifier checks the two explicit witnesses and the family formulas for $K=7,8,9$ at two values of $w$. The exhaustive Region-B search for $m\le100$ and $K\le4$ covers $26\,512\,930$ semigroups. For Section \ref{sec:clean}, the verifier checks $31\,236$ assertions, including the $K=1$ and $K=2$ formulas, the Delgado family and random clean allocations. The exact enumeration for $r=2$, $m\le80$ and $K\le6$ covers $747\,356$ allocations.
+For Section \ref{sec:regionb}, the verifier checks the two explicit witnesses and the family formulas for $K=7,8,9$ at two values of $w$. The exhaustive Region-B search for $m\le100$ and $K\le4$ covers $26\,512\,930$ semigroups. For Section \ref{sec:clean}, the verifier checks $31\,236$ assertions, including the $K=1$ and $K=2$ formulas, the Delgado family and random clean allocations. The exact enumeration for $r=2$, $m\le80$ and $K\le6$ covers $747\,356$ allocations. For Proposition \ref{prop:cleansharp} the identities and conditions (A)--(D) were checked for $w=1,\dots,30$, and a direct check of the clean conditions passes for $w=1,\dots,20$. The bound of Conjecture \ref{conj:clean} is now proved sharp and remains open in general.
 
 The exact $p_q$-interval criterion of the companion paper \cite[Theorem 3.1]{WilfTopheavySparse} was formalized in Lean 4 over Mathlib. The formalized statements include the criterion, its two parameter-free consequences and the rigid-signature dichotomy. The axioms used are $\mathrm{propext}$, $\mathrm{Classical.choice}$ and $\mathrm{Quot.sound}$, with no native decision procedure and no unfinished proof. An independent exact check re-derives the identities on $1\,517$ semigroups, the criterion on a box of $97\,020$ tuples and the signature counts $55\,951$ and $453\,874$. It also cross-checks the depth-four signature search against an independent Kunz brute force for $m\le9$, with $1\,705$ signatures and symmetric difference $0$.
 
