@@ -1,4 +1,4 @@
-% Version: v8 (2026-12-21) - corrected general-profile bound at depths sixteen and seventeen (partial) and the boundary theorem
+% Version: v9 (2026-12-21) - corrected general-profile bound at depths sixteen and seventeen (partial) and the boundary theorem; review fixes
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{8}
+\newcommand{\paperversion}{9}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -82,9 +82,9 @@ Hence the corrected general-profile bound holds for every profile at every depth
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
 
@@ -374,7 +374,7 @@ with minimizing indices $k=1,6,7,7,8,8,8,8,8,9,9,9$. Also $\Bq_{10}(n)=\Phi_{10}
 \section{The base bound at depths eleven and twelve}
 \label{sec:q1112}
 
-We next record exact base certificates at depths eleven and twelve. They extend the range of Lemma \ref{lem:basecert} to these depths for $3\le n\le6$. This serves the main idea of the paper because it proves the corrected general-profile bound $W_0(S)\ge\Bq_q(n)$ at depths eleven and twelve.
+The main idea of the paper is the corrected general-profile bound $W_0(S)\ge\Bq_q(n)$ at every depth. This section serves that idea at depths eleven and twelve. We next record exact base certificates at those depths, extending the range of Lemma \ref{lem:basecert} for $3\le n\le6$.
 
 \begin{lemma}
 \label{lem:baseq1112}
