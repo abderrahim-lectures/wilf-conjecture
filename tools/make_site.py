@@ -152,12 +152,12 @@ RANGES = [
 MILESTONES = [
     r"**December 19–20, 2026.** Depth four: Eliahou–Fromentin Conjecture 4.2 for concentrated profiles, and Conjecture 4.3 refuted (Papers 1 and 2).",
     r"**December 20, 2026.** Depth five sharp bound; the $n=2$ theorem; depths five to seven for all profiles; depth eight for all profiles (123,264 exact certificates); the corrected concentrated bound $B_q(n)$ for all depths; the band bound and its sharpness; top-heavy near-misses and the sparse range $4\le q\le25$, $|L|\le3q-1$; the depth-four classification and the Region-B family; the strict band bound and the sparse range $q\ge12$, $|L|\le2q+11$.",
-    r"**December 21, 2026.** Depth ten: $W_0\ge B_{10}(n)$ for every $n$ (720,216 dual certificates in the final audit); $q=11,12$ for $n\le6$ (378,224 certificates); strict non-attainment $W_0-\rho+nL_p\ge B_q(n)+1$ for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$); the sparse range $4\le q\le40$, $|L|\le3q-1$; the axiom path at 552 nodes.",
+    r"**December 21, 2026.** Depth ten: $W_0\ge B_{10}(n)$ for every $n$ (720,216 dual certificates in the final audit); $q=11,12$ for $n\le6$ (378,224 certificates); strict non-attainment $W_0-\rho+nL_p\ge B_q(n)+1$ for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$); the sparse range $4\le q\le40$, $|L|\le3q-1$; the axiom path passes 550 nodes.",
 ]
 
 CONJECTURES = [
     (r"**Wilf's conjecture:** $W(S)=e|L|-c\ge0$ for every numerical semigroup $S$.", r"H. S. Wilf, 1978", "open",
-     r"Thirteen papers: bounds through depth $10$, sparse ranges $4\le q\le40$ with $|L|\le3q-1$ and $|L|\le17$, refutations of stronger bounds, and a 552-node axiom path with one missing node (the completion inequality)."),
+     r"Thirteen papers: bounds through depth $10$, sparse ranges $4\le q\le40$ with $|L|\le3q-1$ and $|L|\le17$, refutations of stronger bounds, and an axiom path with one missing node (the completion inequality)."),
     (r"**Eliahou–Fromentin Conjecture 4.2:** at depth $q=4$, $W_0(S)\ge-\binom n3$ for every profile.", r"S. Eliahou and J. Fromentin, 2019", "proved",
      r"Concentrated profiles in Paper 1; all profiles in the project record (`general-q4-complete.md`); the depth-four classification is in Paper 10."),
     (r"**Eliahou–Fromentin Conjecture 4.3:** the description of the semigroups where the minimum of $W_0-\rho$ is attained.", r"S. Eliahou and J. Fromentin, 2019", "refuted",
@@ -411,7 +411,7 @@ def main():
 <title>__TITLE__</title>
 <meta name="description" content="Thirteen self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
 <meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="Thirteen papers, an interactive 552-node axiom path, progress tables and Lean checks for Wilf's conjecture.">
+<meta property="og:description" content="Thirteen papers, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>

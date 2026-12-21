@@ -74,7 +74,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 
 | Conjecture or problem | Author | State | What this series adds |
 |---|---|---|---|
-| Wilf's conjecture: $W(S)=e\lvert L\rvert-c\ge0$ for every numerical semigroup | H. S. Wilf, 1978 | open | Bounds through depth 10, sparse ranges to depth 40, $\lvert L\rvert\le17$, refutations of stronger bounds; 552-node axiom path with one missing node |
+| Wilf's conjecture: $W(S)=e\lvert L\rvert-c\ge0$ for every numerical semigroup | H. S. Wilf, 1978 | open | Bounds through depth 10, sparse ranges to depth 40, $\lvert L\rvert\le17$, refutations of stronger bounds; axiom path with one missing node |
 | Eliahou–Fromentin Conjecture 4.2: at depth $q=4$, $W_0(S)\ge-\binom n3$ for every profile | Eliahou–Fromentin, 2019 | proved | Concentrated profiles in Paper 1; all profiles in the project record (`general-q4-complete.md`) |
 | Eliahou–Fromentin Conjecture 4.3: description of the semigroups where the minimum of $W_0-\rho$ is attained | Eliahou–Fromentin, 2019 | refuted | Paper 2: $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ has $W_0-\rho=-3$ for every $m\ge10$ |
 | Eliahou's problem: characterise semigroups with negative Eliahou number $W_0$ | S. Eliahou, 2018 | partial | Depth-four classification and near-miss families (Papers 1, 2, 9, 10); corrected bounds at every depth; open in general |
@@ -116,7 +116,7 @@ At every depth $q\ge4$: $W_0-\rho\ge B_q(n)$ (Paper 6) and $W_0-\rho+nL_p\ge B_q
 
 - December 19–20, 2026: depth four (Conjecture 4.2 for concentrated profiles; Conjecture 4.3 refuted).
 - December 20, 2026: depth-five sharp bound; the $n=2$ theorem; depths five to seven for all profiles; depth eight for all profiles (123,264 exact certificates); corrected concentrated bound $B_q(n)$ for all depths; band bound and sharpness; top-heavy near-misses and sparse range $4\le q\le25$, $\lvert L\rvert\le3q-1$; depth-four classification and Region-B family; strict band bound and sparse range $q\ge12$, $\lvert L\rvert\le2q+11$.
-- December 21, 2026: depth ten $W_0\ge B_{10}(n)$ for every $n$ (720,216 dual certificates); $q=11,12$ for $n\le6$ (378,224 certificates); strict non-attainment for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; top-heavy exclusion at $q=5$ ($\lvert L\rvert\ge21$) and $q=6$ ($\lvert L\rvert\ge27$); sparse range $4\le q\le40$, $\lvert L\rvert\le3q-1$; axiom path at 552 nodes.
+- December 21, 2026: depth ten $W_0\ge B_{10}(n)$ for every $n$ (720,216 dual certificates); $q=11,12$ for $n\le6$ (378,224 certificates); strict non-attainment for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; top-heavy exclusion at $q=5$ ($\lvert L\rvert\ge21$) and $q=6$ ($\lvert L\rvert\ge27$); sparse range $4\le q\le40$, $\lvert L\rvert\le3q-1$; the axiom path passes 550 nodes.
 
 ## Related literature
 
@@ -179,7 +179,7 @@ The series proves the concentrated depth-four bound, the refutation of Conjectur
 | `archive/` | the earlier combined paper source and PDF |
 | `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
 | `lean-omm/` | 64 Lean 4 + Mathlib files from the Open Math Model workspace |
-| `axiom-path.json`, `axiom-path.html` | the path from axioms to results to conjectures (552 nodes, 1,345 dependency links and 400 citation links; the HTML is a self-contained interactive app: search with suggestions and facet filters, result cards with five sort orders, a layered map plus four graph layouts with minimap, semantic zoom and neighbour focus, linked results and references, KaTeX statements, Lean links, and a debugger with grouped steps, breakpoints, run-to-breakpoint and a neighbourhood mini-graph) |
+| `axiom-path.json`, `axiom-path.html` | the path from axioms to results to conjectures (the live counts are printed on the site; 556 nodes, 1,352 dependency links and 407 citation links at this writing; the HTML is a self-contained interactive app: search with suggestions and facet filters, result cards with five sort orders, a layered map plus four graph layouts with minimap, semantic zoom and neighbour focus, linked results and references, KaTeX statements, Lean links, and a debugger with grouped steps, breakpoints, run-to-breakpoint and a neighbourhood mini-graph) |
 | `tools/` | `make_site.py` (builds `docs/index.html` with pre-rendered KaTeX), `update_site.sh` (syncs the axiom path, rebuilds the site and pushes), `vendor/katex.min.js` |
 | `docs/` | GitHub Pages site: landing page, the interactive axiom path and the PDFs |
 | `writing-style.md` | the writing habits of the papers in scope, followed in the abstracts and introductions |
