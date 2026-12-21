@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - graph and type invariants in the conjecture of Wilf
+% Version: v2 (2026-12-21) - sharpened type bound for e<m, Wilf's conjecture for |L|<=19, and graph and type invariants
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,7 +44,7 @@
 \newcommand{\Max}{\operatorname{Max}}
 \newcommand{\Min}{\operatorname{Min}}
 \newcommand{\ord}{\operatorname{ord}}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -62,10 +62,10 @@ The Ap\'ery poset orders the nonzero Ap\'ery elements by subtraction in $S$.
 The graph of Eliahou joins two Ap\'ery elements when their sum is again a nonzero Ap\'ery element.
 We prove that its vertex set is the complement of the maximal elements of the Ap\'ery poset.
 Its size is $m-1-t$, where $t$ is the type.
-The graph is empty exactly when $t=m-1$, equivalently when $e=m$.
+The graph is empty exactly when $t=m-1$, and this holds exactly when $e=m$.
 We derive the type form $2(t+|L|-m-q+1)\ge k(q-3)+\nu$ of the matching bound of Eliahou.
 We prove that $m\ge\lceil3K(K+1)/4\rceil$ implies $W\ge0$, where $K=|V(G)|$.
-In particular $K\le4$, equivalently $t\ge m-5$, implies $W\ge0$.
+In particular $K\le4$, that is $t\ge m-5$, implies $W\ge0$.
 Along the semigroup tree we prove exact recursions for the pseudo-Frobenius set, for the graph and for the new vertices.
 We prove a sharp transfer formula for $W_0$ and the bounds $W_0(S)\ge W_0(P)-1$ and $W_0(S)\ge W_0(P)-q-1$.
 A fixed-multiplicity edge satisfies $r=1$ if and only if the edge set and the count of decomposable Ap\'ery elements are unchanged.
@@ -74,6 +74,11 @@ For every $q$ there is an edge with transfer $-q-1$.
 We prove a sharp monotone potential and a sharp lower bound on $W_0$.
 We improve the type bound of D'Anna and Moscariello to $t\le(e-2)(|L|-q+1)+1$.
 We prove a strict form when no pseudo-Frobenius number has the form $\lambda g_2-g_1$.
+We prove that $t\le(e-2)(|L|-q)+1$ when $e<m$.
+We prove the refinement $t\le(e-2)(|L|-q)+1-u(|L|-q-1)$ when $e<m$, where $u$ counts the indices $i\ge3$ with $g_i-g_1$ a pseudo-Frobenius number.
+We prove that this bound is sharp for every embedding dimension at least three.
+We deduce that $|L|\ge q+2$ when $3\le e<m$ and $W\le0$.
+We prove that every numerical semigroup with $|L|\le19$ satisfies the inequality of Wilf.
 We prove the level decomposition $t=p_q+\alpha_q+\sum\mu_j$ and deduce $t\le m-1$ with equality if and only if $e=m$.
 We decompose the top run of pseudo-Frobenius numbers and refine Proposition 5.1 of Marashdeh.
 We prove that Conjecture 4.9 of Marashdeh holds when $K\le e-1$.
@@ -83,14 +88,16 @@ We give a counterexample to Proposition 3.3 of Eliahou and Fromentin with the se
 We prove a corrected family theorem with invariants for all $n$.
 We prove exact formulas in terms of $\kappa=|3A\cap(3m+A)|$ for every $A$ in the interval of Eliahou and Fromentin.
 We show that $W_0=-\binom n3+4\kappa$ in the $B_3$ case, with $0\le\kappa\le n-2$.
-We show that $\kappa=0$ if and only if the sums up to length three are distinct and nonzero modulo $m$.
+We prove that a $B_3$ set $A$ has $\kappa=0$ if and only if (H2) holds. This means that the multiset sums of one, two and three elements of $A$ are pairwise distinct and nonzero modulo $m$.
 We construct a sharp base-$3$ family with $m_n=3^{n-1}+2$ and $\kappa=n-2$.
 We prove that every semigroup in the Eliahou--Fromentin interval satisfies the inequality of Wilf, with no $B_h$ hypothesis.
 We prove a genus bound $g\ge G(m,e)$ and the linear bound $g\ge2m-e-1$.
 We prove the socle bounds $t_k\le H_k-1$, $t_s=H_s$, $t\le m-s\le m-s_0$ and $t\ge|X_q|$.
 We prove the exact recursion $\PF(S)=\{x\}\cup\{f\in\PF(P):x-f\notin S\}$ along a tree edge.
+For a tree edge we prove the graph recursion $E(G(S))=E(G(P))\sqcup N$, where $N$ consists of the pairs with sum $x+m$.
 We prove that the edge count, the vertex count and the loop count of the graph are nondecreasing along a tree edge.
-We identify the new vertices $V(G(S))\setminus V(G(P))$ of the graph along a tree edge, and prove that the count of decomposable Ap\'ery elements increases by one exactly when the new edge set is nonempty.
+We identify the new vertices $V(G(S))\setminus V(G(P))$ of the graph along a tree edge.
+We prove that the count of decomposable Ap\'ery elements increases by one exactly when the new edge set is not empty.
 We prove the exact change of the potential $\mathcal F=W_0+g+(q+1)(m-e)+(3-q)p_q$.
 We deduce $W_0(S)\ge3m-3-g(S)-(q(S)+1)(m-e(S))+(q(S)-3)p_q(S)$.
 We prove that the top interval $[\ell+1,F]$ lies in $\PF(S)$, that it has $K=F-\ell$ elements, and that $m\ge K+1$.
@@ -126,19 +133,20 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 Two invariants of Eliahou and Marashdeh organize this paper. The Ap\'ery poset $Q(S)$ has ground set $X\setminus\{0\}$, where $X=\Ap(S,m)$ is the Ap\'ery set of $S$ with respect to $m$. Its order is $x\preceq_S y$ when $y-x\in S$. The graph $G(S)$ of Eliahou has a vertex set inside $X\setminus\{0\}$, and it joins $x$ and $y$ when $x+y\in X\setminus\{0\}$. The type $t(S)=|\PF(S)|$ counts the pseudo-Frobenius numbers.
 
-Section \ref{sec:identity} proves the graph--type identity and the type form of the matching bound of Eliahou. Section \ref{sec:tree} records the dynamics of types and graphs along the semigroup tree. Section \ref{sec:typebound} improves the type bound of D'Anna and Moscariello. Section \ref{sec:toprun} decomposes the top run of pseudo-Frobenius numbers and proves the offset inequality. Section \ref{sec:ef} gives a counterexample to a proposition of Eliahou and Fromentin and proves corrected family theorems. Section \ref{sec:hilbert} proves genus and socle bounds from a Hilbert function. Section \ref{sec:checks} lists the exact checks and the open problems.
-
+Section \ref{sec:identity} proves the graph--type identity and the type form of the matching bound of Eliahou. Section \ref{sec:tree} records the dynamics of types and graphs along the semigroup tree. Section \ref{sec:typebound} improves the type bound of D'Anna and Moscariello, and Section \ref{sec:typeme} proves a sharper form when $e<m$. Section \ref{sec:toprun} decomposes the top run of pseudo-Frobenius numbers and proves the offset inequality. Section \ref{sec:ef} gives a counterexample to a proposition of Eliahou and Fromentin and proves corrected family theorems. Section \ref{sec:hilbert} proves genus and socle bounds from a Hilbert function. Section \ref{sec:L19} proves the inequality of Wilf when $|L|\le19$. Section \ref{sec:checks} lists the exact checks and the open problems.
 \section{The graph--type identity, the matching bound and a high-type case}
 \label{sec:identity}
+
+This section proves the graph--type identity, the type form of the matching bound of Eliahou, and a high-type criterion for the inequality of Wilf.
 
 Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and Ap\'ery set $X=\Ap(S,m)$. Put $q=\lceil c/m\rceil$ and $\rho=qm-c$. The Ap\'ery poset is $Q(S)=(X\setminus\{0\},\preceq_S)$ with $x\preceq_S y$ when $y-x\in S$. We write $t=t(S)=|\PF(S)|$, where $\PF(S)=\{f\notin S:f+s\in S\ \forall s\in S^*\}$.
 
 We recall two results on the extreme elements of the poset. The first gives the maximal elements explicitly.
 
-\begin{proposition}[{\cite[Lemma 4.1]{Marashdeh2026}}]
+\begin{lemma}[{\cite[Lemma 4.1]{Marashdeh2026}}]
 \label{prop:minmax}
 One has $\Min Q(S)=P\setminus\{m\}$ and $\Max Q(S)=\PF(S)+m$.
-\end{proposition}
+\end{lemma}
 
 The next proposition gives an onto map from the edges of $G(S)$ to the decomposable Ap\'ery elements.
 
@@ -149,13 +157,32 @@ The map $E(G(S))\to X\cap D$, $\{x,y\}\mapsto x+y$, is surjective.
 
 The matching bound of Eliahou is the next recalled result.
 
-\begin{proposition}[{\cite[Theorem 37]{Eliahou2020}}]
+\begin{theorem}[{\cite[Theorem 37]{Eliahou2020}}]
 \label{prop:matching}
 Let $k=\operatorname{vm}(G(S))$ and $\nu=\nu(G(S))$. Then
 \[
 \tau(X)\ge \frac{k(q-1)+\nu}{2}+(|V(G(S))|-k),
 \]
 where $\tau(X)=|L|-q$.
+\end{theorem}
+
+We recall a bound for small multiplicity.
+
+\begin{theorem}[{\cite[Theorem 1.1]{DelgadoEliahouFromentin2025}}]
+\label{prop:kliem}
+The conjecture of Wilf holds for all numerical semigroups satisfying one of the following conditions:
+(1) $e\le3$;
+(2) $c\le3m$;
+(3) $e\ge m/3$;
+(4) $|L|\le12$;
+(5) $m\le19$.
+\end{theorem}
+
+We also recall a description of the maximal elements of the Ap\'ery poset.
+
+\begin{proposition}[{\cite[Proposition 2]{Sammartano2012}}]
+\label{prop:sammartano}
+The maximal elements of $Q(S)$ are the elements $w\in X\setminus\{0\}$ with $w-m\in\PF(S)$.
 \end{proposition}
 
 We first identify the vertex set of $G(S)$.
@@ -198,7 +225,7 @@ For every $S\ne\mathbb N$ with $k=\operatorname{vm}(G(S))$ and $\nu=\nu(G(S))$,
 \end{theorem}
 
 \begin{proof}
-By Proposition \ref{prop:matching}, $\tau(X)\ge (k(q-1)+\nu)/2+(|V(G(S))|-k)$. Substitute $\tau(X)=|L|-q$ and $|V(G(S))|=m-1-t$ from Theorem \ref{thm:graphid}. Then
+By Theorem \ref{prop:matching}, $\tau(X)\ge (k(q-1)+\nu)/2+(|V(G(S))|-k)$. Substitute $\tau(X)=|L|-q$ and $|V(G(S))|=m-1-t$ from Theorem \ref{thm:graphid}. Then
 \[
 |L|-q\ge\frac{k(q-1)+\nu}{2}+m-1-t-k,
 \]
@@ -230,11 +257,11 @@ We record the case of small $K$.
 
 \begin{corollary}
 \label{cor:K4}
-Every numerical semigroup with $K\le4$, equivalently $t\ge m-5$, satisfies $W(S)\ge0$.
+Every numerical semigroup with $K\le4$, that is $t\ge m-5$, satisfies $W(S)\ge0$.
 \end{corollary}
 
 \begin{proof}
-For $K\le4$, the hypothesis of Theorem \ref{thm:hightype} reads $m\ge\lceil15\rceil=15$. If $m\le19$, the published bound of Kliem and Stump gives $W\ge0$ \cite[Theorem 1.1(5)]{DelgadoEliahouFromentin2025}. Every integer $m$ is at most $19$ or at least $15$.
+For $K\le4$, the hypothesis of Theorem \ref{thm:hightype} reads $m\ge\lceil15\rceil=15$. If $m\le19$, Theorem \ref{prop:kliem}(5) gives $W\ge0$. Every integer $m$ is at most $19$ or at least $15$.
 \end{proof}
 
 The bound $d\le|E(G)|\le K(K+1)/2$ is sharp for every $K$. The loopy-complete family $S_K=\langle m,m+2^i-1\ (1\le i\le K)\rangle_{2m}$ with $m=2^{K+1}-1$ has $|V|=K$ and $d=|E|=K(K+1)/2$.
@@ -493,7 +520,7 @@ t=p_q+\alpha_q+\sum_{j=1}^{q-1}\mu_j,\qquad \mu_j\le\alpha_j\ (1\le j\le q-1).
 \end{proposition}
 
 \begin{proof}
-By \cite[Lemma 4.1]{Marashdeh2026} and \cite[Proposition 2]{Sammartano2012}, $\Min Q(S)=P\setminus\{m\}$ and $\Max Q(S)=\PF(S)+m$. If $x\in X_q$ and $x\prec_S y$ with $y\in X\setminus\{0\}$, then $y\ge x+m\ge c+m$, contradicting $\max X=c+m-1$. Hence $X_q\subseteq\Max Q(S)$, and the reverse inclusion in $I_q$ is tautological. Thus $X_q=\Max Q(S)\cap I_q$. The level $I_q$ consists of primitives $P_q$ and decomposable Ap\'ery elements, so $\mu_q=|X_q|=p_q+\alpha_q$. For $j<q$, $\mu_j\le|X_j|=\alpha_j$. Summing over levels gives the displayed formula.
+By Lemma \ref{prop:minmax} and Proposition \ref{prop:sammartano}, $\Min Q(S)=P\setminus\{m\}$ and $\Max Q(S)=\PF(S)+m$. If $x\in X_q$ and $x\prec_S y$ with $y\in X\setminus\{0\}$, then $y\ge x+m\ge c+m$, contradicting $\max X=c+m-1$. Hence $X_q\subseteq\Max Q(S)$, and the reverse inclusion in $I_q$ is tautological. Thus $X_q=\Max Q(S)\cap I_q$. The level $I_q$ consists of primitives $P_q$ and decomposable Ap\'ery elements, so $\mu_q=|X_q|=p_q+\alpha_q$. For $j<q$, $\mu_j\le|X_j|=\alpha_j$. Summing over levels gives the displayed formula.
 \end{proof}
 
 We record the antichain case.
@@ -506,6 +533,107 @@ One has $t\le m-1$, with equality if and only if $e=m$.
 \begin{proof}
 By Proposition \ref{prop:leveldecomp}, $t\le p_q+\alpha_q+\sum_{j=1}^{q-1}\alpha_j=m-1$. Equality means every nonzero Ap\'ery element is maximal, so $Q(S)$ is an antichain and $e-1=|\Min Q(S)|=|\Max Q(S)|=m-1$. Conversely, if $e=m$, then $|\Min Q(S)|=m-1=|Q(S)|$, so $Q(S)$ is an antichain.
 \end{proof}
+
+\section{A sharpened type bound for $e<m$}
+\label{sec:typeme}
+
+Let $S\ne\mathbb N$ be a numerical semigroup with multiplicity $m$, embedding dimension $e$ and conductor $c$. Put $N=|L|$, $q=\lceil c/m\rceil$ and $\tau:=N-q\ge0$. Write $P=\{g_1<\dots<g_e\}$ with $g_1=m$.
+
+We recall a necessary condition on the type.
+
+\begin{lemma}[{\cite[Lemma 2.2]{Svoray2026}}]
+\label{lem:svoray}
+If $3\le e<m$ and $e|L|\le c$, then $t(S)\ge e$.
+\end{lemma}
+
+We next sharpen Theorem \ref{thm:typeboundsharp} when $e<m$. Put
+\[
+u:=\#\{i\in\{3,\dots,e\}:g_i-g_1\in\PF(S)\}.
+\]
+
+\begin{theorem}
+\label{thm:typem-refine}
+If $2\le e<m$, then
+\[
+t(S)\le(e-2)\tau+1-u(\tau-1).
+\]
+\end{theorem}
+
+\begin{proof}
+First, if $2\le e<m$ then $q\ge2$ and $\tau\ge1$. Indeed, $q=1$ forces $S=T_{m,1}$ and $e=m$. If $\tau=0$, then $L=\{0,m,\dots,(q-1)m\}$. So $P\cap L=\{m\}$ and $n=1$. The level formula $|L|=\sum_{j=0}^{q-1}(q-j)\alpha_j$ gives $\alpha_j=0$ for $1\le j\le q-1$. Hence $X\subseteq\{0\}\cup I_q$. Suppose that some $x\in X_q$ is not primitive. By \cite[Lemma 13]{Eliahou2020}, $x=a+b$ with $a,b\in X\setminus\{0\}\subseteq I_q$. Then $x\ge2c>c+m-1=\max X$, a contradiction. Hence $\alpha_q=0$ and $m=|X|=1+p_q=e$, which contradicts $e<m$.
+
+If $e=2$, write $S=\langle m,b\rangle$ with $m<b$ and $\gcd(m,b)=1$. Then $X=\{0,b,2b,\dots,(m-1)b\}$. These elements are distinct modulo $m$, and the only maximal one is $(m-1)b$. So $t=1$, and the bound holds. Assume $e\ge3$.
+
+As in the proof of Theorem \ref{thm:typeboundsharp}, at most one pseudo-Frobenius number has the form $\lambda g_2-g_1$. Call it $f_2$ when it exists. Also, for $f\in\PF(S)\setminus\{f_2\}$ there is $i\ge3$ with $s=f+g_1-g_i\in S\cap[0,F]$.
+
+Put
+\[
+A:=L\setminus\{g_1,2g_1,\dots,(q-1)g_1\}.
+\]
+Then $|A|=N-q+1=\tau+1$ and $0\in A$. For $f\in\PF(S)\setminus\{F,f_2\}$ put
+\[
+\varphi(f):=\{(f+g_1-g_i,g_i)\in A\times\{g_3,\dots,g_e\}:3\le i\le e,\ f+g_1-g_i\in S\}.
+\]
+Each $\varphi(f)$ is not empty, the sets are pairwise disjoint, and each lies in $A\times\{g_3,\dots,g_e\}$. If $F\ne f_2$, the same holds for $\varphi(F)$, and $\varphi(F)$ is disjoint from all other $\varphi(f)$.
+
+Call a pair $(a,g_i)\in A\times\{g_3,\dots,g_e\}$ unused if it lies in no $\varphi(f)$ with $f\in\PF(S)$. Fix a column $C_i=A\times\{g_i\}$ with $3\le i\le e$.
+
+If $(0,g_i)$ is unused, then $|U\cap C_i|\ge1$. Suppose that $(0,g_i)$ is used, say $(0,g_i)\in\varphi(f)$ with $f\in\PF(S)$. Then $f=g_i-g_1$. Let $a\in A\setminus\{0\}\subseteq S\setminus\{0\}$. If $(a,g_i)\in\varphi(f')$ for some $f'\in\PF(S)$, then $f'=a+f\in S$, a contradiction. So every such pair is unused, and $|U\cap C_i|\ge|A|-1=\tau$.
+
+The pair $(0,g_i)$ is used exactly when $g_i-g_1\in\PF(S)$. The only excluded value is $f_2$, and $f_2\ne g_i-g_1$: otherwise $g_i=\lambda g_2$ or $g_i=g_2$. Hence
+\[
+|U|\ge u\tau+(e-2-u)\cdot1=(e-2)+u(\tau-1).
+\]
+So the union of the used pairs has size at most
+\[
+(\tau+1)(e-2)-|U|\le(e-2)\tau-u(\tau-1).
+\]
+If $f_2$ exists and $f_2\ne F$, the $t-1$ pairwise disjoint sets $\varphi(f)$ with $f\in(\PF(S)\setminus\{F,f_2\})\cup\{F\}$ are not empty. So $t-1\le(e-2)\tau-u(\tau-1)$. If $f_2$ does not exist, the $t$ disjoint sets $\varphi(f)$ with $f\in(\PF(S)\setminus\{F\})\cup\{F\}$ give $t\le(e-2)\tau-u(\tau-1)$. If $F=f_2$, the $t-1$ sets $\varphi(f)$ with $f\in\PF(S)\setminus\{F\}$ give $t-1\le(e-2)\tau-u(\tau-1)$. In each case $t\le(e-2)\tau+1-u(\tau-1)$.
+\end{proof}
+
+We record the bound without the refinement.
+
+\begin{corollary}
+\label{cor:typem-e}
+If $2\le e<m$, then $t(S)\le(e-2)(|L|-q)+1$.
+\end{corollary}
+
+\begin{proof}
+This follows from Theorem \ref{thm:typem-refine} because $u(\tau-1)\ge0$.
+\end{proof}
+
+We show that the bound is sharp for every $e\ge3$.
+
+\begin{example}
+\label{ex:shaepenm}
+For $m\ge4$ put $S_m=\{0,m,m+1\}\cup[m+3,\infty)$. Then $c=m+3$, $q=2$, $L=\{0,m,m+1\}$, $|L|=3$, $\tau=1$, $e=m-1$, $\PF(S_m)=\{3,\dots,m-1\}\cup\{m+2\}$ and $t=m-2=(e-2)\tau+1$. We have $W=2m-6>0$.
+\end{example}
+
+The hypothesis $e<m$ is necessary: for $T_{m,k}$ one has $e=m$, $\tau=0$ and $t=m-1$.
+
+We next record a consequence for near-equality.
+
+\begin{corollary}
+\label{cor:neareq}
+If $3\le e<m$ and $W(S)=e|L|-c\le0$, then $\tau\ge2$, that is $|L|\ge q+2$.
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:svoray}, $t\ge e$. By Corollary \ref{cor:typem-e}, $e\le t\le(e-2)\tau+1$. If $\tau\le1$, the right side is at most $e-1$, a contradiction. Thus $\tau\ge2$.
+\end{proof}
+
+We next compare with Theorem \ref{thm:typeboundsharp}.
+
+\begin{corollary}
+\label{cor:equalm5}
+For $3\le e<m$ one has $t\le(e-2)(|L|-q+1)+1-(e-2)$. Hence equality in Theorem \ref{thm:typeboundsharp} can occur only when $e=2$ or $e=m$.
+\end{corollary}
+
+\begin{proof}
+The first claim follows from Corollary \ref{cor:typem-e}. If $3\le e<m$ and $t=(e-2)(|L|-q+1)+1$, then the first claim gives a contradiction.
+\end{proof}
+
+We note sporadic examples besides $S_m$ and $e=2$, such as $\langle4,7,13\rangle$. We have $m=4$, $e=3$, $q=3$, $|L|=4$, $\tau=1$ and $t=2$ there. The equality cases of Corollary \ref{cor:typem-e} are not classified.
 
 \section{Top-run decomposition and the offset inequality}
 \label{sec:toprun}
@@ -652,7 +780,7 @@ Equality in Corollary \ref{cor:offsetbounds} holds if and only if the condition 
 \section{The Eliahou--Fromentin family: a refutation and corrected theorems}
 \label{sec:ef}
 
-Eliahou and Fromentin \cite[Proposition 3.3]{EliahouFromentin2019} assert that a $B_3$ set $A$ in the interval $[(3m+1)/2,(5m-1)/3]$ gives $W_0=-\binom n3$. We first refute this statement.
+Eliahou and Fromentin \cite[Proposition 3.3]{EliahouFromentin2019} assert that a $B_3$ set $A$ in the interval $[(3m+1)/2,(5m-1)/3]$ gives $W_0=-\binom n3$. We first refute this statement in Proposition \ref{prop:refuteef}.
 
 \begin{proposition}
 \label{prop:refuteef}
@@ -678,7 +806,7 @@ The interval $[(3m+1)/2,(5m-1)/3]$ contains at most one integer for $m\le10$, so
 \]
 All $17$ pairs have $W_0=3$. For $n=4$ the smallest counterexample is $m=29$, $A=\{44,45,48\}$, giving $W_0=4\ne-4$.
 
-We now prove a corrected family theorem. Let $A\subset\mathbb N$ be finite with $|A|=n-1$, $a=\min A$, $b=\max A$, and assume
+We now prove a corrected family theorem, Theorem \ref{thm:efcorrected}. Let $A\subset\mathbb N$ be finite with $|A|=n-1$, $a=\min A$, $b=\max A$, and assume
 \[
 (H1)\quad 2a\ge3m+1,\quad 3b\le5m-1,
 \]
@@ -699,7 +827,7 @@ Also $\Ap(S,m)=\{0\}\sqcup A\sqcup2A\sqcup3A\sqcup P_4$.
 Write $A\subseteq[a,b]\subseteq[(3m+1)/2,(5m-1)/3]$. Then $b-a<m/6$, and (H2) gives $|2A|=\binom n2$ and $|3A|=\binom{n+1}3$, all sums distinct as integers. The ranges of $A,m+A,2A,2m+A$ are pairwise disjoint and avoid $\{0,m,2m,3m\}$. Every element of $S\cap[0,4m)$ has one of the forms $jm$ ($j\le3$), $a'+jm$ ($j\le2$) or $a'+a''$, and $4m-1\notin S$. This gives the description of $L$. Since $A,2A,3A\subseteq\Ap(S,m)$, and the only pairs of Ap\'ery elements with sum at most $5m-1$ are $A+A\subset2A$ and $A+2A\subset3A$, we get $X\cap[4m,5m)\cap(S^*+S^*)=3A$. Hence $P_4$ is the complement of $3A$ in $\Ap\cap[4m,5m)$.
 \end{proof}
 
-We record the remaining invariants.
+We record the remaining invariants in Theorem \ref{thm:efcorrectedinv}.
 
 \begin{theorem}
 \label{thm:efcorrectedinv}
@@ -776,7 +904,7 @@ Under the hypotheses of Corollary \ref{cor:kappa}, one has $\kappa=0$ if and onl
 Within-level distinctness and nonzeroness is exactly (H2), by the range disjointness. The bounds $2y-x\in(m,2m)$, $3y-2x\in(m,2m)$ and $3y-x\in(2m,4m)$ for $x,y\in[a,b]$ show that no two-sum can be congruent to a one-sum or a three-sum. A three-sum is congruent to a one-sum only if it equals $3m+A$.
 \end{proof}
 
-We next give a sharp family with maximal $\kappa$.
+We next give a sharp family with maximal $\kappa$, Theorem \ref{thm:base3}.
 
 \begin{theorem}
 \label{thm:base3}
@@ -885,6 +1013,87 @@ Also $t(S)\le m-s\le m-s_0$ and $t(S)\ge |X_q|=p_q+\alpha_q$ for $q\ge2$.
 Every order-$k$ element lies in $Q(S)$, hence $t_k\le H_k$. If $\ord(x)=s$ and $x\prec_S y$ with $y\in X$, then $y=x+q$ with $q\in S^*\setminus\{m\}$, so $\ord(y)\ge s+1$, a contradiction. Hence every order-$s$ element is maximal, proving $t_s=H_s$. For $1\le k<s$, the partial sum $y_k$ is non-maximal, so $t_k\le H_k-1$. Summing gives $t\le m-s$. Since $m\le\binom{e-1+s}{s}$ by the capacity bound, $s\ge s_0$, so $t\le m-s_0$. For the last claim, every $x\in X_q$ is maximal in $Q(S)$ because $x+s\ge c+m>\max\Ap(S,m)$ for every $s\in S^*$. For $q\ge2$, $X_q$ consists of $p_q$ primitives and $\alpha_q$ decomposable elements.
 \end{proof}
 
+\section{The inequality of Wilf for $|L|\le19$}
+\label{sec:L19}
+
+We prove that the inequality of Wilf holds when $|L|\le19$.
+
+We first recall the small depths.
+
+\begin{theorem}[{\cite[Theorem 1.3]{EliahouFromentin2019}}]
+\label{thm:efq3}
+Let $S$ be a numerical semigroup with $q(S)\le3$. Then $W_0(S)\ge0$.
+\end{theorem}
+
+We use the deficit coordinates of \cite[\S 6]{WilfTopheavySparse}. Let $X=\Ap(S,m)=\{w_0=0,w_1,\dots,w_{m-1}\}$ with $w_r=r+mk_r$ for $1\le r\le m-1$. Put $r^*=m-1-\rho$, $b_r=q$ for $1\le r\le r^*$ and $b_r=q-1$ for $r^*<r\le m-1$, and $d_r=b_r-k_r\ge0$. Then $d_{r^*}=0$ and $|L|=q+\Delta$ with $\Delta=\sum_{r=1}^{m-1}d_r\ge0$. Let $s:=|\{r:w_r\in S^*+S^*\}|$. Then $s=m-e$ and
+\begin{equation}
+\label{eq:deficitWL19}
+W(S)=(m-s)(q+\Delta)-(qm-\rho)=m\Delta+\rho-s(q+\Delta).
+\end{equation}
+
+We next prove a deficit-pair bound.
+
+\begin{lemma}
+\label{lem:deficitpair}
+Let $q\ge2$, put $h:=|\{r:d_r>0\}|$, and let $N_t(\lambda)$ count the unordered pairs of parts of a partition $\lambda$ with sum at least $t$. Then
+\[
+s\le B(q,\Delta,m):=\max_{\lambda}\min\bigl(N_{q-1}(\lambda),\,
+N_q(\lambda)+m-1-h(\lambda)\bigr),
+\]
+where $\lambda$ runs over the partitions of $\Delta$ with parts at most $q-1$ and $h(\lambda)\le m-2$. Hence $W(S)\ge0$ when $B(q,\Delta,m)(q+\Delta)\le m\Delta$.
+\end{lemma}
+
+\begin{proof}
+Let $w_i+w_j=w_r$ witness a decomposable nonzero Ap\'ery element $w_r$. Put $\varepsilon=1$ if $i+j\ge m$ and $\varepsilon=0$ otherwise. From $w_r=w_i+w_j$, $d_r=b_r-k_r$ and $b_i+b_j-b_r=q+\varepsilon$, we get
+\[
+d_i+d_j-d_r=q+\eta,\qquad \eta:=\varepsilon+\delta_r-\delta_i-\delta_j,
+\]
+where $\delta_x=\mathbf 1_{x>r^*}$. If $\eta=-2$, then $\varepsilon=0$, $\delta_r=0$ and $\delta_i=\delta_j=1$. So $i,j>r^*$ and $r=i+j>2r^*\ge r^*$, a contradiction. If $\eta=2$, then $\varepsilon=1$, $\delta_r=1$ and $\delta_i=\delta_j=0$. So $i,j\le r^*$ and $r=i+j-m\le2r^*-m=r^*-\rho-1<r^*$, a contradiction. Hence $\eta\in\{-1,0,1\}$. So $d_i+d_j\ge q-1$, and $d_i+d_j\ge q$ when $d_r>0$.
+
+Choose one witnessing unordered pair $\{i,j\}$ for each decomposable nonzero Ap\'ery element $w_r$. Distinct $r$ give distinct unordered pairs, because $w_i+w_j$ has a unique residue modulo $m$. Also $d_i,d_j>0$, since $d_i+d_j\ge q-1\ge1$.
+
+Let $s_+$ count the targets with $d_r>0$ and $s_0$ those with $d_r=0$. The $s_+$ chosen pairs have sum at least $q$, so $s_+\le N_q(\lambda)$. The $s_+$ targets lie in the $h$ positive-deficit residues, so $s_0\le m-1-h$. Hence $s=s_++s_0\le N_q(\lambda)+m-1-h(\lambda)$. Also every chosen pair has sum at least $q-1$, so $s\le N_{q-1}(\lambda)$. Taking the maximum over $\lambda$ gives the bound. Finally, \eqref{eq:deficitWL19} gives $W(S)\ge m\Delta-B(q,\Delta,m)(q+\Delta)$.
+\end{proof}
+
+We also recall the top-heavy exclusion at depth five.
+
+\begin{theorem}[{\cite[Theorem 1.1]{WilfTopheavyBoundary}}]
+\label{thm:topheavyq5}
+Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=5$, then $|L(S)|\ge31$. If $q(S)=6$, then $|L(S)|\ge33$.
+\end{theorem}
+
+We now prove the main theorem.
+
+\begin{theorem}
+\label{thm:L19}
+Every numerical semigroup with $|L|\le19$ satisfies the inequality of Wilf.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{prop:kliem}(5) and Theorem \ref{thm:efq3}, we may take $m\ge20$ and $q\ge4$ with $W(S)<0$, and derive a contradiction. Choose such a semigroup with minimal depth $q$.
+
+Let $T=(S\cap[0,c-m))\cup[c-m,\infty)$ be the conductor truncation of \cite[\S 5]{WilfNearMissTruncation}. Then $q(T)=q-1$ and $|L(T)|=|L(S)|-H$, where $H=\sum_{i=0}^{q-1}\alpha_i\ge1$. Hence $|L(T)|<|L(S)|\le19$. By the minimality of $q$, $W(T)\ge0$. So $S$ is a minimal-depth counterexample.
+
+By \eqref{eq:deficitWL19}, $W(S)<0$ gives $s>(m\Delta+\rho)/(q+\Delta)$. By Lemma \ref{lem:deficitpair}, $s\le B(q,\Delta,m)$. Hence $W(S)\ge0$ whenever $B(q,\Delta,m)(q+\Delta)\le m\Delta$. Since $q\ge4$ and $|L|\le19$, we have $\Delta=|L|-q\le15$.
+
+An exact integer computation of the least $M(q,\Delta)$ with $B(q,\Delta,m)\le m\Delta/(q+\Delta)$ for all $m\ge M$ leaves only four residual families:
+\[
+\begin{gathered}
+|L|=18:\quad (q,\Delta)=(4,14),\quad 20\le m\le44;\qquad (5,13),\quad 20\le m\le29;\\
+|L|=19:\quad (q,\Delta)=(4,15),\quad 20\le m\le50;\qquad (5,14),\quad 20\le m\le37.
+\end{gathered}
+\]
+Every other pair $(q,\Delta)$ has $M(q,\Delta)\le20$. So $m\ge20$ gives $W(S)\ge0$ there.
+
+For $q=5$, Theorem \ref{thm:topheavyq5} gives $|L|\ge31$, a contradiction.
+
+For $q=4$, every residual $m$ and every partition $\lambda\vdash\Delta$ with $B(4,\Delta,m)(4+\Delta)>m\Delta$ is listed. There are $250$ such pairs $(m,\lambda)$ for $|L|=18$ and $368$ for $|L|=19$. For each pair, an exact branch-and-bound search enumerates all placements of the deficits with multiset $\lambda$, with $d_{r^*}=0$, $0\le d_r\le b_r-1$ and all Kunz inequalities. The search computes $s$ exactly and removes a branch only when the largest possible number of target residues is below $s_{\min}:=\lfloor(m\Delta+\rho)/(q+\Delta)\rfloor+1$. All $618$ searches report no negative Wilf number and minimum $W\ge0$.
+
+This proves the theorem.
+\end{proof}
+
+We record the boundary of the computation. For $|L|=20$ only $q=4$, $\Delta=16$, $20\le m\le56$ remains, with $526$ qualifying pairs. We finish $478$ of these runs with no negative Wilf number; $48$ are unfinished. We make no claim for $|L|=20$.
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -896,13 +1105,19 @@ The tree theorems are checked on $476$ tree edges with parent genus at most $10$
 
 Theorem \ref{thm:typeboundsharp} and the formulas of Proposition \ref{prop:leveldecomp} are checked on two exact Kunz boxes: $3\le m\le9$, $2\le q\le4$ ($25\,067$ semigroups) and $3\le m\le8$, $2\le q\le5$ ($25\,093$ semigroups). Equality in Theorem \ref{thm:typeboundsharp} holds in $227$ cases. The bound is also checked on $66$ instances of $T_{m,k}$ and $19$ named examples.
 
+We check Theorem \ref{thm:typem-refine} and Corollary \ref{cor:typem-e} on all $249\,773$ semigroups with $2\le e<m$ of genus at most $22$. We found no violation. Thus the check includes all $249\,745$ semigroups with $3\le e<m$ in this range. We also check the family $S_m$ for $4\le m\le100$.
+
+We check Theorem \ref{thm:L19} with exact integer arithmetic. We save the thresholds $M(q,\Delta)$, the complete lists of $250$ and $368$ qualifying pairs $(m,\lambda)$, and the $618$ branch-and-bound runs with SHA-256 sums. We see that every run reports no negative Wilf number and a nonnegative minimum of $W$. We use Theorem \ref{thm:topheavyq5} for the depth-five case. We do not use the partial computation for $|L|=20$ in the proof.
+
 The top-run identities and the offset inequality are checked on all $11\,769$ nonzero semigroups of genus at most $16$. The row identities of the Eliahou--Fromentin family are checked on $9530$ assertions. They are also checked on $250$ exhaustive instances for $n=3$ ($9\le m\le45$), on $85$ instances for $n=4$ ($20\le m\le50$) and on $41$ instances of the depth-five family. Theorem \ref{thm:efwilf} is checked on $2804$ instances with $A$ in (H1).
 
 Theorems \ref{thm:genusbound}, \ref{thm:soclebounds} and \ref{thm:socletype} are checked on all $33\,281$ nonzero numerical semigroups of genus at most $18$. Equality $g=G(m,e)$ holds in $5019$ cases, $t=m-s$ in $3925$ cases, and $t=m-s_0$ in $3755$ cases.
 
 We record the smallest counterexamples to candidate inequalities. Monotonicity of $\sigma$ and $\Theta$ along the tree fails at $\langle3,5,7\rangle\to\langle3,7,8\rangle$ and $\langle3,7,11\rangle\to\langle3,7\rangle$. Monotonicity of $\Xi$ fails at $\langle6,7,8,17\rangle\to\langle6,7,8\rangle$. The inequality $t\le|V|+|E|$ fails at $\langle3,4,5\rangle$. The inequality $t\le|X_q|$ fails at $\langle3,10,14\rangle$. The inequality $K\le e-1$ fails at $\langle9,10,12,13\rangle_{18}$.
 
-We leave open the conjecture of Wilf, the inequality $\Theta(S)\ge\sum_{i=1}^{d}\lambda_S(f_i)$ on $K\le e-2$, and Conjecture 7.6 of \cite{Marashdeh2026}. We also leave open the cases $K=5$ at $m=20,21,22$ and whether the graph--type method can improve the depth bounds for $q\ge13$. The local prior-art audit found no earlier statement of the graph--type identity, the sharpened type bound, the top-run refinement or the offset inequality.
+We record further smallest counterexamples along the tree. We have $\Delta W\ge-1$ and $\Delta W_0\ge-1$ first failing at genus $5$, at the edge $\langle3,7,11\rangle\to\langle3,7,11\rangle\setminus\{11\}$. We have $W=3\to0$ and $W_0=2\to0$ there. We find the implication $r=0\Rightarrow t(S)<t(P)$ first failing at $\langle5,6,7,9\rangle\to\langle5,6,7\rangle$, where $t=2$ on both sides. We have $|V|=2$ on both sides at the same edge while $|E|=1\to2$. We find the bound $|V(G(S))\setminus V(G(P))|\le|N|$ first failing at $T_{4,1}\to T_{4,1}\setminus\{7\}$, where $|N|=1$ and the type drop is $2$. We find the implication $\Delta W_0=-q-1\Rightarrow W_0(S)=0$ failing at $\langle5,6,7,9\rangle\to\langle5,6,7\rangle$, where $\Delta W_0=-3=-q-1$ and $W_0(S)=2$. We check all $33\,282$ semigroups of genus at most $18$: the $3\,546$ with equality in the offset inequality all have $W_0\ge0$, with minimum $0$.
+
+We leave open the conjecture of Wilf, the inequality $\Theta(S)\ge\sum_{i=1}^{d}\lambda_S(f_i)$ on $K\le e-2$, and Conjecture 7.6 of \cite{Marashdeh2026}. We also leave open the cases $K=5$ at $m=20,21,22$, the equality cases of Corollary \ref{cor:typem-e}, the case $|L|=20$, and whether the graph--type method can improve the depth bounds for $q\ge13$. The local prior-art audit found no earlier statement of the graph--type identity, the sharpened type bound, the top-run refinement or the offset inequality.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -967,19 +1182,25 @@ D'Anna, M., Moscariello, A.: On the type of a numerical semigroup and Wilf's con
 Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
 
 \bibitem[Delgado, Eliahou and Fromentin(2025)]{DelgadoEliahouFromentin2025}
-Delgado, M., Eliahou, S., Fromentin, J.: On the Wilf conjecture for numerical semigroups. J. Algebra (2025). doi:10.1016/j.jalgebra.2024.10.028.
+Delgado, M., Eliahou, S., Fromentin, J.: A verification of Wilf's conjecture up to genus 100. arXiv:2310.07742 (2023).
 
 \bibitem[Eliahou(2020)]{Eliahou2020}
-Eliahou, S.: Wajsberg's theorem, the Wilf conjecture and the graph of the Ap\'ery set. Electron. J. Combin. 27 (2020). doi:10.37236/9106.
+Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). doi:10.37236/9106.
 
 \bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
 Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
 
+\bibitem[Kliem and Stump(2022)]{KliemStump2022}
+Kliem, M., Stump, C.: A new face iterator for polyhedra and for more general finite locally branched lattices. Preprint (2022).
+
 \bibitem[Marashdeh(2026)]{Marashdeh2026}
-Marashdeh, M.: The Ap\'ery poset and Wilf's conjecture. arXiv:2608.12531 (2026).
+Marashdeh, M.: An upper bound for the type of a numerical semigroup, and a reduction of Wilf's conjecture. arXiv:2608.12531 (2026).
 
 \bibitem[Sammartano(2012)]{Sammartano2012}
 Sammartano, A.: Numerical semigroups with large embedding dimension satisfy Wilf's conjecture. Semigroup Forum 85, 439--447 (2012). doi:10.1007/s00233-011-9370-2.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
 
 \end{thebibliography}
 
