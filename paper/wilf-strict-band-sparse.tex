@@ -1,0 +1,831 @@
+% Version: v1 (2026-12-21) - strict profile-corrected bounds and extended sparse ranges
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ counts the decomposable elements in the last interval $I_q=[c,c+m)$.
+The number $W_0$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$, because $W(S)=W_0(S)+p_q(|L|-q)$ and $|L|\ge q$.
+For a profile $p=(p_1,\dots,p_{q-1})$ put $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})$.
+The band bound says $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)$.
+We prove the strict form $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ for all $q\le150$ and $2\le n\le q-1$.
+The same bound holds for arbitrary $q\ge7$ when $n=2$ or the minimizer is unique.
+The constant $+1$ is sharp at $(q,n)=(7,2)$.
+We deduce that the profile-corrected inequality is never attained in this range, and that an equality $W_0(S)=\Bq_q(n)$ forces $L_p(S)\ge1$.
+For a fixed profile $p$ we prove the profile bound $W_0(S)-\rho(S)\ge I_{\mathrm{full}}(p)-nL_p(S)$, and $I_{\mathrm{full}}(p)\ge\Bq_q(n)$.
+We prove that every numerical semigroup with $q\ge12$ and $|L|\le2q+11$ satisfies $W(S)\ge0$.
+Thus every counterexample satisfies $q\le25$ and $|L|\ge3q$, or $q\ge26$ and $|L|\ge2q+12$.
+For a minimal-depth counterexample with $q>e$ we prove $q\alpha_q>e(n-1)$.
+For $p_q=1$ and $q>n+1$ a minimal-depth counterexample satisfies $q\alpha_q>n^2-1$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$. The conjecture is known for $e\le3$ \cite{FrobergGottliebHaggkvist1987}, for $c\le3m$ \cite[Theorem 1]{Eliahou2018}, for $e\ge m/3$ \cite[Theorem 1]{Eliahou2020}, and for $m\le19$ \cite{KliemStump2022}. Svoray proves $W(S)\ge0$ when at most four primitive elements lie below the conductor \cite[Theorem A(3)]{Svoray2026} and when $e=4$ \cite[Proposition 4.11]{Svoray2026}.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and set
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. Hence $W_0(S)$ is a lower bound for the Wilf number. A near-miss is a semigroup with $W_0(S)<0$ \cite{EliahouFromentin2019}. For $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}.
+
+The earlier papers of the series prove the depth-four and depth-five concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the near-miss truncation identities \cite{WilfNearMissTruncation}, the top-heavy criterion and the sparse range $4\le q\le25$, $|L|\le3q-1$ \cite{WilfTopheavySparse}, and the band bound $W_0-\rho+nL_p\ge\Bq_q(n)$ \cite{WilfCorrectedGeneralProfiles}.
+
+This paper strengthens the band bound and extends the sparse range. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:strict} proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ and its consequences. Section \ref{sec:fullmac} proves a profile-dependent bound that keeps all rows of the band table. Section \ref{sec:sparse2} proves $W(S)\ge0$ for $q\ge12$ and $|L|\le2q+11$. Section \ref{sec:restriction} restricts minimal-depth counterexamples outside the sparse ranges and corrects the earlier case $p_q=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and recalled identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and embedding dimension $e=|P|$. Put $q=\lceil c/m\rceil$, $\rho=qm-c\in[0,m-1]$ and $L=S\cap[0,c)$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+We call $(p_1,\dots,p_{q-1})$ the profile of $S$; then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, set $\alpha_q=|X_q\setminus P|$ and $d_q=|D\cap I_q|$. Put $H=\sum_{i=0}^{q-1}\alpha_i$, $B=P\cap L\setminus\{m\}$ and
+\[
+L_p:=\sum_{j=1}^{q-1}(j-1)p_j.
+\]
+
+We recall two identities of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+Thus $W_0(S)$ is a lower bound for $W(S)$ when $|L|\ge q$, and $|L|\ge q$ by Proposition \ref{prop:45}.
+
+The stronger bound at small depth is also known.
+
+\begin{proposition}[{\cite[Theorem 1.3]{EliahouFromentin2019}}]
+\label{prop:depth3}
+Let $S$ be a numerical semigroup of depth $q\le3$. Then $W_0(S)\ge0$.
+\end{proposition}
+
+We next recall the band numbers. For $r\ge2$ and $1\le j\le q$, let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rA$ and in no $sA$ with $s<r$, where $A=P\cap L$. For $j=q$ we take $X_q\setminus P$ in place of $X_j$. Put
+\[
+B_r=\binom{n+r-2}{r},\qquad h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}\quad(w\ge1).
+\]
+We recall the expansion of $W_0$.
+
+\begin{lemma}[{\cite[Lemma 2.5]{WilfGeneralProfiles}}]
+\label{lem:expansion}
+Assume $q\ge4$. Put $b_j=\sum_{r\ge2}\beta_{j,r}$, $D_0=\sum_{j=2}^q b_j$ and $J=\sum_{j=2}^q j\,b_j$. Then
+\[
+W_0(S)-\rho=\sum_{i=0}^{q-1}\bigl(n(q-i)-q\bigr)\alpha_i-q\,\alpha_q
+=n(n-1)(q-1)-nL_p+(n-1)qD_0-nJ.
+\]
+\end{lemma}
+
+We recall the Macaulay bound for the bands.
+
+\begin{lemma}[{\cite[Lemma 2.8]{WilfGeneralProfiles}}]
+\label{lem:bandmac}
+For every $w\ge1$ one has $h_1^{(w)}\le n-1$. For $r\ge2$ one has
+\[
+r\,h_r^{(w)}\le\bigl(h_1^{(w)}+r-1\bigr)h_{r-1}^{(w)}.
+\]
+\end{lemma}
+
+We recall the normalized bands and their monotonicity.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfGeneralProfiles}}]
+\label{lem:lambda}
+Put $W_r=q+1-r$ and $\lambda_{r,w}=h_r^{(w)}/B_r$ for $2\le r\le q$ and $0\le w\le W_r$, with $\lambda_{r,0}=0$. Then
+\[
+0\le\lambda_{r,w}\le1,\qquad \lambda_{r,w}\le\lambda_{r,w+1},\qquad
+\lambda_{r,w}\le\lambda_{r-1,w}\ \ (r\ge3).
+\]
+\end{lemma}
+
+We write the expansion of Lemma \ref{lem:expansion} in the band numbers.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfCorrectedGeneralProfiles}}]
+\label{lem:bandexp}
+Assume $q\ge4$. Then
+\[
+W_0(S)-\rho+nL_p
+=n(n-1)(q-1)+\sum_{r=2}^q\Bigl(-q\,h_r^{(q+1-r)}+n\sum_{w=1}^{q-r}h_r^{(w)}\Bigr).
+\]
+\end{lemma}
+
+We also use the band numbers
+\[
+\Bq_q^{(k)}(n):=(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr),\qquad
+\Bq_q(n)=\min_{1\le k\le q}\Bq_q^{(k)}(n).
+\]
+We recall when the minimum is attained at $k=q-1$.
+
+\begin{lemma}[{\cite[Lemma 2.10]{WilfCorrectedGeneralProfiles}}]
+\label{lem:criterion}
+For integers $q\ge4$ and $n\ge1$,
+\[
+\Bq_q(n)=\Phi_q(n)\quad\Longleftrightarrow\quad
+\bigl(q\in\{4,5,6\}\ \text{or}\ n=1\ \text{or}\ n\ge q\bigr),
+\]
+where $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$. Also, for $q\ge7$ and $2\le n\le q-1$,
+\[
+\Bq_q^{(q-2)}(n)<\Phi_q(n).
+\]
+\end{lemma}
+
+We recall the band bound of the earlier paper.
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}}]
+\label{thm:band}
+Let $S$ be a numerical semigroup of depth $q\ge4$ and let $n=|P\cap L|\ge1$. Then
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+We next recall the truncation identities. Let $S$ have depth $q\ge4$ and set $T=(S\cap[0,c-m))\cup[c-m,\infty)$.
+
+\begin{lemma}[{\cite[Lemmas 2.4 and 2.5]{WilfNearMissTruncation}}]
+\label{lem:rewrite}
+Let $S$ have depth $q$ and put $p_q=|P\cap[c,c+m)|$. Then
+\[
+m=H+\alpha_q+p_q,\qquad d_q=H+\alpha_q=m-p_q,\qquad e=n+p_q,
+\]
+and
+\[
+W_0(S)=q\,p_q-(c-n|L|),\qquad q\,W(S)=|L|\,W_0(S)-(|L|-q)(n|L|-c).
+\]
+\end{lemma}
+
+We next recall the truncation invariants.
+
+\begin{lemma}[{\cite[Lemma 3.1]{WilfNearMissTruncation}}]
+\label{lem:trunc}
+Let $S$ have depth $q\ge4$, and let $T$ be as above. Then $T$ is a numerical semigroup of depth $q-1$ with the same $m$ and $\rho$. For $0\le j\le q-2$ one has $P_j(T)=P_j(S)$ and $X_j(T)=X_j(S)$.
+\end{lemma}
+
+The next recall records the level counts of the truncation.
+
+\begin{lemma}[{\cite[Lemma 3.2]{WilfNearMissTruncation}}]
+\label{lem:truncinv}
+Under the hypotheses of Lemma \ref{lem:trunc},
+\[
+p_{q-1}(T)=p_{q-1}+p_q+\alpha_q,\qquad \alpha_{q-1}(T)=\alpha_{q-1}-p_{q-1},
+\]
+\[
+|L(T)|=|L|-H,\qquad e(T)=e+\alpha_q,\qquad n(T)=n-p_{q-1}.
+\]
+\end{lemma}
+
+The same hypotheses give the change of the two Wilf numbers.
+
+\begin{lemma}[{\cite[Lemma 3.3]{WilfNearMissTruncation}}]
+\label{lem:truncW}
+Under the hypotheses of Lemma \ref{lem:trunc},
+\[
+W_0(S)-W_0(T)=p_{q-1}|L|+(n-p_{q-1}-1)H-q\,\alpha_q-(q-1)p_{q-1},
+\]
+\[
+W(S)-W(T)=e\,H-m-\alpha_q|L(T)|.
+\]
+\end{lemma}
+
+We recall the top-heavy reduction.
+
+\begin{theorem}[{\cite[Theorem 4.1]{WilfNearMissTruncation}}]
+\label{thm:topheavy}
+Let $S$ be a counterexample $W(S)<0$ of minimal depth $q$. Then $q\ge4$ and $\alpha_q\ge1$.
+\end{theorem}
+
+We finally recall the deficit bound and the sparse range of the companion paper. Write
+\[
+\Ap(S,m)=\{w_0=0,w_1,\dots,w_{m-1}\},\qquad w_r=r+mk_r\quad(1\le r\le m-1).
+\]
+Put $r^*=m-1-\rho$, $b_r=q$ for $1\le r\le r^*$, $b_r=q-1$ for $r^*<r\le m-1$, and $d_r=b_r-k_r\ge0$. Then $d_{r^*}=0$, $d_r\le q-1$, $|L|=q+\Delta$ with $\Delta=\sum_{r=1}^{m-1}d_r$, and every nonzero Ap\'ery element satisfies $w_r\in I_{q-d_r}$. Let $\ell=|L|$ and $s=|\{r:w_r\in S^*+S^*\}|$. Then
+\begin{equation}
+\label{eq:deficitW}
+W(S)=e\ell-c=(m-s)(q+\Delta)-(qm-\rho)=m\Delta+\rho-s(q+\Delta).
+\end{equation}
+
+\begin{lemma}[{\cite[Lemmas 6.1 and 6.2]{WilfTopheavySparse}}]
+\label{lem:deficit}
+Suppose that $d_i,d_j>0$ witness $w_i+w_j=w_r$ with $1\le i,j,r\le m-1$, and put $\varepsilon=1$ if $i+j\ge m$ and $\varepsilon=0$ otherwise. Then
+\[
+d_i+d_j-d_r=q+\varepsilon+\delta_r-\delta_i-\delta_j\in\{q-1,q,q+1\},
+\]
+where $\delta_x=\mathbf 1_{x>r^*}$. For a partition $\lambda\vdash\Delta$ with parts at most $q-1$ and $h(\lambda)\le m-2$, let $P_{\mathrm{any}}(\lambda)$ count the unordered pair occurrences that are admissible for some target value, and $P_{\mathrm{pos}}(\lambda)$ those admissible for a positive target value. Then
+\[
+s\le B_3(q,\Delta,m):=\max_{\lambda}\min\Bigl(P_{\mathrm{any}}(\lambda),\,
+P_{\mathrm{pos}}(\lambda)+m-1-h(\lambda)\Bigr),
+\]
+and consequently $W(S)\ge m\Delta-B_3(q,\Delta,m)(q+\Delta)$.
+\end{lemma}
+
+We also recall the sparse range.
+
+\begin{theorem}[{\cite[Theorem 6.3]{WilfTopheavySparse}}]
+\label{thm:sparse}
+Let $S$ be a numerical semigroup with $4\le q(S)\le25$ and $|L(S)|\le3q(S)-1$. Then $W(S)\ge0$.
+\end{theorem}
+
+We recall the case of small multiplicity.
+
+\begin{proposition}[{\cite[Proposition 2.11]{WilfTopheavySparse}}]
+\label{prop:kliem}
+Let $S$ be a numerical semigroup with multiplicity $m\le19$. Then $W(S)\ge0$.
+\end{proposition}
+
+\section{Strict non-attainment of the band bound}
+\label{sec:strict}
+
+Let $S$ have depth $q\ge4$ and profile $p=(p_1,\dots,p_{q-1})$. Put
+\[
+P_w=\sum_{j=1}^{\min(w,q-1)}p_j,\qquad \eta_{r,w}:=\frac{\binom{P_w+r-2}{r}}{\binom{n+r-2}{r}}
+\quad(2\le r\le q,\ 1\le w\le q+1-r).
+\]
+For $\theta\in(0,1]$ put
+\[
+w_r(\theta):=\min\{1\le w\le q+1-r:\eta_{r,w}\ge\theta\}
+\]
+with $w_r(\theta)=q+2-r$ if the set is empty, and $\mathrm{cap}_r(\theta):=q+2-r-w_r(\theta)$. Let
+\[
+K_p(\theta):=\max\bigl\{k\in\{1,\dots,q\}:\ k-r+1\le\mathrm{cap}_r(\theta)
+\ \text{for all }2\le r\le k\bigr\},
+\]
+and
+\[
+I(p):=\int_0^1\min_{1\le k\le K_p(\theta)}\Bq_q^{(k)}(n)\,d\theta .
+\]
+We also write $F_q(k):=\Bq_q^{(k)}(n)$.
+
+We prove the strict form of the band bound.
+
+\begin{theorem}
+\label{thm:strict}
+Let $q\ge7$ and $2\le n\le q-1$. Suppose that either $q\le150$, or $n=2$, or the minimum $\Bq_q(n)=\min_{1\le k\le q}\Bq_q^{(k)}(n)$ has a unique minimizer $k$. Then for every numerical semigroup $S$ of depth $q$ with $|P\cap L|=n$,
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ \Bq_q(n)+1.
+\]
+The bound therefore holds for every $q\le150$ and every $2\le n\le q-1$.
+\end{theorem}
+
+We prove the theorem in five steps. We begin with the threshold integration.
+
+\begin{proof}[Proof of Theorem \ref{thm:strict}, Step 1]
+By Lemma \ref{lem:bandexp}, the left side is $F(\lambda)+n(n-1)(q-1)$, where $F$ is a linear function of the normalized table $\lambda$. For $0\le\theta<1$ define the Boolean table $\lambda^\theta_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$. Since $F$ is affine, we get $F(\lambda)=\int_0^1F(\lambda^\theta)\,d\theta$.
+
+We first bound $\lambda_{r,w}$ by $\eta_{r,w}$. By induction on $r$ using Lemma \ref{lem:bandmac} and $\lambda_{1,w}\le1$, one has
+\begin{equation}
+\label{eq:eta}
+\lambda_{r,w}\le\eta_{r,w}\qquad(2\le r\le q,\ 1\le w\le q+1-r).
+\end{equation}
+Indeed, $\eta_{r,w}/\eta_{r-1,w}=(P_w+r-2)/(n+r-2)\le1$, because $P_w\le n$.
+
+In the Boolean table $\lambda^\theta$, row $r$ is a final block of ones of length $t_r\in\{0,\dots,W_r\}$ with $W_r=q+1-r$. The vertical inequality of Lemma \ref{lem:lambda} forces $t_{r-1}\ge t_r+1$ whenever $t_r\ge1$. Hence the positive lengths form an initial segment $t_2>t_3>\dots>t_k\ge1$ for some $1\le k\le q$. By \eqref{eq:eta}, if $\lambda^\theta_{r,w}=1$ then $\eta_{r,w}\ge\theta$. Thus $t_r\le\mathrm{cap}_r(\theta)$ for $2\le r\le k$. Since $t_r\ge k-r+1$, we get
+\begin{equation}
+\label{eq:capk}
+k\le\mathrm{cap}_r(\theta)+r-1\qquad(2\le r\le k).
+\end{equation}
+Hence $k\le K_p(\theta)$.
+
+Substitution in Lemma \ref{lem:bandexp} gives
+\[
+F(\lambda^\theta)=n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(t_r-1)-q\bigr).
+\]
+Since $t_r\ge k-r+1$ and $B_r>0$,
+\[
+F(\lambda^\theta)\ \ge\ n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(k-r)-q\bigr)=F_q(k).
+\]
+The hockey-stick identity and $rB_r=(n-1)\binom{n+r-2}{r-1}$ give the last equality. Since $k\le K_p(\theta)$, we get $F(\lambda^\theta)\ge\min_{1\le k\le K_p(\theta)}F_q(k)$. Integrating over $\theta$ gives
+\begin{equation}
+\label{eq:thresholdint}
+W_0(S)-\rho(S)+nL_p(S)=F(\lambda)\ge I(p).
+\end{equation}
+Also $K_p(\theta)\le q$, so $I(p)\ge\Bq_q(n)$.
+\end{proof}
+
+We next show that equality forces a minimizing extreme array.
+
+\begin{proof}[Proof of Theorem \ref{thm:strict}, Step 2]
+Suppose that $W_0(S)-\rho(S)+nL_p(S)=\Bq_q(n)$. Since $I(p)\ge\Bq_q(n)$, \eqref{eq:thresholdint} forces $I(p)=\Bq_q(n)$ and equality in the threshold integration for almost every $\theta$. For such a $\theta$, equality in the two estimates forces $k=k(\theta)$ to satisfy $F_q(k)=\Bq_q(n)$, $t_r=k-r+1$ for $2\le r\le k$, and $k\le K_p(\theta)$.
+
+Thus $\lambda^\theta$ is the Boolean array $E_k$ with ones at
+\begin{equation}
+\label{eq:Ek}
+\{(r,w):2\le r\le k,\ q-k+1\le w\le q+1-r\}.
+\end{equation}
+Let $\mathcal S(n,q)$ be the set of minimizing indices $k$ of $F_q$. Since $\lambda_{r,w}=\int_0^1\lambda^\theta_{r,w}\,d\theta$, the table $\lambda$ is a convex combination of the nested arrays $E_k$ with $k\in\mathcal S(n,q)$.
+\end{proof}
+
+We next exclude a unique minimizer.
+
+\begin{proof}[Proof of Theorem \ref{thm:strict}, Step 3]
+Assume first that $\mathcal S(n,q)=\{k\}$ is a singleton. Then $\lambda=E_k$. For every $2\le r\le k$ we read the values $\lambda_{r,w}$ from \eqref{eq:Ek}. Hence $\lambda_{r,q-k+1}=1$ and $\lambda_{r,q-k}=0$. By Lemma \ref{lem:lambda} and the definition of $h_r^{(w)}$, this gives
+\[
+h_r^{(q-k+1)}=B_r,\qquad h_r^{(q-k)}=0.
+\]
+Since $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$, all $r$-multisets of $B$ give distinct Ap\'ery elements, and their levels are exactly $r+q-k$.
+
+We also record the range of a minimizer. For $q\ge7$ and $2\le n\le q-1$, every minimizer $k$ satisfies $3\le k\le q-2$. Indeed, $F_q(1)>0$ and $F_q(2)>0$, while $F_q(3)=-(q-3)n(n-1)(n-2)/6\le0$. Also $F_q(q)=0$, while $F_q(3)<0$ for $n\ge3$ and $F_q(4)=-(q-4)<0$ for $n=2$. Finally $F_q(q-1)=\Phi_q(n)>F_q(q-2)$ by Lemma \ref{lem:criterion}.
+
+Let $b\in B$, put $z=b/m$ and let $\alpha=\rho/m\in[0,1)$. The level of the multiset of $r$ copies of $b$ is $\lfloor(rz+\alpha)\rfloor$. Hence for every $2\le r\le k$,
+\begin{equation}
+\label{eq:levelrb}
+r+q-k\le rz+\alpha<r+q-k+1.
+\end{equation}
+Taking $r=2$ and $r=k$ in \eqref{eq:levelrb} gives
+\[
+q-k+2\le 2z+\alpha<q-k+3,\qquad q\le kz+\alpha<q+1.
+\]
+Subtracting the two inequalities gives
+\[
+k-3<(k-2)z<k-1,
+\]
+so $z<(k-1)/(k-2)$. On the other hand, $2z+\alpha\ge q-k+2$ and $\alpha<1$ give $2z\ge q-k+1$. Hence
+\[
+(q-k+1)(k-2)<2(k-1).
+\]
+Equivalently, $k(q-k+1)<2q$. For $3\le k\le q-2$ and $q\ge7$, the expression $k(q-k+1)-2q$ is concave in $k$ and takes the values $q-6\ge1$ at $k=3$ and $k=q-2$. Hence it is positive, a contradiction. This proves the strict bound in the unique-minimizer case.
+\end{proof}
+
+We next treat the case $n=2$.
+
+\begin{proof}[Proof of Theorem \ref{thm:strict}, Step 4]
+If $n=2$, then $B_r=\binom{r}{r}=1$ for every $r\ge2$, and all $h_r^{(w)}=\lambda_{r,w}$ are integers. By Step 2, $\lambda$ is a convex combination of distinct Boolean arrays $E_k$ with integer entries. Such a combination must be a single $E_k$. Thus the argument of Step 3 applies to each $k\in\mathcal S(2,q)$. Since every minimizer satisfies $3\le k\le q-2$, the inequality above excludes every $k$. This proves the strict bound for $n=2$.
+\end{proof}
+
+We next treat multiple minimizing indices.
+
+\begin{proof}[Proof of Theorem \ref{thm:strict}, Step 5]
+An exact check of the integer function $F_q(k)$ covers $7\le q\le150$ and $3\le n\le q-1$. It shows that the only pairs with more than one minimizing index are $(q,n)=(11,3)$ with $\mathcal S=\{7,8\}$ and $(q,n)=(25,3)$ with $\mathcal S=\{16,17\}$. Both sets consist of two consecutive integers.
+
+Let $\mathcal S=\{k,k+1\}$ and put $d=q-k\ge3$. For every $b\in B$ and every $2\le r\le k$, Step 3 applied to a threshold array $E_k$ or $E_{k+1}$ shows that the level of the multiset of $r$ copies of $b$ lies in
+\[
+\{q-k+r,\ q-(k+1)+r\}=\{q-k+r-1,\ q-k+r\}.
+\]
+Put $u=z-1>0$ and $w=\alpha-(q-k-1)$. Then
+\begin{equation}
+\label{eq:multimin}
+0\le r u+w<2\qquad(2\le r\le k).
+\end{equation}
+Since $\alpha<1$, we have $w\in[-(q-k-1),-(q-k-2))$. As $u>0$, \eqref{eq:multimin} at $r=2$ gives $2u+w\ge0$, so $u\ge-w/2$. Then \eqref{eq:multimin} at $r=k$ gives
+\[
+2>ku+w\ge-\frac{k w}{2}+w=\frac{(k-2)(-w)}{2}>\frac{(k-2)(q-k-2)}2.
+\]
+Thus $(k-2)(q-k-2)<4$. At $(q,k)=(11,7)$ this says $5\cdot2=10<4$, and at $(25,16)$ it says $14\cdot7=98<4$. Both are false. This excludes the two pairs with multiple minimizing indices. This proves the theorem.
+\end{proof}
+
+We record the sharpness of the constant $+1$.
+
+\begin{example}
+\label{ex:sharp7}
+At $(q,n)=(7,2)$ the semigroup $S=\langle9,11,59,61\rangle\cup[58,\infty)$ has $q=7$ and $\rho=5$. Its profile is $(2,0,0,0,0,0)$, its Ap\'ery and primitive data give $W_0(S)-\rho(S)=-3$, and
+\[
+W_0(S)-\rho(S)+nL_p(S)-\Bq_7(2)=-3+0-(-4)=1.
+\]
+Thus the constant $+1$ cannot be improved.
+\end{example}
+
+We record the non-attainment consequence.
+
+\begin{corollary}
+\label{cor:strictnonattain}
+Let $q\ge7$, $2\le n\le q-1$, and suppose that either $q\le150$, or $n=2$, or the minimizing index is unique. Then every profile in this range satisfies
+\[
+W_0(S)-\rho(S)\ \ge\ \Bq_q(n)-nL_p(S)+1.
+\]
+Thus the profile-corrected inequality of Theorem \ref{thm:band} is never attained in this range, and the concentrated bound $W_0(S)-\rho(S)\ge\Bq_q(n)$ is strict.
+\end{corollary}
+
+\begin{proof}
+The first claim is Theorem \ref{thm:strict} with $nL_p(S)$ moved to the right side. For a concentrated profile one has $L_p(S)=0$, so the bound reads $W_0(S)-\rho(S)\ge\Bq_q(n)+1$. Hence equality in Theorem \ref{thm:band} is impossible.
+\end{proof}
+
+We next record the equality conditions for the unshifted bound.
+
+\begin{corollary}
+\label{cor:equality}
+Let $q\ge7$ and $2\le n\le q-1$ with the same hypotheses as in Corollary \ref{cor:strictnonattain}. If $W_0(S)=\Bq_q(n)$, then
+\[
+1\le\delta:=W_0(S)-\rho(S)+nL_p(S)-\Bq_q(n)=nL_p(S)-\rho(S)\le nL_p(S).
+\]
+Hence $\rho(S)=nL_p(S)-\delta\le nL_p(S)-1$ and $L_p(S)\ge1$. Thus the profile is non-concentrated.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:strict} gives $\delta\ge1$. Since $W_0(S)=\Bq_q(n)$, we get $\delta=nL_p(S)-\rho(S)$. Also $\rho(S)\ge0$, so $\delta\le nL_p(S)$. If $L_p(S)=0$, then $1\le\delta\le0$, a contradiction. Hence $L_p(S)\ge1$, and the profile is not concentrated.
+\end{proof}
+
+We record the cases where the bound is attained outside the range.
+
+\begin{remark}
+\label{rem:attained}
+When $n\ge q$ one has $\Bq_q(n)=\Phi_q(n)$ by Lemma \ref{lem:criterion}, and the shifted concentrated family reaches $W_0-\rho=\Phi_q(n)$. At $q=6$ and $n=3$ the non-concentrated profile $(1,2,0,0,0)$ of $S=\langle31,36,37\rangle\cup[160,\infty)$ reaches $W_0-\rho+nL_p=-12=\Bq_6(3)$. Thus $q\ge7$ is a genuine threshold for the strict gap.
+\end{remark}
+
+\section{A profile bound with all Macaulay rows}
+\label{sec:fullmac}
+
+The band bound of Theorem \ref{thm:band} and the threshold integration of Section \ref{sec:strict} use the whole normalized table $\lambda$. We now keep the implication \eqref{eq:eta} for every row and every threshold. Fix $q\ge4$ and a profile $p=(p_1,\dots,p_{q-1})$ with $n=\sum p_j\ge2$. Put
+\[
+w_r(\theta):=\min\{1\le w\le q+1-r:\eta_{r,w}\ge\theta\}
+\]
+with $w_r(\theta)=q+2-r$ if the set is empty, and $\mathrm{cap}_r(\theta):=q+2-r-w_r(\theta)$. Let
+\[
+K_p(\theta):=\max\bigl\{k\in\{1,\dots,q\}:\ k-r+1\le\mathrm{cap}_r(\theta)
+\ \text{for all }2\le r\le k\bigr\},
+\]
+and
+\[
+I_{\mathrm{full}}(p):=\int_0^1\min_{1\le k\le K_p(\theta)}\Bq_q^{(k)}(n)\,d\theta
+=\sum_{i=1}^M(\theta_i-\theta_{i-1})\min_{1\le k\le K_p(\theta_i)}\Bq_q^{(k)}(n),
+\]
+where $0=\theta_0<\theta_1<\dots<\theta_M=1$ are the distinct values in $\{0,1\}\cup\{\eta_{r,w}\}$.
+
+\begin{theorem}
+\label{thm:fullmac}
+Let $S$ have depth $q\ge4$ and profile $p$ with $n=\sum p_j\ge2$. Then
+\[
+W_0(S)-\rho(S)\ \ge\ I_{\mathrm{full}}(p)-nL_p(S),
+\]
+and $I_{\mathrm{full}}(p)\ge\Bq_q(n)$. Hence the bound of Theorem \ref{thm:band} improves profile by profile, because
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ I_{\mathrm{full}}(p)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+For every $\theta\in(0,1]$ the threshold table $\lambda^\theta$ satisfies the constraints of Lemma \ref{lem:lambda}. As in the proof of Theorem \ref{thm:strict}, its rows are final blocks of ones of lengths $t_2>t_3>\dots>t_k\ge1$, and \eqref{eq:eta} gives $t_r\le\mathrm{cap}_r(\theta)$. Hence $k\le K_p(\theta)$, and Lemma \ref{lem:bandexp} gives
+\[
+F(\lambda^\theta)\ \ge\ F_q(k)\ \ge\ \min_{1\le k\le K_p(\theta)}F_q(k).
+\]
+Integrating over $\theta$ gives
+\[
+W_0(S)-\rho(S)+nL_p(S)=F(\lambda)=\int_0^1F(\lambda^\theta)\,d\theta
+\ \ge\ I_{\mathrm{full}}(p).
+\]
+Also $K_p(\theta)\le q$, so $\min_{1\le k\le K_p(\theta)}F_q(k)\ge\min_{1\le k\le q}F_q(k)=\Bq_q(n)$. Integrating gives $I_{\mathrm{full}}(p)\ge\Bq_q(n)$. This proves the claim.
+\end{proof}
+
+We compare this bound with the row-two bound. Put
+\[
+\eta_{2,w}=\frac{P_w(P_w-1)}{n(n-1)},\qquad
+w_2(\theta):=\min\{1\le w\le q-1:\eta_{2,w}\ge\theta\}
+\]
+with $w_2(\theta)=q+1$ if the set is empty, and $K_2(\theta):=q+1-w_2(\theta)$. Let
+\[
+I_{\mathrm{row2}}(p):=\int_0^1\min_{1\le k\le K_2(\theta)}\Bq_q^{(k)}(n)\,d\theta .
+\]
+
+\begin{remark}
+\label{rem:row2}
+One has $I_{\mathrm{full}}(p)\ge I_{\mathrm{row2}}(p)$ for every profile.
+\end{remark}
+
+\begin{proof}
+For $r\ge2$ we have $\eta_{r,w}\le\eta_{2,w}$, because $\eta_{r,w}/\eta_{r-1,w}\le1$. Hence $w_r(\theta)\ge w_2(\theta)$, and any $k$ feasible in $K_p(\theta)$ satisfies the condition for $r=2$, namely $k\le\mathrm{cap}_2(\theta)+1=q+1-w_2(\theta)=K_2(\theta)$. Thus $K_p(\theta)\le K_2(\theta)$. The minimum over the smaller initial segment $\{1,\dots,K_p(\theta)\}$ is at least the minimum over $\{1,\dots,K_2(\theta)\}$. Integrating gives the claim.
+\end{proof}
+
+The inequality is strict for most profiles. On the grid $q\in\{7,8,9,10,11\}$, $n\in\{3,4\}$, and $q=12$, $n\in\{3,4\}$, which contains $1\,182$ profiles, the exact check gives $I_{\mathrm{full}}(p)>I_{\mathrm{row2}}(p)$ for $973$ profiles.
+
+We record two examples at $q=10$ and $n=3$. For $p=(1,0,0,0,0,0,0,1,1)$ one has $I_{\mathrm{full}}=65/4$, $I_{\mathrm{row2}}=41/3$ and $L_p=15$, so the two bounds are $W_0-\rho\ge-115/4$ and $W_0-\rho\ge-94/3$. For $p=(1,0,0,0,0,0,1,0,1)$ one has $I_{\mathrm{full}}=209/20$, $I_{\mathrm{row2}}=4$ and $L_p=14$, so the bounds are $W_0-\rho\ge-631/20$ and $W_0-\rho\ge-38$. The improvement is $43/12$ and $129/20$ in turn.
+
+We next evaluate the bound at a step profile.
+
+\begin{remark}
+\label{rem:stepprofile}
+Let $1\le j\le q-1$. Let $p$ be the profile with $p_j=n-1$ and, when $j>1$, $p_1=1$; all other entries are zero (for $j=1$ this means $p_1=n$). Then
+\[
+I_{\mathrm{full}}(p)=\min_{1\le k\le q+1-j}\Bq_q^{(k)}(n),\qquad L_p=(j-1)(n-1).
+\]
+\end{remark}
+
+\begin{proof}
+For a step profile one has $P_w=1$ for $w<j$ and $P_w=n$ for $w\ge j$. Hence every $\eta_{r,w}$ lies in $\{0,1\}$. For every $\theta\in(0,1]$ we get $w_r(\theta)=j$ when $j\le q+1-r$, and $w_r(\theta)=q+2-r$ otherwise. Thus $K_p(\theta)=q+1-j$ for every $\theta\in(0,1]$. Hence $I_{\mathrm{full}}(p)=\min_{1\le k\le q+1-j}\Bq_q^{(k)}(n)$. Finally $L_p=\sum_{j'=1}^{q-1}(j'-1)p_{j'}=(j-1)(n-1)$.
+\end{proof}
+
+The bound $I_{\mathrm{full}}(p)-nL_p$ is not sharp. For example, at $q=10$ and $n=3$ take the profile $p=(1,0,0,0,2,0,0,0,0)$ with two primitives $a,b$ in level $5$. Then $r(J-1)\ge q$ for $r\ge3$ and $J=5$, so no Ap\'ery sum of $r\ge3$ elements of $B$ occurs. Also the two-sums of $a,b$ lie in levels $9$ or $10$. The coefficient of $b_j$ in $W_0-\rho$ is $n(10-j)-10$, which is $-7$ at $j=9$ and $-10$ at $j=10$. There are at most $3$ two-sums, so $W_0-\rho\ge54-3L_p+3(-10)=0$. The profile bound gives $I_{\mathrm{full}}(p)-nL_p=-100$ for this profile. Thus the level-sum constraints of the type window sharpen the profile bound further.
+
+\section{The extended sparse range}
+\label{sec:sparse2}
+
+We now extend the sparse range. Let $\ell=|L|$ and $\Delta=\ell-q$. We use the Kunz coordinates of Lemma \ref{lem:deficit} and its notation. For a partition $\lambda=(\lambda_1,\dots,\lambda_h)$ of $\Delta$ with parts at most $q-1$, let $P_t(\lambda)$ be the number of unordered pairs of part occurrences $i\le j$ with $\lambda_i+\lambda_j\ge t$.
+
+We first prove the partition lemma.
+
+\begin{lemma}
+\label{lem:partition}
+Let $t\ge25$, $1\le s\le12$, and let $\lambda=(\lambda_1\ge\dots\ge\lambda_h)$ be a partition of $t+s$ with parts at most $t$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $P_t(\lambda)\le s+2$.
+\item If $P_t(\lambda)\ge11$, then either $\lambda=(t-1,\mu)$ with $\mu\vdash s+1$ and $k:=h(\mu)\ge10$, or $\lambda=(t,\mu)$ with $\mu\vdash s$ and $k:=h(\mu)\ge10$. In both cases $P_t(\lambda)=1+k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $P=P_t(\lambda)$. If $\lambda_1<t/2$, then every pair sum is less than $t$, so $P=0$.
+
+Suppose that $\lambda_2\ge t/2$. Then $\lambda_1,\lambda_2\ge t/2$, so the self-pairs of $\lambda_1,\lambda_2$ and the cross-pair qualify. Any further qualifying pair would involve a small part $x=\lambda_j$ with $j\ge3$ and one of $\lambda_1,\lambda_2$. Two small parts have sum at most $t+s-\lambda_1-\lambda_2\le s<t$, and a self-pair of a small part has $2x\le2s\le24<t$. Set $u_i=t-\lambda_i$ for $i=1,2$. Then $u_1,u_2\le t/2$ and $u_1+u_2\ge t-s$. If $x\ge u_1$, then $x\le t+s-\lambda_1-\lambda_2=u_1+u_2+s-t$, which forces $u_2\ge t-s$. But $u_2\le t/2<t-s$, because $t\ge25>2s$. Similarly $x\ge u_2$ forces $u_1\ge t-s>u_1$, a contradiction. Thus exactly the three pairs among $\lambda_1,\lambda_2$ qualify and $P=3$.
+
+Now suppose that $\lambda_1\ge t/2$ and $\lambda_2<t/2$, or $h=1$. If $\lambda_1\ge t$, then $\lambda_1=t$ because all parts are at most $t$. The small parts sum to $s\le12<t$, and every cross-pair qualifies. Thus $P=1+(h-1)\le s+1\le s+2$. If $\lambda_1<t$, put $u=t-\lambda_1\ge1$. The self-pair of $\lambda_1$ qualifies. A small part $x$ forms a qualifying cross-pair exactly when $x\ge u$. Let $k$ be the number of such small parts. The small parts have total $u+s$, so $ku\le u+s$, that is, $(k-1)u\le s$. Also $u\le t/2$ and $s\le12$, so $u+s<t$. Hence no small-small pair qualifies, and $P=1+k\le1+1+s/u\le s+2$ for $u\ge1$.
+
+If $P\ge11$, then $k=P-1\ge10$ in both cases. In the case $\lambda_1<t$ we get $(k-1)u\le s\le12$, so $9u\le12$ and $u=1$. This gives $\lambda=(t-1,\mu)$ with $\mu\vdash s+1$ and $k\ge10$. In the case $\lambda_1=t$ we get $\lambda=(t,\mu)$ with $\mu\vdash s$ and $k\ge10$. Since the small sum is at most $13$ and $k\ge10$, every small part is at most $4$. Thus small-small pairs and small self-pairs never qualify, and $P=1+k$ in both cases.
+\end{proof}
+
+We next count the admissible pairs for the extremal shapes.
+
+\begin{lemma}
+\label{lem:shapes}
+Let $q\ge26$, $t=q-1$, and let $\lambda$ be a shape of Lemma \ref{lem:partition} with small sum $s+u\le13$, where $u\in\{0,1\}$ and $C=s-1\in\{8,9,10,11\}$. Then
+\[
+P_{\mathrm{pos}}(\lambda)=\#\{x\in\mu:x\ge2\}=:r,\qquad P_{\mathrm{any}}(\lambda)=k,
+\]
+and
+\[
+B_3(q,q+C,m)\le\min\bigl(k,\ r+m-k-2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Small-small pairs have $a+b-c\le8-1<q-1$ and are never admissible. For the self-pair $(L,L)$ with $L=q-1$ or $q-2$, the equations of Lemma \ref{lem:deficit} have no solution. For a cross-pair $(L,x)$ with $x\in\{1,2,3,4\}$:
+\begin{itemize}
+\item If $L=q-2$, then the target $c=0$ is admissible exactly for $x\in\{1,2,3\}$, and a positive target $c=y\in\mu$ is admissible exactly when $y<x$ and $x-y\le3$.
+\item If $L=q-1$, then the target $c=0$ is admissible for $x\in\{1,2\}$, and solving the finite equations gives positive admissibility exactly for $x\ge2$ and $1\le x-y\le2$.
+\end{itemize}
+In both cases every small part $x$ is any-admissible. The positive admissible cross-pairs are exactly those with $x\ge2$, and the count of part occurrences gives the formulas for $P_{\mathrm{pos}}$ and $P_{\mathrm{any}}$. The bound for $B_3$ follows from the definition of $B_3$ in Lemma \ref{lem:deficit}.
+\end{proof}
+
+We now prove the extended sparse range.
+
+\begin{theorem}
+\label{thm:sparse2}
+Let $S$ be a numerical semigroup with $q(S)\ge12$ and $|L(S)|\le2q(S)+11$. Then $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Put $q=q(S)$, $\ell=|L|$ and $\Delta=\ell-q$. For $12\le q\le25$ the claim follows from Theorem \ref{thm:sparse}, because $2q+11\le3q-1$ if and only if $q\ge12$. It remains to treat $q\ge26$. Assume for a contradiction that $W(S)<0$. By Proposition \ref{prop:kliem} we have $m\ge20$. Put $t=q-1$. The deficit partition $\lambda$ of $\Delta$ has parts at most $q-1=t$. By \eqref{eq:deficitW},
+\begin{equation}
+\label{eq:contrad}
+W(S)<0\quad\Longrightarrow\quad m\Delta<s(q+\Delta)\le D(q+\Delta),
+\end{equation}
+where $D$ is the number of decomposable nonzero Ap\'ery elements and $D\le B_3(q,\Delta,m)$. We treat three cases.
+
+\emph{Case 1: $\Delta\le t$.} If $\Delta<t/2$, then every pair sum is less than $t$, so $P_t(\lambda)=0$, $D=0$ and $W(S)\ge0$. If $t/2\le\Delta\le t$, then a qualifying pair of two distinct parts has sum at most $\Delta\le t$, so it qualifies only when $\Delta=t$ and $\lambda$ has two parts. Self-pairs qualify only for parts at least $t/2$. Thus $P_t(\lambda)\le3$ in every case. If $D\le2$, then \eqref{eq:contrad} gives $20\Delta<m\Delta<2(q+\Delta)$, so $9\Delta<q$, contradicting $\Delta\ge(q-1)/2$ for $q\ge26$. If $D\le3$, then $20\Delta\le m\Delta<3(q+\Delta)\le3(2q-1)$, while $\Delta\ge(q-1)/2$ gives $10(q-1)<6q-3$, that is, $4q<7$, impossible for $q\ge26$.
+
+\emph{Case 2: $t+1\le\Delta\le t+8$.} Put $s=\Delta-t\in\{1,\dots,8\}$. We claim that $P_t(\lambda)\le10$. If $P_t(\lambda)\ge11$, then Lemma \ref{lem:partition} gives the shape $\lambda=(t-1,\mu)$ with $(k-1)u\le s\le8$ and $k\ge10$, or $\lambda=(t,\mu)$ with $k\le s\le8<10$; both are impossible. Thus $D\le10$. Since $\Delta>t=q-1$ gives $\Delta\ge q$ and $q+\Delta<2\Delta$, \eqref{eq:contrad} implies
+\[
+20\Delta\le m\Delta<D(q+\Delta)\le10(q+\Delta)<20\Delta,
+\]
+a contradiction.
+
+\emph{Case 3: $t+9\le\Delta\le t+12$.} Put $s=\Delta-t\in\{9,10,11,12\}$ and $C=s-1\in\{8,9,10,11\}$. Then $\Delta=q+C$ and $q+\Delta=2q+C$. If $D\le10$, then \eqref{eq:contrad} gives $20\Delta<10(q+\Delta)$, that is, $\Delta<q$, which contradicts $\Delta>t=q-1$. Hence $D\ge11$, so $P_t(\lambda)\ge D\ge11$. By Lemma \ref{lem:partition}, $\lambda$ is one of the two shapes of that lemma. Put $k=h(\mu)$ and $r=\#\{x\in\mu:x\ge2\}$. Lemma \ref{lem:shapes} gives
+\[
+D\le B_3(q,q+C,m)\le\min\{k,\ r+m-k-2\}.
+\]
+The exact check over the $21$ shapes occurring for $C=8,9,10,11$ shows that the margin
+\[
+m(q+C)-B_3(q,q+C,m)(2q+C)
+\]
+is positive for every $q\ge26$ and every $m\ge20$. Here the shapes are counted as $1,3,6,11$ for $C=8,9,10,11$, with $21$ in total; the smallest margin is $100$ at $q=26$. Since $B_3\le k\le13$ is saturated for $m\ge28$ and the margin increases with $m$ after that value, the check over $20\le m\le28$ covers all $m\ge20$. Thus $W(S)\ge m\Delta-B_3(q+\Delta)>0$, contradicting $W(S)<0$. This completes the proof.
+\end{proof}
+
+We record the consequence for counterexamples.
+
+\begin{corollary}
+\label{cor:sparse2consequence}
+Every counterexample $W(S)<0$ satisfies either $q(S)\le25$ and $|L(S)|\ge3q(S)$, or $q(S)\ge26$ and $|L(S)|\ge2q(S)+12$.
+\end{corollary}
+
+\begin{proof}
+Let $S$ be a counterexample. By Theorem \ref{thm:sparse} and Proposition \ref{prop:depth3} we have $q(S)\ge4$. If $q(S)\le25$, then Theorem \ref{thm:sparse} gives $|L(S)|\ge3q(S)$. If $q(S)\ge26$, then Theorem \ref{thm:sparse2} gives $|L(S)|\ge2q(S)+12$.
+\end{proof}
+
+We record what happens at the boundary $|L|=2q+12$.
+
+\begin{remark}
+\label{rem:boundary2q12}
+The method of Theorem \ref{thm:sparse2} reaches the boundary $|L|=2q+12$ except for one residual shape: $q\ge121$, $m=21$, $\lambda=(q-2,2,2,2,1^8)$. Here $h=12$, $P=12$, $P_{\mathrm{pos}}=3$, $P_{\mathrm{any}}=11$ and $B_3=11$, and the margin is $21(q+12)-11(2q+12)=120-q<0$. Equality $W<0$ in this shape would force $D=11$, $e=10$, $p_q=0$, $\alpha_q=8$ and $n=10$. This family remains open.
+\end{remark}
+
+\section{Restrictions on counterexamples outside the sparse ranges}
+\label{sec:restriction}
+
+We now restrict the minimal-depth counterexamples that lie outside the sparse ranges of Section \ref{sec:sparse2}, and we correct the earlier case $p_q=1$.
+
+\begin{proposition}
+\label{prop:restriction}
+Let $S$ be a counterexample to the conjecture of Wilf ($W(S)<0$) of minimal depth $q$. With $e=|P|$, $n=|P\cap L|$, $p=p_q$, $\alpha=\alpha_q$ and $h=\#\{r:d_r>0\}$, one has
+\[
+h=m-1-p-\alpha,\qquad H=h+1,
+\]
+and if $q>e$, then
+\[
+q\,\alpha_q\ >\ e\,(n-1).
+\]
+\end{proposition}
+
+\begin{proof}
+The formula $H=h+1$ holds because $d_r=0$ means $k_r=b_r$, and the residues with $d_r>0$ are exactly the Ap\'ery elements lying below $c$. Also $H=m-p-\alpha$ by Lemma \ref{lem:rewrite}.
+
+Let $T=(S\cap[0,c-m))\cup[c-m,\infty)$ be the truncation. By Lemma \ref{lem:trunc}, $T$ has depth $q-1$, the same $m$ and $\rho$, and
+\[
+W(S)-W(T)=eH-m-\alpha\ell(T),\qquad \ell(T)=\ell-H,
+\]
+where $\ell=|L|$. Minimality of $q$ gives $W(T)\ge0$. Hence
+\[
+eH-m-\alpha(\ell-H)<0,\quad \text{that is,}\quad H(e+\alpha)<m+\alpha\ell.
+\]
+Since $W(S)<0$ gives $e\ell<c\le qm$, we have $\ell<qm/e$ and therefore
+\begin{equation}
+\label{eq:first}
+eH(e+\alpha)<m(e+q\alpha).
+\end{equation}
+Now $H=m-p-\alpha$ by Lemma \ref{lem:rewrite}. Substituting in \eqref{eq:first} yields
+\begin{equation}
+\label{eq:second}
+m\bigl(e(e-1)-\alpha(q-e)\bigr)<e(e+\alpha)(p+\alpha).
+\end{equation}
+By Proposition \ref{prop:45}, $\ell-H=\sum_{i=0}^{q-1}(q-i-1)\alpha_i\ge q-1$, so $\ell\ge H+q-1$. By Proposition \ref{prop:22}, $W_0(S)\le W(S)<0$. Then $W(S)<0$ and $H=m-p-\alpha$ give
+\begin{equation}
+\label{eq:third}
+e(m-p-\alpha+q-1)<qm,\qquad \text{that is,}\qquad (q-e)m>e(q-1-p-\alpha).
+\end{equation}
+
+Assume for a contradiction that $q>e$ and $q\alpha\le e(n-1)$, where $n=e-p$. Put $\mathrm{den}=e(e-1)-\alpha(q-e)$.
+
+If $\mathrm{den}\le0$, then $\alpha(q-e)\ge e(e-1)$. Since $n-1=e-p-1\le e-1$, we get $e(n-1)\le e(e-1)\le\alpha(q-e)<q\alpha$, because $\alpha\ge1$ by Theorem \ref{thm:topheavy}. This contradicts $q\alpha\le e(n-1)$.
+
+If $\mathrm{den}>0$ and $q-1-p-\alpha\le0$, then $\alpha\ge q-1-p=q-e+n-1$. Hence
+\[
+q\alpha-e(n-1)\ge q(q-e+n-1)-e(n-1)=(q-e)(q+n-1)>0,
+\]
+again a contradiction.
+
+Finally, suppose that $\mathrm{den}>0$ and $q-1-p-\alpha>0$. Then the right sides of \eqref{eq:second} and \eqref{eq:third} are positive. Multiplying \eqref{eq:second} by $q-e$ and using \eqref{eq:third} gives
+\[
+e(q-1-p-\alpha)\,\mathrm{den}<e(e+\alpha)(p+\alpha)(q-e),
+\]
+so
+\[
+(q-1-p-\alpha)\,\mathrm{den}<(e+\alpha)(p+\alpha)(q-e).
+\]
+The difference of the left and right sides is the exact polynomial identity
+\[
+(q-1-p-\alpha)\bigl(e(e-1)-\alpha(q-e)\bigr)-(e+\alpha)(p+\alpha)(q-e)
+=(q-1)\bigl(e(n-1)-\alpha q\bigr).
+\]
+Under $q\alpha\le e(n-1)$ the right side is nonnegative, so the strict inequality above is impossible. Thus $q\alpha>e(n-1)$.
+\end{proof}
+
+We record the specialization $p_q=1$.
+
+\begin{remark}
+\label{rem:pq1}
+If $p_q=1$, then $e=n+1$ and $e(n-1)=n^2-1$. Thus Proposition \ref{prop:restriction} reads $q\alpha_q>n^2-1$ in any minimal-depth counterexample with $q>n+1$.
+\end{remark}
+
+We also correct an earlier argument for the case $p_q=1$.
+
+\begin{remark}
+\label{rem:correction}
+It was claimed that $p_q=1$ implies $e=n+1$, and that $W<0$ gives $\ell<3q$ from a lower bound $e\ge m/3$. The theorem of Eliahou \cite[Theorem 1]{Eliahou2020} states that $|P|\ge m/3$ implies $W(S)\ge0$. It is a sufficient condition, not an unconditional lower bound on $e$. Hence a counterexample must satisfy $e<m/3$. Consequently the cases $p_q=1$ with $n=5$ and $p_q=1$ with $q\le11$ are not proved by that argument, and we withdraw them as stated.
+
+The valid statements for $p_q=1$ are the following. Theorem \ref{thm:sparse2} covers $q\ge26$ and $\ell\le2q+11$, and Theorem \ref{thm:sparse} covers $12\le q\le25$ and $\ell\le3q-1$. For $n\le4$ the result follows from Svoray \cite[Theorem A(3)]{Svoray2026}, and for $e=4$ from \cite[Proposition 4.11]{Svoray2026}. In any minimal-depth counterexample with $p_q=1$ and $q>n+1$, Proposition \ref{prop:restriction} gives $q\alpha_q>n^2-1$. Every minimal-depth counterexample is top-heavy by Theorem \ref{thm:topheavy}, so Proposition \ref{prop:restriction} applies to it. Excluding top-heavy counterexamples beyond the proved sparse ranges remains open.
+\end{remark}
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All are exact integer computations.
+
+For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the bound $(q-k)(k-2)\ge k$ for $7\le q\le150$ and $2\le n\le q-1$. It finds that for $n\ge3$ the only multiple minimizers with $q\le150$ are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$.
+
+For the saved enumeration, the verifier reads $63$ rows for $m\le10$ and $q\le10$, which cover $52\,441\,296$ semigroups. Every row satisfies $\min W_0\ge\Bq_q(n)$ and the strict gap $W_0-\rho+nL_p\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$. A second enumeration covers $m\le8$ and $q\le12$.
+
+For Theorem \ref{thm:sparse2}, the verifier checks the $21$ shapes of Case 3 for $C=8,9,10,11$ and all margins for $q\ge26$ and $m\ge20$; the smallest margin is $100$. It checks the elementary partition bound of Case 1 and the factor identity of Proposition \ref{prop:restriction} with its edge cases. It also checks the identities of Section \ref{sec:notation} on $1\,720$ valid Kunz vectors with $m\le6$ and coordinates at most $5$.
+
+The open problems include the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. They also include the extension of the strict bound to multiple minimizers for $q>150$, the sharp profile-dependent constant, and the conjecture of Wilf itself.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfTopheavySparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper 2.15 (2020).
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Fr\"oberg, Gottlieb and H\"aggkvist(1987)]{FrobergGottliebHaggkvist1987}
+Fr\"oberg, R., Gottlieb, C., H\"aggkvist, R.: On numerical semigroups. Semigroup Forum 35, 63--83 (1987).
+
+\bibitem[Kliem and Stump(2022)]{KliemStump2022}
+Kliem, M., Stump, C.: A new face iterator for polyhedra and for more general finite locally branched lattices. Preprint (2022).
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
+
+\end{thebibliography}
+
+\end{document}
