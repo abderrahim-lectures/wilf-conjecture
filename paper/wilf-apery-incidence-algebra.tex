@@ -1,0 +1,652 @@
+% Version: v1 (2026-12-21) - incidence algebras of the Apery poset and Eliahou's graph
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (semantic statement search done; no prior statement of these identities)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (regional-sources log 2026-12-21-regional-wilf-apery-incidence-algebra.md)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Incidence algebras of Apery posets and Eliahou's graph in Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Incidence algebras of Ap\'ery posets and Eliahou's graph in Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$ and conductor $c$.
+Let $X$ be the Ap\'ery set of $S$ with respect to $m$, and let $Q(S)=X\setminus\{0\}$ carry the order $x\preceq_S y$ given by $y-x\in S$.
+We study the incidence algebra of the poset $Q(S)$, its M\"obius function and its zeta polynomial, and the graph $G(S)$ of Eliahou.
+The Ap\'ery set is order-convex in the semigroup order, and every interval of $Q(S)$ is isomorphic to an initial interval of $S$.
+The M\"obius function of $Q(S)$ is translation invariant: it equals the M\"obius function of $S$ at the difference, and its generating function is the reciprocal of the Hilbert series.
+The level map strictly increases along the order. The height of $Q(S)$ is at most the depth $q$, and every chain has at most $q$ elements. The order complex has dimension at most $q-1$, and its reduced homology vanishes in degrees at least $q$.
+The poset $Q(S)$ is a chain exactly when $e=2$ and an antichain exactly when $e=m$.
+The M\"obius sum over all comparable pairs equals one plus the reduced M\"obius value, and equals the negative of the M\"obius function of $S$ summed over $Q(S)$.
+The number $d_q$ of decomposable Ap\'ery elements is at most the number of intervals with nonzero M\"obius value. This number is at most the sum of the absolute values of the M\"obius values over comparable pairs.
+The vertices of $G(S)$ are exactly the non-maximal elements of $Q(S)$, so $|V(G(S))|=m-1-t(S)$.
+The edges of $G(S)$ weight onto the decomposable Ap\'ery elements, and $|E(G(S))|\ge m-e$.
+For two-generated semigroups the poset $Q(S)$ is a chain whose M\"obius values lie in $\{0,-1,1\}$. For such a semigroup $t(S)=1$ and the graph $G(S)$ has $m-2$ vertices.
+In a family of depth two the reduced M\"obius value is $m-2-E$, with $E$ quadratic, and grows like $-m^2/8$. The sum $W_0+\widehat\mu$ grows like $m^2/8$ and is positive. We also refute a proposed bound on the cycle rank of $G(S)$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite[Chapter 1]{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and let $\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Put
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. The earlier papers of the series prove concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5}, the case $n=2$ \cite{WilfN2}, general-profile bounds \cite{WilfGeneralProfiles,WilfCorrectedGeneralProfiles}, near-miss truncation identities \cite{WilfNearMissTruncation}, sparse ranges \cite{WilfTopheavySparse,WilfStrictBandSparse,WilfSparseQ40} and the depth-four results \cite{WilfGeneralQ4,WilfTopheavyBoundary}.
+
+Eliahou \cite[Proposition 10]{Eliahou2020} expressed $W$ through a graph $G(S)$ on the Ap\'ery set. Marashdeh \cite[Lemma 4.1]{Marashdeh2026} equipped the Ap\'ery set with a poset order $Q(S)$ and identified its minimal and maximal elements. The present paper studies the incidence algebra of $Q(S)$ and relates it to $G(S)$ and to $W_0$.
+
+Section \ref{sec:notation} fixes the notation and recalls the identities of Eliahou and Marashdeh. Section \ref{sec:structure} proves that $\Ap(S,m)$ is order-convex and that every interval of $Q(S)$ is isomorphic to an initial interval of $S$. Section \ref{sec:incidence} identifies the M\"obius function of $Q(S)$ with that of $S$ at the difference and proves the generating function identity. Section \ref{sec:levels} proves the level grading, the height bound and the chain and antichain descriptions. Section \ref{sec:mobius} relates the M\"obius sum to $d_q$ and Section \ref{sec:graph} identifies the vertices of $G(S)$. Section \ref{sec:families} computes two explicit families. Section \ref{sec:conjectures} states the open conjectures and the false cycle bound, and Section \ref{sec:checks} lists the exact checks.
+
+\section{Notation and recalled identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and embedding dimension $e=|P|$. Put $q=\lceil c/m\rceil$, $\rho=qm-c$ and $L=S\cap[0,c)$. For $0\le j\le q$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+Let $X=\Ap(S,m)=\{w\in S:w-m\notin S\}$ be the Ap\'ery set. Set $X_j=X\cap I_j$, $\alpha_j=|X_j|$ for $0\le j\le q-1$ with $\alpha_0=1$, and $\alpha_q=|X_q\setminus P|$. We also set $d_q=|D\cap I_q|$, $\ell=|L|$, $W_0(S)=n\ell-q\,d_q+\rho$ and $W(S)=e\ell-c$.
+
+The \emph{Ap\'ery poset} of $S$ is
+\[
+Q(S)=\bigl(X\setminus\{0\},\preceq_S\bigr),\qquad x\preceq_S y\iff y-x\in S.
+\]
+We write $x\prec y$ for the strict order and $x\lessdot y$ for the cover relation. The set $Q(S)$ has $m-1$ elements by \cite[Lemma 4.1]{Marashdeh2026}. The \emph{level} of $x\in S$ is $\nu(x)=\lfloor (x+\rho)/m\rfloor$, so $x\in I_{\nu(x)}$. For $x\in Q(S)$ one has $1\le\nu(x)\le q$. Put $\delta(x)=q-\nu(x)$ and $\tau(X)=\sum_{x\in Q(S)}\delta(x)$.
+
+We recall four facts from the literature.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup with depth $q$. Then
+\[
+d_q=\sum_{i=0}^{q}\alpha_i=m-p_q,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{WilfCorrectedConcentratedBound}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+We also recall the expression of $W$ through the levels of the Ap\'ery set.
+
+\begin{proposition}[{\cite[Proposition 10]{Eliahou2020}}]
+\label{prop:eliahou10}
+Let $S$ be a numerical semigroup and $X=\Ap(S,m)$. Then
+\[
+\ell=q+\tau(X),\qquad W=e\,\tau(X)-q|X\cap D|+\rho,\qquad W_0=n\,\tau(X)-q|X\cap D|+\rho.
+\]
+\end{proposition}
+
+We finally recall the minimal and maximal elements of the Ap\'ery poset.
+
+\begin{lemma}[{\cite[Lemma 4.1]{Marashdeh2026}}]
+\label{lem:marashdeh}
+Let $S$ be a numerical semigroup with Ap\'ery poset $Q(S)$ and type $t(S)$. Then
+\[
+\operatorname{Min}Q(S)=P\setminus\{m\},\qquad |\operatorname{Min}Q(S)|=e-1,
+\]
+and $\operatorname{Max}Q(S)=\operatorname{PF}(S)+m$, so $|\operatorname{Max}Q(S)|=t(S)$.
+\end{lemma}
+
+For a finite poset $Q$, let $\zeta_Q(x,y)=\mathbf 1_{x\le y}$ and $\mu_Q=\zeta_Q^{-1}$ be the zeta and M\"obius functions of the incidence algebra. Let $Q^\wedge=Q\cup\{\hat0,\hat1\}$ be the poset with a new bottom and top adjoined, and set $\widehat\mu(Q)=\mu_{Q^\wedge}(\hat0,\hat1)$. Let $Z_Q(k)$ be the number of multichains $x_1\le\cdots\le x_k$ in $Q$ for $k\ge1$; it is the zeta polynomial of $Q$. The order polynomial $\Omega_Q(k)$ counts the order-preserving maps $Q\to[1,k]$, so $\Omega_Q(2)$ is the number of order ideals.
+
+The \emph{loopy graph} $G(S)$ of Eliahou \cite[Notation 2.1]{Eliahou2020} has vertex set $V(G)$ equal to the set of endvertices of edges $\{x,y\}\subseteq X\setminus\{0\}$ with $x+y\in X\setminus\{0\}$. We allow loops $x=y$. We write $\lambda(G)$ for the number of loops and $E_{\mathrm{true}}$ for the set of non-loop edges. We denote by $\mu_S(d)$ the M\"obius function $\mu_{(S,\le_S)}(0,d)$ of the semigroup order, extended by $\mu_S(d)=0$ for $d\notin S$, and set $\mu_S(0)=1$.
+
+\section{Convexity and the interval isomorphism}
+\label{sec:structure}
+
+We prove that the Ap\'ery set is an order-convex subset of the semigroup order.
+
+\begin{proposition}
+\label{prop:convex}
+Suppose $S$ is a numerical semigroup, $X=\Ap(S,m)$, $x,y\in X$ and $z\in S$ satisfy $x\le_S z\le_S y$. Then $z$ lies in $X$.
+\end{proposition}
+
+\begin{proof}
+Suppose $z\notin X$. Since $z\in S\setminus\{0\}$, we have $z\ge m$ and $z-m\in S$. Also $y-z\in S$ by $z\le_S y$. Hence $y-m=(z-m)+(y-z)\in S$, which contradicts $y\in X$. If $z=0$, then $z\in X$ because $0\in X$.
+\end{proof}
+
+We show that translation by an Ap\'ery element identifies intervals of the semigroup order with intervals of the Ap\'ery order.
+
+\begin{proposition}
+\label{prop:intervaliso}
+Let $x\in\Ap(S,m)$ and $d\in S$ with $x+d\in\Ap(S,m)$. Then $z\mapsto x+z$ is a poset isomorphism
+\[
+[0,d]_{(S,\le_S)}\xrightarrow{\ \sim\ }[x,x+d]_{\Ap(S,m)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $s\in[0,d]_{(S,\le_S)}$. Then $s\in S$ and $d-s\in S$. If $x+s\notin\Ap(S,m)$, then $x+s-m\in S$ because $x+s\ge x\ge m+1$. Hence $x+d-m=(x+s-m)+(d-s)\in S$, a contradiction. Thus $x+s\in\Ap(S,m)$. The map preserves order and is injective. If $t\in[x,x+d]_{\Ap(S,m)}$, put $s=t-x\in S$. Then $d-s=(x+d)-t\in S$, so $s\in[0,d]_{(S,\le_S)}$. The map is surjective.
+\end{proof}
+
+We obtain the interval isomorphism for the Ap\'ery poset.
+
+\begin{theorem}
+\label{thm:interval}
+Let $x,y\in Q(S)$ with $x\preceq_S y$ and $d=y-x$. Then $z\mapsto x+z$ is a poset isomorphism
+\[
+[0,d]_{(S,\le_S)}\xrightarrow{\ \sim\ }[x,y]_{Q(S)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $x>0$, every $t\in[x,y]_{\Ap(S,m)}$ is nonzero. Therefore $[x,y]_{Q(S)}=[x,y]_{\Ap(S,m)}$, and Proposition \ref{prop:intervaliso} applies.
+\end{proof}
+
+\section{The incidence algebra of the Ap\'ery poset}
+\label{sec:incidence}
+
+We first prove that the M\"obius function of $Q(S)$ depends only on the difference.
+
+\begin{theorem}
+\label{thm:mobius}
+Let $x,y\in Q(S)$ with $x\preceq_S y$. Then $\mu_{Q(S)}(x,y)=\mu_S(y-x)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:interval}, the interval $[x,y]_{Q(S)}$ is isomorphic to $[0,y-x]_{(S,\le_S)}$. The M\"obius function depends only on the isomorphism type of the interval. Hence $\mu_{Q(S)}(x,y)=\mu_S(0,y-x)=\mu_S(y-x)$.
+\end{proof}
+
+We next identify the inverse zeta matrix of $Q(S)$ as a principal submatrix.
+
+\begin{theorem}
+\label{thm:submatrix}
+Order $X$ naturally and put $Z_Q=(\mathbf 1_{x\preceq_S y})_{x,y\in Q(S)}$. Then
+\[
+(Z_Q^{-1})_{x,y}=\mu_S(y-x)\qquad(x,y\in Q(S)).
+\]
+\end{theorem}
+
+\begin{proof}
+For $x,y\in Q(S)$, one has $\zeta_{Q(S)}(x,y)=\mathbf 1_{x\preceq_S y}=\mathbf 1_{y-x\in S}$. Put $K_{x,y}=\mu_S(y-x)$ and compute
+\[
+(Z_QK)_{x,y}=\sum_{\substack{z\in Q(S)\\x\preceq_S z\preceq_S y}}\mu_S(y-z).
+\]
+By Proposition \ref{prop:convex}, every $z\in S$ with $x\le_S z\le_S y$ lies in $X$ and, since $x>0$, in $Q(S)$. Thus the sum equals the M\"obius recursion in $(S,\le_S)$, which is $\delta_{x,y}$. Hence $K=Z_Q^{-1}$.
+\end{proof}
+
+We next identify the inverse zeta function with the reciprocal of the Hilbert series.
+
+\begin{theorem}
+\label{thm:hilbert}
+Let $A(z)=\sum_{w\in X}z^w$ and $H_S(z)=\sum_{s\in S}z^s$. Then, as formal power series,
+\[
+M(z):=\sum_{d\ge0}\mu_S(d)\,z^d=\frac{1}{H_S(z)}=\frac{1-z^m}{A(z)}.
+\]
+\end{theorem}
+
+\begin{proof}
+For functions $f,g$ supported on $S$, convolution in the incidence algebra satisfies
+\[
+\sum_{s\in S}(f*g)(s)z^s=\Bigl(\sum_{a\in S}f(a)z^a\Bigr)\Bigl(\sum_{b\in S}g(b)z^b\Bigr).
+\]
+The zeta function of $(S,\le_S)$ gives the series $H_S(z)$, and $\mu_S$ is its inverse. Hence $M(z)H_S(z)=1$. The decomposition $S=\bigsqcup_{w\in X}(w+m\mathbb N)$ gives $H_S(z)=A(z)/(1-z^m)$.
+\end{proof}
+
+We show that the M\"obius function counts ordered factorizations.
+
+\begin{lemma}
+\label{thm:factorization}
+Let $x\preceq_S y$ and $d=y-x$. Let $N_l(d)$ be the number of ordered factorizations $d=a_1+\cdots+a_l$ with all $a_i\in S^*$. Then
+\[
+\mu_{Q(S)}(x,y)=\sum_{l\ge1}(-1)^l N_l(d).
+\]
+\end{lemma}
+
+\begin{proof}
+By Theorem \ref{thm:interval}, chains $x=x_0<\cdots<x_l=y$ in $Q(S)$ correspond to chains $0=s_0<\cdots<s_l=d$ in $(S,\le_S)$. The differences $a_i=s_i-s_{i-1}$ lie in $S^*$ and determine the chain. The chain expansion of Hall for $\mu$ gives the formula.
+\end{proof}
+
+We next describe the saturated chains.
+
+\begin{lemma}
+\label{cor:saturated}
+Let $x\preceq_S y$. The number of saturated chains in $[x,y]_{Q(S)}$ equals the number of ordered factorizations of $y-x$ into primitive elements of $S$, summed over all lengths.
+\end{lemma}
+
+\begin{proof}
+A chain cannot be refined when no difference $a_i$ is a sum of two elements of $S^*$. This holds exactly when every $a_i$ is primitive.
+\end{proof}
+
+Adjoining a bottom and a top gives a formula for the reduced M\"obius value.
+
+\begin{theorem}
+\label{thm:adjoined}
+Let $Q=Q(S)$ and $Q^\wedge=Q\cup\{\hat0,\hat1\}$. Then, for $x\in Q$,
+\[
+\mu_{Q\cup\{\hat0\}}(\hat0,x)=\mu_S(x),\qquad \widehat\mu(Q)=-1-\sum_{x\in Q}\mu_S(x).
+\]
+\end{theorem}
+
+\begin{proof}
+The interval $[\hat0,x]$ in $Q\cup\{\hat0\}$ is isomorphic to $[0,x]_{\Ap(S,m)}$, and by Proposition \ref{prop:convex} to $[0,x]_{(S,\le_S)}$. Hence $\mu_{Q\cup\{\hat0\}}(\hat0,x)=\mu_S(x)$. M\"obius inversion in $Q^\wedge$ gives $\widehat\mu(Q)=-\sum_{\hat0\le z<\hat1}\mu_{Q^\wedge}(\hat0,z)$, and the sum equals $1+\sum_{x\in Q}\mu_S(x)$.
+\end{proof}
+
+\section{Level grading and height}
+\label{sec:levels}
+
+We prove that the level map strictly increases along strict order comparisons.
+
+\begin{proposition}
+\label{prop:level}
+Let $x,y\in Q(S)$ with $x\prec y$. Then $\nu(y)\ge\nu(x)+1$.
+\end{proposition}
+
+\begin{proof}
+Put $d=y-x\in S^*$. Since $x$ and $y$ are distinct Ap\'ery elements, they lie in distinct residue classes modulo $m$, so $m\nmid d$. Let $r$ be the residue of $d$ modulo $m$, and let $a_r$ be the least element of $X$ in this class. The Kunz coordinate of $a_r$ is at least $1$, so $a_r\ge m+1$. Hence $d\ge a_r\ge m+1$. Therefore
+\[
+\nu(y)-\nu(x)=\Bigl\lfloor\frac{y+\rho}{m}\Bigr\rfloor
+-\Bigl\lfloor\frac{x+\rho}{m}\Bigr\rfloor\ge\Bigl\lfloor\frac{d}{m}\Bigr\rfloor\ge1.
+\]
+\end{proof}
+
+We bound the height of the Ap\'ery poset.
+
+\begin{theorem}
+\label{thm:height}
+Let $S$ have depth $q$. Then $\operatorname{height}(Q(S))\le q$. Every chain in $Q(S)$ has at most $q$ elements. The order complex $\Delta(Q(S))$ has dimension at most $q-1$, and its reduced homology vanishes in degrees at least $q$.
+\end{theorem}
+
+\begin{proof}
+For $x\in Q(S)$ we have $m+1\le x\le c+m-1$, so $1\le\nu(x)\le q$. By Proposition \ref{prop:level}, levels strictly increase along strict chains. A chain therefore has at most $q$ elements. The statements about height and about the order complex follow.
+\end{proof}
+
+The sum of the levels gives $|L|$.
+
+\begin{lemma}
+\label{prop:levelsum}
+Let $S$ have depth $q$ and $X=\Ap(S,m)$. Then
+\[
+\ell=|L|=qm-\sum_{x\in Q(S)}\nu(x),\qquad \tau(X)=\sum_{x\in Q(S)}(q-\nu(x))=\ell-q.
+\]
+\end{lemma}
+
+\begin{proof}
+By Proposition \ref{prop:eliahou10}, $\ell=q+\tau(X)$. Also $\tau(X)=\sum_{x\in Q(S)}(q-\nu(x))=q(m-1)-\sum_{x\in Q(S)}\nu(x)$. Hence $\ell=qm-\sum_{x\in Q(S)}\nu(x)$.
+\end{proof}
+
+We next describe chains and antichains through the embedding dimension.
+
+\begin{proposition}
+\label{prop:chain}
+The poset $Q(S)$ is a chain if and only if $e=2$. It is an antichain if and only if $e=m$.
+\end{proposition}
+
+\begin{proof}
+The set $Q(S)$ has $m-1$ elements and $|\operatorname{Min}Q(S)|=e-1$ by Lemma \ref{lem:marashdeh}. If $Q(S)$ is a chain, it has a unique minimal element, so $e=2$. Conversely, let $e=2$ and $S=\langle m,b\rangle$ with $\gcd(m,b)=1$. Then $X=\{0,b,2b,\dots,(m-1)b\}$. For $ib,jb\in Q(S)$, the difference $(j-i)b$ lies in $S$ when $j\ge i$, so $Q(S)$ is a chain.
+
+If $Q(S)$ is an antichain, all $m-1$ elements are minimal, so $e=m$. Conversely, $e=m$ means $|\operatorname{Min}Q(S)|=m-1=|Q(S)|$, so $Q(S)$ is an antichain.
+\end{proof}
+
+\section{M\"obius sums and the bound on $d_q$}
+\label{sec:mobius}
+
+We first record a general identity for finite posets.
+
+\begin{lemma}
+\label{lem:zeta0}
+Let $Q$ be a finite nonempty poset. Then
+\[
+\sum_{x\le y\in Q}\mu_Q(x,y)=1+\widehat\mu(Q)=Z_Q(0).
+\]
+\end{lemma}
+
+\begin{proof}
+The formula of Hall gives $\mu_Q(x,y)=\sum_C(-1)^{|C|-1}$, where the sum runs over chains $C$ with minimum $x$ and maximum $y$. Summing over all $x\le y$ counts every nonempty chain once. The same formula in $Q^\wedge$ gives $\widehat\mu(Q)=-1+\sum_C(-1)^{|C|+1}$ over nonempty chains $C$ in $Q$. Since $(-1)^{|C|+1}=(-1)^{|C|-1}$, we get $1+\widehat\mu(Q)=\sum_C(-1)^{|C|-1}$. The expansion $Z_Q(k)=\sum_C\binom{k-1}{|C|-1}$ at $k=0$ gives the last equality.
+\end{proof}
+
+We specialize the general identity to the Ap\'ery poset.
+
+\begin{theorem}
+\label{thm:mobiusum}
+Let $Q=Q(S)$. Then
+\[
+\sum_{x\preceq_S y}\mu_{Q}(x,y)=1+\widehat\mu(Q)=Z_Q(0)=-\sum_{x\in Q}\mu_S(x).
+\]
+\end{theorem}
+
+\begin{proof}
+The first equality is Lemma \ref{lem:zeta0}. By Theorem \ref{thm:mobius}, $\mu_Q(x,y)=\mu_S(y-x)$. By Theorem \ref{thm:adjoined}, $\widehat\mu(Q)=-1-\sum_{x\in Q}\mu_S(x)$. The last equality follows.
+\end{proof}
+
+Let $N_\mu(Q)$ count the comparable pairs with nonzero M\"obius value, and let $S_\mu(Q)$ be the sum of the absolute values over comparable pairs.
+
+\begin{theorem}
+\label{thm:dbound}
+Let $Q=Q(S)$. Then $d_q\le N_\mu(Q)\le S_\mu(Q)$.
+\end{theorem}
+
+\begin{proof}
+Every diagonal interval has $\mu_Q(x,x)=1$, so $N_\mu(Q)\ge|Q|=m-1$. If $p_q\ge1$, then $d_q=m-p_q\le m-1\le N_\mu(Q)$. If $p_q=0$, then the maximal Ap\'ery element $c+m-1\in X_q$ is not primitive and hence not minimal in $Q$. A maximal element below it gives a cover interval $[x,c+m-1]=\{x,c+m-1\}$ with $\mu_Q(x,c+m-1)=-1$. Together with the diagonal intervals, this gives $N_\mu(Q)\ge|Q|+1=m=d_q$. The first inequality follows. The second is clear term by term.
+\end{proof}
+
+We describe equality in the first bound.
+
+\begin{lemma}
+\label{prop:equality}
+Let $Q=Q(S)$. Then $N_\mu(Q)=|Q|$ if and only if $Q$ is an antichain, which holds if and only if $e=m$.
+\end{lemma}
+
+\begin{proof}
+An antichain has only diagonal intervals, so $N_\mu(Q)=|Q|$. If $Q$ is not an antichain, it has a cover $u\lessdot v$; then $\{u,v\}$ is an interval with $\mu_Q(u,v)=-1$, so $N_\mu(Q)\ge|Q|+1$. The equivalence with $e=m$ is Proposition \ref{prop:chain}.
+\end{proof}
+
+\section{The graph of Eliahou and the Ap\'ery poset}
+\label{sec:graph}
+
+We show that the vertices of $G(S)$ are the non-maximal elements of $Q(S)$.
+
+\begin{theorem}
+\label{thm:vertices}
+Let $S$ be a numerical semigroup and $G(S)$ its loopy graph. Then
+\[
+V(G(S))=Q(S)\setminus\operatorname{Max}Q(S),\qquad |V(G(S))|=m-1-t(S).
+\]
+\end{theorem}
+
+\begin{proof}
+If $x\in V(G(S))$, there is $y\in X\setminus\{0\}$ with $x+y\in X\setminus\{0\}$. Then $x\prec_S x+y$, so $x$ is not maximal in $Q(S)$.
+
+Conversely, let $x\in Q(S)$ be non-maximal. Choose $z\in Q(S)$ with $x\prec z$, and put $s=z-x\in S^*$. If $s\in X$, then the edge $\{x,s\}$ is incident with $x$. If $s\notin X$, then $z=x+s$ is decomposable, and every summand of a decomposable Ap\'ery element lies in $X$ \cite[Lemma 13]{Eliahou2020}. Hence $s\in X$, again giving an edge incident with $x$. Thus $x\in V(G(S))$. The count follows from Lemma \ref{lem:marashdeh}.
+\end{proof}
+
+The weight map of Eliahou gives the next identity.
+
+\begin{lemma}
+\label{prop:edges}
+The weight map $\mathrm{wt}\{x,y\}=x+y$ is a surjection $E(G(S))\to X\cap D$. Hence
+\[
+|E(G(S))|=|E_{\mathrm{true}}|+\lambda(G(S))\ge |X\cap D|=m-e.
+\]
+\end{lemma}
+
+\begin{proof}
+Every $z\in X\cap D$ has a decomposition $z=x+y$ with $x,y\in S^*$. By \cite[Lemma 13]{Eliahou2020}, both $x$ and $y$ lie in $X$, so $z$ is the weight of an edge. The inequality follows because each edge has one weight.
+\end{proof}
+
+For two-generated semigroups the graph has $m-2$ vertices.
+
+\begin{corollary}
+\label{cor:two}
+Let $S=\langle a,b\rangle$ with $\gcd(a,b)=1$ and $m=a$. Then $Q(S)$ is a chain, $t(S)=1$ and $|V(G(S))|=m-2$.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:chain}, $Q(S)$ is a chain. Its unique maximal element is $c+m-1$, so $t(S)=1$. Theorem \ref{thm:vertices} gives $|V(G(S))|=m-1-1=m-2$.
+\end{proof}
+
+We show that type one forces the reduced M\"obius value to vanish.
+
+\begin{lemma}
+\label{thm:typeone}
+Let $S$ be a numerical semigroup with $t(S)=1$. Then $Q(S)$ has a maximum element, $\widehat\mu(Q(S))=0$ and $Z_{Q(S)}(0)=1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:marashdeh}, $Q(S)$ has a unique maximal element $M$, which is then its maximum. In $Q(S)^\wedge$ the element $M$ is the unique maximal element below $\hat1$. M\"obius inversion gives $\sum_{\hat0\le z\le M}\mu(\hat0,z)=0$, so $\widehat\mu(Q(S))=-\sum_{\hat0\le z\le M}\mu(\hat0,z)=0$. Lemma \ref{lem:zeta0} gives $Z_Q(0)=1$.
+\end{proof}
+
+\section{Two explicit families}
+\label{sec:families}
+
+For two-generated semigroups the Ap\'ery poset is a chain and its M\"obius function is elementary.
+
+\begin{lemma}
+\label{prop:twogen}
+Let $2\le a<b$ with $\gcd(a,b)=1$ and $S=\langle a,b\rangle$. Then
+\[
+Q(S)=\{b<2b<\cdots<(a-1)b\},\qquad \mu_{Q}(ib,jb)=\begin{cases}1,&i=j,\\-1,&j=i+1,\\0,&j\ge i+2,\end{cases}
+\]
+and $\widehat\mu(Q(S))=0$.
+\end{lemma}
+
+\begin{proof}
+The Ap\'ery set is $\{0,b,2b,\dots,(a-1)b\}$ and $Q(S)$ is a chain by Proposition \ref{prop:chain}. On a chain, the recursion $\mu(x,x)=1$ and $\mu(x,y)=-\sum_{x\le z<y}\mu(x,z)$ gives $\mu(x,y)=-1$ for adjacent elements. For a gap of at least two covers, the alternating sum cancels to $0$. Theorem \ref{thm:typeone} gives $\widehat\mu(Q(S))=0$ because $t(S)=1$.
+\end{proof}
+
+We next study a family of depth two with quadratic reduced M\"obius value.
+
+\begin{lemma}
+\label{prop:depth2}
+Let $m\ge4$, $1\le b\le m-2$, $a=m-1-b$ and
+\[
+S_{m,b}=\langle m,m+1,\dots,m+a\rangle\cup[2m,\infty).
+\]
+Then $q=2$, $\rho=0$, $c=2m$, and
+\[
+\Ap(S_{m,b})=\{0\}\cup\{m+i:1\le i\le a\}\cup\{2m+a+j:1\le j\le b\}.
+\]
+Also $|X_1|=a$, $|X_2|=b$, $|L|=a+2$, $n=a+1$, $p_2=\max(0,b-a)$, $e=a+1+p_2$ and $d_2=m-p_2$.
+\end{lemma}
+
+\begin{proof}
+The elements $m+1,\dots,m+a$ are the least elements of $S$ in their residue classes modulo $m$, and $m$ is primitive. The conductor is $2m$, because $2m-b,\dots,2m-1$ are gaps and all integers at least $2m$ lie in $S$. The remaining nonzero Ap\'ery elements are $2m+a+1,\dots,2m+m-1$. Thus the Ap\'ery set is as stated. Its residues modulo $m$ are all distinct.
+
+The intervals are $I_1=[m,2m)$ and $I_2=[2m,3m)$, so $X_1=\{m+i:1\le i\le a\}$ and $X_2=\{2m+a+j:1\le j\le b\}$. Every element of $X_1$ and $m$ itself are primitive, so $p_1=a+1$. An element $2m+a+j\in X_2$ is a sum of two elements of $X_1$ exactly when $i+i'=a+j$ for some $i,i'\in[1,a]$, which holds exactly when $j\le a$. Hence $p_2=\max(0,b-a)$ and $e=a+1+p_2$. The remaining identities follow from the definitions and Proposition \ref{prop:45}.
+\end{proof}
+
+We describe the comparabilities in this family.
+
+\begin{lemma}
+\label{prop:depth2comp}
+Let $S=S_{m,b}$ and $1\le i\le a$, $1\le j\le b$. Then $(m+i)\prec_S(2m+a+j)$ if and only if $j\le i$. There are no other strict comparabilities between levels. The number of strict comparabilities is
+\[
+E=\begin{cases}\dfrac{b(2a-b+1)}{2},&b\le a,\\[2mm]\dfrac{a(a+1)}{2},&b>a.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x=m+i$ and $y=2m+a+j$, and put $t=a+j-i$. Then $1\le t\le m-1$. The element $y-x=m+t$ lies in the residue class $t$ modulo $m$. The least element of $S$ in this class is $m+t$ when $t\le a$, and $2m+t$ when $t\ge a+1$. Hence $y-x\in S$ if and only if $t\le a$, that is, $j\le i$. Counting the pairs $(i,j)\in[1,a]\times[1,b]$ with $j\le i$ gives $E=\sum_{j=1}^{\min(b,a)}(a-j+1)$, which equals the two stated values.
+\end{proof}
+
+We show that the reduced M\"obius value of this family is quadratic.
+
+\begin{theorem}
+\label{thm:depth2mu}
+Let $S=S_{m,b}$. Then $\widehat\mu(Q(S))=m-2-E$. For $b\approx a\approx (m-1)/2$,
+\[
+\widehat\mu(Q(S))=-\frac{m^2}{8}+O(m),\qquad W_0(S)+\widehat\mu(Q(S))=\frac{m^2}{8}+O(m)>0.
+\]
+\end{theorem}
+
+\begin{proof}
+The poset $Q(S)$ has height $2$: its elements lie in levels $1$ and $2$, and by Proposition \ref{prop:depth2comp} every strict comparability goes from level $1$ to level $2$. Hence every interval has height at most $2$. The nonzero off-diagonal M\"obius values are $-1$ on the $E$ comparable pairs, and the order complex is a bipartite graph. Therefore $\widehat\mu(Q)=|Q|-1-E=m-2-E$. Substituting $b=\lfloor(m-1)/2\rfloor$ and $a=m-1-b$ gives the asymptotics. The formula for $W_0$ follows from Proposition \ref{prop:depth2} and Proposition \ref{prop:45}.
+\end{proof}
+
+We also record the value of $W_0$ in this family.
+
+\begin{lemma}
+\label{prop:depth2W0}
+Let $S=S_{m,b}$ with $a=m-1-b$. Then
+\[
+W_0(S)=\begin{cases}a^2+a-2b,&b\le a,\\ a(a-1),&b>a.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+By Proposition \ref{prop:45}, $|L|=a+2$, $n=a+1$, $p_2=\max(0,b-a)$ and $d_2=m-p_2$. Since $\rho=0$, $W_0=n\ell-2d_2=(a+1)(a+2)-2m+2p_2$. If $b\le a$, then $p_2=0$ and $m=a+b+1$, which gives $a^2+a-2b$. If $b>a$, then $p_2=b-a$ and $m=a+b+1$, which gives $a(a-1)$.
+\end{proof}
+
+\section{Conjectures, a false bound and exact checks}
+\label{sec:conjectures}
+
+We state the inequality suggested by exact computation.
+
+\begin{conjecture}
+\label{conj:mobiusdefect}
+For every numerical semigroup $S$, one has $W_0(S)+\widehat\mu(Q(S))\ge0$.
+\end{conjecture}
+
+By Theorem \ref{thm:adjoined}, this inequality is equivalent to $W_0(S)\ge1+\sum_{x\in Q(S)}\mu_S(x)$. We check it on every semigroup with $m\le10$ and $q\le4$, with minimum $0$ attained only when $W_0=\widehat\mu=0$. We also check the four depth-four examples with $W_0=-1$, the depth-five example with $W_0=-1$ and the genus-$221$ example. We check $4\,000$ deterministic random semigroups with $m\le14$ and $q\le6$, and the $740$ members of the family of Proposition \ref{prop:depth2} with $m\le40$. We know no proof of this. % claim-ok: exact checks of the paper's own certificates
+
+\begin{conjecture}
+\label{conj:nearmisssign}
+If $W_0(S)\le0$, then $\widehat\mu(Q(S))\ge0$.
+\end{conjecture}
+
+We check that the reduced M\"obius value is positive in every known example with negative $W_0$. This holds for the four depth-four examples with $W_0=-1$, the depth-five example with $W_0=-1$ and the genus-$221$ example with $W_0=-4$. We find no counterexample in the exhaustive check with $m\le10$ and $q\le4$ or in the random sample. % claim-ok: exact checks of the paper's own certificates
+
+We also record an equality statement.
+
+\begin{conjecture}
+\label{conj:equality}
+The equality $W_0(S)+\widehat\mu(Q(S))=0$ holds only when $W_0(S)=\widehat\mu(Q(S))=0$.
+\end{conjecture}
+
+We find that in the exhaustive range the equality occurs only at nine cases of type one. It is open whether equality forces type one or a symmetric structure. % claim-ok: exact checks of the paper's own certificates
+
+We next show that a statement proposed by the cycle count is false.
+
+\begin{proposition}
+\label{prop:cyclerefuted}
+Let $\beta_1(G(S))=|E(G(S))|-|V(G(S))|+\mathrm{components}(G(S))$ be the cycle rank of $G(S)$. The inequality $\beta_1(G(S))\le m-e$ fails for
+\[
+S=\langle11,12,13,14,15,16,17,18\rangle\cup[22,\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+Here $m=11$, $e=8$, $|V(G)|=7$, $|E(G)|=10$ with two loops and eight true edges, and $G$ is connected. Hence $\beta_1(G)=10-7+1=4>3=m-e$. Also $W_0=W=50>0$.
+\end{proof}
+
+We check that the inequality of Proposition \ref{prop:cyclerefuted} holds for all semigroups with $m\le8$ and $q\le4$. We record sixteen further failures in the random sample, all with $q=2$ and $m\ge11$. The optimal upper bound for the cycle rank in terms of $m$, $e$, $t$ and $\lambda$ is open. % claim-ok: exact checks of the paper's own certificates
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All of them use exact integer arithmetic. % claim-ok: exact checks of the paper's own certificates
+
+We verify the main certificate on all $83\,135$ numerical semigroups with $m\le10$ and $q\le4$. We check convexity in $1\,808\,793$ instances and the interval isomorphism in $1\,013\,945$ instances. We check the M\"obius identity of Theorem \ref{thm:mobius} in $1\,013\,945$ intervals. We also check the height bound and the level sum in all $83\,135$ rows, and the identities for $d_q$ and the bound $d_q\le N_\mu$ in all rows. We also check the M\"obius sum identity of Theorem \ref{thm:mobiusum}, the zeta value $Z_Q(0)$ and the chain formula of Hall. A separate certificate checks the two-generated pairs $2\le a\le30$, $a<b\le40$ with $\gcd(a,b)=1$ ($419$ pairs), the family of Proposition \ref{prop:depth2} ($740$ members), ten extremal examples and $4\,000$ random semigroups with $m\le14$ and $q\le6$. % claim-ok: exact checks of the paper's own certificates
+
+We record the distribution of nonzero M\"obius values over all intervals of the $83\,135$ semigroups. We find the value $1$ exactly $715\,141$ times and the value $-1$ exactly $288\,199$ times. The value $0$ on comparable pairs occurs $10\,465$ times, the value $2$ occurs $120$ times and the value $3$ occurs $20$ times. We see that individual M\"obius values exceed $1$ already at $m=8$, and the maximum is $3$ in this range. We find that the reduced M\"obius value $\widehat\mu(Q)$ ranges from $-7$ to $8$, and the height equals $q$ in $3\,152$ rows. % claim-ok: exact checks of the paper's own certificates
+
+For the $2\,344$ semigroups with $m\le7$ and $q\le4$ we check that the zeta matrix and the M\"obius matrix are upper unitriangular in the natural order. We find that both have characteristic polynomial $(x-1)^{|Q|}$. We check that the order polynomial satisfies $\Omega_Q(2)\le64$ and that the number of linear extensions is at most $720$. We find that both maxima occur at the antichains of maximal embedding dimension, and that the number of linear extensions differs from the number of maximal chains in most cases. % claim-ok: exact checks of the paper's own certificates
+
+The open problems are Conjectures \ref{conj:mobiusdefect}, \ref{conj:nearmisssign} and \ref{conj:equality}. They also include the extension of the certificates to $m\ge11$ at depth four and to depth five. They include the computation of the rational homology of the order complex, and the sharp upper bound for the cycle rank of $G(S)$. The incidence algebra gives identities and constraints for the Ap\'ery set, but it does not yet prove the completion inequality or the conjecture of Wilf in a new infinite range.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfTopheavySparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026i)]{WilfStrictBandSparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026j)]{WilfSparseQ40}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026k)]{WilfGeneralQ4}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for every profile: a proof of Eliahou--Fromentin Conjecture 4.2. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026l)]{WilfTopheavyBoundary}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). arXiv:1909.03699.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Marashdeh(2026)]{Marashdeh2026}
+Marashdeh, M. F.: An upper bound for the type of a numerical semigroup, and a reduction of Wilf's conjecture. arXiv:2608.12531 (2026).
+
+\end{thebibliography}
+
+\end{document}

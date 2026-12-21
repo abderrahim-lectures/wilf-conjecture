@@ -9,7 +9,7 @@ Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
 ## The series
 
-The work is split into fifteen self-contained papers, each on one problem:
+The work is split into eighteen self-contained papers, each on one problem:
 
 | Paper | Source | PDF |
 |---|---|---|
@@ -23,11 +23,14 @@ The work is split into fifteen self-contained papers, each on one problem:
 | Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold | [`paper/wilf-corrected-general-profiles.tex`](paper/wilf-corrected-general-profiles.tex) | [`pdf/wilf-corrected-general-profiles-v1.pdf`](pdf/wilf-corrected-general-profiles-v1.pdf) |
 | Top-heavy near-misses and sparse ranges in Wilf's conjecture | [`paper/wilf-topheavy-sparse.tex`](paper/wilf-topheavy-sparse.tex) | [`pdf/wilf-topheavy-sparse-v1.pdf`](pdf/wilf-topheavy-sparse-v1.pdf) |
 | Depth-four classification and Region-B near-misses in Wilf's conjecture | [`paper/wilf-depth4-regionb.tex`](paper/wilf-depth4-regionb.tex) | [`pdf/wilf-depth4-regionb-v1.pdf`](pdf/wilf-depth4-regionb-v1.pdf) |
-| Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture | [`paper/wilf-strict-band-sparse.tex`](paper/wilf-strict-band-sparse.tex) | [`pdf/wilf-strict-band-sparse-v2.pdf`](pdf/wilf-strict-band-sparse-v2.pdf) |
-| The corrected general-profile bound at depth ten and the strong-failure threshold | [`paper/wilf-depth10-threshold.tex`](paper/wilf-depth10-threshold.tex) | [`pdf/wilf-depth10-threshold-v4.pdf`](pdf/wilf-depth10-threshold-v4.pdf) |
+| Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture | [`paper/wilf-strict-band-sparse.tex`](paper/wilf-strict-band-sparse.tex) | [`pdf/wilf-strict-band-sparse-v3.pdf`](pdf/wilf-strict-band-sparse-v3.pdf) |
+| The corrected general-profile bound at depth ten and the strong-failure threshold | [`paper/wilf-depth10-threshold.tex`](paper/wilf-depth10-threshold.tex) | [`pdf/wilf-depth10-threshold-v5.pdf`](pdf/wilf-depth10-threshold-v5.pdf) |
 | Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation | [`paper/wilf-sparse-q40.tex`](paper/wilf-sparse-q40.tex) | [`pdf/wilf-sparse-q40-v2.pdf`](pdf/wilf-sparse-q40-v2.pdf) |
 | The depth-four bound for every profile: a proof of Eliahou–Fromentin Conjecture 4.2 | [`paper/wilf-general-q4.tex`](paper/wilf-general-q4.tex) | [`pdf/wilf-general-q4-v1.pdf`](pdf/wilf-general-q4-v1.pdf) |
 | Top-heavy exclusion at depths five and six in Wilf's conjecture | [`paper/wilf-topheavy-boundary.tex`](paper/wilf-topheavy-boundary.tex) | [`pdf/wilf-topheavy-boundary-v1.pdf`](pdf/wilf-topheavy-boundary-v1.pdf) |
+| Incidence algebras of Apéry posets and Eliahou's graph in Wilf's conjecture | [`paper/wilf-apery-incidence-algebra.tex`](paper/wilf-apery-incidence-algebra.tex) | [`pdf/wilf-apery-incidence-algebra-v1.pdf`](pdf/wilf-apery-incidence-algebra-v1.pdf) |
+| Hilbert series, Betti numbers and tangent cones in Wilf's conjecture | [`paper/wilf-homology-resolutions.tex`](paper/wilf-homology-resolutions.tex) | [`pdf/wilf-homology-resolutions-v1.pdf`](pdf/wilf-homology-resolutions-v1.pdf) |
+| Realisability and additive combinatorics of Apéry level sets in Wilf's conjecture | [`paper/wilf-apery-realisability.tex`](paper/wilf-apery-realisability.tex) | [`pdf/wilf-apery-realisability-v1.pdf`](pdf/wilf-apery-realisability-v1.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
 
@@ -48,14 +51,17 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 **Proved.**
 
 - **Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depth 4: [Paper 14](paper/wilf-general-q4.tex) for all profiles and [Paper 1](paper/wilf-depth4-concentrated.tex) for concentrated profiles; depths 5 to 8: [Paper 5](paper/wilf-general-profiles.tex) and [Paper 6](paper/wilf-corrected-concentrated-bound.tex); depth 9: the project record with 150,656 exact dual certificates).
-- **Depth ten, every profile:** every depth-ten semigroup satisfies $W_0\ge B_{10}(n)$ for every $n$ ([Paper 12](paper/wilf-depth10-threshold.tex) and the project record, 720,216 exact dual certificates: 359,856 for $n\le8$ and 360,360 for $n=9$). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.
+- **Depth ten, every profile:** every depth-ten semigroup satisfies $W_0\ge B_{10}(n)$ for every $n$ ([Paper 12](paper/wilf-depth10-threshold.tex) and the project record, 720,216 exact dual certificates: 359,856 for $n\le8$ and 360,360 for $n=9$). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for every profile and every $n$ ([Paper 12](paper/wilf-depth10-threshold.tex)).
 - **Corrected bounds at every depth:** the concentrated bound $W_0-\rho\ge B_q(n)$ holds for every $q\ge4$ ([Paper 6](paper/wilf-corrected-concentrated-bound.tex)), and the general-profile band bound $W_0-\rho+nL_p\ge B_q(n)$ holds for every profile and every $q\ge4$ ([Paper 8](paper/wilf-corrected-general-profiles.tex)).
 - **Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ ([Paper 11](paper/wilf-strict-band-sparse.tex) for $q\le150$; all $q\ge7$ in the project record).
 - **Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups, [Bacher 2026](https://arxiv.org/abs/2604.25051)).
-- **Sparse ranges:** $W\ge0$ for $\lvert L\rvert\le17$, for $4\le q\le40$ with $\lvert L\rvert\le3q-1$ ([Paper 13](paper/wilf-sparse-q40.tex)), and for $q\ge12$ with $\lvert L\rvert\le2q+11$ ([Paper 11](paper/wilf-strict-band-sparse.tex)).
+- **Sparse ranges:** $W\ge0$ for $\lvert L\rvert\le17$, for $4\le q\le40$ with $\lvert L\rvert\le3q-1$ ([Paper 13](paper/wilf-sparse-q40.tex)), and for $q\ge12$ with $\lvert L\rvert\le2q+12$ ([Paper 11](paper/wilf-strict-band-sparse.tex)).
 - **Two left primitives:** if $\lvert P\cap L\rvert=2$, then $W_0\ge0$ at every depth, so $W\ge0$ ([Paper 4](paper/wilf-n2.tex)).
 - **Near-miss structure and top-heavy exclusion:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; every minimal-depth counterexample has $\lvert L\rvert\ge21$ at $q=5$ and $\lvert L\rvert\ge27$ at $q=6$ ([Paper 15](paper/wilf-topheavy-boundary.tex)); the depth-four classification with three left primitives is complete ([Paper 7](paper/wilf-near-miss-truncation.tex), [Paper 9](paper/wilf-topheavy-sparse.tex), [Paper 10](paper/wilf-depth4-regionb.tex)).
 - **Eliahou–Fromentin Conjecture 4.2** ([Eliahou–Fromentin 2019](https://arxiv.org/abs/1710.03623)) is proved for concentrated profiles ([Paper 1](paper/wilf-depth4-concentrated.tex)) and for all profiles ([Paper 14](paper/wilf-general-q4.tex)).
+- **Incidence algebra and Eliahou's graph** ([Paper 16](paper/wilf-apery-incidence-algebra.tex)): the Apéry poset has intervals isomorphic to initial intervals of $S$, Möbius function $\mu_Q(x,y)=\mu_S(y-x)$, height at most $q$, $d_q\le N_\mu\le S_\mu$, and the graph $G(S)$ has $m-1-t(S)$ vertices.
+- **Homology, Betti numbers and tangent cones** ([Paper 17](paper/wilf-homology-resolutions.tex)): an exact Hilbert series identity and genus formula for the graded Betti numbers, the type bound $t(S)\ge\lvert X_q\rvert$, the compressed Apéry quotients of the extremal family, and a Cohen–Macaulay criterion for the tangent cone with its type formula.
+- **Realisability of Apéry levels** ([Paper 18](paper/wilf-apery-realisability.tex)): a carry-form Kunz criterion, the Kneser divisor criterion for the level sumsets, the non-realisability of the formal type-II depth-five signature at $m=71$, and 51/51 realised depth-nine support-$\{1,2\}$ cells.
 
 **Refuted or corrected.**
 
@@ -64,14 +70,18 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 - The naive $B_3$ pattern at depth four is false at $K=4$ and $K=5$, and for every $K\ge7$ through the Region-B near-miss family ([Paper 9](paper/wilf-topheavy-sparse.tex), [Paper 10](paper/wilf-depth4-regionb.tex)).
 - The value-level matching relaxation cannot pass depth 25: it fails at $(q,48,20)$ and $(q,51,21)$ for every $q\ge26$ ([Paper 13](paper/wilf-sparse-q40.tex)).
 - The earlier $p_q=1$ argument using Eliahou's $e\ge m/3$ is withdrawn as stated; a counterexample satisfies $e<m/3$.
+- The cycle-rank bound $\beta_1(G)\le m-e$ is false at $\langle11,12,13,14,15,16,17,18\rangle\cup[22,\infty)$ ([Paper 16](paper/wilf-apery-incidence-algebra.tex)).
+- The naive Cauchy–Davenport inequality for the level sumsets fails for composite $m$ ([Paper 18](paper/wilf-apery-realisability.tex)).
+- No universal Betti strengthening of the condensed Macaulay bound at depth four, and nondecreasing Hilbert function does not imply a Cohen–Macaulay tangent cone ([Paper 17](paper/wilf-homology-resolutions.tex)).
 
 **Still open.**
 
 - Wilf's conjecture itself. The single missing node of the axiom path is the completion inequality $\lvert L\rvert W_0\ge(\lvert L\rvert-q)(n\lvert L\rvert-c)$ when $n\lvert L\rvert<c$ and $n\ge5$.
-- The corrected general-profile bound for $q\ge11$: open at $q=11,12$ for $7\le n\le q$ with $p_{q-1}=0$, and for $q\ge13$.
-- The sharp profile-dependent constant for general profiles at $q\ge10$, the residual type-I signatures at $q=4$, $n\ge7$, and 3 unrealised $q=9$ residual cells.
+- The corrected general-profile bound for $q\ge13$: proved at $q\le12$ for every profile and every $n$ ([Paper 12](paper/wilf-depth10-threshold.tex)); open for $q\ge13$ in general.
+- The sharp profile-dependent constant for general profiles at $q\ge10$, the residual type-I signatures at $q=4$, $n\ge7$, the surviving $q=5$ ($\lvert L\rvert=21$) and $q=6$ ($\lvert L\rvert=27$) rows, and the support-$\{1,2\}$ conjecture $W_0\ge0$ with $p_2\ge1$.
 - General top-heavy exclusion: the $q=5$ ($\lvert L\rvert=21$) and $q=6$ ($\lvert L\rvert=27$) frontiers, and clean allocations with $K\ge4$, $r\ge3$.
-- The sparse boundary $\lvert L\rvert=2q+12$, the dominance-failing case for $q\ge41$, and the Lean formalization of the LP semantics and the Macaulay/band layer.
+- The sparse boundary $\lvert L\rvert\ge2q+13$ for $q\ge12$, the dominance-failing case for $q\ge41$, and the Lean formalization of the LP semantics and the Macaulay/band layer.
+- Open conjectures from the new papers: $W_0+\widehat\mu(Q)\ge0$ and $W_0\le0\Rightarrow\widehat\mu(Q)\ge0$ ([Paper 16](paper/wilf-apery-incidence-algebra.tex)); a Cohen–Macaulay tangent cone forces $W_0\ge0$ ([Paper 17](paper/wilf-homology-resolutions.tex)).
 
 ## Conjectures of other authors and their state
 
@@ -97,7 +107,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 | 8 | yes — Paper 6 | yes | 123,264 profile-cell cases, three packages |
 | 9 | yes — record | yes | $\Phi_9$ by 150,656 duals; $B_9$ in Paper 8 |
 | 10 | for $n\ge10$ | yes — Paper 12 | 720,216 dual certificates (359,856 for $n\le8$, 360,360 for $n=9$); analytic top layer |
-| 11–12 | open | for $n\le6$, $p_{q-1}>0$, $n\ge q+1$ | 378,224 certificates; top layer $p_{q-1}>0$ analytic |
+| 11–12 | yes — Paper 12 | yes — Paper 12 | All profiles by exact dual certificates: 90,376 ($q=11$) and 349,713 ($q=12$) profiles; top layer analytic |
 | $\ge13$ | open in general | concentrated yes; general open | Concentrated bound all $q$ (Paper 6); band bound all $q$ (Paper 8) |
 
 **Verified ranges.**
@@ -106,7 +116,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 |---|---|---|
 | $\lvert L\rvert\le17$ | $W\ge0$ | this series |
 | $4\le q\le40$ and $\lvert L\rvert\le3q-1$ | $W\ge0$ | Paper 13 |
-| $q\ge12$ and $\lvert L\rvert\le2q+11$ | $W\ge0$ | Paper 11 |
+| $q\ge12$ and $\lvert L\rvert\le2q+12$ | $W\ge0$ | Paper 11 |
 | $n=\lvert P\cap L\rvert\le4$ | $W\ge0$ | [Svoray 2026](https://arxiv.org/abs/2612.15621) |
 | $e\ge m/3$ | $W\ge0$ | [Eliahou 2020](https://doi.org/10.37236/9106) |
 | genus $g\le100$ | $W\ge0$ | [Delgado–Eliahou–Fromentin 2025](https://arxiv.org/abs/2310.07742) |
@@ -117,7 +127,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 
 - December 19–20, 2026: depth four: concentrated bound (Paper 1) and refutation of Conjecture 4.3 (Paper 2).
 - December 20, 2026: depth-five sharp bound (Paper 3); the $n=2$ theorem (Paper 4); depths five to seven for all profiles (Paper 5); depth eight for all profiles and corrected concentrated bound $B_q(n)$ (Paper 6); near-miss truncation (Paper 7); band bound (Paper 8); top-heavy near-misses and sparse range $4\le q\le25$ (Paper 9); depth-four classification and Region-B family (Paper 10); strict band bound and sparse range $q\ge12$, $\lvert L\rvert\le2q+11$ (Paper 11).
-- December 21, 2026: depth ten for every $n$ (Paper 12; 720,216 dual certificates); $q=11,12$ for $n\le6$, $p_{q-1}>0$, $n\ge q+1$; strict non-attainment for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; sparse range to depth 40 (Paper 13); depth-four bound for every profile (Paper 14); top-heavy exclusion at $q=5$ and $q=6$ (Paper 15); the axiom path stands at 556 nodes.
+- December 21, 2026: depth ten for every $n$ (Paper 12; 720,216 dual certificates); $q=11,12$ for every profile and every $n$; strict non-attainment for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; sparse range to depth 40 (Paper 13) and $q\ge12$, $\lvert L\rvert\le2q+12$; depth-four bound for every profile (Paper 14); top-heavy exclusion at $q=5$ and $q=6$ (Paper 15); incidence algebras (Paper 16), homology and tangent cones (Paper 17), realisability of Apéry levels (Paper 18).
 
 ## The papers
 
@@ -141,15 +151,21 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 
 **Paper 10** completes the depth-four classification with three left primitives: the profiles (2,1,0) and (1,2,0) satisfy $W_0\ge0$ and $W\ge0$ for every multiplicity, with sharpness at $\langle7,15,17\rangle\cup[28,\infty)$. For depth-four concentrated semigroups it classifies the clean-region near-misses for $K=3,4,5$, proves Wilf's inequality for $K=3$, $K=4$ and clean $K=5$, and refutes the confinement to the naive $B_3$ pattern. It constructs an infinite Region-B near-miss family with $W_0<0<W$ for every $K\ge7$, shows that no interval-gap bound $p_4\ge c\,m$ holds in Region B, and proves Wilf's inequality for clean allocations with $K=1$ and $K=2$. It also shows that the truncation identities fail at depth two.
 
-**Paper 11** sharpens the band bound and extends the sparse range. It proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\geB_q(n)+1$ for every $q\ge7$ and $2\le n\le q-1$; the constant $+1$ is sharp at $(7,2)$. It deduces that the profile-corrected inequality is never attained, and that an equality $W_0(S)=B_q(n)$ forces $L_p(S)\ge1$. It proves a profile bound that keeps all rows of the band table and compares it with the row-two bound. It proves that every numerical semigroup with $q\ge12$ and $|L|\le2q+11$ satisfies $W\ge0$, so every counterexample has $q\le25$ and $|L|\ge3q$, or $q\ge26$ and $|L|\ge2q+12$. For a minimal-depth counterexample with $q>e$ it proves $q\alpha_q>e(n-1)$ and corrects an earlier argument for the case $p_q=1$.
+**Paper 11** sharpens the band bound and extends the sparse range. It proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\geB_q(n)+1$ for every $q\ge7$ and $2\le n\le q-1$; the constant $+1$ is sharp at $(7,2)$. It deduces that the profile-corrected inequality is never attained, and that an equality $W_0(S)=B_q(n)$ forces $L_p(S)\ge1$. It proves a profile bound that keeps all rows of the band table and compares it with the row-two bound. It proves that every numerical semigroup with $q\ge12$ and $|L|\le2q+12$ satisfies $W\ge0$, so every counterexample has $q\le11$ and $|L|\ge3q$, or $q\ge12$ and $|L|\ge2q+13$. For a minimal-depth counterexample with $q>e$ it proves $q\alpha_q>e(n-1)$ and corrects an earlier argument for the case $p_q=1$.
 
-**Paper 12** proves the corrected general-profile bound at depth ten: $W_0(S)\ge\mathcal B_{10}(n)$ for every numerical semigroup of depth $10$ and every $n\ge1$, using exact dual certificates for the base profiles with $p_9=0$, a recalled large-$n$ bound and an analytic top-layer theorem for $q\in\{10,11,12\}$. It proves the top-layer theorem through a deletion identity and bounds on the change of $W_0$. It also determines the global strong-failure threshold: the minimum of $\rho$ over semigroups with $W_0(S)\ge\Phi_q(n)>W_0(S)-\rho(S)$ is $1$, reached by an explicit concentrated depth-25 semigroup with $n=8$ and $W_0(S)=\Phi_{25}(8)$. A second exact certificate package audits $3\le n\le9$ in $720\,216$ profile-cell cases with minimum exact margins $25/2$ for $n\le8$ and $324$ for $n=9$. It proves at depths $11$ and $12$ that $W_0(S)\geB_q(n)$ for every profile with $n\le6$, every profile with $n\ge q+1$ and every profile with $p_{q-1}>0$, using exact dual certificates for every non-concentrated profile with $p_{q-1}=0$ and $3\le n\le6$ ($378\,224$ profile-cell cases).
+**Paper 12** proves the corrected general-profile bound at depth ten: $W_0(S)\ge\mathcal B_{10}(n)$ for every numerical semigroup of depth $10$ and every $n\ge1$, using exact dual certificates for the base profiles with $p_9=0$, a recalled large-$n$ bound and an analytic top-layer theorem for $q\in\{10,11,12\}$. It proves the top-layer theorem through a deletion identity and bounds on the change of $W_0$. It also determines the global strong-failure threshold: the minimum of $\rho$ over semigroups with $W_0(S)\ge\Phi_q(n)>W_0(S)-\rho(S)$ is $1$, reached by an explicit concentrated depth-25 semigroup with $n=8$ and $W_0(S)=\Phi_{25}(8)$. A second exact certificate package audits $3\le n\le9$ in $720\,216$ profile-cell cases with minimum exact margins $25/2$ for $n\le8$ and $324$ for $n=9$. It proves at depths $11$ and $12$ that $W_0(S)\geB_q(n)$ for every profile and every $n\ge1$, using exact cell-free and cell-wise dual certificates (90,376 profiles at $q=11$ and 349,713 at $q=12$).
 
 **Paper 13** extends the sparse range to depth forty: every numerical semigroup with $4\le q\le40$ and $|L|\le3q-1$ satisfies $W(S)\ge0$. For $26\le q\le40$ the proof enumerates the 29,959 partitions where the value-level matching bound fails and applies a residue-aware cycle bound on the two-cycles of the involution $j\mapsto i+j\bmod m$. At depth 26 the matching bound fails only at $(\Delta,m)=(48,20)$ and $(51,21)$. It shows that the value-level relaxation fails for every $q\ge26$ through two explicit infinite families, and proves two analytic exclusions for all $q\ge26$: one when a unique deficit is at least $(q-1)/2$, and one when at least two deficits are at least $(q-1)/2$ and the dominance inequality $a_2<q-2A-2$ holds.
 
 **Paper 14** proves Eliahou–Fromentin Conjecture 4.2 for every profile: every numerical semigroup of depth four satisfies $W_0(S)\ge-\binom n3$. The proof treats the concentrated case (recalled from the corrected concentrated bound), the profiles with $p_2=0$, the profiles with $p_1=1$, the elimination of $P_3$, and the central case $p_1\ge2$, $p_2\ge1$, $p_3=0$. Three standard graded quotient algebras and condensed Macaulay give the bounds in the central case, and two cutoff semigroups reduce the cases with a primitive in the third level to the case without one.
 
 **Paper 15** proves top-heavy exclusion at depths five and six: every minimal-depth counterexample with $q=5$ has $|L|\ge21$, and every one with $q=6$ has $|L|\ge27$. More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,20$, or of depth $6$ with $|L|=18,\dots,26$, satisfies the necessary top-heavy signature conditions (N1)–(N5). The proof enumerates all signatures and runs an exact, complete search over the primitive residues; multiplicity coverage uses Kliem–Stump and the value-level matching bound.
+
+**Paper 16** studies the incidence algebra of the Apéry poset $Q(S)=\operatorname{Ap}(S,m)\setminus\{0\}$. The Apéry set is order-convex in $(S,\le)$, and every interval of $Q(S)$ is isomorphic to an initial interval of $S$. The Möbius function is translation invariant, $\mu_Q(x,y)=\mu_S(y-x)$, the inverse zeta matrix is the principal submatrix of the Toeplitz matrix, and the generating function is $(1-z^m)/A(z)$. The level map is strictly order-preserving, so the height is at most $q$; $Q(S)$ is a chain exactly when $e=2$ and an antichain exactly when $e=m$. The Möbius sum gives $d_q\le N_\mu(Q)\le S_\mu(Q)$, and $V(G(S))=Q(S)\setminus\operatorname{Max}Q(S)$, so $|V(G(S))|=m-1-t(S)$. A depth-two family shows that $\widehat\mu$ is unbounded below and of size $-m^2/8+O(m)$, and the cycle-rank bound $\beta_1(G)\le m-e$ is refuted at $m=11$.
+
+**Paper 17** studies homology, Betti numbers and tangent cones. It proves an exact Hilbert series identity for the graded Betti numbers of the semigroup ring, a genus formula in terms of them, and the type bound $t(S)\ge|X_q|$. In the extremal family of Eliahou and Fromentin the Apéry quotients are $Q_1=k[Y]/(Y)^2$ and $Q_w=k[Y]/(Y)^4$ ($w\ge2$) with explicit Betti numbers, so no universal Betti bound improves the depth-four constant $-\binom n3$. It gives an exact criterion for the tangent cone to be Cohen–Macaulay, the Hilbert series and type formula under this criterion, and the two-generator theorem. The near-miss $\langle14,22,23\rangle\cup[56,\infty)$ has nondecreasing Hilbert function and non-Cohen–Macaulay tangent cone.
+
+**Paper 18** studies realisability and additive combinatorics of the Apéry level sets $L_r=\{i:\ell_i\le r\}$. It proves a carry-form Kunz criterion for realisability and a carry formula with a primitive criterion. It proves the level sumset inclusion $L_a+L_b\subseteq L_{a+b+1}$ and a Kneser divisor criterion with prime and general corollaries; naive Cauchy–Davenport fails for composite $m$. It proves exact level identities, the non-realisability of the formal type-II depth-five signature at $m=71$, and a top-fill theorem that realises all $51$ support-$\{1,2\}$ depth-nine cells. It records exact Kneser screens of the open signature lists and corrects the depth-four residual count to $24\,533$.
 
 ## References
 
@@ -187,8 +203,8 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 
 | Path | Content |
 |---|---|
-| `paper/` | the fifteen paper sources `wilf-*.tex`, plus `latexmkrc` (class files in `cls/`) |
-| `pdf/` | PDFs of the fifteen papers (latest version of each) |
+| `paper/` | the eighteen paper sources `wilf-*.tex`, plus `latexmkrc` (class files in `cls/`) |
+| `pdf/` | PDFs of the eighteen papers (latest version of each) |
 | `archive/` | the earlier combined paper source and PDF |
 | `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
 | `lean-omm/` | 64 Lean 4 + Mathlib files from the Open Math Model workspace |
@@ -211,11 +227,14 @@ latexmk -pdf -jobname=wilf-near-miss-truncation-v1 -outdir=build wilf-near-miss-
 latexmk -pdf -jobname=wilf-corrected-general-profiles-v1 -outdir=build wilf-corrected-general-profiles.tex
 latexmk -pdf -jobname=wilf-topheavy-sparse-v1 -outdir=build wilf-topheavy-sparse.tex
 latexmk -pdf -jobname=wilf-depth4-regionb-v1 -outdir=build wilf-depth4-regionb.tex
-latexmk -pdf -jobname=wilf-strict-band-sparse-v2 -outdir=build wilf-strict-band-sparse.tex
-latexmk -pdf -jobname=wilf-depth10-threshold-v4 -outdir=build wilf-depth10-threshold.tex
+latexmk -pdf -jobname=wilf-strict-band-sparse-v3 -outdir=build wilf-strict-band-sparse.tex
+latexmk -pdf -jobname=wilf-depth10-threshold-v5 -outdir=build wilf-depth10-threshold.tex
 latexmk -pdf -jobname=wilf-sparse-q40-v2 -outdir=build wilf-sparse-q40.tex
 latexmk -pdf -jobname=wilf-general-q4-v1 -outdir=build wilf-general-q4.tex
 latexmk -pdf -jobname=wilf-topheavy-boundary-v1 -outdir=build wilf-topheavy-boundary.tex
+latexmk -pdf -jobname=wilf-apery-incidence-algebra-v1 -outdir=build wilf-apery-incidence-algebra.tex
+latexmk -pdf -jobname=wilf-homology-resolutions-v1 -outdir=build wilf-homology-resolutions.tex
+latexmk -pdf -jobname=wilf-apery-realisability-v1 -outdir=build wilf-apery-realisability.tex
 ```
 
 Run a Lean check with `cd lean && lean --run keylemma_search.lean` (same for `completion.lean`, `witness.lean`, `hilbert.lean`, `general.lean`, `q5.lean`). Rebuild the website with `python3 -I tools/make_site.py` or run `bash tools/update_site.sh` to sync the axiom path, rebuild and push.

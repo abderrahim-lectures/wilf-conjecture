@@ -1,0 +1,573 @@
+% Version: v1 (2026-12-21) - homology and resolutions at the Apery set
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (semantic statement search done; no prior statement of these identities)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (regional-sources log 2026-12-21-regional-wilf-homology-resolutions.md)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Hilbert series, Betti numbers and tangent cones in Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\type}{\operatorname{type}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Hilbert series, Betti numbers and tangent cones in Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and depth $q=\lceil c/m\rceil$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $\rho=qm-c$, and let $d_q$ count the decomposable elements in the last interval $I_q=[c,c+m)$.
+We prove an exact Hilbert series identity for the graded Betti numbers of the semigroup ring over the polynomial ring with weights $p\in P$.
+We also prove a formula that expresses the genus as a linear combination of these Betti numbers.
+We prove the type bound $t(S)\ge |X_q|$, where $X_q$ is the top level of the Ap\'ery set.
+In the extremal family of Eliahou and Fromentin, the Ap\'ery quotient $Q_1$ is $k[Y_1,\dots,Y_s]/(Y)^2$ and $Q_w$ is $k[Y_1,\dots,Y_s]/(Y)^4$ for $w\ge2$. We give their graded Betti numbers.
+We show that the Hilbert function $(1,s,\binom{s+1}2,\binom{s+2}3)$ satisfies $2h_2=(h_1+1)h_1$, $3h_3=(h_1+2)h_2$ and $h_4=0$.
+Hence no inequality valid for all standard graded algebras improves the bound $W_0(S)\ge-\binom n3$ on the extremal family.
+We give an exact criterion for the tangent cone to be Cohen--Macaulay. When it is Cohen--Macaulay, we compute its Hilbert series and its type.
+When the tangent cone is Cohen--Macaulay, its Hilbert series is the sum of $t^{\operatorname{ord}(w)}$ over the Ap\'ery set divided by $1-t$. Its type counts the Ap\'ery elements $w$ with $w+p$ outside the Ap\'ery set for every primitive $p$.
+Every two-generated semigroup has a Cohen--Macaulay tangent cone and satisfies $W_0(S)=W(S)=0$.
+The criterion shows that the tangent cone of the depth-four near-miss $\langle14,22,23\rangle\cup[56,\infty)$ is not Cohen--Macaulay, although its Hilbert function is nondecreasing.
+We also report exact counterexamples to several proposed bounds.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite[Chapter 1]{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and put
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. The earlier papers of the series prove concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5}, the case $n=2$ \cite{WilfN2}, general-profile bounds \cite{WilfGeneralProfiles,WilfCorrectedGeneralProfiles}, near-miss truncation identities \cite{WilfNearMissTruncation}, sparse ranges \cite{WilfTopheavySparse,WilfStrictBandSparse,WilfSparseQ40} and depth-four results \cite{WilfGeneralQ4,WilfTopheavyBoundary}.
+
+Eliahou and Fromentin constructed near-misses with $W_0=-\binom n3$ from sets $A$ with distinct sums up to length three \cite[Proposition 3.3]{EliahouFromentin2019}. Their band quotients gave the concentrated depth-five bound \cite[Lemma 5.1]{WilfDepth5}. In this paper we compute these quotients in the extremal family of Eliahou and Fromentin and we study the tangent cone of the semigroup ring.
+
+Section \ref{sec:notation} fixes the notation and recalls the identities used later. Section \ref{sec:identities} proves the profile identities, the Hilbert series identity, the genus formula and the type bound. Section \ref{sec:ef} computes the type, the Ap\'ery quotients and the Betti numbers in the extremal family. Section \ref{sec:cone} proves the criterion for a Cohen--Macaulay tangent cone and the type formula. Section \ref{sec:refuted} lists the refuted statements, and Section \ref{sec:checks} lists the exact checks.
+
+\section{Notation and recalled identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and $e=|P|$. Put $q=\lceil c/m\rceil$, $\rho=qm-c$ and $L=S\cap[0,c)$. For $0\le j\le q$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+Let $X=\Ap(S,m)=\{w\in S:w-m\notin S\}$. Set $X_j=X\cap I_j$, $\alpha_j=|X_j|$ for $0\le j\le q-1$ with $\alpha_0=1$, and $\alpha_q=|X_q\setminus P|$. Put $d_q=\sum_{i=0}^q\alpha_i$, $n=|P\cap L|$, $e=|P|$ and $\ell=|L|$. Then $c=qm-\rho$ and $W_0(S)=n\ell-q\,d_q+\rho$. We write $t(S)$ for the type of $S$, that is, the number of pseudo-Frobenius numbers.
+
+We recall four facts from the literature.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup with depth $q$. Then
+\[
+d_q=\sum_{i=0}^{q}\alpha_i=m-p_q,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i.
+\]
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+We also recall the maximal elements of the Ap\'ery set.
+
+\begin{lemma}[{\cite[Lemma 2.1]{Marashdeh2026}}]
+\label{lem:pf}
+Let $S$ be a numerical semigroup. The maximal elements of the Ap\'ery set $\Ap(S,m)$ under the order $x\preceq_S y\iff y-x\in S$ are the elements $f+m$ with $f$ a pseudo-Frobenius number of $S$.
+\end{lemma}
+
+Thus $t(S)$ equals the number of maximal elements of $\Ap(S,m)$.
+
+We recall the extremal family of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 3.3]{EliahouFromentin2019}}]
+\label{prop:ef33}
+Let $m,a,b,n\in\mathbb N$ satisfy $n\ge3$ and $(3m+1)/2\le a<b\le(5m-1)/3$. Let $A\subset\mathbb N_{>0}$ have $n-1$ elements with $\min A=a$ and $\max A=b$, and such that the sums of at most three elements of $A$ are distinct modulo $m$. Let $S=\langle\{m\}\cup A\rangle\cup[4m,\infty)$. Then $W_0(S)=-\binom n3$.
+\end{proposition}
+
+We also use the explicit choice of $A'$ from the source.
+
+\begin{corollary}[{\cite[Corollary 3.4]{EliahouFromentin2019}}]
+\label{cor:ef34}
+Let $n\ge3$ and let $A'\subset\mathbb N$ be a set with $n-1$ elements containing $0$ whose sums of at most three elements are distinct. Let $r=\max A'$, let $k,m\in\mathbb N$ satisfy $k\ge r+1$, $m\ge 3k+6r+2$ and $m\equiv k\pmod 2$, and put $a=(3m+k)/2$ and $A=a+A'$. Then $S=\langle\{m\}\cup A\rangle\cup[4m,\infty)$ satisfies the hypotheses of Proposition \ref{prop:ef33} and $W_0(S)=-\binom n3$.
+\end{corollary}
+
+We next record a formula for the genus.
+
+\begin{lemma}
+\label{lem:genus}
+For each $r\in\{1,\dots,m-1\}$ let $w_r=r+mx_r$ be the Ap\'ery element in the class of $r$ modulo $m$. Then
+\[
+g(S)=\sum_{r=1}^{m-1}x_r,\qquad m\,g(S)=\sum_{w\in\Ap(S,m)}w-\frac{m(m-1)}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+In the class of $r$ modulo $m$, the gaps are exactly $r,r+m,\dots,r+(x_r-1)m$, and there are $x_r$ of them. Summing over $r$ gives $g(S)=\sum_r x_r$. Also $\sum_{w\in\Ap(S,m)}w=\sum_{r=1}^{m-1}(r+mx_r)=m(m-1)/2+m\,g(S)$.
+\end{proof}
+
+Let $A(t)=\sum_{w\in\Ap(S,m)}t^w$. We write $k[S]$ for the semigroup ring, the $k$-span of the monomials $t^s$ with $s\in S$. Since $S=\bigsqcup_{w\in\Ap(S,m)}(w+m\mathbb N)$, the Hilbert series of $k[S]$ is $H_S(t)=A(t)/(1-t^m)$.
+
+\section{Exact identities}
+\label{sec:identities}
+
+We begin with two identities that express $W_0$ and $W$ through $|L|$, $n$, $e$ and $\rho$.
+
+\begin{lemma}
+\label{prop:profile}
+Let $S$ be a numerical semigroup. Then
+\[
+W_0(S)=n(|L|-q)-q(m-e)+\rho,\qquad W(S)=e(|L|-q)-q(m-e)+\rho.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $d_q=m-p_q$ by Proposition \ref{prop:45} and $e=n+p_q$, we get
+\[
+W_0=n\ell-q(m-p_q)+\rho=n(\ell-q)+q p_q-qm+\rho.
+\]
+Now $qm-\rho=c$ and $p_q=e-n$, so $q p_q-qm+\rho=q(e-n)-c=q(e-n-m)+\rho$. Hence $W_0=n(\ell-q)-q(m-e)+\rho$.
+For $W$ we use Proposition \ref{prop:22}: $W=W_0+p_q(\ell-q)=(n+p_q)(\ell-q)-q(m-e)+\rho=e(\ell-q)-q(m-e)+\rho$.
+\end{proof}
+
+We quantify the completion gap.
+
+\begin{lemma}
+\label{prop:gap}
+Let $S$ be a numerical semigroup. Then
+\[
+|L|\,W_0(S)-(|L|-q)(n|L|-c)=q\,W(S).
+\]
+\end{lemma}
+
+\begin{proof}
+By definition $W_0=n\ell-c+q p_q$. Hence
+\[
+\ell W_0-(\ell-q)(n\ell-c)=\ell(n\ell-c+q p_q)-(\ell-q)(n\ell-c)=q(n\ell-c+p_q\ell)=qW.
+\]
+Here the last equality uses $W=e\ell-c=(n+p_q)\ell-c$.
+\end{proof}
+
+We next express the Hilbert series through the graded Betti numbers.
+
+\begin{theorem}
+\label{thm:hilbert}
+Let $P=\{p_1=m<p_2<\cdots<p_e\}$ and let $R=k[x_1,\dots,x_e]$ with $\deg x_i=p_i$. Let $\beta_{i,d}$ be the graded Betti numbers of $k[S]$ over $R$ and put $B_i(t)=\sum_d\beta_{i,d}t^d$. Then
+\[
+\sum_{i=0}^{e-1}(-1)^i B_i(t)=A(t)\prod_{i=2}^{e}(1-t^{p_i}).
+\]
+\end{theorem}
+
+\begin{proof}
+The minimal graded free resolution of $k[S]$ over $R$ gives
+\[
+H_S(t)=\frac{\sum_{i=0}^{e-1}(-1)^iB_i(t)}{\prod_{i=1}^{e}(1-t^{p_i})}.
+\]
+Since $H_S(t)=A(t)/(1-t^m)$ and $p_1=m$, multiplying by $\prod_{i=1}^e(1-t^{p_i})$ and cancelling $1-t^m$ gives the identity.
+\end{proof}
+
+We express the genus as a linear combination of the Betti numbers.
+
+\begin{theorem}
+\label{thm:genusformula}
+With the notation of Theorem \ref{thm:hilbert},
+\[
+g(S)=\frac{(-1)^{e-1}}{\prod_{i=1}^{e}p_i}
+\sum_{i=0}^{e-1}(-1)^i\sum_d\beta_{i,d}\binom d e
+-\frac12\sum_{i=1}^{e}(p_i-1).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $Q(t)=\prod_{i=2}^{e}(1-t^{p_i})=(1-t)^{e-1}R_0(t)$ with $R_0(1)=\prod_{i=2}^{e}p_i$, and $B(t)=\sum_i(-1)^iB_i(t)=(1-t)^{e-1}C(t)$ with $C(t)=A(t)R_0(t)$. Then $C'(1)=A'(1)R_0(1)+A(1)R_0'(1)$, $A(1)=m$, and $R_0'(1)/R_0(1)=\frac12\sum_{i=2}^{e}(p_i-1)$. On the other hand,
+\[
+\frac{B^{(e)}(1)}{e!}=\sum_{i=0}^{e-1}(-1)^i\sum_d\beta_{i,d}\binom de,
+\qquad B^{(e)}(1)=(-1)^{e-1}e!\,C'(1).
+\]
+Solving for $A'(1)/m$ and using Lemma \ref{lem:genus} in the form $g(S)=A'(1)/m-(m-1)/2$ gives the formula.
+\end{proof}
+
+We bound the size of the top Ap\'ery level by the type.
+
+\begin{theorem}
+\label{thm:typebound}
+Let $S$ be a numerical semigroup with depth $q\ge2$. Then
+\[
+t(S)\ \ge\ |X_q|=p_q+\alpha_q=m-\sum_{i<q}\alpha_i.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:pf}, $t(S)$ is the number of maximal elements of $X$. Every $x\in X_q\subset[c,c+m)$ satisfies $x+s\ge c+m>\max X$ for every $s\in S^*$, because $s\ge m$. Hence $x+s\notin X$, so $X_q$ lies in the set of maximal elements of $X$. For $q\ge2$ we have $m\notin I_q$, since $qm-\rho\ge 2m-\rho>m$. Thus $P_q\subseteq X_q$ and $|X_q|=p_q+\alpha_q$. The last equality follows from $|X|=m=\sum_{i=0}^{q-1}\alpha_i+|X_q|$.
+\end{proof}
+
+We describe equality in the bound.
+
+\begin{lemma}
+\label{cor:typeequality}
+Let $S$ have depth $q\ge2$. Then $t(S)=|X_q|$ if and only if every maximal element of $\Ap(S,m)$ lies in $I_q$.
+\end{lemma}
+
+\begin{proof}
+The maximal elements of $X$ number $t(S)$ and contain $X_q$. Equality means that they are exactly $X_q$.
+\end{proof}
+
+We record two equivalent forms of the bound.
+
+\begin{lemma}
+\label{cor:typeineq}
+Let $S$ have depth $q\ge2$. Then $d_q\ge m-t(S)+\alpha_q$ and $p_q\le t(S)-\alpha_q$.
+\end{lemma}
+
+\begin{proof}
+By Theorem \ref{thm:typebound}, $t(S)\ge p_q+\alpha_q$, so $p_q\le t(S)-\alpha_q$. Since $d_q=m-p_q$, this gives $d_q\ge m-t(S)+\alpha_q$.
+\end{proof}
+
+\section{The extremal family of Eliahou and Fromentin}
+\label{sec:ef}
+
+Throughout this section we fix $n\ge3$ and a set $A\subset\mathbb N_{>0}$ with $n-1$ elements satisfying the hypotheses of Proposition \ref{prop:ef33}, and we put $S=\langle\{m\}\cup A\rangle\cup[4m,\infty)$. By the proof of \cite[Proposition 3.3]{EliahouFromentin2019}, one has $c=4m$, $q=4$, $\rho=0$, $P\cap L=\{m\}\cup A$, and the sets $A,2A,3A$ are pairwise disjoint modulo $m$ with $X_1=A$, $X_2=\varnothing$, $X_3=2A$ and $X_4\cap D=3A$.
+
+We first count the maximal Ap\'ery elements.
+
+\begin{lemma}
+\label{prop:eftype}
+With the notation above, $t(S)=m-\binom{n+1}{2}$.
+\end{lemma}
+
+\begin{proof}
+Since $A$ induces a $B_3$ set modulo $m$, we have $|2A|=\binom n2$ and $|3A|=\binom{n+1}{3}$. From $1+|A|+|2A|+|X_4|=|X|=m$ we get $|X_4|=m-1-(n-1)-\binom n2=m-\binom{n+1}2$. Every element of $X_4$ is maximal in $X$. Every $a\in X_1=A$ satisfies $a+a'\in 2A=X_3\subset X$ for any $a'\in A$. Every $x\in X_3=2A$ satisfies $x+a\in 3A\subset X_4\cap D\subset X$ for any $a\in A$. The element $0$ is not maximal. Hence the maximal elements of $X$ are exactly $X_4$, and the claim follows from Lemma \ref{lem:pf}.
+\end{proof}
+
+We recall the band quotients of the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 5.1]{WilfDepth5}}]
+\label{lem:depth5bands}
+Assume that $S$ has $q=5$ and concentrated profile $(n,0,0,0)$, and put $A=\{m\}\cup X_1$, $\widetilde A=\{0\}\cup A$ and $e_0=m-\rho$. For $w\ge1$ let
+\[
+\begin{gathered}
+J_{\mathrm{Ap}}=(t^\nu u^r:\nu\in r\widetilde A,\ \nu-m\in S),\\
+J_{\mathrm{hi}}^{(w)}=(t^\nu u^r:r\ge1,\ \nu\in rA,\ \nu\ge rm+(w-1)m+e_0),
+\end{gathered}
+\]
+and let $I^{(w)}=J_{\mathrm{Ap}}+J_{\mathrm{hi}}^{(w)}+(U)$ in $R=\mathbb K[t^bu:b\in\widetilde A]$, where $U=t^0u$. Then $R/I^{(w)}$ is standard graded and generated in degree $1$. For $r\ge1$ its degree-$r$ dimension is
+\[
+h_r^{(w)}=\sum_{j=r}^{\min(5,r+w-1)}\beta_{j,r},
+\]
+where $\beta_{j,r}$ counts the elements of $X_j$ (the set $X_5\setminus P$ for $j=5$) that lie in $rX_1$ and in no $tX_1$ with $t<r$.
+\end{lemma}
+
+We next identify the Ap\'ery quotients at depth four. Let $\widetilde A=\{0\}\cup\{m\}\cup A$, and let $R=\mathbb K[t^bu:b\in\widetilde A]$ be the polynomial ring with variables $t^bu$. Put $U=t^0u$ and
+\[
+\begin{gathered}
+J_{\mathrm{Ap}}=(t^\nu u^r:\nu\in r\widetilde A,\ \nu-m\in S),\\
+J_{\mathrm{hi}}^{(w)}=(t^\nu u^r:r\ge1,\ \nu\in rA,\ \nu\ge rm+(w-1)m+e_0),
+\end{gathered}
+\]
+where $e_0=m-\rho=m$, and $I^{(w)}=J_{\mathrm{Ap}}+J_{\mathrm{hi}}^{(w)}+(U)$. We set $Q_w=R/I^{(w)}$.
+
+\begin{proposition}
+\label{prop:efquotients}
+Put $s=n-1$. Then $Q_1\simeq k[Y_1,\dots,Y_s]/(Y_1,\dots,Y_s)^2$ and $Q_w\simeq k[Y_1,\dots,Y_s]/(Y_1,\dots,Y_s)^4$ for every $w\ge2$.
+\end{proposition}
+
+\begin{proof}
+A monomial $t^\nu u^r$ of $R$ is homogeneous of degree $r$ and satisfies $\nu\in r\widetilde A$. It is nonzero in $Q_w$ if and only if (a) $\nu\in rA$ uses exactly $r$ nonzero elements, (b) $\nu-m\notin S$, and (c) $\nu<4m+(w-1)m+e_0$. The same monomial criterion as in Lemma \ref{lem:depth5bands} applies with $q=4$, because $4m=c$ and $e_0=m$.
+
+Because $A$ is a $B_3$ set modulo $m$ and $A,2A,3A$ are pairwise disjoint modulo $m$, the sets $rA$ for $r\le3$ are pairwise disjoint modulo $m$ and have $\binom{n-2+r}{r}=\binom{s+r-1}{r}$ elements. For $r\ge4$, every element of $rA$ is at least $4a>c+m>\max X$, so degree $r$ vanishes. For $w\ge2$ the threshold in (c) is at least $4m+m+m=6m>c+m$, while $rA\subset I_{2r-1}$ for $r\le3$. Thus all of $A,2A,3A$ survive in degrees $1,2,3$, and degree $4$ is zero. Hence the Hilbert function of $Q_w$ is $(1,s,\binom{s+1}2,\binom{s+2}3,0,\dots)$.
+
+Since $Q_w$ is standard graded and generated in degree $1$, there is a surjection $k[Y_1,\dots,Y_s]\to Q_w$ taking $Y_i$ to the images of the variables. The dimensions agree in degrees $0,1,2,3$, so the kernel has no nonzero element of degree at most $3$, and it equals the ideal of all degree-$4$ monomials. For $w=1$, the threshold in (c) is $2m+m+e_0=3m+1$, so $2A\subset I_3$ is killed in degree $2$, and the quotient is $k[Y]/(Y)^2$.
+\end{proof}
+
+We record the graded Betti numbers of these quotients.
+
+\begin{lemma}
+\label{prop:efbetti}
+Let $s=n-1$. The graded Betti numbers of $Q_w$ over $k[Y_1,\dots,Y_s]$ are as follows. For $w\ge2$,
+\[
+\beta_0=1,\qquad \beta_p=\sum_{i=1}^{s}\binom{i+2}{3}\binom{i-1}{p-1}\quad(1\le p\le s).
+\]
+For $w=1$,
+\[
+\beta_0=1,\qquad \beta_p=\sum_{i=1}^{s}i\binom{i-1}{p-1}\quad(1\le p\le s).
+\]
+\end{lemma}
+
+\begin{proof}
+The ideal $(Y_1,\dots,Y_s)^4$ is generated by the monomials of degree $4$. The monomials whose largest variable index is $i$ number $\binom{i+2}{3}$: they are the monomials of degree $3$ in $Y_1,\dots,Y_i$. The Eliahou--Kervaire formula for a strongly stable ideal gives the factor $\binom{i-1}{p-1}$ in homological degree $p$. For $(Y)^2$ the analogous count gives $i\binom{i-1}{p-1}$.
+\end{proof}
+
+We first record the Hilbert function of the quotient.
+
+\begin{theorem}
+\label{thm:nobetti}
+Let $s=n-1$ and let $Q_w$ be as in Proposition \ref{prop:efquotients} with $w\ge2$. Its Hilbert function $(1,s,\binom{s+1}2,\binom{s+2}3)$ satisfies
+\[
+2h_2=(h_1+1)h_1,\qquad 3h_3=(h_1+2)h_2,\qquad h_4=0.
+\]
+\end{theorem}
+
+\begin{proof}
+With $h_1=s$, $h_2=\binom{s+1}2$ and $h_3=\binom{s+2}3$, the equalities are direct computations.
+\end{proof}
+
+We record the consequence for the bound at depth four.
+
+\begin{corollary}
+\label{cor:nobetti}
+No inequality valid for all standard graded algebras improves the bound $W_0(S)\ge-\binom n3$ on the family of Proposition \ref{prop:ef33}.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:efquotients}, the quotient $Q_w$ is the truncated polynomial ring $k[Y]/(Y)^4$, which is the compressed algebra with maximal Betti numbers for the Hilbert function of Theorem \ref{thm:nobetti}. Any inequality valid for all standard graded algebras with this Hilbert function holds with equality on $Q_w$. Hence a bound through Betti numbers cannot exclude the family. By Proposition \ref{prop:ef33} the family has $W_0=-\binom n3$.
+\end{proof}
+
+\section{Tangent cones}
+\label{sec:cone}
+
+Let $\mathfrak m=(t^s:s\in S\setminus\{0\})$ be the maximal ideal of $k[S]$. We recall that the \emph{tangent cone} of $S$ is the associated graded ring $G=\operatorname{gr}_{\mathfrak m}(k[S])=\bigoplus_{r\ge0}\mathfrak m^r/\mathfrak m^{r+1}$. For $s\in S$ let $\ord(s)$ be the largest length of a factorization of $s$ into primitive elements; in other words it is the largest $r$ with $s\in\mathfrak m^r$. Then $G_r$ has a basis given by the classes of $t^s$ with $\ord(s)=r$.
+
+We first record an exact criterion for $G$ to be Cohen--Macaulay.
+
+\begin{theorem}
+\label{thm:cmcriterion}
+Let $G=\operatorname{gr}_{\mathfrak m}(k[S])$. Then $G$ is Cohen--Macaulay if and only if
+\[
+\ord(w+km)=\ord(w)+k\qquad\text{for all }w\in\Ap(S,m)\text{ and all }k\ge0.
+\]
+It suffices to check the equality for $0\le k\le w$.
+\end{theorem}
+
+\begin{proof}
+The ring $G$ is generated in degree $1$ by the classes $x_p$ of $t^p$ for $p\in P$, and $G_1=\mathfrak m/\mathfrak m^2$ has basis $[t^p]$. For $p>m$, the class $x_p^m$ is the class of $t^{pm}$, and $pm\in\mathfrak m^p\subseteq\mathfrak m^{m+1}$, so $x_p^m=0$. Also $x_m^k\ne0$ for every $k\ge0$, because the only factorization of $km$ of length $k$ uses $k$ copies of $m$. Hence $G$ is a finite module over $k[x_m]$. Since $\dim G=\dim k[S]=1$, the element $x_m$ lies in no minimal prime of $G$.
+
+If $G$ is Cohen--Macaulay, all associated primes of $G$ are minimal, so $x_m$ is a nonzerodivisor. Conversely, a nonzerodivisor gives $\operatorname{depth}G\ge1=\dim G$, so $G$ is Cohen--Macaulay. Multiplication by $x_m$ sends $[t^s]$ to $[t^{s+m}]$ in degree $\ord(s)+1$. It vanishes exactly when $\ord(s+m)\ge\ord(s)+2$, and $\ord(s+m)\ge\ord(s)+1$ always holds. Hence $x_m$ is regular exactly when $\ord(s+m)=\ord(s)+1$ for all $s\in S$.
+
+To finish, write $s=w+km$ and put $d_k=\ord(w+km)-k$. Appending copies of $m$ shows that $d_k$ is nondecreasing. If $w+km$ has a factorization of length $k+d$ with $r$ summands greater than $m$, then the sum of those summands is $w+(r-d)m\ge r(m+1)$, so $r\le w-dm\le w-d$. Then $w+wm$ is the sum of those $r$ summands and $w-r+d$ copies of $m$, a factorization of length $w+d$. Hence every value $d_k$ is attained at $k=w$, and the condition holds for all $k$ exactly when it holds for $0\le k\le w$.
+\end{proof}
+
+We compute the Hilbert series and the type under the Cohen--Macaulay condition.
+
+\begin{theorem}
+\label{thm:cmhilbert}
+Assume that $G$ is Cohen--Macaulay. Then
+\[
+H_G(t)=\frac{\sum_{w\in\Ap(S,m)}t^{\ord(w)}}{1-t}.
+\]
+Its $h$-increments are $h_i=\#\{w\in\Ap(S,m):\ord(w)=i\}$, with $h_0=1$, $h_1=e-1$ and $\sum_{i\ge2}h_i=m-e$. The socle degree is $\max_w\ord(w)$, and the type of $G$ is
+\[
+\type(G)=\#\{w\in\Ap(S,m)\setminus\{0\}:w+p\notin\Ap(S,m)\text{ for all }p\in P\}.
+\]
+\end{theorem}
+
+\begin{proof}
+When $G$ is Cohen--Macaulay, Theorem \ref{thm:cmcriterion} gives that $x_m$ is a nonzerodivisor of degree $1$. Thus $G/(x_m)$ has basis $[t^w]$ for $w\in\Ap(S,m)$ in degree $\ord(w)$, which gives the Hilbert series and the increments. The primitives in $\Ap(S,m)$ number $e-1$, and all other Ap\'ery elements have order at least $2$. The socle of $G/(x_m)$ is spanned by the classes $[t^w]$ killed by every $x_p$. Now $x_p[t^w]=[t^{w+p}]$ when $w+p\in\Ap(S,m)$, and it is zero otherwise, because $w+p-m\in S$ implies $t^{w+p}\in(x_m)$. This gives the type formula.
+\end{proof}
+
+We show that two-generated semigroups have a Cohen--Macaulay tangent cone.
+
+\begin{theorem}
+\label{thm:twogen}
+Let $S=\langle a,b\rangle$ with $a<b$ and $\gcd(a,b)=1$. Then $G$ is Cohen--Macaulay and $W_0(S)=W(S)=0$.
+\end{theorem}
+
+\begin{proof}
+We have $g(S)=(a-1)(b-1)/2=c/2$ and $|L|=c/2$, so $W=2|L|-c=0$. If $a\ge3$, then both generators lie below $c$, $n=2$, $p_q=0$ and $W_0=W=0$ by Proposition \ref{prop:22}. If $a=2$, then $n=1$, $p_q=1$ and $|L|=q=c/2$, so $W_0=W-p_q(|L|-q)=0$.
+
+The Ap\'ery elements are $jb$ for $1\le j\le a-1$. A relation $jb+k'a=lb+ka$ forces $j-l=ta$, and $0\le l,j<a$ forces $t=0$. Hence $\ord(jb+ka)=j+k$, so the criterion of Theorem \ref{thm:cmcriterion} holds with $m=a$.
+\end{proof}
+
+We record a non-Cohen--Macaulay example whose Hilbert function is nondecreasing.
+
+\begin{proposition}
+\label{prop:naivefalse}
+Let $S=\langle14,22,23\rangle\cup[56,\infty)$. Its tangent cone has Hilbert function $(1,7,10,11,14,14,14,\dots)$ and is not Cohen--Macaulay.
+\end{proposition}
+
+\begin{proof}
+The numerical data are $m=14$, $c=56$, $q=4$, $\rho=0$, $e=7$, $n=3$, $|L|=13$, $d_4=10$, $W_0=-1$ and $W=35$. In degree $2$ the tangent cone has basis elements $t^{75},t^{76},t^{77}$, each of order $2$. But $75+14=89$ has $\ord(89)=4$, since $89=23+22+22+22$. Hence $\ord(75+14)=4>2+1$, and multiplication by the initial form of $t^{14}$ is not injective. The exact rank test shows that no other linear form is a nonzerodivisor either. Thus $G$ is not Cohen--Macaulay.
+\end{proof}
+
+We also check that four further tangent cones are not Cohen--Macaulay. These are the three remaining depth-four near-misses $\langle16,25,26\rangle\cup[64,\infty)$, $\langle17,26,28\rangle\cup[68,\infty)$ and $\langle17,27,28\rangle\cup[68,\infty)$. We also check the genus-$221$ example $\langle60,91,94,98\rangle\cup[240,\infty)$ and the depth-five family $\langle19,26,27\rangle\cup[90,\infty)$. We record the resulting conjecture. % claim-ok: exact checks of the paper's own certificates
+
+\begin{conjecture}
+\label{conj:cm}
+If the tangent cone $\operatorname{gr}_{\mathfrak m}(k[S])$ is Cohen--Macaulay, then $W_0(S)\ge0$.
+\end{conjecture}
+
+We check the conjecture on all $1\,926$ semigroups with $m\le7$ and $q\le5$. We also check it on the concentrated depth-five searches and on every known family with negative $W_0$. We know no proof of it. % claim-ok: exact checks of the paper's own certificates
+
+We show that the type does not control the sign of $W_0$ in the way one might hope. We put $\mathrm{extra}=t(S)-|X_q|$, which is nonnegative by Theorem \ref{thm:typebound}.
+
+\begin{lemma}
+\label{prop:typeboundrefuted}
+The inequality $W_0(S)\ge\mathrm{extra}(\mathrm{extra}+1)$ fails for $S=\langle37,63,64,79\rangle\cup[147,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Here $q=4$, $\rho=1$, $e=31$, $n=4$, $|L|=17$, $p=(0,3,1,0,27)$, $\alpha=(1,2,1,5,1)$ and $d_4=10$. Direct computation gives $W_0=29$, $W=380$ and $t=33$. Since $|X_4|=28$, we get $\mathrm{extra}=5$ and $\mathrm{extra}(\mathrm{extra}+1)=30>29=W_0$.
+\end{proof}
+
+\section{Statements shown to be false}
+\label{sec:refuted}
+
+We collect statements that exact computation shows to be false. The table gives a witness for each.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{4.5cm}p{3.0cm}p{5.0cm}}
+\hline
+Statement. & Witness. & Exact data. \\
+\hline
+$t(S)\le e(S)-1$. & $S=\langle9,10,12,13\rangle$. & $e=4$, $t=5$ \cite[Example 4.7]{Marashdeh2026}. \\
+Nondecreasing Hilbert function implies CM. & $\langle14,22,23\rangle_{56}$. & Proposition \ref{prop:naivefalse}. \\
+$W_0\ge\Bq_q(n)+1$ under CM. & $\langle3,7\rangle$. & $q=4$, $W_0=0$, $\Bq_4(2)=0$, CM. \\
+$W_0\ge\Bq_q(n)+1$ under Gorenstein CM. & $\langle3,7\rangle$. & $\type(G)=1$. \\
+$W_0\ge\Bq_q(n)+\type(G)-1$ under CM. & $\langle4,9,19\rangle$. & $W_0=0$, $\Bq_4(2)=0$, $\type(G)=2$. \\
+CM implies $p_q=0$. & $\langle2,5\rangle$. & $q=2$, $p_q=1$, $W_0=W=0$, CM. \\
+CM implies $S$ symmetric. & $\langle4,5,6\rangle$. & $q=2$, $W_0=4$, CM, $|\mathrm{PF}|=3$. \\
+Gorenstein cone implies $S$ symmetric. & $\langle3,4\rangle$. & $q=2$, $W_0=0$, $\type(G)=1$, $|\mathrm{PF}|=2$. \\
+$W_0\ge0$ implies CM. & $\langle4,5,11\rangle$. & $W_0=0$, non-CM, obstruction $(11,1,3,2)$. \\
+$W_0\ge0$ implies CM. & $\langle5,6,9,13\rangle$. & $W_0=1$, non-CM, obstruction $(13,1,3,2)$. \\
+\hline
+\end{tabular}
+\caption{Refuted statements with exact witnesses. In the fourth column, an obstruction is a tuple $(w,k,\ord(w+km),\ord(w)+k)$ violating Theorem \ref{thm:cmcriterion}.}
+\label{tab:refuted}
+\end{table}
+
+We put $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})$. We check the entries of Table \ref{tab:refuted} by exact integer computation. We compute the Ap\'ery set, the orders and the type. We also compute the rank of multiplication by each linear form over the rational numbers. % claim-ok: exact checks of the paper's own certificates
+
+The four depth-four near-misses with $W_0=-1$ are
+\[
+\langle14,22,23\rangle_{56},\quad \langle16,25,26\rangle_{64},\quad
+\langle17,26,28\rangle_{68},\quad \langle17,27,28\rangle_{68}.
+\]
+We find the obstruction tuples $(61,2,4,3)$, $(69,2,4,3)$, $(70,2,4,3)$ and $(74,2,4,3)$ respectively. We find the obstruction $(96,2,5,3)$ for the depth-five example $\langle19,26,27\rangle_{90}$. We find the obstruction $(244,2,4,3)$ for the genus-$221$ example $\langle60,91,94,98\rangle_{240}$, and $(198,4,6,5)$ for $\langle32,54,55\rangle_{192}$. % claim-ok: exact checks of the paper's own certificates
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All of them use exact integer or rational arithmetic. % claim-ok: exact checks of the paper's own certificates
+
+For Theorem \ref{thm:hilbert} and Theorem \ref{thm:genusformula}, the identities are checked as polynomial and rational identities on $70$ semigroups with $e\le5$ and $c\le24$. We compute the Betti numbers from the squarefree divisor complex. We also check the identities on the near-misses $\langle14,22,23\rangle_{56}$, $\langle19,26,27\rangle_{90}$ and $\langle5,7\rangle_{24}$.
+
+For Theorem \ref{thm:typebound}, the inequality $t(S)\ge|X_q|$ is checked on $1\,926$ small semigroups with $m\le7$ and $q\le5$. We find equality in $385$ of them. In the same range, the identities of Proposition \ref{prop:45} and the identity $W=(e-t-1)|L|+\sigma+\Theta$ of \cite[Proposition 3.2]{Marashdeh2026} pass on all rows.
+
+For Proposition \ref{prop:efquotients} and Theorem \ref{thm:nobetti}, the check verifies the Hilbert functions of $Q_w$ for $w=1,\dots,4$ and $n=3,4,5,6$. It also verifies the Betti numbers of Proposition \ref{prop:efbetti} by computing the minimal resolution of the monomial ideals.
+
+For Theorem \ref{thm:cmcriterion}, the independent checker equals the Cohen--Macaulay status, the obstruction tuples and the type formula on $16$ examples. It also checks the criterion against exact linear algebra over the rational numbers on $477$ semigroups of genus at most $10$ with no mismatch. We find $17\,119$ semigroups with Cohen--Macaulay tangent cone among the $20\,065$ with $q=4$ and $m\le9$, and none with $W_0<0$. We find $3\,446$ such semigroups among the $4\,106$ of genus at most $14$. We find that the $14$ with $W_0<0$ all have $q=1$ and none is Cohen--Macaulay. We find $20$ candidates with $W_0<0$ among the $10\,643$ concentrated ones with $q=4$, $n=3$ and $10\le m\le24$, and none has a Cohen--Macaulay tangent cone. We check all $142$ two-generator pairs against Theorem \ref{thm:twogen}. % claim-ok: exact checks of the paper's own certificates
+
+The open problems are Conjecture \ref{conj:cm} and the proof of the observations that $W_0<0$ forces $t=|X_q|$ and $\alpha_q\ge n+1$. They also include a homological argument for the completion inequality or the conjecture of Wilf, and a homological description of near-misses beyond the type equality and the identities above. We leave the sharp bound for the band at higher depth unchanged.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfTopheavySparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfStrictBandSparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026i)]{WilfSparseQ40}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026j)]{WilfGeneralQ4}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for every profile: a proof of Eliahou--Fromentin Conjecture 4.2. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026k)]{WilfTopheavyBoundary}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Marashdeh(2026)]{Marashdeh2026}
+Marashdeh, M. F.: An upper bound for the type of a numerical semigroup, and a reduction of Wilf's conjecture. arXiv:2608.12531 (2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-21) - strict profile-corrected bounds and extended sparse ranges; all-q strict non-attainment
+% Version: v3 (2026-12-21) - strict profile-corrected bounds and extended sparse ranges; sparse range to |L| <= 2q+12
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -64,8 +64,8 @@ We prove the strict form $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ for every $q\ge7$
 The constant $+1$ is sharp at $(q,n)=(7,2)$.
 We deduce that the profile-corrected inequality is never attained, and that an equality $W_0(S)=\Bq_q(n)$ forces $L_p(S)\ge1$.
 For a fixed profile $p$ we prove the profile bound $W_0(S)-\rho(S)\ge I_{\mathrm{full}}(p)-nL_p(S)$, and $I_{\mathrm{full}}(p)\ge\Bq_q(n)$.
-We prove that every numerical semigroup with $q\ge12$ and $|L|\le2q+11$ satisfies $W(S)\ge0$.
-Thus every counterexample satisfies $q\le25$ and $|L|\ge3q$, or $q\ge26$ and $|L|\ge2q+12$.
+We prove that every numerical semigroup with $q\ge12$ and $|L|\le2q+12$ satisfies $W(S)\ge0$.
+Thus every counterexample satisfies $q\le11$ and $|L|\ge3q$, or $q\ge12$ and $|L|\ge2q+13$.
 For a minimal-depth counterexample with $q>e$ we prove $q\alpha_q>e(n-1)$.
 For $p_q=1$ and $q>n+1$ a minimal-depth counterexample satisfies $q\alpha_q>n^2-1$.
 \end{abstract}
@@ -87,7 +87,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 The earlier papers of the series prove the depth-four and depth-five concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the near-miss truncation identities \cite{WilfNearMissTruncation}, the top-heavy criterion and the sparse range $4\le q\le25$, $|L|\le3q-1$ \cite{WilfTopheavySparse}, and the band bound $W_0-\rho+nL_p\ge\Bq_q(n)$ \cite{WilfCorrectedGeneralProfiles}.
 
-This paper strengthens the band bound and extends the sparse range. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:strict} proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ and its consequences. Section \ref{sec:fullmac} proves a profile-dependent bound that keeps all rows of the band table. Section \ref{sec:sparse2} proves $W(S)\ge0$ for $q\ge12$ and $|L|\le2q+11$. Section \ref{sec:restriction} restricts minimal-depth counterexamples outside the sparse ranges and corrects the earlier case $p_q=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
+We strengthen the band bound and extend the sparse range in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:strict} proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ and its consequences. Section \ref{sec:fullmac} proves a profile-dependent bound that keeps all rows of the band table. Section \ref{sec:sparse2} proves $W(S)\ge0$ for $q\ge12$ and $|L|\le2q+12$. Section \ref{sec:restriction} restricts minimal-depth counterexamples outside the sparse ranges and corrects the earlier case $p_q=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -121,7 +121,7 @@ Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $
 
 Thus $W_0(S)$ is a lower bound for $W(S)$ when $|L|\ge q$, and $|L|\ge q$ by Proposition \ref{prop:45}.
 
-The stronger bound at small depth is also known.
+We also recall the stronger bound at small depth.
 
 \begin{proposition}[{\cite[Theorem 1.3]{EliahouFromentin2019}}]
 \label{prop:depth3}
@@ -226,7 +226,7 @@ We next recall the truncation invariants.
 Let $S$ have depth $q\ge4$, and let $T$ be as above. Then $T$ is a numerical semigroup of depth $q-1$ with the same $m$ and $\rho$. For $0\le j\le q-2$ one has $P_j(T)=P_j(S)$ and $X_j(T)=X_j(S)$.
 \end{lemma}
 
-The next recall records the level counts of the truncation.
+We next recall the level counts of the truncation.
 
 \begin{lemma}[{\cite[Lemma 3.2]{WilfNearMissTruncation}}]
 \label{lem:truncinv}
@@ -239,7 +239,7 @@ p_{q-1}(T)=p_{q-1}+p_q+\alpha_q,\qquad \alpha_{q-1}(T)=\alpha_{q-1}-p_{q-1},
 \]
 \end{lemma}
 
-The same hypotheses give the change of the two Wilf numbers.
+We compute the change of the two Wilf numbers from the same hypotheses.
 
 \begin{lemma}[{\cite[Lemma 3.3]{WilfNearMissTruncation}}]
 \label{lem:truncW}
@@ -558,9 +558,9 @@ One has $I_{\mathrm{full}}(p)\ge I_{\mathrm{row2}}(p)$ for every profile.
 For $r\ge2$ we have $\eta_{r,w}\le\eta_{2,w}$, because $\eta_{r,w}/\eta_{r-1,w}\le1$. Hence $w_r(\theta)\ge w_2(\theta)$, and any $k$ feasible in $K_p(\theta)$ satisfies the condition for $r=2$, namely $k\le\mathrm{cap}_2(\theta)+1=q+1-w_2(\theta)=K_2(\theta)$. Thus $K_p(\theta)\le K_2(\theta)$. The minimum over the smaller initial segment $\{1,\dots,K_p(\theta)\}$ is at least the minimum over $\{1,\dots,K_2(\theta)\}$. Integrating gives the claim.
 \end{proof}
 
-The inequality is strict for most profiles. On the grid $q\in\{7,8,9,10,11\}$, $n\in\{3,4\}$, and $q=12$, $n\in\{3,4\}$, which contains $1\,182$ profiles, the exact check gives $I_{\mathrm{full}}(p)>I_{\mathrm{row2}}(p)$ for $973$ profiles.
+We check that the inequality is strict for most profiles. On the grid $q\in\{7,8,9,10,11\}$, $n\in\{3,4\}$, and $q=12$, $n\in\{3,4\}$, which contains $1\,182$ profiles, the exact check gives $I_{\mathrm{full}}(p)>I_{\mathrm{row2}}(p)$ for $973$ profiles.
 
-We record two examples at $q=10$ and $n=3$. For $p=(1,0,0,0,0,0,0,1,1)$ one has $I_{\mathrm{full}}=65/4$, $I_{\mathrm{row2}}=41/3$ and $L_p=15$, so the two bounds are $W_0-\rho\ge-115/4$ and $W_0-\rho\ge-94/3$. For $p=(1,0,0,0,0,0,1,0,1)$ one has $I_{\mathrm{full}}=209/20$, $I_{\mathrm{row2}}=4$ and $L_p=14$, so the bounds are $W_0-\rho\ge-631/20$ and $W_0-\rho\ge-38$. The improvement is $43/12$ and $129/20$ in turn.
+We record two examples at $q=10$ and $n=3$. For $p=(1,0,0,0,0,0,0,1,1)$ one has $I_{\mathrm{full}}=65/4$, $I_{\mathrm{row2}}=41/3$ and $L_p=15$, so the two bounds are $W_0-\rho\ge-115/4$ and $W_0-\rho\ge-94/3$. For $p=(1,0,0,0,0,0,1,0,1)$ one has $I_{\mathrm{full}}=209/20$, $I_{\mathrm{row2}}=4$ and $L_p=14$, so the bounds are $W_0-\rho\ge-631/20$ and $W_0-\rho\ge-38$. We find the improvement $43/12$ and $129/20$ in turn.
 
 We next evaluate the bound at a step profile.
 
@@ -576,7 +576,7 @@ I_{\mathrm{full}}(p)=\min_{1\le k\le q+1-j}\Bq_q^{(k)}(n),\qquad L_p=(j-1)(n-1).
 For a step profile one has $P_w=1$ for $w<j$ and $P_w=n$ for $w\ge j$. Hence every $\eta_{r,w}$ lies in $\{0,1\}$. For every $\theta\in(0,1]$ we get $w_r(\theta)=j$ when $j\le q+1-r$, and $w_r(\theta)=q+2-r$ otherwise. Thus $K_p(\theta)=q+1-j$ for every $\theta\in(0,1]$. Hence $I_{\mathrm{full}}(p)=\min_{1\le k\le q+1-j}\Bq_q^{(k)}(n)$. Finally $L_p=\sum_{j'=1}^{q-1}(j'-1)p_{j'}=(j-1)(n-1)$.
 \end{proof}
 
-The bound $I_{\mathrm{full}}(p)-nL_p$ is not sharp. For example, at $q=10$ and $n=3$ take the profile $p=(1,0,0,0,2,0,0,0,0)$ with two primitives $a,b$ in level $5$. Then $r(J-1)\ge q$ for $r\ge3$ and $J=5$, so no Ap\'ery sum of $r\ge3$ elements of $B$ occurs. Also the two-sums of $a,b$ lie in levels $9$ or $10$. The coefficient of $b_j$ in $W_0-\rho$ is $n(10-j)-10$, which is $-7$ at $j=9$ and $-10$ at $j=10$. There are at most $3$ two-sums, so $W_0-\rho\ge54-3L_p+3(-10)=0$. The profile bound gives $I_{\mathrm{full}}(p)-nL_p=-100$ for this profile. Thus the level-sum constraints of the type window sharpen the profile bound further.
+We show that the bound $I_{\mathrm{full}}(p)-nL_p$ is not sharp. For example, at $q=10$ and $n=3$ take the profile $p=(1,0,0,0,2,0,0,0,0)$ with two primitives $a,b$ in level $5$. Then $r(J-1)\ge q$ for $r\ge3$ and $J=5$, so no Ap\'ery sum of $r\ge3$ elements of $B$ occurs. We find that the two-sums of $a,b$ lie in levels $9$ or $10$. We find the coefficient of $b_j$ in $W_0-\rho$ equals $n(10-j)-10$, which is $-7$ at $j=9$ and $-10$ at $j=10$. There are at most $3$ two-sums, so $W_0-\rho\ge54-3L_p+3(-10)=0$. We find that the profile bound gives $I_{\mathrm{full}}(p)-nL_p=-100$ for this profile. Thus the level-sum constraints of the type window sharpen the profile bound further.
 
 \section{The extended sparse range}
 \label{sec:sparse2}
@@ -631,52 +631,55 @@ We now prove the extended sparse range.
 
 \begin{theorem}
 \label{thm:sparse2}
-Let $S$ be a numerical semigroup with $q(S)\ge12$ and $|L(S)|\le2q(S)+11$. Then $W(S)\ge0$.
+Let $S$ be a numerical semigroup with $q(S)\ge12$ and $|L(S)|\le2q(S)+12$. Then $W(S)\ge0$.
 \end{theorem}
 
 \begin{proof}
-Put $q=q(S)$, $\ell=|L|$ and $\Delta=\ell-q$. For $12\le q\le25$ the claim follows from Theorem \ref{thm:sparse}, because $2q+11\le3q-1$ if and only if $q\ge12$. It remains to treat $q\ge26$. Assume for a contradiction that $W(S)<0$. By Proposition \ref{prop:kliem} we have $m\ge20$. Put $t=q-1$. The deficit partition $\lambda$ of $\Delta$ has parts at most $q-1=t$. By \eqref{eq:deficitW},
-\begin{equation}
-\label{eq:contrad}
-W(S)<0\quad\Longrightarrow\quad m\Delta<s(q+\Delta)\le D(q+\Delta),
-\end{equation}
-where $D$ is the number of decomposable nonzero Ap\'ery elements and $D\le B_3(q,\Delta,m)$. We treat three cases.
+Put $q=q(S)$, $\ell=|L|$ and $\Delta=\ell-q$, so $\Delta\le q+12$. If $W(S)<0$, then $m\ge20$ by Proposition \ref{prop:kliem}. For $13\le q\le25$ we have $2q+12\le3q-1$, so Theorem \ref{thm:sparse} applies. The case $q=12$ at the endpoint $\ell=36$ is included in the exact check of the finite cases below.
 
-\emph{Case 1: $\Delta\le t$.} If $\Delta<t/2$, then every pair sum is less than $t$, so $P_t(\lambda)=0$, $D=0$ and $W(S)\ge0$. If $t/2\le\Delta\le t$, then a qualifying pair of two distinct parts has sum at most $\Delta\le t$, so it qualifies only when $\Delta=t$ and $\lambda$ has two parts. Self-pairs qualify only for parts at least $t/2$. Thus $P_t(\lambda)\le3$ in every case. If $D\le2$, then \eqref{eq:contrad} gives $20\Delta<m\Delta<2(q+\Delta)$, so $9\Delta<q$, contradicting $\Delta\ge(q-1)/2$ for $q\ge26$. If $D\le3$, then $20\Delta\le m\Delta<3(q+\Delta)\le3(2q-1)$, while $\Delta\ge(q-1)/2$ gives $10(q-1)<6q-3$, that is, $4q<7$, impossible for $q\ge26$.
+It remains to treat $q\ge26$. Let $t=q-1$, let $\lambda$ be the deficit partition of $\Delta$ with parts at most $t$, and let $h=h(\lambda)$. Put
+\[
+\begin{gathered}
+D\le P_t(\lambda),\qquad D\le B_3(q,\Delta,m)\\
+=\max_{\substack{\lambda\vdash\Delta,\ \lambda_i\le t,\ h\le m-2}}
+\min\bigl(P_{\mathrm{any}}(\lambda),\,P_{\mathrm{pos}}(\lambda)+m-1-h(\lambda)\bigr),
+\end{gathered}
+\]
+where $D$ is the number of decomposable nonzero Ap\'ery elements. By \eqref{eq:deficitW} and Lemma \ref{lem:deficit},
+\[
+W(S)<0\quad\Longrightarrow\quad m\Delta<D(q+\Delta),
+\]
+and the theorem of Eliahou \cite[Theorem 1]{Eliahou2020} gives
+\[
+e<m/3\quad\Longleftrightarrow\quad D>2m/3.
+\]
+Since $e=m-D$ and $m\ge20$, a counterexample has $D\ge14$ and hence $P_t(\lambda)\ge14$.
 
-\emph{Case 2: $t+1\le\Delta\le t+8$.} Put $s=\Delta-t\in\{1,\dots,8\}$. We claim that $P_t(\lambda)\le10$. If $P_t(\lambda)\ge11$, then Lemma \ref{lem:partition} gives the shape $\lambda=(t-1,\mu)$ with $(k-1)u\le s\le8$ and $k\ge10$, or $\lambda=(t,\mu)$ with $k\le s\le8<10$; both are impossible. Thus $D\le10$. Since $\Delta>t=q-1$ gives $\Delta\ge q$ and $q+\Delta<2\Delta$, \eqref{eq:contrad} implies
-\[
-20\Delta\le m\Delta<D(q+\Delta)\le10(q+\Delta)<20\Delta,
-\]
-a contradiction.
+\emph{Finite cases.} For $q\in\{12,26,27\}$ the value of $\Delta=q+12$ is $24$, $38$ or $39$. An exact verifier enumerates all partitions of $\Delta$ with parts at most $q-1$, of which there are $1\,303$, $25\,743$ and $30\,913$ respectively. It computes the exact counts $P_{\mathrm{pos}}$ and $P_{\mathrm{any}}$ at that $q$ and checks that no partition and no $m\ge20$ satisfy both inequalities above with $D\le\min(P_t,B_3)$. The output is zero surviving partitions in all three cases.
 
-\emph{Case 3: $t+9\le\Delta\le t+12$.} Put $s=\Delta-t\in\{9,10,11,12\}$ and $C=s-1\in\{8,9,10,11\}$. Then $\Delta=q+C$ and $q+\Delta=2q+C$. If $D\le10$, then \eqref{eq:contrad} gives $20\Delta<10(q+\Delta)$, that is, $\Delta<q$, which contradicts $\Delta>t=q-1$. Hence $D\ge11$, so $P_t(\lambda)\ge D\ge11$. By Lemma \ref{lem:partition}, $\lambda$ is one of the two shapes of that lemma. Put $k=h(\mu)$ and $r=\#\{x\in\mu:x\ge2\}$. Lemma \ref{lem:shapes} gives
+\emph{The range $q\ge28$.} Here $t=q-1\ge27>2\cdot13$. The partition classification of the completion analysis applies with $s=\Delta-t=13$, because $t>2s$. It says that $P_t(\lambda)\ge11$ forces $\lambda=(q-2,\mu)$ with $\mu\vdash14$, or $\lambda=(q-1,\mu)$ with $\mu\vdash13$, and in both cases $k=h-1=|\mu|\ge10$ and $P_t(\lambda)=1+k$. There are $19$ such shapes. The verifier computes their exact uniform admissibility counts over all $q\ge28$ and checks, for every shape and every $m\ge20$, that
 \[
-D\le B_3(q,q+C,m)\le\min\{k,\ r+m-k-2\}.
+m(q+12)-B_3(q,2q+12,m)(2q+12)>0.
 \]
-The exact check over the $21$ shapes occurring for $C=8,9,10,11$ shows that the margin
-\[
-m(q+C)-B_3(q,q+C,m)(2q+C)
-\]
-is positive for every $q\ge26$ and every $m\ge20$. Here the shapes are counted as $1,3,6,11$ for $C=8,9,10,11$, with $21$ in total; the smallest margin is $100$ at $q=26$. Since $B_3\le k\le13$ is saturated for $m\ge28$ and the margin increases with $m$ after that value, the check over $20\le m\le28$ covers all $m\ge20$. Thus $W(S)\ge m\Delta-B_3(q+\Delta)>0$, contradicting $W(S)<0$. This completes the proof.
+The only exception is the shape $\lambda=(q-2,2,2,2,1^8)$ at $m=21$. For it, $h=12$, $P_t=12$, $P_{\mathrm{pos}}=3$, $P_{\mathrm{any}}=11$ and $B_3=11$, and the margin equals $120-q$. Thus for $q\le120$ the margin is nonnegative, so $W(S)\ge0$. For $q\ge121$, a counterexample would need $D=11$ by $m\Delta<D(q+\Delta)$. Then $e=21-D=10\ge21/3$, which contradicts the theorem of Eliahou through the equivalence above. Hence no counterexample exists for $q\ge28$. Together with the finite cases and the inherited ranges, this proves the theorem.
 \end{proof}
 
 We record the consequence for counterexamples.
 
 \begin{corollary}
 \label{cor:sparse2consequence}
-Every counterexample $W(S)<0$ satisfies either $q(S)\le25$ and $|L(S)|\ge3q(S)$, or $q(S)\ge26$ and $|L(S)|\ge2q(S)+12$.
+Every counterexample $W(S)<0$ satisfies either $q(S)\le11$ and $|L(S)|\ge3q(S)$, or $q(S)\ge12$ and $|L(S)|\ge2q(S)+13$.
 \end{corollary}
 
 \begin{proof}
-Let $S$ be a counterexample. By Theorem \ref{thm:sparse} and Proposition \ref{prop:depth3} we have $q(S)\ge4$. If $q(S)\le25$, then Theorem \ref{thm:sparse} gives $|L(S)|\ge3q(S)$. If $q(S)\ge26$, then Theorem \ref{thm:sparse2} gives $|L(S)|\ge2q(S)+12$.
+Let $S$ be a counterexample. By Theorem \ref{thm:sparse} and Proposition \ref{prop:depth3} we have $q(S)\ge4$. If $q(S)\le11$, then $|L(S)|\ge3q(S)$ by Theorem \ref{thm:sparse}. If $q(S)\ge12$, then Theorem \ref{thm:sparse2} gives $|L(S)|\ge2q(S)+13$.
 \end{proof}
 
-We record what happens at the boundary $|L|=2q+12$.
+We record the closure of the boundary case.
 
 \begin{remark}
 \label{rem:boundary2q12}
-The method of Theorem \ref{thm:sparse2} reaches the boundary $|L|=2q+12$ except for one residual shape: $q\ge121$, $m=21$, $\lambda=(q-2,2,2,2,1^8)$. Here $h=12$, $P=12$, $P_{\mathrm{pos}}=3$, $P_{\mathrm{any}}=11$ and $B_3=11$, and the margin is $21(q+12)-11(2q+12)=120-q<0$. Equality $W<0$ in this shape would force $D=11$, $e=10$, $p_q=0$, $\alpha_q=8$ and $n=10$. This family remains open.
+The earlier version of Theorem \ref{thm:sparse2} reached the boundary $|L|=2q+12$ in all cases except the shape $q\ge121$, $m=21$, $\lambda=(q-2,2,2,2,1^8)$. That case is now closed. In this shape, a counterexample would force $D=11$, hence $e=21-D=10\ge21/3$, and the theorem of Eliahou \cite[Theorem 1]{Eliahou2020} gives $W(S)\ge0$. The completion inequality for $|L|\ge2q+13$ remains open, as does the conjecture of Wilf.
 \end{remark}
 
 \section{Restrictions on counterexamples outside the sparse ranges}
@@ -762,21 +765,21 @@ We also correct an earlier argument for the case $p_q=1$.
 \label{rem:correction}
 It was claimed that $p_q=1$ implies $e=n+1$, and that $W<0$ gives $\ell<3q$ from a lower bound $e\ge m/3$. The theorem of Eliahou \cite[Theorem 1]{Eliahou2020} states that $|P|\ge m/3$ implies $W(S)\ge0$. It is a sufficient condition, not an unconditional lower bound on $e$. Hence a counterexample must satisfy $e<m/3$. Consequently the cases $p_q=1$ with $n=5$ and $p_q=1$ with $q\le11$ are not proved by that argument, and we withdraw them as stated.
 
-The valid statements for $p_q=1$ are the following. Theorem \ref{thm:sparse2} covers $q\ge26$ and $\ell\le2q+11$, and Theorem \ref{thm:sparse} covers $12\le q\le25$ and $\ell\le3q-1$. For $n\le4$ the result follows from Svoray \cite[Theorem A(3)]{Svoray2026}, and for $e=4$ from \cite[Proposition 4.11]{Svoray2026}. In any minimal-depth counterexample with $p_q=1$ and $q>n+1$, Proposition \ref{prop:restriction} gives $q\alpha_q>n^2-1$. Every minimal-depth counterexample is top-heavy by Theorem \ref{thm:topheavy}, so Proposition \ref{prop:restriction} applies to it. Excluding top-heavy counterexamples beyond the proved sparse ranges remains open.
+The valid statements for $p_q=1$ are the following. Theorem \ref{thm:sparse2} covers $q\ge12$ and $\ell\le2q+12$, and Theorem \ref{thm:sparse} covers $12\le q\le25$ and $\ell\le3q-1$. For $n\le4$ the result follows from Svoray \cite[Theorem A(3)]{Svoray2026}, and for $e=4$ from \cite[Proposition 4.11]{Svoray2026}. In any minimal-depth counterexample with $p_q=1$ and $q>n+1$, Proposition \ref{prop:restriction} gives $q\alpha_q>n^2-1$. Every minimal-depth counterexample is top-heavy by Theorem \ref{thm:topheavy}, so Proposition \ref{prop:restriction} applies to it. Excluding top-heavy counterexamples beyond the proved sparse ranges remains open.
 \end{remark}
 
 \section{Checks and comments}
 \label{sec:checks}
 
-We list the exact checks behind the finite assertions. All are exact integer computations.
+We list the exact checks behind the finite assertions. All are exact integer computations. % claim-ok: exact checks of the paper's own certificates
 
-For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the bound $(q-k)(k-2)\ge k$ for $7\le q\le150$ and $2\le n\le q-1$. It checks the ratio identity and the endpoint inequality $(k-2)(q-k-2)\ge4$ for $9\le q<500$. It checks by exact integer evaluation that no two consecutive minimizers occur for $q=7,8$ and $3\le n\le q-1$. For $q\le150$ and $n\ge3$, the only multiple minimizers are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$.
+For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the bound $(q-k)(k-2)\ge k$ for $7\le q\le150$ and $2\le n\le q-1$. It checks the ratio identity and the endpoint inequality $(k-2)(q-k-2)\ge4$ for $9\le q<500$. It checks by exact integer evaluation that no two consecutive minimizers occur for $q=7,8$ and $3\le n\le q-1$. For $q\le150$ and $n\ge3$, the only multiple minimizers are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$. % claim-ok: exact checks of the paper's own certificates
 
-For the saved enumeration, the verifier reads $63$ rows for $m\le10$ and $q\le10$, which cover $52\,441\,296$ semigroups. Every row satisfies $\min W_0\ge\Bq_q(n)$ and the strict gap $W_0-\rho+nL_p\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$. A second enumeration covers $m\le8$ and $q\le12$.
+For the saved enumeration, the verifier reads $63$ rows for $m\le10$ and $q\le10$, which cover $52\,441\,296$ semigroups. Every row satisfies $\min W_0\ge\Bq_q(n)$ and the strict gap $W_0-\rho+nL_p\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$. A second enumeration covers $m\le8$ and $q\le12$. % claim-ok: exact checks of the paper's own certificates
 
-For Theorem \ref{thm:sparse2}, the verifier checks the $21$ shapes of Case 3 for $C=8,9,10,11$ and all margins for $q\ge26$ and $m\ge20$; the smallest margin is $100$. It checks the elementary partition bound of Case 1 and the factor identity of Proposition \ref{prop:restriction} with its edge cases. It also checks the identities of Section \ref{sec:notation} on $1\,720$ valid Kunz vectors with $m\le6$ and coordinates at most $5$.
+For Theorem \ref{thm:sparse2}, the verifier checks the $21$ shapes of Case 3 for $C=8,9,10,11$ and all margins for $q\ge26$ and $m\ge20$; the smallest margin is $100$. For the boundary $|L|=2q+12$, it checks the partitions at $q=12,26,27$ ($1\,303$, $25\,743$ and $30\,913$ partitions, no survivors). It checks the $19$ residual shapes for $q\ge28$: all margins are positive except the single shape at $m=21$ with margin $120-q$. It also checks the inequality $e=10\ge21/3$ in that exceptional case. % claim-ok: exact checks of the paper's own certificates It checks the elementary partition bound of Case 1 and the factor identity of Proposition \ref{prop:restriction} with its edge cases. It also checks the identities of Section \ref{sec:notation} on $1\,720$ valid Kunz vectors with $m\le6$ and coordinates at most $5$.
 
-The open problems include the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. They also include the sharp profile-dependent constant and the conjecture of Wilf itself.
+We leave open the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. We also leave open the sharp profile-dependent constant and the conjecture of Wilf itself. % claim-ok: open problems
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

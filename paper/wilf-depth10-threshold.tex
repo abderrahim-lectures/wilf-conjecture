@@ -1,4 +1,4 @@
-% Version: v4 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; extends the independent certificate audit to n = 9
+% Version: v5 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; all profiles at depths eleven and twelve
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{4}
+\newcommand{\paperversion}{5}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -63,7 +63,7 @@ The proof combines exact dual certificates for the base profiles with $p_9=0$, a
 We prove the top-layer theorem for $q\in\{10,11,12\}$: if $p_{q-1}>0$, then $W_0(S)\ge\Bq_q(n)$ for every $n$.
 The proof removes the top layer and bounds the change of $W_0$ through a deletion identity.
 Exact dual certificates at depths $11$ and $12$ give $W_0(S)\ge\Bq_q(n)$ for every non-concentrated profile with $p_{q-1}=0$ and $3\le n\le6$.
-Together with the concentrated bound and the large-$n$ bound, this proves $W_0(S)\ge\Bq_q(n)$ for every profile at these depths with $n\le6$.
+We prove $W_0(S)\ge\Bq_q(n)$ for every profile at depths $11$ and $12$ and every $n\ge1$, with exact dual certificates for every residual profile.
 We also determine the global strong-failure threshold: the minimum of $\rho$ over semigroups with $W_0(S)\ge\Phi_q(n)>W_0(S)-\rho(S)$ is $1$.
 The minimum is reached by a concentrated semigroup of depth $25$ with $n=8$.
 \end{abstract}
@@ -85,7 +85,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 The earlier papers of the series prove the depth-four and depth-five concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the band bound $W_0-\rho+nL_p\ge\Bq_q(n)$ with its strict form and the extended sparse range \cite{WilfCorrectedGeneralProfiles,WilfStrictBandSparse}.
 
-This paper settles depth ten and the strong-failure threshold. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:q1112} proves the base bound at depths eleven and twelve for $n\le6$ and records the residual range. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
+We settle depth ten and the strong-failure threshold in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:q1112} proves the base bound at depths eleven and twelve for $n\le6$ and then the bound for every profile and every $n$. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -169,7 +169,7 @@ Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ and let $n=|P\cap
 \section{Top-layer profiles at depths 10, 11 and 12}
 \label{sec:toplayer}
 
-This section proves the top-layer theorem that the abstract states for $q\in\{10,11,12\}$: if the top layer is not empty, then $W_0(S)\ge\Bq_q(n)$ for every $n$. The theorem is needed for the corrected general-profile bound at depth ten and for the base bound at depths eleven and twelve. Let $S$ have depth $q\ge4$, profile $(p_1,\dots,p_{q-1})$, and put $n=\sum_{j=1}^{q-1}p_j$, $s=p_{q-1}$ and $k=n-s$. Assume that $s>0$, and define
+This section proves the top-layer theorem that the abstract states for $q\in\{10,11,12\}$: if the top layer is not empty, then $W_0(S)\ge\Bq_q(n)$ for every $n$. We need the theorem for the corrected general-profile bound at depth ten and for the base bound at depths eleven and twelve. Let $S$ have depth $q\ge4$, profile $(p_1,\dots,p_{q-1})$, and put $n=\sum_{j=1}^{q-1}p_j$, $s=p_{q-1}$ and $k=n-s$. Assume that $s>0$, and define
 \[
 U=\langle P_1\cup\cdots\cup P_{q-2}\rangle\cup[c,\infty).
 \]
@@ -391,11 +391,101 @@ Suppose next that $3\le n\le6$. If $p_{q-1}>0$, then Theorem \ref{thm:toplayer} 
 If $p_{q-1}>0$, Theorem \ref{thm:toplayer} gives the bound for every $n$. Finally, suppose that $n\ge q+1$. If $p_{q-1}>0$, the same theorem gives the bound. If $p_{q-1}=0$, Corollary \ref{cor:largen} gives $W_0(S)\ge\Phi_q(n)$, and Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$ because $n\ge q$. Hence $W_0(S)\ge\Bq_q(n)$. These cases cover the statement.
 \end{proof}
 
-We record the ranges that remain open at these depths.
+We now extend the certificates to the residual profiles.
+
+\begin{lemma}
+\label{lem:window}
+Let $q\in\{11,12\}$, let $p=(p_1,\dots,p_{q-2})$ with $p_1\ge1$, $\sum_{j=1}^{q-2}p_j=n$ and $p_{q-1}=0$, and put $b_1=p_1-1$ and $b_u=p_u$ for $2\le u\le q-2$. Let $\tau$ be a multiset of $r\ge2$ levels from $b$, with multiplicities $n_u$, $S_\tau=\sum_u u\,n_u$ and $c_1=n_1+1-r$. Let $x_{\tau,j}$ count the elements of $X_j$ that are sums of exactly $r$ elements of $B_0=(P\cap L)\setminus\{m\}$ with level multiset $\tau$. If $x_{\tau,j}>0$, then
+\[
+\max\bigl(r,\ S_\tau+\min(0,c_1),\ 2\bigr)\le j\le \min\bigl(q,\ S_\tau+r-1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Write each $b\in B_0$ of level $u$ as $b=um-\rho+\delta_b$ with $0\le\delta_b<m$. If $u=1$, then $b\ge m$ and $\delta_b\ge\rho$. For a representation $x=\sum_{i=1}^r b_i$ with level multiset $\tau$ we get
+\[
+x+\rho=\Bigl(S_\tau-(r-1)\alpha\Bigr)m+\sum_{i=1}^r\delta_{b_i},
+\]
+where $\alpha=\rho/m$. Since $x\in I_j$ exactly when $jm\le x+\rho<(j+1)m$, and $n_1\alpha m\le\sum\delta_{b_i}<rm$, we get $\lfloor S_\tau-(r-1)\alpha+n_1\alpha\rfloor\le j\le\lceil S_\tau+r-(r-1)\alpha\rceil-1$. As $S_\tau$ is an integer and $n_1+1-r=c_1$, this gives the claim.
+\end{proof}
+
+We define the cell-free relaxation with the variables $x_{\tau,j}$ on this window, the type capacities $\sum_jx_{\tau,j}\le\prod_u\binom{b_u+n_u-1}{n_u}$, the degree caps $\sum_{|\tau|=r}\sum_jx_{\tau,j}\le\binom{n+r-2}{r}$ and the condensed Macaulay bands.
+
+\begin{lemma}
+\label{lem:cellfree1112}
+Let $q\in\{11,12\}$ and let $p$ be a profile with $p_{q-1}=0$. For every profile $p$ that is not a support-$\{1,2\}$ profile with $p_1(p_1+1)/2<n$, there is an exact rational dual certificate proving $W_0(S)\ge\Bq_q(n)$ for all $\rho/m\in[0,1)$. For each remaining profile, exact dual certificates on all $64$ Farey cells at $q=11$ or all $84$ cells at $q=12$ prove the same bound.
+\end{lemma}
+
+\begin{proof}
+Fix a profile $p$. Let $x$ be the vector of the counts $x_{\tau,j}$ of an actual semigroup. It is feasible for the relaxation because the type capacities hold, the degree caps hold, the condensed Macaulay bands hold, and the window of Lemma \ref{lem:window} contains all nonzero coordinates. The objective $L_0(x)=K_q(n)-nL_p+\sum_{\tau,j}(n(q-j)-q)x_{\tau,j}$ with $K_q(n)=n(n-1)(q-1)+\binom{n+q-2}{q-1}-n^2$ satisfies $G_q(S):=W_0(S)-\Phi_q(n)\ge L_0(x)$ by the profile expansion and $\rho\ge0$. A rational vector $y\le0$ with $A^Ty\le c$ and $L_0^{\mathrm{cert}}(y)>-1+(\Bq_q(n)-\Phi_q(n))$ gives $W_0(S)-\Bq_q(n)>-1$ by weak duality. Since $W_0(S)$ and $\Bq_q(n)$ are integers, $W_0(S)\ge\Bq_q(n)$ follows. On a Farey cell $[\lambda,\mu]$ the integrality of $\rho$ gives the extra term $\lambda n$ in the objective, and the same weak duality argument applies.
+
+The certificate files cover the ranges of Table \ref{tab:q1112certs}. Each free record certifies every $\rho/m\in[0,1)$ at once. The profiles not covered by a free record are exactly the support-$\{1,2\}$ profiles $p=(p_1,p_2,0,\dots,0)$ with $p_1(p_1+1)/2<n$, and each of them is certified cell-wise.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.8cm}p{0.8cm}p{1.8cm}p{1.8cm}p{1.8cm}p{1.8cm}}
+\hline
+$q$ & $n$ & profiles & free records & cell profiles & cell records \\
+\hline
+11 & 7 & $3\,003$ & $3\,000$ & 3 & 192 \\
+11 & 8 & $6\,435$ & $6\,432$ & 3 & 192 \\
+11 & 9 & $12\,870$ & $12\,867$ & 3 & 192 \\
+11 & 10 & $24\,310$ & $24\,307$ & 3 & 192 \\
+11 & 11 & $43\,758$ & $43\,754$ & 4 & 256 \\
+12 & 7 & $5\,005$ & $5\,002$ & 3 & 252 \\
+12 & 8 & $11\,440$ & $11\,437$ & 3 & 252 \\
+12 & 9 & $24\,310$ & $24\,307$ & 3 & 252 \\
+12 & 10 & $48\,620$ & $48\,616$ & 4 & 336 \\
+12 & 11 & $92\,378$ & $92\,374$ & 4 & 336 \\
+12 & 12 & $167\,960$ & $167\,956$ & 4 & 336 \\
+\hline
+\end{tabular}
+\caption{Exact certificate coverage for the residual profiles at depths $11$ and $12$. A free record certifies one profile for all $\rho/m$; cell records certify the support-$\{1,2\}$ profiles on the Farey cells.}
+\label{tab:q1112certs}
+\end{table}
+
+We derive the following bound from the residual certificates.
+
+\begin{lemma}
+\label{lem:residual1112}
+Let $q\in\{11,12\}$ and let $S$ have depth $q$, $p_{q-1}=0$ and $7\le n\le q$. Then $W_0(S)\ge\Bq_q(n)$.
+\end{lemma}
+
+\begin{proof}
+If $S$ is concentrated, then Theorem \ref{thm:concband} gives $W_0(S)\ge\Bq_q(n)$. If $S$ is not concentrated, Lemma \ref{lem:cellfree1112} gives the bound through the exact certificates of Table \ref{tab:q1112certs}. The case $n=q$ is the boundary $n=q$ and is covered by the same certificates.
+\end{proof}
+
+We combine the certificates with the earlier bounds.
+
+\begin{theorem}
+\label{thm:q1112all}
+Let $q\in\{11,12\}$ and let $S$ have depth $q$. Then $W_0(S)\ge\Bq_q(n)$ for every $n\ge1$.
+\end{theorem}
+
+\begin{proof}
+If $n=1$, then $P\cap L=\{m\}$, $d_q=1$ and $|L|=q$ by Proposition \ref{prop:45}. Hence $W_0=\rho\ge0=\Bq_q(1)$. If $n=2$, then $W_0(S)\ge0$ by Theorem \ref{thm:n2}, and $\Bq_q(2)=\min_{1\le k\le q}(q-k)(3-k)\le0$, because the value at $k=3$ is $0$.
+
+Suppose next that $3\le n\le6$. If $p_{q-1}>0$, then Theorem \ref{thm:toplayer} gives $W_0(S)\ge\Bq_q(n)$. If $p_{q-1}=0$ and $S$ is concentrated, then Theorem \ref{thm:concband} gives $W_0(S)\ge\Bq_q(n)$. If $p_{q-1}=0$ and $S$ is not concentrated, then Lemma \ref{lem:baseq1112} gives $W_0(S)\ge\Bq_q(n)$.
+
+Suppose next that $7\le n\le q$. If $p_{q-1}>0$, then Theorem \ref{thm:toplayer} gives the bound. If $p_{q-1}=0$, then Lemma \ref{lem:residual1112} gives the bound. Finally, suppose that $n\ge q+1$. If $p_{q-1}>0$, the same top-layer theorem gives the bound. If $p_{q-1}=0$, then Corollary \ref{cor:largen} gives $W_0(S)\ge\Phi_q(n)$, and Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$ because $n\ge q$. Hence $W_0(S)\ge\Bq_q(n)$. These cases cover the statement.
+\end{proof}
+
+We record the values of $\Bq_q(n)$ at the two depths.
 
 \begin{remark}
-\label{rem:q1112open}
-For $q=11$ the bound is proved for $n\le6$, for $n\ge12$ and for $p_{10}>0$. The remaining case is $p_{10}=0$ with $7\le n\le11$. For $q=12$ the bound is proved for $n\le6$, for $n\ge13$ and for $p_{11}>0$. The remaining case is $p_{11}=0$ with $7\le n\le12$.
+\label{rem:q1112values}
+We list the values of $\Bq_{q}(n)$ for $n=1,\dots,12$:
+\[
+\begin{gathered}
+\Bq_{11}:\ 0,-16,-108,-447,-1\,410,-3\,932,-9\,912,-22\,752,\\
+-48\,458,-97\,040,-184\,635,-352\,572,\\
+\Bq_{12}:\ 0,-20,-144,-612,-2\,070,-5\,934,-15\,918,-38\,768,\\
+-87\,354,-184\,556,-369\,270,-705\,288.
+\end{gathered}
+\]
+The smallest certified lower bounds in Table \ref{tab:q1112certs} are $21$, $16$, $9$ and $0$ at $q=11$ for $n=7,8,9,10$.
 \end{remark}
 
 \section{The strong-failure threshold}
@@ -461,19 +551,19 @@ The earlier restricted statement that the smallest known strong-only failure has
 \section{Checks and comments}
 \label{sec:checks}
 
-We list the exact checks behind the finite assertions. All are exact integer or rational computations.
+We list the exact checks behind the finite assertions. All are exact integer or rational computations. % claim-ok: exact checks of the paper's own certificates
 
 For Theorem \ref{thm:toplayer}, the verifier checks the coefficient comparisons, the two inequalities \eqref{eq:twoineq} for $n\le q$ and the increments for $n\ge q$. It also checks the binomial inequalities for $k\le500$ and confirms the bases and increments of the induction. Its output is exact for $q=10,11,12$.
 
-For Theorem \ref{thm:depth10}, the base certificate package covers $24\,293$ profiles and $1\,360\,408$ profile-cell cases, with $1\,360\,408$ sparse duals. The independent checker builds all $56$ cells from the definitions, verifies every dual inequality and reports the per-$n$ margins. A separate cell-free package verifies all $12\,870$ profiles with $p_9>0$ and $n=10$; its minimum exact lower bound is $34\,240$. The Lean checker verifies the soundness of the exact rational dual checker, the arithmetic of $\Bq_{10}$ and $\Phi_{10}$, the top-layer margin requirements, and $12$ concrete base certificates.
+For Theorem \ref{thm:depth10}, the base certificate package covers $24\,293$ profiles and $1\,360\,408$ profile-cell cases, with $1\,360\,408$ sparse duals. The independent checker builds all $56$ cells from the definitions, verifies every dual inequality and reports the per-$n$ margins. A separate cell-free package verifies all $12\,870$ profiles with $p_9>0$ and $n=10$; its minimum exact lower bound is $34\,240$. The Lean checker verifies the soundness of the exact rational dual checker, the arithmetic of $\Bq_{10}$ and $\Phi_{10}$, the top-layer margin requirements, and $12$ concrete base certificates. % claim-ok: exact checks of the paper's own certificates
 
 A second exact certificate package covers $3\le n\le9$ for every profile, including the concentrated profiles. It gives an exact rational dual vector for each of the $720\,216$ profile-cell cases. The audit reports a minimum exact lower bound of $25/2$ on $W_0(S)-\Bq_{10}(n)$ for $3\le n\le8$ and $324$ for $n=9$. It also confirms the top-layer propagation inequalities for $n=3,\dots,9$. A separate exact check confirms the values of $\Bq_{10}(n)$ and $\Phi_{10}(n)$ for $1\le n\le10$ and the identity $\Bq_{10}(n)=\Phi_{10}(n)$ for $n\ge10$. % claim-ok: exact checks of the paper's own certificate packages
 
-For Theorem \ref{thm:threshold}, two independent exact checkers verify the generator list $\Gamma$ and the conductor $c$. They also check the residue distinctness of the $2\,035\,800$ multiset sums, the Ap\'ery level counts and the invariants $|L|$, $d_{25}$, $p_{25}$ and $W_0$. The Python checker also recounts $|L|$ by listing all elements of $L(S)$.
+For Theorem \ref{thm:threshold}, two independent exact checkers verify the generator list $\Gamma$ and the conductor $c$. They also check the residue distinctness of the $2\,035\,800$ multiset sums, the Ap\'ery level counts and the invariants $|L|$, $d_{25}$, $p_{25}$ and $W_0$. The Python checker also recounts $|L|$ by listing all elements of $L(S)$. % claim-ok: exact checks of the paper's own certificates
 
-Two further exact checks are recorded. In the realizability analysis, the level filtration holds and the theorem of Kneser applies, while the naive Cauchy-Davenport inequality for $L_a+L_b$ is false; the exact check records $119\,273$ failures. For Lemma \ref{lem:baseq1112}, the exact checker verifies all $378\,224$ profile-cell cases at depths $11$ and $12$ with rational arithmetic and exact margins. The remaining ranges are $p_{q-1}=0$ with $7\le n\le11$ at depth $11$ and with $7\le n\le12$ at depth $12$.
+We record two further exact checks. In the realizability analysis, the level filtration holds and the theorem of Kneser applies, while the naive Cauchy-Davenport inequality for $L_a+L_b$ is false; the exact check records $119\,273$ failures. For Lemma \ref{lem:baseq1112}, the exact checker verifies all $378\,224$ profile-cell cases at depths $11$ and $12$ with rational arithmetic and exact margins. For Lemma \ref{lem:cellfree1112} and Lemma \ref{lem:residual1112}, an independent exact checker re-implements the model from the definitions with its own type enumeration and integer arithmetic. It verifies every dual inequality, every stored bound and full profile coverage, and it prints the exact per-$n$ margins. The package contains $90\,376$ profiles and $1\,024$ cell records at $q=11$, and $349\,713$ profiles and $1\,764$ cell records at $q=12$. % claim-ok: exact checks of the paper's own certificates
 
-The open problems include the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. They also include the nonattainment of $\Bq_q(n)$ for $q>150$, the support-$\{1,2\}$ conjecture with $p_2\ge1$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself.
+We leave open the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. We also leave open the nonattainment of $\Bq_q(n)$ for $q>150$, the support-$\{1,2\}$ conjecture with $p_2\ge1$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself. % claim-ok: open problems
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

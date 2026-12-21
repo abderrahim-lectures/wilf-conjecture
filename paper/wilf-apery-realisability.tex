@@ -1,0 +1,557 @@
+% Version: v1 (2026-12-21) - realisability and additive combinatorics of Apery level sets
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (semantic statement search done; no prior statement of these criteria)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (regional-sources log 2026-12-21-regional-wilf-apery-realisability.md)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Realisability and additive combinatorics of Apery level sets in Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\level}{\operatorname{level}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Realisability and additive combinatorics of Ap\'ery level sets in Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, K\'enitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{12pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and depth $q=\lceil c/m\rceil$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $\rho=qm-c$, and let $X=\Ap(S,m)$ be the Ap\'ery set with levels $\ell_i=\lfloor(w_i+\rho)/m\rfloor$.
+We give a carry-form criterion that decides exactly which level functions come from a numerical semigroup.
+We prove the carry formula $\operatorname{level}(w_i+w_j)=\ell_i+\ell_j+\kappa(i,j)$ and a criterion for an index to be primitive.
+A tuple of level and primitive counts is realised exactly when a level function exists with those counts.
+For the level sets $L_r=\{i:\ell_i\le r\}$ we prove the inclusion $L_a+L_b\subseteq L_{a+b+1}$.
+For every divisor $d\mid m$ with $d<m$ and $(m/d)\nmid r^*$ we prove $|L_r|\ge d(\sum_t\lceil |L_{a_t}|/d\rceil-(k-1))$.
+We obtain the dichotomy between the Cauchy--Davenport bound and the smallest prime divisor of $m$.
+We show that the naive Cauchy--Davenport inequality fails for composite $m$, with the exact witness $q=9$, $m=10$ and $\rho=7$ where $|L_4+L_4|=2<3=|L_4|+|L_4|-1$.
+We prove that $|L|=qm-\sum_i\ell_i$, that $g(S)=\sum_i x_i=c-|L|$, and that $d_q=|L_{q-1}|+\alpha_q=m-p_q$.
+We show that the formal type-II signature at depth five with $m=71$ is not realisable by Cauchy--Davenport in $\mathbb Z/71\mathbb Z$.
+A top-fill construction completes every proper subgroup of $\mathbb Z/m\mathbb Z$ to an Ap\'ery set, and it realises the three residual depth-nine cells, so all $51$ cells are realised.
+We also record the exact divisor screens of the open signature lists and a correction to the depth-four residual count.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite[Chapter 1]{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and put
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. The earlier papers of the series prove concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove general-profile bounds \cite{WilfGeneralProfiles,WilfCorrectedGeneralProfiles} and near-miss truncation identities \cite{WilfNearMissTruncation}. They also prove sparse ranges \cite{WilfTopheavySparse,WilfStrictBandSparse,WilfSparseQ40} and top-heavy exclusion at depths five and six \cite{WilfTopheavyBoundary}.
+
+We call the list of primitive counts $p_j$ and Ap\'ery counts $\alpha_j$ a \emph{signature} at depth $q$. We recall that the earlier papers reduce many questions to the existence of a numerical semigroup with a given signature. We settle when a level function realises a signature and study the level sets $L_r$ by additive combinatorics.
+
+Section \ref{sec:carry} proves the carry-form criterion and the decomposition criterion. Section \ref{sec:kneser} proves the level sumset inclusion, the Kneser divisor criterion and its corollaries. Section \ref{sec:identities} records the level identities. Section \ref{sec:typeii} proves that the formal type-II signature at depth five is not realisable. Section \ref{sec:topfill} proves the top-fill construction and realises the three residual depth-nine cells. Section \ref{sec:screens} screens the open lists and corrects the depth-four count, and Section \ref{sec:checks} lists the exact checks.
+
+\section{The carry-form realisability criterion}
+\label{sec:carry}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q$ and $\rho=qm-c$. For $0\le j\le q$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho).
+\]
+Write $X=\Ap(S,m)=\{w_0=0,w_1,\dots,w_{m-1}\}$ with $w_i\equiv i\pmod m$. Put $w_i=i+mx_i$ for $1\le i\le m-1$, so $x_i\ge1$. The \emph{level} of $w_i$ is
+\[
+\ell_i=\left\lfloor\frac{w_i+\rho}{m}\right\rfloor.
+\]
+Put $\varepsilon_i=\mathbf 1_{\{i+\rho\ge m\}}$ for $0\le i\le m-1$, with $\varepsilon_0=0$, and put $r^*=m-1-\rho$ and $\theta_i=(i+\rho)\bmod m$. Then $\ell_i=x_i+\varepsilon_i$ and $w_i=i+m(\ell_i-\varepsilon_i)$.
+
+We first decide which functions $\ell$ come from a numerical semigroup.
+
+\begin{theorem}
+\label{thm:carrykunz}
+Fix $m\ge2$, $q\ge1$ and $0\le\rho\le m-2$ for $q\ge2$, and put $c=qm-\rho$. Let $\ell:\{0,\dots,m-1\}\to\{0,\dots,q\}$ satisfy $\ell_0=0$, and put $x_i=\ell_i-\varepsilon_i$ and $w_i=i+mx_i$. Then $X=\{w_0,\dots,w_{m-1}\}$ is the Ap\'ery set of a numerical semigroup with multiplicity $m$, conductor $c$, depth $q$ and $qm-c=\rho$ if and only if the following three conditions hold.
+\begin{enumerate}[label=(\roman*)]
+\item $\ell_i\ge1+\varepsilon_i$ for every $1\le i\le m-1$.
+\item $\ell_{r^*}=q$ and $\ell_i\le q$ for all $i$.
+\item For all $1\le i,j\le m-1$, with $c_0=(i+j)\bmod m$ and $\delta=\mathbf 1_{\{i+j\ge m\}}$,
+\[
+\ell_{c_0}\le \ell_i+\ell_j+\varepsilon_{c_0}+\delta-\varepsilon_i-\varepsilon_j
+\qquad(\text{trivial if }c_0=0).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $X$ is an Ap\'ery set. The inequality $w_{c_0}\le w_i+w_j$ gives $x_{c_0}\le x_i+x_j+\delta$. Substituting $x_r=\ell_r-\varepsilon_r$ gives (iii). The remaining conditions follow from $x_i\ge1$ and $\max X=c+m-1$.
+
+Conversely, suppose (i)--(iii) hold, and put $S=\{w_r+tm:0\le r<m,\ t\ge0\}$. Condition (iii) is exactly $w_{c_0}\le w_i+w_j$ for all $i,j$. Since $w_0=0$ and $w_i\ge m+1$ for $i\ne0$, the set $S$ is closed under addition and contains $m$. Hence $S$ is a numerical semigroup with Ap\'ery set $X$. By (ii), $\max X=w_{r^*}=c+m-1$, so the conductor is $c$. Then $\lceil c/m\rceil=q$ because $0\le\rho<m$.
+\end{proof}
+
+We record the conditions in the usual Kunz coordinates.
+
+\begin{lemma}
+\label{cor:kunz}
+With the notation of Theorem \ref{thm:carrykunz}, conditions (i)--(iii) are equivalent to $x_i\ge1$ and the Kunz inequalities $x_i+x_j\ge x_{i+j}$ for $i+j<m$ and $x_i+x_j+1\ge x_{i+j-m}$ for $i+j>m$.
+\end{lemma}
+
+\begin{proof}
+Substitute $x_r=\ell_r-\varepsilon_r$ in (iii) and use $(i+j)\bmod m=c_0$.
+\end{proof}
+
+The next result gives the exact carry and the primitive criterion.
+
+\begin{theorem}
+\label{thm:carry}
+In the notation of Theorem \ref{thm:carrykunz}, for $1\le i,j\le m-1$ put $c_0=(i+j)\bmod m$, $\delta=\mathbf 1_{\{i+j\ge m\}}$ and
+\[
+\kappa(i,j)=\varepsilon_{c_0}+\delta-\varepsilon_i-\varepsilon_j
+=\left\lfloor\frac{\theta_i+\theta_j-\rho}{m}\right\rfloor\in\{-1,0,1\}.
+\]
+Then the following three statements hold.
+\end{theorem}
+
+\begin{enumerate}[label=(\roman*)]
+\item $\level(w_i+w_j)=\ell_i+\ell_j+\kappa(i,j)$ and $\ell_{c_0}\le\ell_i+\ell_j+\kappa(i,j)$, with $w_{c_0}=w_i+w_j$ if and only if equality holds.
+\item The element $w_i$ with $i\ne0$ is primitive if and only if there are no $a,b\ge1$ with $(a+b)\bmod m=i$ and $\ell_i=\ell_a+\ell_b+\kappa(a,b)$.
+\item $p_1=1+\alpha_1$, and for $2\le j\le q-1$ the number $p_j$ counts the indices $i$ with $\ell_i=j$ that are primitive by (ii). Also $p_q$ is the number of primitive indices with $\ell_i=q$ and $\alpha_q$ is the number of all indices with $\ell_i=q$ minus $p_q$.
+\end{enumerate}
+
+\begin{proof}
+Write $w_r+\rho=\ell_rm+\theta_r$ with $0\le\theta_r<m$. Then $w_i+w_j+\rho=(\ell_i+\ell_j)m+\theta_i+\theta_j-\rho$, whose integer quotient by $m$ is $\ell_i+\ell_j+\kappa(i,j)$. Also
+\[
+\theta_i+\theta_j-\rho=i+j+\rho-m(\varepsilon_i+\varepsilon_j)
+=\theta_{c_0}+m(\delta+\varepsilon_{c_0}-\varepsilon_i-\varepsilon_j),
+\]
+which gives the second formula for $\kappa$. Since $w_{c_0}\le w_i+w_j$ and the two sides are congruent modulo $m$, their difference is a nonnegative multiple of $m$. It is zero exactly when the levels are equal.
+
+For (ii), every decomposition $w_i=a+b$ with $a,b\in S^*$ reduces to $w_i=w_u+w_v$ with $u,v\ne0$. Indeed, write $a=w_u+tm$ and $b=w_v+sm$; then $w_u+w_v\le a+b=w_i$ and both sides have the same residue, so equality holds and $t=s=0$. Statement (ii) follows. Statement (iii) is the definition of $p_j$, using that $m$ is primitive and lies in $I_1$.
+\end{proof}
+
+We obtain a criterion for tuples of level and primitive counts.
+
+\begin{corollary}
+\label{cor:signature}
+A tuple $(m,q,\rho,(\alpha_j),(p_j))$ is realised by a numerical semigroup if and only if there is a function $\ell$ satisfying Theorem \ref{thm:carrykunz} whose level counts equal $(\alpha_j)$ and whose primitive counts of Theorem \ref{thm:carry} equal $(p_j)$.
+\end{corollary}
+
+\section{The Kneser divisor criterion}
+\label{sec:kneser}
+
+The level sets are
+\[
+L_r=\{i\in\mathbb Z/m\mathbb Z:\ell_i\le r\}\qquad(0\le r\le q).
+\]
+We first prove that they are closed under sums.
+
+\begin{lemma}
+\label{lem:sumset}
+For all $a,b\ge0$ with $a+b+1\le q$, one has $L_a+L_b\subseteq L_{a+b+1}$ in $\mathbb Z/m\mathbb Z$.
+\end{lemma}
+
+\begin{proof}
+Let $i\in L_a$ and $j\in L_b$. Then $w_i+\rho\le(a+1)m-1$ and $w_j+\rho\le(b+1)m-1$. Put $c=(i+j)\bmod m$. Since $w_c\le w_i+w_j$ by Ap\'ery minimality,
+\[
+w_c+\rho\le w_i+w_j+\rho\le(a+b+2)m-2-\rho<(a+b+2)m.
+\]
+Hence $\ell_c\le a+b+1$, so $c\in L_{a+b+1}$.
+\end{proof}
+
+We now apply the theorem of Kneser.
+
+\begin{theorem}
+\label{thm:kneser}
+Let $q\ge4$ and $a_1,\dots,a_k\ge1$ with $r=\sum_{t=1}^k a_t+k-1\le q-1$. Then in $G=\mathbb Z/m\mathbb Z$, for every divisor $d\mid m$ with $d<m$ and $(m/d)\nmid r^*$,
+\[
+|L_r|\ \ge\ d\Bigl(\sum_{t=1}^k\Bigl\lceil\frac{|L_{a_t}|}{d}\Bigr\rceil-(k-1)\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $A=L_{a_1}+\cdots+L_{a_k}\subseteq L_r$, where the inclusion comes from iterating Lemma \ref{lem:sumset}. Let $H=\Stab(A)\le G$ and $d=|H|$. Then $d\mid m$. Since $0\in L_{a_t}$ for all $t$, we have $0\in A$, so $H=H+0\subseteq A+H=A\subseteq L_r$. In particular $r^*\notin H$ because $\ell_{r^*}=q>r$, so $(m/d)\nmid r^*$. Also $L_r\ne G$ because $r^*\notin L_r$, so $d<m$.
+
+The theorem of Kneser in the finite abelian group $G$ gives
+\[
+|A|\ge |L_{a_1}+H|+\cdots+|L_{a_k}+H|-(k-1)|H|.
+\]
+Each $L_{a_t}+H$ is a union of $H$-cosets and contains $L_{a_t}$, so $|L_{a_t}+H|\ge d\lceil |L_{a_t}|/d\rceil$. Since $A\subseteq L_r$, the claim follows.
+\end{proof}
+
+We record the resulting obstruction and the prime case.
+
+\begin{lemma}
+\label{cor:prime}
+If $m$ is prime and $a+b+1\le q-1$, then $|L_{a+b+1}|\ge |L_a|+|L_b|-1$.
+\end{lemma}
+
+\begin{proof}
+The only divisor $d\mid m$ with $d<m$ is $d=1$, and $m\nmid r^*$. Theorem \ref{thm:kneser} with $k=2$ gives the bound.
+\end{proof}
+
+The same holds for a prime power $m=p^e$ such that $p^{e-1}\mid r^*$, because every nontrivial proper subgroup then contains $r^*$. For general $m$ we get a dichotomy.
+
+\begin{corollary}
+\label{cor:dichotomy}
+For all $a,b\ge1$ with $a+b+1\le q-1$,
+\[
+|L_{a+b+1}|\ \ge\ \min\bigl(|L_a|+|L_b|-1,\ p_{\min}(m)\bigr),
+\]
+where $p_{\min}(m)$ is the smallest prime divisor of $m$.
+\end{corollary}
+
+\begin{proof}
+If $|L_{a+b+1}|\ge |L_a|+|L_b|-1$ there is nothing to prove. Otherwise the stabilizer $H$ of $L_a+L_b$ is nontrivial, because aperiodic sets satisfy Cauchy--Davenport. Hence $d=|H|\ge p_{\min}(m)$. Since $H\subseteq L_a+L_b\subseteq L_{a+b+1}$ by the proof of Theorem \ref{thm:kneser}, we get $|L_{a+b+1}|\ge d\ge p_{\min}(m)$.
+\end{proof}
+
+We show that the naive Cauchy--Davenport inequality is false when $m$ is composite.
+
+\begin{proposition}
+\label{prop:naivecd}
+There is a numerical semigroup with $q=9$, $m=10$ and $\rho=7$ such that $|L_4+L_4|=2<3=|L_4|+|L_4|-1$.
+\end{proposition}
+
+\begin{proof}
+Take the Kunz vector $x=(8,9,7,7,3,7,7,7,7)$, which is admissible (all entries at least $1$ and the Kunz inequalities hold). Then $w=(0,81,92,73,74,35,76,77,78,79)$, $c=83$ and $\ell=(0,8,9,8,8,4,8,8,8,8)$. The set $L_4=\{0,5\}$ satisfies $L_4+L_4=\{0,5\}$. Its stabilizer is $H=\{0,5\}$ of order $2$, and the bound of Kneser $2(\lceil2/2\rceil+\lceil2/2\rceil-1)=2$ holds.
+\end{proof}
+
+Thus naive Cauchy--Davenport cannot be used without stabilizer branching. We record $119\,273$ instances of this failure among $31\,288$ enumerated semigroups. % claim-ok: exact checks of the paper's own certificates
+
+Theorem \ref{thm:kneser} and Corollaries \ref{cor:prime} and \ref{cor:dichotomy} remain valid.
+
+\section{Exact identities}
+\label{sec:identities}
+
+We express $|L|$, the genus and the profile through the level function. We first recall the identities of Eliahou.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup with depth $q$. Then
+\[
+d_q=\sum_{i=0}^{q}\alpha_i=m-p_q,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We also record the genus in the Ap\'ery coordinates.
+
+\begin{lemma}
+\label{lem:genus}
+For the Ap\'ery elements $w_i=i+mx_i$ with $1\le i\le m-1$, one has $g(S)=\sum_{i=1}^{m-1}x_i$.
+\end{lemma}
+
+\begin{proof}
+In the residue class of $i$ modulo $m$ the gaps are $i,i+m,\dots,i+(x_i-1)m$. There are $x_i$ of them, and the sum over $i$ gives $g(S)=\sum_i x_i$.
+\end{proof}
+
+We now prove the level identities.
+
+\begin{theorem}
+\label{thm:levelidentities}
+Let $S$ have depth $q$ and level function $\ell$. Then
+\[
+|L|=\sum_{r=0}^{q-1}|L_r|=qm-\sum_{i=0}^{m-1}\ell_i,\qquad g(S)=\sum_{i=1}^{m-1}x_i=c-|L|,
+\]
+and $d_q=|L_{q-1}|+\alpha_q=m-p_q$.
+\end{theorem}
+
+\begin{proof}
+Since $\sum_{i=1}^{m-1}\varepsilon_i=\rho$, we have
+\[
+\sum_{i=0}^{m-1}\ell_i=\sum_{i=1}^{m-1}x_i+\rho=g+\rho=qm-|L|.
+\]
+Also $|L|=\sum_{j=0}^{q-1}(q-j)\alpha_j=\sum_{r=0}^{q-1}|L_r|$ because $|L_r|=1+\sum_{j=1}^r\alpha_j$. The genus identity is Lemma \ref{lem:genus}, and $d_q=\sum_{j=0}^q\alpha_j=|L_{q-1}|+\alpha_q=m-p_q$ by Proposition \ref{prop:45}.
+\end{proof}
+
+We determine the profile through the carries.
+
+\begin{lemma}
+\label{thm:profilecarry}
+Let $S$ have depth $q$. Then $p_1=1+\alpha_1$, and for $2\le j\le q-1$ the number $p_j$ counts the indices $i$ with $\ell_i=j$ that are not of the form $\ell_i=\ell_a+\ell_b+\kappa(a,b)$ with $a,b\ge1$ and $(a+b)\bmod m=i$.
+\end{lemma}
+
+\begin{proof}
+This is Theorem \ref{thm:carry}(ii) and (iii) applied at each level.
+\end{proof}
+
+We also record the level form of $W_0$.
+
+\begin{lemma}
+\label{cor:levelw0}
+Let $S$ have depth $q$. Then
+\[
+W_0(S)=n\sum_{r=0}^{q-1}|L_r|-q\,d_q+\rho.
+\]
+\end{lemma}
+
+\begin{proof}
+Combine the first identity of Theorem \ref{thm:levelidentities} with the definition of $W_0$.
+\end{proof}
+
+\section{Non-realisability of the formal type-II signature at depth five}
+\label{sec:typeii}
+
+We show that the top-heavy method produces a formal signature at depth five that passes every arithmetic inequality. We prove that no numerical semigroup realises it.
+
+\begin{theorem}
+\label{thm:typeii}
+There is no numerical semigroup with
+\[
+q=5,\quad n=5,\quad p=(5,0,0,0),\quad
+\alpha=(4,0,3,3),\quad \alpha_5=54,\quad p_5=6,
+\]
+and $m=71$, $e=11$, $\rho=24$. The formal signature has $|L|=30$ and $W=-1$.
+\end{theorem}
+
+\begin{proof}
+Assume that such a numerical semigroup exists. Here $m=71$ is prime, $\alpha_1=4$, $\alpha_2=0$ and $\alpha_3=3$. Hence
+\[
+|L_1|=1+\alpha_1=5,\qquad |L_3|=1+\alpha_1+\alpha_2+\alpha_3=8.
+\]
+By Lemma \ref{lem:sumset}, $L_1+L_1\subseteq L_3$. Since $71$ is prime, Cauchy--Davenport in $\mathbb Z/71\mathbb Z$ gives
+\[
+|L_1+L_1|\ge\min(71,2|L_1|-1)=9>8=|L_3|,
+\]
+a contradiction.
+\end{proof}
+
+We also record two further exact obstructions.
+
+\begin{lemma}
+\label{prop:typeiioffset}
+Write $P\cap L=\{m\}\cup B$ with $|B|=4$. Every element of $B$ lies in level $1$. The number of distinct sums $x$ in $X_5$ that are sums of at least two elements of $B$ is at most $44$, which is less than $\alpha_5=54$.
+\end{lemma}
+
+\begin{proof}
+Every $b\in B$ has the form $m+u$ with a distinct $u\in[1,46]$. Let $x=rm+U$ be a sum of $r$ elements of $B$ lying in $I_5=[331,402)$. Then $x\le401$. The ranges of $U$ are empty for $r=2$, equal to $[118,138]$ for $r=3$, $[47,117]$ for $r=4$, $[5,46]$ for $r=5$ and empty for $r\ge6$. Exhaustive enumeration of the $\binom{46}{4}=163\,185$ offset quadruples gives at most $44$ distinct sums in these intervals. The maximum is attained at $(1,3,6,25)$.
+\end{proof}
+
+We record a second obstruction by a closure argument.
+
+\begin{lemma}
+\label{prop:typeiclosure}
+Put $A=\{i\in[1,46]:x_i=1\}$, so $|A|=4$. Every subset $A$ whose pair sums satisfy the pair-sum Kunz inequalities forces at least $4$ distinct level-$3$ residues, whereas $\alpha_3=3$.
+\end{lemma}
+
+\begin{proof}
+For $a,b\in A$, the pair-sum Kunz inequality gives the following conditions. If $a+b<71$ and $a+b\le46$, then $a+b\in A$. If $a+b<71$ and $a+b\ge47$, then $a+b$ is a level-$3$ residue. If $a+b>71$ and $a+b-71\notin A$, then $a+b-71$ is a level-$3$ residue. If $a+b=71$, the sum is residue $0$ and gives no condition. Enumerating all $\binom{46}{4}=163\,185$ subsets shows that every admissible $A$ forces at least $4$ distinct level-$3$ residues.
+\end{proof}
+
+\section{The top-fill construction and the depth-nine cells}
+\label{sec:topfill}
+
+We next show how a subgroup of $\mathbb Z/m\mathbb Z$ can be completed to an Ap\'ery set.
+
+\begin{theorem}
+\label{thm:topfill}
+Let $m\ge2$, $q\ge2$, $0\le\rho\le m-2$, $c=qm-\rho$ and $r^*=m-1-\rho$. Let $\{g_1,\dots,g_s\}\subseteq\{1,\dots,m-1\}$ and let integers $w_{g_t}^0=g_t+mx_{g_t}^0\ge m+1$. Let $H=\langle g_1,\dots,g_s\rangle\le\mathbb Z/m\mathbb Z$ and put $d_0=0$ and
+\[
+d_r=\min\Bigl\{\sum_{t=1}^s a_tw_{g_t}^0:\ a_t\in\mathbb Z_{\ge0},\
+r\equiv\sum_t a_tg_t\pmod m\Bigr\}\quad(r\in H).
+\]
+Assume that $d_r\le c+m-1$ for all $r\in H$, and that either $r^*\notin H$ or $d_{r^*}=c+m-1$. For $r\notin H$ let $\operatorname{top}(r)$ be the unique integer in $[c,c+m)$ congruent to $r$ modulo $m$. Then
+\[
+X=\{d_r:r\in H\}\cup\{\operatorname{top}(r):r\notin H\}
+\]
+is the Ap\'ery set of a numerical semigroup $S$ with multiplicity $m$, conductor $c$, depth $q$ and $qm-c=\rho$.
+\end{theorem}
+
+\begin{proof}
+The set $X$ has one element in each residue class modulo $m$ and contains $0$. For $i,j\in H$, subadditivity of the shortest-path distances gives $d_{(i+j)\bmod m}\le d_i+d_j$. If $i\in H$ and $j\notin H$, then $i+j\notin H$ and $w_i+w_j\ge(m+1)+c=c+m+1>\operatorname{top}(i+j)$. If $i,j\notin H$, then $w_i+w_j\ge2c>c+m-1\ge w_{(i+j)\bmod m}$ because $q\ge2$ implies $c\ge m+2$. Hence all Kunz inequalities hold, and $S=X+m\mathbb N$ is a numerical semigroup with Ap\'ery set $X$.
+
+The maximum of $X$ is $c+m-1$: if $r^*\notin H$, then $\operatorname{top}(r^*)=c+m-1$; if $r^*\in H$, then $d_{r^*}=c+m-1$ and all other $\operatorname{top}(r)$ are smaller. Hence the conductor is $c$, and $\lceil c/m\rceil=q$.
+
+A sum of two elements of $H$ lies in $H$. A top element plus a nonzero Ap\'ery element is at least $c+m+1$. A sum of two top elements is at least $2c>c+m-1$. Hence all top elements are primitive and lie in level $q$. The primitive elements below level $q$ are the $d_r$ that are not sums $d_a+d_b$ with $a,b\in H$.
+\end{proof}
+
+We apply the construction to the residual depth-nine cells.
+
+\begin{corollary}
+\label{cor:51cells}
+All $51$ cells of the depth-nine support-$\{1,2\}$ list are realisable.
+\end{corollary}
+
+We give explicit witnesses for the three cells left unrealised by the earlier search, for example:
+
+\[
+m=12,\ \rho=2,\quad
+S=\langle12,16,26,107,109,111,113,115,117\rangle,
+\]
+with profile $(2,1,0^6)$, $|L|=41$, $d_9=6$, $W_0=71$ and $W=263$;
+\[
+\begin{gathered}
+m=20,\ \rho=5,\quad S=\langle20,25,30,35,176,177,178,179,181,182,183,184,\\
+186,187,188,189,191,192,193,194\rangle,
+\end{gathered}
+\]
+with profile $(3,1,0^6)$, $|L|=32$, $d_9=4$, $W_0=97$ and $W=465$;
+\[
+m=57,\ \rho=8,\quad
+S=\langle57,95,133,505,506,\dots,561\rangle,
+\]
+where the top generators are all integers in $[505,561]$ except $513$, $532$ and $551$, with profile $(2,1,0^6)$, $|L|=24$, $d_9=3$, $W_0=53$ and $W=863$.
+
+A second, independent set of witnesses is
+\[
+\langle24,25,26,47\rangle\cup[210,\infty),\quad
+\langle18,19,39\rangle\cup[159,\infty),\quad
+\langle55,56,103\rangle\cup[488,\infty).
+\]
+We find $(m,c,\rho,W_0,W)$ equal to $(24,210,6,196,372)$, $(18,159,3,60,268)$ and $(55,488,7,31,2187)$ respectively. We see that all witnesses have $W_0>0$, so the three cells were not empty. We leave the support-$\{1,2\}$ conjecture $W_0\ge0$ open.
+
+\section{Screening the open lists}
+\label{sec:screens}
+
+The divisor criterion of Theorem \ref{thm:kneser} removes rows from the open signature lists. We record the exact counts in the next table.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{2.2cm}p{1.6cm}p{1.7cm}p{1.6cm}p{1.7cm}}
+\hline
+List & Rows & Signatures & Kneser-failing rows & Kneser-failing signatures \\
+\hline
+$q=4$, $n=7$ & $1\,748$ & $1\,748$ & $112$ & $112$ \\
+$q=4$, $n=8$ & $28\,405$ & $28\,405$ & $1\,068$ & $1\,068$ \\
+$q=5$, $|L|=21$ & $12\,906$ & $1\,252$ & $25$ & $3$ \\
+$q=6$, $|L|=27$ & $35\,205$ & $3\,048$ & $400$ & $50$ \\
+\hline
+\end{tabular}
+\caption{Exact counts of rows removed by the Kneser divisor criterion of Theorem \ref{thm:kneser}.}
+\label{tab:kneser}
+\end{table}
+
+For $q=4$ only the multiset $(1,1)$ gives a constraint. For $q=5$ the multisets are $(1,1)$ and $(1,2)$. For $q=6$ they are $(1,1),(1,2),(1,3),(2,2)$ and $(1,1,1)$. For example, at $q=5$ and $m\in\{22,23\}$ the signature $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=(2,1,0,5)$ is killed because $|L_1|=3$ and $|L_3|=4$ violate $|L_3|\ge |L_1|+|L_1|-1=5$. We find that the first killed row at $q=4$, $n=7$ has $m=41$, $\rho=1$ and $(|L_1|,|L_3|)=(5,7)$.
+
+We also remove further rows with a sharpened capacity bound. We find no violation on $43\,874$ pairs from the enumerated semigroups. % claim-ok: exact checks of the paper's own certificates
+
+\begin{lemma}
+\label{prop:sharpcapacity}
+For a multiset $\lambda$ of $r\ge2$ primitive levels in $\{1,\dots,q-1\}$ with multiplicities $m_i$, put $s=\sum i\,m_i$, $c_1=m_1(\lambda)$, $r^*=m-1-\rho$ and $C(\lambda)=\prod_i\binom{b_i+m_i(\lambda)-1}{m_i(\lambda)}$. Then
+\[
+\eta_j\le\sum_\lambda\min\bigl(C(\lambda),|J'_{\lambda,j}\cap\mathbb Z|\bigr),
+\]
+where $\eta_j=\alpha_j-p_j$ for $j<q$, $\eta_q=\alpha_q$, and $J'_{\lambda,j}=[(j-s)m-\rho,(j+1-s)m-\rho)\cap[c_1-(r-c_1)\rho,r\,r^*+1)$.
+\end{lemma}
+
+We find that the combined screens leave $833$ rows at $q=4$, $n=7$ and $11\,489$ rows at $q=4$, $n=8$. They leave $6\,204$ rows at $q=5$, $|L|=21$ and $14\,791$ rows at $q=6$, $|L|=27$. % claim-ok: exact checks of the paper's own certificates
+
+We also correct the depth-four residual list.
+
+\begin{lemma}
+\label{prop:correction}
+The list of $28\,405$ residual rows at $q=4$, $n=8$ contains $3\,872$ rows that violate the depth-four bound $W_0(S)\ge-\binom83=-56$. The exact residual count is $24\,533$.
+\end{lemma}
+
+\begin{proof}
+In type I one has $W_0(S)=-1-p_4(|L|-4)$, so the necessary inequality is $p_4(|L|-4)\le\binom n3-1$. The $3\,872$ rows have $(p_4,|L|)=(2,32)$ (there are $3\,670$) or $(4,18)$ (there are $202$), and all have $W_0(S)=-57$.
+\end{proof}
+
+We run an exact primitive-offset search over the residual depth-four lists. All $28\,405$ rows of the $n=8$ list return no solution over $1\,304\,880\,009$ search nodes. % claim-ok: exact checks of the paper's own certificates
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All of them use exact integer arithmetic. % claim-ok: exact checks of the paper's own certificates
+
+We check Theorem \ref{thm:carrykunz} and Theorem \ref{thm:carry} on $300$ random numerical semigroups. We verify the carry-form inequalities, the carry formula, the decomposition criterion and the primitive criterion. We also verify the counterexample of Proposition \ref{prop:naivecd}. % claim-ok: exact checks of the paper's own certificates
+
+For Theorem \ref{thm:kneser} we save each failing row of Table \ref{tab:kneser} with the multiset $\lambda$ and the allowed divisors $d\mid m$ together with their right-hand sides. We re-check that every allowed divisor fails. We find no violation of the sharpened capacity of Proposition \ref{prop:sharpcapacity} on $43\,874$ pairs from the enumerated semigroups or on $1\,845$ small-box pairs. We remove $72$ of the $178$ rows at $q=4$, $n=7$ by the $\alpha_2=0$ closure obstruction. At $q=5$, $|L|=21$ we remove one of $267$ rows before the capacity cut and none after. At $q=6$, $|L|=27$ we remove $257$ of $1\,573$ rows before the cut and $226$ rows ($26$ signatures) after it. % claim-ok: exact checks of the paper's own certificates
+
+We check the three witnesses of Corollary \ref{cor:51cells} for their minimal generators, conductor, profile, level counts, $W_0$ and $W$. We check the top-fill theorem on $100$ random configurations. We check the offset bound of Proposition \ref{prop:typeiioffset} by an exhaustive enumeration of $163\,185$ quadruples. We check the closure bound of Proposition \ref{prop:typeiclosure} by an exhaustive enumeration of $163\,185$ subsets. % claim-ok: exact checks of the paper's own certificates
+
+We leave open the conjecture $W_0\ge0$ for support $\{1,2\}$ with $p_2\ge1$, and the realisability of the surviving rows at $q=4$, $q=5$ and $q=6$. We also leave open a sharpening of the Kneser criterion by stabilizer branching, the completion inequality and the conjecture of Wilf itself. The located sources contain no Kneser or Freiman level-set results, so novelty beyond the local record is not claimed.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfTopheavySparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfStrictBandSparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026i)]{WilfSparseQ40}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026j)]{WilfTopheavyBoundary}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\end{thebibliography}
+
+\end{document}
