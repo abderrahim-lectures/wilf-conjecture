@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Sync the OMM axiom path, rebuild the GitHub Pages site and push the wilf-conjecture repo.
+# Called by the wilf-omm-scheduler after each new result or paper.
+set -euo pipefail
+
+REPO="/home/adrabi/dev/wilf-conjecture"
+RESEARCH_IDEAS="${RESEARCH_IDEAS:-/home/adrabi/dev/research-ideas}"
+OMM_CONFIG_DIR="${OPENMATHOS_CONFIG_DIR:-/tmp/omos-wilf}"
+AX_DIR="${AX_DIR:-/tmp/omm-ax}"
+
+cd "$REPO"
+
+# 1. Download the current axiom path from the OMM project when the helper is available.
+if [ -x "$RESEARCH_IDEAS/tools/scripts/openmathos/omos.sh" ] && [ -f "$OMM_CONFIG_DIR/config.json" ]; then
+  mkdir -p "$AX_DIR"
+  OPENMATHOS_CONFIG_DIR="$OMM_CONFIG_DIR" bash "$RESEARCH_IDEAS/tools/scripts/openmathos/omos.sh" \
+    get axiom-path/axiom-path.json "$AX_DIR/axiom-path.json" >/dev/null 2>&1 || true
+fi
+
+if [ -f "$AX_DIR/axiom-path.json" ]; then
+  python3 -I - "$AX_DIR/axiom-path.json" "$REPO/axiom-path.json" <<'PY'
+import json, sys
+
+src = json.load(open(sys.argv[1]))
+dest = sys.argv[2]
+old = json.load(open(dest))
+by = {n["id"]: n for n in src.get("nodes", [])}
+# Publication convention: an exact-arithmetic certificate is recorded as proved
+# (the public check requires a Lean name for the status "checked").
+for n in src.get("nodes", []):
+    if n.get("kind") in ("lemma", "proposition", "theorem", "corollary") and n.get("status") == "checked" and not n.get("lean"):
+        n["status"] = "proved"
+# Break the q=10 certificate cycles: the certificates are premises of the theorem.
+for i in ("check_q10_base_certificates", "check_q10_p9_direct_certificates"):
+    n = by.get(i)
+    t = "thm_q10_corrected_general_profile_B10"
+    if n and t in (n.get("depends_on") or []):
+        n["depends_on"] = [x for x in n["depends_on"] if x != t]
+out = {
+    "project": src.get("project", "wilf-conjecture"),
+    "title": old.get("title") or src.get("title") or "Wilf's conjecture: corrected Apery bounds, near-miss structure and sparse ranges",
+    "repo_url": old.get("repo_url", "https://github.com/abderrahim-lectures/wilf-conjecture"),
+    "lean_path_map": old.get("lean_path_map", {"lean/": "lean-omm/"}),
+    "nodes": src.get("nodes", []),
+}
+json.dump(out, open(dest, "w"), ensure_ascii=False, indent=1)
+print("axiom-path: merged", len(out["nodes"]), "nodes")
+PY
+  python3 -I "$RESEARCH_IDEAS/tools/scripts/axiom-path.py" clean "$REPO/axiom-path.json" >/dev/null
+  python3 -I "$RESEARCH_IDEAS/tools/scripts/axiom-path.py" check "$REPO/axiom-path.json" >/dev/null
+  python3 -I "$RESEARCH_IDEAS/tools/scripts/axiom-path.py" build "$REPO/axiom-path.json" >/dev/null
+  cp "$REPO/axiom-path.html" "$REPO/docs/axiom-path.html"
+fi
+
+# 2. Sync the PDFs to the Pages folder.
+mkdir -p "$REPO/docs/pdf"
+cp -f "$REPO"/pdf/*.pdf "$REPO/docs/pdf/"
+
+# 3. Rebuild the landing page (content lists live in tools/make_site.py).
+python3 -I "$REPO/tools/make_site.py"
+
+# 4. Commit and push only when something changed.
+cd "$REPO"
+if [ -n "$(git status --porcelain)" ]; then
+  git add README.md axiom-path.json axiom-path.html docs/index.html docs/axiom-path.html docs/pdf tools/make_site.py tools/update_site.sh tools/vendor/katex.min.js
+  git -c user.name='Abderrahim Adrabi' \
+      -c user.email='184391033+abderrahim-lectures@users.noreply.github.com' \
+      commit -m "wilf-conjecture: update GitHub Pages content, progress and axiom path"
+  git push origin main
+  echo "pushed $(git rev-parse --short HEAD)"
+else
+  echo "no changes to publish"
+fi

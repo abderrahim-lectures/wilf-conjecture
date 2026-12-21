@@ -1,6 +1,6 @@
 {
  "project": "wilf-conjecture",
- "title": "Wilf's conjecture at depth four and Eliahou--Fromentin Conjecture 4.2",
+ "title": "Wilf's conjecture: corrected Apery bounds, near-miss structure and sparse ranges",
  "repo_url": "https://github.com/abderrahim-lectures/wilf-conjecture",
  "lean_path_map": {
   "lean/": "lean-omm/"
@@ -12,13 +12,12 @@
    "name": "Natural numbers and addition (Mathlib)",
    "statement": "$\\mathbb N$ with addition is Mathlib's additive monoid (Nat, AddCommMonoid). The base axioms are Mathlib's (propext, Classical.choice, Quot.sound); they are used, not restated.",
    "status": "proved",
-   "lean": "Mathlib.Data.Nat.Basic",
-   "short": "ℕ and addition (Mathlib)"
+   "lean": "Mathlib.Data.Nat.Basic"
   },
   {
    "id": "def_wilf",
    "kind": "definition",
-   "name": "Numerical semigroup, Wilf number and Wilf's conjecture",
+   "name": "Wilf's conjecture",
    "statement": "A numerical semigroup is an additive submonoid of $\\mathbb N$ with finite complement (TauCeti: AddSubmonoid.IsNumericalSemigroup), with multiplicity and conductor as in TauCeti. $P$ primitives, $e=|P|$, $L=S\\cap[0,c)$, $n=|L|$, $W(S)=e\\,n-c$. Wilf's conjecture: $W(S)\\ge0$.",
    "status": "proved",
    "depends_on": [
@@ -28,8 +27,7 @@
     "Delgado2020Survey",
     "Eliahou2018"
    ],
-   "lean": "TauCeti/NumberTheory/NumericalSemigroup/Basic.lean:AddSubmonoid.IsNumericalSemigroup",
-   "short": "Wilf number & conjecture (def.)"
+   "lean": "TauCeti/NumberTheory/NumericalSemigroup/Basic.lean:AddSubmonoid.IsNumericalSemigroup"
   },
   {
    "id": "def_depth",
@@ -44,13 +42,12 @@
     "Eliahou2018",
     "EliahouFromentin2019"
    ],
-   "lean": "TauCeti/NumberTheory/NumericalSemigroup/Basic.lean:AddSubmonoid.numericalConductor",
-   "short": "Depth & profile"
+   "lean": "TauCeti/NumberTheory/NumericalSemigroup/Basic.lean:AddSubmonoid.numericalConductor"
   },
   {
    "id": "def_apery",
    "kind": "definition",
-   "name": "Apéry set and levels",
+   "name": "Apery set and levels",
    "statement": "$X=\\Ap(S,m)$ is TauCeti's aperySet, $X_j=X\\cap S_j$, $\\alpha_j=|X_j|$ ($j\\le q-1$), $\\alpha_q=|X_q\\setminus P|$, $d_q=|D\\cap I_q|$.",
    "status": "proved",
    "depends_on": [
@@ -59,13 +56,12 @@
    "refs": [
     "Eliahou2018"
    ],
-   "lean": "TauCeti/NumberTheory/NumericalSemigroup/Apery.lean:AddSubmonoid.aperySet",
-   "short": "Apéry set & levels"
+   "lean": "TauCeti/NumberTheory/NumericalSemigroup/Apery.lean:AddSubmonoid.aperySet"
   },
   {
    "id": "def_W0",
    "kind": "definition",
-   "name": "The number W₀",
+   "name": "The number $W_0$",
    "statement": "$W_0(S)=n|L|-q\\,d_q+\\rho$; by Eliahou--Fromentin Prop. 2.2, $W(S)=W_0(S)+p_q(|L|-q)$.",
    "status": "proved",
    "depends_on": [
@@ -76,13 +72,12 @@
     "EliahouFromentin2019"
    ],
    "lean": "lean/NumericalSemigroup/TauCetiPath.lean:NumericalSemigroup.TauCetiPath.W0",
-   "short": "W₀",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiPath.lean"
   },
   {
    "id": "def_concentrated",
    "kind": "definition",
-   "name": "Concentrated profile (k,0,0) at q = 4",
+   "name": "Concentrated profile $(k,0,0)$ at $q=4$",
    "statement": "$q=4$, $P\\cap L=P_1=\\{m\\}\\cup X_1$, $|P\\cap L|=k$; $u=|X_3\\cap2X_1|$, $v=|X_3\\cap3X_1|$, $w=|X_4\\cap D\\cap3X_1|$, $z=|X_4\\cap D\\cap4X_1|$, $\\mathrm{ov}_3$, $\\mathrm{ov}_4$; $R=3k(k-1)+\\binom k3$.",
    "status": "proved",
    "depends_on": [
@@ -92,13 +87,12 @@
     "EliahouFromentin2019"
    ],
    "lean": "lean/NumericalSemigroup/Section5.lean:NumericalSemigroup.Section5.firstLevelPrims",
-   "short": "Concentrated profile (k,0,0)",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/Section5.lean"
   },
   {
    "id": "prop45",
    "kind": "proposition",
-   "name": "Eliahou Proposition 4.5",
+   "name": "Eliahou Prop. 4.5",
    "statement": "For q≥2: d_q=∑_{i=0}^q α_i and |L(S)|=∑_{i=0}^{q-1}(q−i)α_i. Both identities are formalized on TauCeti aperySet in Prop45.lean (proposition_4_5_dq, proposition_4_5_L_card).",
    "status": "checked",
    "depends_on": [
@@ -110,19 +104,17 @@
     "Eliahou2018"
    ],
    "lean": "lean/NumericalSemigroup/Prop45.lean:NumericalSemigroup.TauCetiPath.proposition_4_5_dq",
-   "short": "Eliahou Prop. 4.5",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/Prop45.lean"
   },
   {
    "id": "thm_macaulay",
    "kind": "theorem",
-   "name": "Condensed Macaulay (Eliahou 2018, Theorem 5.10)",
+   "name": "Condensed Macaulay (Eliahou 2018, Thm 5.10)",
    "statement": "If $h_r=\\binom xr$ then $h_{r-1}\\ge\\binom{x-1}{r-1}$ and $h_{r+1}\\le\\binom{x+1}{r+1}$. The band consequence actually used by the paper is proved in Lean (lem_macaulaybands_lean, ValueBand.band_of_good_values); the full real-binomial condensed form (real $x$) is not formalized in Lean (miss_macaulay_lean).",
    "status": "cited",
    "refs": [
     "Eliahou2018"
-   ],
-   "short": "Condensed Macaulay"
+   ]
   },
   {
    "id": "prop_inclusions",
@@ -293,18 +285,17 @@
   {
    "id": "prop_D",
    "kind": "proposition",
-   "name": "Counterexample family for Eliahou–Fromentin Conjecture 4.3",
+   "name": "Family refuting Conjecture 4.3",
    "statement": "$m\\ge10$, $S_m=\\langle m,m+2,m+3\\rangle\\cup[3m+2,\\infty)$: $q=4$, $\\rho=m-2$, profile $(1,2,0)$, $W_0-\\rho=-3$.",
    "status": "proved",
    "depends_on": [
     "def_W0"
-   ],
-   "short": "EF 4.3 counterexample family"
+   ]
   },
   {
    "id": "conj43",
    "kind": "conjecture",
-   "name": "Eliahou–Fromentin Conjecture 4.3",
+   "name": "Eliahou--Fromentin Conjecture 4.3",
    "statement": "The minimum of $W_0-\\rho$ at $q=4$ is attained exactly in the concentrated $B_3$ configuration.",
    "status": "refuted",
    "depends_on": [
@@ -312,20 +303,18 @@
    ],
    "refs": [
     "EliahouFromentin2019"
-   ],
-   "short": "EF Conjecture 4.3"
+   ]
   },
   {
    "id": "cor_43false",
    "kind": "corollary",
-   "name": "Refutation of Eliahou–Fromentin Conjecture 4.3",
+   "name": "Conjecture 4.3 is false",
    "statement": "Refuted by $S_m$ with $W_0-\\rho=-3$.",
    "status": "proved",
    "depends_on": [
     "prop_D",
     "conj43"
-   ],
-   "short": "Refutation of EF 4.3"
+   ]
   },
   {
    "id": "prop_C",
@@ -364,7 +353,7 @@
   {
    "id": "depth5_naive",
    "kind": "proposition",
-   "name": "Depth-5 analogue of EF 4.3: counterexample at (q,ρ,n)=(5,5,3)",
+   "name": "Naive depth-5 analogue is false",
    "statement": "$S=\\langle19,26,27\\rangle\\cup[90,\\infty)$ has $q=5$, $\\rho=5$, $n=3$, $|L|=23$, $d_5=15$, $W_0=-1<0=-\\binom34$; $W=71$. (lead Lean witness check.)",
    "status": "refuted",
    "depends_on": [
@@ -373,13 +362,12 @@
    "refs": [
     "EliahouFromentin2019"
    ],
-   "lean": "research/recursion-depth/m8/StructuralCert.lean:StructuralCert.q5_n3",
-   "short": "Depth-5 analogue counterexample"
+   "lean": "research/recursion-depth/m8/StructuralCert.lean:StructuralCert.q5_n3"
   },
   {
    "id": "conj_phi5",
    "kind": "conjecture",
-   "name": "Corrected depth-five candidate Φ_5",
+   "name": "Corrected depth-five candidate Phi_5 (proved)",
    "statement": "Proved: for every numerical semigroup with q=5, W0(S)>=Phi_5(n)=-C(n,4)-n(n-1)^2/2 (thm_depth5_general). For concentrated profiles W0-rho>=Phi_5(n) holds and is sharp (thm_depth5concentrated, thm_depth5sharp); for non-concentrated profiles the strong form W0-rho>=Phi_5(n) is false at every n>=3 (prop_depth5_strong_false). Depth6/7 concentrated bounds are separate (thm_depth6_concentrated, thm_depth7_concentrated).",
    "status": "proved",
    "depends_on": [
@@ -398,13 +386,12 @@
    "refs": [
     "EliahouFromentin2019",
     "Delgado2020Survey"
-   ],
-   "short": "Corrected depth-five Φ_5"
+   ]
   },
   {
    "id": "conj42",
    "kind": "conjecture",
-   "name": "Eliahou–Fromentin Conjecture 4.2",
+   "name": "Eliahou--Fromentin Conjecture 4.2",
    "statement": "$q=4$ and $|P\\cap L|=n$ implies $W_0(S)\\ge-\\binom n3$. Proved for every profile at $q=4$ by the audited five-case proof in results/general-q4-complete.md; full Lean formalization remains missing (miss_general_q4_lean).",
    "status": "proved",
    "depends_on": [
@@ -414,14 +401,13 @@
    ],
    "refs": [
     "EliahouFromentin2019"
-   ],
-   "short": "EF Conjecture 4.2"
+   ]
   },
   {
    "id": "conj_wilf",
    "kind": "conjecture",
    "name": "Wilf's conjecture",
-   "statement": "$W(S)=e|L|-c\\ge0$ for every numerical semigroup. Open. $W\\ge W_0$ reduces it to $W_0$ bounds. New partial results (swarm smxvutgft): concentrated Phi_q bound for n=2 at every q>=4 and for n>=q at every q>=4; W>=0 on the entire shifted family with explicit margin W>=2+D*C_q; conductor-truncation defect identity; exact p_q form of completion. No counterexample found; previous checked ranges (sparse |L|<=18 at q=6, |L|<=q+14 at q>=7, exact/random searches) stand. New (swarm smxw0w1t5): W_0>=0 proved for every n=2 semigroup at all depths (thm_n2_W0_nonnegative); Svoray 2026 Theorem A(3) gives W>=0 for n<=4/e<=4; exhaustive q=4 checks through m=17 (251,340,288 semigroups) show W>=0 and only four W_0<0 cases; no counterexample found. Improved sparse ranges (swarm smxw0w1t5, m4): W>=0 for q>=9, |L|<=2q+7 (also 9<=q<=36, |L|<=2q+8; 9<=q<=18, |L|<=2q+9), extending previous |L|<=q+15. New depth-4 concentrated gap-J theorem (m7): W>=0 and p_4 gap bound in the interval region 2alpha>=m, 2beta<m+alpha, covering all EF B_3 near-misses. Profile identity/criteria and Svoray Section 4 audit added (m1); profile relaxation dead end recorded. Gluing/dilation preservation and minimal-|L| counterexample exclusion added (m3). New: Wilf for all |L|<=14 (m8); sharpened deficit bound and near-miss conditions. Semigroup-tree transfer identities and minimal-genus counterexample reduction added (m2); all 8 swarm members accepted. UPDATE 2026-12-20 (swarm smxw52f2n): new accepted results: strong concentrated Phi bound at q=8,9 all n and q=10,n=9 (thm_m7_strong_phi_q8_q9); ordinary and strong concentrated Phi bounds refuted at q=18,n=10 and q=78,n=5 (Bacher families, ex_concentrated_phi_q18_n10_bacher, ex_concentrated_phi_q78_n5_bacher), strong refuted at q=20,n=3; corrected universal concentrated bound W0-rho>=B_q(n)>=n^2-C(n+q-1,q-1) (thm_corrected_concentrated_band_bound); exact gluing/dilation/tree W0 theorems (thm_m3_gluing_W0_all_generators_below_c, thm_m3_dilation_W0_criterion, thm_m3_tree_W0_transfer). No counterexample to Wilf yet. UPDATE 2026-12-20 (swarm smxw52f2n, second pass): depth-eight all-profile bound W0>=Phi_8(n) proved (m1, 123,264 exact certificates; thm_depth8_all_profiles_m1); strong concentrated bound proved at (10,3),(10,4),(11,3),(12,3) (m8) and independently at q=8,9 via self-capacity certificates (m6); ordinary/strong Phi concentrated bounds refuted in q>=8,3<=n<q (q18,n10; q78,n5; strong q20,n3); corrected bound W0-rho>=B_q(n)>=n^2-C(n+q-1,q-1) proved (thm_corrected_concentrated_band_bound); carry-conflict incompatibility lemma for concentrated profiles. Wilf still open; no counterexample.",
+   "statement": "$W(S)=e|L|-c\\ge0$ for every numerical semigroup. Open. $W\\ge W_0$ reduces it to $W_0$ bounds. New partial results (swarm smxvutgft): concentrated Phi_q bound for n=2 at every q>=4 and for n>=q at every q>=4; W>=0 on the entire shifted family with explicit margin W>=2+D*C_q; conductor-truncation defect identity; exact p_q form of completion. No counterexample found; previous checked ranges (sparse |L|<=18 at q=6, |L|<=q+14 at q>=7, exact/random searches) stand. New (swarm smxw0w1t5): W_0>=0 proved for every n=2 semigroup at all depths (thm_n2_W0_nonnegative); Svoray 2026 Theorem A(3) gives W>=0 for n<=4/e<=4; exhaustive q=4 checks through m=17 (251,340,288 semigroups) show W>=0 and only four W_0<0 cases; no counterexample found. Improved sparse ranges (swarm smxw0w1t5, m4): W>=0 for q>=9, |L|<=2q+7 (also 9<=q<=36, |L|<=2q+8; 9<=q<=18, |L|<=2q+9), extending previous |L|<=q+15. New depth-4 concentrated gap-J theorem (m7): W>=0 and p_4 gap bound in the interval region 2alpha>=m, 2beta<m+alpha, covering all EF B_3 near-misses. Profile identity/criteria and Svoray Section 4 audit added (m1); profile relaxation dead end recorded. Gluing/dilation preservation and minimal-|L| counterexample exclusion added (m3). New: Wilf for all |L|<=14 (m8); sharpened deficit bound and near-miss conditions. Semigroup-tree transfer identities and minimal-genus counterexample reduction added (m2); all 8 swarm members accepted. UPDATE 2026-12-20 (swarm smxw52f2n): new accepted results: strong concentrated Phi bound at q=8,9 all n and q=10,n=9 (thm_m7_strong_phi_q8_q9); ordinary and strong concentrated Phi bounds refuted at q=18,n=10 and q=78,n=5 (Bacher families, ex_concentrated_phi_q18_n10_bacher, ex_concentrated_phi_q78_n5_bacher), strong refuted at q=20,n=3; corrected universal concentrated bound W0-rho>=B_q(n)>=n^2-C(n+q-1,q-1) (thm_corrected_concentrated_band_bound); exact gluing/dilation/tree W0 theorems (thm_m3_gluing_W0_all_generators_below_c, thm_m3_dilation_W0_criterion, thm_m3_tree_W0_transfer). No counterexample to Wilf yet. UPDATE 2026-12-20 (swarm smxw52f2n, second pass): depth-eight all-profile bound W0>=Phi_8(n) proved (m1, 123,264 exact certificates; thm_depth8_all_profiles_m1); strong concentrated bound proved at (10,3),(10,4),(11,3),(12,3) (m8) and independently at q=8,9 via self-capacity certificates (m6); ordinary/strong Phi concentrated bounds refuted in q>=8,3<=n<q (q18,n10; q78,n5; strong q20,n3); corrected bound W0-rho>=B_q(n)>=n^2-C(n+q-1,q-1) proved (thm_corrected_concentrated_band_bound); carry-conflict incompatibility lemma for concentrated profiles. Wilf still open; no counterexample. UPDATE 2026-12-20 (swarm smxwagqtv, 6 accepted submissions): no counterexample found. New proved results: q=4 concentrated n=3 all-m classification W_0<0 iff ρ=0,α=(1,2,0,3,4), then W=9m−91≥35 (thm_q4_concentrated_n3_all_m); three nonconcentrated n=3 profiles settled (thm_q4_n3_nonconcentrated_profiles); level-pair sumset/carry decomposition and finite bottleneck (lem_level_pair_sumset_decomposition); mixed-B3 nonconcentrated depth-4 near-miss family W_0<0<W (ex_mixed_b3_nonconcentrated_nearmiss_family); general Gap-J/theta/sumset framework, depth-4 extensions and new Wilf case α_3≤K (thm_gapj_general_theta_sumset, thm_q4_gapj_extensions_regionB), clean-allocation theorem and Delgado gaps (thm_clean_allocation_gapj_even_depth, thm_delgado_family_gaps_even_depth); sparse Wilf range 4≤q≤25, |L|≤3q−1 (thm_wilf_sparse_q_le_25_L_le_3q_minus_1), so any counterexample has q≥26 or |L|≥3q; gap-chain descent/critical edges and primitive-deletion bound (thm_gap_chain_descent_local_edges, lem_primitive_deletion_minimal_L_bound). Top-heavy branch remains open; concentrated compensation shortcut refuted (miss_m5_truncation_slack_compensation).",
    "status": "open",
    "depends_on": [
     "def_wilf",
@@ -450,13 +436,12 @@
     "Svoray2026",
     "Kaplan2012",
     "Sammartano2012"
-   ],
-   "short": "Wilf's conjecture (open)"
+   ]
   },
   {
    "id": "miss_general_q4",
    "kind": "lemma",
-   "name": "General q = 4 audit and repair record (all profiles)",
+   "name": "General q=4 audit/repair record (all profiles)",
    "statement": "The five audit defects are repaired and three further presentation defects fixed in research/general-q4/proof.md / results/general-q4-complete.md: finitebc $b+c$ lemma for $k\\le3$, Section 4 sumset bounds $X_3\\cap3A=\\emptyset$ and $Y\\cap4A=\\emptyset$, and the general-$A$ cumulative $H_2$ count. Checked by verify_general_q4.py (20,066 semigroups m<=9, brute-force Hilbert counts m<=7, 26-state finitebc), fixed verify_repairs_independent.py (6,111 semigroups, 312,467 tuples), NativeAudit m<=13, and generator-tree enumeration m<=16 (77,441,735 semigroups).",
    "status": "checked",
    "depends_on": [
@@ -470,8 +455,7 @@
     "Eliahou2018"
    ],
    "task": "apply the five audit repairs to research/general-q4/proof.md and machine-check the result in Lean",
-   "lean": "research/general-q4/GeneralQ4Arithmetic.lean:GeneralQ4.slack_identity_cleared",
-   "short": "General q=4 audit record"
+   "lean": "research/general-q4/GeneralQ4Arithmetic.lean:GeneralQ4.slack_identity_cleared"
   },
   {
    "id": "miss_lean_formal",
@@ -499,7 +483,7 @@
   {
    "id": "miss_depth5_phi5",
    "kind": "lemma",
-   "name": "General depth-five p4=0 bound",
+   "name": "General depth-five p4=0 bound (proved)",
    "statement": "Proved in results/depth5-phi5-general.md and thm_depth5_general: for q=5, p4=0, p1>=2, p2+p3>0 one has W0(S)>=Phi_5(n); combined with p1=1 (thm_depth5_p1one), concentrated, n<=2 and p4-deletion this proves the corrected depth-five bound for all profiles.",
    "status": "proved",
    "depends_on": [
@@ -813,7 +797,7 @@
   {
    "id": "def_tauCeti_api",
    "kind": "definition",
-   "name": "Project depth/profile/W₀ API on TauCeti",
+   "name": "Project depth/profile/W0 API on TauCeti",
    "statement": "Project invariants mult, conductor, frob, q, rho, L, apery, primitives, Pleft, Xlevel, dq, W and W0 are defined on AddSubmonoid ℕ using TauCeti IsNumericalSemigroup, numericalMultiplicity, numericalConductor, numericalFrobenius and aperySet; apery_card uses TauCeti ncard_aperySet.",
    "status": "checked",
    "depends_on": [
@@ -826,13 +810,12 @@
    "refs": [
     "Eliahou2018"
    ],
-   "short": "TauCeti API (depth, W₀)",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiPath.lean"
   },
   {
    "id": "def_phi5",
    "kind": "definition",
-   "name": "The corrected polynomial Φ₅",
+   "name": "The corrected polynomial Φ5",
    "statement": "Φ5(n)=−C(n,4)−n(n−1)^2/2=−n(n−1)(n^2+7n−6)/24; values 0,−1,−6,−19,−45,−90,−161,−266 for n=1..8.",
    "status": "proved",
    "depends_on": [
@@ -842,7 +825,6 @@
    "refs": [
     "EliahouFromentin2019"
    ],
-   "short": "Φ₅",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/Depth5Concentrated.lean"
   },
   {
@@ -865,7 +847,7 @@
   {
    "id": "def_phi_q",
    "kind": "definition",
-   "name": "The shifted-B polynomial Φ_q",
+   "name": "The shifted-B polynomial Phi_q",
    "statement": "For q>=4, $\\Phi_q(n)=n(n-1)(q-1)+\\sum_{r=2}^{q-2}(n(q-r-1)-q)\\binom{n+r-2}{r}-q\\binom{n+q-3}{q-1}$. Equivalently $-\\Phi_q(n)=\\binom n3+\\sum_{r=4}^{q-1}\\binom{n+r-2}{r}$. Thus $\\Phi_4(n)=-\\binom n3$, $\\Phi_5(n)=-\\binom n4-n(n-1)^2/2$, $\\Phi_6(n)=-\\binom n3-\\binom{n+2}4-\\binom{n+3}5$, with values $\\Phi_6(1..8)=0,-2,-12,-40,-101,-216,-413,-728$.",
    "status": "proved",
    "depends_on": [
@@ -874,8 +856,7 @@
    "refs": [
     "EliahouFromentin2019"
    ],
-   "lean": "research/wilf-depth6/m7-certificates/Arithmetic.lean:Depth6.Phi",
-   "short": "Φ_q"
+   "lean": "research/wilf-depth6/m7-certificates/Arithmetic.lean:Depth6.Phi"
   },
   {
    "id": "lem_band_hilbert_general",
@@ -1647,7 +1628,7 @@
   {
    "id": "thm_general_q4",
    "kind": "theorem",
-   "name": "Eliahou–Fromentin Conjecture 4.2 at q = 4, all profiles",
+   "name": "Eliahou--Fromentin Conjecture 4.2 at $q=4$, all profiles",
    "statement": "For every numerical semigroup $S$ with $q(S)=4$ and $n=|P\\cap L|$, $W_0(S)\\ge-\\binom n3$. Proof: the five cases concentrated, $p_2=0$, $p_1=1$, $P_3$-elimination, central cover all profiles (results/general-q4-complete.md). Lean: arithmetic/case inequalities and finitebc are compiled in lean/NumericalSemigroup/GeneralQ4.lean; full theorem missing (miss_general_q4_lean).",
    "status": "proved",
    "depends_on": [
@@ -1665,7 +1646,6 @@
     "Eliahou2018"
    ],
    "lean": "lean/NumericalSemigroup/GeneralQ4Assembly.lean:NumericalSemigroup.GeneralQ4Assembly.generalQ4Statement_holds",
-   "short": "EF Conjecture 4.2 at q = 4",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/GeneralQ4Assembly.lean"
   },
   {
@@ -1714,7 +1694,7 @@
   {
    "id": "miss_macaulay_lean",
    "kind": "lemma",
-   "name": "Condensed Macaulay instance in Lean",
+   "name": "Condensed Macaulay (Theorem 5.10) and Lemma 5.6 in Lean (closed)",
    "statement": "Eliahou 2018 Section 5 is formalized in Lean: Proposition 5.3 (binomial representations), Lemma 5.6 (realChoose monotonicity/bijection), Lemma 5.7 (Lovasz), Proposition 5.8, Theorem 5.9, the ABREGO-FERNANDEZ-MERCHANT-LLANO shadow inequality and monomial shadow theorem, integer Macaulay Theorem 5.5 for standard graded algebras over a field (integerMacaulay_of_gradedQuotient / integerMacaulay_of_standardGraded and MvPolynomial homogeneous-ideal wrapper), condensed Macaulay Theorem 5.10 + Lemma 5.6 normal forms (condensedMacaulay_of_standardGraded / eliahou_theorem_5_10), band inequality, consequences (2.1)-(2.3), and concrete quotient instantiations (Q4 concentrated, general q=4 H1/H1'/H2, q=5 band survivors).",
    "status": "proved",
    "depends_on": [
@@ -1727,13 +1707,12 @@
     "lem_weighted_shadow"
    ],
    "task": "formalize Eliahou 2018 Theorem 5.10 and Lemma 5.6 (generalized real binomials) for arbitrary standard graded algebras over a field; the band consequence is already proved in HilbertBand.lean/ValueBand.lean",
-   "lean": "lean/NumericalSemigroup/MacaulayReal/Section5Complete.lean:NumericalSemigroup.Macaulay.eliahou_theorem_5_10; eliahou_theorem_5_5; lean/NumericalSemigroup/MacaulayReal/StandardGradedMacaulay.lean:integerMacaulay_of_standardGraded",
-   "short": "Condensed Macaulay in Lean"
+   "lean": "lean/NumericalSemigroup/MacaulayReal/Section5Complete.lean:NumericalSemigroup.Macaulay.eliahou_theorem_5_10; eliahou_theorem_5_5; lean/NumericalSemigroup/MacaulayReal/StandardGradedMacaulay.lean:integerMacaulay_of_standardGraded"
   },
   {
    "id": "miss_graded_quotient_lean",
    "kind": "lemma",
-   "name": "Quotient algebra dimensions in Lean",
+   "name": "General-profile quotient algebras and Hilbert functions in Lean (closed)",
    "statement": "General-profile quotient algebras H1=(1,n-1,a+u+b2,v+w,z), H1'=(1,n-1,a+u,v+w,z), H2=(1,p1-1,a,r,b4), and p1=1 quotient (1,n-1,u,w,0) are constructed as standard graded monomial quotients over any field with canonical bases and degree 1-4 Hilbert identifications on NS (GeneralProfileQuotients.lean) and TauCeti (TauCetiQuotients.lean); exact survivor decompositions and alpha identities (6.1) are proved.",
    "status": "proved",
    "depends_on": [
@@ -1746,13 +1725,12 @@
    ],
    "task": "construct the general-profile standard graded quotient algebras over a field and prove the Hilbert function identifications (6.2)-(6.4), (7.1)-(7.3) and the p1=1 quotient (1,n-1,u,w,0)",
    "lean": "lean/NumericalSemigroup/GeneralProfileQuotients.lean:NumericalSemigroup.GeneralQ4.H1Card_eq_H1Seq; H1'Card_eq_H1'Seq; H2Card_eq_H2Seq; H1'Card_p1_eq_one_seq; lean/NumericalSemigroup/TauCetiQuotients.lean:NumericalSemigroup.TauCetiQuotients.H1Card_eq_H1Seq_tauCeti",
-   "short": "Quotient dimensions in Lean",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/GeneralProfileQuotients.lean"
   },
   {
    "id": "miss_ns_tauceti_bridge",
    "kind": "lemma",
-   "name": "NS ↔ TauCeti representation bridge",
+   "name": "NS ↔ TauCeti representation bridge (done)",
    "statement": "Bridge complete in NSBridge.lean: NS.toAddSubmonoid and TauCetiPath.toNS (with properness `ne_top_of_two_le_q`) give the two-way correspondence and all invariants used by $W_0$ are proved equal (mult, conductor, frob, q, rho, L, Pleft, primitives, Xlevel, Plevel, alpha, dq, W, W0); `dqT_eq_dq` and `proposition_4_5_dq_for_W0` connect Prop. 4.5 to the `dq` used by $W_0$; concentration and the profile predicate transfer; `theorem_C_concentrated_of_exists_macaulayBounds` transfers Theorem C to the TauCeti base.",
    "status": "checked",
    "depends_on": [
@@ -1761,13 +1739,12 @@
     "lem_prop45_dq_for_W0"
    ],
    "lean": "lean/NumericalSemigroup/NSBridge.lean:NumericalSemigroup.NS.toAddSubmonoid",
-   "short": "NS ↔ TauCeti bridge",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/NSBridge.lean"
   },
   {
    "id": "miss_general_q4_lean",
    "kind": "theorem",
-   "name": "Full general q = 4 Lean theorem",
+   "name": "Full general q=4 Lean theorem (closed)",
    "statement": "All-profile depth-four theorem W0(S) >= -C(|Pleft|,3) for every S : NS with q(S)=4 is unconditional in Lean (GeneralQ4Assembly.generalQ4Statement_holds / generalQ4_W0_NS), as is its TauCeti corollary generalQ4_tauCeti. Assembled from concentrated all-k, p2=0 via T, p1=1, central p3=0, and P3-elimination via U.",
    "status": "proved",
    "depends_on": [
@@ -1780,7 +1757,6 @@
    ],
    "task": "complete the Lean formalization of W0(S) >= -C(|P cap L|,3) for all q=4 profiles; the concentrated case (Thm C) and the NS/TauCeti bridge are done",
    "lean": "lean/NumericalSemigroup/GeneralQ4Assembly.lean:NumericalSemigroup.GeneralQ4Assembly.generalQ4Statement_holds; generalQ4_W0_NS; generalQ4_tauCeti",
-   "short": "General q=4 Lean theorem",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/GeneralQ4Assembly.lean"
   },
   {
@@ -1862,7 +1838,7 @@
   {
    "id": "prop_depth5_strong_false",
    "kind": "proposition",
-   "name": "Counterexample to the strong depth-five form",
+   "name": "Strong depth-five form W0-rho>=Phi_5 is false",
    "statement": "W0(S)-rho(S) >= Phi_5(n) fails for non-concentrated p4=0 depth-five semigroups at every n>=3. Witness S=<22,24,27> union [90,infinity): m=22,c=90,q=5,rho=20, profile (1,2,0,0), n=3, |L|=21, d5=15, W0=8, W0-rho-Phi_5(3)=-6. All-n family: m=20D+5, e0=4D+1, D=5^{n-3}, B={m+e0+b: b in {0,1,5,...,5^{n-3}}}, c=4m+e0, S=<{m} union B> union [c,inf), profile (1,n-1,0,0), W0-rho-Phi_5(n)=-n(n-1), ordinary margin 16*5^{n-3}+4-n(n-1)>0.",
    "status": "refuted",
    "depends_on": [
@@ -1873,7 +1849,6 @@
     "EliahouFromentin2019"
    ],
    "lean": "lean/NumericalSemigroup/Depth5Witness.lean:Depth5Witness.witness_22_24_27",
-   "short": "Strong depth-5 form: counterexample",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/Depth5Witness.lean"
   },
   {
@@ -2105,7 +2080,7 @@
    "id": "key_lemma_concentrated_allq",
    "kind": "lemma",
    "status": "refuted",
-   "name": "Concentrated Key Lemma: Φ_q bound at every depth",
+   "name": "Key Lemma: concentrated Phi_q bound at every depth (refuted in q>=8,3<=n<q)",
    "statement": "REFUTED for q>=8, 3<=n<q: S=<4677,5681,5682,5737,5747> U [52794,inf) has q=12, n=5 concentrated, W0-rho=-1347 < -1340=Phi_12(5). An infinite family FamilyQ12N5 with the same invariants and defect -7 is formalized. The cases n=2 (all q>=4), n>=q (all q>=4), and q=4,5 all profiles are proved; the concentrated Key Lemma formula fails in the open range.",
    "depends_on": [
     "def_W0",
@@ -2127,7 +2102,6 @@
    ],
    "task": "No longer open as stated: refuted at (q,n)=(12,5) by ex_key_lemma_counterexample_q12_n5. See miss_corrected_concentrated_phi_q for the corrected-bound task.",
    "lean": "lean/NumericalSemigroup/KeyLemmaRangeWitness.lean:KeyLemmaRangeWitness.counterexample_check; lean/NumericalSemigroup/FamilyQ12N5.lean:NumericalSemigroup.FamilyQ12N5.family_counterexample",
-   "short": "Concentrated Key Lemma",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaRangeWitness.lean"
   },
   {
@@ -2154,8 +2128,8 @@
    "id": "key_lemma_wilf_completion",
    "kind": "lemma",
    "status": "open",
-   "name": "Key inequality: from W₀ to Wilf",
-   "statement": "For every numerical semigroup S with q=q(S), n=|P cap L|, W(S)=(|L|/q)W_0(S)+((|L|-q)/q)(c-n|L|); equivalently |L|W_0(S)>=(|L|-q)(n|L|-c). Exact top-primitive forms (m8): with p_q+d_q=m and c=qm-rho, W_0=n|L|-c+q*p_q and W=p_q|L|-(c-n|L|); W_0<0 iff q*p_q<c-n|L|. Partial results: (i) every shifted-family semigroup satisfies W>=2+D*C_q>=2 with C_q=(q-3)(q^3-5q^2+8q-12)/4 (m8_thm_shifted_family_wilf); The former item (ii) was the conditional statement that if the concentrated Key Lemma held then p_q(|L|-q)>=-Phi_q(n) would suffice; the concentrated Key Lemma is now REFUTED at (q,n)=(12,5) (ex_key_lemma_counterexample_q12_n5), so this yields no general completion criterion; (iii) conductor truncation gives G_q(S)=G_{q-1}(T)+R_q with R_q=(n-1)(d_q-alpha_q)+B_{q-1}-q*alpha_q (thm_m5_first_counterexample_top_heavy); (iv) for n=2, W_0>=0 follows from the n=2 Key Lemma when p_q>=1; no-top chains have W_0>0, and the remaining top-chain inequality is 2*sum_{r=2}^{u-1} b_r <= B(u-1)+rho (independent m2 notes). OPEN in general: prove |L|W_0>=(|L|-q)(n|L|-c) in n|L|<c, or a gap-J/top-strip lower bound on p_q, or classify near-misses W_0<0. NEW (swarm smxw0w1t5, 2026-12-20): (v) for n=2, Theorem thm_n2_W0_nonnegative proves W_0(S)>=0 for ALL profiles and ALL depths q>=2, with equality classification (top case plus residue-sum/initial-segment conditions); hence W>=0 and completion |L|W_0>=(|L|-q)(2|L|-c) hold for every n=2 semigroup; exact checks cover 1,642,852 n=2 semigroups (m<=60,q<=8). (vi) Svoray 2026 Theorem A(3) (node lem_svoray_nle4_wilf) gives W>=0 for n<=4 and e<=4, reducing any counterexample to n>=5, e>=5, q>=4, m>=20. (vii) Exhaustive q=4 checks through m=17 (251,340,288 semigroups) find W>=0 everywhere and only four W_0<0 cases (all n=3, W_0=-1, W>=35). (viii) General conductor-truncation identities express W(S)-W(T)=-alpha_q|L(T)|+e(S)H-m; a minimal-depth counterexample would satisfy W(T)>=0 and alpha_q|L(T)|>W(T)+e(S)H-m. (ix) General conductor truncation (thm_truncation_general_identities): W(S)-W(T)=e(S)H-m-alpha_q|L(T)|; every minimal-depth counterexample is top-heavy (lem_minimal_counterexample_top_heavy), and at q=4 the case alpha_4=0 is settled (prop_q4_alpha4_zero_completion); the relaxed recurrence dead-end is ex_relaxed_concentrated_recurrence_dead_end. (x) Improved deficit-pair bound (thm_sparse_wilf_improved): D_Ap<=P_{q-1}(Delta) yields W>=0 for q>=9 and |L|<=2q+7, 9<=q<=36 |L|<=2q+8, 9<=q<=18 |L|<=2q+9, plus q=6 |L|<=19 and q=8 |L|<=25. (xi) Top-strip decomposition and depth-4 concentrated gap-J theorem (thm_q4_concentrated_gapJ): if P cap L={m} union X_1 with alpha=min(X_1-m), beta=max(X_1-m), 2alpha>=m and 2beta<m+alpha, then p_4>=max(0,m+alpha-2beta-1) and W>=0; covers all EF B_3 near-misses. (xii) Profile identity W=(e-q)Sigma+eD+q(n-1-alpha_q)+rho and criteria (thm_completion_criteria); the profile relaxation is insufficient (ex_profile_relaxation_dead_end); criteriod (C) remains conjectural (conj_q4_criterion_C). (xiii) Gluing/dilation formulas and minimal-counterexample descent (cor_minimal_counterexample_not_gluing_dilation); infinite families outside known criteria (ex_families_outside_criteria). (xiv) Sharpened deficit-pair bound with zero-deficit term (thm_sharpened_deficit_pair_bound) yields all |L|<=14 (thm_L_le_14_wilf), new sparse ranges (q=5 Delta<=10, q=6<=14, q=7<=16, q=8<=18, q=9<=20 after searches), and near-miss necessary conditions (cor_nearmiss_necessary_conditions). (xv) Semigroup-tree exact transfer identity and minimal-genus counterexample dichotomy (thm_tree_transfer_identity, thm_tree_minimal_counterexample_reduction); exact tree checks through genus 18 (check_tree_genus18).",
+   "name": "Key inequality: from W_0 to Wilf",
+   "statement": "For every numerical semigroup S with q=q(S), n=|P cap L|, W(S)=(|L|/q)W_0(S)+((|L|-q)/q)(c-n|L|); equivalently |L|W_0(S)>=(|L|-q)(n|L|-c). Exact top-primitive forms (m8): with p_q+d_q=m and c=qm-rho, W_0=n|L|-c+q*p_q and W=p_q|L|-(c-n|L|); W_0<0 iff q*p_q<c-n|L|. Partial results: (i) every shifted-family semigroup satisfies W>=2+D*C_q>=2 with C_q=(q-3)(q^3-5q^2+8q-12)/4 (m8_thm_shifted_family_wilf); The former item (ii) was the conditional statement that if the concentrated Key Lemma held then p_q(|L|-q)>=-Phi_q(n) would suffice; the concentrated Key Lemma is now REFUTED at (q,n)=(12,5) (ex_key_lemma_counterexample_q12_n5), so this yields no general completion criterion; (iii) conductor truncation gives G_q(S)=G_{q-1}(T)+R_q with R_q=(n-1)(d_q-alpha_q)+B_{q-1}-q*alpha_q (thm_m5_first_counterexample_top_heavy); (iv) for n=2, W_0>=0 follows from the n=2 Key Lemma when p_q>=1; no-top chains have W_0>0, and the remaining top-chain inequality is 2*sum_{r=2}^{u-1} b_r <= B(u-1)+rho (independent m2 notes). OPEN in general: prove |L|W_0>=(|L|-q)(n|L|-c) in n|L|<c, or a gap-J/top-strip lower bound on p_q, or classify near-misses W_0<0. NEW (swarm smxw0w1t5, 2026-12-20): (v) for n=2, Theorem thm_n2_W0_nonnegative proves W_0(S)>=0 for ALL profiles and ALL depths q>=2, with equality classification (top case plus residue-sum/initial-segment conditions); hence W>=0 and completion |L|W_0>=(|L|-q)(2|L|-c) hold for every n=2 semigroup; exact checks cover 1,642,852 n=2 semigroups (m<=60,q<=8). (vi) Svoray 2026 Theorem A(3) (node lem_svoray_nle4_wilf) gives W>=0 for n<=4 and e<=4, reducing any counterexample to n>=5, e>=5, q>=4, m>=20. (vii) Exhaustive q=4 checks through m=17 (251,340,288 semigroups) find W>=0 everywhere and only four W_0<0 cases (all n=3, W_0=-1, W>=35). (viii) General conductor-truncation identities express W(S)-W(T)=-alpha_q|L(T)|+e(S)H-m; a minimal-depth counterexample would satisfy W(T)>=0 and alpha_q|L(T)|>W(T)+e(S)H-m. (ix) General conductor truncation (thm_truncation_general_identities): W(S)-W(T)=e(S)H-m-alpha_q|L(T)|; every minimal-depth counterexample is top-heavy (lem_minimal_counterexample_top_heavy), and at q=4 the case alpha_4=0 is settled (prop_q4_alpha4_zero_completion); the relaxed recurrence dead-end is ex_relaxed_concentrated_recurrence_dead_end. (x) Improved deficit-pair bound (thm_sparse_wilf_improved): D_Ap<=P_{q-1}(Delta) yields W>=0 for q>=9 and |L|<=2q+7, 9<=q<=36 |L|<=2q+8, 9<=q<=18 |L|<=2q+9, plus q=6 |L|<=19 and q=8 |L|<=25. (xi) Top-strip decomposition and depth-4 concentrated gap-J theorem (thm_q4_concentrated_gapJ): if P cap L={m} union X_1 with alpha=min(X_1-m), beta=max(X_1-m), 2alpha>=m and 2beta<m+alpha, then p_4>=max(0,m+alpha-2beta-1) and W>=0; covers all EF B_3 near-misses. (xii) Profile identity W=(e-q)Sigma+eD+q(n-1-alpha_q)+rho and criteria (thm_completion_criteria); the profile relaxation is insufficient (ex_profile_relaxation_dead_end); criteriod (C) remains conjectural (conj_q4_criterion_C). (xiii) Gluing/dilation formulas and minimal-counterexample descent (cor_minimal_counterexample_not_gluing_dilation); infinite families outside known criteria (ex_families_outside_criteria). (xiv) Sharpened deficit-pair bound with zero-deficit term (thm_sharpened_deficit_pair_bound) yields all |L|<=14 (thm_L_le_14_wilf), new sparse ranges (q=5 Delta<=10, q=6<=14, q=7<=16, q=8<=18, q=9<=20 after searches), and near-miss necessary conditions (cor_nearmiss_necessary_conditions). (xv) Semigroup-tree exact transfer identity and minimal-genus counterexample dichotomy (thm_tree_transfer_identity, thm_tree_minimal_counterexample_reduction); exact tree checks through genus 18 (check_tree_genus18). UPDATE 2026-12-20 (swarm smxwagqtv): the completion inequality is now proved for 4≤q≤25, |L|≤3q−1 (m5 Theorem 1; any counterexample has q≥26 or |L|≥3q), for q=4 concentrated n=3 (all m) and three n=3 nonconcentrated profiles (m1), and all previously listed classes; the concentrated compensation shortcut is refuted at (12,5). Open in general as stated in the task.",
    "depends_on": [
     "def_W0",
     "def_wilf",
@@ -2190,8 +2164,7 @@
    "refs": [
     "EliahouFromentin2019"
    ],
-   "task": "The Key Lemma route is void in q>=8,3<=n<q (refuted at (12,5), where W=7798779>0). Prove the general completion inequality |L|W_0>=(|L|-q)(n|L|-c) in n|L|<c, or a gap-J/top-strip lower bound on p_q, or classify near-misses W_0<0 directly.",
-   "short": "Completion: from W₀ to Wilf"
+   "task": "The Key Lemma route is void in q>=8,3<=n<q (refuted at (12,5), where W=7798779>0). Prove the general completion inequality |L|W_0>=(|L|-q)(n|L|-c) in n|L|<c, or a gap-J/top-strip lower bound on p_q, or classify near-misses W_0<0 directly."
   },
   {
    "id": "lem_m4_activation_coordinates",
@@ -2268,7 +2241,7 @@
   {
    "id": "miss_m4_key_lemma_n_lt_q",
    "kind": "lemma",
-   "name": "Concentrated range q ≥ 8, 3 ≤ n < q",
+   "name": "Remaining concentrated range 3<=n<q at q>=8 (refuted)",
    "statement": "The proposed concentrated Phi_q bound in the range 3<=n<q at depth q>=8 is refuted at (q,n)=(12,5): S=<4677,5681,5682,5737,5747> union [52794,infinity) has W_0-rho=-1347 < -1340=Phi_12(5), defect -7. The positive envelope n>=q and the n=2 theorem remain valid; the q=4,5 all-profile and q=6,7 concentrated theorems remain valid. A corrected sharp bound for 3<=n<q remains open.",
    "status": "refuted",
    "depends_on": [
@@ -2281,7 +2254,6 @@
     "Eliahou2018"
    ],
    "task": "Find the sharp corrected lower bound for concentrated profiles with q>=8 and 3<=n<q; see miss_corrected_concentrated_phi_q.",
-   "short": "Concentrated range 3 ≤ n < q",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaRangeWitness.lean"
   },
   {
@@ -2341,15 +2313,14 @@
   {
    "id": "prop_m5_nonnegative_truncation_defect_false",
    "kind": "proposition",
-   "name": "Nonnegative one-step truncation defect: sufficient, not necessary",
+   "name": "Nonnegative one-step defect is not necessary (refuted sufficient shortcut)",
    "statement": "The assertion R_q>=0 for every concentrated S is false. S=<7,12>_[35,infinity) and T=<7,12>_[28,infinity) have q=5,4, n=2, |L|=11,8, d_q=4,3, alpha=(1,1,0,1,0,1),(1,1,0,1,0), F=2,4, hence R_5=2-4+C(4,4)=-1. Both semigroups nevertheless satisfy their Key-Lemma bounds.",
    "status": "refuted",
    "depends_on": [
     "lem_m5_truncation_gap_defect"
    ],
    "lean": ".ultramath/smxvutgft/m5/TruncationWitness.lean:ConcentratedTruncationWitness.q5_obstruction",
-   "refs": [],
-   "short": "One-step defect: sufficient, not necessary"
+   "refs": []
   },
   {
    "id": "ex_m5_shifted_truncation_zero_defect",
@@ -2368,16 +2339,15 @@
    "id": "miss_m5_truncation_slack_compensation",
    "kind": "lemma",
    "name": "Negative-defect truncation compensation",
-   "statement": "Remaining induction gap: starting from the proved depth-seven bound, prove for every concentrated S at q>=8 that R_q<0 implies G_{q-1}(T)+R_q>=0. Equivalently rule out the top-heavy condition q alpha_q>(n-1)(d_q-alpha_q)+B_{q-1} together with 0<=G_{q-1}(T)<-R_q. This would imply the concentrated Key Lemma at every depth by lem_m5_truncation_gap_defect.",
-   "status": "open",
+   "statement": "REFUTED (swarm smxwagqtv): the proposed implication 'for concentrated S at q≥8, R_q<0 ⇒ G_{q−1}(T)+R_q≥0' is FALSE. Witness S=<4677,5681,5682,5737,5747>∪[52794,∞) (q=12,n=5,ρ=3330,|L|=2133,d_12=1001,α=(1,4,0,10,20,35,56,0,84,120,165,220,286),W_0=1983,W=7,798,779): its truncation T has q=11,|L(T)|=1418,d_11=715,W_0(T)=2555,G_11(T)=201,H=715,B_11=364,R_12=−208, so 0≤G_11(T)=201<208=−R_12 and G_12(S)=G_11(T)+R_12=−7<0. Original statement was: prove R_q<0 implies G_{q−1}(T)+R_q≥0 for every concentrated S at q≥8, equivalently rule out qα_q>(n−1)(d_q−α_q)+B_{q−1} with 0≤G_{q−1}(T)<−R_q. Refuted by ex_key_lemma_truncation_top_heavy_q12_n5; verified by research/near-miss-topheavy/verify_witness_topheavy.py.",
+   "status": "refuted",
    "depends_on": [
     "thm_m5_first_counterexample_top_heavy",
     "thm_depth7_concentrated"
    ],
    "lean": ".ultramath/smxvutgft/m5/proof.md:Section 5",
    "refs": [],
-   "task": "Close the negative-R_q case using actual semigroup structure; abstract band data alone leave the known obstruction. Do not claim the all-q Key Lemma before this gap is closed.",
-   "short": "Truncation slack compensation"
+   "task": "No longer open: refuted by the q=12,n=5 witness (ex_key_lemma_truncation_top_heavy_q12_n5)."
   },
   {
    "id": "lem_level_additivity_bounds_m6",
@@ -2696,7 +2666,7 @@
   {
    "id": "m8_lem_concentrated_completion_threshold",
    "kind": "lemma",
-   "name": "Conditional top-primitive threshold",
+   "name": "Conditional top-primitive threshold (Key Lemma premise now refuted)",
    "statement": "Conditional arithmetic: for a concentrated profile with R=|L|-q>0, IF W_0(S)-rho(S)>=Phi_q(n) held, THEN W>=Phi_q(n)+p_q R and p_q R>=-Phi_q(n) would suffice for completion over the integers. The premise is now refuted in q>=8,3<=n<q by ex_key_lemma_counterexample_q12_n5, so no unconditional completion criterion follows; the exact arithmetic implication itself remains valid.",
    "status": "checked",
    "depends_on": [
@@ -2704,8 +2674,7 @@
     "ex_key_lemma_counterexample_q12_n5"
    ],
    "lean": ".ultramath/smxvutgft/m8/ShiftedCompletion.lean:ShiftedCompletion.key_bound_completion",
-   "refs": [],
-   "short": "Conditional top-primitive threshold"
+   "refs": []
   },
   {
    "id": "m8_lem_shifted_capacity",
@@ -2785,19 +2754,18 @@
   {
    "id": "m8_miss_general_concentrated_completion",
    "kind": "lemma",
-   "name": "General-profile top-primitive / left-count tradeoff",
-   "statement": "OPEN completion inequality: for |P cap L| >= 3, W0(S) < 0 => p_q(S)*(|L(S)|-q(S)) >= -W0(S) (equivalently W>=0 in the negative-W0 near-miss range). Proved for n<=2 (N2General.n2_general_W0_nonneg and completion_inequality_n2_*), q=4 all profiles (GeneralQ4Assembly), concentrated n>=q (KeyLemmaGeneral), concentrated q=5 and p1=1 depth5; and BoundedWilf classes. The concentrated Phi_q(n) Key Lemma is refuted for q>=8,3<=n<q (KeyLemmaRangeWitness; FamilyQ12N5), so it cannot be used. This completion inequality is the sole remaining hypothesis of the final conditional theorem wilf_nonneg_of_completion.",
+   "name": "General-profile top-primitive/left-count tradeoff",
+   "statement": "OPEN completion inequality: for |P∩L|≥3, W_0(S)<0 ⇒ p_q(S)(|L(S)|−q(S))≥−W_0(S) (equivalently W≥0 in the negative-W_0 near-miss range). Proved cases include: n≤2 (N2General); q=4 all profiles W_0≥−C(n,3) and the q=4 concentrated n=3 all-m classification thm_q4_concentrated_n3_all_m plus three n=3 nonconcentrated profiles; concentrated n≥q (KeyLemmaGeneral); concentrated q=5 and p1=1 depth5; the sparse range 4≤q≤25, |L|≤3q−1 (thm_wilf_sparse_q_le_25_L_le_3q_minus_1); BoundedWilf classes; and the mixed-B3 nonconcentrated near-miss family (ex_mixed_b3_nonconcentrated_nearmiss_family, W>0). The concentrated Φ_q(n) Key Lemma is refuted for q≥8,3≤n<q (KeyLemmaRangeWitness; FamilyQ12N5), so it cannot be used. This completion inequality is the sole remaining hypothesis of the final conditional theorem wilf_nonneg_of_completion. New necessary localization from this swarm: any counterexample W<0 must be top-heavy (α_q≥1), have q≥26 or |L|≥3q, and be outside all cited exact/sparse/embedding-dimension ranges. Additional finite localization from m6: the exact p_q-interval criterion (thm_m6_top_heavy_interval_criterion) and non-realisability certificates for q=4,rho=0,n=5,m<=35 and n=6,m<=40 (check_m6_top_heavy_q4_rho0_n5_n6).",
    "status": "missing",
    "depends_on": [
     "m8_lem_completion_pq_identity",
     "m8_thm_shifted_family_wilf"
    ],
    "lean": "lean/NumericalSemigroup/FinalConditional.lean:NumericalSemigroup.GeneralQ4Reductions.CompletionInequality",
-   "task": "Prove the completion inequality p_q(|L|-q) >= -W0 when W0<0 for |P cap L| >= 3, or find a counterexample; all other inputs are formalized.",
+   "task": "Prove the completion inequality p_q(|L|−q)≥−W_0 when W_0<0 for |P∩L|≥3 (now known one may assume q≥26 or |L|≥3q, α_q≥1), or find an exact counterexample; all other inputs are formalized in FinalConditional.lean.",
    "refs": [
     "EliahouFromentin2019"
    ],
-   "short": "Top-primitive / left-count tradeoff",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FinalConditional.lean"
   },
   {
@@ -2816,7 +2784,7 @@
   {
    "id": "miss_coord_strengthened_lp",
    "kind": "lemma",
-   "name": "Strengthened band LP at q ≥ 8, 3 ≤ n < q",
+   "name": "Strengthened band problem for q>=8, 3<=n<q (refuted)",
    "statement": "The target W_0(S)-rho(S)>=Phi_q(n) for concentrated S with q>=8 and 3<=n<q is FALSE: ex_key_lemma_counterexample_q12_n5 gives a semigroup at (q,n)=(12,5) with defect -7. The exact Boolean test still correctly records the first negative-gap Boolean tables satisfying (C) (q=11,n=4 gap -14; q=12,n=4 gap -16), and the q=12,n=5 table with path (2,2,2,2,3,3,3,3,3,13,13) and gap -7 is realized by that semigroup. Hence no system of necessary constraints can both admit all semigroups and imply Phi_q.",
    "status": "refuted",
    "depends_on": [
@@ -2830,13 +2798,12 @@
     "Eliahou2018"
    ],
    "task": "Corrected task: determine the sharp lower bound replacing Phi_q in q>=8, 3<=n<q; see miss_corrected_concentrated_phi_q.",
-   "short": "Strengthened band LP",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaRangeWitness.lean"
   },
   {
    "id": "ex_key_lemma_counterexample_q12_n5",
    "kind": "example",
-   "name": "Counterexample to the concentrated Key Lemma at (q,n)=(12,5)",
+   "name": "Counterexample to the concentrated Phi_q Key Lemma at (q,n)=(12,5)",
    "statement": "The numerical semigroup S=<4677,5681,5682,5737,5747> union [52794,infinity) has m=4677, c=52794 (52793 is not in S), q=ceil(c/m)=12, rho=3330, P cap L={4677,5681,5682,5737,5747}, n=5, concentrated profile (5,0,...,0), |L|=2133, |P_q|=3676, embedding dimension e=3681, Apéry level counts alpha=(1,4,0,10,20,35,56,0,84,120,165,220,286), d_12=sum alpha=1001 (also the direct decomposable count in I_12), W_0=1983, W_0-rho=5*2133-12*1001=-1347, Phi_12(5)=-1340, defect -7, and W=7798779>0. The exact Apéry strata are beta_{3,2}=10, beta_{4,3}=20, beta_{5,4}=35, beta_{6,5}=56, beta_{8,6}=84, beta_{9,7}=120, beta_{10,8}=165, beta_{11,9}=220, beta_{12,10}=286 (each B_r), realizing the Boolean activation path (2,2,2,2,3,3,3,3,3,13,13). Thus (C) cannot exclude this survivor. Exact checks: research/key-lemma-range/verify_counterexample.py and lean/NumericalSemigroup/KeyLemmaRangeWitness.lean (native_decide finite computation). This refutes key_lemma_concentrated_allq in the range q>=8, 3<=n<q.",
    "status": "proved",
    "depends_on": [
@@ -2847,13 +2814,12 @@
    ],
    "refs": [],
    "lean": "lean/NumericalSemigroup/KeyLemmaRangeWitness.lean:KeyLemmaRangeWitness.counterexample_check",
-   "short": "Key Lemma counterexample (12,5)",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaRangeWitness.lean"
   },
   {
    "id": "ex_key_lemma_truncation_top_heavy_q12_n5",
    "kind": "example",
-   "name": "Top-heavy truncation witness at (q,n)=(12,5)",
+   "name": "Truncation top-heavy witness at q=12,n=5 (Task 2 exclusion false)",
    "statement": "For S=<4677,5681,5682,5737,5747> union [52794,infinity) and T=(S cap [0,c-m)) union [c-m,infinity)=<4677,5681,5682,5737,5747> union [48117,infinity), one has m=4677, c_T=48117, q(T)=11, rho=3330, n=5, |L(T)|=1418, d_11(T)=715, F(T)=W_0(T)-rho=-775, Phi_11(5)=-976, G_11(T)=201. For S, H=d_12-alpha_12=1001-286=715, B_11=C(14,11)=364, alpha_12=286, so R_12=(n-1)H+B_11-12*alpha_12=4*715+364-12*286=-208. Hence G_12=G_11(T)+R_12=201-208=-7 and 0<=G_11(T)=201<208=-R_12. The proposed top-heavy exclusion is therefore false. Verified exactly by research/key-lemma-range/verify_truncation.py and Lean decide in KeyLemmaRangeWitness.truncation_check.",
    "status": "proved",
    "depends_on": [
@@ -2861,14 +2827,13 @@
    ],
    "refs": [],
    "lean": "lean/NumericalSemigroup/KeyLemmaRangeWitness.lean:KeyLemmaRangeWitness.truncation_check",
-   "short": "Truncation witness (12,5)",
    "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaRangeWitness.lean"
   },
   {
    "id": "miss_corrected_concentrated_phi_q",
    "kind": "lemma",
-   "name": "Sharp corrected concentrated bound for q ≥ 8, 3 ≤ n < q",
-   "statement": "PARTIAL: the candidate Phi_q is refuted by (12,5), (18,10), (78,5) and (20,3); a proved universal corrected bound is thm_corrected_concentrated_band_bound: W0-rho>=B_q(n)=min_k(q-k)(n^2-C(n+k-1,k))>=n^2-C(n+q-1,q-1). OPEN: sharpness of B_q(n) over all concentrated semigroups, global minimality of the ordinary counterexamples (first known at depth 18 in the Bacher class), and the exact extremal families replacing Phi_q.",
+   "name": "Sharp corrected concentrated bound and minimality of counterexamples",
+   "statement": "PARTIAL: the candidate Phi_q is refuted by (12,5), (18,10), (78,5) and (20,3); a proved universal corrected bound is thm_corrected_concentrated_band_bound: W0-rho>=B_q(n)=min_k(q-k)(n^2-C(n+k-1,k))>=n^2-C(n+q-1,q-1). OPEN: sharpness of B_q(n) over all concentrated semigroups, global minimality of the ordinary counterexamples (first known at depth 18 in the Bacher class), and the exact extremal families replacing Phi_q. UPDATE 2026-12-20 (swarm smxwagqtv): the q=4 concentrated n=3 stratum is now completely classified for all m (thm_q4_concentrated_n3_all_m); nonconcentrated depth-4 top-heavy near-misses exist via the mixed-B3 family (m8); the general sharp corrected bound at q≥8,3≤n<q remains open.",
    "status": "open",
    "depends_on": [
     "def_W0",
@@ -2877,8 +2842,7 @@
     "thm_corrected_concentrated_band_bound"
    ],
    "task": "Determine the sharp corrected lower bound (or exact asymptotically sharp formula) for concentrated profiles q>=8, 3<=n<q, and settle global minimality/extremality of the ordinary counterexamples; B_q(n) from thm_corrected_concentrated_band_bound is a proved lower bound, sharpness is open.",
-   "refs": [],
-   "short": "Corrected concentrated bound"
+   "refs": []
   },
   {
    "id": "lem_completion_qW_identity",
@@ -2921,7 +2885,7 @@
   {
    "id": "thm_n2_W0_nonnegative",
    "kind": "theorem",
-   "name": "W₀ ≥ 0 for every n = 2 numerical semigroup",
+   "name": "W0 >= 0 for every n=2 numerical semigroup",
    "statement": "For every numerical semigroup with |P cap L| = 2 (all profiles, all depths), W0(S) >= 0 and W(S) >= 0 on NS and TauCeti; general n=0,1 identities are also proved. Proved in N2General.lean.",
    "status": "proved",
    "depends_on": [
@@ -2935,13 +2899,12 @@
    "refs": [
     "Svoray2026",
     "EliahouFromentin2019"
-   ],
-   "short": "W₀ ≥ 0 for n = 2 (all depths)"
+   ]
   },
   {
    "id": "cor_n2_completion",
    "kind": "corollary",
-   "name": "Completion inequality for n = 2",
+   "name": "Completion inequality for n=2",
    "statement": "If |P cap L|=2 then W(S)=W_0+p_q(|L|-q)>=0 and |L|W_0(S)>=(|L|-q)(2|L|-c) for every |L|>q.",
    "status": "proved",
    "depends_on": [
@@ -2949,8 +2912,7 @@
     "lem_completion_qW_identity"
    ],
    "refs": [],
-   "lean": "lean/NumericalSemigroup/N2General.lean:NumericalSemigroup.N2General.completion_inequality_n2_NS; completion_inequality_n2_tauCeti",
-   "short": "Completion inequality (n = 2)"
+   "lean": "lean/NumericalSemigroup/N2General.lean:NumericalSemigroup.N2General.completion_inequality_n2_NS; completion_inequality_n2_tauCeti"
   },
   {
    "id": "check_n2_exhaustive",
@@ -3221,7 +3183,7 @@
   {
    "id": "conj_q4_criterion_C",
    "kind": "conjecture",
-   "name": "Criterion (C): q α_q ≤ eD + q(n−1) + ρ for q ≥ 4",
+   "name": "Criterion (C): q alpha_q <= eD+q(n-1)+rho for q>=4",
    "statement": "Conjecture (m1, verified on 7,685,999 q=4 semigroups m<=14, 343,100 Kunz-box semigroups m<=9, 57,288 random 20<=m<=200 q>=4, and 1,575 concentrated q=4 m<=100): for q>=4, q alpha_q <= eD+q(n-1)+rho. By the profile identity, (C) together with e>=q implies W>=0, and for q=4 it would imply W>=0 for all profiles (using e<=3 Froberg-Gottlieb-Haggkvist and e>=4 from (C)), hence Wilf for c<=4m. The stronger alpha_q<=D+n-1 is false (<13,21,23,24,30>).",
    "status": "open",
    "depends_on": [
@@ -3229,8 +3191,7 @@
    ],
    "refs": [
     "FrobergGottliebHaggkvist1987"
-   ],
-   "short": "Criterion (C) for q ≥ 4"
+   ]
   },
   {
    "id": "lem_general_profile_identity",
@@ -3291,7 +3252,7 @@
    "id": "lem_q6_lp_certificates",
    "kind": "lemma",
    "name": "Depth-six small-n exact rational LP certificates",
-   "statement": "For q=6, p_5=0 and 2<=n<=6, every profile (p_1,p_2,p_3,p_4) and every alpha=rho/m cell admits exact rational dual certificates for the sound type/level/band relaxation proving Lin+rounding > -1, hence W_0(S)>=Phi_6(n) (as G_6 is an integer). 2500 profile-cell certificates are verified in exact Fraction arithmetic by research/general-profiles/q6_lp_exact.py; minimal lower bound -178/105 on the open cell alpha in (0,1/5), profile (3,1,0,0). (Exact rational/script certificates verified; not Lean.)",
+   "statement": "For q=6, p_5=0 and 2<=n<=6, every profile (p_1,p_2,p_3,p_4) and every alpha=rho/m cell admits exact rational dual certificates for the sound type/level/band relaxation proving Lin+rounding > -1, hence W_0(S)>=Phi_6(n) (as G_6 is an integer). 2500 profile-cell certificates are verified in exact Fraction arithmetic by research/general-profiles/q6_lp_exact.py; minimal lower bound -178/105 on the open cell alpha in (0,1/5), profile (3,1,0,0).",
    "status": "proved",
    "depends_on": [
     "lem_general_profile_identity",
@@ -3341,7 +3302,7 @@
    "id": "lem_q7_n2_certificate",
    "kind": "lemma",
    "name": "Depth-seven n=2 exact rational polygon certificate",
-   "statement": "For every numerical semigroup with n=|P cap L|=2 and q=7 (including all profiles P cap L={m,b} with b of level u>=2), W_0(S)>=Phi_7(2)=-3. Proved by exact rational clipping/enumeration of 59 feasible cells in the two-dimensional floor-parameter space (alpha=rho/m, beta=(b-um)/m); script .ultramath/smxw1fnxd/m2/n2_cert.py reports 59 feasible cells and 0 negative gaps. (Exact rational/script certificates verified; not Lean.)",
+   "statement": "For every numerical semigroup with n=|P cap L|=2 and q=7 (including all profiles P cap L={m,b} with b of level u>=2), W_0(S)>=Phi_7(2)=-3. Proved by exact rational clipping/enumeration of 59 feasible cells in the two-dimensional floor-parameter space (alpha=rho/m, beta=(b-um)/m); script .ultramath/smxw1fnxd/m2/n2_cert.py reports 59 feasible cells and 0 negative gaps.",
    "status": "proved",
    "depends_on": [
     "lem_general_profile_identity",
@@ -3391,7 +3352,7 @@
    "id": "lem_q7_small_lp_certificates",
    "kind": "lemma",
    "name": "Depth-seven n=3,4,5 exact rational LP/tree certificates",
-   "statement": "For q=7, p_6=0 and n=3,4,5, all 120 profiles and 24 alpha-cells (2880 cases) satisfy the type/level/band relaxation augmented with the pairwise sumset-capacity constraints (C); 2868 cases have exact rational LP duals and 12 cases have binary-support branch trees whose leaves have exact rational duals. The exact Fraction checker research/general-profiles/q7_small_lp_exact.py verifies every dual inequality, every leaf, and full case coverage; the minimum lower bound is -25/32 > -1 (min(lower+1)=7/32), so integrality of G_7 gives W_0(S)>=Phi_7(n). (Exact rational/script certificates verified; not Lean.)",
+   "statement": "For q=7, p_6=0 and n=3,4,5, all 120 profiles and 24 alpha-cells (2880 cases) satisfy the type/level/band relaxation augmented with the pairwise sumset-capacity constraints (C); 2868 cases have exact rational LP duals and 12 cases have binary-support branch trees whose leaves have exact rational duals. The exact Fraction checker research/general-profiles/q7_small_lp_exact.py verifies every dual inequality, every leaf, and full case coverage; the minimum lower bound is -25/32 > -1 (min(lower+1)=7/32), so integrality of G_7 gives W_0(S)>=Phi_7(n).",
    "status": "proved",
    "depends_on": [
     "lem_general_profile_identity",
@@ -3406,7 +3367,7 @@
   {
    "id": "miss_general_profiles_q7_small",
    "kind": "lemma",
-   "name": "Depth-seven general profiles, 3 ≤ n ≤ 5",
+   "name": "Closed gap: depth-seven general profiles with 3<=n<=5",
    "statement": "PROVED (formerly open): W_0(S)>=Phi_7(n) for all depth-seven semigroups with 3<=n=|P cap L|<=5. Closed by the exact 2880-case LP/branch-tree certificates in research/general-profiles/q7_small_lp_exact.py (2868 LP duals and 12 support trees, min lower -25/32>-1), using the pairwise sumset-capacity inequality lem_q7_pairwise_sumset_capacity.",
    "status": "proved",
    "depends_on": [
@@ -3415,13 +3376,12 @@
    ],
    "refs": [
     "Eliahou2018"
-   ],
-   "short": "Depth-seven profiles, 3 ≤ n ≤ 5"
+   ]
   },
   {
    "id": "miss_general_profiles_boolean_allq",
    "kind": "lemma",
-   "name": "All-q Boolean truncation defect inequality",
+   "name": "All-q Boolean truncation defect inequality (proved)",
    "statement": "PROVED: for every q>=4 and n>=q+1, every feasible Boolean staircase array on 2<=r<=q, 1<=w<=q+1-r satisfies F_q(n)=q alpha_q-(n-1)C-C(n+q-3,q-1)<=0. Proof: write each row as 0^{s_r}1^{W_r-s_r}; inter-row monotonicity is s_{r+1}>=min(s_r,W_{r+1}). Rows of type B (s_r=W_r-1) or C (s_r=W_r) force all later rows C, so there is at most one B-row. A B-row at k gives F_q^(k)(n)=q C(n+k-2,k)-(n-1)C(n+k-2,k-1)-C(n+q-3,q-1), whose first difference is (n-1)(q-k)/k * C(n+k-2,k-1). This is 0 at k=q, equals C(n+q-3,q-1) at k=q-1, and for 2<=k<=q-2 the ratio R_k satisfies R_{k+1}/R_k=(q-k-1)(n+k-1)/((k+1)(q-k))>=1 because at n=q+1 its numerator minus denominator is q(q-k-2)>=0. Hence R_k<=R_{q-1}=1 and F_q^(k)<=0; no-B arrays have alpha_q=0 and are strictly negative. Exact checks: research/general-profiles/boolean_allq_proof_check.py.",
    "status": "proved",
    "depends_on": [
@@ -3432,8 +3392,7 @@
    ],
    "refs": [
     "Eliahou2018"
-   ],
-   "short": "Boolean truncation defect (all q)"
+   ]
   },
   {
    "id": "cor_general_profiles_large_n_p0",
@@ -3453,7 +3412,7 @@
   {
    "id": "prop_general_profiles_n2_allq",
    "kind": "proposition",
-   "name": "All-profile n = 2 depth bound for every q ≥ 4",
+   "name": "All-profile n=2 depth bound for every q>=4",
    "statement": "For every numerical semigroup S with n=|P cap L|=2 and q(S)>=8, W_0(S)>=Phi_q(2)=4-q; with q=4,5,6,7 already proved this holds for every q>=4. Proof: P cap L={m,b}; concentrated u=1 uses the all-depth n=2 concentrated theorem. For b in I_u, u>=2, write b=um-rho+delta, x=b/m=u-alpha+beta. The decomposable Apery elements are rb for 2<=r<=K, K=min(m'-1, floor((c+m-1)/b)); levels ell_r=floor(rx+alpha), T=sum ell_r, and G_q=qK+2q-4+rho-2T. Distinct fractional parts of (rb+rho)/m give Theta>=K(K-1)/(2m), hence G_q> S:=q-K-5+rho+(K-1)(K-rho)/m. The constraint Kx<q+1-alpha gives K(u-1)<=q and (Ku-q-1)m<(K-1)rho; a case split (rho>K; rho<=K with K<=q-4; and u=2, K=q-d, d=1,2,3) yields S>=-1, so integrality gives G_q>=0. Exact checks: research/general-profiles/n2_allq_proof_check.py.",
    "status": "proved",
    "depends_on": [
@@ -3464,13 +3423,12 @@
    ],
    "refs": [
     "Eliahou2018"
-   ],
-   "short": "All-profile n=2 bound (all q)"
+   ]
   },
   {
    "id": "miss_general_profiles_q_ge8",
    "kind": "lemma",
-   "name": "General-profile Φ_q bound for q ≥ 8 and small n",
+   "name": "General-profile Phi_q bound for q>=9, 3<=n<=q: REFUTED; corrected general-profile bound open",
    "statement": "The statement W_0(S)>=Phi_q(n) for general profiles at q>=9, 3<=n<=q is FALSE: it already fails for concentrated profiles with rho=0 at (q,n)=(18,10) (ex_concentrated_phi_q18_n10_bacher, W0=-3142150 < -3124450=Phi_18(10), defect -17700) and at (78,5) (ex_concentrated_phi_q78_n5_bacher, W0=-1667445 < -1663715=Phi_78(5), defect -3730), independently rechecked in check_bacher_counterexamples_independent. The strong form also fails at (12,5),(14,4),(20,3). Positive results: all profiles q=4,5,6,7; q=8 all profiles (thm_depth8_all_profiles_m1 and thm_depth8_all_profiles_smxw5r45s, three independent exact packages); concentrated strong q=8,9 all n and q=10 for n in {1,2,3,4} U [10,inf) (thm_q9_concentrated_strong_smxw5r45s, thm_m7_strong_phi_q8_q9, thm_m8_strong_phi_four_cases); n=2 all q; p_{q-1}=0,n>=q+1 all q. Proved corrected universal concentrated bound W_0-rho>=B_q(n) (thm_corrected_concentrated_band_bound).",
    "status": "refuted",
    "depends_on": [
@@ -3493,8 +3451,7 @@
     "Eliahou2018",
     "EliahouFromentin2019"
    ],
-   "task": "Prove or refute the appropriate corrected general-profile bound for q>=9 small n (the Phi_q statement is refuted by the Bacher counterexamples; the concentrated corrected bound B_q(n) is proved, its sharpness and a general-profile analogue are open).",
-   "short": "General profiles q ≥ 8, small n"
+   "task": "Prove or refute the appropriate corrected general-profile bound for q>=9 small n (the Phi_q statement is refuted by the Bacher counterexamples; the concentrated corrected bound B_q(n) is proved, its sharpness and a general-profile analogue are open)."
   },
   {
    "id": "thm_gluing_wilf",
@@ -3613,7 +3570,7 @@
   {
    "id": "thm_L_le_14_wilf",
    "kind": "theorem",
-   "name": "Wilf's conjecture for |L| ≤ 14",
+   "name": "Wilf's conjecture for |L|<=14",
    "statement": "Every numerical semigroup S with |L(S)|<=14 satisfies W(S)=e|L|-c>=0. Proof: for q<=3 use W_0>=0; q>=15 impossible; for 4<=q<=14 and Delta<=14-q, the exact partition tables show m*Delta>=B(q,Delta,m)(q+Delta) for all m>=20 except (q,Delta)=(4,9) threshold22 and (4,10) threshold26; those are covered by exact searches m=20,21 and m=20..25 respectively, and Kliem-Stump covers m<=19. This improves the located |L|<=12 result.",
    "status": "proved",
    "depends_on": [
@@ -3622,8 +3579,7 @@
    ],
    "refs": [
     "EliahouMarinAragon2021"
-   ],
-   "short": "Wilf for |L| ≤ 14"
+   ]
   },
   {
    "id": "check_m8_tables_searches",
@@ -3641,7 +3597,7 @@
    "id": "lem_q7_n67_lp_certificates",
    "kind": "lemma",
    "name": "Depth-seven n=6,7 exact rational LP certificates",
-   "statement": "For q=7, p_6=0 and n in {6,7}, every profile (p_1,...,p_5) and every alpha=rho/m cell admits exact rational dual certificates for the type/level/band relaxation proving Lin+rounding > -1, hence W_0(S)>=Phi_7(n) (G_7 is an integer). 8064 profile-cell certificates are verified in exact Fraction arithmetic by research/general-profiles/q7_n67_lp_exact.py; smallest lower bound -11/7 on the open cell alpha in (0,1/6) for profile (5,1,0,0,0), plus open-cell correction 1 gives -4/7>-1. (Exact rational/script certificates verified; not Lean.)",
+   "statement": "For q=7, p_6=0 and n in {6,7}, every profile (p_1,...,p_5) and every alpha=rho/m cell admits exact rational dual certificates for the type/level/band relaxation proving Lin+rounding > -1, hence W_0(S)>=Phi_7(n) (G_7 is an integer). 8064 profile-cell certificates are verified in exact Fraction arithmetic by research/general-profiles/q7_n67_lp_exact.py; smallest lower bound -11/7 on the open cell alpha in (0,1/6) for profile (5,1,0,0,0), plus open-cell correction 1 gives -4/7>-1.",
    "status": "proved",
    "depends_on": [
     "lem_general_profile_identity",
@@ -3740,7 +3696,7 @@
    "id": "ex_concentrated_phi_q18_n10_bacher",
    "kind": "example",
    "status": "proved",
-   "name": "Bacher counterexample to the unshifted Φ_q bound at (q,n)=(18,10)",
+   "name": "Ordinary concentrated Phi_q bound is false at (q,n)=(18,10)",
    "statement": "Bacher concentrated collision-free 16-regular semigroup with h=16, a/b=19/16, Delta={0,1,17,...,17^7}: m=105046700315, Gamma={124332617951,124332617952,124332617968,124332618240,124332622864,124332701472,124334037808,124356755520,124742956624}, c=1890840605670=18m, q=18, rho=0, n=10, |L|=3363140, d_18=2042975, p_18=105044657340, e=105044657350, W0=-3142150 < -3124450=Phi_18(10) (defect -17700), W0-rho=W0, W=353277998079473330>0. Exact checks from definitions (16Gamma subset [c,c+m), 17 minGamma>c+m, distinct residues of all sums iGamma, c-1 not in S, level counts) are in research/wilf-attack/m2/verify_family.cpp and were independently reproduced by the coordinator in arbitrary-precision Python. Thus the ordinary (unshifted) concentrated bound fails in q>=8, 3<=n<q and rho=0.",
    "depends_on": [
     "def_W0",
@@ -3751,14 +3707,13 @@
    ],
    "refs": [
     "Bacher2026"
-   ],
-   "short": "Φ_q counterexample (18,10)"
+   ]
   },
   {
    "id": "ex_concentrated_phi_q78_n5_bacher",
    "kind": "example",
    "status": "proved",
-   "name": "Bacher counterexample to the unshifted Φ_q bound at (q,n)=(78,5)",
+   "name": "Ordinary concentrated Phi_q bound is false at (q,n)=(78,5)",
    "statement": "Bacher concentrated collision-free 73-regular semigroup with h=73, a/b=79/73, Delta={0,1,74,74^2}: m=29181738, Gamma={31574761,31574762,31574835,31580237}, c=2276175564=78m, q=78, rho=0, n=5, |L|=20777601, d_78=1353275, p_78=27828463, e=27828468, W0=-1667445 < -1663715=Phi_78(5) (defect -3730), W=578206528369704>0. Exact checks in research/wilf-attack/m2/verify_family.cpp and independently in coordinator Python. Thus the ordinary concentrated bound fails already at n=5.",
    "depends_on": [
     "def_W0",
@@ -3769,15 +3724,14 @@
    ],
    "refs": [
     "Bacher2026"
-   ],
-   "short": "Φ_q counterexample (78,5)"
+   ]
   },
   {
    "id": "thm_m2_bacher_class_minimality",
    "kind": "theorem",
    "status": "proved",
    "name": "Bacher collision-free h-regular concentrated class: q=18 first failure",
-   "statement": "In the collision-free h-regular concentrated class of Bacher families: for q<=17, W0>=Phi_q(n) for all 3<=n<q; at q=18 a failure can occur only for n in {10,11,12,13}, and it does occur at n=10 (ex_concentrated_phi_q18_n10_bacher) and also n=11,12,13 at the E0 level. Proven via Bacher formula E0(h,a/b,n), a forced-excess lower bound x>=X_lb(rho), and exact integer minimization over all concentrated Farey parameters (2437 triples q<=17, 0 failures; 3112 triples q<=18, 24 failures all at q=18,n=10..13). Restricted to this class; no global minimality over all numerical semigroups is claimed. (Exact rational/script certificates verified; not Lean.)",
+   "statement": "In the collision-free h-regular concentrated class of Bacher families: for q<=17, W0>=Phi_q(n) for all 3<=n<q; at q=18 a failure can occur only for n in {10,11,12,13}, and it does occur at n=10 (ex_concentrated_phi_q18_n10_bacher) and also n=11,12,13 at the E0 level. Proven via Bacher formula E0(h,a/b,n), a forced-excess lower bound x>=X_lb(rho), and exact integer minimization over all concentrated Farey parameters (2437 triples q<=17, 0 failures; 3112 triples q<=18, 24 failures all at q=18,n=10..13). Restricted to this class; no global minimality over all numerical semigroups is claimed.",
    "depends_on": [
     "ex_concentrated_phi_q18_n10_bacher",
     "ex_concentrated_phi_q78_n5_bacher",
@@ -3826,7 +3780,7 @@
    "id": "check_corrected_concentrated_band_bound",
    "kind": "example",
    "status": "checked",
-   "name": "Exact verification of the corrected concentrated band bound",
+   "name": "Exact checks for the corrected concentrated bound",
    "statement": "research/wilf-attack/verify_band_bound.py checks: Boolean suffix minimization identities for q<=12; B_q(n)>=n^2-C(n+q-1,q-1) for q,n<=80; hockey-stick sums; E0(h,a/b,n)>=B_q(n) for all 21,625 concentrated Bacher parameter triples with q<=60; and the four explicit witnesses (18,10),(78,5),(12,5),(20,3). Output: ALL CHECKS PASSED.",
    "depends_on": [
     "thm_corrected_concentrated_band_bound",
@@ -3837,8 +3791,7 @@
    ],
    "refs": [
     "Bacher2026"
-   ],
-   "short": "Corrected band bound check"
+   ]
   },
   {
    "id": "thm_m3_gluing_W0_all_generators_below_c",
@@ -3961,7 +3914,7 @@
    "kind": "theorem",
    "status": "proved",
    "name": "Strong concentrated bound at (10,3),(10,4),(11,3),(12,3)",
-   "statement": "For every concentrated numerical semigroup of depth q and n=|P cap L| with (q,n) in {(10,3),(10,4),(11,3),(12,3)}, W_0(S)-rho(S)>=Phi_q(n). Proof uses the exact beta identity, carry bound r<=j<=2r-1, condensed Macaulay bands, individual/cumulative sumset capacity, and exact rational branch certificates; verifier verify_certs_ours.py reconstructs the model and checks 4,304 nodes: min exact lower bounds -39/43, -15085773661018011618022136481529/17034195146782020837842317562520, -1251577193409710586458604164849/1285579942222930849754975362405, and -0.9972... at (12,3), all >-1. Extends the strong-bound cases beyond m7; exact rerun passed. (Exact rational/script certificates verified; not Lean.)",
+   "statement": "For every concentrated numerical semigroup of depth q and n=|P cap L| with (q,n) in {(10,3),(10,4),(11,3),(12,3)}, W_0(S)-rho(S)>=Phi_q(n). Proof uses the exact beta identity, carry bound r<=j<=2r-1, condensed Macaulay bands, individual/cumulative sumset capacity, and exact rational branch certificates; verifier verify_certs_ours.py reconstructs the model and checks 4,304 nodes: min exact lower bounds -39/43, -15085773661018011618022136481529/17034195146782020837842317562520, -1251577193409710586458604164849/1285579942222930849754975362405, and -0.9972... at (12,3), all >-1. Extends the strong-bound cases beyond m7; exact rerun passed.",
    "depends_on": [
     "def_W0",
     "def_phi_q",
@@ -4098,7 +4051,7 @@
    "id": "thm_depth8_all_profiles_smxw5r45s",
    "kind": "theorem",
    "status": "proved",
-   "name": "Depth-eight bound W₀ ≥ Φ₈(n) for all profiles",
+   "name": "Depth-eight all-profile bound W_0(S)>=Phi_8(n) (smxw5r45s)",
    "statement": "For every numerical semigroup S with q(S)=8 and every n=|P cap L|>=1, W_0(S) >= Phi_8(n) = n^2 - C(n+6,7). Proof: top-layer transfer Theorem 4.2 reduces p_7>0 to p_7=0 with n decreased and G_8 increased by at least p_7(3p_7+1)/2; p_7=0 cases n=1 trivial, n=2 Proposition 4.5, n>=9 Corollary 4.4 (Boolean truncation defect), and 3<=n<=8 by the exact rational certificate packages of check_q8_all_profiles_three_packages. All finite checks are exact Fractions with every lower bound >-1; G_8 is an integer.",
    "depends_on": [
     "check_q8_all_profiles_three_packages",
@@ -4112,8 +4065,7 @@
    "refs": [
     "Eliahou2018",
     "EliahouFromentin2019"
-   ],
-   "short": "Depth-eight all-profile theorem"
+   ]
   },
   {
    "id": "check_q9_concentrated_packages",
@@ -4132,7 +4084,7 @@
    "id": "thm_q9_concentrated_strong_smxw5r45s",
    "kind": "theorem",
    "status": "proved",
-   "name": "Depth-nine strong concentrated bound W₀ − ρ ≥ Φ₉(n)",
+   "name": "Strong concentrated bound at q=8,9 (all n) and q=10 for n in {1,2,3,4} U [10,inf)",
    "statement": "For every concentrated numerical semigroup S of depth q=8 or q=9 and every n=|P cap L|>=1, W_0(S)-rho(S) >= Phi_q(n). At q=10 the same holds for n in {1,2,3,4} U [10,inf). Proof: n=1 trivial, n=2 Theorem B, n>=q Theorem A (m4 band envelope); remaining ranges by exact rational LP/branch certificates (q=8 n=3..7, q=9 n=3..8, q=10 n=3,4) with all lower bounds >-1 (check_q9_concentrated_packages and m4 verify_q10strong.py: 112 cases, min -79/80, using RS2 split-level residue packing). Hence also the unshifted bound W_0>=Phi_q(n) holds in these ranges. Scope: q=10 n=5..9 and q>=11 concentrated small n remain open; the strong form is false at (12,5),(14,4),(20,3).",
    "depends_on": [
     "check_q9_concentrated_packages",
@@ -4147,15 +4099,14 @@
    "refs": [
     "Eliahou2018",
     "EliahouFromentin2019"
-   ],
-   "short": "Depth-nine concentrated strong bound"
+   ]
   },
   {
    "id": "ex_strong_failure_q20_n3_rho278",
    "kind": "example",
    "status": "proved",
-   "name": "Strong concentrated bound fails at (q,n)=(20,3) with rho=278 (smallest known)",
-   "statement": "S=<339,379,380> union [6502,infinity) has m=339, c=6502, q=20, rho=278, P cap L={339,379,380} (n=3, concentrated), |L|=1198, d_20=190, alpha=(1,2,0,3,4,5,6,7,8,9,10,0,11,12,13,14,15,16,17,18,19), W_0=72, Phi_20(3)=-201, W_0-rho=-206 < -201 (strong defect -5), unshifted G=273, W=175594>0. Minimal rho in the exact-saturated P20 family is 278 (exhaustive search, m6 audit including gcd>1 cases); M(20,3)=314, so 278<314 lies in the nontrivial rho region. Independent check: research/closest-wall/verify_q20n3_independent.py (exact integers); Lean certificate .ultramath/smxw5r45s/m8/CounterexampleQ20N3.lean compiles exit 0 (native_decide only; header comment says n=4 but formal result and theorem use n=3).",
+   "name": "Strong failure at (q,n)=(20,3) with rho=278",
+   "statement": "S=<339,379,380> union [6502,infinity) has m=339, c=6502, q=20, rho=278, P cap L={339,379,380} (n=3, concentrated), |L|=1198, d_20=190, alpha=(1,2,0,3,4,5,6,7,8,9,10,0,11,12,13,14,15,16,17,18,19), W_0=72, Phi_20(3)=-201, W_0-rho=-206 < -201 (strong defect -5), unshifted G=273, W=175594>0. Minimal rho in the exact-saturated P20 family is 278 (exhaustive search, m6 audit including gcd>1 cases); M(20,3)=314, so 278<314 lies in the nontrivial rho region. Independent check: research/closest-wall/verify_q20n3_independent.py (exact integers); Lean certificate .ultramath/smxw5r45s/m8/CounterexampleQ20N3.lean compiles exit 0 (native_decide only; header comment says n=4 but formal result and theorem use n=3). Superseded as \"smallest known\": strong-only failures exist with rho=1 (thm_strong_only_rho_min_one).",
    "depends_on": [
     "def_W0",
     "def_phi_q",
@@ -4233,7 +4184,7 @@
    "id": "check_bacher_counterexamples_independent",
    "kind": "example",
    "status": "checked",
-   "name": "Independent verification of the two Bacher counterexamples",
+   "name": "Independent verification of Bacher counterexamples to the ordinary Phi_q bound",
    "statement": "research/closest-wall/verify_bacher_independent.py (arbitrary-precision Python, no borrowed module) recomputes from the definitions both Bacher h-regular concentrated semigroups: (18,10) with h=16,a/b=19/16,Delta={0,1,17,...,17^7}, m=105046700315, c=1890840605670=18m, rho=0, |L|=3363140, d_18=2042975, W0=-3142150 < -3124450=Phi_18(10) (defect -17700), W=353277998079473330; and (78,5) with h=73,a/b=79/73,Delta={0,1,74,74^2}, m=29181738, c=2276175564=78m, rho=0, |L|=20777601, d_78=1353275, W0=-1667445 < -1663715=Phi_78(5) (defect -3730), W=578206528369704. It checks B_h multiset sizes, all distinct residues mod m, hGamma subset [c,c+m), (h+1)minGamma>c+m, c-1 not in S, and the level histogram. Reproduces research/wilf-attack/m2/verify_family.cpp.",
    "depends_on": [
     "ex_concentrated_phi_q18_n10_bacher",
@@ -4243,8 +4194,7 @@
    ],
    "refs": [
     "Bacher2026"
-   ],
-   "short": "Bacher counterexamples check"
+   ]
   },
   {
    "id": "obs_general_profile_strong_failures",
@@ -6798,6 +6748,1267 @@
     "EliahouFromentin2019"
    ],
    "note": "Uses the shared lean/NumericalSemigroup/N2General.lean (n2_general_W0_nonneg, n_le_one_W0_nonneg), which was independently formalized during this run and is imported by the top-level NumericalSemigroup.lean."
+  },
+  {
+   "id": "thm_q4_concentrated_n3_all_m",
+   "kind": "theorem",
+   "name": "Complete all-m classification of depth-4 concentrated n=3 semigroups",
+   "statement": "For every numerical semigroup S of depth q=4 with concentrated profile (3,0,0) (P∩L={m}⊔X_1, |X_1|=2), writing X_1={m+u,m+v} (1≤u<v<τ=m−ρ) and a_j=α_j (j=2,3,4): W_0=ρ+18+2a_2−a_3−4a_4 and 4a_4+a_3−2a_2≤19, with equality iff (a_2,a_3,a_4)=(0,3,4). Hence W_0≥−1, and W_0<0 iff ρ=0 and (a_2,a_3,a_4)=(0,3,4); in that case |L|=13, d_4=10, W_0=−1, p_4=m−10, m≥14, W=9m−91≥35>0. In particular all such S satisfy W≥0. Proof: level rules (3.6), Lemmas 3.1–3.2 and case split; finite input m∈{10,11,12,13} checked exactly. (Member m1 Theorem B; m4 independently proved the interval-region case and certified m≤70.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth"
+   ],
+   "lean": ".ultramath/smxwagqtv/m1/checks/TopHeavyChecks.lean:k2_finite",
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "thm_q4_n3_nonconcentrated_profiles",
+   "kind": "theorem",
+   "name": "All-m Wilf bounds for three nonconcentrated n=3 depth-4 profiles",
+   "statement": "Depth q=4, n=|P∩L|=3. Profiles (2,0,1) (primitive levels 1,3), (1,1,1) (levels 2,3) and (1,0,2) (levels 3,3) satisfy W_0≥3+ρ, W_0≥ρ and W_0=6+ρ respectively, hence W≥0 for all m. Only profiles (2,1,0) and (1,2,0) remain open for all m (checked for m≤40). (Member m1 Propositions 3.3–3.5.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "lem_level_pair_sumset_decomposition",
+   "kind": "lemma",
+   "name": "Level-pair sumset/carry decomposition of decomposable Apéry elements",
+   "statement": "With A_i=X_i−im (0≤i≤q−1), A_q=(X_q∩D)−qm in W_0box=[−ρ,m−ρ), carry κ(a,b)=⌊(a+b+ρ)/m⌋∈{−1,0,1} and a⊕b=a+b−κm: for 2≤k≤q, A_k^dec={a∈A_k:km+a∈D} equals {a⊕b:1≤i,j≤q−1, a∈A_i,b∈A_j, i+j+κ(a,b)=k}∩A_k, and A_q=(∪_{i+j+κ=q}im_{i,j})\\⊔_{s=0}^{q−1}A_s. Corollaries: support/carry criteria; concentrated primitive-length window ⌊(qm−ρ)/(2m−ρ)⌋<r≤q and q+1−r≤Σi_t≤q+r−1; level-refined capacity α_j−p_j≤Σ_{r=2}^jΣ_{λ∈Λ_{j,r}}C(λ), α_q≤Σ_{r=2}^q..., H=n+Σ_{j=2}^{q−1}(α_j−p_j); finite multiplicity bottleneck m≤(q+1)B(q,n)−1 with B(q,n)=C(n+q,q)−1−n(q−1) for every counterexample of fixed (q,n). (Member m1 Theorem A.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_depth",
+    "lem_top_strip_decomposition"
+   ],
+   "lean": ".ultramath/smxwagqtv/m1/checks/verify_levelpair.py",
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m4_top_heavy_lean_master",
+   "kind": "theorem",
+   "name": "Top-heavy truncation arithmetic and master inequality (Lean 4)",
+   "statement": "Lean 4 formalization of the completion identities, conductor-truncation identities W_0(S)−W_0(T)=p_{q−1}|L|+(n−p_{q−1}−1)H−qα_q−(q−1)p_{q−1} and W(S)−W(T)=eH−m−α_q|L(T)|, the top-heavy reduction (minimal-depth counterexamples have α_q≥1), and the master inequality W(S)<0≤W(T) ⇒ eH(e+α_q)<m(e+qα_q). All compiled with standard axioms; finite witness checks use native_decide.",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "thm_truncation_general_identities",
+    "lem_minimal_counterexample_top_heavy"
+   ],
+   "lean": ".ultramath/smxwagqtv/m4/TopHeavy.lean:WilfTopHeavy.master_inequality",
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m4_q4_interval_region_n3",
+   "kind": "theorem",
+   "name": "Depth-4 concentrated n=3 classification in the interval region (Lean arithmetic)",
+   "statement": "For depth 4 concentrated n=3 with D={α<β}, 2α≥m and 2β<m+α: X_2=∅, α_3∈{2,3}, α_4≤4, W_0=18−α_3−4α_4+ρ≥−1 with equality iff ρ=0,α_3=3,α_4=4; in the equality case |L|=13,d_4=10,p_4=m−10,e=m−7,W=9m−91≥8>0. Structural input is m7 Lemma 2.1; the arithmetic is kernel-checked in RegionQ4.lean.",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "thm_q4_concentrated_gapJ"
+   ],
+   "lean": ".ultramath/smxwagqtv/m4/RegionQ4.lean:RegionQ4.W0_region",
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m4_concentrated_n3_m70",
+   "kind": "example",
+   "name": "Exact concentrated depth-4 near-miss counts up to m=70 (independent check)",
+   "statement": "Exact enumeration of concentrated depth-4 semigroups: K=2 (n=3), m≤70: 822,201 valid, 1,148 with W_0<0, all ρ=0,|L|=13,d_4=10,p_4=m−10,W_0=−1,W=9m−91 and all in the interval region; K=3 (n=4), m≤55: 2,598,921 valid, 692 with W_0<0, all ρ∈{0,1,2,3},|L|=19,d_4=20,p_4=m−20,W_0=ρ−4,W>0; K=4 (n=5), m≤26: 70,326 valid, none with W_0<0; zero with W<0. Coordinator independently re-implemented the enumeration (research/near-miss-topheavy/indep_enum_conc_q4.cpp) and reproduced the counts and shapes; member m4 EnumCheck.lean certifies count_M32=70 and check_M30.",
+   "status": "checked",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "thm_q4_concentrated_n3_all_m"
+   ],
+   "lean": ".ultramath/smxwagqtv/m4/EnumCheck.lean:EnumCheck.check_M30",
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_gapj_general_theta_sumset",
+   "kind": "theorem",
+   "name": "General Gap-J framework: theta-characterization, sumset inclusion, gcd corollary",
+   "statement": "For any depth q and profile: D∩I_q=(X_q∩D)⊔⊔_{i=0}^{q−1}(X_i+(q−i)m), P_q−qm=W_0box\\C with C={0}⊔⊔_{i=1}^{q−1}(X_i−im)⊔((X_q∩D)−qm), |C|=d_q=m−p_q. θ(a)=min{i≥0:a+im∈S} satisfies θ(a)=i iff a∈X_i−im (1≤i≤q−1), |L|=Σ_{a∈W_0box}(q−θ(a)), n=#{a:θ(a)≤q−1, a+θ(a)m∈P}. B:=(X_q∩D)−qm⊂∪_{|i+j−q|≤1}((X_i−im)+(X_j−jm)−(q−i−j)m). Hence any interval J⊂W_0box avoiding {0}, the X_i−im and these pair-sum sets lies in P_q−qm, so |J|≤p_q. If g=gcd(P∩L)≥2 then D∩I_q⊂gZ and p_q≥m−ceil(m/g)≥m/2. (Member m2 Lemmas 1.1–1.3, Theorem 1.4, Corollary 1.5.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_depth",
+    "lem_top_strip_decomposition"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_q4_gapj_extensions_regionB",
+   "kind": "theorem",
+   "name": "Depth-4 concentrated Gap-J strata and new Wilf case outside the interval region",
+   "statement": "For q=4 concentrated: A_1=Δ, A_2=(2Δ∩W_0box)\\(Δ∪{0}) always. If 2α≥m then X_2=∅, X_3={2m+σ:σ∈2Δ\\(m+({0}∪Δ))}, A_3=(2Δ−m)\\({0}∪Δ), X_4∩D⊂X_1+X_3, α_4≤Kα_3, and W_0−ρ≥3(K+1)(K−α_3)+(2K−2)α_2; in particular α_3≤K implies W_0≥ρ≥0 and W≥0 (new Wilf case outside 2β<m+α). If also 2β<m+α then J_0={2β−m+1,…,α−1}⊂P_4−4m and p_4≥max(0,m+α−2β−1). Sharpness witnesses outside the interval region: S_A=<7,9,11>_27 (p_4=0), S_B=<11,17,18,20>_44 (2α≥m,2β≥m+α,p_4=0), S_C=<7,10,11>_27 (J_0={2}⊂X_4∩D−4m); Region A near-miss <144,209,224,225,231>_576 (W_0=−1,W=2529,p_4=110); n=5 Region B examples <10,15,16,17,18>_40 and <17,26,28,30,32>_68. (Member m2 Lemmas 2.1–2.3, Theorems 2.4–2.6.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth",
+    "thm_gapj_general_theta_sumset",
+    "thm_q4_concentrated_gapJ"
+   ],
+   "lean": ".ultramath/smxwagqtv/m2/DelgadoGap.lean:GapJReport.witnesses_check",
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "thm_clean_allocation_gapj_even_depth",
+   "kind": "theorem",
+   "name": "Clean-allocation Gap-J theorem at every even depth",
+   "statement": "q=2r, m≥2, 0≤ρ≤m−2, Δ⊂[1,m−ρ−1] nonempty, S_inf=<m>+<m+Δ>, with level conditions (A) (s−1)m−ρ≤sα, sβ<sm−ρ (1≤s≤r), (B) (r−1)m−ρ≤(r+1)α, (r+1)β<rm−ρ, (C) (s−1)m+σ∉S_inf (1≤s≤r+1, σ∈sΔ), (D) 2rm−ρ−1∉S_inf. For S=S_inf∪[2rm−ρ,∞): X_{2s−1}=sX_1 (1≤s≤r), X_{2s}=∅ (1≤s≤r−1), X_q⊃(r+1)X_1, C={0}⊔⊔_{s=1}^r(sΔ−(s−1)m)⊔((r+1)Δ−(r−1)m), p_q=m−(1+Σ_{s=1}^r|sΔ|+|(r+1)Δ|). Checked on 1,482 clean allocations for q=4,6,8, m<70. (Member m2 Theorem 3.1.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_depth",
+    "thm_gapj_general_theta_sumset"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_delgado_family_gaps_even_depth",
+   "kind": "theorem",
+   "name": "Exact gaps and Wilf positivity for Delgado's family at every even depth",
+   "statement": "For even p≥4, r=p/2, μ=p^2/4+2p+2, γ=2μ−p/2−4=p(p+7)/2, c=pμ, S^(p)=<μ,γ,γ+1>_c, α=γ−μ: m=μ, q=p, ρ=0, n=3, Δ={α,α+1}, α_{2s−1}=s+1 (1≤s≤r), α_{2s}=0 (1≤s≤r−1), α_p=r+2, |L|=(p^3+9p^2+26p)/24, d_p=(p^2+10p+24)/8=C(r+3,2), W_0=−C(r,2), p_p=C(r+2,2)−2, W=(p^5+15p^4+48p^3−84p^2+32p)/192>0. Maximal gaps of C in [0,μ): G_0={1}, G_s={f(s+1)+s+2,…,f(s)−1} (1≤s≤r−1), f(t)=tα−(t−1)μ=μ−t(r+4), lengths 1,3,4,…,r+1 summing to p_p; blocks B_s=[f(s),f(s)+s] (1≤s≤r), B_{r+1}=[α+2,α+r+3] (printed proof has upper endpoint typo α+r+2). Delgado 2017 Prop. 8,10,11,Cor.12,Lemma18,Prop.26; independently recomputed for p=4..30 by the coordinator.",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth",
+    "thm_clean_allocation_gapj_even_depth"
+   ],
+   "refs": [
+    "Delgado2017"
+   ]
+  },
+  {
+   "id": "ex_mixed_b3_nonconcentrated_nearmiss_family",
+   "kind": "example",
+   "name": "Infinite mixed-B3 family of non-concentrated depth-4 top-heavy near-misses",
+   "statement": "For r≥6 and any B_3 multiset set A⊂Z_{≥0} of size r with 0=min A, D=max A, put M=D+1, m=100M, a_0=152M, b=249M, A_1=a_0+A, S=<{m}∪A_1∪{b}>∪[4m,∞). Then q=4, ρ=0, P∩L={m}∪A_1∪{b}, profile (r+1,1,0) (nonconcentrated), X_1=A_1, X_2={b}, X_3=2A_1, X_4∩D=3A_1⊔(A_1+b)⊔{2b}, α=(1,r,1,C(r+1,2),C(r+2,3)+r+1), |L|=(r+3)(r+4)/2, d_4=(r+2)(r^2+4r+9)/6, W_0=−r(r+2)(r−5)/6<0, W>0, and W_0+C(r+2,3)=r(r+2)>0. Two-block extension with B_2 block C gives profiles (r+1,s,0), W_0=−r(r^2−3rs−9s−1)/6<0 when r^2>3rs+9s+1, W>0. Compact witness S=<480,728,729,732,741,760,799,1194>∪[1920,∞): m=480,c=1920,q=4,ρ=0,n=8,e=396,|L|=45,p_4=388,d_4=92,α=(1,6,1,21,63),W_0=−8,W=15900; truncation T: q=3,|L(T)|=16,d_3=29,α(T)=(1,6,1,21),W_0(T)=41,W(T)=5904. Proves non-concentrated depth-4 top-heavy near-misses exist. (Member m8 Theorems 2.1–2.2.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth"
+   ],
+   "lean": ".ultramath/smxwagqtv/m8/MixedB3Witness.lean:MixedB3Witness.compact_witness_certified",
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_gap_chain_descent_local_edges",
+   "kind": "theorem",
+   "name": "Top-strip gap-chain descent, local edge formulas, and critical-edge reduction",
+   "statement": "For m≤a≤c, T_a=(S∩[0,a))∪[a,∞) and G_a={g∉S:a≤g<c}={g_1<…<g_t}, the chain R_0=T_a, R_j=R_{j−1}\\{g_j} consists of numerical semigroups with multiplicity m, R_t=S, g_j∈P(R_{j−1})∩[c(R_{j−1}),c(R_{j−1})+m−1], c(R_j)=g_j+1; for a=(q−1)m, q(R_0)≤q−1 and q(R_j)=q. For x∈P(R)∩[c(R),c(R)+m−1], x≠m, d=x−c(R), S=R\\{x}: c(S)=x+1, q(S)∈{q,q+1}, |L(S)|=L+d, Ap(S,m)=(Ap(R,m)\\{x})∪{x+m}, e(S)=e−1+δ (δ=1 iff x+m primitive), W(S)=W(R)+(δ−1)L+(e−2+δ)d−1. Local-top-strip removal lemma LT is equivalent to Wilf (given depth≤3 base). Critical-edge reduction: any minimal-depth/minimal-|L|/minimal-c counterexample arises by deleting x=F(S) from R with either (I) δ=1,d=0,W(R)=0,W(S)=−1, or (II) δ=0 and W(R)+(e(R)−2)d≤L(R). (Member m3 Theorems 1.2, 2.1, 3.1–3.3; D2Cert.lean compiles.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth",
+    "thm_truncation_general_identities"
+   ],
+   "lean": ".ultramath/smxwagqtv/m3/D2Cert.lean:D2Cert.edge_identity",
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "lem_primitive_deletion_minimal_L_bound",
+   "kind": "lemma",
+   "name": "Primitive-deletion bound for minimal-|L| counterexamples and composition identity",
+   "statement": "For p∈P(R), p≠m, S_p=R\\{p}: Ap(S_p,m)=(Ap(R,m)\\{p})∪{p+m}. If p<c(R) then c(S_p)=c(R), |L(S_p)|=L−1 and W(S_p)=W(R)+(δ_p−1)(L−1)−e(R) with δ_p=e(S_p)−e(R)+1, and Σ_{p∈P(R)∩L\\{m}}δ_p≤2(m−e(R))+(n(R)−1). Hence any minimal-|L| counterexample S satisfies 2(m−e)(|L|−1)≥(n−1)(e−W(S))>(n−1)e. For the top-layer deletion U=S\\P_{q−1} (q≥4, s=p_{q−1}>0), T(U(S)) and T(S) have the same (e,|L|,c,W) although the maps do not commute in general; non-monotonicity witnesses for T, T_a, top-strip removal, primitive deletion and top-layer deletion are recorded. (Member m3 (4.4)–(4.10); checks on 120,141 primitive-deletion edges and 25,017 composition cases.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth",
+    "thm_gap_chain_descent_local_edges"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_wilf_sparse_q_le_25_L_le_3q_minus_1",
+   "kind": "theorem",
+   "name": "Sparse Wilf range 4<=q<=25, |L|<=3q-1",
+   "statement": "Every numerical semigroup S with 4≤q(S)≤25 and |L(S)|≤3q(S)−1 (equivalently 1≤Δ=|L|−q≤2q−1; Δ=0 has W=ρ≥0) satisfies W(S)=|P||L|−c≥0. Hence in this range the completion inequality p_q(|L|−q)≥−W_0 holds whenever W_0<0, and any counterexample W<0 satisfies q≥26 or |L|≥3q. Proof: Kunz/Apéry deficits d_r=b_r−k_r, Δ=Σd_r, s=m−e, W=mΔ+ρ−s(q+Δ); decomposition w_i+w_j=w_r yields admissible triples and s≤B_3(q,Δ,m), with a bipartite matching refinement B_match for residual cases. Exact verifier checks q=4..25, Δ=1..2q−1; all B_3 thresholds ≤20 for q≤21; 30 residual matching cases for q=22..25 verified. Coordinator independently recomputed all thresholds and all 30 matching bounds, and audited 2,550 Kunz semigroups. (Member m5 Theorem 1; ProofCert.lean compiles.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth",
+    "def_phi_q"
+   ],
+   "lean": ".ultramath/smxwagqtv/m5/ProofCert.lean:residual_table_ok",
+   "refs": [
+    "DELF2025",
+    "KliemStump2022",
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m6_top_heavy_interval_criterion",
+   "kind": "theorem",
+   "name": "Exact p_q-interval criterion for the top-heavy branch and parameter-free inequalities",
+   "statement": "For a minimal-depth counterexample W(S)<0<=W(T) with alpha_q>=1, put delta=|L(T)|-(q-1), D=H-n=sum_{j=2}^{q-1}(alpha_j-p_j), m0=H+alpha_q, A0=(q-n)D+q*alpha_q-n(n-1+delta), B0=(q-1)D-(n+alpha_q)delta. For n>=2 there exist integers p_q>=0 and rho in [0,m-1] with W(S)<0<=W(T) satisfying the identities iff p_min<=p_q<=p_max, where p_min=max(0,ceil((B0-m0+1)/(delta+1))), p_max=min(floor((A0-1)/(H+delta-1)), floor((A0-B0-1)/(H-1))); more precisely A=qm-eL=A0-p_q(H+delta-1), B=(q-1)m-(e+alpha_q)|L(T)|=B0-p_q*delta, W(S)=rho-A, W(T)=rho-B, admissible rho are max(0,B)<=rho<=min(A-1,m-1). Consequences: (q-n)D+q*alpha_q>=n(n-1+delta)+1; alpha_q(q+delta)>(n-1)(n+D); q*alpha_q|L(T)|+e[q+sum_{i=1}^{q-2}(q-2i)alpha_i-(q-2)alpha_{q-1}]>=2q-2; (e+(q-1)alpha_q)|L(T)|>=(q-2)eH+(q-1); p_q<=(A0-1)/(H+delta-1); W_0<=-1-p_q(|L|-q)<=-1. If alpha_q>=1 then some nonempty levels i,j<=q-1 have |i+j-q|<=1, hence delta>=floor(q/2)-1 (>=1 at q=4). Lemma 4.1 level-sumset caps eta_k:=alpha_k-p_k (k<=q-1), eta_q:=alpha_q, with explicit q=4 rho=0 table and rho>0 extra kappa=-1 terms. (Member m6 Theorem 3.1, Corollaries 3.2-3.3, Proposition 3.4, Lemma 4.1; TruncationRegion.lean, verify_algebra.py, verify_criterion.py.)",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth",
+    "thm_truncation_general_identities",
+    "lem_minimal_counterexample_top_heavy",
+    "lem_level_pair_sumset_decomposition"
+   ],
+   "lean": ".ultramath/smxwagqtv/m6/TruncationRegion.lean:WilfD1.diff_identity",
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "check_m6_top_heavy_q4_rho0_n5_n6",
+   "kind": "example",
+   "name": "Exact non-realisability certificate for top-heavy q=4, rho=0, n=5,6",
+   "statement": "For q=4, rho=0, the necessary signature constraints (m>=20, e<m/3, W<0, W(T)>=0, W0(T)>=0, alpha_4>=1, level-sumset caps) yield 55,951 signatures for n=5 (m<=220) and 453,874 for n=6 (m<=440). The corrected complete Kunz search over levels k_r in {1,2,3,4} for the 870 signatures n=5,m<=35 and 517 signatures n=6,m<=40 (1,387 total) returns sigs=1387 found=0 timeout=0 totalLeaves=107691625 (batch_q4_35_40_corrected.out); sanity witness m=4,k=(3,1,4),signature (4,1,0,1,1,0,0,1) returns found=1. Hence no numerical semigroup with q=4,rho=0, n=5,m<=35 or n=6,m<=40, alpha_4>=1 and W<0 exists (first submission rejected because partialOK wrongly pruned residue 0; fixed and independently rerun by coordinator). Also concentrated q=4 n=3 enumeration to m<=100: 4,082,925 candidate pairs, 3,636,488 valid, 3,710 near-misses all rigid (conc_n3_m100.out; independent coordinator reproduction). Longer ranges n=5,m<=40/n=6,m<=45 had 3,179 completed 0 found and 34 timeouts, unused.",
+   "status": "checked",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "thm_m6_top_heavy_interval_criterion",
+    "thm_q4_concentrated_n3_all_m"
+   ],
+   "lean": ".ultramath/smxwagqtv/m6/TruncationRegion.lean:WilfD1.LW",
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_depth9_top_layer_reduction",
+   "kind": "theorem",
+   "name": "Depth-nine top-layer reduction",
+   "statement": "For q=9 and p_8>0, U=<P_1 cup ... cup P_7> cup [c,infty) has the same m,c,q=9,rho, profile (p_1,...,p_7,0), n_U=n-p_8<n, and G_9(S)-G_9(U) >= p_8(3p_8+1)/2 >= 2. Thus induction on n reduces W_0(S)>=Phi_9(n) to p_8=0.",
+   "status": "proved",
+   "depends_on": [
+    "thm_top_layer_transfer"
+   ],
+   "refs": []
+  },
+  {
+   "id": "lem_depth9_model_validity",
+   "kind": "lemma",
+   "name": "Soundness of the q=9 linear, moment and activity relaxations",
+   "statement": "Every row of Model A (base type/level/Macaulay relaxation plus L1a,L1b,L2,SC-h,selfCk), Model M (with big-M (C) support rows and first-moment rows), and Model A+ (element-level carry/activity plus moment rows) is valid for every depth-9 semigroup in its profile and alpha-cell, and each objective lower bound is <= G_9(S). Derivations in results/depth9-all-profiles.md sections 2.1-2.6; exact random-semigroup audits in audit_models_actual.py, validate_extra_rows.py, validate_model.py (all passed).",
+   "status": "proved",
+   "depends_on": [
+    "def_phi_q",
+    "thm_top_layer_transfer"
+   ],
+   "refs": []
+  },
+  {
+   "id": "check_depth9_all_profile_certificates",
+   "kind": "example",
+   "name": "Exact q=9 all-profile certificate verification",
+   "statement": "Exact rational verification (verify_all.py and independent verify_independent.py) of 282,429 Model A duals, 47 Model M duals, 4 Model A+ duals, and 308 concentrated cases (verify_q9_conc.py): every lower bound > -1; min Model A lower bound -241/252 at n=4, profile (2,2,0,...), open cell (1/8,1/7) at base min -5/8 at n=5, profile (2,3,0,...), closed cell 3/7, min Model M = -201283/533344, min Model A+ = 3466203295960459/752693152090880; coverage 282,480 non-concentrated + 308 concentrated = 282,788 = 6,427 profiles x 44 cells. Native Lean file checks Phi_9 arithmetic, top-layer gain, profile counts and one exact integer LP dual leaf.",
+   "status": "checked",
+   "depends_on": [
+    "lem_depth9_model_validity",
+    "thm_q9_concentrated_strong_smxw5r45s",
+    "check_q9_concentrated_packages",
+    "cor_general_profiles_large_n_p0",
+    "prop_general_profiles_n2_allq"
+   ],
+   "lean": "research/depth9-all-profiles/lean/Depth9Certificates.lean:Depth9.linear_dual_certificate; Depth9.phi9_values; Depth9.profile_cell_counts; Depth9.top_layer_gain",
+   "refs": []
+  },
+  {
+   "id": "thm_depth9_all_profiles",
+   "kind": "theorem",
+   "name": "Depth-nine all-profile bound W_0(S) >= Phi_9(n)",
+   "statement": "For every numerical semigroup S with q(S)=9 and n=|P cap L|>=1, W_0(S) >= Phi_9(n) = n^2 - C(n+7,8). Proof combines the top-layer reduction (p_8>0 to p_8=0), n=1 (trivial), n=2 (Theorem 2.1 wilf-completion), n>=10 (Corollary 4.4 Boolean truncation defect), concentrated profiles (q=9 strong concentrated theorem), and exact rational dual certificates for all 282,480 non-concentrated profile-cell cases 3<=n<=9 (Model A, Model M, Model A+). Note: the uniform statement for q>=9 is refuted at q>=18; the theorem is specific to fixed depth 9.",
+   "status": "proved",
+   "depends_on": [
+    "thm_depth9_top_layer_reduction",
+    "check_depth9_all_profile_certificates",
+    "thm_q9_concentrated_strong_smxw5r45s",
+    "prop_general_profiles_n2_allq",
+    "cor_general_profiles_large_n_p0",
+    "def_phi_q"
+   ],
+   "refs": []
+  },
+  {
+   "id": "thm_corrected_general_profile_band_m1",
+   "kind": "theorem",
+   "name": "Corrected general-profile band bound and sharpness of B_q(n) (m1, swarm smxwah4hz)",
+   "statement": "For every numerical semigroup of depth q>=4, W_0(S) >= B_q(n)+rho(S)-nL_p(S) >= B_q(n)-n(q-2)(n-1), where B_q(n)=min_{1<=k<=q}(q-k)(n^2-C(n+k-1,k)); B_q(n)=Phi_q(n) iff q<=6 or n=1 or n>=q; non-attainment in the strict range at q=7,8,9 (all n) and selected q=10,11,12 cases; exhaustive q=9 ground truth through m<=10 (14,337,438 semigroups) and concentrated witness S=<61,86,87> cup [549,infty) with W0=-9, G9=27. Member-produced report .ultramath/smxwah4hz/m1/REPORT-D4.md; band and sharpness scripts rerun and pass.",
+   "status": "checked",
+   "depends_on": [
+    "def_phi_q"
+   ],
+   "lean": ".ultramath/smxwah4hz/m1/lean/D4Certificates.lean:algebra_identity_grid; hockey_stick_grid; band_vs_Phi_C_grid; strict_grid; witness_invariants",
+   "refs": []
+  },
+  {
+   "id": "thm_general_profile_band_bound",
+   "kind": "theorem",
+   "name": "General-profile profile-corrected band bound",
+   "statement": "For every numerical semigroup S of depth q>=4 and n=|P cap L|>=1: W_0(S)-rho(S)+n L_p(S) >= B_q(n):=min_{1<=k<=q}(q-k)(n^2-C(n+k-1,k)), where L_p=sum_{j=1}^{q-1}(j-1)p_j. Proof: exact general-profile beta identity, condensed Macaulay bands (normalized lambda_{r,w}=h_r^{(w)}/B_r monotone in w and r), threshold integration to Boolean suffix arrays t_2>...>t_k>=1, and the hockey-stick evaluation F(boolean)>=(q-k)(n^2-C(n+k-1,k)). Independent proofs by members m6 and m4/m2; exact enumeration 24,741 semigroups m<=7 in research/closest-key-lemmas/verify_analytic.py.",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "lem_general_profile_identity",
+    "lem_band_hilbert_general"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/closest-key-lemmas/verify_analytic.py:check_band_enum"
+  },
+  {
+   "id": "lem_Bq_equals_Phi_criterion",
+   "kind": "lemma",
+   "name": "Criterion B_q(n)=Phi_q(n)",
+   "statement": "For q>=4, n>=1, B_q(n)=min_{1<=k<=q}(q-k)(n^2-C(n+k-1,k)) equals Phi_q(n)=n^2-C(n+q-2,q-1) iff q in {4,5,6} or n=1 or n>=q; for q>=7 and 2<=n<=q-1 the k=q-2 term is strictly below Phi_q(n). Checked exactly for q<=30,n<=40 and proved by the binomial differences in results/closest-key-lemmas.md Lemma 1.2.",
+   "status": "proved",
+   "depends_on": [
+    "def_phi_q"
+   ],
+   "refs": [],
+   "lean": "research/closest-key-lemmas/verify_analytic.py:check_criterion"
+  },
+  {
+   "id": "thm_general_profile_Cq_bound",
+   "kind": "theorem",
+   "name": "Universal profile-free corrected bound C_q(n)",
+   "statement": "For every numerical semigroup S of depth q>=4 and every profile, W_0(S) >= C_q(n):=n^2-C(n+q-1,q-1). Proof by member m4 (accepted): profile band bound (9) gives W_0-rho>=B_q(n)-nL_p; for p_{q-1}=0 L_p<=(q-3)(n-1) and the binomial lemma D_k(q,n)>=0 gives C_q(n); p_{q-1}>0 reduces by top-layer transfer; q=4 from the depth-4 all-profile theorem. Exact verifier research/closest-key-lemmas/m4/verify_bound.py passes.",
+   "status": "proved",
+   "depends_on": [
+    "thm_general_profile_band_bound",
+    "thm_top_layer_transfer",
+    "thm_general_q4"
+   ],
+   "refs": [],
+   "lean": "research/closest-key-lemmas/m4/verify_bound.py:check_key_lemma"
+  },
+  {
+   "id": "thm_general_profile_Rq_bound",
+   "kind": "theorem",
+   "name": "Refined profile-free all-profile band bound R_q(n)",
+   "statement": "For every numerical semigroup S of depth q>=4 and every profile, W_0(S)-rho(S) >= R_q(n):=min_{3<=k<=q}(q-k)(n-C(n+k-1,k)). Proof by member m2 (accepted): threshold integration with the row-two Macaulay cap lambda_{2,w}<=P_w(P_w-1)/(n(n-1)), summation by parts, separable concavity in (P_1,...,P_{q-2}), step-profile minimum, and k=2 dominance. Certificates/verifier: research/closest-key-lemmas/m2/profile_band_refined.md and verify_profile_band_bound.py (all exact checks pass).",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "lem_general_profile_identity",
+    "lem_band_hilbert_general"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/closest-key-lemmas/m2/verify_profile_band_bound.py:main"
+  },
+  {
+   "id": "thm_bacher_asymptotic_sharpness_Bq",
+   "kind": "theorem",
+   "name": "Asymptotic sharpness of B_q(n) and Phi_q failure in the Bacher family",
+   "statement": "For Bacher concentrated semigroups b=h, a=h+k, q=h+k-1, n/h->alpha, r=1+alpha: E0/s_h->-(k-1)r/alpha, B_q/s_h->-(r^k/alpha) max_{s>=1} s r^{-s}, E0/B_q->L(alpha,k)=((k-1)/s*) r^{s*-k+1}, s*=floor(1/alpha)+1; L<=1 with equality iff k=ceil(1/alpha)+1. Hence E0/B_q->1 along explicit families (no c<1 improvement) and E0/Phi_q->(k-1)r^{2-k}>1 for 0<alpha<1; q=4 equality E0(3,5/3,n)=-C(n,3). Proof by member m2 (accepted) with rigorous truncation/tail bound; minor rate erratum noted in results/closest-key-lemmas.md. Verifier research/closest-key-lemmas/m2/verify_bacher_asymptotics.py passes.",
+   "status": "proved",
+   "depends_on": [
+    "thm_corrected_concentrated_band_bound"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/closest-key-lemmas/m2/verify_bacher_asymptotics.py:main"
+  },
+  {
+   "id": "thm_depth9_general_profile_B9",
+   "kind": "theorem",
+   "name": "Depth-nine corrected general-profile bound W_0>=B_9(n) for n<=8",
+   "statement": "For every numerical semigroup S with q(S)=9 and 1<=n=|P cap L|<=8, W_0(S)>=B_9(n), with (B_9(1..8))=(0,-9,-57,-208,-610,-1512,-3334,-6736). Proof: n=1,2 base; for 3<=n<=8 and p_8>0 top-layer transfer to p_8=0 using the certified margins mu(n) (only (n,p_8)=(8,1) needs margin 13, supplied by mu(7)=147); p_8=0, 3<=n<=8 certified by 150,656 exact rational duals over 3,424 profiles x 44 rho/m Farey cells (min certified slack >0; see check_q9_B9_certificates).",
+   "status": "proved",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "lem_general_profile_identity",
+    "lem_band_hilbert_general",
+    "thm_top_layer_transfer",
+    "prop_general_profiles_n2_allq",
+    "cor_general_profiles_large_n_p0"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/closest-key-lemmas/audit_q9_parallel.py"
+  },
+  {
+   "id": "check_q9_B9_certificates",
+   "kind": "example",
+   "name": "Exact depth-nine B_9 certificate audit",
+   "statement": "research/closest-key-lemmas/audit_q9_parallel.py and audit_q9_cross.py reconstruct the q=9 type/level/Macaulay relaxation from the definitions (two independent builders), check coverage of all 3,424 profiles with p_8=0, n=3..8 and all 44 rho/m cells (150,656 cases), verify every rational dual y<=0 and A^T y<=c, and verify L_Phi+(Phi_9-B_9)>-1 and the exact top-layer margin inequality (1.11). Reproduction: ...",
+   "status": "checked",
+   "depends_on": [
+    "thm_depth9_general_profile_B9"
+   ],
+   "refs": [],
+   "lean": "research/closest-key-lemmas/audit_q9_parallel.py"
+  },
+  {
+   "id": "thm_Bq_sharpness_concentrated",
+   "kind": "theorem",
+   "name": "Sharpness and nonattainment of the concentrated B_q(n) bound",
+   "statement": "For concentrated S of depth q>=4 and n>=2, W_0-rho>=B_q(n) is attained iff B_q(n)=Phi_q(n) (i.e. q<=6 or n>=q), by the shifted family of Theorem 5 of results/wilf-proof.md; for q>=7 and 2<=n<=q-1 equality is impossible (all minimizing Boolean arrays have k>=q-1, while equality would force pair sums at level q-k+2>=4 in contradiction with B subset I_1 having pair sums only in I_2 union I_3), so W_0-rho>=B_q(n)+1. At q=7,8,9 the strong Phi_q bound holds and is sharp, so the sharp constant there is Phi_q(n)>B_q(n).",
+   "status": "proved",
+   "depends_on": [
+    "thm_corrected_concentrated_band_bound",
+    "thm_depth8_all_profiles_m1",
+    "thm_general_profiles_q6",
+    "thm_general_profiles_q7_proved_ranges",
+    "thm_q9_concentrated_strong_smxw5r45s"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/closest-key-lemmas/verify_analytic.py:check_suffix_nonattainment"
+  },
+  {
+   "id": "prop_min_strong_failure_rho_zero",
+   "kind": "proposition",
+   "name": "Literal minimal strong-failure rho is 0",
+   "statement": "The strong concentrated form W_0-rho>=Phi_q(n) fails at rho=0: the Bacher semigroups at (q,n)=(18,10) and (78,5) have rho=0, W_0=-3142150<-3124450=Phi_18(10) and W_0=-1667445<-1663715=Phi_78(5). Since rho>=0 always, the literal minimal failure rho is 0. Restricted to strong-only failures (W_0>=Phi_q(n)>W_0-rho), the smallest known rho is 278 at (q,n)=(20,3), S=<339,379,380> U [6502,inf); global minimality in that restricted sense remains open.",
+   "status": "proved",
+   "depends_on": [
+    "ex_concentrated_phi_q18_n10_bacher",
+    "ex_concentrated_phi_q78_n5_bacher",
+    "ex_strong_phi_q20_n3_coordinator"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/closest-key-lemmas/verify_analytic.py:check_witnesses"
+  },
+  {
+   "id": "prop_completion_pq1_cases",
+   "kind": "proposition",
+   "name": "Completion inequality for p_q=1 in two ranges",
+   "statement": "WITHDRAWN as stated (invalid use of Eliahou e>=m/3; see prop_completion_pq1_correction): The completion inequality |L|W_0>=(|L|-q)(n|L|-c) (equivalently W>=0 when n|L|<c) holds for every numerical semigroup with p_q=1 in the cases (a) n=5 (Eliahou |P|>=m/3 gives m<=18<=19, Kliem-Stump) and (b) q<=11 (W<0 forces |L|<3q by Eliahou, and the sparse exact ranges cover |L|<=3q-1 for q=4..11). The general completion inequality for n>=5 remains open and is equivalent to Wilf's conjecture.",
+   "status": "open",
+   "depends_on": [
+    "def_completion_inequality",
+    "m8_miss_general_concentrated_completion",
+    "thm_m5_wilf_L_le_17"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "KliemStump2022",
+    "Svoray2026"
+   ],
+   "lean": ""
+  },
+  {
+   "id": "thm_m7_criterion_lean",
+   "kind": "theorem",
+   "name": "Exact p_q-interval criterion, machine-checked over Z (Lean 4, m7)",
+   "statement": "Lean 4 + Mathlib theorem TopHeavyCriterion.criterion_interval (and the division-free form criterion_iff) over integers q,n,D,a,d with 0<=d, 1<=a, 2<=H=n+D: with H=n+D, m0=H+a, m=m0+p, e=n+p, |L_T|=q-1+d, |L|=H+|L_T|, A=qm-e|L|=A0-p(H+d-1), B=(q-1)m-(e+a)|L_T|=B0-p d, A0=(q-n)D+qa-n(n-1+d), B0=(q-1)D-(n+a)d, there exist integers p>=0 and rho in [0,m-1] with W(S)=rho-A<0<=W(T)=rho-B iff max(0,ceil((B0-m0+1)/(d+1))) <= min(floor((A0-1)/(H+d-1)), floor((A0-B0-1)/(H-1))); rho=max(0,B) is a witness (TopHeavyCriterion.witness_rho). Consequences kernel-checked: A0-B0=a(q+d)-(n-1)H, A0>=1, A0>B0, i.e. (q-n)D+qa>=n(n-1+d)+1 and a(q+d)>(n-1)H (necessary_ineq1/2). Axioms: propext, Classical.choice, Quot.sound only.",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m7/Criterion.lean:TopHeavyCriterion.criterion_interval",
+   "depends_on": [
+    "thm_m6_top_heavy_interval_criterion",
+    "def_W0",
+    "def_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m7_criterion_consequences_lean",
+   "kind": "corollary",
+   "name": "Parameter-free top-heavy necessary inequalities, machine-checked (m7)",
+   "statement": "If integers p>=0, rho>=0 satisfy rho<A=Af(q,n,D,a,d,p), B=Bf(q,n,D,a,d,p)<=rho with 0<=d, 2<=H=n+D, then (q-n)D+qa >= n(n-1+d)+1 and a(q+d) > (n-1)H; proved in Lean 4 as TopHeavyCriterion.necessary_ineq1 / necessary_ineq2 (standard axioms only).",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m7/Criterion.lean:TopHeavyCriterion.necessary_ineq2",
+   "depends_on": [
+    "thm_m7_criterion_lean"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "cor_m7_rigid_signature_no_counterexample",
+   "kind": "corollary",
+   "name": "Rigid depth-4 concentrated signature (1,2,0,3,4): criterion forces p_4=0, rho=0, m=10, W=-1 (m7)",
+   "statement": "In the concentrated q=4, n=3 stratum (alpha_1=2, D=alpha_2+alpha_3, delta=4+alpha_2, H=3+alpha_2+alpha_3, |L|=10+2alpha_2+alpha_3, W_0=rho+18+2alpha_2-alpha_3-4alpha_4), the rigid signature (alpha_2,alpha_3,alpha_4)=(0,3,4) has A0=1, B0=-19, H+delta-1=9, so the criterion inequality p_4(H+delta-1)<=A0-1=0 forces p_4=0; then rho<A=1 gives rho=0 and m=H+alpha_4+p_4=10 with W(S)=-1<0. Hence no minimal-depth counterexample with this signature and m>=20 exists (Kliem-Stump m<=19), giving a second, criterion-based route to m1's depth-4 concentrated n=3 exclusion once alpha=(1,2,0,3,4) is forced. Lean: TopHeavyCriterion.rigid_signature_dichotomy, q4n3_H/L/LT/W0, rigid_signature_A0/B0/m.",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m7/Criterion.lean:TopHeavyCriterion.rigid_signature_dichotomy",
+   "depends_on": [
+    "thm_m7_criterion_lean",
+    "thm_q4_concentrated_n3_all_m"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "KliemStump2022"
+   ]
+  },
+  {
+   "id": "check_m7_foundations_audit",
+   "kind": "example",
+   "name": "Independent exact audit: identities, truncation, criterion box (m7)",
+   "statement": "verify_foundations.py recomputes every invariant from the definitions (membership x in S iff x>=w[x mod m]) over all valid Kunz boxes (m,K)=(3,8),(4,7),(5,5),(6,4),(7,3) (1,517 semigroups) and checks: d_q=m-p_q, H=sum_{i<q}alpha_i=d_q-alpha_q, n+D=H with D=sum_{j=2}^{q-1}(alpha_j-p_j), alpha_1=p_1-1, |L|=sum_{i<q}(q-i)alpha_i, W_0=n|L|-q d_q+rho, W=e|L|-c=W_0+p_q(|L|-q), m=H+alpha_q+p_q, truncation T: q(T)=q-1, same m,rho, |L(T)|=|L|-H, e(T)=e+alpha_q, p_{q-1}(T)=p_{q-1}+p_q+alpha_q, alpha_{q-1}(T)=alpha_{q-1}-p_{q-1} (for q>=3), W(S)-W(T)=eH-m-alpha_q|L(T)|, A=A0-p_q(H+delta-1), B=B0-p_q delta, A0-B0=alpha_q(q+delta)-(n-1)H, delta>=floor(q/2)-1 when alpha_q>=1; plus an exhaustive criterion box: 97,020 tuples (q 4..10, n 2..8, D 0..8, delta 0..10, alpha_q 1..20), ceil/floor formula vs brute force over (p_q,rho) coincide in every case (58,897 feasible). Zero failures.",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m7/verify_foundations.py",
+   "depends_on": [
+    "thm_m6_top_heavy_interval_criterion",
+    "thm_truncation_general_identities"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m7_signature_counts",
+   "kind": "example",
+   "name": "Independent re-derivation of the q=4,rho=0 signature counts 55,951 and 453,874 (m7)",
+   "statement": "audit_signatures_q4.py re-implements the necessary signature constraints for q=4, rho=0 (profile sum n, level-sumset caps, m>=20, e<m/3, |L|>=18, W<0, W(T)>=0, criterion A>=1,B<=0) with a different loop nesting over (a1,a2,a3,a4,p2,p3,p4) and reproduces exactly 55,951 signatures for n=5 (m in [23,220]) and 453,874 for n=6 (m in [28,440]), matching m6.",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m7/audit_signatures_q4.py",
+   "depends_on": [
+    "check_m6_top_heavy_q4_rho0_n5_n6"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m7_batch_q4_crossvalidation",
+   "kind": "example",
+   "name": "Cross-validation of m6's batch_q4 signature search by independent Kunz brute force (m7)",
+   "statement": "indep_kunz_check.cpp enumerates all valid Kunz vectors with k_r in {1,2,3,4} by DFS with incremental Kunz checks and computes the signature (alpha_1..alpha_4, d_2, d_3, d_4) from the definition (decomposability w_r=w_x+w_y in the Apery set). For every tuple (m,a1..a4,d2,d3,d4) with m<=9 (6,399 tuples) the set of realizable tuples equals exactly the set found by m6's batch_q4 (1,705 signatures, symmetric difference 0). Re-run of m6's certificate ./batch_q4 --max=100000000 t5_35.txt t6_40.txt reproduces sigs=1387 found=0 timeout=0 totalLeaves=107691625.",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m7/indep_kunz_check.cpp",
+   "depends_on": [
+    "check_m6_top_heavy_q4_rho0_n5_n6"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m7_completion_identity_lean",
+   "kind": "theorem",
+   "name": "Completion identity and equivalence of the completion inequality with Wilf (Lean 4, m7)",
+   "statement": "Over integers n,p,L,q,m,rho with c=qm-rho, e=n+p, W=eL-c, W_0=nL-q(m-p)+rho: W = W_0 + p(L-q), q W = L W_0 - (L-q)(nL-c), and for q>0 the completion inequality L W_0 >= (L-q)(nL-c) is equivalent to 0 <= W. Lean 4: TopHeavyCriterion.wilf_decomposition, completion_identity, completion_iff_wilf.",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m7/Criterion.lean:TopHeavyCriterion.completion_iff_wilf",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m8_q4_n3_profiles_210_120",
+   "kind": "theorem",
+   "name": "All-m Wilf bounds for the remaining depth-4 n=3 profiles (2,1,0) and (1,2,0)",
+   "statement": "Let S be a numerical semigroup with q(S)=4 and |P cap L|=3. If its profile (p_1,p_2,p_3) is (2,1,0) or (1,2,0), then W_0(S)>=0 and W(S)>=0 for all m. Proof (m8): with P cap L={m,a,b}, classify the level-3 and level-4 Apéry candidate multisets from {a,b} (r<=j sums), bound the number of compatible level conditions (c_3<=3, c_4<=4) and treat the unique candidate exceptions (m,rho,u,v)=(5,3,1,-3) for (2,1,0) and (m,rho,{u,v})=(8,6,{-6,-5}) for (1,2,0). The bound is sharp for (1,2,0): S=<7,15,17> cup [28,inf) has W_0=0, W=4. Together with the concentrated (3,0,0) case and the three profiles (2,0,1),(1,1,1),(1,0,2), all five depth-4 n=3 profiles now satisfy W_0>=0 for all m.",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m8/verify.py",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m8_q4_n3_profiles_verified",
+   "kind": "example",
+   "name": "Exact verifier for the depth-4 n=3 profiles (2,1,0),(1,2,0)",
+   "statement": "verify.py in .ultramath/smxwhtr8z/m8 checks the level-condition tables on 103,383 and 206,766 integer tuples, the incompatibility graphs (max compatible level-4 sets = 4), the two exceptional tuples and the sharp witness, the candidate bounds on m<=45, and reconstructs from definitions all 30,490 (profile 210) and 34,782 (profile 120) valid semigroups with m<=25 (minima W_0=2 and 0). Independent C++ enumeration enum_profiles.cpp through m<=100 corrobates. Coordinator re-ran run_checks.sh (exit 0).",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m8/verify.py",
+   "depends_on": [
+    "thm_m8_q4_n3_profiles_210_120"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m5_regionB_nearmiss_family",
+   "kind": "theorem",
+   "name": "Infinite Region-B depth-4 concentrated near-miss family (K>=7)",
+   "statement": "Let k>=6, A subset [0,D] a B_3 multiset set with 0 in A and |A|=k, K=k+1, and w>3D. Set m=4w, rho=0, X=A cup {w}, Delta=2w+X, S=<m> cup {m+delta: delta in Delta} cup [4m,inf). Then S has multiplicity m, conductor c=4m, depth q=4, rho=0, concentrated profile P cap L={m} cup (m+Delta), n=K+1, and alpha=(1,K,0,C(K+1,2)-2,C(K+2,3)-2K), |L|=(K^2+7K+4)/2, d_4=(K+1)(K+6)(K-1)/6, p_4=4w-d_4, W_0=(K+1)(36+K-K^2)/6<0 for every K>=7, and W=W_0+p_4(|L|-4)>0. The semigroup lies on the boundary 2*alpha=m, 2*beta=m+alpha of Region B (2*alpha>=m, 2*beta>=m+alpha). Explicit witness m=572, rho=0, Delta=(286,287,290,299,318,357,429) has alpha=(1,7,0,26,69), |L|=51, d_4=103, p_4=469, W_0=-4, W=22039. This settles Region-B near-miss existence affirmatively.",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m5/verify_regionB.py",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m5_regionB_clean_allocations",
+   "kind": "example",
+   "name": "Exact checks: Region-B witnesses, clean allocations, and exhaustive boxes",
+   "statement": "verify_regionB.py (96 exact checks, exit 0) verifies the Region-B family instances K=7,8,9 and the m=572 witness from the generator definition; verify_clean.py (31,236 checks) verifies the clean-allocation identities and the r=2 reduced conditions on 24,041 triples; clean_q4_enum (4<=m<=80, K<=6) finds 747,356 clean allocations, all W>=0, min W=4, and p_4>=3K-3 throughout; regionB_enum (m<=100,K<=4) finds 26,512,930 Region-B concentrated semigroups, none negative, min W_0=5. Coordinator re-ran reproduce.sh (exit 0).",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m5/reproduce.sh",
+   "depends_on": [
+    "thm_m5_regionB_nearmiss_family",
+    "thm_clean_allocation_gapj_even_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "prop_m5_clean_allocations_K1_K2",
+   "kind": "proposition",
+   "name": "Clean-allocation Wilf cases K=1 and K=2 at every even depth",
+   "statement": "In the setting of the clean-allocation Gap-J theorem (q=2r, K=|Delta|=n-1, a_s=|s*Delta|, p_q=m-1-sum_{s=1}^{r+1}a_s, |L|=2r+T with T=sum_{s=1}^r(2r-2s+1)a_s): (i) if K=1 then W=p_q*r^2+rho>=0 for all r; (ii) if K=2 then T=r(2r^2+9r+1)/6 and W=p_q*T+rho-C(r,2); if p_q>=1 then W>0 for r>=2, and if p_q=0 then e=K+1=3, so W>=0 by Froberg-Gottlieb-Haggkvist; (iii) if K<=3 then n=K+1<=4 and W>=0 by Svoray 2026 Theorem A(3). General K>=4, r>=3 remains open.",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m5/verify_clean.py",
+   "depends_on": [
+    "thm_clean_allocation_gapj_even_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Svoray2026"
+   ]
+  },
+  {
+   "id": "conj_m5_clean_allocation_p4_bound",
+   "kind": "conjecture",
+   "name": "Conjecture: p_4 >= 3K-3 for r=2 clean allocations",
+   "statement": "For every clean allocation with r=2 and every K=|Delta|>=1, p_4>=3K-3, equivalently m >= |2*Delta|+|3*Delta|+4K-2. Checked for all 747,356 clean allocations with 4<=m<=80, K<=6 (equality attained at m=13,rho=4,Delta=(5,7)) and on 18,003 random r=2 samples (m<=250,K<=6). Open in general.",
+   "status": "open",
+   "lean": ".ultramath/smxwhtr8z/m5/verify_clean.py",
+   "depends_on": [
+    "thm_clean_allocation_gapj_even_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "conj_naive_B3_pattern_classification",
+   "kind": "conjecture",
+   "name": "Naive finite-data B_3 pattern classification of depth-4 concentrated near-misses",
+   "statement": "The finite-data suggestion that every depth-4 concentrated near-miss (W_0<0) has alpha=(1,K,0,C(K+1,2),C(K+2,3)) and W_0=rho-C(K+1,3) is FALSE. It fails at K>=7 by the Region-B family (alpha_3=C(K+1,2)-2, alpha_4=C(K+2,3)-2K, W_0=(K+1)(36+K-K^2)/6<0) and at K=4,5 by explicit m4 witnesses, e.g. K=4 m=55,rho=1,Delta=(27,30,35,36) has alpha=(1,4,0,10,18), W_0=-1; K=5 m=89,rho=0,Delta=(45,48,50,58,59) has alpha=(1,5,0,15,31), W_0=-4. The pattern itself is realized for K=4 (m=72,rho=8) and K=5 (m=144,rho=2), but is not the only near-miss pattern.",
+   "status": "refuted",
+   "depends_on": [
+    "thm_m5_regionB_nearmiss_family"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "ex_truncation_identities_need_q_ge_3",
+   "kind": "example",
+   "name": "Conductor-truncation identities require q>=3 (q=2 boundary counterexamples)",
+   "statement": "The identities e(T)=e+alpha_q, p_{q-1}(T)=p_{q-1}+p_q+alpha_q, alpha_{q-1}(T)=alpha_{q-1}-p_{q-1} and W(S)-W(T)=eH-m-alpha_q|L(T)| for T=(S cap [0,c-m)) cup [c-m,inf) hold for q>=3 but fail at q=2 as stated without a depth hypothesis: S=<3,4> cup [6,inf) (q=2, alpha=(1,1,1), p=(0,2,0), T=<3>) has alpha_1(T)=0 != alpha_1-p_1=-1; S=<3,5,7> (q=2, e=3, alpha=(1,0,0), p=(0,1,2), T=<2,3>, W=1) has e(T)=2 != e+alpha_2=3, p_1(T)=2 != 3, alpha_1(T)=1 != -1, W(S)-W(T)=1 != 0. Found by m7; all project applications have q>=4, so no theorem is affected.",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m7/verify_foundations.py",
+   "depends_on": [
+    "thm_truncation_general_identities"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m4_K3_concentrated",
+   "kind": "theorem",
+   "name": "Depth-4 concentrated K=3 (n=4) all-m classification",
+   "statement": "Let S be a depth-4 concentrated numerical semigroup with |P cap L|=4 (K=alpha_1=3). Then W_0 >= rho-4. Moreover W_0<0 iff rho in {0,1,2,3} and (alpha_0,alpha_1,alpha_2,alpha_3,alpha_4)=(1,3,0,6,10); in that case |L|=19, d_4=20, p_4=m-20, W_0=rho-4, W=15m-304+rho, m>=30, hence W>=146>0. Proof: Theorem C with k=4 gives def=40+4alpha_2-4alpha_4=4*10+4alpha_2-4alpha_4>=0 and W_0=rho-4+def; W_0<0 forces def=0 and rho<=3; Macaulay on the quotient Hilbert functions (1,3,alpha_2,v,alpha_2+v,0) kills alpha_2>=1, and the 10 triple-sum Apéry/residue argument forces alpha_3=6. Exact m<=29 enumeration (65,805 semigroups, 0 with W_0<0) gives m>=30. (m4 Theorem 1.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m4/work/verify_macaulay.py",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "def_depth",
+    "m2_thm_concentrated_all_k"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "thm_m4_K4_clean",
+   "kind": "theorem",
+   "name": "Depth-4 concentrated K=4 (n=5) clean-region all-m bound",
+   "statement": "For depth-4 concentrated K=4 with clean-region hypotheses 2a>=tau and 3d<m+tau (a=min Delta, d=max Delta, tau=m-rho): alpha_2=0, alpha_3=u<=10, alpha_4=w<=u^{<2>}, W_0=60+u-4w+rho; W_0<0 iff u=10, w in {18,19,20} and rho<4w-70, with W_0=rho-2,rho-6,rho-10. In particular W>0 for m>=37 and the exact check m<=36 (862,452 valid concentrated K=4 semigroups, 0 with W_0<0 or W<0) gives W>=0 for all clean K=4 semigroups and all m. (m4 Theorem 2.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m4/work/verify_macaulay.py",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "m2_thm_concentrated_all_k"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m4_K4_wilf",
+   "kind": "theorem",
+   "name": "Depth-4 concentrated K=4 abstract signatures and all-m Wilf",
+   "statement": "Every depth-4 concentrated K=4 near-miss (W_0<0) has (alpha_2,alpha_3,alpha_4) in {(0,10,18),(0,10,19),(0,10,20),(1,9,19),(1,9,20),(1,10,20)} (exact Macaulay/defect enumeration). Five signatures are realized by explicit witnesses (m=55,57,72,58,105); realizability of (1,10,20) is open. For all six signatures W>0 for m>=37, and the exact enumeration m<=36 (862,452 semigroups) has no W_0<0, so W>=0 for every concentrated depth-4 K=4 semigroup and all m. (m4 Theorem 3.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m4/work/verify_witnesses.py",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "m2_thm_concentrated_all_k",
+    "thm_m4_K4_clean"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m4_K5_clean",
+   "kind": "theorem",
+   "name": "Depth-4 concentrated K=5 (n=6) clean-region all-m bound",
+   "statement": "For depth-4 concentrated K=5 in the clean region 2a>=tau, 3d<m+tau: alpha_2=0, alpha_3=u<=15, alpha_4=w<=u^{<2>}, W_0=90+2u-4w+rho; W_0<0 iff (u,w) in {(14,30),(15,31),(15,32),(15,33),(15,34),(15,35)} with rho<4w-90-2u; all six are realized (minimal m=98,89,98,108,116,144). W>0 for m>=57 and the clean exact check m<=56 (99,663 semigroups, 0 near-misses) gives W>=0 for all clean K=5. (m4 Theorem 4.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m4/work/verify_macaulay.py",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "m2_thm_concentrated_all_k"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m4_depth4_concentrated_boxes",
+   "kind": "example",
+   "name": "Exact depth-4 concentrated enumerations and witnesses (m4)",
+   "statement": "run_all.sh re-run exit 0: verify_witnesses.py (9 generator-level witnesses including K=3 m=30, K=4 m=55,57,72,58,105, K=5 m=98,89,144) and verify_macaulay.py pass; full3 100: 64,446,098 valid K=3 semigroups, 27,748 near-misses all of shape (1,3,0,6,10), 0 with W<0; full4 60: 31,436,465 valid, 33 near-misses in shapes (1,4,0,10,18):27, (1,4,0,10,19):2, (1,4,1,9,19):4, 0 with W<0; clean K=4 m<=130: 2,080,124 valid, 356,158 near-misses; clean K=5 m<=150: 38,824,227 valid, 675,792 near-misses; check_outputs.py OK.",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m4/work/run_all.sh",
+   "depends_on": [
+    "thm_m4_K3_concentrated",
+    "thm_m4_K4_clean",
+    "thm_m4_K4_wilf",
+    "thm_m4_K5_clean"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m1_critical_edge_dichotomy",
+   "kind": "theorem",
+   "name": "Intrinsic critical-edge dichotomy: primitive vs decomposable maximum Apéry element",
+   "statement": "Let S be a counterexample W(S)<0 minimal in (depth, |L|, c), x=F(S)=c-1, R=S u {c-1}, M=c+m-1=max Ap(S,m), d=x-c(R). Exactly one of: (A) type I, M primitive in S: then W(S)=-1, c-2 not in S, c(R)=c-1 in P(R), W(R)=0, q(R)=q, rho(R)=rho+1<=m-1, and S,R have identical level data p_j, alpha_j, p_q, H, m, e, n, |L|, delta; in particular W_0(R)=W_0(S)+1 and |L|-q=H-1+delta >= n+floor(q/2)-2. (B) type II, M decomposable: S is top-heavy, delta=0, and any decomposition M=a+b with a in X_i, b in X_j (1<=i,j<=q-1) has i+j in {q,q+1} (i+j=q-1 impossible). Writing delta_S=|L(T)|-(q-1)=sum_{k=1}^{q-2}(q-1-k)alpha_k, one has delta_S>=floor(q/2)-1, and delta_S>=q-3 unless every admissible decomposition is a self-pair i=j with alpha_i=1; in that exceptional case i=ceil(q/2) and delta_S>=floor(q/2)-1. (m1 Theorem 1.1.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m1/REPORT.md",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "thm_gap_chain_descent_local_edges",
+    "thm_m6_top_heavy_interval_criterion"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "thm_m1_carry_refined_capacity",
+   "kind": "theorem",
+   "name": "Carry-refined capacity bound for decomposable Apéry elements",
+   "statement": "Let b_1=p_1-1=alpha_1, b_i=p_i (2<=i<=q-1). For a multiset of levels lambda=(i_1,...,i_r) with multiplicities m_i(lambda) and sum s(lambda), put C(lambda)=prod_i C(b_i+m_i(lambda)-1, m_i(lambda)), J_{lambda,j}=[(j-s(lambda))m-rho,(j+1-s(lambda))m-rho) cap [-r*rho,r(m-rho)), L(lambda,j)=|J_{lambda,j} cap Z|. Then for every numerical semigroup of depth q>=2 and 2<=j<=q, with eta_j=alpha_j-p_j (j<q), eta_q=alpha_q: eta_j <= sum_{r=2}^q sum_{lambda} min(C(lambda), L(lambda,j)). This strictly refines the unrefined level-capacity bounds (example q=4,b=(0,4,2),rho=1,m=41: old 0,10,38 vs refined 0,1,11). (m1 Theorem 2.1; verify_all.py 8 5 checks 25,104 semigroups, 0 failures.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m1/carry_cap.py",
+   "depends_on": [
+    "def_W0",
+    "lem_level_pair_sumset_decomposition"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "thm_m1_typeI_exclusions_q4",
+   "kind": "theorem",
+   "name": "Type-I exclusions at q=4 and residual signature bounds",
+   "statement": "For a type-I counterexample S (M primitive) with parent R and W_0(R)=-p_q(|L|-q): using the proved all-profile bounds W_0(R)>=Phi_q(n) (q<=8) / C_q(n) (q>=9) and |L|>=18, one gets p_q(|L|-q)<=C(n+q-2,q-1)-n^2. Hence type I is impossible when p_q=1 and (n=5 or q<=11) (p_q=1 completion theorem), and at q=4 it is impossible for n=5 (14p_4<=C(5,3)=10) and n=6 (14p_4<=20 forces p_4=1, excluded). Therefore any type-I counterexample at q=4 satisfies n>=7, p_4>=2 and 18<=|L|<=4+C(n,3)/p_4<=4+C(n,3)/2. (m1 Theorem 3.1.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m1/verify_formal.py",
+   "depends_on": [
+    "thm_m1_critical_edge_dichotomy",
+    "thm_m6_top_heavy_interval_criterion",
+    "thm_general_q4",
+    "m3_thm_depth5_general_NS"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m1_typeI_capacity_audit",
+   "kind": "example",
+   "name": "Exact audit of capacity bound and critical edges (m1)",
+   "statement": "verify_all.py 8 5 checks all 25,104 Kunz semigroups with m<=8,q<=5 (0 capacity failures), 45,891 top-strip edges, 3,507 type-I (delta=1,d=0) edges with identical signature, 21,963 type-II (delta=0) edges with 0 bound failures (5,830 exceptional self-pair cases); search_w0c 12 6 and 14 5 report zero W=0,c in P,q>=2 among 18,117,352 and 49,637,394 semigroups respectively (finite boxes only).",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m1/verify_all.py",
+   "depends_on": [
+    "thm_m1_critical_edge_dichotomy",
+    "thm_m1_carry_refined_capacity"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "check_m1_residual_signatures_q4_n7_n8",
+   "kind": "example",
+   "name": "Exact residual type-I signatures at q=4, n=7,8",
+   "statement": "enum_residual_q4.py enumerates every residual type-I signature at q=4 with n=7,8 and p_4>=2 satisfying |L|>=18, e<m/3, m>=20, the p_q criterion, W(T)>=0, W_0(T)>=0, the primitive-deletion inequality and the carry-refined capacity: 1,748 signatures for n=7 (p_4=2, L=18..21, m=41..62) and 28,405 for n=8 (p_4=2,3,4 count 25,653/2,550/202, L=18..32, m=46..106). verify_residuals.py validates every row (exit 0). No realizability claim.",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m1/verify_residuals.py",
+   "depends_on": [
+    "thm_m1_typeI_exclusions_q4",
+    "thm_m6_top_heavy_interval_criterion"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "ex_m1_formal_typeII_q5_obstruction",
+   "kind": "example",
+   "name": "Formal type-II q=5 signature satisfies arithmetic, truncation and capacity constraints",
+   "statement": "The formal signature q=5, n=5, p=(5,0,0,0), alpha=(4,0,3,3,54), p_5=6, H=11, delta=15, |L(T)|=19, |L|=30, m=71, e=11, rho=24 satisfies W(S)=-1, W(T)=975, W_0(T)=75>=-10=Phi_4(5) and the refined level capacities (31,90,111,111 against eta_2=0,eta_3=3,eta_4=3,alpha_5=54). Hence type II at q=5 cannot be excluded by the arithmetic/truncation/capacity layer alone; genuine additivity/residue structure is required. (verify_formal.py, exit 0.)",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m1/verify_formal.py",
+   "depends_on": [
+    "thm_m1_critical_edge_dichotomy",
+    "thm_m6_top_heavy_interval_criterion",
+    "thm_m1_carry_refined_capacity"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
+  },
+  {
+   "id": "lem_deficit_selfpair_forcing",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Self-pair forcing and involution bound for Apery deficits",
+   "statement": "Let S be a numerical semigroup with q=q(S), rho=qm-c, r*=m-1-rho, b_r=q (r<=r*) or q-1 (r>r*), d_r=b_r-k_r, Delta=sum d_r. (i) Every decomposable nonzero Apery element w_r=w_u+w_v (u,v in {1..m-1}) satisfies d_u+d_v>=q-1. (ii) If d_i=q-A and 2i mod m != 0, then d_{2i mod m}>=q-2A-2; hence if the second largest deficit a_2 satisfies a_2<q-2A-2 then m is even and i=m/2. (iii) If i=m/2 and every decomposable residue has a witness involving i, then s<=m/2-1. Proof: Kunz inequality k_{2i}<=2k_i+eps with k_i=A-delta_i<=A; on a two-cycle {x,y} of the involution j->i+j mod m, two equalities add to 2delta_i-2A=eps_x+eps_y, forcing A=1,delta_i=1, impossible since d_i=q-1 forces delta_i=0. Checked on 14,010 semigroups m<=7,q<=6 (test_lemmas.py/test_soundness.py).",
+   "depends_on": [
+    "def_W0",
+    "def_depth"
+   ],
+   "refs": []
+  },
+  {
+   "id": "thm_sparse_case_I_all_q",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse Wilf: unique large deficit excluded for all q>=26",
+   "statement": "Let S be a numerical semigroup with q>=26, m>=20, Delta=|L|-q<=2q-1. Let L_big={r: d_r>=(q-1)/2}. If |L_big|=1, then s=#{r: w_r in S*+S*}<=floor(m*Delta/(q+Delta)), hence W(S)=m*Delta+rho-s(q+Delta)>=0. Proof: every decomposable pair meets L_big; with L_big={i}, a_1=d_i=q-A. If dominance a_2<q-2A-2 holds, then 2i=0 mod m and s<=m/2-1; otherwise a_2<(q-1)/2 forces A>(q-3)/4 and s<=sigma/(A-1) with sigma=Delta-a_1. Both bound the floor by elementary monotonicity/concavity (report.md Theorem 6.1).",
+   "depends_on": [
+    "lem_deficit_selfpair_forcing",
+    "def_W0",
+    "def_depth"
+   ],
+   "refs": []
+  },
+  {
+   "id": "thm_sparse_b3_failure_families",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "B3/matching relaxation fails for every q>=26",
+   "statement": "For every q>=26 the m5 value-level B3/matching relaxation bound B_match(q,Delta,m) exceeds floor(m*Delta/(q+Delta)): (F1) m=20, Delta=q+22, lambda=(q-2,3,3,3,2,2,2,2,2,1,1,1,1,1) has B_match=13>12>=floor(20(q+22)/(2q+22)); (F2) m=21, Delta=q+25, lambda=(q-2,3,3,3,3,2,2,2,2,2,1,1,1,1,1) has B_match=14>13>=floor(21(q+25)/(2q+25)). The two are exactly the q=26 failures. Proof: explicit matching (q-2,b)->b-1 for b=1,2,3 and floor inequalities 10+110/(q+11)<13, 10.5+262.5/(2q+25)<14. Exact check verify_families.py. Hence no strengthening inside the value-level relaxation can prove sparse Wilf for q>=26.",
+   "depends_on": [
+    "thm_wilf_sparse_q_le_25_L_le_3q_minus_1",
+    "def_W0"
+   ],
+   "refs": []
+  },
+  {
+   "id": "thm_wilf_sparse_q_le_40_L_le_3q_minus_1",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse Wilf range 4<=q<=40, |L|<=3q-1",
+   "statement": "Every numerical semigroup S with 4<=q(S)<=40 and |L(S)|<=3q(S)-1 satisfies W(S)>=0. For m<=19 this is Kliem-Stump; for q<=25 the m5 theorem; for 26<=q<=40 the exact B3/matching sweep over all partitions of Delta<=2q-1 and m>=20 yields 29,959 failures (exact list fp26..fp40.txt). Every failure has unique largest part in {q-1,q-2} (A in {1,2}), second part <(q-1)/2 and dominance a_2<q-2A-2; the exact involution cycle DP (residue_verify.cpp) proves 14,997 are Kunz-infeasible and the other 14,962 satisfy s_max<=floor(m*Delta/(q+Delta)) with margin >=2. Non-failures satisfy s<=B_match<=floor. Finite certificates generated by sweep3.cpp; reproduction run_all.sh full.",
+   "depends_on": [
+    "thm_wilf_sparse_q_le_25_L_le_3q_minus_1",
+    "lem_deficit_selfpair_forcing",
+    "thm_sparse_b3_failure_families",
+    "def_W0",
+    "def_wilf",
+    "def_depth"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ]
+  },
+  {
+   "id": "thm_d5_top_layer_analytic_Bq_q10_12",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Analytic top-layer theorem for q=10,11,12: p_{q-1}>0 implies W_0>=B_q(n)",
+   "statement": "Let q in {10,11,12} and S a numerical semigroup of depth q with p_{q-1}=s>0, n=sum_j p_j>=2. Then W_0(S)>=B_q(n). Proof: top-layer transfer gives the exact identity W_0(S)-W_0(U)=s(l_U+n)-q delta with delta<=s(p_1+p_2), the chain bound l_U>=1+sum_{j<=q-2}(q-j)p_j, and the universal profile-corrected band bound W_0(U)-rho>=B_q(k)-k L_p(U) (k=n-s). The resulting LB(p) is linear in the profile coefficients c_1=-s, c_2=-k-2s, c_j=-k(j-1)+s(q-j) (decreasing for j>=3), so its minimum is min(LB_2,LB_{q-2}) at p_1=1 with the remaining mass on level 2 or level q-2. Both one-variable inequalities LB_2(k,s)>=B_q(k+s), LB_{q-2}(k,s)>=B_q(k+s) are checked exactly for n<=q; for n>=q (B_q=Phi_q) the increments in s are C(n+q-2,q-2)+2-3k and C(n+q-2,q-2)+k-2 (both >=0), reducing to n=q and to (k>=q,s=1), i.e. the binomial inequalities C(k+q-2,q-2)>=k^2+2k-2 and C(k+q-2,q-2)>=k(q-3)(k-1)-k+2 for k>=q>=10 (induction from k=10). Exact verifier: research/corrected-general-q10/top_layer/verify_top_layer_Bq.py (ALL EXACT TOP-LAYER B_q CHECKS PASSED).",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "thm_top_layer_transfer",
+    "thm_general_profile_band_bound",
+    "lem_Bq_equals_Phi_criterion"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/corrected-general-q10/top_layer/verify_top_layer_Bq.py"
+  },
+  {
+   "id": "check_q10_base_certificates",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact q=10 base (p_9=0) rational LP dual certificates",
+   "statement": "Files research/corrected-general-q10/base/certs/*.jsonl.gz: exact rational dual certificates for the q=10 base relaxation (profiles p=(p_1..p_8), p_1>=1, sum p_j=n, p_9=0; all 56 rho/m Farey cells of order 9) for n=3..10. Concentrated profile settled by the concentrated band bound. Independent exact checker research/corrected-general-q10/integration/audit_q10.py rebuilds the model from the definitions (own code), checks coverage of every profile-cell, y<=0, A^T y<=c, and L_B=L_Phi+Phi_10(n)-B_10(n)>-1. Certified margins mu(n)=min lb(W_0-B_10(n)): mu(3)=25/2 at (1,2,0^6) open (1/2,5/9); mu(4)=255/7, mu(5)=4547/77, mu(6)=7037/55, mu(7)=103951/429, mu(8)=59673/143, mu(9)=191621/286 (all at profile (n-1,1,0^6), open cell (0,1/9)); mu(10)=1039382/1547 at (9,1,0^6), open cell (0,1/9). Reproduction: bash research/corrected-general-q10/verify.sh.",
+   "depends_on": [],
+   "refs": [],
+   "lean": "research/corrected-general-q10/integration/audit_q10.py"
+  },
+  {
+   "id": "check_q10_p9_direct_certificates",
+   "kind": "example",
+   "status": "checked",
+   "name": "Cell-free exact certificates for n=10, p_9>0 at q=10",
+   "statement": "Cell-free (lambda-free) relaxation for profiles p=(p_1..p_9), p_1>=1, sum p_j=10, p_9>0: windows j in [max(r,S_tau+min(0,n_1+1-r),2), min(10,S_tau+r-1)] valid for every rho/m; 12,870 profiles with one exact rational dual each; objective L_0=K_10(10)-10 L_p+sum(n(10-j)-10)x <= G_10(S). Independent verifier research/corrected-general-q10/p9_direct/verify_free_p9.py: COVERAGE OK 12870 profiles, min exact LB(G_10)=34240 at (1,8,0,0,0,0,0,0,1), all LB>-1, hence W_0>=Phi_10(10)=B_10(10)=-48520 for all q=10, n=10, p_9>0.",
+   "depends_on": [],
+   "refs": [],
+   "lean": "research/corrected-general-q10/p9_direct/verify_free_p9.py"
+  },
+  {
+   "id": "thm_q10_corrected_general_profile_B10",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Depth-ten corrected general-profile bound W_0>=B_10(n) for all n and all profiles",
+   "statement": "For every numerical semigroup S with q(S)=10 and every n=|P cap L|>=1: W_0(S)>=B_10(n), where B_10(1..12)=(0,-12,-81,-312,-940,-2502,-5908,-12742,-25578,-48520,-92257,-167816) and B_10(n)=Phi_10(n) for n>=10. Proof by cases: n=1 (W_0=rho>=0); n=2 (all-depth W_0>=0, prop_general_profiles_n2_allq); p_9>0 (analytic top-layer theorem thm_d5_top_layer_analytic_Bq_q10_12, independently re-proved at n=10 by cell-free certificates check_q10_p9_direct_certificates); p_9=0, 3<=n<=10 (exact base dual certificates check_q10_base_certificates); p_9=0, n>=11 (Corollary 4.4: W_0>=Phi_10(n)=B_10(n) by the criterion lem_Bq_equals_Phi_criterion).",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "thm_d5_top_layer_analytic_Bq_q10_12",
+    "check_q10_base_certificates",
+    "check_q10_p9_direct_certificates",
+    "cor_general_profiles_large_n_p0",
+    "prop_general_profiles_n2_allq",
+    "thm_general_profile_band_bound"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/corrected-general-q10/integration/verify_numbers.py"
+  },
+  {
+   "id": "thm_d2_Bq_strict_nonattainment_qge7",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Strict non-attainment of the profile-corrected band bound for 7<=q<=150, 2<=n<=q-1",
+   "statement": "For 7<=q<=150 and 2<=n<=q-1 every depth-q numerical semigroup with |P cap L|=n satisfies W_0-rho+n L_p >= B_q(n)+1. Equality W_0=B_q(n) would force 1<=delta:=W_0-rho+n L_p-B_q(n)=n L_p-rho, hence L_p>=1 and rho<=n L_p-1; no equality occurs in the exhaustive m<=10, q<=10 enumeration. The +1 is sharp at q=7,n=2: S=<9,11,59,61> U [58,inf), W_0-rho=-3, B_7(2)=-4. Proof: threshold integration forces equality to be a convex combination of minimizing E_k arrays; repeated-element level growth at r=2 and r=k contradicts (q-k)(k-2)>=k; the only multiple minimizers for 7<=q<=150, 3<=n<=q-1 are (11,3){7,8} and (25,3){16,17}, excluded by (k-2)(q-k-2)<4. Exact verifier: research/corrected-general-q10/sharpness/verify_d4.py.",
+   "depends_on": [
+    "thm_general_profile_band_bound",
+    "def_W0"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/corrected-general-q10/sharpness/verify_d4.py"
+  },
+  {
+   "id": "thm_d2_I_full_profile_dependent_bound",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sharper profile-dependent band constant from all Macaulay rows",
+   "statement": "For fixed profile p with n=sum p_j>=2 put P_w=sum_{j<=w}p_j, eta_{r,w}=C(P_w+r-2,r)/C(n+r-2,r), w_r(theta)=min{w: eta_{r,w}>=theta}, cap_r=q+2-r-w_r, K_p(theta)=max{k: k-r+1<=cap_r(theta) for 2<=r<=k}. Then W_0-rho >= I_full(p)-n L_p with I_full(p)=int_0^1 min_{k<=K_p(theta)} B_q^(k)(n) dtheta an exact finite rational sum. I_full >= I_row2 (m2's row-2 bound), strict on 973/1182 checked profiles (q=7..11, n=3,4; q=12, n=3,4); min_p(I_full-n L_p)=R_q(n) on that grid, attained at step profiles. q=10,n=3: p=(1,0,0,0,0,0,0,1,1) gives I_full=65/4 vs I_row2=41/3 (L_p=9); p=(1,0,0,0,0,0,1,0,1) gives 209/20 vs 4. Type-window refinement: if J=min{j:p_j>0} and an exact r-sum of B is Apery then r(J-1)<q, i.e. beta_{j,r}=0 for r(J-1)>=q (example q=10,n=3,p=(1,0,0,0,2,0,0,0,0): W_0-rho>=0 while I_full-n L_p=-100).",
+   "depends_on": [
+    "thm_general_profile_band_bound",
+    "thm_general_profile_Rq_bound"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/sharpness/verify_d4.py"
+  },
+  {
+   "id": "check_d2_small_cell_minima",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact small-cell minima of W_0-rho (m<=10, q<=10; m<=8, q<=12)",
+   "statement": "Exact Kunz enumeration m<=10, q<=10 (52,441,296 semigroups, 63 (q,n) rows; research/corrected-general-q10/sharpness/small_cell_min_m10_q10.out): at q=10 min(W_0-rho)=0,10,20,30,42,56,72 for n=3..9 (B_10=-81,-312,-940,-2502,-5908,-12742,-25578); m<=8, q<=12 in small_cell_min_m8_q12.out. Shifted concentrated families attain Phi_q(n): (10,3) m=91 W_0-rho=-46=Phi; (10,4) m=820 -204; (11,3) m=111 -57; (12,3) m=133 -69; (10,9) Phi=-24229 vs B=-25578 (gap 1349). With cited strong concentrated bounds these are exact global concentrated minima, so B_q(n) is strictly below the attained value and is not sharp there. Global minimum over non-concentrated profiles at q>=10 remains open. Verifier: research/corrected-general-q10/sharpness/verify_d4.py.",
+   "depends_on": [
+    "thm_d2_Bq_strict_nonattainment_qge7"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/sharpness/verify_d4.py"
+  },
+  {
+   "id": "thm_strong_only_rho_min_one",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Global strong-only failure threshold rho_min = 1",
+   "statement": "The minimum of rho(S) over strong-only failures W_0(S)>=Phi_q(n)>W_0(S)-rho(S) equals 1. rho=0 is impossible (then W_0-rho=W_0). rho=1 is attained by the concentrated semigroup S=<m> U Gamma U [c,inf) with m=1461141688539, c=25m-1=36528542213474, Gamma={1643762763044,1643762764044,1643762787044,1643763339044,1643776587044,1644094539044,1651725387044}: q=25, n=8, rho=1, 23 Gamma subset [c,c+m), all 2,035,800 multiset sums of <=23 elements of Gamma have distinct residues mod m, c-1 not in S, |L|=6,033,186, d_q=2,035,800, p_q=1,461,139,652,739, |L|=6033186, W_0=8|L|-25 d_q+1=Phi_25(8)=-2,629,511, W_0-1<Phi_25(8), W=8,815,297,684,558,484,668>0. Two independent exact checkers (C++ and Python): research/corrected-general-q10/rho/run.sh. Supersedes the restricted statement 'smallest known strong-only rho is 278 at (20,3)'.",
+   "depends_on": [
+    "prop_min_strong_failure_rho_zero",
+    "def_W0",
+    "def_phi_q"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/corrected-general-q10/rho/run.sh"
+  },
+  {
+   "id": "thm_completion_sparse_qge12_L_le_2q_plus_11",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Completion inequality for q>=12 and |L|<=2q+11",
+   "statement": "Every numerical semigroup with q>=12 and |L|<=2q+11 satisfies W=|P||L|-c>=0 (equivalently the completion inequality |L|W_0>=(|L|-q)(n|L|-c)). q=12..25 follows from the prior sparse range |L|<=3q-1; for q>=26 the deficit partition lambda of Delta=|L|-q, t=q-1, has D_Ap<=P_t(lambda)<=3; for s=Delta-t in {9,10,11,12} and P_t>=11, lambda=(q-2,mu) or (q-1,mu) with l(mu)>=10 (21 shapes) and the exact margin m(q+C)-B_3(2q+C)>=100>0 for q>=26, m>=20. Hence any Wilf counterexample has q<=11 with |L|>=3q, or q>=26 with |L|>=2q+12. Exact verifier: research/corrected-general-q10/completion/verify_completion_extension.py.",
+   "depends_on": [
+    "thm_wilf_sparse_q_le_25_L_le_3q_minus_1",
+    "def_completion_inequality"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/corrected-general-q10/completion/verify_completion_extension.py"
+  },
+  {
+   "id": "prop_completion_pq1_correction",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Correction of the p_q=1 argument and localization of minimal-depth counterexamples",
+   "statement": "The p_q=1 argument recorded in results/closest-key-lemmas.md section 4 is invalid as stated: it uses Eliahou's e>=m/3 in the wrong direction (e>=m/3 only implies W>=0; a counterexample satisfies e<m/3), so the cases n=5 and q<=11 are withdrawn as stated. Corrected exact algebra (Proposition 2, verifier research/corrected-general-q10/completion/verify_completion_extension.py): a minimal-depth counterexample (W<0) has H=h+1=m-p_q-alpha_q, and q>e implies q alpha_q > e(n-1); for p_q=1, q alpha_q > n^2-1. Open: p_q=1 outside the sparse ranges, the top-heavy branch alpha_q>=1 in general, and |L|=2q+12 (residual q>=121, m=21, lambda=(q-2,2,2,2,1^8)).",
+   "depends_on": [
+    "def_completion_inequality",
+    "m8_miss_general_concentrated_completion"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/corrected-general-q10/completion/verify_completion_extension.py"
+  },
+  {
+   "id": "lem_d7_distinct_apery_offsets",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Distinct Apery offsets of B=(P cap L)\\{m}",
+   "statement": "Write b+rho=u_b m+y_b m with y_b in [0,1). The y_b are pairwise distinct elements of {0,1/m,...,(m-1)/m}\\{rho/m}; hence for any s-subset S_0 of B, s(s-1)/(2m)<=sum_{S_0} y_b<=s-s(s+1)/(2m). Exact checks: research/corrected-general-q10/realizability/ (31,288 enumerated semigroups, 0 failures).",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/realizability/verify.sh"
+  },
+  {
+   "id": "lem_d7_level_filtration",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Level filtration of Apery residues and refutation of naive Cauchy-Davenport",
+   "statement": "With level(w_i)=x_i+[i+rho>=m] and L_r={i: level(w_i)<=r}: |L_r|=1+sum_{j<=r} alpha_j (r<=q-1), L_a+L_b subset L_{a+b+1} mod m, and Kneser's inequality holds. The naive Cauchy-Davenport form |L_a+L_b|>=|L_a|+|L_b|-1 is FALSE (119,273 failure instances; e.g. m=10, rho=1, p=(2,1), L_1={0,5}); m-free linear sumset cuts are invalid without stabilizer branching. Verifier: research/corrected-general-q10/realizability/verify.sh.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/realizability/verify.sh"
+  },
+  {
+   "id": "lem_d7_genus_identity",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Genus and W_0 identities in Kunz coordinates",
+   "statement": "g=sum_{i=1}^{m-1} x_i = c-|L| and W_0=(n-1)c-n g+q p_q. Exact checks on 31,288 enumerated semigroups, 0 failures (research/corrected-general-q10/realizability/verify.sh).",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/realizability/verify.sh"
+  },
+  {
+   "id": "conj_d7_support12_p2_nonneg",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "Support {1,2} with p_2>=1 implies W_0>=0 (checked)",
+   "statement": "If the profile support is {1,2} (p_j=0 for 3<=j<=q-1) and p_2>=1, then W_0(S)>=0 for all q>=4. Evidence: 663 exact enumerated examples q=6..12 (min W_0=6 at q=6,m=10,rho=0,p=(1,2)); 9,012 random sparse examples m<=208 (min W_0=10); all explicit families positive. Since B_q(n)<=0, proving this would settle W_0>=B_q(n) for every support-{1,2} profile with p_2>=1 at all q. Also: 48 of the 51 non-concentrated q=9 Model-A residual cells are explicitly realized by generators (research/corrected-general-q10/realizability/data/residual51_witnesses.json); the other 3 were not found (m<=100..300 searches), not claimed empty.",
+   "depends_on": [
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/realizability/verify.sh"
+  },
+  {
+   "id": "thm_d6_lean_dual_checker_sound",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Lean 4 kernel-checked soundness of the exact rational LP dual checker",
+   "statement": "Lean 4 (files research/corrected-general-q10/lean/): DualCertificate.checkDual_sound: if checkDual N rows ubs c free const y target = true then for every x:N->Q with x_k>=0 off free and rowEval x row_i<=ub_i one has target < const + sum_k c_k x_k; DualCertificate.checkDual_int_sound (target -1, integer G) gives 0<=G; DualCertificateString.checkString_sound for the compact ASCII encoding. Axioms only [propext, Classical.choice, Quot.sound]. CertQ10Batch.lean / CertQ10Small.lean verify 12 actual q=10 base certificates by native_decide; B10Arithmetic.lean proves B_10(1..12), Phi_10 and the exact top-layer margin requirements. Reproduction: bash research/corrected-general-q10/lean/verify.sh.",
+   "depends_on": [
+    "check_q10_base_certificates"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/lean/DualCertificate.lean"
+  },
+  {
+   "id": "thm_d6_lean_band_envelope_general",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Lean 4 formalization of the general-profile Macaulay-band envelope",
+   "statement": "BandEnvelopeGeneral.lean (m3) proves BqR n q <= tableValue n q lam for every band table satisfying IsBandTableGen (nonneg, <=1, degree monotonicity, width monotonicity; no stabilization), for all n>=2, q>=4, where BqR n q = min_{1<=k<=q}(q-k)(n^2-C(n+k-1,k)). Steps: Boolean suffix-width row identity, t_{r+1}>0 => t_r>=t_{r+1}+1, hockey-stick sum_Icc_identity_Q, threshold integration. Axioms only [propext, Classical.choice, Quot.sound]. The semigroup -> band-table passage (Lemma 1.2 of results/general-profiles.md) is not formalized.",
+   "depends_on": [
+    "thm_general_profile_band_bound"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/lean/BandEnvelopeGeneral.lean"
+  },
+  {
+   "id": "check_q10_integration_numbers",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact integration number checks for q=10 (B_10 table, criterion, witnesses, top-layer requirements)",
+   "statement": "research/corrected-general-q10/integration/verify_numbers.py (exact integers/Fractions): B_10(1..12) table and minimizing k; criterion B_q(n)=Phi_q(n) iff q<=6 or n=1 or n>=q checked for q<=20,n<=25; trivial margins mu(1)=0, mu(2)=12; top-layer gain p(3p+1)/2>=2; B_10 <= Phi_10 and C_10 <= B_10 <= Phi_10; witness checks (Bacher (18,10),(78,5); strong (20,3) W_0=72, rho=278; (20,3) rho=382 W_0=176); q=10 boundary B_10(10)=Phi_10(10)=-48520. Output: ALL INTEGRATION NUMBER CHECKS PASSED.",
+   "depends_on": [
+    "def_phi_q"
+   ],
+   "refs": [],
+   "lean": "research/corrected-general-q10/integration/verify_numbers.py"
+  },
+  {
+   "id": "thm_m6_top_heavy_signature_reduction",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Finite signature reduction for minimal-depth top-heavy counterexamples (depth 5 and 6)",
+   "statement": "Let S be a minimal-depth counterexample (W(S)<0<=W(T), T=(S cap [0,c-m)) U [c-m,inf)) of depth q with |L(S)|=L0. Put alpha_i=|X_i|, p_i=|P_i|, d_i=alpha_i-p_i, D=sum_{i=2}^{q-1}d_i, H=n+D, delta=|L(T)|-(q-1), A0=(q-n)D+q*alpha_q-n(n-1+delta), B0=(q-1)D-(n+alpha_q)delta. Then the signature (q,L0,alpha_1..alpha_{q-1},p_2..p_{q-1},n,D,delta,alpha_q,p_q,m,e,rho) satisfies: n>=5, m>=20, e<m/3, 0<=rho<=m-2; alpha_q>=1 and n(T)=n-p_{q-1}>=2; the exact p_q criterion (A0-pq(H+delta-1)>=1, A0-B0-pq(H-1)>=1, B0-pq*delta<=m-1); the depth bounds W0(S)>=Phi_q(n) and W0(T)>=Phi_{q-1}(n(T)); and the level-pair sumset/carry caps d_s<=cap_s (2<=s<=q-1), alpha_q<=cap_q. Exact integer enumeration of all such signatures is saved (sigs_*.txt).",
+   "depends_on": [
+    "thm_m6_top_heavy_interval_criterion",
+    "thm_depth5_general",
+    "thm_general_q4",
+    "def_phi_q"
+   ],
+   "refs": [],
+   "lean": ""
+  },
+  {
+   "id": "check_m6_q5_L18_20_exclusion",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact non-realisability of all q=5 top-heavy signatures for |L|=18,19,20",
+   "statement": "For (q,L0)=(5,18),(5,19),(5,20) the signature enumeration gives 996, 2834 and 6265 (signature,rho) rows (132, 337, 668 distinct signatures; max multiplicity 29,32,37). Exhaustive exact primitive-set search (search_prim_q2.cpp, files search_prim_L18.out, search_prim_L19.out, search_q5_L20_p0..p2.out, search_q5_L20_m30.out, total 10095 rows, 16665757646 nodes, 15351733446 leaves) returns valid=0 found=0 for every row: no numerical semigroup realises any candidate signature. Independent re-enumeration and output audit: verify_all.py (ALL VERIFICATION CHECKS PASSED); coverage beyond max signature multiplicity by m5 B3/matching thresholds and Kliem-Stump: verify_m5_coverage.py (M5 COVERAGE CHECK PASSED).",
+   "depends_on": [
+    "thm_m6_top_heavy_signature_reduction",
+    "thm_m5_wilf_L_le_17",
+    "ref_KliemStump2022"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ""
+  },
+  {
+   "id": "check_m6_q6_L18_26_exclusion",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact exclusion of q=6 top-heavy signatures for |L|=18..26",
+   "statement": "For q=6, L0=18,19,20 the signature enumeration is empty (no integers satisfy the necessary conditions). For L0=21..26 the counts of (signature,rho) rows are 50, 593, 1673, 4074, 8802, 18008 (max multiplicity 21,25,28,31,34,37). Exhaustive exact search (search_q6_L21..25.out and search_q6_L26_p0..p2.out, total 33200 rows, 16342007987 nodes, 15230346046 leaves) returns valid=0 found=0: no semigroup realises any candidate signature. Coverage: verify_m5_coverage.py verifies that all multiplicities above the signature maximum are covered by the m5 B3/matching threshold or have no signature, and m<=19 by Kliem-Stump. Independent checks in verify_all.py.",
+   "depends_on": [
+    "thm_m6_top_heavy_signature_reduction",
+    "thm_m5_wilf_L_le_17",
+    "ref_KliemStump2022"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ""
+  },
+  {
+   "id": "thm_m6_q5_q6_topheavy_boundary",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Top-heavy boundary at depth 5 and 6: |L|>=21 (q=5), |L|>=27 (q=6)",
+   "statement": "If S is a minimal-depth counterexample to Wilf's conjecture (W(S)<0 and W(T)>=0 for the conductor truncation T) then q=5 implies |L(S)|>=21 and q=6 implies |L(S)|>=27. Equivalently, for q=5, |L|<=20 and q=6, |L|<=26, either W(S)>=0 or a counterexample already exists at depth q-1. Proof: thm_m6_top_heavy_signature_reduction reduces to the finite signature lists; check_m6_q5_L18_20_exclusion and check_m6_q6_L18_26_exclusion prove every signature unrealisable (and no signature exists for q=6, L=18..20); multiplicities outside the signature range are covered by Kliem-Stump (m<=19) and the accepted m5 B3/matching bound; |L|<=17 is already settled by thm_m5_wilf_L_le_17.",
+   "depends_on": [
+    "thm_m6_top_heavy_signature_reduction",
+    "check_m6_q5_L18_20_exclusion",
+    "check_m6_q6_L18_26_exclusion",
+    "thm_m5_wilf_L_le_17",
+    "ref_KliemStump2022"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ""
+  },
+  {
+   "id": "ex_m6_positive_controls_primitive_search",
+   "kind": "example",
+   "status": "checked",
+   "name": "Positive controls for the primitive-set realisability search",
+   "statement": "search_prim_q2.cpp recovers known semigroups: control19.txt (q=5, <19,26,27> U [90,inf), m=19, |L|=23, e=7) gives valid=1 found=0; controls_big.txt (8 signatures, q=5, m=20..22, e=6,7) gives valid=21 found=0; q6_one.txt (q=6, m=12, e=4, |L|=30) gives valid=1 found=0. The same binary produced all saved zero-realisability outputs; verify_all.py runs these controls and audits the outputs.",
+   "depends_on": [
+    "check_m6_q5_L18_20_exclusion",
+    "check_m6_q6_L18_26_exclusion"
+   ],
+   "refs": [],
+   "lean": ""
   }
  ]
 }
