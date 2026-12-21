@@ -24,7 +24,7 @@ The work is split into thirteen self-contained papers, each on one problem:
 | Top-heavy near-misses and sparse ranges in Wilf's conjecture | [`paper/wilf-topheavy-sparse.tex`](paper/wilf-topheavy-sparse.tex) | [`pdf/wilf-topheavy-sparse-v1.pdf`](pdf/wilf-topheavy-sparse-v1.pdf) |
 | Depth-four classification and Region-B near-misses in Wilf's conjecture | [`paper/wilf-depth4-regionb.tex`](paper/wilf-depth4-regionb.tex) | [`pdf/wilf-depth4-regionb-v1.pdf`](pdf/wilf-depth4-regionb-v1.pdf) |
 | Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture | [`paper/wilf-strict-band-sparse.tex`](paper/wilf-strict-band-sparse.tex) | [`pdf/wilf-strict-band-sparse-v1.pdf`](pdf/wilf-strict-band-sparse-v1.pdf) |
-| The corrected general-profile bound at depth ten and the strong-failure threshold | [`paper/wilf-depth10-threshold.tex`](paper/wilf-depth10-threshold.tex) | [`pdf/wilf-depth10-threshold-v2.pdf`](pdf/wilf-depth10-threshold-v2.pdf) |
+| The corrected general-profile bound at depth ten and the strong-failure threshold | [`paper/wilf-depth10-threshold.tex`](paper/wilf-depth10-threshold.tex) | [`pdf/wilf-depth10-threshold-v3.pdf`](pdf/wilf-depth10-threshold-v3.pdf) |
 | Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation | [`paper/wilf-sparse-q40.tex`](paper/wilf-sparse-q40.tex) | [`pdf/wilf-sparse-q40-v2.pdf`](pdf/wilf-sparse-q40-v2.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
@@ -45,7 +45,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 **Proved.**
 
 - **Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depths $4$ to $8$ in Papers 1, 5 and 6; depth $9$ in the project record with 150,656 exact dual certificates).
-- **Depth ten, every profile:** every depth-ten semigroup satisfies $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates in the final audit). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$.
+- **Depth ten, every profile:** every depth-ten semigroup satisfies $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates in the final audit). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.
 - **Corrected bounds at every depth:** the concentrated bound $W_0-\rho\ge B_q(n)$ holds for every $q\ge4$ (Paper 6), and the general-profile band bound $W_0-\rho+nL_p\ge B_q(n)$ holds for every profile and every $q\ge4$ (Paper 8).
 - **Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ (Paper 11 for $q\le150$; all $q\ge7$ in the project record).
 - **Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups).
@@ -65,7 +65,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 **Still open.**
 
 - Wilf's conjecture itself. The single missing node of the axiom path is the completion inequality $\lvert L\rvert W_0\ge(\lvert L\rvert-q)(n\lvert L\rvert-c)$ when $n\lvert L\rvert<c$ and $n\ge5$.
-- The corrected general-profile bound for $q\ge11$ beyond $n\le6$ (at $q=11,12$, $n\ge7$).
+- The corrected general-profile bound for $q\ge11$: open at $q=11,12$ for $7\le n\le q$ with $p_{q-1}=0$, and for $q\ge13$.
 - The sharp profile-dependent constant for general profiles at $q\ge10$, the residual type-I signatures at $q=4$, $n\ge7$, and 3 unrealised $q=9$ residual cells.
 - General top-heavy exclusion: the $q=5$ ($\lvert L\rvert=21$) and $q=6$ ($\lvert L\rvert=27$) frontiers, and clean allocations with $K\ge4$, $r\ge3$.
 - The sparse boundary $\lvert L\rvert=2q+12$, the dominance-failing case for $q\ge41$, and the Lean formalization of the LP semantics and the Macaulay/band layer.
@@ -94,7 +94,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 | 8 | yes (Paper 6) | yes | 123,264 profile-cell cases, three packages |
 | 9 | yes (record) | yes | $\Phi_9$ by 150,656 duals; $B_9$ in Paper 8 |
 | 10 | for $n\ge10$ | yes (Paper 12) | 720,216 dual certificates; analytic top layer |
-| 11–12 | open | for $n\le6$ | 378,224 certificates; top layer $p_{q-1}>0$ analytic |
+| 11–12 | open | for $n\le6$, $p_{q-1}>0$, $n\ge q+1$ | 378,224 certificates; top layer $p_{q-1}>0$ analytic |
 | $\ge13$ | open in general | concentrated yes; general open | Concentrated bound all $q$ (Paper 6); band bound all $q$ (Paper 8) |
 
 At every depth $q\ge4$: $W_0-\rho\ge B_q(n)$ (Paper 6) and $W_0-\rho+nL_p\ge B_q(n)$ (Paper 8); the strict form $W_0-\rho+nL_p\ge B_q(n)+1$ holds for every $q\ge7$ and $2\le n\le q-1$.
@@ -156,7 +156,7 @@ The paper proves the corrected universal concentrated bound $W_0(S)-\rho(S)\ge\m
 
 **Paper 11** sharpens the band bound and extends the sparse range. It proves the strict profile-corrected bound $W_0(S)-\rho(S)+nL_p(S)\ge\mathcal B_q(n)+1$ for all $q\le150$ and $2\le n\le q-1$, and for arbitrary $q\ge7$ when $n=2$ or the minimizer is unique; the constant $+1$ is sharp at $(7,2)$. It deduces that the profile-corrected inequality is never attained in this range, and that an equality $W_0(S)=\mathcal B_q(n)$ forces $L_p(S)\ge1$. It proves a profile bound that keeps all rows of the band table and compares it with the row-two bound. It proves that every numerical semigroup with $q\ge12$ and $|L|\le2q+11$ satisfies $W\ge0$, so every counterexample has $q\le25$ and $|L|\ge3q$, or $q\ge26$ and $|L|\ge2q+12$. For a minimal-depth counterexample with $q>e$ it proves $q\alpha_q>e(n-1)$ and corrects an earlier argument for the case $p_q=1$.
 
-**Paper 12** proves the corrected general-profile bound at depth ten: $W_0(S)\ge\mathcal B_{10}(n)$ for every numerical semigroup of depth $10$ and every $n\ge1$, using exact dual certificates for the base profiles with $p_9=0$, a recalled large-$n$ bound and an analytic top-layer theorem for $q\in\{10,11,12\}$. It proves the top-layer theorem through a deletion identity and bounds on the change of $W_0$. It also determines the global strong-failure threshold: the minimum of $\rho$ over semigroups with $W_0(S)\ge\Phi_q(n)>W_0(S)-\rho(S)$ is $1$, reached by an explicit concentrated depth-25 semigroup with $n=8$ and $W_0(S)=\Phi_{25}(8)$. A second exact certificate package audits $3\le n\le8$ in $359\,856$ profile-cell cases with minimum exact margin $25/2$.
+**Paper 12** proves the corrected general-profile bound at depth ten: $W_0(S)\ge\mathcal B_{10}(n)$ for every numerical semigroup of depth $10$ and every $n\ge1$, using exact dual certificates for the base profiles with $p_9=0$, a recalled large-$n$ bound and an analytic top-layer theorem for $q\in\{10,11,12\}$. It proves the top-layer theorem through a deletion identity and bounds on the change of $W_0$. It also determines the global strong-failure threshold: the minimum of $\rho$ over semigroups with $W_0(S)\ge\Phi_q(n)>W_0(S)-\rho(S)$ is $1$, reached by an explicit concentrated depth-25 semigroup with $n=8$ and $W_0(S)=\Phi_{25}(8)$. A second exact certificate package audits $3\le n\le8$ in $359\,856$ profile-cell cases with minimum exact margin $25/2$. It proves at depths $11$ and $12$ that $W_0(S)\ge\mathcal B_q(n)$ for every profile with $n\le6$, every profile with $n\ge q+1$ and every profile with $p_{q-1}>0$, using exact dual certificates for every non-concentrated profile with $p_{q-1}=0$ and $3\le n\le6$ ($378\,224$ profile-cell cases).
 
 **Paper 13** extends the sparse range to depth forty: every numerical semigroup with $4\le q\le40$ and $|L|\le3q-1$ satisfies $W(S)\ge0$. For $26\le q\le40$ the proof enumerates the 29,959 partitions where the value-level matching bound fails and applies a residue-aware cycle bound on the two-cycles of the involution $j\mapsto i+j\bmod m$. At depth 26 the matching bound fails only at $(\Delta,m)=(48,20)$ and $(51,21)$. It shows that the value-level relaxation fails for every $q\ge26$ through two explicit infinite families, and proves two analytic exclusions for all $q\ge26$: one when a unique deficit is at least $(q-1)/2$, and one when at least two deficits are at least $(q-1)/2$ and the dominance inequality $a_2<q-2A-2$ holds.
 
@@ -168,7 +168,7 @@ The unshifted bound $W_0\ge\Phi_q(n)$ (all profiles) is proved for $q=4$, $q=5$,
 
 ## Scope
 
-The series proves the concentrated depth-four bound, the refutation of Conjecture 4.3, the sharp concentrated depth-five bound, $W_0\ge0$ for $|P\cap L|=2$ at every depth, $W_0(S)\ge\Phi_q(n)$ for every profile at depths five, six, seven, eight and nine (and for every $q\ge6$ at $p_{q-1}=0$, $n\ge q+1$), the corrected universal concentrated bound $W_0-\rho\ge\mathcal B_q(n)$ at every depth, the general-profile band bound $W_0-\rho+nL_p\ge\mathcal B_q(n)$ at every depth, the corrected general-profile bound at depth nine ($1\le n\le8$) and at depth ten (every $n$), and at depths eleven and twelve for $n\le6$; the strict profile-corrected bound for all $q\ge7$ and $2\le n\le q-1$; the strong-failure threshold $\rho_{\min}=1$; the top-heavy criterion; the depth-four concentrated $n=3$ classification; the sparse ranges $|L|\le17$, $4\le q\le40$ with $|L|\le3q-1$, and $q\ge12$ with $|L|\le2q+11$; the depth-four classification with three left primitives; the Region-B near-miss family; and top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$). The strong and ordinary $\Phi_q$ bounds at $q\ge8$, $3\le n<q$ are refuted by explicit Bacher semigroups. The remaining completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ and Wilf's conjecture in general remain open.
+The series proves the concentrated depth-four bound, the refutation of Conjecture 4.3, the sharp concentrated depth-five bound, $W_0\ge0$ for $|P\cap L|=2$ at every depth, $W_0(S)\ge\Phi_q(n)$ for every profile at depths five, six, seven, eight and nine (and for every $q\ge6$ at $p_{q-1}=0$, $n\ge q+1$), the corrected universal concentrated bound $W_0-\rho\ge\mathcal B_q(n)$ at every depth, the general-profile band bound $W_0-\rho+nL_p\ge\mathcal B_q(n)$ at every depth, the corrected general-profile bound at depth nine ($1\le n\le8$) and at depth ten (every $n$), and at depths eleven and twelve for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$; the strict profile-corrected bound for all $q\ge7$ and $2\le n\le q-1$; the strong-failure threshold $\rho_{\min}=1$; the top-heavy criterion; the depth-four concentrated $n=3$ classification; the sparse ranges $|L|\le17$, $4\le q\le40$ with $|L|\le3q-1$, and $q\ge12$ with $|L|\le2q+11$; the depth-four classification with three left primitives; the Region-B near-miss family; and top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$). The strong and ordinary $\Phi_q$ bounds at $q\ge8$, $3\le n<q$ are refuted by explicit Bacher semigroups. The remaining completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ and Wilf's conjecture in general remain open.
 
 ## Repository layout
 
@@ -199,7 +199,7 @@ latexmk -pdf -jobname=wilf-corrected-general-profiles-v1 -outdir=build wilf-corr
 latexmk -pdf -jobname=wilf-topheavy-sparse-v1 -outdir=build wilf-topheavy-sparse.tex
 latexmk -pdf -jobname=wilf-depth4-regionb-v1 -outdir=build wilf-depth4-regionb.tex
 latexmk -pdf -jobname=wilf-strict-band-sparse-v1 -outdir=build wilf-strict-band-sparse.tex
-latexmk -pdf -jobname=wilf-depth10-threshold-v2 -outdir=build wilf-depth10-threshold.tex
+latexmk -pdf -jobname=wilf-depth10-threshold-v3 -outdir=build wilf-depth10-threshold.tex
 latexmk -pdf -jobname=wilf-sparse-q40-v2 -outdir=build wilf-sparse-q40.tex
 ```
 

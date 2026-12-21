@@ -39,7 +39,7 @@ PAPERS = [
     ("wilf-strict-band-sparse", "Paper 11", "Strict band bound and extended sparse ranges",
      "The strict profile-corrected bound $W_0-\\rho+nL_p\\ge B_q(n)+1$ for $q\\le150$ (later extended to all $q\\ge7$); $W\\ge0$ for $q\\ge12$ and $|L|\\le2q+11$."),
     ("wilf-depth10-threshold", "Paper 12", "Corrected bound at depth ten and the strong-failure threshold",
-     "The corrected general-profile bound $W_0\\ge B_{10}(n)$ at depth ten for every $n$; the strong-failure threshold is $\\rho_{\\min}=1$, reached at $(q,n)=(25,8)$."),
+     "The corrected general-profile bound $W_0\\ge B_{10}(n)$ at depth ten for every $n$; at depths 11 and 12 it is proved for $n\\le6$, for $p_{q-1}>0$ and for $n\\ge q+1$; the strong-failure threshold is $\\rho_{\\min}=1$, reached at $(q,n)=(25,8)$."),
     ("wilf-sparse-q40", "Paper 13", "Sparse ranges up to depth forty and the relaxation limit",
      "Every numerical semigroup with $4\\le q\\le40$ and $|L|\\le3q-1$ satisfies $W\\ge0$; the value-level matching relaxation fails for every $q\\ge26$."),
 ]
@@ -77,7 +77,7 @@ KEYLEMMA = r"""Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q
 
 SIMPLE_PROVED = [
     r"**Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depths $4$ to $8$ in Papers 1, 5 and 6; depth $9$ in the project record with 150,656 exact dual certificates).",
-    r"**Depth ten, every profile:** every depth-ten semigroup satisfies the corrected bound $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates in the final audit). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$.",
+    r"**Depth ten, every profile:** every depth-ten semigroup satisfies the corrected bound $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates in the final audit). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.",
     r"**Corrected bounds at every depth:** the concentrated bound $W_0-\rho\ge B_q(n)$ holds for every $q\ge4$ (Paper 6), and the general-profile band bound $W_0-\rho+nL_p\ge B_q(n)$ holds for every profile and every $q\ge4$ (Paper 8).",
     r"**Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ (Paper 11 for $q\le150$; all $q\ge7$ in the project record).",
     r"**Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups).",
@@ -98,7 +98,7 @@ SIMPLE_REFUTED = [
 
 SIMPLE_OPEN = [
     r"**Wilf's conjecture itself:** no proof and no counterexample. The single missing node of the axiom path is the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ when $n|L|<c$ and $n\ge5$.",
-    r"**Corrected general-profile bound for $q\ge11$ beyond $n\le6$:** at $q=11,12$, the case $n\ge7$ is open.",
+    r"**Corrected general-profile bound for $q\ge11$:** open at $q=11,12$ for $7\le n\le q$ with $p_{q-1}=0$, and for $q\ge13$.",
     r"**Sharp profile-dependent constant and realisability:** the sharp constant for general profiles at $q\ge10$, the residual type-I signatures at $q=4$, $n\ge7$, and 3 unrealised $q=9$ residual cells.",
     r"**General top-heavy exclusion:** the $q=5$, $|L|=21$ and $q=6$, $|L|=27$ frontiers, and clean allocations with $K\ge4$, $r\ge3$.",
     r"**Sparse boundary:** the case $|L|=2q+12$, and the dominance-failing case for $q\ge41$.",
@@ -110,14 +110,14 @@ PROVED = [
     r"**Two left primitives:** $W_0\ge0$ for $n=2$ at every depth, hence $W\ge0$ (Paper 4).",
     r"**All profiles at depths 6, 7, 8 and 9:** $W_0(S)\ge\Phi_q(n)$ for every semigroup of depth $q\in\{6,7,8\}$ (Papers 5 and 6; depth 8 by 123,264 exact rational LP and carry certificates checked by three independent packages); depth $9$ by 150,656 exact dual certificates (project record).",
     r"**Corrected universal concentrated bound:** $W_0-\rho\ge B_q(n)$ for every concentrated semigroup of depth $q\ge4$ (Paper 6), and the general-profile band bound $W_0-\rho+nL_p\ge B_q(n)$ for all profiles and all $q\ge4$ (Paper 8).",
-    r"**Corrected general-profile bound:** $W_0\ge B_{10}(n)$ at depth ten for every $n$ (Paper 12 and project record: 720,216 exact dual certificates); at $q=11,12$ for $n\le6$ (378,224 certificates); sharpness: $B_q(n)=\Phi_q(n)$ exactly when $q\le6$, $n=1$ or $n\ge q$, and $W_0-\rho+nL_p\ge B_q(n)+1$ for every $q\ge7$, $2\le n\le q-1$ (Paper 11; all $q\ge7$ in the project record).",
+    r"**Corrected general-profile bound:** $W_0\ge B_{10}(n)$ at depth ten for every $n$ (Paper 12 and project record: 720,216 exact dual certificates); at $q=11,12$ for $n\le6$ (378,224 certificates), for $p_{q-1}>0$ and for $n\ge q+1$ (Paper 12, v3); sharpness: $B_q(n)=\Phi_q(n)$ exactly when $q\le6$, $n=1$ or $n\ge q$, and $W_0-\rho+nL_p\ge B_q(n)+1$ for every $q\ge7$, $2\le n\le q-1$ (Paper 11; all $q\ge7$ in the project record).",
     r"**Strong-failure threshold:** $\rho_{\min}=1$, reached at $(q,n)=(25,8)$ (Paper 12 and project record); the literal minimum is $0$ (Bacher).",
     r"**Sparse ranges and global structure:** Wilf's conjecture for $|L|\le17$; $W\ge0$ for $4\le q\le40$ with $|L|\le3q-1$ (Paper 13) and for $q\ge12$ with $|L|\le2q+11$ (Paper 11); exact transformation laws for conductor truncation, gluing, dilation, semigroup-tree extension and the shifted family; top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$).",
 ]
 
 OPEN = [
     r"**Wilf's conjecture in general.** No counterexample is known. The single missing node of the axiom path is the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$ and $n\ge5$.",
-    r"**Corrected general-profile bound for $q\ge11$ beyond $n\le6$** (at $q=11,12$, $n\ge7$).",
+    r"**Corrected general-profile bound for $q\ge11$:** open at $q=11,12$ for $7\le n\le q$ with $p_{q-1}=0$, and for $q\ge13$.",
     r"**Sharpness and realisability:** the sharp profile-dependent constant for general profiles at $q\ge10$; residual type-I signatures at $q=4$, $n\ge7$; 3 unrealised $q=9$ residual cells; the support-$\{1,2\}$ conjecture.",
     r"**Top-heavy exclusion in general:** the $q=5$ ($|L|=21$) and $q=6$ ($|L|=27$) frontiers; clean allocations with $K\ge4$, $r\ge3$; the formal type-II signature at $q=5$.",
     r"**Sparse boundary:** $|L|=2q+12$ and the dominance-failing case for $q\ge41$; **Lean formalization** of the LP semantics and the analytic band/Macaulay layer.",
@@ -134,7 +134,7 @@ PROGRESS_ROWS = [
     ("8", "yes — Paper 6", "yes", "123,264 profile-cell cases, three independent packages."),
     ("9", "yes — record", "yes", "$\\Phi_9$ for all profiles by 150,656 duals; $B_9$ in Paper 8."),
     ("10", "for $n\\ge10$", "yes — Paper 12", "720,216 dual certificates; analytic top layer."),
-    ("11–12", "open", "for $n\\le6$", "378,224 certificates; top layer $p_{q-1}>0$ analytic."),
+    ("11–12", "open", "for $n\\le6$, $p_{q-1}>0$, $n\\ge q+1$", "378,224 certificates; top layer $p_{q-1}>0$ analytic."),
     ("$\\ge13$", "open in general", "concentrated yes; general open", "Concentrated bound all $q$ (Paper 6); band bound all $q$ (Paper 8)."),
 ]
 

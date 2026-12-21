@@ -8009,6 +8009,68 @@
    ],
    "refs": [],
    "lean": ""
+  },
+  {
+   "id": "thm_m2_q10_B10_general_profiles",
+   "kind": "theorem",
+   "name": "Depth-10 corrected general-profile bound W0 >= B_10(n) for 1 <= n <= 9",
+   "statement": "For every numerical semigroup S with q(S)=10 and 1<=n=|P cap L|<=9, W_0(S) >= B_10(n) with B_10(1..9)=(0,-12,-81,-312,-940,-2502,-5908,-12742,-25578). Proof: exact rational dual certificates for the profile/Farey-cell linear relaxation (type capacities, degree bounds, condensed Macaulay bands, cell rounding) for all profiles with n=3..9: 359,856 cases (n=3..8) + 360,360 cases (n=9) = 720,216 cases; minimum exact dual lower bound 25/2; top-layer propagation handles p_9>0. (m2.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m2/audit_q10.py",
+   "depends_on": [
+    "def_W0",
+    "thm_general_profile_band_bound",
+    "thm_n2_W0_nonneg_general_m2"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "check_m2_q10_certificates",
+   "kind": "example",
+   "name": "Independent exact audit of the depth-10 certificates (720,216 cases)",
+   "statement": "audit_q10.py reconstructs every model in Fractions, checks every dual feasibility inequality y<=0 and A^T y<=c, full profile/cell coverage and top-layer propagation. Coordinator re-ran both audits in the background: n=3..8 EXACT VERIFICATION PASSED, 359,856 cases, min lb_W0-B10 = 25/2; n=9 EXACT VERIFICATION PASSED, 360,360 cases, min lb_W0-B10 = 324; TOP-LAYER PROPAGATION CHECK PASSED. Coverage keys 360,360 exact; 1,803 sampled records verified individually; check_theorem_data.py passes for n=3..9.",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m2/audit_q10.py",
+   "depends_on": [
+    "thm_m2_q10_B10_general_profiles"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "thm_m2_nonattainment_allq",
+   "kind": "theorem",
+   "name": "All-q strict non-attainment of the profile-corrected band bound B_q(n)",
+   "statement": "For every q>=7, every 2<=n<=q-1 and every numerical semigroup S of depth q with |P cap L|=n, W_0(S)-rho(S)+n L_p(S) >= B_q(n)+1, where L_p=sum_{j=1}^{q-1}(j-1)p_j. In particular the corrected band bound is never attained and the concentrated bound W_0-rho>=B_q(n) is strict for every q>=7, 2<=n<=q-1. Proof extends the prior q<=150 argument: minimizers of F_q(k)=(q-k)(n^2-C(n+k-1,k)) lie in 3..q-2; D(k)=F(k)-F(k+1)=n^2-G(k) with G(k)=C(n+k-1,k)*R_k/(k+1), R_k=q-(q-k-1)n, satisfies G(k+1)/G(k)=(n+k)(R_k+n)/((k+2)R_k) and numerator-denominator=(n-2)R_k+n(n+k)>0 on R_k>0, so minimizers are a singleton or a pair {k,k+1}; a pair for q>=9,n>=3 forces 0<=ru+w<2 (2<=r<=k) hence (k-2)(q-k-2)<4, contradicting (k-2)(q-k-2)>=q-5>=4 on [3,q-3]; q=7,8 have no flat D(k) (exact check), n=2 forces a single integer extreme array, and the unique-minimizer contradiction (q-k)(k-2)>=k finishes. (m2.)",
+   "status": "proved",
+   "lean": ".ultramath/smxwhtr8z/m2/verify_nonattainment_allq.py",
+   "depends_on": [
+    "thm_general_profile_band_bound",
+    "lem_Bq_equals_Phi_criterion"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2018"
+   ]
+  },
+  {
+   "id": "check_m2_nonattainment_verifier",
+   "kind": "example",
+   "name": "Exact verifier for all-q strict non-attainment",
+   "statement": "verify_nonattainment_allq.py (exit 0) checks the minimizer range 7<=q<80, the ratio identity (n+k)(R+n)-(k+2)R=(n-2)R+n(n+k)>0, the endpoint inequalities (q-k)(k-2)>=k and (k-2)(q-k-2)>=4 up to q<500, the finite q=7,8 non-flat checks D(k)!=0, and the known flat pairs (11,3,7),(25,3,16) (excluded by the product bound).",
+   "status": "checked",
+   "lean": ".ultramath/smxwhtr8z/m2/verify_nonattainment_allq.py",
+   "depends_on": [
+    "thm_m2_nonattainment_allq"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ]
   }
  ]
 }
