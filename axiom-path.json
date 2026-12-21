@@ -15956,6 +15956,694 @@
    ],
    "statement": "Exact rational dual certificates for 35 p_9=0 profiles x 56 Farey cells = 1,960 records (minimum LB -281/4 > -80), plus profile A=(1,2,0,...,0) generic grid N=128 and 127 collision slopes refined at N=768 (worst LB -58); all pass, independently rerun 33.9 s. Together with the analytic p_9>0 bound this gives F>-80 at (10,3); the stronger all-profile bound F>=-63 is Theorem thm_m1_cl_q10_n3.",
    "status": "checked"
+  },
+  {
+   "id": "thm_middle_q19_25_C44",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Middle-depth layers q=19..25 through C=44: |L|<=2q+44 implies W>=0",
+   "statement": "Every numerical semigroup with 19<=q<=25 and |L|<=2q+44 satisfies W>=0; equivalently every counterexample with 19<=q<=25 has |L|>=2q+45 (83,85,87,89,91,93,95 for q=19..25). Proof: the 21-layer exact scan for C=42,43,44 has 36,407,914 partitions, 543,450 crude negative pairs and 8,575 residual pairs; exact K2 top-placement filters kill 7,396 (377 INV odd + 875 INV bound + 2,892 H3/H4 bound + 3,252 no-place), reducing to 1,179 pairs; P3 torsion kills 143, leaving 1,036 pairs and 20,502 full-Kunz CNF tasks (20,422 UNSAT + 80 empty, zero SAT witnesses). Combined with completion-4 Theorem 4.1 (C<=41).",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "def_apery",
+    "thm_middle_q19_25_C41",
+    "thm_residual_inv_coset_m8",
+    "check_m3ext_C42_44_verifier"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": "research/completion-pq-gapj-5/m3ext/k2_reduce.py"
+  },
+  {
+   "id": "check_m3ext_C42_44_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact q=19..25 C=42..44 K2/P3/Kunz-CNF verifier and scan regeneration",
+   "statement": "research/completion-pq-gapj-5/m3ext/run_all.sh verifies input SHA-256, 8,575 residuals -> 1,179 K2-reduced (all kill hypotheses and m8 bounds recomputed) -> 1,036 P3/CNF pairs -> 20,502 records (20,422 unsat + 80 empty, exact rho coverage, no SAT witness), and 25,097 small Kunz vectors / 86,250 K2 checks. A fresh 21-layer scan regeneration (36,407,914 partitions) matches the saved summaries and 8,575 residual lines field-by-field. Logs: logs/verify_all.out, logs/regen_scan.out.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-5/m3ext/verify_all.py"
+  },
+  {
+   "id": "thm_m4_saturation_nonrealisable",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Perfect-multiset-basis obstruction: Proposition 6.2 top-heavy family is non-realisable",
+   "statement": "For every q>=4 and A>=2, no numerical semigroup realizes the concentrated signature of topheavy-beyond-3 Proposition 6.2: rho=0, m=m0+P with m0=binom(A+q-1,q-1), |Delta|=A, P={m} U {m+Delta} U P_q, p1=A+1, p2=..=p_{q-1}=0, p_q=P, alpha1=A, alpha2=0, alpha_j=C_{j-1}=binom(A+j-2,j-1) for 3<=j<=q. Perfect-multiset-basis rigidity gives d_min>=m/2 and d_max<2m/3; for q>=5 no multiset has level 5 so alpha5=0 contradicts alpha5=C4>0; for q=4, Delta and the C3 triple residues are disjoint in [m/2,m), giving A+C3-C2-1<=0, contradicting (A-1)(A^2+A+6)/6>0.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "prop_formal_topheavy_family_q5_q6",
+    "check_m4_saturation_verifier"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-5/m4_saturation/verify_saturation_obstruction.py"
+  },
+  {
+   "id": "check_m4_saturation_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifier for the perfect-multiset-basis saturation obstruction",
+   "statement": "research/completion-pq-gapj-5/m4_saturation/verify_saturation_obstruction.py (exact Python integers/fractions and SymPy polynomial identities) checks the binomial identities, positivity A+C3-C2-1=(A-1)(A^2+A+6)/6, exhaustive small-(q,A) subset searches (36+969+46,376+91+5,984 subsets, zero realisations), pure perfect-basis brute force, and q=5,A=4 forced-range 495 subsets; output ALL EXACT SATURATION/PERFECT-BASIS CHECKS PASSED, SHA256SUMS verified.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-5/m4_saturation/verify_saturation_obstruction.py"
+  },
+  {
+   "id": "thm_middle_q19_25_C47",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Middle-depth layers q=19..25 through C=47: |L|<=2q+47 implies W>=0",
+   "statement": "Every numerical semigroup with 19<=q<=25 and |L|<=2q+47 satisfies W>=0; equivalently every counterexample with 19<=q<=25 has |L|>=2q+48 (86,88,90,92,94,96,98 for q=19..25). Proof: 42 contiguous layers C=42..47, 90,795,113 partitions, 1,933,513 crude negative pairs and 54,291 residual pairs; exact KDC (Kneser divisor criterion), Svoray (T>m-5) and K2 INV/H3/H4 filters reduce to 640 CNF pairs and 12,882 tasks, all unsat/empty (12,778 unsat + 104 empty, no SAT witness); C45,46 scans independently regenerated (22,404 lines exact); C42-44 third-party re-scan SHA-256 identical.",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "def_apery",
+    "thm_middle_q19_25_C41",
+    "thm_middle_q19_25_C44",
+    "thm_residual_inv_coset_m8",
+    "check_m5_C45_C47_verifier"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020",
+    "Svoray2026"
+   ],
+   "lean": "research/completion-pq-gapj-5/m5_KDC_C47/code/verify_c45_47.py"
+  },
+  {
+   "id": "check_m5_C45_C47_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact KDC/Svoray/K2/CNF verifier for q=19..25 C=42..47",
+   "statement": "research/completion-pq-gapj-5/m5_KDC_C47/run_all.sh reclassifies all C=45,46,47 residual pairs by exact partition stats, B_match, structural kills, KDC, Svoray and K2, checks exact task-set/CNF coverage and statuses (2391/2438/6716 tasks, all unsat/empty), and compares C45,46 2-core scan regenerations (22,404 lines exact). C42-44 uses the independent K2/P3 route in m3ext and the original m5 verifier; all three residuals lists agree.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-5/m5_KDC_C47/code/verify_c45_47.py"
+  },
+  {
+   "id": "thm_m6_next_layers_q5_18",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Small-depth next layers: q=5..18 (14 layers) W>=0",
+   "statement": "Every numerical semigroup at (q,|L|)=(5,21), (6,22),(7,24),(8,30),(9,31), (10,42),(11,45),(12,49),(13,50), (14,53),(15,56),(16,59),(17,62),(18,65) satisfies W>=0. Exact 15-layer scan gives 1,283 residual pairs; exact C++ extra_filter removes 116 (70 closure+15 torsion+27 small-small P3+4 Sidon) leaving 1,167 = 24+468+272+403; the non-q4 764 pairs have 16,711 Kunz-CNF tasks all unsat/empty (16,551 unsat+160 empty, no SAT witness); q14..18 layers have zero residuals; q=4,|L|=21 leaves 403 open residual pairs and is not claimed.",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "def_apery",
+    "check_m6_next_layers_verifier"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": "research/completion-pq-gapj-5/m6_next_layers/code/verify_m6_next_layers.py"
+  },
+  {
+   "id": "check_m6_next_layers_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifier for m6 q=5..18 next-layer certificates",
+   "statement": "research/completion-pq-gapj-5/m6_next_layers/run_all.sh compiles extra_filter.cpp and runs verify_m6_next_layers.py: checks all 1,283 scan residual invariants/recomputed B_match/structural kills, exact filter survivor set (1,167), split consistency, and exact CNF coverage/statuses for the 24+468+272 non-q4 pairs (481+9321+6909 tasks unsat/empty); q4 L21 leaves 403 open pairs.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-5/m6_next_layers/code/verify_m6_next_layers.py"
+  },
+  {
+   "id": "thm_gt4_delgado_q63",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Delgado 2017 Question 63: minimum genus with Eliahou number -2 is 99",
+   "statement": "The minimum genus of a numerical semigroup with Eliahou number E=W_0=-2 is 99, uniquely attained by <30,44,48,49>_118. Proof: E<0 implies n>=3 (n=0,1 elementary, n=2 the W_0>=0 theorem), hence c<=(3g-1)/2; for g<=98 this gives c<=146<200, so S occurs in Bacher 2026's exhaustive list of all 778 Eliahou-negative semigroups of conductor <=200, whose E=-2 entries have genus >=99 (Bacher 2026 Sec. 6.3; list verified exactly by m7).",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_n2_W0_nonnegative"
+   ],
+   "refs": [
+    "Bacher2026",
+    "Delgado2017"
+   ],
+   "lean": "research/graph-type-4/m7_source_audit/verify.py"
+  },
+  {
+   "id": "thm_gt4_delgado_q64",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Delgado 2017 Question 64: minimum genus with Eliahou number -3 is 109",
+   "statement": "The minimum genus of a numerical semigroup with E=W_0=-3 is 109, uniquely attained by <23,39,40>_138. Proof: E<0 => c<=(3g-1)/2; g<=108 gives c<=161<200, so S is in Bacher's 778-entry conductor<=200 list; no E=-3 entry has genus <109, and <23,39,40>_138 attains it.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_n2_W0_nonnegative"
+   ],
+   "refs": [
+    "Bacher2026",
+    "Delgado2017"
+   ],
+   "lean": "research/graph-type-4/m7_source_audit/verify.py"
+  },
+  {
+   "id": "thm_gt4_delgado_q58_minima",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Delgado 2017 Question 58 minima of GE_n for E=-1,-2,-3,-4 and >=134 for E<=-5",
+   "statement": "The minima of GE_n={genus(S): E(S)=n} for n=-1,-2,-3,-4 are 43,99,109,109, uniquely attained by <14,22,23>_56, <30,44,48,49>_118, <23,39,40>_138, <32,49,52,53>_128 respectively; and min GE_n >= 134 for every n<=-5 (Bacher's c<=200 list has min E=-4 and any E<0 with g<=133 has c<=199).",
+   "depends_on": [
+    "thm_gt4_delgado_q63",
+    "thm_gt4_delgado_q64",
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "Bacher2026",
+    "Delgado2017"
+   ],
+   "lean": "research/graph-type-4/m7_source_audit/verify.py"
+  },
+  {
+   "id": "thm_gt4_delgado_q67_unbounded",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Delgado 2017 Question 67: no upper bound on left primitives of Eliahou-negative semigroups",
+   "statement": "For every L>=3, S_L=<14d+8+Delta_L, 9d+5> union [36d+20,inf) with d=4^(L-3), Delta_L={0} union {4^i:0<=i<=L-3}, has conductor 4m, n(S_L)=L left primitives, |L|=(L^2+5L+2)/2, d_q=C(L+2,3), and E=W_0=-C(L,3)<0. Hence no upper bound on n=|P cap L| exists among Eliahou-negative numerical semigroups (answer NO to Question 67). Coordinator direct proof in research/graph-type-4/coordinator/delgado67_direct.md; m7 verifier checks L=3..7 brute force and E0 formula L<=100.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "Bacher2026",
+    "Delgado2017"
+   ],
+   "lean": "research/graph-type-4/m7_source_audit/verify.py"
+  },
+  {
+   "id": "check_gt4_m7_source_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "m7 source-wide conjecture audit verifier",
+   "statement": "research/graph-type-4/m7_source_audit/verify.py exits 0: SHA256 pinned Bacher list_200 (778 entries, E-distribution -1..-4 = 520,91,82,85), independent reconstruction of all invariants and primitive sets, Q63/Q64/Q58 threshold checks, Q67 family checks L=3..8 and E0 identity L<=100; Bacher conjectures 24-26 margins checked on the list (min(r-n)=1, min(g1-m)=7, min(c-4m+C(n,3))=1).",
+   "depends_on": [
+    "thm_gt4_delgado_q63",
+    "thm_gt4_delgado_q64",
+    "thm_gt4_delgado_q58_minima",
+    "thm_gt4_delgado_q67_unbounded"
+   ],
+   "refs": [
+    "Bacher2026",
+    "Delgado2017"
+   ],
+   "lean": "research/graph-type-4/m7_source_audit/verify.py"
+  },
+  {
+   "id": "conj_cm_tangent_W0_nonneg",
+   "kind": "conjecture",
+   "status": "refuted",
+   "name": "CM tangent cone implies W_0>=0 (recorded open conjecture, refuted)",
+   "statement": "The recorded conjecture (results/homology-resolutions.md §4 Theorem B remark; repeated in -2,-3) that gr_m(k[S]) Cohen-Macaulay implies W_0(S)>=0 is FALSE. Witness family S_d=<14,14d+8,14d+9> union [14(3d+1),inf), d>=2: m=14, q=3d+1, rho=0, e=7, n=3, |L|=10d+3, d_q=10, W_0=-1<0, W=28d+7>0, t=8, and gr_m(k[S_d]) is Cohen-Macaulay (h-vector (1,6,3,4)); smallest d=2 is <14,36,37>_98. Second example <77,193,198,202,205>_539 has W_0=-10<0 and CM tangent cone (h-vector (1,46,10,20)).",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/graph-type-4/m6_cm_refutation/verify_cm_refutation.py"
+  },
+  {
+   "id": "thm_gt4_cm_counterexample_family",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Infinite CM tangent-cone family with W_0=-1 and carry-subadditivity certificate",
+   "statement": "For all d>=2, S_d=<14,14d+8,14d+9> union [14(3d+1),inf) has Ap(S_d,14)={0} union {42d+15,28d+16,28d+17,28d+18,42d+19,42d+20,42d+21,14d+8,14d+9,42d+24,42d+25,42d+26,42d+27}, P={14,14d+8,14d+9,42d+15,42d+19,42d+20,42d+21}, ord table (1,2,2,2,1,1,1,1,1,3,3,3,3) on w_1..w_13, delta_r=k_r-ord(w_r) satisfies the carry-subadditivity C_delta (196 linear inequalities valid for every d>=2), so ord(w+km)=ord(w)+k and gr_m(k[S_d]) is Cohen-Macaulay; W_0=-1, W=28d+7.",
+   "depends_on": [
+    "conj_cm_tangent_W0_nonneg",
+    "def_apery"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/graph-type-4/m6_cm_refutation/verify_cm_refutation.py"
+  },
+  {
+   "id": "check_gt4_m6_cm_refutation",
+   "kind": "example",
+   "status": "checked",
+   "name": "m6 CM tangent-cone refutation verifier",
+   "statement": "research/graph-type-4/m6_cm_refutation/verify.sh exits 0 (ALL CHECKS PASSED): symbolic 196-pair C_delta check as linear forms in d valid for d>=2; independent Ap/P/PF/ord/h-vector reconstruction for d=2..60 with W_0=-1, W=28d+7, t=8; direct CM criterion check for the second example <77,193,198,202,205>_539 (W_0=-10, W=1670, t=62, h-vector (1,46,10,20)).",
+   "depends_on": [
+    "thm_gt4_cm_counterexample_family"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/graph-type-4/m6_cm_refutation/verify.sh"
+  },
+  {
+   "id": "prop_gt4_q2_strict_type_equality",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "No q=2 equality t=(e-2)tau with e>=4, tau>=3",
+   "statement": "For a q=2 numerical semigroup with 3<=e<m and tau=|L|-2>=3, t<(e-2)tau. Proof: write c=m+u, a=|B|=tau+1, k=e-2, delta=|(B+B) cap [0,u)|; equality t=(e-2)(a-1) gives P_0=(a-2)k-delta-2+2a with 0<=P_0<=a-1, hence (a-2)k+a-1<=delta<=(a-2)k+2a-2. From delta<=u<=m=k+2-a+delta one gets a<=k+2, and delta<=a(a+1)/2 gives 4<=a<=6; a=4,5,6 reduce to the finite cases (a,k) in {(4,2),(4,3),(5,3)} (enumerated exactly, no solutions) and (6,4) (delta=21,m=u=21 forces a perfect additive basis of order 2, contradicting Marashdeh Lemma 7.2).",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/coordinator/q2_strict_eq.py"
+  },
+  {
+   "id": "prop_gt4_q2_tau2_equality",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "q=2 equality t=2(e-2) at tau=2 holds exactly for <7,8,10,19> and <7,9,10,15>",
+   "statement": "For q=2 semigroups with 4<=e<m and tau=2, t=2(e-2) holds exactly for <7,8,10,19> and <7,9,10,15> (m=7,c=14,e=t=4,|L|=4). Proof: a=3, delta<=|B+B|<=6 and P_0=m-2delta+5 in [0,2] force m<=9; exact enumeration of all (m,u,B) with m<=9 gives exactly these two.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/coordinator/q2_tau2_eq.py"
+  },
+  {
+   "id": "check_gt4_coordinator_q2_checks",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator q=2 equality checks and q=3 tau=2 bound",
+   "statement": "bash research/graph-type-4/coordinator/run_coordinator_checks.sh exits 0: q2_strict_eq.py enumerates finite cases (4,2),(4,3),(5,3) with zero solutions; q2_tau2_eq.py finds exactly two q=2 solutions <7,8,10,19>, <7,9,10,15> for m<=9. Additionally q=3 tau=2 has a+b=|B1|+|B2|=4, delta_3<=C(a+1,2)+ab<=9, giving m<=10, genus<=25; exhaustive q3 enumeration (m<=11) gives exactly <7,9,10,22> and <7,11,12,20>.",
+   "depends_on": [
+    "prop_gt4_q2_strict_type_equality",
+    "prop_gt4_q2_tau2_equality"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/coordinator/run_coordinator_checks.sh"
+  },
+  {
+   "id": "thm_gt4_sumset_q2_equality",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "q=2 equality classification of |L+L| >= 3|L|-3",
+   "statement": "For q=2 (c=m+u, 2<=u<=m, L={0} union (m+B), 0 in B, u-1 not in B, a=|B|), |L+L|=1+a+|B+B|, so |L+L|=3ell-3 iff |B+B|=2a-1 iff B={0,d,...,(a-1)d} is an arithmetic progression (with (a-1)d<=u-2). Under gcd(m,L\\{0})=1 this holds iff a>=2, gcd(m,d)=1 and (a-1)d<=u-2.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m4_equality/verify_small.py"
+  },
+  {
+   "id": "thm_gt4_sumset_symmetric_bound",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "|L+L| <= ell+c-3 = ell+c-1-2kappa and symmetric gcd-1 equality",
+   "statement": "For every numerical semigroup with q>=2, |L+L|=ell+|T| with T=(L+L) cap [c,2c) subset [c,2 maxL], hence |L+L| <= ell+c-1-2kappa <= ell+c-3 (kappa=c-1-maxL>=1); equality |L+L|=3ell-3 forces c>=2ell. Conversely every symmetric S with gcd(m,L\\{0})=1 satisfies max L=c-2, kappa=1 and |L+L|=3ell-3 (combining the upper bound with graph-type-3 Theorem 2.3).",
+   "depends_on": [
+    "thm_gt3_small_doubling_delta1"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m4_equality/verify_sumset.cpp"
+  },
+  {
+   "id": "thm_gt4_sumset_thms234_equality",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Equality characterizations for sumset Theorems 2, 3, 4 of graph-type-2 §5",
+   "statement": "For q>=2: (Thm2) |L+L|>=2ell-1 with equality iff tau=0; (Thm3) T1=(L+L) cap [c+m,2c) has |T1|>=q-2 with equality iff T1={km:q+1<=k<=2q-2}; (Thm4) |[c,2c)\\(L+L)| >= max(p_q,min(c,2kappa+1)) equivalently |T|<=c-max(p_q,min(c,2kappa+1)) with equality iff (2maxL+1<=c and T=empty) or (2maxL+1>c and T=[c,2maxL]).",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m4_equality/verify_sumset.cpp"
+  },
+  {
+   "id": "thm_gt4_strict_type_equality_g33",
+   "kind": "theorem",
+   "status": "checked",
+   "name": "Strict type equality t=(e-2)tau through genus 33: exactly 13 cases, none with tau>=3",
+   "statement": "Exhaustive exact semigroup-tree enumeration of all 63,754,402 numerical semigroups of genus <=33: t=(e-2)tau with 3<=e<m,tau>=2 holds exactly 13 times, 9 with (e,tau,t)=(3,2,2) and 4 with (4,2,4): <7,8,10,19>, <7,9,10,15>, <7,9,10,22>, <7,11,12,20>; no tau>=3 equality and no e>=5 equality through genus 33.",
+   "depends_on": [
+    "thm_gt2_strict_type_bound_tau_ge2"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m4_equality/verify_E1E2.cpp"
+  },
+  {
+   "id": "thm_gt4_pf_bound_equality_g33",
+   "kind": "theorem",
+   "status": "checked",
+   "name": "Strict small-PF equality |B|=e-3 through genus 33",
+   "statement": "Among all 63,754,402 semigroups of genus <=33: |B|<=e-3 for q>=3,e>=3 with 1332 equality cases =1256 with e=3 (B empty) +76 with e=4 (all q>=3,|B|=1, t=3, kappa=1, PF={b,F-b,F}, c even, ell=(c-2)/2); no e>=5 equality (max |B|-(e-3)=-1), i.e. |B|<=e-4 for q>=3,e>=5 through genus 33.",
+   "depends_on": [
+    "cor_gt3_pf_cap_e_minus_3"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m4_equality/verify_E1E2.cpp"
+  },
+  {
+   "id": "check_gt4_m4_census",
+   "kind": "example",
+   "status": "checked",
+   "name": "m4 equality census verifiers (genus<=33 E1/E2; genus<=29 sumsets; Python genus<=15)",
+   "statement": "research/graph-type-4/m4_equality/verify.sh exits 0: verify_E1E2 33 matches cert_E1E2_g33.out (63,754,402 semigroups; 13 E2 equalities; 1332 E1 equalities =1256+76; 76 e=4 structural checks; 36950 symmetric gcd-1 all equality); verify_sumset 29 matches cert_sumset_g29.out (8,749,565 semigroups; 16734 |L+L|=3ell-3 equality cases: 2781 q=2 all AP, 13953 q>=3, 12760 symmetric, 3974 c>2ell; Theorems 2-4 equality 0 failures); verify_small.py 15 independent Python check.",
+   "depends_on": [
+    "thm_gt4_sumset_q2_equality",
+    "thm_gt4_sumset_symmetric_bound",
+    "thm_gt4_sumset_thms234_equality",
+    "thm_gt4_strict_type_equality_g33",
+    "thm_gt4_pf_bound_equality_g33"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m4_equality/verify.sh"
+  },
+  {
+   "id": "thm_gt4_gluing_apery_pf",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Proper gluing: Apery factorization, PF product, type and invariant formulas",
+   "statement": "For a proper gluing S=k1*S1+k2*S2 (k1,k2>=2 coprime, k1 in S2*, k2 in S1*, Si!=N) with m=min(k1*m1,k2*m2), Ap(S,m)={k1*a+k2*b : a in Ap(S1,m1), b in Ap(S2,k1)} (when m=k1*m1); F(S)=k1*F1+k2*F2+k1*k2, c(S)=k1*c1+k2*c2+(k1-1)(k2-1), g(S)=k1*g1+k2*g2+(k1-1)(k2-1)/2, ell(S)=k1*ell1+k2*ell2+(k1-1)(k2-1)/2; PF(S)={k1*f1+k2*f2+k1*k2 : fi in PF(Si)} injectively, t(S)=t1*t2, K_top(S)=1, K_g(S)=m-1-t1*t2, n(S)=e(S), p_q(S)=0, d_q(S)=m, W_0(S)=W(S), and PF(S) cap [1,m-1]=empty. Also lambda_S(f)=sum_{b in Ap(S2,k1)} lambda_{S1}(floor((f-k2*b)/k1)).",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m2_gluing/verify_glue.py"
+  },
+  {
+   "id": "cor_gt4_gluing_conj49",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Conjecture 4.9 holds on every proper gluing with slack >= e-2 >= 1",
+   "statement": "For every proper gluing S=k1*S1+k2*S2, e-1+sigma(S)-t(S) = (e-2)+sum_{f in PF(S), f<max L}(ell-1-lambda_S(f)) >= e-2 >= 1; in particular Conjecture 4.9 holds on all proper gluings and equality is never attained there.",
+   "depends_on": [
+    "thm_gt4_gluing_apery_pf",
+    "cor_gt3_conj49_equality_criterion"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/m2_gluing/verify_glue.py"
+  },
+  {
+   "id": "cor_gt4_gluing_conj52_large",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Conjecture 5.2 on large-parameter proper gluings min(k1,k2)>=8 max(F1,F2)",
+   "statement": "For a proper gluing S=k1*S1+k2*S2 with t(S)>=e(S), Theta(S)-sum_{i=1}^d lambda_S(f_i) >= 2*ell-c+(e-2)*((k1*k2+3*k1+3*k2+1)/2 - k1*F1 - k2*F2); in particular if min(k1,k2)>=8 max(F1,F2) then Conjecture 5.2 holds for S (bound >= (e-3)k1k2/4 >= 0).",
+   "depends_on": [
+    "thm_gt4_gluing_apery_pf"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/m2_gluing/verify_glue.py"
+  },
+  {
+   "id": "thm_gt4_dilation_package",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Dilation S=dS'+aN: invariants, PF, K_top=1, lambda decomposition, Conj4.9",
+   "statement": "For S=dS'+aN, T=S'+aN with d>=2,a>=2,gcd(a,d)=1 and S'!=N: unique representation x=dy+ak (0<=k<d), x in S iff y in T; F(S)=dF(T)+a(d-1), c(S)=dc(T)+(a-1)(d-1), g(S)=dg(T)+(a-1)(d-1)/2, ell(S)=d ell(T)+(a-1)(d-1)/2; PF(S)={d f+a(d-1): f in PF(T)} so t(S)=t(T); K_top(S)=1, K_g(S)=m(S)-1-t(T); lambda_S(f)=sum_{k=0}^{d-1} lambda_T(floor((f-ak)/d)); Conjecture 4.9 holds on all dilations with slack >= e(S)-2 >= 0.",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/m2_gluing/verify_glue.py"
+  },
+  {
+   "id": "thm_gt4_gluing_dilation_conj76",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Conjecture 7.6 reductions on proper gluings and dilations (conditional on Wilf for smaller ell)",
+   "statement": "If W(S)=0 and S is a proper gluing k1*S1+k2*S2, then W(S1)<0 or W(S2)<0 and ell(Si)<ell(S); hence under Wilf's conjecture for smaller ell no proper gluing has W=0. If S=dS'+aN is a dilation, either e(S)=2 (then t(S)=1 and e(S)=t(S)+1), or W(T)<0 and ell(T)<ell(S) for T=S' (a in S') or T=S'+aN (a not in S'); thus under Wilf for smaller ell every W=0 dilation satisfies e=t+1. Unconditionally this proves Conj7.6 for dilations with e(S)=2.",
+   "depends_on": [
+    "thm_gt4_dilation_package",
+    "thm_gt4_gluing_apery_pf"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/m2_gluing/verify_glue.py"
+  },
+  {
+   "id": "check_gt4_m2_gluing_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m2 gluing/dilation verifier",
+   "statement": "research/graph-type-4/m2_gluing/verify_glue.py exits 0 (ALL CHECKS PASSED): genus<=5 bases (26), 9,702 proper gluings and 620 dilations checked; 2,515 Conj5.2 gluings with t>=e (min slack 20, min slack-minus-bound 30); 161 W=0 dilations all e=2,t=1; 3 large-k instances; extra high-type bases; negative ledger t(gluing)=4>3.",
+   "depends_on": [
+    "thm_gt4_gluing_apery_pf",
+    "thm_gt4_dilation_package",
+    "cor_gt4_gluing_conj49",
+    "cor_gt4_gluing_conj52_large"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m2_gluing/verify_glue.py"
+  },
+  {
+   "id": "check_gt4_m1_lean",
+   "kind": "example",
+   "status": "checked",
+   "name": "Lean 4 extension m1: 43 declarations, standard axioms only",
+   "statement": "research/graph-type-4/m1_lean/verify.sh recompiles graph-type-3 dependencies and GraphType4/StrictType/OrderedFull/PFBound, then CheckAxioms.lean prints 43 #print axioms lines all [propext, Classical.choice, Quot.sound]; no sorry/admit/native_decide/new axiom. Formalized: slack sum nonneg, Conj4.9 equality criterion on K_top>=e-1, strict K_top<=e-2, unrestricted iff (11.2), pigeonhole maxL>=2|L|-3, unused-slot bound Thm28, strict t<=(e-2)tau for 4<=e and tau>=2, m5_bound equality for e=m, full ordered identity (10.1) and tail bound (10.2), |PF cap [1,m-1]|<=e-2 for q>=2. Not formalized: AS equality, delta=1 small doubling (Freiman), strict small-PF e-3/equality, matching-bound type form, high-type criterion, e=3 strict type (FGH t<=2).",
+   "depends_on": [
+    "cor_gt3_conj49_equality_criterion",
+    "thm_gt2_strict_type_bound_tau_ge2",
+    "check_gt3_m3_lean_harvest"
+   ],
+   "refs": [
+    "Marashdeh2026",
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/m1_lean/lean/CheckAxioms.lean"
+  },
+  {
+   "id": "thm_gt4_Kg7_all_m",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every numerical semigroup with K_g=|V(G)|=7 satisfies W>=0",
+   "statement": "Let K_g(S)=|V(G(S))|=m-1-t(S). If K_g=7 then W(S)>=0. Proof: m<=19 Kliem-Stump; assume W<0 => d=m-e>2m/3, q>=4, 2tau>=k(q-1)+2(7-k), d<=M_7(k) with exact loopy-graph maxima M_7=(7,8,13,14,21,28); finite integer scan kills m=20..37 except 60 jobs with DFS needexact=0 (34 incl. all 21 formerly open gt3 jobs analytic), m=38..41 analytic, m>=42 impossible; all survivors have |L|<=20, contradicting Wilf |L|<=20.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_gt2_L_le_20",
+    "prop_gt2_residue_bound_beta",
+    "thm_gt2_K6_ge26_K7_ge38"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "KliemStump2022"
+   ],
+   "lean": "research/graph-type-4/m3_Kg7/verify_all.py"
+  },
+  {
+   "id": "thm_gt4_Kg8_m_ge_44",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every numerical semigroup with K_g=8 and m>=44 satisfies W>=0",
+   "statement": "If K_g(S)=8 and multiplicity m>=44 then W(S)>=0. Proof: W<0 => d>2m/3, q>=4, 2tau>=k(q-1)+2(8-k), d<=M_8(k) with M_8=(8,9,15,16,21,23,36); difference/Sidon bound m-1>=56-4*C(37-d,2) removes pairs; exact analytic scan on m=44..53 leaves only |L|<=20 tuples (Wilf |L|<=20), and m>=54 impossible since d<=36<=2m/3.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_gt2_L_le_20"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/m3_Kg7/verify_all.py"
+  },
+  {
+   "id": "check_gt4_m3_Kg7_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m3 K_g=7/K_g=8 verifier",
+   "statement": "research/graph-type-4/m3_Kg7/verify.sh: compiles maxedges_n.cpp/beta7.cpp/dfs_verify.cpp, regenerates M_7/M_8 from nauty-geng (1044/12346 graphs) and beta(m,7) for m=20..37 (94 jobs; 34 analytic, 60 DFS needexact=0), reruns 60 DFS jobs and diffs against out_k7, runs verify_all.py (ALL CHECKS PASSED; K=8 m=44..53 checked 40 (m,d) pairs). dfs_verify.cpp and the 60 need_dfs outputs match the audited graph-type-3 files byte-for-byte.",
+   "depends_on": [
+    "thm_gt4_Kg7_all_m",
+    "thm_gt4_Kg8_m_ge_44"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m3_Kg7/verify.sh"
+  },
+  {
+   "id": "thm_gt4_as_perfect_matching",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Almost-symmetric Eliahou graphs have a perfect matching (vm(G)=|V(G)|=m-1-t)",
+   "statement": "For almost symmetric S (2g=F+t), tau(x)=F+m-x is a fixed-point-free-on-pairs involution of V(G(S))=X\\MaxQ; fixed points are loops (2x=F+m in X) and non-fixed orbits are edges (x+tau(x)=F+m in X), hence vm(G(S))=|V(G(S))|=m-1-t. In particular this holds for symmetric (t=1) and pseudo-symmetric (2g=F+2) semigroups. Proof uses the gap involution count 2g=F+1+A and PF(S) subset {F} union A with equality iff almost symmetric.",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/m8_graph/verify_structural.py"
+  },
+  {
+   "id": "thm_gt4_two_generated_graph",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Eliahou graph of <m,b> is the half-graph-with-loops H_{m-2}",
+   "statement": "For S=<m,b> with gcd(m,b)=1 and m>=2, Ap(S,m)={jb:0<=j<=m-1} and G(S) is isomorphic to H_{m-2} on {1,...,m-2}, with i+j an edge iff i+j<=m-1 and a loop at i iff 2i<=m-1; the isomorphism is j|->jb. Every H_n is realised, e.g. by <n+2,n+3>.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/m8_graph/verify_structural.py"
+  },
+  {
+   "id": "prop_gt4_weight_fibres",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Weight-map fibres are matchings; |E|<=d ceil(|V|/2), lambda<=d, deg+loop<=d",
+   "statement": "For d=|X cap D|=m-e and wt:E(G(S))->X cap D, {x,y}|->x+y (surjective): every fibre is a matching with at most one loop, hence |E(G)|<=d ceil(|V|/2), lambda(G)<=d, and deg_G(x)+1_{x loopy}<=d for every vertex x; |E|>=d with equality iff wt is injective.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/m8_graph/verify_structural.py"
+  },
+  {
+   "id": "check_gt4_m8_graph_census",
+   "kind": "example",
+   "status": "checked",
+   "name": "m8 Eliahou-graph class census through genus 27 and small-graph realisation",
+   "statement": "research/graph-type-4/m8_graph/verify.sh recomputes from scratch all 8,749,564 nonzero semigroups of genus <=29: gamma_g for g=1..29 is 1,1,2,3,4,6,11,15,27,41,66,115,190,322,569,1014,1761,3107,5475,9621,16954,29797,52451,91744,160597,279537,485142,840658,1452055 (1,868,914 classes; g<=20 reproduces Eliahou 2020; gamma_28=840658, gamma_29=1452055 new), and verify_structural.py independently sweeps genus<=18 (33,281 semigroups); W=0 occurs for exactly 143 semigroups: 69 with e=2 (including 29 <2,b> odd) and 74 with e=m>2, all e=m cases T_{m,k} (103 T_{m,k}, union 69+103-29=143; none 2<e<m, no W<0), whose graphs are exactly the 7 classes H_0..H_6 (H_6 first at genus 28 via <8,9>); all 20 loopy graphs on <=3 vertices and 69/70 on 4 vertices (missing: four disjoint loops) occur through genus 29.",
+   "depends_on": [
+    "thm_gt4_as_perfect_matching",
+    "thm_gt4_two_generated_graph",
+    "prop_gt4_weight_fibres"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/m8_graph/verify.sh"
+  },
+  {
+   "id": "lem_gt4_cyclic_block_sumset",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Cyclic-block sumset lemma: |(R+R) cap (Z/mZ \\ B)| <= d0 for B a cyclic interval of length d0+1 containing 0",
+   "statement": "Let m>=2, 0<=d0<=m-1, B subset Z/mZ a cyclic interval of length d0+1 containing 0, R=B\\{0}. Then |(R+R) cap (Z/mZ \\ B)| <= d0. Proof: write B={-j,...,0,...,k} with j+k=d0; mixed-sign sums lie in B; positive-positive sums outside B arise from [k+1,2k] (at most k residues) and negative-negative from [-2j,-j-1] (at most j residues). Exhaustively checked for all m<=40 and all cyclic intervals containing 0 by m5 verify_math.py Part A (11,479 checks).",
+   "depends_on": [],
+   "refs": [],
+   "lean": "research/graph-type-4/m5_conj49/work/verify_math.py"
+  },
+  {
+   "id": "thm_gt4_top_window_lemma",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Top-window lemma: I_K=[c+d0+1,c+m) subset Ap(S,m), |X\\I_K|=d0 and K_dec=|D cap I_K|=|(L+L) cap I_K| <= d0",
+   "statement": "For every numerical semigroup S!=N, with X=Ap(S,m)\\{0}, D=X cap (S*+S*), T=max L, K=K_top=c-1-T=m-1-d0, I_K=[c+m-K,c+m)=[c+d0+1,c+m): I_K subset X, |X\\I_K|=d0, and K_dec:=|D cap I_K|=|(L+L) cap I_K| <= d0=m-1-K. Proof: I_K has length K<=m-1 and x-m in [T+1,c) is a gap for x in I_K; residues of I_K are the complement of the d0+1 consecutive residues B={c,...,c+d0} mod m with 0 in B; any x=a+b in D cap I_K has a,b in X (Eliahou 2020 Lemma 13) and a,b<=x-m<=c-1<min I_K, so a,b in X\\I_K and x mod m in R+R; injectivity mod m on I_K and the cyclic-block lemma give K_dec<=d0.",
+   "depends_on": [
+    "def_apery",
+    "def_W0",
+    "lem_gt4_cyclic_block_sumset"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/m5_conj49/work/direct_check.cpp"
+  },
+  {
+   "id": "cor_gt4_two_Ktop_bound",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "2*K_top <= m+e-2 for every numerical semigroup (top-run/embedding-dimension inequality)",
+   "statement": "For every numerical semigroup S!=N, 2*K_top <= m+e-2; if K_top>=e then e<=m-2 and K_prim:=|I_K cap P| >= 2*K_top-m+1. Proof: K=K_prim+K_dec <= |P\\{m}|+d0 <= (e-1)+(m-1-K) using m notin I_K and the top-window lemma (the q=1 case is covered by m notin I_K; coordinator gap repair). Checked independently through genus 17 (8,045 semigroups, corA1_check.py).",
+   "depends_on": [
+    "thm_gt4_top_window_lemma"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-4/coordinator/corA1_check.py"
+  },
+  {
+   "id": "cor_gt4_slack_identity_D",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Identity B: e-1+sigma-t = d0+terms-|D|; Conjecture 4.9 reduces to K_dec <= |A\\D|+terms",
+   "statement": "For every numerical semigroup S!=N, with d0=m-1-K_top, terms=sum_{f in PF, f<T}(ell-1-lambda_S(f)) and |D|=m-e (Eliahou 2020 Prop. 10): e-1+sigma-t = d0+terms-|D|. Hence Conjecture 4.9 (t<=e-1+sigma) is equivalent to |D|<=d0+terms, and the top-window lemma reduces it to K_dec<=|A\\D|+terms with A=X\\I_K; in particular |D cap A|<=terms implies Conjecture 4.9.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "cor_gt3_conj49_equality_criterion"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/m5_conj49/work/verify_math.py"
+  },
+  {
+   "id": "check_gt4_m5_q3_census",
+   "kind": "example",
+   "status": "checked",
+   "name": "m5 q=3 exhaustive census m<=24 (7,567,133,093 semigroups)",
+   "statement": "research/graph-type-4/m5_conj49/work/q3ext.cpp enumerates all 7,567,133,093 q=3 numerical semigroups with m<=24 (m=3..21 reproduce m7's 454,950,630; m=22,23,24: 716,548,139; 1,768,907,320; 4,626,727,004): viol49=viol52=viol76=0 for all m; badId=badKdec=0; Ke=12,944 cases with K_top>=e and minSlackKe=1 for every m>=10; eq49Ke=0 (702 Conj4.9 equality cases all with K_top<=e-1); Conj5.2 min slack 2 (at m=7); 24 W=0 semigroups (two each m=3,4 and one T_{m,3} for 5<=m<=24) all e=t+1. Deterministic fields compared to saved output by check_outputs.py.",
+   "depends_on": [
+    "thm_gt4_top_window_lemma",
+    "cor_gt4_slack_identity_D"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/m5_conj49/work/q3ext.cpp"
+  },
+  {
+   "id": "check_gt4_m5_genus35_census",
+   "kind": "example",
+   "status": "checked",
+   "name": "m5 genus<=35 census (171,202,689 nonzero semigroups) and equality counts",
+   "statement": "research/graph-type-4/m5_conj49/work/census_ext.cpp enumerates all 171,202,689 nonzero numerical semigroups of genus<=35 (171,202,690 with N; genus counts reproduce the standard sequence): Conj4.9 viol49=0, 868 equality cases, 56 with K_top>=e (52 q=2; 4 q=4: family <m,2m+1,2m+3,2m+4> union [4m,inf) at m=9,10,11 plus one further (e,K)=(5,5); no q=3); Identity B badIdentity=0 on all; Theorem A badKdec=0 on all with 1585 equality cases K_dec=d0; Conj5.2 over 9,559,659 semigroups with t>=e, min slack 2; Conj7.6: 184 W=0 semigroups all e=t+1 and e=2 or T_{m,k} (other=0); strict type equality t=(e-2)tau: 13 cases through genus 35 (9 with (3,2,2), 4 with (4,2,4), none e>=4,tau>=3); strict small-PF |B|=e-3: 1528 equality cases through genus 35, 83 with e>=4 all e=4, none e>=5.",
+   "depends_on": [
+    "thm_gt4_top_window_lemma",
+    "cor_gt4_slack_identity_D",
+    "thm_gt4_strict_type_equality_g33",
+    "thm_gt4_pf_bound_equality_g33"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-4/m5_conj49/work/census_ext.cpp"
+  },
+  {
+   "id": "check_gt4_m5_direct_checks",
+   "kind": "example",
+   "status": "checked",
+   "name": "m5 auxiliary and direct checks plus coordinator independent q=3/genus<=17 checks",
+   "statement": "m5 verify_math.py exits 0: Lemma 1 Part A 11,479 cyclic-interval checks 0 violations; Part B 8,000 random Kunz trials 0 violations (Ke=5, W0=31); Part C q=3 bitmask formula cross-check 451 cases 0 failures. direct_check 29 verifies on all 8,749,564 nonzero semigroups of genus<=29 that I_K subset Ap(S,m), |A|=d0 and K_dec=|(L+L) cap I_K| matches the direct definition, bad=0. Coordinator independent checks: q3_indep_check.py brute-forces q=3 m<=6 (202 semigroups; Identity B, Theorem A, eq49Ke=0, 15 equality cases, 7 W=0 all match) and corA1_check.py checks Identity B, Theorem A and Corollary A1 through genus 17 (8,045 semigroups, 0 failures).",
+   "depends_on": [
+    "thm_gt4_top_window_lemma",
+    "cor_gt4_slack_identity_D",
+    "cor_gt4_two_Ktop_bound"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-4/m5_conj49/work/verify_math.py"
   }
  ]
 }
