@@ -15735,6 +15735,227 @@
    ],
    "refs": [],
    "lean": "research/graph-type-3/m1_partial/verify_K6.sh"
+  },
+  {
+   "id": "lem_m1_level_cap_lemma",
+   "kind": "lemma",
+   "name": "Two-element-level cap lemma for q=10, n=3",
+   "lean": ".ultramath/smxxp41a7/m1/verify_103.py:box_caps",
+   "depends_on": [
+    "thm_proof_patterns_master_core"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Let q=10, n=3, P cap L={m,b1,b2} with levels j1<=j2 in {1,...,9}, write b_i=j_i m-rho+u_i, x_i=u_i/m in [0,1), alpha=rho/m. For r>=2 and a in {0,...,r}, the level of a b1+(r-a)b2 is J_a+floor(a x1+(r-a)x2-(r-1)alpha), J_a=a j1+(r-a)j2. Hence beta_{j,r} is at most the number of a whose floor interval over a rational box contains j-J_a; these cap rows and the band monotonicity rows are exact rational linear constraints on beta.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_m1_cl_q7_n3",
+   "kind": "theorem",
+   "name": "Conjecture L at (q,n)=(7,3) and delta(7,3)=-19",
+   "lean": ".ultramath/smxxp41a7/m1/verify_73.py:main",
+   "depends_on": [
+    "lem_m1_level_cap_lemma",
+    "conj_proof_patterns_general_Lq_bound"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "statement": "Every numerical semigroup of depth 7 with |P cap L|=3 satisfies F=W_0-rho+3L_p >= L_7(3)=-19. The shifted-family semigroup <43,49,50> U [270,inf) attains F=-19=Phi_7(3), so delta(7,3)=-19 and m3 C1 predicts -23 is false. Exact Fraction-only verification: 21 profiles, 269 dual/box leaves, minimum dual bound -391/7 > -56 (verify_73.py).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_m1_cl_q10_n3",
+   "kind": "theorem",
+   "name": "Conjecture L at (q,n)=(10,3); C1 refuted at (10,3)",
+   "lean": ".ultramath/smxxp41a7/m1/verify_103.py:main",
+   "depends_on": [
+    "lem_m1_level_cap_lemma",
+    "conj_proof_patterns_general_Lq_bound"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "statement": "Every numerical semigroup of depth 10 with |P cap L|=3 satisfies F=W_0-rho+3L_p >= L_10(3)=-63. Hence delta(10,3)>=-63, refuting m3 C1's prediction B_10(3)+gcd(10,3)=-80, and CL holds at (10,3). The shifted witness <91,100,101> U [837,inf) and the exhaustive-search witness m=88,rho=74,u=95,v=98 attain F=-46=Phi_10(3). Exact Fraction-only verification: 45 profiles, 535 dual/box leaves, minimum dual bound -9911/84 > -118 (verify_103.py).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_m1_equality_outside_LB",
+   "kind": "theorem",
+   "name": "Equality in CL outside L_q=B_q at seven boundary pairs",
+   "lean": ".ultramath/smxxp41a7/m1/equality_witnesses.py:main",
+   "depends_on": [
+    "thm_hom3_band_minimum",
+    "thm_proof_patterns_bound_calculus_m1"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For q>=4,n>=2, B_q(n)<L_q(n)=Phi_q(n) exactly at (7,2),(7,3),(7,4),(7,5),(7,6),(8,2),(8,7). At each pair the shifted family attains F=Phi_q(n)=L_q(n), so equality in Conjecture L is proved outside the range L_q=B_q at these seven pairs. Six witnesses are recomputed from generators; (8,7) follows from the general shifted-family theorem and the concentrated lower bound.",
+   "status": "proved"
+  },
+  {
+   "id": "check_m1_conflict_grid",
+   "kind": "example",
+   "name": "Conflict grid C1 versus CL",
+   "lean": ".ultramath/smxxp41a7/m1/bounds_grid.py:main",
+   "depends_on": [
+    "thm_proof_patterns_bound_calculus_m1"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Exact check for 4<=q<=60, 2<=n<=q-1: C1's prediction B_q(n)+gcd(n,q) is strictly below L_q(n) for 1699 of 1701 pairs; the only non-conflicts are (7,2),(8,2), so C1 is incompatible with CL almost everywhere; first conflict (7,3).",
+   "status": "checked"
+  },
+  {
+   "id": "check_m1_audit_identities",
+   "kind": "example",
+   "name": "Independent audit of identities, band bounds and criteria",
+   "lean": ".ultramath/smxxp41a7/m1/audit_identities.py:main",
+   "depends_on": [
+    "thm_proof_patterns_master_core",
+    "thm_proof_patterns_bound_calculus_m1"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Exact reconstruction on 4465 semigroups checks (I1)-(I12), band expansion, normalized band monotonicity, (MB), CL and the strict +1 bound for q>=7; criteria grid 4<=q<=40, 1<=n<=45; reconciles cert_core.json 391,850 checks as 367,109 distinct semigroups plus 24,741 repeats; 0 failures.",
+   "status": "checked"
+  },
+  {
+   "id": "thm_n2_sharp_profile_corrected_bound",
+   "kind": "theorem",
+   "name": "Sharp n=2 profile-corrected bound F >= Phi_q(2)=4-q",
+   "lean": "research/proof-patterns-2/verify_n2_c1.py:main",
+   "depends_on": [
+    "thm_proof_patterns_master_core",
+    "thm_proof_patterns_boolean_minimization"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For every numerical semigroup S of depth q>=4 with n=|P cap L|=2, F(S)=W_0-rho+2L_p >= Phi_q(2)=4-q. Equality is attained for every q>=4 by S_q=(<2q,2(q+1)> cap [0,c_q)) U [c_q,inf), c_q=2q^2-2q+2. Proof: decomposable Apery elements are ru (2<=r<=R); levels j_r=r+floor(r beta+t) imply j_r<=ceil(rq/R); exact floor-sum evaluation gives S(q,R)=gcd(q,R)-R-2+2ceil(q/R)>=4-q. Verified: 45,144 identities q<=300, 117 families q<=120.",
+   "status": "proved"
+  },
+  {
+   "id": "cor_m3_C1_false_n2_allq",
+   "kind": "corollary",
+   "name": "m3 Conjecture C1 is false for all q>=9 at n=2",
+   "lean": "research/proof-patterns-2/verify_n2_c1.py:main",
+   "depends_on": [
+    "thm_n2_sharp_profile_corrected_bound",
+    "thm_proof_patterns_bound_calculus_m1"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Since delta(q,2)=Phi_q(2)=4-q and B_q(2)=-floor((q-3)^2/4), one has B_q(2)+gcd(q,2)<4-q for every q>=9 (even q=2s, s>=5: difference -(s-1)(s-4); odd q=2s+1, s>=4: -(s-1)(s-3)). Thus C1 fails at (9,2) and all q>=9, while CL holds at n=2 in the stronger form F>=Phi_q(2)>=L_q(2). Checked q<=500.",
+   "status": "proved"
+  },
+  {
+   "id": "check_n2_and_c1_certificates",
+   "kind": "example",
+   "name": "Exact n=2 theorem and C1 refutation certificates",
+   "lean": "research/proof-patterns-2/verify_n2_c1.py:main",
+   "depends_on": [
+    "thm_n2_sharp_profile_corrected_bound",
+    "cor_m3_C1_false_n2_allq"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "verify_n2_c1.py checks S(q,R) identity and bound (45,144 cases), equality family S_q invariants (117 families), C1 failure for q=9..500 (492 rows), and the (10,3) witness m=88,rho=74,{m,u,v}={88,95,98}, F=-46. Exhaustive C++ search over m<=120 checked 1,693,959,894 candidates with minimum F=-46.",
+   "status": "checked"
+  },
+  {
+   "id": "thm_m3_fixed_genus_complete",
+   "kind": "theorem",
+   "name": "Fixed-genus Kunz-lattice inequality for all m>=4",
+   "lean": ".ultramath/smxxp41a7/m3/verify.py:main",
+   "depends_on": [
+    "thm_proof_patterns_kunz_lattice_m2"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For every numerical semigroup of multiplicity m>=4 and genus g with m<=g<=2m-2, (e-1)|L|>=2(m-1), equivalently W>=2m-g-2, with the unique exception m=9,g=13,k=(1,2,1,1,2,2,2,2) (e=4,|L|=5,W=2<3). Proof splits r=max(k_i-1): r>=3 elementary; r=1 parity capacity plus de Bruijn mixed-radix factorization; r=2 split d=d_O+d_1+d_2, bounds d_O+d_2<=z(z+1)/2, d_1<=min(a,C(delta,2)), and elementary parameter inequality (m_1-D)(z+3+delta)>=2m_1. Exact C++ enumeration verifies 12,189,104 semigroups through m<=18 with the same unique exception.",
+   "status": "proved"
+  },
+  {
+   "id": "check_m3_fixed_genus_enumeration",
+   "kind": "example",
+   "name": "Exact fixed-genus enumeration through m<=18",
+   "lean": ".ultramath/smxxp41a7/m3/verify_fixed_genus.cpp:main",
+   "depends_on": [
+    "thm_m3_fixed_genus_complete"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Native 64-bit C++ enumeration of all Kunz semigroups in m<=g<=2m-2 for 4<=m<=18: 12,189,104 semigroups, exactly one violation (9,13,(1,2,1,1,2,2,2,2)). verify.py also checks structural identities, parity/mixed-radix lemmas, r=2 parameter inequality grid, eight sporadic equality cases, and failed candidate witnesses.",
+   "status": "checked"
+  },
+  {
+   "id": "thm_tie_16_4_concentrated_nonattainment",
+   "kind": "theorem",
+   "name": "Tie (16,4): L and L+1 unattained by concentrated profiles",
+   "lean": "research/proof-patterns-2/verify_tie_attainment.py:main",
+   "depends_on": [
+    "thm_proof_patterns_m7_Lq3_nonattainment",
+    "thm_proof_patterns_mechanical_m6"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "At (q,n)=(16,4), L_16(4)=-1544, B_16(4)=-1756, Phi_16(4)=-800, minimisers k=12,13. Both minimiser paths violate the mechanical necessity inequality at (r,s)=(3,k) (k=12 gives 3t<0; k=13 gives 10t<-4), and the gcd of the differing B_r rows 5..13 is 1, so F=L_16(4) is impossible for concentrated profiles. Since d=gcd(16,4)=4 divides F and L_16(4), F is at least L+4=-1540; in particular neither L nor L+1 is attained by concentrated profiles. Exact checks include 3,234 grid values and seven boundary witnesses.",
+   "status": "proved"
+  },
+  {
+   "id": "check_tie_attainment_certificates",
+   "kind": "example",
+   "name": "Attainment/equality exact certificates",
+   "lean": "research/proof-patterns-2/verify_tie_attainment.py:main",
+   "depends_on": [
+    "thm_tie_16_4_concentrated_nonattainment",
+    "thm_m1_equality_outside_LB"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Exact integer/Fraction verification of L_q(n),B_q(n),Phi_q(n) on 3,234 grid values, divisibility d|L_q(n), boundary pairs B<L=Phi, shifted-family witnesses at q=7,n=2..6 and (8,2), q=9,n=2 witness <17,19> U [140,inf) with F=-5, and the (16,4) mechanical/congruence exclusions.",
+   "status": "checked"
+  },
+  {
+   "id": "check_m7_multiclass_saturated",
+   "kind": "example",
+   "name": "Multiclass mechanical offset criterion on saturated types",
+   "lean": ".ultramath/smxxp41a7/m7/verify_multiclass.py:main",
+   "depends_on": [
+    "thm_proof_patterns_mechanical_m6"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Exact check on 8,992 semigroups (m<=8, qmax in {4,5}) covering 3,715 saturated types tau (all multiset sums distinct Apery elements of minimal length r in one level j): j-S_tau = floor((sum_u n_u z_{u,-}+rho)/m), where S_tau=sum u n_u and z_{u,-}=min_{b in B cap I_u}(b-u m). 0 failures; skipped_large_cap=0. General proof and realisability converse remain open.",
+   "status": "checked"
+  },
+  {
+   "id": "check_m7_q10n3_lp",
+   "kind": "example",
+   "name": "m7 LP and profile-A certificates at (10,3)",
+   "lean": ".ultramath/smxxp41a7/m7/verify_q10n3.py:main",
+   "depends_on": [
+    "lem_m1_level_cap_lemma"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Exact rational dual certificates for 35 p_9=0 profiles x 56 Farey cells = 1,960 records (minimum LB -281/4 > -80), plus profile A=(1,2,0,...,0) generic grid N=128 and 127 collision slopes refined at N=768 (worst LB -58); all pass, independently rerun 33.9 s. Together with the analytic p_9>0 bound this gives F>-80 at (10,3); the stronger all-profile bound F>=-63 is Theorem thm_m1_cl_q10_n3.",
+   "status": "checked"
   }
  ]
 }

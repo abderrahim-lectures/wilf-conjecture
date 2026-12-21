@@ -60,6 +60,10 @@ PAPERS = [
      r"The carry-charging criterion, the sparse partner bound with $|L|\le3q+7$ at $q\ge41$, the concentrated $n=3$ boundary classification, six parametric families, exact transform laws, the Cisto family with unbounded negative embedding-dimension drop, the sharpened Ap\'ery multiplicity bound with equality classification, Frobenius duality, the defect criterion and the sharp defect inequality $D\le(e-1)\Delta-(e-2)$, the non-realisability of the sharp $p_q=1$ signatures, the corrected $p_q=1$ frontier with $|L|\ge40$ at $q=9$, and the small-PF and almost-symmetric theorems."),
     ("wilf-bacher-farey", "Paper 22", "Farey-interval Bacher families",
      r"Exact formulas for $d_q$, $p_q$, $e$, $q$, $|L|$, $W_0$ and $W$ on collision-free $h$-regular semigroups, the completion identity, an explicit concentrated family with $W_0-\rho=\Phi_q(n)$ that attains the corrected bound for $q\le6$, the type formula $t=m-s+s_h$ and $\alpha_q=s_h\ge n+1$, a depth-six family with $W_0<0$ and unbounded $|L|$, the smallest Eliahou-negative examples, and corrections to Bacher's preprint."),
+    ("wilf-band-calculus", "Paper 23", "The band-polytope bound · exact calculus and non-attainment",
+     r"Five integer bounds on the Eliahou number, the closed reduced formula for the band-polytope bound $L_q(n)$, the minimizers of $R_q(n)$ and $\mathcal B_q(n)$ from an explicit difference identity $E_k$, the chain $C_q(n)<R_q(n)\le\mathcal B_q(n)\le L_q(n)\le\Phi_q(n)$ for $q\ge5$ with all equality cases, non-attainment of $L_q(3)$ at $q\ge8$, and a general-profile strengthening with the monotone relaxation obstruction $E_6$ at $(8,3)$."),
+    ("wilf-mechanical-tables", "Paper 24", "Mechanical Apéry tables and the Boolean classification",
+     r"Mechanical necessity and realisability for every rational mechanical table, the exact level formula for saturated sumsets, and the classification of negative-gap Boolean activation tables for $8\le q\le16$: exactly the offset-survivors, with $5$, $9$, $17$ and $34$ tables at $q=12,14,15,16$, $65$ in all, each realised by an explicit concentrated semigroup."),
 ]
 
 DEFS = [
