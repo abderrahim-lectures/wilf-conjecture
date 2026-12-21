@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-21) - |L|<=3q+7 at q>=41, p_q=1 non-realisability and q=9 frontier, sharp defect theorem, almost symmetric bounds
+% Version: v4 (2026-12-21) - provenance and published exact checker for the two refuted candidate criteria; references to the checker in the checks
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -85,7 +85,7 @@ We prove $|\mathrm{PF}(S)\cap[1,m-1]|\le e-2$ for every numerical semigroup with
 We prove that an almost symmetric semigroup with $q\ge2$ satisfies $|X_q|\le e-1$ and $\alpha_q\le n-1$.
 We prove that an almost symmetric semigroup with $q\ge3$ satisfies $t\ge2|X_q|-1$, with equality only when it is symmetric. We deduce that a non-symmetric almost symmetric semigroup with $q\ge3$ has $t\ge3$.
 We prove that an almost symmetric semigroup with $q\ge3$ and $e\ge3$ satisfies $t\le(e-2)(\Delta+1)$ and $W\ge(e-2)(q-1)+1>0$.
-We refute $\delta\le(e-2)q$ and $u\le2t$.
+We refute $\delta\le(e-2)q$ and $u\le2t$ by exact witnesses.
 \end{abstract}
 
 \section{Introduction}
@@ -788,7 +788,7 @@ We refute two further inequalities.
 
 \begin{remark}
 \label{rem:refutations}
-We have $\delta\le(e-2)q$ failing at $S=\langle8,15,27\rangle$, where $e=3$, $q=7$, $\delta=8$ and $(e-2)q=7$. We have $c=53$, $|L|=22$, $t=2$ and $W=13$ there. We have $u\le2t$ failing at $S=\langle17,29,53\rangle$, where $t=2$ and $u=5$; there $c=278$, $|L|=134$ and $W=124$. We find $u\ge t-1$ sharp at $S=\langle3,11,13\rangle$, where $t=2$ and $u=1$.
+The witnesses below were found by an exact search, and the exact checker published in the public repository of the series verifies the values of $e$, $q$, $\delta$, $t$, $u$, $c$, $|L|$ and $W$ at the three semigroups. We have $\delta\le(e-2)q$ failing at $S=\langle8,15,27\rangle$, where $e=3$, $q=7$, $\delta=8$ and $(e-2)q=7$. We have $c=53$, $|L|=22$, $t=2$ and $W=13$ there. We have $u\le2t$ failing at $S=\langle17,29,53\rangle$, where $t=2$ and $u=5$; there $c=278$, $|L|=134$ and $W=124$. We find $u\ge t-1$ sharp at $S=\langle3,11,13\rangle$, where $t=2$ and $u=1$.
 \end{remark}
 
 We next prove the sharp Ap\'ery defect inequality.
@@ -1008,7 +1008,7 @@ The residual type-I signatures at $q=4$, $n=7,8$ are excluded by the exact level
 
 We record the checks for the later sections. We check the partner bound on $21\,846$ small Kunz vectors and on the range $41\le q\le250$. The bound $|L|\le3q+6$ at $q\ge41$ is Theorem 5.2 of the companion paper \cite{WilfCompletionFrontier}; the partner closure gives a second route to $|L|\le3q+3$ there. We check Theorem \ref{thm:cistodrop} on $252$ Cisto cases and on all $255\,429$ transforms of genus at most $22$. We also check the witnesses $S_{17,6}$, $S_{20,7}$ and $S_{450,150}$.
 
-We check the duality identities of Theorem \ref{thm:duality} and Theorem \ref{thm:reflection} on $1\,724$ small Kunz semigroups and on $4\,006$ grid and gap checks. We check Theorem \ref{thm:multbound} and Theorem \ref{thm:conj4proved} on $6\,964$ semigroups of genus at most $15$, on $6\,163$ Kunz vectors and on $6\,134$ cases, with $1\,500$ fixed-seed samples. We also check Theorem \ref{thm:conj4proved} on all $33\,110$ semigroups of genus at most $18$; the $180$ equality cases all have $D=\Delta=1$. We check it on $249\,745$ semigroups with $3\le e<m$ of genus at most $22$; the $321$ equality cases all have $D=\Delta=1$. We check the almost-symmetric theorems on $5\,311\,726$ semigroups of genus at most $28$ with no failure.
+The exact checker published in the public repository of the series verifies the witnesses of Remark \ref{rem:refutations}. We check the duality identities of Theorem \ref{thm:duality} and Theorem \ref{thm:reflection} on $1\,724$ small Kunz semigroups and on $4\,006$ grid and gap checks. We check Theorem \ref{thm:multbound} and Theorem \ref{thm:conj4proved} on $6\,964$ semigroups of genus at most $15$, on $6\,163$ Kunz vectors and on $6\,134$ cases, with $1\,500$ fixed-seed samples. We also check Theorem \ref{thm:conj4proved} on all $33\,110$ semigroups of genus at most $18$; the $180$ equality cases all have $D=\Delta=1$. We check it on $249\,745$ semigroups with $3\le e<m$ of genus at most $22$; the $321$ equality cases all have $D=\Delta=1$. We check the almost-symmetric theorems on $5\,311\,726$ semigroups of genus at most $28$ with no failure.
 
 We check Lemma \ref{lem:refinedmatch} and Theorem \ref{thm:pq1frontier} by the corrected partition scan over $8\le q\le30$. We find the first hits at $\Delta=22$ for $q=9$ and at $\Delta=64$ for $q=30$. We also check $3\,495$ valid Kunz vectors and the grid $41\le q\le80$.
 
