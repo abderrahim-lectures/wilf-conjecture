@@ -8071,6 +8071,1236 @@
    "refs": [
     "EliahouFromentin2019"
    ]
+  },
+  {
+   "id": "lem_hom_profile_identity",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Homology profile identity for W0 and W",
+   "statement": "$W_0=n(|L|-q)-q(m-e)+\\rho$, $W=e(|L|-q)-q(m-e)+\\rho$, and $|L|W_0-(|L|-q)(n|L|-c)=qW$; equivalently $m-e=|X\\setminus P|=d_q-n$.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/homology-resolutions/verify_core.py"
+  },
+  {
+   "id": "thm_hom_hilbert_identity",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Hilbert-series identity and Betti-moment genus formula",
+   "statement": "For the minimal graded free resolution of $k[S]$ over $k[x_p:p\\in P]$ ($\\deg x_p=p$), $\\sum_i(-1)^iB_i(t)=A(t)\\prod_{i=2}^e(1-t^{p_i})$ with $A(t)=\\sum_{w\\in Ap(S,m)}t^w$, and $g(S)=\\frac{(-1)^{e-1}}{\\prod p_i}\\sum_{i,d}(-1)^i\\beta_{i,d}\\binom d e-\\frac12\\sum_i(p_i-1)$. Verified exactly on 70 small semigroups and e<=7 near-misses.",
+   "depends_on": [
+    "def_apery",
+    "def_wilf"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/homology-resolutions/verify_core.py"
+  },
+  {
+   "id": "lem_hom_apery_type_bound",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Type dominates the top Apery level",
+   "statement": "For $q\\ge2$, $t(S)=|PF(S)|=|\\mathrm{Max}\\,Ap(S,m)|\\ge|X_q|=p_q+\\alpha_q=m-\\sum_{i<q}\\alpha_i$; equality iff every maximal Apery element lies in $I_q$. Equivalently $d_q\\ge m-t+\\alpha_q$ and $p_q\\le t-\\alpha_q$. Verified on 1926 small semigroups.",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "Marashdeh2026",
+    "Eliahou2018"
+   ],
+   "lean": "research/homology-resolutions/verify_core.py"
+  },
+  {
+   "id": "thm_hom_ef_compressed",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Extremal Eliahou-Fromentin family: type and compressed Apery quotients",
+   "statement": "Under Eliahou-Fromentin Prop. 3.3 hypotheses ($q=4,c=4m,A$ a $B_3$ set mod $m$ of size $n-1$): $t=m-\\binom{n+1}{2}$, $Q_1\\cong k[Y_1,\\dots,Y_{k-1}]/(Y)^2$ and $Q_w\\cong k[Y_1,\\dots,Y_{k-1}]/(Y)^4$ for $w\\ge2$; for $w\\ge2$ the graded Betti numbers are $\\beta_p=\\sum_{i=1}^{k-1}\\binom{i+2}{3}\\binom{i-1}{p-1}$. Consequently no universal syzygy/Betti strengthening of the condensed Macaulay inequality can improve the sharp depth-four constant $-\\binom n3$.",
+   "depends_on": [
+    "lem_hom_apery_type_bound",
+    "thm_general_q4"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/homology-resolutions/verify_core.py; research/homology-resolutions/qquot_sing.py"
+  },
+  {
+   "id": "prop_hom_cone_noncm_criterion_false",
+   "kind": "proposition",
+   "status": "refuted",
+   "name": "Nondecreasing tangent Hilbert function does not imply CM tangent cone",
+   "statement": "False: $S=\\langle14,22,23\\rangle\\cup[56,\\infty)$ has tangent-cone Hilbert function (1,7,10,11,14,14,...), nondecreasing and eventually $m=14$, but no linear form is a nonzerodivisor on $\\operatorname{gr}_m(k[S])$ (obstruction: $75,76,77$ have order 2 while $89=75+14$ has order 4). Exact rank test over $\\mathbb Q$.",
+   "depends_on": [
+    "ex_counter_A",
+    "def_apery"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/homology-resolutions/verify_core.py"
+  },
+  {
+   "id": "check_hom_nearmiss_tables",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact tables: Betti numbers, type, tangent cone, compressed quotients",
+   "statement": "verify_core.py checks 1926 small semigroups (t>=|X_q| all; Marashdeh identity all), 70 semigroups for the Hilbert-series and genus identities, Betti totals for e<=7 near-misses (e.g. <14,22,23>_56: (1,23,80,125,104,45,8), type 8; <19,26,27>_90: (1,24,85,135,114,50,9), type 9), non-CM tangent cones and t=|X_q| for the EF family n=3..6 and depth-five family; qquot_sing.py reproduces Singular graded Betti tables of Q_w (EF n=3,4 and overlap example <15,16,18,21>_57).",
+   "depends_on": [
+    "thm_hom_ef_compressed",
+    "prop_hom_cone_noncm_criterion_false"
+   ],
+   "refs": [],
+   "lean": "research/homology-resolutions/verify_core.py; research/homology-resolutions/make_tables.py; research/homology-resolutions/qquot_sing.py"
+  },
+  {
+   "id": "conj_hom_cm_tangent_wilf",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "CM tangent cone implies W0>=0 (checked, open)",
+   "statement": "If $\\operatorname{gr}_m(k[S])$ is Cohen-Macaulay then $W_0(S)\\ge0$ (equivalently $W(S)\\ge0$). Checked on all 1926 small semigroups ($m\\le7,q\\le5$), genus<=14 enumeration (3446 CM examples), and all known negative-$W_0$ families (all have non-CM tangent cones); no proof and no counterexample.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "prop_hom_cone_noncm_criterion_false"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "Marashdeh2026"
+   ],
+   "lean": "research/homology-resolutions/verify_core.py"
+  },
+  {
+   "id": "thm_hom_tangent_cm_criterion",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Tangent-cone Cohen-Macaulay criterion via Apéry orders",
+   "statement": "Let ord(s) be the maximal length of a factorization of s into primitive generators P. Then gr_m(k[S]) is Cohen-Macaulay iff ord(w+km)=ord(w)+k for all w in Ap(S,m) and all k>=0; it suffices to check 0<=k<=w. Proof: x_m (class of t^m) lies in no minimal prime of gr_m, and gr_m is a finite k[x_m]-module; CM iff x_m is a nonzerodivisor iff multiplication by x_m preserves order, i.e. ord(s+m)=ord(s)+1 for all s in S. Verified against exact rational linear algebra on 477 semigroups of genus <=10 (0 mismatches).",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": ".ultramath/smxww0911/m3/verify.py; research/homology-resolutions/audit_m3.py"
+  },
+  {
+   "id": "cor_hom_cm_hilbert_type",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Hilbert series and type of gr_m when it is Cohen-Macaulay",
+   "statement": "If gr_m(k[S]) is CM then H_{gr}(t)=(sum_{w in Ap(S,m)} t^{ord(w)})/(1-t); its h-vector increments are h_i=#{w in Ap: ord(w)=i} with h_0=1, h_1=e-1, sum_{i>=2} h_i=m-e, socle degree max_w ord(w), and type(gr)=#{w in Ap\\{0}: w+p notin Ap(S,m) for all p in P}.",
+   "depends_on": [
+    "thm_hom_tangent_cm_criterion"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": ".ultramath/smxww0911/m3/verify.py"
+  },
+  {
+   "id": "thm_hom_two_generator",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Two-generator semigroups have CM tangent cone and W0=W=0",
+   "statement": "For every S=<a,b> with gcd(a,b)=1: gr_m(k[S]) is Cohen-Macaulay and W0(S)=W(S)=0 (equality in Wilf and the completion inequality). Checked for 142 pairs 2<=a<=15, a<b<=3a.",
+   "depends_on": [
+    "thm_hom_tangent_cm_criterion",
+    "def_W0"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": ".ultramath/smxww0911/m3/verify.py"
+  },
+  {
+   "id": "check_hom_m3_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator audit of swarm member m3 tangent-cone report",
+   "statement": "Independent re-run of m3/verify.py: ALL CHECKS PASSED (55.6 s): q=4 m<=9 20065 semigroups (17119 CM, 0 with W0<0); genus<=14 4106 semigroups (3446 CM, 14 W0<0 all q=1); concentrated q=4 n=3 10<=m<=24: 10643 candidates, 20 W0<0, none CM; 477 semigroups genus<=10 CM criterion vs rational linear algebra, 0 mismatches; 142 two-generator pairs. audit_m3.py independently reproduces CM status, obstruction tuples and type_gr formula on 16 examples.",
+   "depends_on": [
+    "thm_hom_tangent_cm_criterion",
+    "cor_hom_cm_hilbert_type",
+    "thm_hom_two_generator"
+   ],
+   "refs": [],
+   "lean": "research/homology-resolutions/audit_m3.py; .ultramath/smxww0911/m3/verify.py"
+  },
+  {
+   "id": "ref_ChappelonRamirezAlfonsin2013",
+   "kind": "reference",
+   "key": "ChappelonRamirezAlfonsin2013",
+   "title": "Chappelon–Ramírez Alfonsín 2013, On the Möbius function of the locally finite poset associated with a numerical semigroup (Semigroup Forum 87, 313–330)",
+   "source": "https://arxiv.org/abs/1209.1880",
+   "status": "cited"
+  },
+  {
+   "id": "ref_BrunsGarciaSanchezONeillWilburne2020",
+   "kind": "reference",
+   "key": "BrunsGarciaSanchezONeillWilburne2020",
+   "title": "Bruns–García-Sánchez–O’Neill–Wilburne, Wilf’s conjecture in fixed multiplicity (arXiv:1903.04342)",
+   "source": "https://arxiv.org/abs/1903.04342",
+   "status": "cited"
+  },
+  {
+   "id": "ref_GomesONeillTorresDavila2023",
+   "kind": "reference",
+   "key": "GomesONeillTorresDavila2023",
+   "title": "Gomes–O’Neill–Torres Dávila, Numerical semigroups, polyhedra, and posets III: minimal presentations and face dimension (arXiv:2009.05921)",
+   "source": "https://arxiv.org/abs/2009.05921",
+   "status": "cited"
+  },
+  {
+   "id": "ref_GonzalezSanchezSrinivasan2026",
+   "kind": "reference",
+   "key": "GonzalezSanchezSrinivasan2026",
+   "title": "González-Sánchez–Srinivasan, KW Semigroups -- Their Betti Numbers, Apéry Posets and Tangent Cones (arXiv:2605.27035)",
+   "source": "https://arxiv.org/abs/2605.27035",
+   "status": "cited"
+  },
+  {
+   "id": "ref_ReinerStamate2010",
+   "kind": "reference",
+   "key": "ReinerStamate2010",
+   "title": "Reiner–Stamate, Koszul incidence algebras, affine semigroups, and Stanley–Reisner ideals (Adv. Math. 224 (2010) 2312–2345)",
+   "source": "https://arxiv.org/abs/0904.1683",
+   "status": "cited"
+  },
+  {
+   "id": "thm_inc_interval_isomorphism",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Convexity of the Apéry set and interval isomorphism for Q(S)",
+   "statement": "Let S be a numerical semigroup, m its multiplicity, Ap(S,m) its Apéry set, and Q(S)=(Ap(S,m)\\{0}, <=_S) with x<=_S y iff y-x in S. (1) Ap(S,m) is order-convex in (S,<=_S): if x,y in Ap(S,m) and x<=_S z<=_S y with z in S, then z in Ap(S,m). (2) For x in Ap(S,m) and d in S with x+d in Ap(S,m), translation s -> x+s is an isomorphism [0,d]_(S,<=_S) -> [x,x+d]_Ap. (3) For x,y in Q(S) with x<=_S y and d=y-x, translation s -> x+s is an isomorphism [0,d]_(S,<=_S) -> [x,y]_Q(S).",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "Marashdeh2026"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "thm_inc_mobius_difference",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Möbius function of Q(S) is translation invariant and equals mu_S(y-x)",
+   "statement": "For x,y in Q(S) with x<=_S y, mu_Q(x,y) = mu_S(y-x), where mu_S(d)=mu_{(S,<=_S)}(0,d) extended by 0 off S. Equivalently, the zeta matrix Z_Q is the principal submatrix of the Toeplitz zeta matrix Z_S=(1_{y-x in S}) indexed by Q(S), and (Z_Q^{-1})_{x,y}=mu_S(y-x). Moreover mu_Q(x,y)=sum_{l>=1} (-1)^l N_l(y-x), where N_l(d) counts ordered factorizations d=a_1+...+a_l with all a_i in S\\{0}; saturated chains in [x,y]_Q correspond to ordered factorizations of y-x into primitive elements. Verified on all 1,013,945 intervals for 83,135 semigroups with m<=10,q<=4.",
+   "depends_on": [
+    "thm_inc_interval_isomorphism",
+    "def_apery"
+   ],
+   "refs": [
+    "ChappelonRamirezAlfonsin2013"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "thm_inc_mobius_generating_function",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Möbius generating function equals 1/H_S(z) and the adjoined Euler characteristic",
+   "statement": "With A(z)=sum_{w in Ap(S,m)} z^w and H_S(z)=sum_{s in S} z^s=A(z)/(1-z^m), one has sum_{d in Z} mu_S(d) z^d = 1/H_S(z) = (1-z^m)/A(z). Consequently for Qhat=Q(S) union {0hat,1hat}, mu_Qhat(0hat,1hat) = -1 - sum_{x in Q(S)} mu_S(x), and mu_{Q union {0hat}}(0hat,x)=mu_S(x). (Equivalence to the recurrence of Chappelon–Ramírez Alfonsín Prop. 1.) Verified exactly on all 83,135 semigroups m<=10,q<=4.",
+   "depends_on": [
+    "def_apery",
+    "thm_inc_interval_isomorphism"
+   ],
+   "refs": [
+    "ChappelonRamirezAlfonsin2013"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "thm_inc_level_height",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Level map strictly order-preserving on Q(S); height <= q; |L| = qm - sum level",
+   "statement": "For Q(S), with nu(x)=floor((x+rho)/m) (so x in I_nu(x)), if x prec_Q y then nu(y) >= nu(x)+1. Hence nu: Q(S)->{1,...,q} is strictly order-preserving, height(Q(S))<=q, the order complex Delta(Q(S)) has dimension <= q-1 (reduced homology vanishes in degrees >= q), |L| = qm - sum_{x in Q(S)} nu(x), and tau(X)=sum(q-nu(x))=|L|-q. Verified on all 83,135 semigroups m<=10,q<=4.",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "Marashdeh2026"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "lem_inc_chain_antichain",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Q(S) is a chain iff e=2; Q(S) is an antichain iff e=m",
+   "statement": "For a numerical semigroup S with multiplicity m, embedding dimension e=|P| and Apéry poset Q(S)=(Ap(S,m)\\{0},<=_S): Q(S) is a chain iff e=2 (equivalently S is generated by two elements); Q(S) is an antichain iff e=m (maximal embedding dimension). For e=2, Q(S)={b<2b<...<(m-1)b} for S=<m,b> and mu_Q(ib,jb)=-1 if j=i+1, 0 if j>=i+2, 1 if i=j.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "thm_inc_mobius_sum_identity",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Interval sum of mu_Q equals 1 + mu_Qhat(0hat,1hat) = Z_Q(0) = -sum_{x in Q} mu_S(x)",
+   "statement": "For any finite nonempty poset Q, sum_{x<=y in Q} mu_Q(x,y) = 1 + mu_{Qhat}(0hat,1hat) = Z_Q(0), where Z_Q(k) is the zeta polynomial of multichains. For Q=Q(S), this equals -sum_{x in Q(S)} mu_S(x). Verified on all 83,135 semigroups m<=10,q<=4.",
+   "depends_on": [
+    "thm_inc_mobius_difference",
+    "thm_inc_mobius_generating_function",
+    "def_apery"
+   ],
+   "refs": [
+    "ChappelonRamirezAlfonsin2013"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "thm_inc_dq_mobius_bound",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "d_q <= number of intervals with nonzero Möbius value and equality cases",
+   "statement": "Let Q=Q(S), N_mu(Q)=#{(x,y) in Q^2: x<=_S y, mu_Q(x,y)!=0} and S_mu(Q)=sum_{x<=_S y} |mu_Q(x,y)|. Then d_q <= N_mu(Q) <= S_mu(Q). If p_q>=1 then N_mu(Q)>=m-1; if p_q=0 then N_mu(Q)>=m=d_q. N_mu(Q)=|Q| iff Q is an antichain iff e=m. Verified on all 83,135 semigroups m<=10,q<=4.",
+   "depends_on": [
+    "def_apery",
+    "def_W0",
+    "def_depth",
+    "thm_inc_mobius_difference"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "Marashdeh2026"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "thm_inc_graph_vertex_identity",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Vertices of Eliahou graph G(S) equal Q(S) minus its maximal elements; |V(G)|=m-1-t",
+   "statement": "For Eliahou’s loopy graph G(S) on vertex set V(G) subset Ap(S,m)\\{0} with edges {x,y} (loops allowed) iff x+y in Ap(S,m)\\{0}: V(G)=Q(S)\\Max Q(S), hence |V(G)|=m-1-t(S), and the isolated elements of Q(S) are exactly Max Q(S)=PF(S)+m (count t). Also |E(G)|=|E_true|+lambda(G) >= m-e (Eliahou Prop. 24 weight map onto X cap D), and if t=1 then Q has a maximum and mu_Qhat(0hat,1hat)=0. Verified on all 83,135 semigroups m<=10,q<=4.",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "Marashdeh2026"
+   ],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "prop_inc_two_generated_chain",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Two-generated semigroups: Q(S) chain and Deddens Möbius formula",
+   "statement": "For S=<a,b> with 2<=a<b and gcd(a,b)=1, Ap(S,a)={0,b,2b,...,(a-1)b}, Q(S) is a chain of a-1 elements, mu_Q(ib,jb) = 1 if i=j, -1 if j=i+1, 0 if j>=i+2, mu_Qhat=0, and mu_Q(ib,jb)=mu_S((j-i)b) matches Deddens’ formula (mu_S(d)=1 if d>=0 and d=0 or a+b mod ab; -1 if d=a or b mod ab; 0 otherwise). Checked on all 419 pairs 2<=a<=30, a<b<=40, gcd(a,b)=1.",
+   "depends_on": [
+    "lem_inc_chain_antichain",
+    "def_apery",
+    "thm_inc_mobius_difference"
+   ],
+   "refs": [
+    "ChappelonRamirezAlfonsin2013"
+   ],
+   "lean": "research/incidence-algebra/verify_families.py"
+  },
+  {
+   "id": "prop_inc_q2_family",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Exact formulas for the q=2 family S=<m,m+1,...,2m-1-b> U [2m,inf) and quadratic negative mu_Qhat",
+   "statement": "Let m>=4, 1<=b<=m-2, a=m-1-b, S_{m,b}=<m,m+1,...,m+a> U [2m,inf) (Kunz vector (1^a,2^b)). Then q=2, rho=0, c=2m, |L|=a+2=m+1-b, n=a+1=m-b, p_q=max(0,b-a), e=a+1+p_q, d_q=m-p_q, W0=(m-b)(m+1-b)-2m=a^2+a-2b if b<=a and W0=a(a-1) if b>a, mu_Qhat=m-2-E with E=b(2a-b+1)/2 if b<=a and E=a(a+1)/2 if b>a, and all interval Möbius values are in {0,+-1}. Hence mu_Qhat is unbounded below quadratically: mu_Qhat=-m^2/8+O(m) for b~a~m/2. Verified for all 740 pairs m<=40.",
+   "depends_on": [
+    "def_apery",
+    "def_W0",
+    "def_depth",
+    "thm_inc_mobius_generating_function"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/incidence-algebra/verify_families.py"
+  },
+  {
+   "id": "check_inc_exhaustive",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exhaustive exact verification of the incidence-algebra theorems (83,135 semigroups, m<=10, q<=4)",
+   "statement": "verify_theorems.py checks T1 convexity (1,808,793 checks), T1 interval isomorphism (1,013,945 intervals), T2 mu_Q(x,y)=mu_S(y-x) (1,013,945), T3 height<=q and |L|=qm-sum level (83,135 each), T4 d_q identities and d_q<=N_mu (83,135), T5 sum identity (83,135), T6 Z_Q(0) and Hall formula (83,135), T7 chain/antichain and t=1 (83,135; 9 chains, 16,321 antichains, 368 type-1), T8 Deddens for e=2 (29 checks). All pass; SHA-256 fb87c220eae4152a0e2035e3c900e16baa753db0ef4f620848369d53c05f77fb in research/incidence-algebra/certificate.json.",
+   "depends_on": [
+    "thm_inc_interval_isomorphism",
+    "thm_inc_mobius_difference",
+    "thm_inc_mobius_generating_function",
+    "thm_inc_level_height",
+    "lem_inc_chain_antichain",
+    "thm_inc_mobius_sum_identity",
+    "thm_inc_dq_mobius_bound",
+    "thm_inc_graph_vertex_identity"
+   ],
+   "refs": [],
+   "lean": "research/incidence-algebra/verify_theorems.py"
+  },
+  {
+   "id": "check_inc_families_extremals",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact family and extremal-example certificates (two-generated, q=2 family, 10 extremals)",
+   "statement": "verify_families.py verifies 419 two-generated pairs, 740 q=2 family members, and 10 extremal examples (including <14,22,23>_56, <16,25,26>_64, <17,26,28>_68, <17,27,28>_68, <19,26,27>_90, <5,7>_24, <60,91,94,98>_240, <40,45,48,53,62,65,81>_158, Eliahou’s <12,13,14,15,17,19,20,21>_24 and the KW example <8,17,60,69,78>_88), all identities including d_q<=N_mu, mu_hat and the q=2 formulas; zero failures (research/incidence-algebra/families_certificate.json).",
+   "depends_on": [
+    "prop_inc_two_generated_chain",
+    "prop_inc_q2_family",
+    "thm_inc_dq_mobius_bound"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "GonzalezSanchezSrinivasan2026"
+   ],
+   "lean": "research/incidence-algebra/verify_families.py"
+  },
+  {
+   "id": "check_inc_spectra",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact spectra and order polynomials of Q(S) and G(S) for 2,344 semigroups (m<=7, q<=4)",
+   "statement": "spectra_mine.py computes exact integer characteristic polynomials of zeta, Möbius, Hasse adjacency, comparability adjacency and graph G(S) adjacency matrices, plus order-polynomial values Omega_Q(1..4), number of order ideals and linear extensions, for all 2,344 semigroups with m<=7,q<=4. Zeta and Möbius characteristic polynomials are (x-1)^k in every case; Hasse/comparability/graph adjacency charpolys have 49/78/61 distinct values; for |Q|=6 the most frequent graph charpolys are x^6 (507), x^5(x-1) (292), x^4(x^2-x-1) (241); Omega_Q(2) in [3,64], linear extensions in [1,720]; saved in research/incidence-algebra/spectra_m7_q4.jsonl.",
+   "depends_on": [
+    "def_apery",
+    "thm_inc_level_height",
+    "thm_inc_graph_vertex_identity"
+   ],
+   "refs": [],
+   "lean": "research/incidence-algebra/spectra_mine.py"
+  },
+  {
+   "id": "conj_inc_mobius_defect_W0",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "Möbius-defect inequality W0 + mu_Qhat(0hat,1hat) >= 0 (checked, open)",
+   "statement": "For every numerical semigroup S, W0(S) + mu_{Q(S)^}(0hat,1hat) >= 0, equivalently W0(S) >= 1 + sum_{x in Q(S)} mu_S(x). Checked on all 83,135 semigroups with m<=10,q<=4 (minimum 0, attained only at nine type-1 rows with W0=muhat=0), 4,000 deterministic random semigroups with m<=14,q<=6, all known negative-W0 examples (margins 3,5,6,6,3,36), and all 740 q=2 family members. No proof and no counterexample.",
+   "depends_on": [
+    "def_W0",
+    "thm_inc_mobius_generating_function",
+    "thm_inc_mobius_sum_identity"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "ChappelonRamirezAlfonsin2013"
+   ],
+   "lean": "research/incidence-algebra/verify_conjectures.py"
+  },
+  {
+   "id": "conj_inc_nearmiss_sign",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "Near-misses have nonnegative mu_Qhat: W0<=0 implies mu_Qhat(0hat,1hat)>=0 (checked, open)",
+   "statement": "If W_0(S)<=0 then mu_{Q(S)^}(0hat,1hat)>=0; all six known negative-W_0 examples (<14,22,23>_56, <16,25,26>_64, <17,26,28>_68, <17,27,28>_68, <19,26,27>_90, genus-221 <60,91,94,98>_240) have mu_Qhat>0 (values 4,6,7,7,4,40), and no row with W0<=0 and mu_Qhat<0 occurs among 83,135 semigroups with m<=10,q<=4 or 4,000 random samples with m<=14,q<=6.",
+   "depends_on": [
+    "def_W0",
+    "thm_inc_mobius_generating_function",
+    "conj_inc_mobius_defect_W0"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/incidence-algebra/verify_conjectures.py"
+  },
+  {
+   "id": "claim_inc_cycle_rank_bound",
+   "kind": "proposition",
+   "status": "refuted",
+   "name": "Cycle rank of Eliahou graph <= m-e is false (m=11 counterexample)",
+   "statement": "The bound beta_1(G(S))=|E(G)|-|V(G)|+components(G) <= m-e is false. Counterexample: S=<11,12,13,14,15,16,17,18> U [22,inf) has m=11, e=8, |V(G)|=7, |E(G)|=10 (2 loops, 8 true edges), one component, hence beta_1=4 > 3=m-e, while W0=W=50. The bound holds for all m<=8,q<=4 (8,022 semigroups); 16 failures occur among 4,000 random samples with m<=14,q<=6, all with q=2 and m>=11.",
+   "depends_on": [
+    "def_apery",
+    "thm_inc_graph_vertex_identity"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/incidence-algebra/verify_conjectures.py"
+  },
+  {
+   "id": "conj_inc_negative_mu_W0",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "Negative mu_Qhat forces W0 >= 4 in the exhaustive range (checked, open)",
+   "statement": "For all 83,135 semigroups with m<=10,q<=4 one has mu_Qhat(0hat,1hat)<0 => W0>=4 (minimum W0=4 among rows with mu_Qhat<0, at m=8,q=2,3,4), and mu_Qhat >= -7. Question: what is the sharp asymptotic relation between W0 and -mu_Qhat (the q=2 family has mu_Qhat ~ -m^2/8 and W0 ~ m^2/4)?",
+   "depends_on": [
+    "def_W0",
+    "thm_inc_mobius_generating_function",
+    "prop_inc_q2_family"
+   ],
+   "refs": [],
+   "lean": "research/incidence-algebra/verify_conjectures.py"
+  },
+  {
+   "id": "lem_deficit_identity",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Deficit identities W=e*Delta-s*q+rho=e*D_q-s*q-(e-1)*rho",
+   "statement": "Let S be a numerical semigroup, k_i=(w_i-i)/m the Apéry coordinates, q=max k_i, rho=qm-c, r*=m-1-rho, b_i=q (i<=r*) or q-1 (i>r*), d_i=b_i-k_i>=0, Delta=sum d_i=|L|-q, D_q=sum(q-k_i)=Delta+rho, s=#{decomposable nonzero Apéry elements}, e=m-s. Then W=e*Delta-s*q+rho=e*D_q-s*q-(e-1)*rho. Checked on all 6,163 valid Kunz vectors m<=7, max k_i<=5 by research/counterexample-construction/verify_identities.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/counterexample-construction/verify_identities.py"
+  },
+  {
+   "id": "thm_primitive_sumset_obstruction",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Primitive-generator multiset bound s <= M(B_<,c+m-1)",
+   "statement": "Let B_< be the n-1 nonzero primitive Apéry elements below c and M(B_<,c+m-1) the number of multisets of size >=2 from B_< with total <=c+m-1. Every decomposable nonzero Apéry element has a representation as such a multiset, so m-e=s<=M(B_<,c+m-1). Consequently, replacing each level-j primitive by the p_j smallest admissible distinct values in I_j gives an exact necessary condition (the primitive-sumset cap) for a top-heavy signature; verified on all 6,163 small Kunz vectors by verify_identities.py and used in sumcap.py.",
+   "depends_on": [
+    "lem_deficit_identity",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction/sumcap.py"
+  },
+  {
+   "id": "thm_q5_min_depth_L_ge_23",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Minimal-depth depth-5 counterexample has |L|>=23",
+   "statement": "Assume the accepted N1-N5 signature reduction for a minimal-depth counterexample (topheavy-exclusion.md; m6). For q=5 there is no realizable signature with |L|=21 or |L|=22: enum_signatures.py gives 12,906 rows (L=21) and 23,008 rows (L=22); sumcap.py kills 8,624 and 14,945 respectively; the cap-pruned exact search on the 4,282 and 8,063 surviving rows reports valid=0 found=0. Hence every minimal-depth counterexample of depth 5 has |L|>=23 (boundary improved from 21 to 23).",
+   "depends_on": [
+    "thm_m6_q5_q6_topheavy_boundary",
+    "thm_primitive_sumset_obstruction",
+    "check_boundary_q5_q6_certificates"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction/run_boundaries.sh"
+  },
+  {
+   "id": "thm_q6_min_depth_L_ge_28",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Minimal-depth depth-6 counterexample has |L|>=28",
+   "statement": "Assume the accepted N1-N5 signature reduction. For q=6, L=27, enum_signatures.py gives 35,205 rows; sumcap.py kills 24,078 and leaves 11,127; the cap-pruned exact search reports valid=0 found=0. Hence every minimal-depth counterexample of depth 6 has |L|>=28 (boundary improved from 27 to 28).",
+   "depends_on": [
+    "thm_m6_q5_q6_topheavy_boundary",
+    "thm_primitive_sumset_obstruction",
+    "check_boundary_q5_q6_certificates"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction/run_boundaries.sh"
+  },
+  {
+   "id": "check_boundary_q5_q6_certificates",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact q=5 (L=21,22) and q=6 (L=27) boundary certificates",
+   "statement": "enum_signatures.py reproduces the m6 counts 12,906 / 23,008 / 35,205 with SHA-256 hashes 587b3683... / a3b18e7c... / 35052270...; sumcap.py outputs kill/survivor counts 8624/4282, 14945/8063, 24078/11127; search_prim_cap.cpp reports valid=0 found=0 on all survivors (4,282, 8,063 and 11,127 rows; 8,841,187 / 27,996,434 / 15,794,578 nodes).",
+   "depends_on": [
+    "thm_primitive_sumset_obstruction"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction/run_boundaries.sh"
+  },
+  {
+   "id": "thm_m1_carry_charging_criterion",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Carry-charging criterion: p_q >= M(n-1) implies Wilf",
+   "statement": "Using Svoray 2026 eq. (4.8), let s=n-1 and M(s)=max_{1<=r<=s-1} r(s-r)/(r+1). If n>=5 and p_q>=M(n-1), then W(S)>=0. Proof: zeroing a coordinate distributes kappa(x) equally among support coordinates; each receiver y with support r receives at most r(s-r)/(r+1) D_y; each large direction contributes D_y, so p_q D_y dominates when p_q>=M(n-1). Verified by m1/verify_theorem.py (10,907 semigroups plus exact sharpness witnesses).",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "Svoray2026"
+   ],
+   "lean": ".ultramath/smxww013i/m1/verify_theorem.py"
+  },
+  {
+   "id": "cor_m1_new_cases_n5_n6",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Wilf holds for n=5,p_q>=2 and n=6,p_q>=2; counterexample restrictions",
+   "statement": "If W(S)<0 then 5<=n, p_q<M(n-1)<n-1, e=n+p_q<=2n-2 and e<m/3. In particular W>=0 for n=5,p_q>=2 (e>=7) and for n=6,p_q>=2 (e>=8); the pointwise charging method has exact threshold 2 at n=5 and n=6. Sharpness of the pointwise capacity at n=5,p_q=1 is exhibited by m=10, Kunz vector (3,3,3,1,1,3,3,1,1), W=26, and at n=5,p_q=0 by m=9, vector (3,4,3,3,1,2,1,1), W=30.",
+   "depends_on": [
+    "thm_m1_carry_charging_criterion",
+    "def_W0"
+   ],
+   "refs": [
+    "Svoray2026",
+    "Eliahou2020"
+   ],
+   "lean": ".ultramath/smxww013i/m1/verify_theorem.py"
+  },
+  {
+   "id": "ex_m1_carry_pointwise_sharpness",
+   "kind": "example",
+   "status": "checked",
+   "name": "Pointwise carry capacity sharp at n=5,p_q=1 and p_q=0",
+   "statement": "At m=10, w=(3,3,3,1,1,3,3,1,1): c=28,e=6,n=5,p_q=1,|L|=9,W=26, and at y=18, sigma=3/2 > sum_j C_j=1. At m=9, w=(3,4,3,3,1,2,1,1): c=30,e=5,n=5,p_q=0,|L|=12,W=30, and at y=14, sigma=3/2 > sum_j C_j=1. Both checked by m1/verify_theorem.py.",
+   "depends_on": [
+    "cor_m1_new_cases_n5_n6"
+   ],
+   "refs": [
+    "Svoray2026"
+   ],
+   "lean": ".ultramath/smxww013i/m1/verify_theorem.py"
+  },
+  {
+   "id": "refute_global_kappa_le_L",
+   "kind": "proposition",
+   "status": "refuted",
+   "name": "Global carry bound Kappa<=|L| is false (Region-B n=8 witness)",
+   "statement": "The assertion sum_x kappa(x)<=|L| is false: the compact Region-B witness S=<572,858,859,862,871,890,929,1001> U [2288,inf) has m=572,c=2288,e=477,n=8,p_q=469,|L|=51,W=22039, and Kappa=sum_x kappa(x)=56>51. Thus the large-direction factor p_q in W>=p_q|L|-Kappa is essential.",
+   "depends_on": [
+    "thm_m1_carry_charging_criterion"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxww013i/m1/verify_theorem.py"
+  },
+  {
+   "id": "thm_m8_concentrated_n3_sparse_boundary",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Concentrated n=3 sparse boundary: |L|>=3q-2; |L|=3q-1 impossible",
+   "statement": "Let S be concentrated with n=3 and q>=5. Then |L|>=3q-2; |L|=3q-1 is impossible; and |L|=3q-2 forces m=3k, X_1={4k,5k}, 0<=rho<=k-2, S={0} U {jk:j>=3} U [3kq-rho,inf), with p_q=m-3, alpha_q=0, e=m and W=6k(q-1)+rho>0. Proof: weight identity forces only X_1 and possibly X_{q-1}; sums of two X_1 elements stay below c and force the residues {0,k,2k} to be a subgroup, so m=3k; the level-(q-1) element in the |L|=3q-1 case would be primitive below c, contradicting n=3. Verified by m8/verify_concentrated_n3.py and certificate concentrated_n3_certificate.json.",
+   "depends_on": [
+    "def_W0",
+    "def_depth",
+    "thm_wilf_sparse_q_le_40_L_le_3q_minus_1"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxww013i/m8/verify_concentrated_n3.py"
+  },
+  {
+   "id": "thm_m8_finite_reduction_a1_qge41",
+   "kind": "theorem",
+   "name": "Finite reduction m<=32 for the q>=41 a_1=q-1 dominance-failing sparse case",
+   "statement": "In sparse deficit coordinates d_r=b_r-k_r with h=#{d_r>0}, D=m-e, every decomposable Apéry element has positive-deficit summands, so D<=C(h+1,2). If q>=41, Delta<=2q-1, a_1=q-1 and the dominance-failing Case II a_2>=q-4 holds, then any counterexample W<0 satisfies h<=6, Delta>=2q-5, D<=21 and m<=32 (m<=31 for q>=56). Verified by m8/verify_sparse_bounds.py.",
+   "depends_on": [
+    "def_W0",
+    "def_depth",
+    "lem_sparse_deficit_pair_bound"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxww013i/m8/verify_sparse_bounds.py",
+   "status": "proved"
+  },
+  {
+   "id": "check_family_obstructions",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact obstruction checks for Region-B, mixed-B3, shifted, saturated and Bacher families",
+   "statement": "verify_families.py and .ultramath/smxww013i/m8/verify_families.py verify: Region-B K=7 witness m=856, W0=-8, |L|=51, d4=104, W=35336 (and closed forms W>0 for K=7..200); mixed-B3 witness m=480, W0=-8, W=15900; strong-failure witnesses at (12,5),(14,4),(20,3) all have W>0; shifted q=5,n=3 example; Bacher E0/W0 values and W positivity; saturated base/scaled laws k=3..6; clean allocation box min W=4, min p_q=1. All arithmetic exact.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_m8_concentrated_n3_sparse_boundary"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/counterexample-construction/verify_families.py"
+  },
+  {
+   "id": "check_transform_laws",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact Cisto, conductor-truncation and ordinarization transform checks",
+   "statement": "verify_transforms.py checks: (i) truncation T=(S cap [0,c-m)) U [c-m,inf) has q(T)=q-1, same m,rho, |L(T)|=|L|-H (H=sum_{i=0}^{q-1}alpha_i), e(T)=e+alpha_q and W(S)-W(T)=eH-m-alpha_q|L(T)| on <4,7,10>, <5,7>_24, <14,22,23>_56 and <19,26,27>_90; (ii) Cisto A(S)=(S U {h})\\{m} preserves F,g,|L| and satisfies W(A)-W(S)=(e(A)-e(S))|L| on S={0,5,7,10,12,->}, where e rises 4->6->7 and W rises 4->12->16; (iii) ordinarization S->(S U {F})\\{m} preserves genus on <4,7,10> with W 7->8->0 and conductor 14->10->8.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction/verify_transforms.py"
+  },
+  {
+   "id": "conj_m1_kappa_le_L_n5",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "Kappa<=|L| at n=5 (checked, open)",
+   "statement": "For every numerical semigroup with n=|P cap L|=5, the total carry Kappa=sum_x kappa(x) satisfies Kappa<=|L|. Checked by m1/verify_theorem.py on 10,907 small semigroups (max ratio 4/7 at m=12, w=(3,3,3,3,3,1,1,2,1,1,2)); it fails at n=8 by the Region-B witness (Kappa=56>|L|=51). Open.",
+   "depends_on": [
+    "thm_m1_carry_charging_criterion",
+    "refute_global_kappa_le_L"
+   ],
+   "refs": [
+    "Svoray2026"
+   ],
+   "lean": ".ultramath/smxww013i/m1/verify_theorem.py"
+  },
+  {
+   "id": "conj_deficit_rho_free_inequality",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "rho-free deficit inequality e*D_q >= s*q (checked, open)",
+   "statement": "For every numerical semigroup, e*D_q >= s*q with D_q=sum(q-k_i), s=#{decomposable nonzero Apéry elements}, e=m-s. It would imply W>=0 whenever rho=0 (since W=eD_q-sq-(e-1)rho). Checked with equality only at e=2 or s=0 on all 6,163 valid Kunz vectors with m<=7, max k_i<=5 (verify_identities.py); open in general.",
+   "depends_on": [
+    "lem_deficit_identity"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction/verify_identities.py"
+  },
+  {
+   "id": "thm_gt_type_form_matching_bound",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Type form of Eliahou's matching bound",
+   "statement": "For every numerical semigroup S with S != N, k=vm(G(S)) and nu=nu(G(S)): 2(t(S)+|L(S)|-m-q+1) >= k(q-3)+nu, obtained from Eliahou 2020 Theorem 37 and |V(G)|=m-1-t. Equality at <14,22,23>_56, <60,91,94,98>_240 and the other genus<=60 near-misses. Proof in results/graph-type.md Theorem 2; exact checks in research/graph-type/members/m1/verify.py.",
+   "depends_on": [
+    "def_apery",
+    "def_depth",
+    "thm_inc_graph_vertex_identity"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type/members/m1/verify.py"
+  },
+  {
+   "id": "thm_gt_high_type_wilf_case",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "High-type / small Eliahou vertex set Wilf criterion",
+   "statement": "Let K=|V(G(S))|=m-1-t(S). If m >= ceil(3K(K+1)/4), then W(S)>=0 (since d=m-e<=|E(G)|<=K(K+1)/2 and Eliahou 2020 Theorem 1 gives W>=0 when e>=m/3). With the published m<=19 bound, every semigroup with K<=4 (equivalently t>=m-5) satisfies W>=0. Qualification: the K<=4 class lies in the union of the known ranges m<=19 and e>=m/3; it is a new type criterion, not a new set of semigroups beyond those ranges. Proof in results/graph-type.md Theorem 3; checks in m1/verify.py.",
+   "depends_on": [
+    "def_apery",
+    "def_wilf",
+    "thm_inc_graph_vertex_identity"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "KliemStump2022",
+    "DELF2025",
+    "DelgadoKumar2025"
+   ],
+   "lean": "research/graph-type/members/m1/verify.py"
+  },
+  {
+   "id": "thm_gt_tree_pf_dynamics",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Pseudo-Frobenius and type dynamics on every semigroup-tree edge",
+   "statement": "For a tree edge P -> S=P\\{x} with x in P_q(P): PF(S)={x} U {f in PF(P): x-f notin S}. If x=m then PF(S)={x} U PF(P), t(S)=t(P)+1; if x!=m then x-m in PF(P) and t(S)=1+#{f in PF(P): x-f notin S} <= t(P). Proof in results/graph-type.md Theorem 4; checks on all 476 edges with parent genus<=10 in m1/verify.py.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "Marashdeh2026",
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type/members/m1/verify.py"
+  },
+  {
+   "id": "thm_gt_tree_graph_dynamics",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Eliahou graph dynamics on semigroup-tree edges",
+   "statement": "For a tree edge P -> S=P\\{x}, x in P_q(P), x!=m, with y=x+m: E(G(S))=E(G(P)) disjoint-union N, N={{u,v}: u,v in X(P)\\{x}, u+v=x+m}; V(G(S))\\V(G(P))={f+m: f in PF(P)\\{x-m}, x-f in S}; t(P)-t(S)=|V(G(S))|-|V(G(P))|; |E|,|V|,lambda,|X cap D| are nondecreasing. Proof in results/graph-type.md Theorem 5; checks in m1/verify.py.",
+   "depends_on": [
+    "thm_gt_tree_pf_dynamics",
+    "thm_inc_graph_vertex_identity"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type/members/m1/verify.py"
+  },
+  {
+   "id": "thm_gt_tree_W0_transfer",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sharp clean W0 transfer on semigroup-tree edges",
+   "statement": "For q(P)>=2, S=P\\{x} with x in P_q(P), x!=m, put delta=x-c(P), kappa=#{p in P_q(P): p<x}, eps=q(S)-q(P) in {0,1}, r=e(S)-e(P)+1 in {0,1} (r=1 iff x+m primitive, r=0 iff decomposable). Then W0(S)-W0(P)=delta(n-1)+kappa(ell+delta-q)+q(r-1)-1+eps*p_q(S); hence W0(S)>=W0(P)-1 if x+m primitive and >=W0(P)-q-1 if decomposable, both sharp (first all q>=2, second q=2,3). Proof in results/graph-type.md Theorem 6; checks in m1/verify.py.",
+   "depends_on": [
+    "def_W0",
+    "thm_gt_tree_graph_dynamics"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/members/m1/verify.py"
+  },
+  {
+   "id": "thm_gt_sharpened_DAnna_Moscariello_type_bound",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sharpened D'Anna-Moscariello type bound t <= (e-2)(|L|-q+1)+1",
+   "statement": "For every numerical semigroup S != N: t(S) <= (e(S)-2)(|L(S)|-q(S)+1)+1, improving D'Anna-Moscariello 2023 Theorem 3 (+2 to +1). If no pseudo-Frobenius number equals lambda*g2-g1 then t <= (e-2)(|L|-q+1). Equality holds for every T_{m,k}, 2<=m, k>=1. Proof in results/graph-type.md Theorem 7; exact checks on 50,160 Kunz-box semigroups and 66 T_{m,k} in research/graph-type/members/m5/verify.py.",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "DAnnaMoscariello2023",
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type/members/m5/verify.py"
+  },
+  {
+   "id": "lem_gt_level_type_decomposition",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Apery-poset level decomposition of the type",
+   "statement": "For q>=2, with mu_j=|(PF(S)+m) cap I_j|: Min Q(S)=P\\{m}, Max Q(S)=PF(S)+m, X_q=Max Q(S) cap I_q, mu_q=p_q+alpha_q, mu_j<=alpha_j (j<q), t=p_q+alpha_q+sum_{j<q}mu_j <= m-1 with equality iff e=m iff Q(S) antichain iff |V(G(S))|=0. Proof in results/graph-type.md Proposition 8; exact checks in m5/verify.py. (Independently t>=p_q+alpha_q is lem_hom_apery_type_bound.)",
+   "depends_on": [
+    "def_apery",
+    "def_depth",
+    "lem_hom_apery_type_bound",
+    "thm_inc_graph_vertex_identity"
+   ],
+   "refs": [
+    "Marashdeh2026",
+    "Sammartano2012"
+   ],
+   "lean": "research/graph-type/members/m5/verify.py"
+  },
+  {
+   "id": "prop_gt_top_run_defect_decomposition",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Top-run pseudo-Frobenius decomposition and defect formulas",
+   "statement": "Let ell=max L(S), K=F-ell, s=t-K. Then [ell+1,F] subset PF(S), |[ell+1,F]|=K, PF(S)={f_1<...<f_s} U [ell+1,F] with f_i<ell, sigma(S)=sum_{i=1}^s (|L|-lambda_S(f_i)) >= s, and Theta(S)=K|L|+sum_{i=1}^s lambda_S(f_i)-g(S). Proof in results/graph-type.md Proposition 9; exact checks in research/graph-type/members/m7/verify.py.",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type/members/m7/verify.py"
+  },
+  {
+   "id": "thm_gt_refined_Marashdeh_Prop51",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact refinement of Marashdeh Proposition 5.1",
+   "statement": "With ell=max L(S), K=F-ell, s=t-K, assume t>=e and put d=t+1-e>=1. Then W(S)=Theta(S)-sum_{i=1}^d lambda_S(f_i)+sum_{i=d+1}^s (|L|-lambda_S(f_i)) >= Theta(S)-sum_{i=1}^d lambda_S(f_i)+max(0,e-1-K). If K>=e-1 then W=Theta-sum_{i=1}^d lambda_S(f_i), so Conjecture 5.2 is equivalent to Wilf on K>=e-1; if K<=e-2 the gain >=e-1-K is sharp at <7,9,10,22>. Proof in results/graph-type.md Theorem 10; checks in m7/verify.py.",
+   "depends_on": [
+    "prop_gt_top_run_defect_decomposition",
+    "def_W0"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type/members/m7/verify.py"
+  },
+  {
+   "id": "cor_gt_Conj49_K_le_e_minus_1",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Marashdeh Conjecture 4.9 holds for K<=e-1",
+   "statement": "For every numerical semigroup S != N, e-1+sigma(S)-t(S)=(e-1-K)+sum_{i=1}^s (|L|-1-lambda_S(f_i)) with K=F-max L. Hence Conjecture 4.9 (t<=e-1+sigma) holds whenever K<=e-1 (in particular whenever t<e); on K>=e it is equivalent to sum_{i=1}^s (|L|-1-lambda_S(f_i)) >= K+1-e. Proof in results/graph-type.md Corollary 11; checks in m7/verify.py.",
+   "depends_on": [
+    "thm_gt_refined_Marashdeh_Prop51",
+    "prop_gt_top_run_defect_decomposition"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type/members/m7/verify.py"
+  },
+  {
+   "id": "thm_gt_offset_inequality",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sharp offset inequality F <= max L + p_q + alpha_q",
+   "statement": "For q>=2, K=F-max L <= p_q+alpha_q, equivalently F <= max L+p_q+alpha_q, with equality iff Ap(S,m) cap I_q={f+m: f in [max L+1,F]} (top offsets exactly {m-K,...,m-1}). For q=1, K=m-1<p_1+alpha_1=m. Proof in results/graph-type.md Theorem 12; equality examples T_{m,k} (k>=2), <5,6,7>, <26,56,57,79>_260; checks in m7/verify.py.",
+   "depends_on": [
+    "def_apery",
+    "def_depth",
+    "prop_gt_top_run_defect_decomposition"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/members/m7/verify.py"
+  },
+  {
+   "id": "cor_gt_offset_W_bounds",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Explicit sharp W and W0 bounds from the offset inequality",
+   "statement": "For q>=2: c<=max L+1+p_q+alpha_q, W>=e|L|-max L-1-p_q-alpha_q, and W0>=n|L|-max L-1-alpha_q+(q-1)p_q, with equality iff K=p_q+alpha_q. Proof in results/graph-type.md Corollary 13; checks in m7/verify.py.",
+   "depends_on": [
+    "thm_gt_offset_inequality",
+    "def_W0"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/members/m7/verify.py"
+  },
+  {
+   "id": "prop_gt_EF2019_Prop33_refuted",
+   "kind": "proposition",
+   "status": "refuted",
+   "name": "Eliahou-Fromentin 2019 Proposition 3.3 is false as stated",
+   "statement": "EF 2019 Proposition 3.3 asserts that a B_3 set A in Z/mZ with interval hypothesis gives W0(<{m} U A>_{4m})=-C(n,3). Counterexample: m=11, A={17,18}, S=<11,17,18> U [44,inf); A is B_3 mod 11 (3A residues 7,8,9,10) but 3*17=51=3*11+18, W0=3 != -1=-C(3,3), W=21, alpha=(1,2,0,3,3), P={11,17,18,48,49}, PF={37,38,41,42,43}. smallest m=11; 17 n=3 counterexamples for m<=30; n=4 smallest m=29 A={44,45,48}. Failure mechanism 3a=3m+b, 3a notin Ap. Proof in results/graph-type.md Proposition 14; checks in research/graph-type/members/m4/verify_family.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/members/m4/verify_family.py"
+  },
+  {
+   "id": "thm_gt_corrected_EF_q4_family",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Corrected Eliahou-Fromentin q=4 family under (H1)-(H2)",
+   "statement": "Let m>=2, n>=2, A finite with |A|=n-1, a=min A, b=max A, 2a>=3m+1, 3b<=5m-1, and the residues mod m of A,2A,3A pairwise distinct and nonzero. For S=<{m} U A> U [4m,inf): c=4m, q=4, rho=0, |L|=C(n,2)+3n+1, Ap={0} U A U 2A U 3A U P_4 with p_4=m-C(n+2,3), P={m} U A U P_4, PF=(3A-m) U (P_4-m)={x in [3m,4m): x notin S}, t=m-C(n+1,2), W0=-C(n,3), W=(n+m-C(n+2,3))|L|-4m, sigma,Theta,Xi closed forms, graph V=A U 2A, |V|=C(n,2)+n-1, E=n C(n,2), lambda=n-1, vm=nu=2(n-1), equality in Eliahou 2020 Theorem 37. Also B2-level Theorem A0 holds: |L|=C(n,2)+3n+1 and t=m-C(n+1,2). Proof in results/graph-type.md section 6.2 and research/graph-type/members/m4/REPORT.md; checks in m4/verify_family.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "prop_gt_EF2019_Prop33_refuted"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type/members/m4/verify_family.py"
+  },
+  {
+   "id": "thm_gt_q5_shifted_family_invariants",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact type/defect/graph invariants of the q=5 shifted family S(B)",
+   "statement": "For finite B containing 0, D=max B, K=|B|, n=K+1, m=14D+5, rho=4D+1, a=19D+7, c=66D+24, A=a+B, S(B)=<{m} U A> U [c,inf): q=5, rho=4D+1, Ap={0} U A U 2A U 3A U X_5 with X_5=4A U P_5, p_5=m-(1+b1+b2+b3)-b4, d_5=c0+b4, alpha=(1,b1,0,b2,b3,b4), |L|=5+4b1+2b2+b3, PF=X_5-m={x in [c-m,c): x notin S}, t=m-1-b1-b2-b3, W0-rho=4n(n-1)+(2n-5)b2+(n-5)b3-5b4, closed forms for sigma,Theta,Xi and graph G(S(B)) with V=A U 2A U 3A, |E|=C(b1+1,2)+b1b2+b1b3+C(b2+1,2), lambda=b1+b2, E0=C(b2+1,2), vm=2b1+b2, nu=2b1, and equality in Eliahou 2020 Theorem 37. Proof in research/graph-type/members/m4/REPORT.md section 4 and results/graph-type.md section 6.2; checked on 41 instances in m4/verify_family.py.",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2020",
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type/members/m4/verify_family.py"
+  },
+  {
+   "id": "thm_gt_m3_genus_bound_G_m_e",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Genus bound g >= G(m,e) from the Hilbert function of R/(t^m)",
+   "statement": "Let H_k=dim(n^k/n^{k+1})=#{x in Ap(S,m): ord(x)=k} for A=R/(t^m), e=embedding dimension, m=multiplicity. Then g(S)=sum_x floor(x/m) >= sum_k k H_k >= G(m,e):=s0*m-C(e-1+s0,s0-1), where s0 is minimal with C(e-1+s0,s0)>=m. In particular g>=2m-e-1. Equality attained by <m,m+1>. Proof in results/graph-type.md Theorem 15 (and research/graph-type/members/m3/REPORT.md Theorem 1); checks on 33,281 semigroups genus<=18 in m3/verify.py.",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": "research/graph-type/members/m3/verify.py"
+  },
+  {
+   "id": "thm_gt_m3_socle_type_bounds",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Socle-degree and type bounds for the order filtration",
+   "statement": "With H_k as above, s=max{k:H_k>0}, s0 minimal with C(e-1+s0,s0)>=m, and t_k=#{x in Max Q(S): ord(x)=k}: H_k>=1 for 1<=k<=s; s<=m-e+1 and H_s<=m-s; t_k<=H_k, t_s=H_s; t_k<=H_k-1 for 1<=k<s; hence t(S)<=m-s<=m-s0. Also t>=|X_q|=p_q+alpha_q for q>=2. Proof in results/graph-type.md Theorem 16 (and m3/REPORT.md Theorem 2); checks on 33,281 semigroups genus<=18 in m3/verify.py.",
+   "depends_on": [
+    "thm_gt_m3_genus_bound_G_m_e",
+    "def_apery",
+    "def_depth",
+    "lem_hom_apery_type_bound"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type/members/m3/verify.py"
+  },
+  {
+   "id": "check_gt_member_verifiers_and_ledger",
+   "kind": "example",
+   "status": "checked",
+   "name": "Graph-type swarm verifiers and exact negative ledger",
+   "statement": "All five member verifiers pass: m1 16 groups (820 semigroups genus<=11, 476 tree edges, 761 Thm37 cases, named families, sparse q=12 witness), m4 9530 assertions (near-misses, 250+85 exhaustive family instances, 41 q=5 family instances, 361 B2-level, EF Prop 3.3 counterexamples), m5 50,160 Kunz-box semigroups + 66 T_{m,k} + 19 named, m7 15 named families + 11,769 genus<=16 semigroups, m3 33,281 genus<=18 semigroups. Negative ledger: Xi,sigma,Theta not tree-monotone; Delta W0>=-Delta|E| false; t<=e false at <9,10,12,13>; t<=e+alpha_q false at <11,29,34,41,105>; mu_j<=p_j false at <4,9,23>; t<=|X_q| false at <3,10,14>; K<=e-1 false at <9,10,12,13>; Theta>=sigma false at <3,5,7>; Theta>=d|L| false at <9,10,13,24>; Xi>=s false at <7,9,10,22>; K<=e false at <26,56,57,79>_260; t<=H1+Hs false at <11,12,15,16,29> and <11,12,15,17,31>; t<=max H_k+1 false at <11,12,14,15,20,21>; G(6,3)=8<9=g(6,3) at <6,7,8>. See results/graph-type.md sections 8-10.",
+   "depends_on": [
+    "thm_gt_type_form_matching_bound",
+    "thm_gt_high_type_wilf_case",
+    "thm_gt_tree_pf_dynamics",
+    "thm_gt_tree_graph_dynamics",
+    "thm_gt_tree_W0_transfer",
+    "thm_gt_sharpened_DAnna_Moscariello_type_bound",
+    "lem_gt_level_type_decomposition",
+    "prop_gt_top_run_defect_decomposition",
+    "thm_gt_refined_Marashdeh_Prop51",
+    "cor_gt_Conj49_K_le_e_minus_1",
+    "thm_gt_offset_inequality",
+    "cor_gt_offset_W_bounds",
+    "prop_gt_EF2019_Prop33_refuted",
+    "thm_gt_corrected_EF_q4_family",
+    "thm_gt_q5_shifted_family_invariants",
+    "thm_gt_m3_genus_bound_G_m_e",
+    "thm_gt_m3_socle_type_bounds"
+   ],
+   "refs": [],
+   "lean": "research/graph-type/members/m1/verify.py"
+  },
+  {
+   "id": "thm_gt_ef_family_general_invariants",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact invariants of the EF family for arbitrary A in (H1), with collision count kappa",
+   "statement": "For m>=3, finite A subset Z_{>0}, |A|=k>=2, n=k+1, satisfying (3m+1)/2<=a=min A<=b=max A<=(5m-1)/3, let S=<{m} U A> U [4m,inf) and kappa=|3A cap (3m+A)|. Then c=4m,q=4,rho=0, |L|=3n+1+|2A|, Ap={0} U A U 2A U (3A\\(3m+A)) U P_4 with P_4=I_4\\D_4, D_4={4m} U (2A+m) U 3A U (A+3m), alpha=(1,n-1,0,|2A|,|3A|-kappa), d_4=n+|2A|+|3A|-kappa, p_4=m-n-|2A|-|3A|+kappa, e=m-|2A|-|3A|+kappa, P={m} U A U P_4, PF={x in [3m,4m): x notin S}, t=m-n-|2A|, W0=3n^2-3n+(n-4)|2A|-4|3A|+4kappa, W=(m-|2A|-|3A|+kappa)(3n+1+|2A|)-4m, exact sigma/Theta formulas, and 0<=kappa<=n-2. Proof in results/graph-type.md Theorem 17 and research/graph-type/push/m8/REPORT.md; checks in research/graph-type/push/m8/verify_b3_ef.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "EliahouFromentin2019",
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type/push/m8/verify_b3_ef.py"
+  },
+  {
+   "id": "thm_gt_ef_B3_kappa_formula",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "B3 EF family: W0=-C(n,3)+4*kappa and kappa=0 iff (H2)",
+   "statement": "In Theorem 17 assume A is B3 mod m. Then |2A|=C(n,2), |3A|=C(n+1,3), t=m-C(n+1,2), W0=-C(n,3)+4*kappa, W=W0+p_4(C(n,2)+3n-3), and kappa=0 iff 3A cap (3m+A)=empty iff the 1-,2-,3-fold multiset sums of A are pairwise distinct and nonzero mod m (H2). Hence -C(n,3)<=W0<=-C(n,3)+4(n-2); for n=3, A={a,b} is always B3 mod m and W0=3 iff 3a=3m+b, else -1. This sharpens/refutes EF 2019 Prop. 3.3 as stated (counterexample m=11,A={17,18}, kappa=1, W0=3). Proof in results/graph-type.md Theorem 18 and push/m8/REPORT.md; checks in push/m8/verify_b3_ef.py.",
+   "depends_on": [
+    "thm_gt_ef_family_general_invariants",
+    "prop_gt_EF2019_Prop33_refuted"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/push/m8/verify_b3_ef.py"
+  },
+  {
+   "id": "thm_gt_ef_base3_sharp_family",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sharp base-3 EF family with kappa=n-2",
+   "statement": "For every n>=3 put B_n={(3^i-1)/2: 0<=i<=n-2}, m_n=3^{n-1}+2, a_n=(3m_n+1)/2, A_n=a_n+B_n={(3^n+3^i+6)/2:0<=i<=n-2}. Then A_n satisfies (H1) with min A_n=(3m_n+1)/2 and max A_n=(5m_n-1)/3, is B3 mod m_n, has kappa=n-2, and S_n=<{m_n} U A_n> U [4m_n,inf) has W0=-C(n,3)+4(n-2), |L|=C(n,2)+3n+1, t=m_n-C(n+1,2), p_4=m_n-C(n+2,3)+(n-2), W>0. n=3 gives m=11,A={17,18}; n=4 gives m=29,A={44,45,48}. Proof in results/graph-type.md Theorem 19 and push/m8/REPORT.md; checks in push/m8/verify_b3_ef.py.",
+   "depends_on": [
+    "thm_gt_ef_B3_kappa_formula"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/push/m8/verify_b3_ef.py"
+  },
+  {
+   "id": "thm_gt_wilf_ef_interval_all_A",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Wilf W>0 for every A in the EF interval (H1), without B_h hypothesis",
+   "statement": "For every m>=3 and finite A subset Z_{>0} with |A|=n-1>=2 satisfying (3m+1)/2<=a<=b<=(5m-1)/3, S=<{m} U A> U [4m,inf) satisfies W=e|L|-4m>0. Proof uses gap interval J=4m+[floor((m+1)/3),ceil((m-1)/2)] subset P_4 with |J|>m/6 and |2A|>=2n-3 for n>=6, plus finite bases n=4,m<=20 (3 instances, min W=58) and n=5,m<=41 (146 instances, min W=115) for small n. Proof in results/graph-type.md Theorem 21/Lemma 20 and push/m8/REPORT.md; exact checks in push/m8/verify_b3_ef.py.",
+   "depends_on": [
+    "thm_gt_ef_family_general_invariants"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/push/m8/verify_b3_ef.py"
+  },
+  {
+   "id": "check_gt_push_m8_ef_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Push-further m8 EF family verifier (2804 instances)",
+   "statement": "research/graph-type/push/m8/verify_b3_ef.py checks 2804 instances: all H1 A for n=3,4, m<=40 (195+190, min W=21,58); all B3 A n=3,4 m<=60 (765+712); kappa distribution; n=3 classification W0 in {-1,3}; 17 failures m<=30 smallest m=11,A={17,18}; n=4 failure m=29,A={44,45,48}; base3 family n=3..8; finite bases for Theorem 21 n=4 m<=20 and n=5 m<=41. Exact integers, exit 0, ALL CHECKS PASSED.",
+   "depends_on": [
+    "thm_gt_ef_family_general_invariants",
+    "thm_gt_ef_B3_kappa_formula",
+    "thm_gt_ef_base3_sharp_family",
+    "thm_gt_wilf_ef_interval_all_A"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/graph-type/push/m8/verify_b3_ef.py"
+  },
+  {
+   "id": "lem_partition_classification_s_le_19",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Partition classification for s<=19 in the sparse 2q+18 range",
+   "statement": "Let t>=40, s<=19, lambda a partition of t+s with parts <=t. If P_t(lambda)=#{i<=j: lambda_i+lambda_j>=t}>=11, then lambda=(t-u,mu) with u in {0,1,2}, mu a partition of s+u, k'=#{i: mu_i>=u}>=10, and (k'-1)u<=s. Conversely if t>2s, lambda=(t-u,mu) with u in {0,1,2}, mu partition of s+u, k'>=10, then P_t(lambda)=1+k'. For u=2 and s<=19 the only shapes are (2^10) (s=18), (3,2^9) and (2^10,1) (s=19), each with P_pos=0, P_any=10 and positive margin 10C (C=s-1). Proof results/completion-pq-gapj.md Lemma 2.3; exact checks research/completion-pq-gapj/verify_sparse_audit.py check F.",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj/verify_sparse_audit.py"
+  },
+  {
+   "id": "prop_dominance_failing_inequality",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Dominance-failing sparse inequality for q>=41",
+   "statement": "For q>=41, k in {2,3,4}, integers A1<=...<=Ak<=(q+1)/2 with A2<=2A1+2, R_max=sum A_i-(k-2)q-1>=0 and any R in [0,R_max]: binom(k+1,2)+R*sum g(A_i) <= 20(Delta0+R)/(q+Delta0+R), where Delta0=kq-sum A_i and g(1)=1, g(d)=1/(d-1) for d>=2. Hence the dominance-failing sparse case has P_any <= floor(20*Delta/(q+Delta)) <= floor(m*Delta/(q+Delta)) for m>=20 and W>=rho>=0. Proof results/completion-pq-gapj.md Proposition 2.2; exact endpoint check 98,922 cases q=41..80 in verify_sparse_audit.py check G.",
+   "depends_on": [
+    "def_apery",
+    "def_depth",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj/verify_sparse_audit.py"
+  },
+  {
+   "id": "thm_sparse_allq_L_le_3q_minus_1",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "All-q sparse Wilf theorem |L|<=3q-1",
+   "statement": "Every numerical semigroup S with q(S)>=2 and |L(S)|<=3q(S)-1 satisfies W(S)>=0; equivalently the completion inequality |L|W_0>=(|L|-q)(n|L|-c) holds in this range. Proof: q<=3 via |L|<=17; 4<=q<=25 results/near-miss-topheavy.md Theorem 1; 26<=q<=40 results/topheavy-exclusion.md Theorem 5.1; q>=41 splits by |mathcal L|=|{r:d_r>=(q-1)/2}| into Case I (Theorem 5.2), Case II under dominance (Theorem 5.3), and dominance-failing (Proposition prop_dominance_failing_inequality). Proof results/completion-pq-gapj.md Theorem 2.1.",
+   "depends_on": [
+    "def_wilf",
+    "def_W0",
+    "def_apery",
+    "def_depth",
+    "thm_wilf_sparse_q_le_25_L_le_3q_minus_1",
+    "thm_wilf_sparse_q_le_40_L_le_3q_minus_1",
+    "thm_sparse_case_I_all_q",
+    "prop_dominance_failing_inequality",
+    "thm_m5_wilf_L_le_17"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/completion-pq-gapj/verify_sparse_audit.py"
+  },
+  {
+   "id": "thm_sparse_2q18_q12",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse completion boundary |L|<=2q+18 for q>=12 (repaired)",
+   "statement": "Every numerical semigroup S with q(S)>=12 and |L(S)|<=2q(S)+18 satisfies W(S)>=0. Proof: for q>=19, 2q+18<=3q-1 follows from thm_sparse_allq_L_le_3q_minus_1; for 12<=q<=18 the exact B3 margin over all partitions of Delta=q+C (q<=C<=18) has exactly four negative (partition,m) cases R1 (q=12,C=18,m=20), R2 at m=20 and m=21 (q=13,C=17), R3 (q=13,C=18,m=21). R1 is infeasible by self-pair/cross-pair Kunz forcing; R2/R3 are excluded by exact enumeration giving max D/min W (12,97), (13,90), (13,88). Proof results/completion-pq-gapj.md Theorem 2.4; audit research/completion-pq-gapj/verify_sparse_audit.py and enum_residuals.",
+   "depends_on": [
+    "def_wilf",
+    "def_W0",
+    "def_apery",
+    "def_depth",
+    "thm_sparse_allq_L_le_3q_minus_1",
+    "lem_partition_classification_s_le_19",
+    "thm_completion_sparse_qge12_L_le_2q_plus_11"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/completion-pq-gapj/verify_sparse_audit.py"
+  },
+  {
+   "id": "thm_sparse_2q13_q10",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse completion boundary |L|<=2q+13 for q>=10",
+   "statement": "Every numerical semigroup S with q(S)>=10 and |L(S)|<=2q(S)+13 satisfies W(S)>=0. Proof: q>=14 reduces to |L|<=3q-1 (thm_sparse_allq_L_le_3q_minus_1); q=10,11,12,13 checked by exact B3 partition enumeration over Delta<=q+13 with all margins positive, minimum 20. Proof results/completion-pq-gapj.md Theorem 2.5; exact check verify_sparse_audit.py check E.",
+   "depends_on": [
+    "def_wilf",
+    "def_W0",
+    "def_apery",
+    "def_depth",
+    "thm_sparse_allq_L_le_3q_minus_1"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj/verify_sparse_audit.py"
+  },
+  {
+   "id": "cor_counterexample_L_frontier",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Counterexample frontier after the sparse boundary extensions",
+   "statement": "Any counterexample W(S)<0 to Wilf's conjecture satisfies m>=20, |L|>=18, and |L|>=2q+14 for q=10,11; |L|>=2q+19 for 12<=q<=19; |L|>=3q for q>=20. Proof results/completion-pq-gapj.md Corollary 2.6 from Theorems 2.1,2.4,2.5 and Kliem-Stump/|L|<=17.",
+   "depends_on": [
+    "thm_sparse_allq_L_le_3q_minus_1",
+    "thm_sparse_2q18_q12",
+    "thm_sparse_2q13_q10",
+    "thm_m5_wilf_L_le_17"
+   ],
+   "refs": [],
+   "lean": "results/completion-pq-gapj.md"
+  },
+  {
+   "id": "thm_dup_exact_invariants",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact invariants and Wilf identity of numerical duplication",
+   "statement": "Let S be a nontrivial numerical semigroup, E a proper S-ideal, b in S odd, T=2S union (2E+b). With mu=mu_S(E), delta=f(E)-f(S), r0=|E cap [0,f(E)]|, beta=(b-1)/2: F(T)=2f(E)+b, c(T)=2f(E)+b+1, m(T)=2m(S), g(T)=g(S)+g(E)+m(E)+beta, |L(T)|=|L(S)|+delta+beta+r0, e(T)=e(S)+mu, P(T)={2p:p in P(S)} union {2g+b:g in G}, and W(T)=2W(S)+(mu-e)|L(S)|+(e+mu-2)(delta+beta)+(e+mu)r0. For E=S: W(T)=2(1-kappa)L+2W+(e-1-kappa)beta with kappa=1_{b in P(S)}. Proof results/completion-pq-gapj.md Section 4.1 (from .ultramath/smxww0xij/m3/REPORT.md); independent checks 300 random duplications in research/completion-pq-gapj/verify_duplication_audit.py.",
+   "depends_on": [
+    "def_wilf",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj/verify_duplication_audit.py"
+  },
+  {
+   "id": "thm_dup_preservation_criterion",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Preservation of Wilf under numerical duplication and minimal-counterexample exclusion",
+   "statement": "If W(S)>=0 and (e+mu-2)(delta+beta)+(e+mu)r0>=(e-mu)|L(S)|, then W(S join^b E)>=0; holds for mu>=e, r0>=|L(S)| (principal ideals/dilations), tails E=[t,infinity) with t>=c(S), and E=S. A counterexample minimal in |L| is not isomorphic to a duplication A join^b E with A satisfying Wilf and E in the listed classes. Proof results/completion-pq-gapj.md Section 4.1.",
+   "depends_on": [
+    "thm_dup_exact_invariants"
+   ],
+   "refs": [],
+   "lean": "results/completion-pq-gapj.md"
+  },
+  {
+   "id": "thm_dup_family_Tk",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Infinite Wilf-positive family T_k from numerical duplication",
+   "statement": "For k>=2, T_k=<4k,4k+2,4k+4,6k+1,6k+3> is the duplication S_k join^{2k+1} E_k of S_k=<2k,2k+1,2k+2> and E_k=(2k+S_k) union (2k+1+S_k); m=4k, e=5, c=4k^2+2k, F=4k^2+2k-1, |L|=2k^2, g=2k^2+2k, q=k+1, rho=2k, n=5, p_q=0, W_0=W=6k^2-2k>0; profile (2,3,0) for k=2 and (3,2,0,...) for k>=3. Verified k=2..60 in research/completion-pq-gapj/verify_duplication_audit.py; proof results/completion-pq-gapj.md Section 4.1.",
+   "depends_on": [
+    "thm_dup_exact_invariants"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj/verify_duplication_audit.py"
+  },
+  {
+   "id": "check_completion_pq_gapj_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact audit package for sparse boundaries, partition lemma and duplication",
+   "statement": "Single command bash research/completion-pq-gapj/run.sh runs verify_sparse_audit.py (Lemma 2.1 equivalence q=2..30; fast B3 cross-check; four exceptional triples in the 2q+18 range; R1 infeasibility; q=10..13 positive margins; u=2 shape classification; Proposition 2.2 endpoints 98,922 checks q=41..80; T_k profile/invariants k=2..60), enum_residuals (R2 m=20: maxD=12 minW=97; R2 m=21: maxD=13 minW=90; R3 m=21: maxD=13 minW=88), verify_duplication_audit.py (300 random duplications). Output archived in results/verification/completion-pq-gapj.out.",
+   "depends_on": [
+    "thm_sparse_2q18_q12",
+    "thm_sparse_2q13_q10",
+    "prop_dominance_failing_inequality",
+    "lem_partition_classification_s_le_19",
+    "thm_dup_exact_invariants"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj/run.sh"
+  },
+  {
+   "id": "ref_dup_slack_threshold",
+   "kind": "conjecture",
+   "status": "refuted",
+   "name": "Refuted: negative duplication criterion slack implies e(T)>=2m(T)/3",
+   "statement": "False: S=<11,12,16,17,18> (m=11,e=5,|L|=18,F=37,c=38,W=52), E=(24+S) union (27+S) proper S-ideal (mu=2,f(E)=37,delta=0,r0=4), b=11 (beta=5): slack sigma=(2-5)*18+(5+2-2)*5+7*4=-1<0, e(T)=7, m(T)=22 and 3(e+mu)=21<22=2m(T), yet W(T)=103>0. T=<22,24,32,34,36,59,65> has m=22,e=7,|L|=27,c=86,W=103. Witness from swarm smxwyrmk0 m3; verifier .ultramath/smxwyrmk0/m3/verify_dup_counterexample.py.",
+   "depends_on": [
+    "thm_dup_exact_invariants"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxwyrmk0/m3/verify_dup_counterexample.py"
   }
  ]
 }
