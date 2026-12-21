@@ -15194,7 +15194,7 @@
     "Eliahou2018",
     "EliahouFromentin2019"
    ],
-   "statement": "For every numerical semigroup S with q>=4, d_q=sum_{i=0}^q alpha_i=m-p_q, |L|=sum_{i=0}^{q-1}(q-i)alpha_i, e=n+p_q, W_0=n|L|-q d_q+rho=n|L|-c+q p_q=q p_q-Delta with Delta=c-n|L|, W=e|L|-c=W_0+p_q(|L|-q)=p_q|L|-Delta, and qW=|L|W_0-(|L|-q)(n|L|-c)=q p_q|L|-qDelta. Since |L|>=q, the completion inequality |L|W_0>=(|L|-q)(n|L|-c) is equivalent to W>=0 and to Delta<=p_q|L|; W_0>=0 is equivalent to Delta<=q p_q. Checked exactly on 391,850 enumerated semigroups with no failure.",
+   "statement": "For every numerical semigroup S with q>=4, d_q=sum_{i=0}^q alpha_i=m-p_q, |L|=sum_{i=0}^{q-1}(q-i)alpha_i, e=n+p_q, W_0=n|L|-q d_q+rho=n|L|-c+q p_q=q p_q-Delta with Delta=c-n|L|, W=e|L|-c=W_0+p_q(|L|-q)=p_q|L|-Delta, and qW=|L|W_0-(|L|-q)(n|L|-c)=q p_q|L|-qDelta. Since |L|>=q, the completion inequality |L|W_0>=(|L|-q)(n|L|-c) is equivalent to W>=0 and to Delta<=p_q|L|; W_0>=0 is equivalent to Delta<=q p_q. Checked exactly on 391,850 Kunz-vector instances (367,109 distinct semigroups) with no failure.",
    "status": "proved"
   },
   {
@@ -15243,7 +15243,7 @@
    "refs": [
     "Eliahou2018"
    ],
-   "statement": "For every numerical semigroup S of depth q>=4 with n=|P cap L|>=1, W_0(S)-rho(S)+nL_p(S) >= L_q(n):=min_{1<=k<=q} F_k(q,n). Since L_q(n)>=B_q(n), with equality iff q<=6 or n=1 or n>=q, this strengthens the proved profile-corrected band bound in the range q>=7, 2<=n<=q-1 (where L_q>=B_q+1). Checked exactly on 391,850 semigroups (m<=8 depth<=8 plus extended Kunz windows to q=16) with no failure; in the strict range 300,659 semigroups checked, min slack 1. Obstruction to the monotone-band proof: at (q,n)=(8,3) the extremal Boolean array E_6 has F(E_6)=B_8(3)=-38<L_8(3)=-29<Phi_8(3)=-27, so additional realizable-level constraints are necessary.",
+   "statement": "For every numerical semigroup S of depth q>=4 with n=|P cap L|>=1, W_0(S)-rho(S)+nL_p(S) >= L_q(n):=min_{1<=k<=q} F_k(q,n). Since L_q(n)>=B_q(n), with equality iff q<=6 or n=1 or n>=q, this strengthens the proved profile-corrected band bound in the range q>=7, 2<=n<=q-1 (where L_q>=B_q+1). Checked exactly on 391,850 Kunz-vector instances (367,109 distinct semigroups; m<=8 depth<=8 plus extended Kunz windows to q=16) with no failure; in the strict range 300,659 semigroups checked, min slack 1. Obstruction to the monotone-band proof: at (q,n)=(8,3) the extremal Boolean array E_6 has F(E_6)=B_8(3)=-38<L_8(3)=-29<Phi_8(3)=-27, so additional realizable-level constraints are necessary.",
    "status": "open"
   },
   {
@@ -15254,16 +15254,280 @@
    "depends_on": [
     "thm_proof_patterns_master_core",
     "thm_proof_patterns_boolean_minimization",
-    "conj_proof_patterns_general_Lq_bound",
-    "thm_proof_patterns_m7_Lq3_nonattainment"
+    "thm_proof_patterns_m7_Lq3_nonattainment",
+    "thm_proof_patterns_bound_calculus_m1",
+    "thm_proof_patterns_kunz_lattice_m2",
+    "thm_proof_patterns_mechanical_m6",
+    "conj_proof_patterns_general_Lq_bound"
    ],
    "refs": [
     "Eliahou2018",
     "EliahouFromentin2019",
     "Bacher2026"
    ],
-   "statement": "bash research/proof-patterns/run_all.sh exits 0 with exact integer arithmetic (no floats). Certificates: 391,850 semigroups checked for all core identities and the master bound (0 failures); 24,741 for the band expansion and compact/e-form identities; 300,659 in the strict range q>=7,2<=n<=q-1; 24,420 binomial identity triples and 1,080 (q,n) checks; families verified exactly: EF m=10..80, depth-5 odd m=19..71, ordinary m<=25 z<=m-2, Bacher (18,10),(78,5), strong witnesses (20,3),(12,5), support-{1,2} S_k k=2..7, Delgado R=2..6, nine q=13 LP-extremal non-concentrated realizations, half-offset q=4,7.",
+   "statement": "bash research/proof-patterns/run_all.sh exits 0 with exact integer arithmetic (no floats). Certificates: 391,850 Kunz-vector instances (367,109 distinct semigroups) checked for all core identities and the master bound (0 failures); 24,741 for the band expansion and compact/e-form identities; 300,659 in the strict range q>=7,2<=n<=q-1; 24,420 binomial identity triples and 1,080 (q,n) checks; families verified exactly: EF m=10..80, depth-5 odd m=19..71, ordinary m<=25 z<=m-2, Bacher (18,10),(78,5), strong witnesses (20,3),(12,5), support-{1,2} S_k k=2..7, Delgado R=2..6, nine q=13 LP-extremal non-concentrated realizations, half-offset q=4,7; accepted m7 Theorem 1/Proposition 2 (q=8..500; grid q<=120,n<=20) accepted m1 bound calculus (3,420 reduced-formula pairs; equality grid 4<=q,n<=60), accepted m2 Kunz-lattice verification (1,412 genus<=12 semigroups, 761 nodes, 8,122 pairs, 1,845 covers, 119,066 fixed-genus semigroups), and accepted m6 mechanical-table verification (83,131 Kunz vectors, 426 saturated entries 0 failures, 65 offset-survivors, five witnesses).",
    "status": "checked"
+  },
+  {
+   "id": "thm_proof_patterns_bound_calculus_m1",
+   "kind": "theorem",
+   "name": "Bound calculus for Phi_q, B_q, L_q, R_q, C_q (m1)",
+   "lean": "research/proof-patterns/verify_m1.py:main",
+   "depends_on": [
+    "thm_proof_patterns_boolean_minimization",
+    "thm_hom3_band_minimum",
+    "thm_Bq_sharpness_concentrated"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "statement": "With U_k(n)=C(n+k-1,k) and H_m=U_m(n): L_q(n)=min_{0<=s<=floor((q-2)/2)} [n(C(n+s,s)-1)-s C(n+q-s-1,n-1)]; B_q^{(k)}-B_q^{(k+1)}=n^2-E_k and R_q^{(k)}-R_q^{(k+1)}=n-E_k with E_k=H_k[n(k+1)-q(n-1)]/(k+1) strictly increasing on its positive range; G(s+1)-G(s)=A_s(1-rho_s) with rho_s strictly decreasing on its positive range; L_q(2)=-floor((q-2)^2/8), B_q(2)=-floor((q-3)^2/4), R_q(2)=-floor((q-1)^2/4), L_q(3)=a C(a+2,2)-(a-1)C(q+3-a,2)-3, a=ceil((q+1)/4); for q>=5, C_q< R_q<=B_q<=L_q<=Phi_q; R_q=B_q iff n=1; B_q=Phi_q iff L_q=Phi_q iff B_q=L_q iff q<=6 or n=1 or n>=q; L_q=Phi_q iff q<=7 or n=1 or n>=q or (q,n) in {(8,2),(8,7)}; M(q,n)=Phi_q(n)-L_q(n); all five functions are strictly decreasing in q>=4 for fixed n>=2. Checked exactly in cert_m1.json (3,420 reduced-formula pairs; equality grid 4<=q,n<=60 with counts 1,719/1,726/57).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_proof_patterns_kunz_lattice_m2",
+   "kind": "theorem",
+   "name": "Kunz lattice L_m: q=1 correction, meets/joins, covers, submodularity (m2)",
+   "lean": ".ultramath/smxxmyv07/m2/verify.py:full",
+   "depends_on": [
+    "def_apery",
+    "def_depth",
+    "def_W0",
+    "def_wilf"
+   ],
+   "refs": [
+    "EliahouFromentin2019"
+   ],
+   "statement": "For multiplicity m, S subset T iff k(S)>=k(T) coordinatewise; k(S cap T)=max(k(S),k(T)); join formula k_r(S vee T)=min_{i+j equiv r mod m}(k_i(S)+k_j(T)+1[i+j>=m]) (k_0=0); covers are single-element additions/removals k->k+-e_r; lower degree e-1; join-irreducibles are two-generated <m,b>; upper covers are {x in PF(S): x>m, 2x in S}, so #upper covers<=t(S). Cover-edge laws Delta g=-1, Delta |L|=Delta c+1, Delta c=max(w_r-m,M_-r)-M, Delta e formula, Delta W=e'Delta|L|+|L|Delta e-Delta c. c and g are submodular; |L|,e,W are neither sub- nor supermodular (exact witnesses). q=1 correction: with d_q=sum alpha_i, p_q=m-d_q+1[q=1], W=W_0+p_q(|L|-q)+q*1[q=1]; the uncorrected identities fail only at T_{m,1}. Checked in .ultramath/smxxmyv07/m2/verify.py (exact; 1,412 genus<=12 semigroups, 761 nodes, 8,122 pairs, 1,845 covers, 16,957 submodularity checks; fixed-genus conjecture (e-1)|L|>=2(m-1) for m<=g<=2m-2 checked on 119,066 semigroups with one exception (9,13)).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_proof_patterns_mechanical_m6",
+   "kind": "theorem",
+   "name": "Mechanical/offset realisability of saturated concentrated band tables (m6)",
+   "lean": ".ultramath/smxxmyv07/m6/verify.py:part1_necessity_enumeration",
+   "depends_on": [
+    "def_W0",
+    "def_depth",
+    "def_apery",
+    "thm_proof_patterns_boolean_minimization"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "statement": "For a concentrated profile with B=X_1=P cap L\\{m}, t=(m-rho)/m, beta=rho/m=1-t, y_b=(b-m)/m, y_-=min_B y_b: if all r-multisets of B give distinct Apery sums in one level I_{j_r} (saturated r) and A_r=j_r-r, then A_r=floor(r y_-+beta). Hence for saturated r,s (A_1=0): (A_r-1+t)/r < (A_s+t)/s and < t; integer form (A_r-1)(s-r)<(r-1)(rA_s-sA_r+s) for s>r; A_r in {0,...,r-1}; A_{r+s} between A_r+A_s-1 and A_r+A_s+1. Conversely every rational mechanical table M(y,beta) (y+beta<1, ry+beta nonintegral for r<=q) is realised by an explicit concentrated semigroup <m,m+z_1,...,m+z_{n-1}> U [c,inf) for every n>=2 and all large m. Classification: for q=8..16 the negative-gap Boolean activation tables surviving the offset criterion are exactly 5,9,17,34 mechanical tables at q=12,14,15,16 (0 at q=8..11,13), all realised; new strong-form failures at (14,5..12),(15,5..13),(16,4..15). Exact checks: 83,131 Kunz vectors (m<=10,x_i<=4), 426 saturated entries, 0 failures; witnesses (12,5),(14,4),(14,5),(15,5),(12,3).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_gt3_pf_cap_e_minus_2_classification",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Classification of |PF cap [1,m-1]| = e-2 (m5 harvest)",
+   "statement": "For a numerical semigroup S with q>=2 and 3<=e<=m, if |B|=|PF(S) cap [1,m-1]|=e-2, then S is A_m={0,m}u[m+2,inf) (m>=3) or B_m={0,m,m+1}u[m+3,inf) (m>=4); conversely both have |B|=e-2. Proof by the C/B residue cases and Lemmas 1.1-1.2 in results/graph-type-3.md §3.1 (m5 report, independently re-verified by the coordinator).",
+   "depends_on": [
+    "def_apery",
+    "def_W0",
+    "thm_m8_small_pf_bound"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m5/work/verify_pf_bound.cpp"
+  },
+  {
+   "id": "cor_gt3_pf_cap_e_minus_3",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Strict small pseudo-Frobenius bound |PF cap [1,m-1]| <= e-3 for q>=3,e>=3",
+   "statement": "Every numerical semigroup with q>=3 and e>=3 satisfies |PF(S) cap [1,m-1]|<=e-3; sharp at <4,7,10,13> and <4,6,11,13> (m=4,c=10,q=3,e=4,B=1). Through genus 29, 963 equality cases (65 with e>=4).",
+   "depends_on": [
+    "thm_gt3_pf_cap_e_minus_2_classification"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m5/work/verify_pf_bound.cpp"
+  },
+  {
+   "id": "thm_gt3_almost_symmetric_equality_reduction",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Equality in the almost-symmetric bound reduces to e=3, Delta=1, t=2",
+   "statement": "For almost symmetric S with q>=3 and e>=3, t<=(e-2)(Delta+1); equality forces e=3, Delta=1, t=2 (the e>=4 case is impossible by the level decomposition and t>=2|X_q|-1).",
+   "depends_on": [
+    "thm_m8_as_top_aperture",
+    "thm_m8_as_type_bound"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/coordinator_audit.py"
+  },
+  {
+   "id": "thm_gt3_almost_symmetric_equality_exact",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Almost-symmetric equality holds exactly for <3,7,11> and <3,8,13>",
+   "statement": "Among almost symmetric S with q>=3,e>=3, equality t=(e-2)(|L|-q+1) holds iff S=<3,7,11> (q=3,t=2,Delta=1) or S=<3,8,13> (q=4,t=2,Delta=1).",
+   "depends_on": [
+    "thm_gt3_almost_symmetric_equality_reduction"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m5/work/verify_structural.py"
+  },
+  {
+   "id": "thm_gt3_small_doubling_delta1",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "delta=1 small-doubling inequality |L+L| >= 3|L|-3",
+   "statement": "For every numerical semigroup S != N with delta=gcd(m,L\\{0})=1, |L+L|>=3ell-3. Proof: assume |L+L|<=3ell-4; Freiman 3k-4 puts L in an AP of length <=2ell-3, delta=1 forces difference 1, so max L<=2ell-4; but the pigeonhole lemma max L>=2ell-3 always holds (L and max L+1-L are two ell-subsets of a set of size max L+2<2ell).",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m7/verify_delta1.py"
+  },
+  {
+   "id": "cor_gt3_small_doubling_wilf",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Unconditional small-doubling implication |L+L|<=3ell-4 => W>=0",
+   "statement": "If q>=2 and |L+L|<=3ell-4 then W(S)=e|L|-c>=0: delta=1 is excluded by thm_gt3_small_doubling_delta1; delta>1 is Proposition 5 of results/graph-type-2.md (tau=0 gives W=rho>=0; 1<delta<m gives e>m/2 and Eliahou 2020 Theorem 1 gives W>=0).",
+   "depends_on": [
+    "thm_gt3_small_doubling_delta1",
+    "prop_gt2_freiman_gcd_branch"
+   ],
+   "refs": [
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-3/m7/verify_delta1.py"
+  },
+  {
+   "id": "cor_gt3_conj49_equality_criterion",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Conjecture 4.9 slack identity and equality criterion",
+   "statement": "With K_top=F-max L and s=#{PF<max L}, e-1+sigma(S)-t=(e-1-K_top)+sum_{i<=s}(ell-1-lambda_S(f_i)); on K_top>=e-1 equality in Conjecture 4.9 holds iff sum_{i<=s}(ell-1-lambda_S(f_i))=K_top+1-e.",
+   "depends_on": [
+    "cor_gt_Conj49_K_le_e_minus_1"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-3/coordinator_audit.py"
+  },
+  {
+   "id": "prop_gt3_strict_type_equality_e3",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Equality t=(e-2)tau for e=3 and finite e>=4 loci",
+   "statement": "For 3<=e<m and tau>=2, if e=3 then t=(e-2)tau iff tau=2 and t=2; for e>=4 the equality cases through genus 22 are exactly four semigroups (all e=4,tau=2,t=4): <7,8,10,19>, <7,9,10,15>, <7,9,10,22>, <7,11,12,20>.",
+   "depends_on": [
+    "thm_gt2_strict_type_bound_tau_ge2"
+   ],
+   "refs": [
+    "Delgado2020Survey"
+   ],
+   "lean": "research/graph-type-3/coordinator_audit.py"
+  },
+  {
+   "id": "check_gt3_coordinator_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact audit (genus<=22, 258,581 semigroups)",
+   "statement": "research/graph-type-3/coordinator_audit.py exits 0: 258,581 semigroups genus<=22; 0 violations of |B|<=e-3 (503 eq), almost-symmetric bound (2 eq), Conj4.9 (269 eq), pigeonhole lemma max L>=2ell-3, gcd1 doubling (3717 eq), strict type bound (13 eq), tau=1 structure; |L|=20 accounting 526=235+291=235+267+24 certs, 36 certs, 0 uncovered; beta(m,6) m=20..25 = 17,19,18,19,19,19.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_gt2_L_le_20"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/coordinator_audit.py"
+  },
+  {
+   "id": "check_gt3_m5_verify_all",
+   "kind": "example",
+   "status": "checked",
+   "name": "m5 genus<=29 enumeration and structural verifier",
+   "statement": "research/graph-type-3/m5/verify_all.sh exits 0: 8,749,565 semigroups genus<=29; 53 |B|=e-2 cases (27 A_m, 26 B_m); 6,571,191 q>=3,e>=3 cases with 963 |B|=e-3 and 65 e>=4; 726 tau=1 cases; 13 strict-type equality cases; 40 DM/+1 equality instances; 2 almost-symmetric equality cases.",
+   "depends_on": [
+    "thm_gt3_pf_cap_e_minus_2_classification",
+    "cor_gt3_pf_cap_e_minus_3",
+    "thm_gt3_almost_symmetric_equality_exact"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m5/verify_all.sh"
+  },
+  {
+   "id": "check_gt3_m7_verify_all",
+   "kind": "example",
+   "status": "checked",
+   "name": "m7 q=3 exhaustive and delta=1 verifier",
+   "statement": "research/graph-type-3/m7/verify.sh exits 0 (re-run by coordinator): q=3 exhaustive 454,950,630 semigroups m<=21 with 0 violations of Conj4.9/5.2/7.6, min Conj4.9 slack 1 on K>=e (family S_m slack 1, m=10..30), 0 equality with K>=e; 154,257 genus<=21 gcd1 semigroups (min slack 0), 350 small-doubling cases all delta>1/W>=0; 1078+350 finite additive checks; 100,000 random Kunz vectors 0 violations.",
+   "depends_on": [
+    "thm_gt3_small_doubling_delta1",
+    "cor_gt3_conj49_equality_criterion"
+   ],
+   "refs": [
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-3/m7/verify.sh"
+  },
+  {
+   "id": "check_gt3_m3_lean_harvest",
+   "kind": "example",
+   "status": "checked",
+   "name": "Lean 4 graph/type layer, sumset and type-bound modules (m3 harvest)",
+   "statement": "research/graph-type-3/lean/{GraphTypeBase,Sumset,Ordered,TypeBound}.lean compile over the project NS library (Lean 4.35.0) with no sorry/admit/native_decide/new axioms; CheckAxioms.lean prints axioms [propext, Classical.choice, Quot.sound] for 21 theorems including card_graphVerts, type_eq_p_add_alpha_add_sum_mu, marashdeh_identity, Ktop_le_p_add_alpha, conj49_of_Ktop_le, conj52_iff_wilf_of_Ktop_ge, all sumset identities, split_identity, type_le_e_minus_two_mul_tau_add_one. Open: matching-bound form, high-type criterion, strict t<=(e-2)tau, full ordered identity.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "check_gt2_m3_lean_graphtype"
+   ],
+   "refs": [
+    "Eliahou2020",
+    "Marashdeh2026"
+   ],
+   "lean": "research/graph-type-3/lean/CheckAxioms.lean"
+  },
+  {
+   "id": "check_gt3_m2_consolidation",
+   "kind": "example",
+   "status": "checked",
+   "name": "m2 consolidation audit of all graph-type verifiers and |L|=20 files",
+   "statement": "research/graph-type-3/m2/reproduce.sh exits 0: SHA256SUMS; verify_consolidation.py; independent RB/B3 Kunz boxes m<=13; recompiled m1 certificate sources with exact-O brute force and sample cert 56 5 6 KILLED; re-runs old graph-type/push m1,m2,m4,m8, validate_bound (4,222 semigroups), m4 K5/6/7; confirms 267 search outputs + 24 cert-covered =291 search jobs, 0 uncovered; discrepancy (not 291 literal search outputs) documented.",
+   "depends_on": [
+    "check_gt2_final_package",
+    "thm_gt2_L_le_20"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m2/reproduce.sh"
+  },
+  {
+   "id": "check_gt3_m8_duality_observations",
+   "kind": "example",
+   "status": "checked",
+   "name": "m8 duality sweep (checked observations only)",
+   "statement": "research/graph-type-3/m8/verify_duality.py on genus<=22 (258,581 semigroups) records duality identities and negative witnesses for delta<=(e-2)(q-1) (min slack -4) and delta<=(e-2)q (min slack -2), plus <8,15,27> with d=9,delta=8,(e-2)q-delta=-1; no theorem submitted.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m8/verify_duality.py"
+  },
+  {
+   "id": "check_gt3_final_package",
+   "kind": "example",
+   "status": "checked",
+   "name": "Single-command reproductions for results/graph-type-3.md",
+   "statement": "bash research/graph-type-3/verify_all.sh runs coordinator_audit.py, m5/verify_all.sh, m7/verify.sh, m2/reproduce.sh, Lean compilation+CheckAxioms.lean, m8/verify_duality.py; exits 0 on the saved artifacts.",
+   "depends_on": [
+    "check_gt3_coordinator_audit",
+    "check_gt3_m5_verify_all",
+    "check_gt3_m7_verify_all",
+    "check_gt3_m2_consolidation",
+    "check_gt3_m3_lean_harvest",
+    "check_gt3_m8_duality_observations"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/verify_all.sh"
   }
  ]
 }
