@@ -44,8 +44,8 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 
 **Proved.**
 
-- **Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depths $4$ to $8$ in Papers 1, 5 and 6; depth $9$ in the project record with 150,656 exact dual certificates).
-- **Depth ten, every profile:** every depth-ten semigroup satisfies $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates in the final audit). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.
+- **Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depth 4: concentrated profiles in Paper 1, all profiles in the project record; depths 5 to 8: Papers 5 and 6; depth 9: the project record with 150,656 exact dual certificates).
+- **Depth ten, every profile:** every depth-ten semigroup satisfies $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates: 359,856 for $n\le8$ and 360,360 for $n=9$). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.
 - **Corrected bounds at every depth:** the concentrated bound $W_0-\rho\ge B_q(n)$ holds for every $q\ge4$ (Paper 6), and the general-profile band bound $W_0-\rho+nL_p\ge B_q(n)$ holds for every profile and every $q\ge4$ (Paper 8).
 - **Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ (Paper 11 for $q\le150$; all $q\ge7$ in the project record).
 - **Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups).
@@ -78,7 +78,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 | Eliahou–Fromentin Conjecture 4.2: at depth $q=4$, $W_0(S)\ge-\binom n3$ for every profile | Eliahou–Fromentin, 2019 | proved | Concentrated profiles in Paper 1; all profiles in the project record (`general-q4-complete.md`) |
 | Eliahou–Fromentin Conjecture 4.3: description of the semigroups where the minimum of $W_0-\rho$ is attained | Eliahou–Fromentin, 2019 | refuted | Paper 2: $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ has $W_0-\rho=-3$ for every $m\ge10$ |
 | Eliahou's problem: characterise semigroups with negative Eliahou number $W_0$ | S. Eliahou, 2018 | partial | Depth-four classification and near-miss families (Papers 1, 2, 9, 10); corrected bounds at every depth; open in general |
-| Moscariello–Sammartano equality question: if $W(S)=0$, is $e=2$ or $e=m$ with an arithmetic progression? | Moscariello–Sammartano, 2015 | open | Equality case of the depth-five concentrated bound (Paper 3); general question open |
+| Moscariello–Sammartano equality question: if $W(S)=0$, is $e=2$, or $e=m$ with the other generators the block $km+1,\dots,km+m-1$? | Moscariello–Sammartano, 2015 | open | Equality case of the depth-five concentrated bound (Paper 3); general question open |
 | Zhai's question: possible limits of $L/c$ for fixed embedding dimension | A. Zhai | partial (literature) | Outside this series: Svoray 2026 for $e=3$; Tanaka 2026 reports a strict asymptotic gap and a refutation of Zhai's equality question |
 | Fixed-multiplicity problem: multiplicities $m$ for which every semigroup of multiplicity $m$ is Wilf | Bruns–García-Sánchez–O'Neill–Wilburne, 2020 | proved for $m\le18$ | Complementary direction: the series works by depth $q$ |
 

@@ -76,8 +76,8 @@ $$W(S)=W_0(S)+p_q(|L|-q)=p_q|L|-(c-n|L|),\qquad qW(S)=|L|W_0(S)-(|L|-q)(n|L|-c).
 KEYLEMMA = r"""Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2-\binom{n+k-1}{k}\bigr)$ and $C_q(n)=n^2-\binom{n+q-1}{q-1}$. The **Key Lemma** of the programme is $W_0(S)-\rho(S)\ge\Phi_q(n)$ for concentrated profiles, and its unshifted companion is $W_0(S)\ge\Phi_q(n)$ for all profiles."""
 
 SIMPLE_PROVED = [
-    r"**Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depths $4$ to $8$ in Papers 1, 5 and 6; depth $9$ in the project record with 150,656 exact dual certificates).",
-    r"**Depth ten, every profile:** every depth-ten semigroup satisfies the corrected bound $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates in the final audit). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.",
+    r"**Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depth 4: concentrated profiles in Paper 1, all profiles in the project record; depths 5 to 8: Papers 5 and 6; depth 9: the project record with 150,656 exact dual certificates).",
+    r"**Depth ten, every profile:** every depth-ten semigroup satisfies the corrected bound $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record, 720,216 exact dual certificates: 359,856 for $n\le8$ and 360,360 for $n=9$). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.",
     r"**Corrected bounds at every depth:** the concentrated bound $W_0-\rho\ge B_q(n)$ holds for every $q\ge4$ (Paper 6), and the general-profile band bound $W_0-\rho+nL_p\ge B_q(n)$ holds for every profile and every $q\ge4$ (Paper 8).",
     r"**Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ (Paper 11 for $q\le150$; all $q\ge7$ in the project record).",
     r"**Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups).",
@@ -152,7 +152,7 @@ RANGES = [
 MILESTONES = [
     r"**December 19–20, 2026.** Depth four: Eliahou–Fromentin Conjecture 4.2 for concentrated profiles, and Conjecture 4.3 refuted (Papers 1 and 2).",
     r"**December 20, 2026.** Depth five sharp bound; the $n=2$ theorem; depths five to seven for all profiles; depth eight for all profiles (123,264 exact certificates); the corrected concentrated bound $B_q(n)$ for all depths; the band bound and its sharpness; top-heavy near-misses and the sparse range $4\le q\le25$, $|L|\le3q-1$; the depth-four classification and the Region-B family; the strict band bound and the sparse range $q\ge12$, $|L|\le2q+11$.",
-    r"**December 21, 2026.** Depth ten: $W_0\ge B_{10}(n)$ for every $n$ (720,216 dual certificates in the final audit); $q=11,12$ for $n\le6$ (378,224 certificates); strict non-attainment $W_0-\rho+nL_p\ge B_q(n)+1$ for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$); the sparse range $4\le q\le40$, $|L|\le3q-1$; the axiom path passes 550 nodes.",
+    r"**December 21, 2026.** Depth ten: $W_0\ge B_{10}(n)$ for every $n$ (720,216 dual certificates: 359,856 for $n\le8$ and 360,360 for $n=9$); $q=11,12$ for $n\le6$ (378,224 certificates); strict non-attainment $W_0-\rho+nL_p\ge B_q(n)+1$ for all $q\ge7$; strong-failure threshold $\rho_{\min}=1$ at $(25,8)$; top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$); the sparse range $4\le q\le40$, $|L|\le3q-1$; the axiom path passes 550 nodes.",
 ]
 
 CONJECTURES = [
@@ -164,7 +164,7 @@ CONJECTURES = [
      r"Paper 2: for every $m\ge10$, $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ has $W_0-\rho=-3$."),
     (r"**Eliahou's problem:** characterise the numerical semigroups with negative Eliahou number $W_0$.", r"S. Eliahou, 2018", "partial",
      r"Depth-four classification and near-miss families (Papers 1, 2, 9, 10); corrected universal bounds at every depth; the general characterisation is open."),
-    (r"**Moscariello–Sammartano equality question:** if $W(S)=0$, is $e=2$ or $e=m$ with an arithmetic progression?", r"A. Moscariello and A. Sammartano, 2015", "open",
+    (r"**Moscariello–Sammartano equality question:** if $W(S)=0$, is $e=2$, or $e=m$ with the other generators the block $km+1,\dots,km+m-1$?", r"A. Moscariello and A. Sammartano, 2015", "open",
      r"The equality case of the depth-five concentrated bound is classified (Paper 3); the general question is open."),
     (r"**Zhai's question:** the possible limits of $L/c$ for a fixed embedding dimension.", r"A. Zhai", "partial (literature)",
      r"Outside this series: Svoray 2026 gives the limits for $e=3$; Tanaka 2026 reports a strict asymptotic gap and a refutation of Zhai's equality question."),
