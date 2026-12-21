@@ -9,7 +9,7 @@ Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
 ## The series
 
-The work is split into eighteen self-contained papers, each on one problem:
+The work is split into twenty-one self-contained papers, each on one problem:
 
 | Paper | Source | PDF |
 |---|---|---|
@@ -24,13 +24,16 @@ The work is split into eighteen self-contained papers, each on one problem:
 | Top-heavy near-misses and sparse ranges in Wilf's conjecture | [`paper/wilf-topheavy-sparse.tex`](paper/wilf-topheavy-sparse.tex) | [`pdf/wilf-topheavy-sparse-v1.pdf`](pdf/wilf-topheavy-sparse-v1.pdf) |
 | Depth-four classification and Region-B near-misses in Wilf's conjecture | [`paper/wilf-depth4-regionb.tex`](paper/wilf-depth4-regionb.tex) | [`pdf/wilf-depth4-regionb-v1.pdf`](pdf/wilf-depth4-regionb-v1.pdf) |
 | Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture | [`paper/wilf-strict-band-sparse.tex`](paper/wilf-strict-band-sparse.tex) | [`pdf/wilf-strict-band-sparse-v3.pdf`](pdf/wilf-strict-band-sparse-v3.pdf) |
-| The corrected general-profile bound at depth ten and the strong-failure threshold | [`paper/wilf-depth10-threshold.tex`](paper/wilf-depth10-threshold.tex) | [`pdf/wilf-depth10-threshold-v5.pdf`](pdf/wilf-depth10-threshold-v5.pdf) |
+| The corrected general-profile bound at depth ten and the strong-failure threshold | [`paper/wilf-depth10-threshold.tex`](paper/wilf-depth10-threshold.tex) | [`pdf/wilf-depth10-threshold-v6.pdf`](pdf/wilf-depth10-threshold-v6.pdf) |
 | Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation | [`paper/wilf-sparse-q40.tex`](paper/wilf-sparse-q40.tex) | [`pdf/wilf-sparse-q40-v2.pdf`](pdf/wilf-sparse-q40-v2.pdf) |
 | The depth-four bound for every profile: a proof of Eliahou–Fromentin Conjecture 4.2 | [`paper/wilf-general-q4.tex`](paper/wilf-general-q4.tex) | [`pdf/wilf-general-q4-v1.pdf`](pdf/wilf-general-q4-v1.pdf) |
-| Top-heavy exclusion at depths five and six in Wilf's conjecture | [`paper/wilf-topheavy-boundary.tex`](paper/wilf-topheavy-boundary.tex) | [`pdf/wilf-topheavy-boundary-v1.pdf`](pdf/wilf-topheavy-boundary-v1.pdf) |
+| Top-heavy exclusion at depths five and six in Wilf's conjecture | [`paper/wilf-topheavy-boundary.tex`](paper/wilf-topheavy-boundary.tex) | [`pdf/wilf-topheavy-boundary-v2.pdf`](pdf/wilf-topheavy-boundary-v2.pdf) |
 | Incidence algebras of Apéry posets and Eliahou's graph in Wilf's conjecture | [`paper/wilf-apery-incidence-algebra.tex`](paper/wilf-apery-incidence-algebra.tex) | [`pdf/wilf-apery-incidence-algebra-v1.pdf`](pdf/wilf-apery-incidence-algebra-v1.pdf) |
-| Hilbert series, Betti numbers and tangent cones in Wilf's conjecture | [`paper/wilf-homology-resolutions.tex`](paper/wilf-homology-resolutions.tex) | [`pdf/wilf-homology-resolutions-v1.pdf`](pdf/wilf-homology-resolutions-v1.pdf) |
-| Realisability and additive combinatorics of Apéry level sets in Wilf's conjecture | [`paper/wilf-apery-realisability.tex`](paper/wilf-apery-realisability.tex) | [`pdf/wilf-apery-realisability-v1.pdf`](pdf/wilf-apery-realisability-v1.pdf) |
+| Hilbert series, Betti numbers and tangent cones in Wilf's conjecture | [`paper/wilf-homology-resolutions.tex`](paper/wilf-homology-resolutions.tex) | [`pdf/wilf-homology-resolutions-v2.pdf`](pdf/wilf-homology-resolutions-v2.pdf) |
+| Realisability and additive combinatorics of Apéry level sets in Wilf's conjecture | [`paper/wilf-apery-realisability.tex`](paper/wilf-apery-realisability.tex) | [`pdf/wilf-apery-realisability-v2.pdf`](pdf/wilf-apery-realisability-v2.pdf) |
+| Graph and type invariants in Wilf's conjecture | [`paper/wilf-graph-type.tex`](paper/wilf-graph-type.tex) | [`pdf/wilf-graph-type-v1.pdf`](pdf/wilf-graph-type-v1.pdf) |
+| Completion, sparse ranges and the frontier for Wilf's conjecture | [`paper/wilf-completion-frontier.tex`](paper/wilf-completion-frontier.tex) | [`pdf/wilf-completion-frontier-v1.pdf`](pdf/wilf-completion-frontier-v1.pdf) |
+| Obstructions to counterexamples in Wilf's conjecture | [`paper/wilf-counterexample-obstructions.tex`](paper/wilf-counterexample-obstructions.tex) | [`pdf/wilf-counterexample-obstructions-v1.pdf`](pdf/wilf-counterexample-obstructions-v1.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
 
@@ -57,11 +60,15 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 - **Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups, [Bacher 2026](https://arxiv.org/abs/2604.25051)).
 - **Sparse ranges:** $W\ge0$ for $\lvert L\rvert\le17$, for $4\le q\le40$ with $\lvert L\rvert\le3q-1$ ([Paper 13](paper/wilf-sparse-q40.tex)), and for $q\ge12$ with $\lvert L\rvert\le2q+12$ ([Paper 11](paper/wilf-strict-band-sparse.tex)).
 - **Two left primitives:** if $\lvert P\cap L\rvert=2$, then $W_0\ge0$ at every depth, so $W\ge0$ ([Paper 4](paper/wilf-n2.tex)).
-- **Near-miss structure and top-heavy exclusion:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; every minimal-depth counterexample has $\lvert L\rvert\ge21$ at $q=5$ and $\lvert L\rvert\ge27$ at $q=6$ ([Paper 15](paper/wilf-topheavy-boundary.tex)); the depth-four classification with three left primitives is complete ([Paper 7](paper/wilf-near-miss-truncation.tex), [Paper 9](paper/wilf-topheavy-sparse.tex), [Paper 10](paper/wilf-depth4-regionb.tex)).
+- **Near-miss structure and top-heavy exclusion:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; every minimal-depth counterexample has $\lvert L\rvert\ge25$ at $q=5$ and $\lvert L\rvert\ge29$ at $q=6$ ([Paper 15](paper/wilf-topheavy-boundary.tex)); the depth-four classification with three left primitives is complete ([Paper 7](paper/wilf-near-miss-truncation.tex), [Paper 9](paper/wilf-topheavy-sparse.tex), [Paper 10](paper/wilf-depth4-regionb.tex)).
 - **Eliahou–Fromentin Conjecture 4.2** ([Eliahou–Fromentin 2019](https://arxiv.org/abs/1710.03623)) is proved for concentrated profiles ([Paper 1](paper/wilf-depth4-concentrated.tex)) and for all profiles ([Paper 14](paper/wilf-general-q4.tex)).
 - **Incidence algebra and Eliahou's graph** ([Paper 16](paper/wilf-apery-incidence-algebra.tex)): the Apéry poset has intervals isomorphic to initial intervals of $S$, Möbius function $\mu_Q(x,y)=\mu_S(y-x)$, height at most $q$, $d_q\le N_\mu\le S_\mu$, and the graph $G(S)$ has $m-1-t(S)$ vertices.
 - **Homology, Betti numbers and tangent cones** ([Paper 17](paper/wilf-homology-resolutions.tex)): an exact Hilbert series identity and genus formula for the graded Betti numbers, the type bound $t(S)\ge\lvert X_q\rvert$, the compressed Apéry quotients of the extremal family, and a Cohen–Macaulay criterion for the tangent cone with its type formula.
-- **Realisability of Apéry levels** ([Paper 18](paper/wilf-apery-realisability.tex)): a carry-form Kunz criterion, the Kneser divisor criterion for the level sumsets, the non-realisability of the formal type-II depth-five signature at $m=71$, and 51/51 realised depth-nine support-$\{1,2\}$ cells.
+- **Realisability of Apéry levels** ([Paper 18](paper/wilf-apery-realisability.tex)): a carry-form Kunz criterion, the stabilizer form of the Kneser divisor criterion, the refutation of the support-$\{1,2\}$ conjecture $W_0\ge0$ by two infinite families, the exact extremal sumset formula, and the exact depth-$11/12$ support LP formula.
+- **Graph and type invariants** ([Paper 19](paper/wilf-graph-type.tex)): the graph--type identity $|V(G)|=m-1-t$, the type form of Eliahou's matching bound, tree-edge dynamics, the sharpened D'Anna--Moscariello type bound, the offset inequality, the refutation of Eliahou--Fromentin Proposition 3.3, and Wilf throughout the Eliahou--Fromentin interval.
+- **Completion frontier** ([Paper 20](paper/wilf-completion-frontier.tex)): $W\ge0$ when $|L|\le3q-1$ for all $q\ge2$, when $q\ge12$ and $|L|\le2q+18$, when $q\ge10$ and $|L|\le2q+13$, and when $q\ge26$ and $|L|\le2q+25$, with the exact small-depth frontier and duplication formulas.
+- **Obstructions** ([Paper 21](paper/wilf-counterexample-obstructions.tex)): the carry-charging criterion, the sparse partner bound with the dominance-failing extension to $|L|\le3q+1$, the concentrated $n=3$ boundary classification, six parametric families and exact transform laws.
+- **Homology continued** ([Paper 17](paper/wilf-homology-resolutions.tex) v2): compressed Apéry quotients at every depth, top Betti and regularity formulas, tangent stabilization, and type equality.
 
 **Refuted or corrected.**
 
@@ -203,8 +210,8 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 
 | Path | Content |
 |---|---|
-| `paper/` | the eighteen paper sources `wilf-*.tex`, plus `latexmkrc` (class files in `cls/`) |
-| `pdf/` | PDFs of the eighteen papers (latest version of each) |
+| `paper/` | the twenty-one paper sources `wilf-*.tex`, plus `latexmkrc` (class files in `cls/`) |
+| `pdf/` | PDFs of the twenty-one papers (latest version of each) |
 | `archive/` | the earlier combined paper source and PDF |
 | `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
 | `lean-omm/` | 64 Lean 4 + Mathlib files from the Open Math Model workspace |
@@ -228,10 +235,15 @@ latexmk -pdf -jobname=wilf-corrected-general-profiles-v1 -outdir=build wilf-corr
 latexmk -pdf -jobname=wilf-topheavy-sparse-v1 -outdir=build wilf-topheavy-sparse.tex
 latexmk -pdf -jobname=wilf-depth4-regionb-v1 -outdir=build wilf-depth4-regionb.tex
 latexmk -pdf -jobname=wilf-strict-band-sparse-v3 -outdir=build wilf-strict-band-sparse.tex
-latexmk -pdf -jobname=wilf-depth10-threshold-v5 -outdir=build wilf-depth10-threshold.tex
+latexmk -pdf -jobname=wilf-depth10-threshold-v6 -outdir=build wilf-depth10-threshold.tex
 latexmk -pdf -jobname=wilf-sparse-q40-v2 -outdir=build wilf-sparse-q40.tex
 latexmk -pdf -jobname=wilf-general-q4-v1 -outdir=build wilf-general-q4.tex
-latexmk -pdf -jobname=wilf-topheavy-boundary-v1 -outdir=build wilf-topheavy-boundary.tex
+latexmk -pdf -jobname=wilf-topheavy-boundary-v2 -outdir=build wilf-topheavy-boundary.tex
+latexmk -pdf -jobname=wilf-homology-resolutions-v2 -outdir=build wilf-homology-resolutions.tex
+latexmk -pdf -jobname=wilf-apery-realisability-v2 -outdir=build wilf-apery-realisability.tex
+latexmk -pdf -jobname=wilf-graph-type-v1 -outdir=build wilf-graph-type.tex
+latexmk -pdf -jobname=wilf-completion-frontier-v1 -outdir=build wilf-completion-frontier.tex
+latexmk -pdf -jobname=wilf-counterexample-obstructions-v1 -outdir=build wilf-counterexample-obstructions.tex
 latexmk -pdf -jobname=wilf-apery-incidence-algebra-v1 -outdir=build wilf-apery-incidence-algebra.tex
 latexmk -pdf -jobname=wilf-homology-resolutions-v1 -outdir=build wilf-homology-resolutions.tex
 latexmk -pdf -jobname=wilf-apery-realisability-v1 -outdir=build wilf-apery-realisability.tex

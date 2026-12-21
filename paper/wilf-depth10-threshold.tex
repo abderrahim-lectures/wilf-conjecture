@@ -1,4 +1,4 @@
-% Version: v5 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; all profiles at depths eleven and twelve
+% Version: v6 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; all profiles at depths eleven and twelve; profile-dependent constants
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{5}
+\newcommand{\paperversion}{6}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -66,6 +66,10 @@ Exact dual certificates at depths $11$ and $12$ give $W_0(S)\ge\Bq_q(n)$ for eve
 We prove $W_0(S)\ge\Bq_q(n)$ for every profile at depths $11$ and $12$ and every $n\ge1$, with exact dual certificates for every residual profile.
 We also determine the global strong-failure threshold: the minimum of $\rho$ over semigroups with $W_0(S)\ge\Phi_q(n)>W_0(S)-\rho(S)$ is $1$.
 The minimum is reached by a concentrated semigroup of depth $25$ with $n=8$.
+We prove a type-window bound $W_0-\rho\ge C_T(p)$ for non-concentrated profiles.
+We prove $C_T(p)\ge I_{\mathrm{full}}(p)-nL_p$ for every $q\ge4$ and $n\ge2$.
+We prove an exact identity $W_0-\rho=n(n-1)(q-1)-nL_p$ for high-level profiles with $p_1=1$ and $2(J-1)\ge q$.
+We prove that $W_0(S)-\rho(S)\ge\Bq_q(n)$ for every depth $q\ge10$ with $p_{q-1}>0$ and $n\ge2$.
 \end{abstract}
 
 \section{Introduction}
@@ -547,6 +551,91 @@ The literal minimum of $\rho$ over all strong failures $W_0(S)-\rho(S)<\Phi_q(n)
 
 The earlier restricted statement that the smallest known strong-only failure has $\rho=278$ at $(20,3)$ is superseded. The restricted minimality inside the saturated family $P_{20}$ is unaffected.
 \end{remark}
+
+
+\section{Profile-dependent constants at depths at least ten}
+\label{sec:profile}
+
+Let $p=(p_1,\dots,p_{q-1})$ be a profile with $p_1\ge1$ and $n=\sum_j p_j\ge2$. Put $L_p=\sum_{j=1}^{q-1}(j-1)p_j$. Consider the cell-free type-window linear program with variables $x_{\tau,j}$ indexed by primitive types $\tau$ and levels $j$. It has cell-free windows, type capacities, degree caps and condensed Macaulay bands as in Section \ref{sec:q1112}. Its objective is
+\[
+n(n-1)(q-1)-nL_p+\sum_{\tau,j}\bigl(n(q-j)-q\bigr)x_{\tau,j}.
+\]
+Let $C_T(p)$ be its value.
+
+\begin{theorem}
+\label{thm:typewindow}
+For every numerical semigroup $S$ with profile $p$ and $n\ge2$,
+\[
+W_0(S)-\rho(S)\ \ge\ C_T(p).
+\]
+\end{theorem}
+
+\begin{proof}
+The argument is that of the cell-free relaxation, with one correction. A level-one element $y$ satisfies $y\ge m+1$. A type with $n_1$ level-one summands therefore gives $x+\rho\ge S_\tau m+c_1\rho+n_1\ge S_\tau m+c_1\rho$, where $S_\tau$ is the sum of the levels in $\tau$ and $c_1$ is the count of level-one summands. Taking floors still gives $j\ge S_\tau+\min(0,c_1)$, while the other side $j\le S_\tau+r-1$ is unchanged. The profile identity then gives $W_0-\rho\ge C_T(p)$.
+\end{proof}
+
+We next compare $C_T$ with the full-Macaulay constant.
+
+\begin{theorem}
+\label{thm:domination}
+Let $I_{\mathrm{full}}(p)$ be the sharper full-Macaulay profile constant of the corrected depth-ten paper. For every $q\ge4$ and every profile $p$ with $n\ge2$,
+\[
+C_T(p)\ \ge\ I_{\mathrm{full}}(p)-nL_p.
+\]
+\end{theorem}
+
+\begin{proof}
+The type-window program has the same variables and contains the constraints of the full-Macaulay program. Its dual feasible set therefore contains the dual feasible set of $I_{\mathrm{full}}$. Taking the dual optimum gives the inequality.
+\end{proof}
+
+Exact verification on the grid $q\in\{10,11,12\}$ and $2\le n\le5$ covers $3\,078$ profiles. It finds $3\,069$ strict inequalities and $9$ equalities, at $(10,(1,1,0^7))$, $(10,(1,2,0^6))$, $(10,(1,3,0^5))$, $(10,(1,4,0^4))$, $(11,(1,2,0^7))$, $(11,(1,3,0^6))$, $(11,(1,4,0^5))$, $(12,(1,3,0^7))$ and $(12,(1,4,0^6))$.
+
+We next record an exact identity for high-level profiles.
+
+\begin{theorem}
+\label{thm:highlevel}
+Assume $p_1=1$ and let $J=\min\{u\ge2:p_u>0\}$ satisfy $2(J-1)\ge q$. Then the sums of at least two elements of the primitive set below the conductor do not contribute to the Ap\'ery set, and
+\[
+W_0(S)-\rho(S)=n(n-1)(q-1)-nL_p.
+\]
+\end{theorem}
+
+\begin{proof}
+A sum of $r\ge2$ elements of $B=P\cap L\setminus\{m\}$ is at least $r(Jm-\rho)+\rho>(r(J-1)+1)m\ge(q+1)m$. This exceeds every Ap\'ery element. Hence the terms with $r\ge2$ vanish in the corresponding profile identity, and the displayed formula follows.
+\end{proof}
+
+All $263$ grid profiles satisfying the hypotheses of Theorem \ref{thm:highlevel} are realized by explicit witness semigroups. Hence the identity gives their exact minimum over all multiplicities, and they attain $C_T(p)$.
+
+We record the small-cell minima. Exact enumeration of all $192\,515\,755$ semigroups with $m\le10$ and $q\in\{10,11,12\}$ gives the following minima of $W_0-\rho$ over non-concentrated profiles:
+\[
+\begin{array}{c|rrrrrrrr}
+q\backslash n&2&3&4&5&6&7&8&9\\ \hline
+10&-6&0&10&20&30&42&56&72\\
+11&-5&-3&5&20&30&42&56&72\\
+12&-4&0&12&20&30&42&56&72
+\end{array}
+\]
+These minima are not global. Larger multiplicity gives smaller values: at $q=10$, $n=3$, the semigroup $\langle88,91,98\rangle\cup[795,\infty)$ has $W_0-\rho=-52$. At $q=11$, $n=3$, the semigroup $\langle106,112,117\rangle\cup[1065,\infty)$ has $-63$. At $q=12$, $n=3$, the semigroup $\langle126,133,138\rangle\cup[1393,\infty)$ has $-75$. At $q=12$, $n=2$, the semigroup $\langle21,23\rangle\cup[233,\infty)$ has $-10$. The verifier confirms that $539$ of the $3\,078$ grid profiles attain $C_T(p)$ by explicit semigroups, including all $263$ profiles of Theorem \ref{thm:highlevel}.
+
+We next extend the top-layer theorem to all depths at least ten.
+
+\begin{theorem}
+\label{thm:toplayerallq}
+Let $q\ge10$ and let $S$ be a depth-$q$ numerical semigroup with $p_{q-1}=s>0$ and $n\ge2$. Then
+\[
+W_0(S)-\rho(S)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+The top-layer transfer and the universal band bound reduce the claim to two scalar bounds, $\mathrm{LB}_2(k,s)$ and $\mathrm{LB}_{q-2}(k,s)$ with $k=n-s$. Both are at least $\Phi_q(k+s)\ge\Bq_q(k+s)$. The $s$-dependence is monotone, with increments $\binom{k+s+q-2}{q-2}+2-3k$ and $k-2$. This reduces to $s=1$ and to the binomial inequality
+\[
+\binom{k+q-1}{q-1}-M_q(k)\ge\max\bigl(2k^2+2k-2,\ k(q-3)(k-1)+k^2-k+2\bigr),
+\]
+where $M_q(k)=\max_j(q-j)\binom{k+j-1}{j}$. The inequality follows from unimodality, the hockey-stick identity, a separate lemma for $q\ge18$, and finitely many checks for $q=10,\dots,17$.
+\end{proof}
+
+The exact verifier for Theorem \ref{thm:toplayerallq} checks the increments, the reduction to $s=1$ and the binomial inequality on the finite range. The case $s=1$ was already covered by Theorem \ref{thm:toplayer}; the new content is the reduction for all $s$ and all $q\ge10$.
 
 \section{Checks and comments}
 \label{sec:checks}

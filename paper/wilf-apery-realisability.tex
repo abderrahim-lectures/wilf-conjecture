@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - realisability and additive combinatorics of Apery level sets
+% Version: v2 (2026-12-21) - realisability and additive combinatorics of Apery level sets; corrected Kneser criterion, sumset formula, support-{1,2} refutation
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these criteria)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,7 +44,7 @@
 \newcommand{\C}{\binom}
 \newcommand{\level}{\operatorname{level}}
 \newcommand{\Stab}{\operatorname{Stab}}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -55,7 +55,7 @@
 }
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
-\enlargethispage{12pt}
+\enlargethispage{6pt}
 \begin{abstract}
 Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and depth $q=\lceil c/m\rceil$.
 Write $L=S\cap[0,c)$, $n=|P\cap L|$, $\rho=qm-c$, and let $X=\Ap(S,m)$ be the Ap\'ery set with levels $\ell_i=\lfloor(w_i+\rho)/m\rfloor$.
@@ -63,12 +63,18 @@ We give a carry-form criterion that decides exactly which level functions come f
 We prove the carry formula $\operatorname{level}(w_i+w_j)=\ell_i+\ell_j+\kappa(i,j)$ and a criterion for an index to be primitive.
 A tuple of level and primitive counts is realised exactly when a level function exists with those counts.
 For the level sets $L_r=\{i:\ell_i\le r\}$ we prove the inclusion $L_a+L_b\subseteq L_{a+b+1}$.
-For every divisor $d\mid m$ with $d<m$ and $(m/d)\nmid r^*$ we prove $|L_r|\ge d(\sum_t\lceil |L_{a_t}|/d\rceil-(k-1))$.
+For every divisor $d\mid m$ with $d<m$ and $(m/d)\nmid r^*$ we prove the inequality $|L_r|\ge d(\sum_t\lceil |L_{a_t}|/d\rceil-(k-1))$ for the order $d$ of the stabilizer of the sum.
 We obtain the dichotomy between the Cauchy--Davenport bound and the smallest prime divisor of $m$.
 We show that the naive Cauchy--Davenport inequality fails for composite $m$, with the exact witness $q=9$, $m=10$ and $\rho=7$ where $|L_4+L_4|=2<3=|L_4|+|L_4|-1$.
+We prove the exact extremal sumset formula $\min|A+B|=\min(m,\min_{h\mid m}h(\lceil a/h\rceil+\lceil b/h\rceil-1))$ in $\mathbb Z/m\mathbb Z$, a Kneser level cut, a wrap bound for $|L_3|$ and an exact criterion for depth four.
 We prove that $|L|=qm-\sum_i\ell_i$, that $g(S)=\sum_i x_i=c-|L|$, and that $d_q=|L_{q-1}|+\alpha_q=m-p_q$.
 We show that the formal type-II signature at depth five with $m=71$ is not realisable by Cauchy--Davenport in $\mathbb Z/71\mathbb Z$.
 A top-fill construction completes every proper subgroup of $\mathbb Z/m\mathbb Z$ to an Ap\'ery set, and it realises the three residual depth-nine cells, so all $51$ cells are realised.
+We refute the support-$\{1,2\}$ conjecture $W_0\ge0$ by two infinite families, one with $W_0=-(T^2-15T+6)/2$ for every $T\ge15$ and one at depth seven with $W_0=-\binom{b+1}{3}$.
+We prove $|L_3|\ge2|L_1|-1-\max(0,m-2\rho-1)$.
+We prove an exact depth-four criterion: every pair in $X_2\times X_2$ with carry $-1$ lands in $X_1\cup X_2\cup X_3$ modulo $m$.
+We prove the exact linear-programming optimum for every support-$\{1,2\}$ profile at depths eleven and twelve.
+The optimum is $n(T_{p_1}-n)$ when $n<q$ and $-q(q-p_1)$ when $n=q$.
 We also record the exact divisor screens of the open signature lists and a correction to the depth-four residual count.
 \end{abstract}
 
@@ -199,20 +205,48 @@ We now apply the theorem of Kneser.
 
 \begin{theorem}
 \label{thm:kneser}
-Let $q\ge4$ and $a_1,\dots,a_k\ge1$ with $r=\sum_{t=1}^k a_t+k-1\le q-1$. Then in $G=\mathbb Z/m\mathbb Z$, for every divisor $d\mid m$ with $d<m$ and $(m/d)\nmid r^*$,
+Let $q\ge4$ and $a_1,\dots,a_k\ge1$ with $r=\sum_{t=1}^k a_t+k-1\le q-1$. Put $A=L_{a_1}+\cdots+L_{a_k}$ in $G=\mathbb Z/m\mathbb Z$ and let $H=\Stab(A)$ and $d=|H|$. Then $d\mid m$, $d<m$, $(m/d)\nmid r^*$, $H\subseteq L_r$ and
 \[
-|L_r|\ \ge\ d\Bigl(\sum_{t=1}^k\Bigl\lceil\frac{|L_{a_t}|}{d}\Bigr\rceil-(k-1)\Bigr).
+|L_r|\ \ge\ |A|\ \ge\ \sum_{t=1}^k|L_{a_t}+H|-(k-1)d\
+\ge\ d\Bigl(\sum_{t=1}^k\Bigl\lceil\frac{|L_{a_t}|}{d}\Bigr\rceil-(k-1)\Bigr).
 \]
 \end{theorem}
 
 \begin{proof}
-Put $A=L_{a_1}+\cdots+L_{a_k}\subseteq L_r$, where the inclusion comes from iterating Lemma \ref{lem:sumset}. Let $H=\Stab(A)\le G$ and $d=|H|$. Then $d\mid m$. Since $0\in L_{a_t}$ for all $t$, we have $0\in A$, so $H=H+0\subseteq A+H=A\subseteq L_r$. In particular $r^*\notin H$ because $\ell_{r^*}=q>r$, so $(m/d)\nmid r^*$. Also $L_r\ne G$ because $r^*\notin L_r$, so $d<m$.
+Iterating Lemma \ref{lem:sumset} gives $A\subseteq L_r$. Since $0\in L_{a_t}$ for all $t$, we have $0\in A$, so $H=H+0\subseteq A+H=A\subseteq L_r$. In particular $r^*\notin H$ because $\ell_{r^*}=q>r$, so $(m/d)\nmid r^*$. Also $L_r\ne G$ because $r^*\notin L_r$, so $d<m$.
 
 The theorem of Kneser in the finite abelian group $G$ gives
 \[
 |A|\ge |L_{a_1}+H|+\cdots+|L_{a_k}+H|-(k-1)|H|.
 \]
 Each $L_{a_t}+H$ is a union of $H$-cosets and contains $L_{a_t}$, so $|L_{a_t}+H|\ge d\lceil |L_{a_t}|/d\rceil$. Since $A\subseteq L_r$, the claim follows.
+\end{proof}
+
+We record the obstruction obtained by testing every admissible divisor.
+
+\begin{corollary}
+\label{cor:kneserscreen}
+If for some $(a_1,\dots,a_k)$ with $r=\sum a_t+k-1\le q-1$ one has
+\[
+|L_r|<\min_{\substack{d\mid m,\ d<m\\ (m/d)\nmid r^*}}\ d
+\Bigl(\sum_{t=1}^k\Bigl\lceil\frac{|L_{a_t}|}{d}\Bigr\rceil-(k-1)\Bigr),
+\]
+then the signature is not realisable by any numerical semigroup.
+\end{corollary}
+
+\begin{proof}
+If a semigroup realises the signature, Theorem \ref{thm:kneser} applies to the stabilizer order $d=|\Stab(A)|$. This order is one of the admissible divisors, so the left side is at least the displayed minimum.
+\end{proof}
+
+We next test the universal form of the bound.
+
+\begin{lemma}
+\label{lem:kneserfalse}
+The inequality of Theorem \ref{thm:kneser} is false when it is asserted for every admissible divisor $d$.
+\end{lemma}
+
+\begin{proof}
+Take $m=4$, $q=4$, $\rho=0$ and $x=(x_1,x_2,x_3)=(3,1,4)$, so $w=(0,13,6,19)$ and $S=\langle4,6,13\rangle$. Then $L_1=\{0,2\}$, $L_3=\{0,2\}$ and $r^*=3$. The divisor $d=1$ is admissible because $4\nmid3$, but $1(2\lceil2/1\rceil-1)=3>2=|L_3|$. The same phenomenon occurs at $m=4$, $q=4$, $\rho=0$, $x=(4,1,4)$ and at $m=4$, $q=6$, $x=(3,3,6)$. Corollaries \ref{cor:prime} and \ref{cor:dichotomy} remain valid because they use only the actual stabilizer $H$.
 \end{proof}
 
 We record the resulting obstruction and the prime case.
@@ -485,6 +519,183 @@ In type I one has $W_0(S)=-1-p_4(|L|-4)$, so the necessary inequality is $p_4(|L
 \end{proof}
 
 We run an exact primitive-offset search over the residual depth-four lists. All $28\,405$ rows of the $n=8$ list return no solution over $1\,304\,880\,009$ search nodes. % claim-ok: exact checks of the paper's own certificates
+
+\section{Level sumsets and the extremal sumset formula}
+\label{sec:sumset}
+
+We first determine the smallest possible size of a sumset in a cyclic group.
+
+\begin{theorem}
+\label{thm:extremalsumset}
+Let $A,B\subseteq\mathbb Z/m\mathbb Z$ be nonempty with $|A|=a$ and $|B|=b$. Then
+\[
+\min|A+B|=\min\Bigl(m,\ \min_{h\mid m}h\bigl(\lceil a/h\rceil+\lceil b/h\rceil-1\bigr)\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $H=\Stab(A+B)$ have order $h$. If $A+B\ne G$, the theorem of Kneser gives $|A+B|\ge|A+H|+|B+H|-h\ge h(\lceil a/h\rceil+\lceil b/h\rceil-1)$. If $A+B=G$, then $|A+B|=m$. Conversely, fix $h\mid m$ and put $g=m/h$, $a'=\lceil a/h\rceil$, $b'=\lceil b/h\rceil$. If $a'\ge g+1$, then $h(a'+b'-1)\ge m$ is trivial. Otherwise take arithmetic progressions $A',B'\subseteq\mathbb Z/g\mathbb Z$ of lengths $a',b'$. Then $|A'+B'|=a'+b'-1\le g$. Lifting to unions of $H$-cosets of sizes at least $a,b$ gives $|A+B|\le h(a'+b'-1)$.
+\end{proof}
+
+We record the level cut and the wrap bound.
+
+\begin{corollary}
+\label{cor:knesercut}
+For $a,b\ge0$ with $a+b+1\le q-1$, one has
+\[
+|L_{a+b+1}|\ge\min\Bigl(m,\ \min_{h\mid m}h
+\bigl(\lceil |L_a|/h\rceil+\lceil |L_b|/h\rceil-1\bigr)\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:sumset}, $L_a+L_b\subseteq L_{a+b+1}$. Apply Theorem \ref{thm:extremalsumset} to $A=L_a$ and $B=L_b$.
+\end{proof}
+
+We next bound $|L_3|$ by reducing a sumset modulo $m$.
+
+\begin{proposition}
+\label{prop:wrapbound}
+Put $N=m-1-\rho$. Then
+\[
+|L_3|\ge2|L_1|-1-\max(0,m-2\rho-1).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $L_1\subseteq[0,N]\subset\mathbb Z$, the integer sumset $L_1+L_1$ has size at least $2|L_1|-1$. Reducing modulo $m$ can identify two sums only if they differ by $m$. The sums lie in $[0,2N]$, so each residue has at most two representatives and the number of collisions is at most $\max(0,2N-m+1)=\max(0,m-2\rho-1)$. By Lemma \ref{lem:sumset} the image lies in $L_3$.
+\end{proof}
+
+We record the exact condition at depth four.
+
+\begin{proposition}
+\label{prop:q4criterion}
+At depth $q=4$, every pair $(i,j)\in X_2\times X_2$ with carry $\kappa(i,j)=-1$ satisfies $(i+j)\bmod m\in X_1\cup X_2\cup X_3$.
+\end{proposition}
+
+\begin{proof}
+If $i,j\in X_2$ and $\kappa(i,j)=-1$, then $w_i+w_j\in I_{2+2-1}=I_3$ by the carry formula of Theorem \ref{thm:carry}. Ap\'ery minimality gives $w_{(i+j)\bmod m}\le w_i+w_j$, so the Ap\'ery element of the residue $(i+j)\bmod m$ lies in a level at most $3$.
+\end{proof}
+
+The condition of Proposition \ref{prop:q4criterion} is needed in addition to the Kneser and wrap conditions. The obstruction applications of the earlier screen use only the Kneser and wrap conditions, so their counts are unchanged.
+
+\section{The support-$\{1,2\}$ conjecture is false}
+\label{sec:support12}
+
+We prove that the proposed inequality $W_0(S)\ge0$ for support-$\{1,2\}$ profiles with $p_2\ge1$ is false. We first record three lemmas on truncation and on three-generator semigroups.
+
+\begin{lemma}
+\label{lem:truncreal}
+Let $m\ge2$, $0\le\rho<m$, $q\ge2$ and $c=qm-\rho$. Let $P_1\subseteq[m,2m-\rho)$ with $m\in P_1$ and $P_2\subseteq[2m-\rho,3m-\rho)$. Put $T=\langle P_1\cup P_2\rangle$ and $S=(T\cap[0,c))\cup[c,\infty)$, and assume that $c-1\notin T$. Then $S$ is a numerical semigroup of multiplicity $m$, conductor $c$ and depth $q$, with $L(S)=T\cap[0,c)$ and $P(S)\cap L=P(T)\cap[0,c)$.
+\end{lemma}
+
+\begin{proof}
+The set $T$ is a subsemigroup of $\mathbb N$ containing $m$, so $m$ is its smallest positive element. The set $S$ contains $0$, is closed under addition, and is cofinite. Its multiplicity is $m$, since $1,\dots,m-1\notin T$ while $m\in T$. All $n\ge c$ lie in $S$, and $c-1\notin S$ by assumption, so the conductor is $c$ and $\lceil c/m\rceil=q$. The identities for $L$ and the primitives below $c$ are immediate from the definition of $S$.
+\end{proof}
+
+We next record a normal form for the three generators.
+
+\begin{lemma}
+\label{lem:normalform}
+Let $m\ge2$, $d\ge3$, $\rho=m-d$, $y=m+d-2$, $v=m+d=y+2$ and $T=\langle m,y,v\rangle$. Then every element of $T$ has a representation $ty+2b+km$ with integers $t\ge0$, $0\le b\le t$ and $k\ge0$.
+\end{lemma}
+
+\begin{proof}
+The generators $y$, $v=y+2$ and $m$ correspond to $(t,b)=(1,0)$, $(1,1)$ and $(0,0)$ with $k=1$. The set of such numbers is closed under addition because $(t,b)+(t',b')=(t+t',b+b')$ with $0\le b+b'\le t+t'$.
+\end{proof}
+
+We next prove an injectivity statement for the family.
+
+\begin{lemma}
+\label{lem:familyinject}
+Let $T\ge3$, and put $s=6T$, $m=(T-1)s+T-2=6T^2-5T-2$, $\rho=s+1$, $y=m+(m-\rho)-2$, $v=2m-\rho$, $q=2T-2$ and $c=qm-\rho$. Then the residues $ty+2b$ modulo $m$ for $0\le b\le t\le T$ are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+Suppose $ty+2b\equiv t'y+2b'\pmod m$ with $0\le b\le t\le T$ and $0\le b'\le t'\le T$. Put $x=t-t'$ and $z=b-b'$. Then $|x|\le T$, $|z|\le T$, and $y\equiv-(\rho+2)\pmod m$, so
+\[
+R x-2z=l m,\qquad R:=\rho+2=6T+3,
+\]
+with $l\in\mathbb Z$ and $(x,z)\ne(0,0)$. Now $|Rx-2z|\le RT+2T=6T^2+5T<2m$ for $T\ge3$, since $2m-(6T^2+5T)=6T^2-15T-4>0$. Hence $l\in\{-1,0,1\}$. If $l=0$, then $Rx=2z$; as $R>2T\ge|2z|$, this forces $x=z=0$. If $l=1$, then $Rx=m+2z\ge m-2T>0$, so $x\ge1$; also $Rx\le m+2T$ gives $x<T$. Further $2z=Rx-m\le R(T-1)-m=2T-1$; since $2z$ is even, $z\le T-1$. For $x\le T-2$ we get $2z\le R(T-2)-m=-4T-4<-2T\le2z$, impossible; for $x=T-1$ we get $2z=2T-1$, which is odd, impossible. The case $l=-1$ reduces to $l=1$ after replacing $(x,z)$ by $(-x,-z)$.
+\end{proof}
+
+We can now prove the first family.
+
+\begin{theorem}
+\label{thm:support12family}
+For every $T\ge15$, put $s=6T$, $m=(T-1)s+T-2$, $\rho=s+1$, $y=m+(m-\rho)-2$, $v=2m-\rho$, $q=2T-2$ and $c=qm-\rho$. Let
+\[
+S_T=\bigl(\langle m,y,v\rangle\cap[0,c)\bigr)\cup[c,\infty).
+\]
+Then $S_T$ has multiplicity $m$, conductor $c$, depth $q$, profile $(2,1,0,\dots,0)$, $n=3$,
+\[
+|L(S_T)|=\frac{T(T+1)(2T+1)}6-2,\qquad W_0(S_T)=-\frac{T^2-15T+6}{2}<0.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $U=(T+1)(T+2)/2$. We first collect the facts about $T$ and $c$. Direct calculation gives $c+m-1=(2T-1)m-6T-2=T v=T(y+2)$.
+
+By Lemma \ref{lem:familyinject}, the $U$ pairs $(t,b)$ with $0\le b\le t\le T$ give distinct residues modulo $m$. Each $ty+2b$ is at most $T(y+2)=c+m-1$. Hence the least element of $T$ in each of these residues lies in $[0,c+m)$. Also $c-1=Tv\bmod m$ is represented only by the pair $(t,b)=(T,T)$, giving values at least $T v>c-1$. So $c-1\notin T$.
+
+For $0\le t\le T-1$ and $0\le b\le t$, put $A_t(b)=(6T+1)(t-1)+2(t-b)$. One has $0\le A_t(b)\le6T^2-9T-4<m$, and $A_t(b)=0$ only for $(t,b)=(1,1)$. Therefore
+\[
+\operatorname{lev}(ty+2b)=2t+\Bigl\lfloor\frac{-A_t(b)}m\Bigr\rfloor
+\]
+equals $0$ for $t=0$, $1$ for $(t,b)=(1,0)$, $2$ for $(1,1)$ and $2t-1$ for $2\le t\le T-1$. All these levels are at most $q-1$, so $ty+2b<c$. For $t=T$, the inequality $m<A_T(b)<2m$ gives $\operatorname{lev}(Ty+2b)=q$, so $Ty+2b\in[c,c+m)$. For $t\ge T+1$, the least value is $(T+1)y>c+m$. Thus $|T\cap[c,c+m)|=U$.
+
+Lemma \ref{lem:truncreal} applies to $P_1=\{m,y\}\subseteq[m,2m-\rho)$ and $P_2=\{v\}\subseteq[2m-\rho,3m-\rho)$. Since $y<2m$, $v<2m$ and $v-y=2$ is not a multiple of $m$, the set $P_1\cup P_2$ is the minimal generating set of $T$. Hence $S_T$ has profile $(2,1,0,\dots,0)$ and $n=3$. By Lemma \ref{lem:truncreal}, $d_q=|T\cap[c,c+m)|=U$ and $p_q=m-U$.
+
+The Ap\'ery elements of levels below $q$ are the values $ty+2b$ with $0\le t\le T-1$ and $0\le b\le t$. Their levels give
+\[
+|L|=\sum_{i=0}^{q-1}(q-i)|X_i|
+=q+(q-1)+(q-2)+\sum_{t=2}^{T-1}(t+1)(q-(2t-1)).
+\]
+Substitution of $q=2T-2$ gives $|L|=T(T+1)(2T+1)/6-2$. Finally $n|L|-q d_q+\rho=3(T(T+1)(2T+1)/6-2)-(2T-2)(T+1)(T+2)/2+(6T+1)=-(T^2-15T+6)/2$. For $T\ge15$ this is negative, since $T^2-15T+6=T(T-15)+6>0$.
+\end{proof}
+
+The first member is $T=15$, with $m=1273$, $\rho=91$, $q=28$, $c=35553$, generators $1273,2453,2455$, $|L|=1238$ and $W_0=-3$. % claim-ok: direct substitution of $T=15$ in Theorem \ref{thm:support12family}
+We also record a second family at depth seven.
+
+\begin{theorem}
+\label{thm:support12q7}
+For every $b\ge2$ and every even $m>6\cdot4^{b-1}$, put $a_t=4^{t-1}$, $i_t=m/2+a_t$ and $w_t=2m+i_t$ for $1\le t\le b$. Then $S_{b,m}=\langle m,w_1,\dots,w_b\rangle\cup[7m,\infty)$ has $q=7$, $\rho=0$, profile $(1,b,0,0,0,0)$, $p_2=b$ and
+\[
+W_0(S_{b,m})=-\binom{b+1}{3}<0.
+\]
+\end{theorem}
+
+\begin{proof}
+Each $w_t=2m+i_t$ lies in $I_2=[2m,3m)$, so the $b$ generators are primitive Ap\'ery elements at level two. A multiset sum of $r$ of the $a_t$ has base-four digits with digit sum $r$. So all multiset sums of a fixed size $r\le3$ are distinct. Sums of different sizes are also distinct. Also the largest two-sum is below $m/3<m/2$ and the largest three-sum is below $m/2$.
+
+The two-fold sums $w_u+w_v=5m+(a_u+a_v)$ lie in $[5m,6m)$ and give $\binom{b+1}{2}$ distinct residues at level five. The three-fold sums equal $7m+(m/2+a_u+a_v+a_w)$ and lie in $[7m,8m)$, giving $\binom{b+2}{3}$ distinct residues at level seven. Four-fold sums are at least $4(2m+m/2)=10m>8m=c+m$, so they are never Ap\'ery. The sets $\{0\}$, $\{i_t\}$, the two-sums and the three-sums have pairwise disjoint residue sets. Taking $S_{b,m}=\langle m,w_1,\dots,w_b\rangle\cup[7m,\infty)$ gives conductor exactly $7m$, because $7m-1$ is not a sum of generators.
+
+The level counts are $\alpha_2=b$, $\alpha_5=\binom{b+1}{2}$ and $\alpha_7=m-1-b-\binom{b+1}{2}$. The exponents give $E:=\sum_{i=1}^{6}(7-i)\alpha_i=5b+2\binom{b+1}{2}=b^2+6b$, and the decomposable Ap\'ery elements number $D:=\binom{b+1}{2}+\binom{b+2}{3}=b(b+1)(b+5)/6$. With $n=b+1$ and $\rho=0$, the identity $W_0=\rho+nE-7D$ gives $W_0=-b(b+1)(b-1)/6=-\binom{b+1}{3}<0$.
+\end{proof}
+
+For $b=2$ this gives the minimal witness $S=\langle14,36,37\rangle\cup[98,\infty)$, with $m=14$, $c=98$, $q=7$, $\rho=0$, $n=3$, profile $(1,2,0,0,0,0)$, $|L|=23$, $p_7=4$, $d_7=10$, $W_0=-1$ and $W=63$.
+
+We next record the exact linear-programming optimum at depths eleven and twelve.
+
+\begin{theorem}
+\label{thm:lpformula}
+Let $q\in\{11,12\}$ and $7\le n\le q$. For the support-$\{1,2\}$ profile $p=(p_1,n-p_1,0,\dots,0)$, the cell-free relaxation optimum is
+\[
+L^{\mathrm{supp}}(q,n,p_1)=
+\begin{cases}
+n\bigl(T_{p_1}-n\bigr),& n<q,\\
+-q(q-p_1),& n=q,
+\end{cases}
+\qquad T_{p_1}:=\frac{p_1(p_1+1)}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound is given by an integer primal solution. It reaches the type capacities at levels $j=3$ or $4$ for $r=2$. It also reaches them at $j=r+2$ for $3\le r\le q-2$ when $n<q$, and at $j=r+1$ for $2\le r\le q-1$ when $n=q$. The matching lower bound is given by a rational dual vector $y\le0$. Exact primal and dual feasibility with equal objective are checked for all $102$ support profiles, $45$ at $q=11$ and $57$ at $q=12$.
+\end{proof}
+
+At $q=11$ the minimum over profiles with $7\le n\le10$ is $n(10-n)$, attained uniquely at $(4,n-3,0^8)$; at $q=12$ the minima at $n=7,8$ are $21,16$, attained at $(4,3)$ and $(4,4)$. % claim-ok: exact primal and dual certificates of Theorem \ref{thm:lpformula}
+The bound is compatible with $W_0(S)\ge B_q(n)$, while $W_0$ can be negative. % claim-ok: exact certificate check of Theorem \ref{thm:lpformula}
 
 \section{Checks and comments}
 \label{sec:checks}

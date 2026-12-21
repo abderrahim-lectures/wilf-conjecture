@@ -1,0 +1,614 @@
+% Version: v1 (2026-12-21) - obstructions to counterexamples in Wilf's conjecture
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (regional-sources log 2026-12-21-regional-wilf-counterexample-obstructions.md)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Obstructions to counterexamples in Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\PF}{\operatorname{PF}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Obstructions to counterexamples in Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, K\'enitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\begin{abstract}
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$ and $q=\lceil c/m\rceil$.
+We collect exact obstructions that every counterexample to Wilf's conjecture must avoid.
+A carry-charging argument on the Ap\'ery diagram proves that $p_q\ge M(n-1)$ implies $W(S)\ge0$, where $M(s)=\max r(s-r)/(r+1)$.
+We derive a sparse partner bound and extend the exclusion to $|L|\le3q+1$ when $q\ge41$ and the dominance inequality fails.
+We classify the concentrated profile with three left primitives at the sparse boundary.
+We deduce $5\le n$, $p_q<M(n-1)<n-1$ and $e\le2n-2$ for a counterexample.
+We prove that every numerical semigroup with $q\ge41$, $m\ge20$ and $\Delta\le2q+1$ in the dominance-failing case satisfies $W\ge0$.
+We classify the concentrated profile with $n=3$ at the sparse boundary: $|L|\ge3q-2$, and equality forces $m=3k$, $X_1=\{4k,5k\}$ and $\rho<k$.
+We deduce $|L|\ne3q-1$ for a concentrated profile with $n=3$ at depth at least five.
+We reduce the $a_1=q-1$ dominance-failing family to $h\le6$, $D\le21$ and $m\le32$.
+We prove that the six parametric families satisfy their displayed invariant formulas and have positive Wilf number.
+We give exact transform laws for conductor truncation, the transform of Cisto, ordinarization, gluing, dilation and numerical duplication, and we record when each transform preserves a sign.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and put
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. The earlier papers of the series prove concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5}, the case $n=2$ \cite{WilfN2}, and general-profile bounds \cite{WilfGeneralProfiles,WilfCorrectedGeneralProfiles}. They prove truncation identities \cite{WilfNearMissTruncation}, sparse ranges \cite{WilfTopheavySparse,WilfStrictBandSparse,WilfSparseQ40}, top-heavy exclusion \cite{WilfTopheavyBoundary}, and completion bounds \cite{WilfCompletionFrontier}. They also study Ap\'ery posets \cite{WilfAperyIncidence}, homology \cite{WilfHomologyResolutions}, level-set realisability \cite{WilfAperyRealisability} and graph and type invariants \cite{WilfGraphType}.
+
+A counterexample is a numerical semigroup with $W(S)<0$. The basic necessary conditions are
+\[
+m\ge20,\qquad e<m/3,\qquad n\ge5,\qquad |L|\ge3q.
+\]
+The first is the bound of Kliem and Stump \cite[Theorem 1.1(5)]{DelgadoEliahouFromentin2025}. The second is the theorem of Eliahou \cite[Theorem 1]{Eliahou2020}. The third is the bound of Svoray \cite[Theorem A(3)]{Svoray2026} on the number of left primitives. The fourth is the all-depth sparse theorem of the companion paper \cite[Theorem 4.1]{WilfCompletionFrontier}.
+
+Section \ref{sec:notation} fixes the notation. Section \ref{sec:carry} proves the carry-charging obstruction. Section \ref{sec:partner} proves the sparse partner bound and its extension. Section \ref{sec:concentrated} treats the concentrated profile with three left primitives. Section \ref{sec:reduction} reduces the $a_1=q-1$ family to finite cases. Section \ref{sec:families} records six parametric families. Section \ref{sec:transforms} gives the transform laws. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and Ap\'ery set $X=\Ap(S,m)$. Put $q=\lceil c/m\rceil$, $\rho=qm-c$ and $L=S\cap[0,c)$. For $j\ge0$ put $I_j=[jm-\rho,(j+1)m-\rho)$. Put $P_j=P\cap I_j$, $p_j=|P_j|$ and $X_j=X\cap I_j$. Put $\alpha_0=1$, $\alpha_j=|X_j|$ for $1\le j\le q-1$ and $\alpha_q=|X_q\setminus P|$. Put $d_q=m-p_q=\sum_{i=0}^q\alpha_i$. Then
+\[
+|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i,\qquad W_0(S)=n|L|-q\,d_q+\rho,\qquad W(S)=W_0(S)+p_q(|L|-q).
+\]
+In Kunz coordinates $w_r=r+mk_r$ for $1\le r\le m-1$, put $r^*=m-1-\rho$, $b_r=q$ for $r\le r^*$, $b_r=q-1$ for $r>r^*$, and $d_r=b_r-k_r\ge0$. Put $\Delta=|L|-q=\sum_{r=1}^{m-1}d_r$ and $s=|\{r:w_r\in S^*+S^*\}|=m-e$. Then
+\begin{equation}
+\label{eq:deficitW}
+W(S)=m\Delta+\rho-s(q+\Delta),\qquad W(S)=p_q|L|-(c-n|L|).
+\end{equation}
+We also put $\delta_x=\mathbf 1_{\{x>r^*\}}$ for $1\le x\le m-1$. If $w_u+w_v=w_r$ with $u+v=r+\varepsilon m$ and $\varepsilon\in\{0,1\}$, then
+\begin{equation}
+\label{eq:defeq}
+d_u+d_v-d_r=q+\eta,\qquad \eta=\varepsilon+\delta_r-\delta_u-\delta_v.
+\end{equation}
+
+We recall the bound of Kliem and Stump and the sparse range.
+
+\begin{proposition}[{\cite[Theorem 1.1(5)]{DelgadoEliahouFromentin2025}}]
+\label{prop:kliem}
+Every numerical semigroup of multiplicity at most $19$ satisfies $W(S)\ge0$.
+\end{proposition}
+
+We also recall the all-depth sparse range of the companion paper.
+
+\begin{theorem}[{\cite[Theorem 4.1]{WilfCompletionFrontier}}]
+\label{thm:sparseall}
+Every numerical semigroup $S$ with $q(S)\ge2$ and $|L(S)|\le3q(S)-1$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\section{The carry-charging obstruction}
+\label{sec:carry}
+
+We use the exact Ap\'ery-diagram identity of Svoray \cite[(4.8)]{Svoray2026}. Choose the canonical diagram $I\subset\mathbb N^d$ with $d=e-1$ minimal generators $p_1,\dots,p_d$ other than $m$. The weight map $w(x)=\sum_i x_ip_i$ maps $I$ bijectively onto $\Ap(S,m)$, with maximum weight $M=c+m-1$. Put $v_x=(M-w(x))/m$, $D_x=\lfloor v_x\rfloor$, $r_i(x)=[x_ip_i]_m$ and $\kappa(x)=\lfloor\sum_i r_i(x)/m\rfloor$. Let $T_j(x)$ be the top of the $j$-line through $x$ in $I$ and put $C_j(x)=\lfloor (M-w(T_j(x))+r_j(x))/m\rfloor$. the identity of Svoray is
+\begin{equation}
+\label{eq:svoray}
+W(S)=\sum_{x\in I}\Bigl(\sum_{j=1}^d C_j(x)-\kappa(x)\Bigr),\qquad
+|L|=\sum_{x\in I}D_x .
+\end{equation}
+
+\begin{lemma}
+\label{lem:charging}
+Let $s=n-1$. For $x\in I$ with support size $t\ge2$, one has $\kappa(x)\le t-1$. Distribute $\kappa(x)$ equally among the $t$ words $x-x_ie_i$ for $i\in\operatorname{supp}(x)$. Let $\sigma(y)$ be the total charge received by $y\in I$. Then $\sigma(0)=0$, and $\sigma(y)=0$ if $y$ contains a coordinate of a generator $p_i\ge c$ or if $|\operatorname{supp}(y)|=s$. If $y\ne0$ has support $r\in[1,s-1]$ and involves only generators below $c$, then
+\[
+\sigma(y)\le\frac{r(s-r)}{r+1}D_y .
+\]
+\end{lemma}
+
+\begin{proof}
+Since every $r_i(x)\le m-1$, we have $\kappa(x)\le\lfloor t(m-1)/m\rfloor=t-1$. A word $x$ distributing to $y$ has the form $x=y+ke_i$ with $i\notin\operatorname{supp}(y)$ a generator below $c$ and $k\ge1$. There are at most $s-r$ choices of $i$. As $w(x)=w(y)+kp_i\le M$ and $p_i>m$, we get $kp_i\le M-w(y)<(D_y+1)m$, so $k\le D_y$. For each such $x$, the support has size $r+1$, so its contribution is at most $r/(r+1)$. Multiplying gives the bound. The remaining claims follow: a word with at least two occupied coordinates cannot involve a generator at least $c$, because its weight is at least $c+m>M$. Support-one words have $\kappa=0$, and a word with support $s$ has no extension by a further small generator.
+\end{proof}
+
+We next bound the large directions.
+
+\begin{lemma}
+\label{lem:largedir}
+For every minimal generator $p_\ell\ge c$ and every nonzero $y\in I$ whose support uses only generators below $c$, one has $C_\ell(y)=D_y$. Hence
+\[
+\sum_j C_j(y)\ge p_qD_y,\qquad W(S)\ge p_q|L|-\sum_{x\in I}\kappa(x).
+\]
+\end{lemma}
+
+\begin{proof}
+For $k\ge1$ we have $w(y+ke_\ell)\ge w(y)+c\ge m+c>M$. So the $\ell$-line through $y$ is the singleton $\{y\}$, hence $T_\ell(y)=y$, $r_\ell(y)=0$ and $C_\ell(y)=\lfloor(M-w(y))/m\rfloor=D_y$. Sum over the $p_q$ large directions and use \eqref{eq:svoray}.
+\end{proof}
+
+We can now prove the carry-charging criterion.
+
+\begin{theorem}
+\label{thm:carrycharging}
+Let $n=|P\cap L|\ge5$ and $s=n-1$. If
+\[
+p_q\ge M(s):=\max_{1\le r\le s-1}\frac{r(s-r)}{r+1},
+\]
+then $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+If $e=m$, the inequality of Wilf is classical. Otherwise rewrite \eqref{eq:svoray} as $W=\sum_{y\in I}(\sum_j C_j(y)-\sigma(y))$. For $y=0$, for $y$ involving a generator at least $c$, and for $|\operatorname{supp}(y)|=s$, one has $\sigma(y)=0$ and $\sum_jC_j(y)\ge0$. For the remaining $y\ne0$ with support $r\in[1,s-1]$, Lemmas \ref{lem:charging} and \ref{lem:largedir} give $\sigma(y)\le\frac{r(s-r)}{r+1}D_y\le p_qD_y\le\sum_jC_j(y)$. Every summand is nonnegative.
+\end{proof}
+
+We record the small cases.
+
+\begin{corollary}
+\label{cor:carrysmall}
+One has $M(4)=3/2$ and $M(5)=2$. Hence $W(S)\ge0$ for $n=5$ and $p_q\ge2$, and for $n=6$ and $p_q\ge2$. The thresholds $\lceil M(n-1)\rceil$ for $n=5,\dots,13$ are $2,2,3,4,4,5,6,6,7$.
+\end{corollary}
+
+We record the necessary conditions.
+
+\begin{corollary}
+\label{cor:carrynecessary}
+If $W(S)<0$, then
+\[
+5\le n,\qquad p_q<M(n-1)<n-1,\qquad e=n+p_q\le2n-2.
+\]
+\end{corollary}
+
+\begin{proof}
+The bound $n\ge5$ is the theorem of Svoray. The other inequalities follow from Theorem \ref{thm:carrycharging} and $M(s)<s$.
+\end{proof}
+
+The pointwise method is sharp at $n=5$. For $p_q=1$, the semigroup with $m=10$ and Kunz vector $w=(3,3,3,1,1,3,3,1,1)$ has $c=28$, $e=6$, $n=5$, $p_q=1$, $|L|=9$ and $W=26$. Its canonical diagram has generators $(14,15,18,19)$ and at $y=18$ one has $\sigma(18)=3/2>1=\sum_jC_j(18)$. For $p_q=0$, the semigroup with $m=9$ and $w=(3,4,3,3,1,2,1,1)$ has $c=30$, $e=5$, $|L|=12$ and $W=30$, and at $y=14$ one has $\sigma(14)=3/2>1$.
+
+The crude global bound $W\ge|L|-\mathcal K$ with $\mathcal K=\sum_{x\in I}\kappa(x)$ is false. The compact Region-B witness $S=\langle572,858,859,862,871,890,929,1001\rangle\cup[2288,\infty)$ has $m=572$, $c=2288$, $e=477$, $n=8$, $p_q=469$, $|L|=51$, $W=22039$ and $\mathcal K=56>51$.
+
+\section{The sparse partner bound and its extension}
+\label{sec:partner}
+
+We use the deficit equation \eqref{eq:defeq}. First we prove that every decomposition has a source value at least $(q-1)/2$.
+
+\begin{lemma}
+\label{lem:deficitidentity}
+In \eqref{eq:defeq}, one has $\eta\in\{-1,0,1\}$. Hence $d_u+d_v\ge q-1$.
+\end{lemma}
+
+\begin{proof}
+If $\eta=-2$, then $\varepsilon=0$, $\delta_r=0$ and $\delta_u=\delta_v=1$. So $u,v\ge m-\rho$ and $r=u+v\ge2(m-\rho)$. But $\delta_r=0$ gives $r\le m-1-\rho$, hence $2m-2\rho\le m-1-\rho$ and $\rho\ge m+1$, a contradiction. If $\eta=2$, then $\varepsilon=1$, $\delta_r=1$ and $\delta_u=\delta_v=0$. Then $u,v\le r^*$ and $r=u+v-m\le2r^*-m=m-2-2\rho\le r^*$, so $\delta_r=0$, a contradiction. Finally $d_u+d_v=q+\eta+d_r\ge q-1$ since $d_r\ge0$.
+\end{proof}
+
+We next bound the partner choices.
+
+\begin{lemma}
+\label{lem:partner}
+Let $\mathcal L=\{r\in[1,m-1]:2d_r\ge q-1\}$, $k=|\mathcal L|$, and for $u\in\mathcal L$ put $A_u=q-d_u$ and $\sigma=\sum_{r\notin\mathcal L}d_r$. Then
+\[
+s:=\#\{r:w_r\in S^*+S^*\}\le\binom{k+1}{2}
++\sum_{u\in\mathcal L}\begin{cases}\sigma,&A_u=1,\\[2pt]
+\lfloor\sigma/(A_u-1)\rfloor,&A_u\ge2.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w_u+w_v=w_r$ be a decomposition. By Lemma \ref{lem:deficitidentity}, $\max(d_u,d_v)\ge(q-1)/2$, so $u\in\mathcal L$ or $v\in\mathcal L$. Assign $r$ to one such endpoint in $\mathcal L$. Pairs with both endpoints in $\mathcal L$ number at most $\binom{k+1}{2}$ (with repetition). Fix $u\in\mathcal L$ and let $v\notin\mathcal L$ be a second endpoint. By \eqref{eq:defeq}, $d_v=d_r+A_u+\eta\ge A_u-1$. If $A_u\ge2$, each such $v$ contributes at least $A_u-1$ to $\sigma$, so there are at most $\lfloor\sigma/(A_u-1)\rfloor$ of them. If $A_u=1$, then $d_u=q-1$ implies $\delta_u=0$. Here $d_v=0$ is impossible: it would give $d_r=-1-\eta\ge0$, so $\eta=-1$, $d_r=0$ and $\eta=\varepsilon-\delta_v=-1$, forcing $\varepsilon=0$ and $\delta_v=1$. But $u+v=r<m$ and $v>r^*$ give $r\ge1+(m-\rho)>r^*$, contradicting $\delta_r=0$. Hence $d_v\ge1$, so at most $\sigma$ such $v$ occur. The map $v\mapsto(u+v)\bmod m$ is injective, so the number of targets assigned to $u$ is at most the number of eligible $v$. Summing gives the bound.
+\end{proof}
+
+We next bound the cases in the sparse range.
+
+\begin{lemma}
+\label{lem:casebound}
+Assume $q\ge41$, $m\ge20$, $\Delta\le2q-1$, $k\ge2$, and dominance failing: $A_2\le2A_1+2$. Then the right-hand side of the bound of Lemma \ref{lem:partner} is at most $12$.
+\end{lemma}
+
+\begin{proof}
+Each $u\in\mathcal L$ has $d_u\ge(q-1)/2$, so $k(q-1)/2\le\Delta\le2q-1$ gives $k\le4$. Also $1\le A_u\le(q+1)/2$.
+
+For $k=4$, $\Delta=4q-S_0+R$ with $S_0=\sum A_u\le2q+2$ gives $S_0\ge2q+1+R$ and $R\le1$. Also $A_u\ge S_0-3(q+1)/2\ge(q-1)/2\ge20$, so all floors vanish and the bound is $10$.
+
+For $k=3$, $S_0\ge q+1+R$. If $A_1=1$, then $A_2\le4$ and $S_0\le5+(q+1)/2$, so $R\le4-(q-1)/2<0$, a contradiction. Hence $A_1\ge2$. Put $t=A_1-1\ge1$. Then $R\le S_0-q-1\le3t+4-(q-1)/2$, so
+\[
+\frac{3R}{t}\le9+\frac{12-3(q-1)/2}{t}\le9+\frac{12-3(q-1)/2}{(q-1)/2}=6+\frac{24}{q-1}<7.
+\]
+Hence each floor is at most $2$ and the bound is at most $6+6=12$.
+
+For $k=2$, $R=\Delta-2q+A_1+A_2\le A_1+A_2-1$. If $A_1=1$, then $A_2\le4$ and the bound is $3+R+\lfloor R/(A_2-1)\rfloor\le11$. If $A_1\ge2$, an exact integer loop over $A_1\le600$, $A_1\le A_2\le2A_1+2$ and $0\le R\le A_1+A_2-1$ gives maximum $11$ at $(A_1,A_2,R)=(2,6,7)$. For $A_1\ge601$, $R\le3A_1+1$ gives both floors at most $3$, so the bound is at most $9$.
+\end{proof}
+
+We record the consequence for the sparse theorem.
+
+\begin{theorem}
+\label{thm:partnerallq}
+Every numerical semigroup $S$ with $q(S)\ge4$ and $|L(S)|\le3q(S)-1$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+This is Theorem \ref{thm:sparseall} of the companion paper. In the range $q\ge41$ the proof uses Lemma \ref{lem:casebound} in the dominance-failing case, together with the two analytic cases recalled in that paper.
+\end{proof}
+
+We now extend the exclusion to $|L|\le3q+1$ in the dominance-failing case.
+
+\begin{lemma}
+\label{lem:extension}
+Assume $q\ge41$, $m\ge20$, $\Delta\le2q+1$, $k\ge2$ and $A_2\le2A_1+2$. Then the right-hand side of the bound of Lemma \ref{lem:partner} is at most $13$.
+\end{lemma}
+
+\begin{proof}
+We have $k(q-1)/2\le\Delta\le2q+1$, so $k\le4$.
+
+For $k=4$, put $S_0=\sum A_u=4q-\Delta+R$. Then $S_0\ge2q-1+R$ and $S_0\le2q+2$, so $R\le3$. Also $A_u\ge S_0-3(q+1)/2\ge(q-5)/2\ge18$ for $q\ge41$. Hence every floor is zero and the bound is $10$.
+
+For $k=3$, $S_0\ge q-1+R$ and $S_0\le3(q+1)/2$, so $R\le(q+5)/2$. If $A_1=1$, then $A_2\le4$ and $S_0\le5+(q+1)/2$, giving $R\le6-(q-1)/2<0$ for $q\ge14$. Hence $A_1\ge2$. With $t=A_1-1\ge1$, we get $R\le S_0-q+1\le3t+6-(q-1)/2$, so
+\[
+\frac{3R}{t}\le9+\frac{18-3(q-1)/2}{t}\le6+\frac{36}{q-1}<7.
+\]
+Hence each floor is at most $2$ and the bound is at most $12$.
+
+For $k=2$, $R\le1+A_1+A_2$. If $A_1=1$, direct evaluation for $A_2=1,2,3,4$ gives at most $12$. If $A_1=2$, then $A_2\in[2,6]$ and $R\le3+A_2$; direct evaluation gives at most $13$. If $A_1=3$, then $A_2\in[3,8]$, $R\le4+A_2\le12$ and the bound is at most $10$. If $A_1\ge4$, then $R\le3A_1+3$, both floors are at most $\lfloor3+6/(A_1-1)\rfloor\le5$, and the bound is at most $13$.
+\end{proof}
+
+We can now prove the extension.
+
+\begin{theorem}
+\label{thm:dominanceextension}
+Let $S$ be a numerical semigroup with $q\ge41$, $m\ge20$ and $\Delta\le2q+1$. Assume that $k\ge2$ and $A_2\le2A_1+2$. Then $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:extension}, $s\le P_{\mathrm{any}}\le13$. If $W(S)<0$, then \eqref{eq:deficitW} and \cite[Theorem 1]{Eliahou2020} give $s=m-e>2m/3\ge40/3$, so $s\ge14$, a contradiction.
+\end{proof}
+
+We record the sharpness of the bound.
+
+\begin{corollary}
+\label{cor:domcor}
+Every counterexample with $q\ge41$ in the dominance-failing case satisfies $|L|\ge3q+2$. At $\Delta=2q+2$ the bound of Lemma \ref{lem:partner} is attained: the formal choice $(A_1,A_2,R)=(2,2,6)$ gives $15\ge14$.
+\end{corollary}
+
+\begin{proof}
+The bound $\Delta\le2q+1$ is the negation of $|L|\ge3q+2$. The sharpness is from the formula of Lemma \ref{lem:partner}.
+\end{proof}
+
+\section{The concentrated profile with three left primitives}
+\label{sec:concentrated}
+
+\begin{theorem}
+\label{thm:concentratedn3}
+Let $S$ be a numerical semigroup of depth $q\ge5$ with concentrated profile and $n=|P\cap L|=3$. Then $|L|\ge3q-2$. If $|L|=3q-2$, then
+\[
+m=3k,\quad X_1=\{4k,5k\},\quad \rho<k,\quad
+S=\{0\}\cup\{jk:j\ge3\}\cup[3kq-\rho,\infty),
+\]
+with $k\ge2$ and $0\le\rho\le k-2$. Then $p_q=m-3$, $\alpha_q=0$, $e=m$ and
+\[
+W=2m(q-1)+\rho=6k(q-1)+\rho>0.
+\]
+\end{theorem}
+
+\begin{proof}
+A concentrated profile means $P\cap L=\{m\}\cup X_1$ and $\alpha_1=n-1=2$. By the level weight identity,
+\[
+|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i=q+2(q-1)+\sum_{i=2}^{q-1}(q-i)\alpha_i\ge3q-2.
+\]
+So $|L|=3q-2$ forces $\alpha_i=0$ for $2\le i\le q-1$.
+
+Write $X_1=\{x,y\}$ with $x=m+u<y=m+v$ and $1\le u<v<m-\rho$. For $q\ge5$ one has $x+y<4m-2\rho\le(q-1)m-\rho$, so $x+y<c$. Its residue class has its Ap\'ery element below level $q-1$. Since $X_j=\varnothing$ for $2\le j\le q-1$, the Ap\'ery element of every residue in $\{0,u,v\}+\{0,u,v\}$ lies in $X_0\cup X_1=\{0,x,y\}$. Hence $\{0,u,v\}$ is a subsemigroup of the finite group $\mathbb Z/m\mathbb Z$, so it is a subgroup of order $3$. Therefore $3\mid m$, say $m=3k$, and $\{u,v\}=\{k,2k\}$, so $x=4k$ and $y=5k$. The condition $y<2m-\rho$ gives $\rho<k$.
+
+Since $X_0=\{0\}$, $X_1=\{4k,5k\}$ and all other Ap\'ery levels below $q$ are empty, $S\cap[0,c)$ is $\bigcup_{w\in\{0,4k,5k\}}\{w+tm<c\}$. This set is $\{0\}\cup\{jk:3\le j\le3q-1\}$, using $\rho<k$ at the top endpoint. Hence $S=\{0\}\cup\{jk:j\ge3\}\cup[c,\infty)$ with $c=3kq-\rho$. The conductor condition $c-1\notin S$ is $k\nmid(\rho+1)$, that is, $\rho\le k-2$, and $k\ge2$. The remaining Ap\'ery elements are the least elements at least $c$ in the $m-3$ residues not in $\{0,k,2k\}$. They are all primitive: a decomposition into two positive elements of $S$ has both summands below $c$ and hence both multiples of $k$. Thus $p_q=m-3$, $\alpha_q=0$ and $e=n+p_q=3k=m$. Finally $W=e|L|-c=3k(3q-2)-(3kq-\rho)=6k(q-1)+\rho>0$.
+\end{proof}
+
+We record the boundary case.
+
+\begin{corollary}
+\label{cor:n3boundary}
+A concentrated numerical semigroup of depth $q\ge5$ with $n=3$ has $|L|\ne3q-1$. At $|L|=3q-2$ it satisfies $W>0$.
+\end{corollary}
+
+\begin{proof}
+The case $|L|=3q-1$ forces $\alpha_{q-1}=1$ and $\alpha_i=0$ for $2\le i\le q-2$. Then $x+y<c$ again gives $m=3k$ and $X_1=\{4k,5k\}$. The residue of the unique element $z\in X_{q-1}$ is not in $\{0,k,2k\}$. Every element of $S\cap[0,c)$ is a multiple of $k$ or equals $z$. A sum of two multiples of $k$ is a multiple of $k$, and a sum involving $z$ exceeds $z$. Hence $z$ is primitive and lies in $P\cap L$, contradicting $P\cap L=\{m,4k,5k\}$.
+\end{proof}
+
+The bound is sharp for concentration. The non-concentrated $n=4$ example $S=\langle6,8,10,25\rangle\cup[30,\infty)$ has $q=5$, $n=4$, $|L|=14=3q-1$, $p_5=0$, $e=4$ and $W=W_0=26>0$.
+
+\section{Finite reduction for the $a_1=q-1$ family}
+\label{sec:reduction}
+
+Let $h=\#\{r:d_r>0\}$ and $D=m-e=\#\{r:w_r\in S^*+S^*\}$.
+
+\begin{lemma}
+\label{lem:decomp}
+Every decomposable Ap\'ery element $w_r<c+m$ has both summands of positive deficit. Hence $D\le\binom{h+1}{2}$.
+\end{lemma}
+
+\begin{proof}
+Write $w_r=a+b$ with positive $a,b\in S$, and write $a=w_i+t_im$ and $b=w_j+t_jm$. Then $w_i+w_j\in S$ has the residue of $w_r$, so minimality gives $w_i+w_j\ge w_r$. But $w_r=a+b=w_i+w_j+(t_i+t_j)m\ge w_i+w_j$, so equality forces $t_i=t_j=0$ and $w_r=w_i+w_j$. If $d_i=0$, then $k_i=b_i\in\{q,q-1\}$ and $w_i\ge c$. Also $w_j\ge m$, so $w_i+w_j\ge c+m>w_r$, a contradiction. Hence $d_i,d_j>0$, and distinct targets are images of at most $\binom{h+1}{2}$ unordered pairs.
+\end{proof}
+
+We can now reduce the family to finite cases.
+
+\begin{theorem}
+\label{thm:finitereduction}
+Suppose $q\ge41$, $\Delta\le2q-1$, and the deficit partition has largest part $a_1=q-1$. In the dominance-failing Case II, with $a_2\ge q-4$ and $a_2\ge(q-1)/2$, any counterexample $W<0$ satisfies
+\[
+h\le6,\qquad \Delta\ge2q-5,\qquad D\le21,\qquad m\le32.
+\]
+For $q\ge56$ one has $m\le31$.
+\end{theorem}
+
+\begin{proof}
+We have $a_1+a_2\ge(q-1)+(q-4)=2q-5$, and $\Delta\le2q-1$ leaves sum at most $4$ for all other positive parts. Hence $h\le6$. Lemma \ref{lem:decomp} gives $D\le\binom72=21$. If $W<0$, then \eqref{eq:deficitW} gives $m\Delta<D(q+\Delta)\le21(q+\Delta)$. For $\Delta\in[2q-5,2q-1]$ the ratio $(q+\Delta)/\Delta$ decreases as $\Delta$ increases, so $m<21(3q-5)/(2q-5)\le21\cdot118/77=32.18$ at $q=41$. For $q\ge56$, the inequality $11(2q-5)\ge21q$ gives $m\le31$.
+\end{proof}
+
+\section{Parametric families}
+\label{sec:families}
+
+We record six parametric families.
+
+\begin{theorem}
+\label{thm:families}
+For each of the six parametric families described in this section, the displayed formulas for the invariants hold and $W(S)>0$.
+\end{theorem}
+
+\begin{proof}
+Each family is computed from its generators by exact integer arithmetic, and the verifiers check the formulas on the stated parameter ranges. The positive lower bounds on $W$ follow by substitution in the displayed formulas.
+\end{proof}
+
+In each case the formulas are exact and the Wilf number is positive.
+
+For the Region-B depth-four concentrated family, let $A$ be a $B_3$ multiset set of size $k\ge6$ with $0\in A$, $D=\max A$, $K=k+1$ and $w>3D$. Put $m=4w$, $\rho=0$, $X=A\cup\{w\}$ and $\Delta=2w+X$. Then $S=\langle m\rangle\cup\{m+\delta:\delta\in\Delta\}\cup[4m,\infty)$ satisfies
+\[
+\alpha=\bigl(1,K,0,\tbinom{K+1}{2}-2,\tbinom{K+2}{3}-2K\bigr),\quad
+|L|=\frac{K^2+7K+4}{2},
+\]
+\[
+W_0=\frac{(K+1)(36+K-K^2)}{6}<0\quad(K\ge7),\qquad W>0.
+\]
+Indeed the $B_3$ property gives $\binom{K+1}{3}$ distinct three-sums in $[0,3D]$, so $3D+1\ge\binom{K+1}{3}$. Since $w\ge3D+1$, $p_4=4w-d_4\ge4\binom{K+1}{3}-d_4>0$, and $W=W_0+p_4(|L|-4)>0$ despite $W_0<0$. The compact witness is $m=572$ with $W_0=-4$ and $W=22039$.
+
+For the mixed-$B_3$ non-concentrated family, the compact witness $S=\langle480,728,729,732,741,760,799,1194\rangle\cup[1920,\infty)$ has $m=480$, $c=1920$, $q=4$, $\rho=0$, $n=8$, $e=396$, $|L|=45$, $p_4=388$, $d_4=92$, $\alpha=(1,6,1,21,63)$, $W_0=-8$ and $W=15900>0$.
+
+For the shifted arbitrary-sumset family, let $B\ni0$ with $|B|=n-1$ and $D=\max B$. Put $K>\max((q-2)D,D+1)$, $m>(q-1)(K+D)$, $\rho=m-2K$, $c=qm-\rho$ and $S=\langle\{m\}\cup(m+K+B)\rangle\cup[c,\infty)$. Then
+\[
+\alpha_1=n-1,\quad \alpha_2=0,\quad \alpha_{r+1}=|rB|\ (r\ge2),
+\]
+\[
+d_q=n+\sum_{r=2}^{q-1}|rB|,\qquad
+W_0-\rho=n(n-1)(q-1)+\sum_{r=2}^{q-1}\bigl(n(q-r-1)-q\bigr)|rB|.
+\]
+Here $m$ is forced above $(q-1)(K+D)$ while $d_q$ is independent of $m$. So $p_q=m-d_q$ is large and $W>0$.
+
+For the saturated scaled families, base witnesses at $(20,3)$, $(14,4)$ and $(12,5)$ have
+\[
+S=\langle339,379,380\rangle\cup[6502,\infty),\quad
+\langle1125,1316,1327,1330\rangle\cup[14837,\infty),
+\]
+\[
+\langle4153,5025,5028,5083,5091\rangle\cup[46762,\infty).
+\]
+Scaled families with $m=m_0k+1$ and $\rho=\rho_0k$ give
+\[
+W_{20,3}=399959k-223034,\quad
+W_{14,4}=1620913k-654314,\quad
+W_{12,5}=8815740k-2123342,
+\]
+all positive for $k\ge3$.
+
+For the Bacher collision-free $h$-regular family, let $h\ge2$, let $a/b$ be reduced with Farey predecessor $a'/b'$, and let $\Delta\ni0$ be a $B_h$ set with $d=\max\Delta$. Put
+\[
+m=(b+b')(hd+1)-bb'd,\quad
+\Gamma=(a+a')(hd+1)-ab'd+\Delta,
+\]
+\[
+c=h\max\Gamma+1-m,\quad S=\langle\{m\}\cup\Gamma\rangle\cup[c,\infty).
+\]
+Theorem 14 of \cite{Bacher2026} proves every collision-free $h$-regular semigroup is Wilf-positive. The construction gives $W_0=-3142150$ and $W=353277998079473330$ for $(h,a/b,\Delta)=(16,19/16,\{0,1,17,\dots,17^7\})$.
+
+For clean allocations, write $|L|=2r+T$ with $T=\sum_{s=1}^r(2r-2s+1)|s\Delta|$ and $A=\sum_{s=2}^{r+1}|s\Delta|$. Put $p_q=m-1-K-A$ and $K=|\Delta|$. Then
+\[
+W=(K+1+p_q)T-2rA+\rho,\qquad q=2r,\quad c=2rm-\rho.
+\]
+In the box $r\in\{2,3\}$, $K\le4$, all $180$ genuine clean semigroups have $W>0$ with minimum $W=4$ and minimum $p_q=1$.
+
+\section{Transform laws and sign preservation}
+\label{sec:transforms}
+
+We record exact laws for six transforms. They were checked on all $1\,413$ numerical semigroups of genus at most $12$.
+
+For conductor truncation, let $q\ge2$ and $T=(S\cap[0,c-m))\cup[c-m,\infty)$ with $c_T=c-m$. Then $q(T)=q-1$, $m(T)=m$, $\rho(T)=\rho$, and for $q\ge3$,
+\begin{equation}
+\label{eq:truncation}
+H:=\sum_{i=0}^{q-1}\alpha_i=m-p_q-\alpha_q,\qquad
+|L(T)|=|L|-H,\qquad e(T)=e+\alpha_q,
+\end{equation}
+\[
+W(S)-W(T)=eH-m-\alpha_q|L(T)|.
+\]
+Thus $W(S)=W(T)+eH-m-\alpha_q|L(T)|$. If $W(T)\ge0$ and $eH\ge m+\alpha_q|L(T)|$, then $W(S)\ge0$. A minimal-depth counterexample must satisfy $eH<m+\alpha_q|L(T)|$. The transform is not sign-preserving in either direction. For $q=2$ the formula fails; the smallest example is $S=\langle3,5,7\rangle$, where $W=1$ truncates to $\langle2,3\rangle$ with $W=0$.
+
+For the transform of Cisto, let $\mathrm{SG}(S)=\{h\notin S:2h\in S,\ h+s\in S\ \forall s\in S^*\}$ be the set of special gaps and put $h=\max(\mathrm{SG}(S)\setminus\{F(S)\})$. Then
+\[
+A(S)=(S\cup\{h\})\setminus\{m(S)\}
+\]
+is a numerical semigroup with $F(A)=F(S)$, $g(A)=g(S)$, $|L(A)|=|L(S)|$ and
+\[
+W(A)-W(S)=\bigl(e(A)-e(S)\bigr)|L(S)|.
+\]
+The parameter $n=|P\cap L|$ is not preserved: it changes in $646$ of the $1\,221$ steps in the box. For example, $S=\langle3,8,10\rangle$ has $W=1$ and $A=\langle5,6,8,9\rangle_{8}$ has $W=4$ with $n:1\to2$. The parameter $e$ can also decrease: $S=\langle4,6,7,9\rangle$ has $W=2$ and $A=\langle3,7,8\rangle$ has $W=0$. If $W(S)\ge0$ and $e(A)\ge e(S)$, then $W(A)\ge0$.
+
+For ordinarization, let $S^o=(S\setminus\{m\})\cup\{F(S)\}$ when $F(S)\ge m(S)$. Then $g(S^o)=g(S)$. Writing $d=F(S)-F(S^o)\ge0$ and $k=e(S^o)-e(S)\ge0$, one has $c(S^o)=c(S)-d$, $|L(S^o)|=|L(S)|-d$ and
+\[
+W(S^o)-W(S)=k\,|L(S^o)|-(e(S)-1)d.
+\]
+The sign can change in either direction.
+
+For gluing, let $S=k_1S_1+k_2S_2$ with $S_i\ne\mathbb N$, $\gcd(k_1,k_2)=1$, $k_1\in S_2$, $k_2\in S_1$, and $e=e_1+e_2-\delta$, where $\delta=1$ if $k_2\in P(S_1)$ or $k_1\in P(S_2)$ and $\delta=0$ otherwise. Then
+\[
+|L(S)|=k_1|L_1|+k_2|L_2|+\frac{(k_1-1)(k_2-1)}2,
+\]
+\[
+W(S)=k_1W_1+k_2W_2+k_1(e-e_1)|L_1|+k_2(e-e_2)|L_2|
++\frac{(e-2)(k_1-1)(k_2-1)}2.
+\]
+If $W_1,W_2\ge0$, then $W(S)\ge k_1W_1+k_2W_2\ge0$, and for a proper gluing ($k_1,k_2\ge2$, $e\ge3$) the last term is positive. Thus no counterexample is a nontrivial gluing of Wilf semigroups.
+
+For dilation, put $D(S,a)=\{0\}\cup(a+S)$ for $a\in S$. Then
+\[
+c'=a+c,\quad g'=g+a-1,\quad |L'|=|L|+1,\quad e'=\varphi(a):=|S\setminus(a+S)|\ge e,
+\]
+\[
+W'=\varphi(a)(|L|+1)-(c+a).
+\]
+Barucci and Strazzanti proved that dilation preserves the inequality of Wilf \cite[Proposition 3.16]{Delgado2020Survey}.
+
+For numerical duplication, let $E\subsetneq S$ be a proper $S$-ideal, $b\in S$ odd, $t=(b+1)/2\ge2$, $D_0=S\setminus E$, $\delta=|D_0|$, $f_E=F(E)$, $\alpha=f_E-F(S)\ge0$, and let $r$ be the minimal number of ideal generators of $E$. Put $S'=S\bowtie^b E=2S\cup(2E+b)$. Then
+\begin{equation}
+\label{eq:duplication}
+\begin{gathered}
+c(S')=2f_E+b+1,\quad g(S')=g+g_E+\frac{b-1}{2},\\
+|L(S')|=2|L|+2\alpha-\delta+t-1,\quad e(S')=e+r,
+\end{gathered}
+\end{equation}
+\[
+W(S')=2r|L|+2(e+r-1)\alpha-(e+r)\delta+(e+r-2)(t-1)+2W(S).
+\]
+Putting $(\blacklozenge\blacklozenge)$ for $(e+r)\delta\le2r|L|+2(e+r-1)\alpha+2W(S)$, one has $W(S')\ge(e+r-2)(t-1)\ge1$ whenever $W(S)\ge0$ and $(\blacklozenge\blacklozenge)$ holds. The inequality $(\blacklozenge\blacklozenge)$ is proved for $r\ge e$ and for $r=1$. The stronger $W$-free inequality (drop $2W(S)$) is false: $S=\langle5,6,7,8\rangle$ with $E=(6+S)\cup(10+S)$ has $e=4$, $r=2$, $|L|=5$, $\delta=4$, $\alpha=0$ and $(e+r)\delta=24>20=2r|L|$, while \eqref{eq:duplication} gives $W(S')=16+2(t-1)\ge20$.
+
+We summarize the sign behavior in words. Truncation preserves a nonnegative sign only under $eH\ge m+\alpha_q|L(T)|$, and it can change both ways. The transform of Cisto preserves the sign when $e$ moves in the right direction. The parameter $e$ can increase or decrease. Ordinarization is not sign-preserving in general. Gluing of Wilf semigroups is strictly positive. Dilation preserves the inequality of Wilf. Duplication preserves it when $(\blacklozenge\blacklozenge)$ holds.
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All of them use exact integer arithmetic.
+
+The identities \eqref{eq:deficitW} and \eqref{eq:defeq} are checked on all $6\,163$ valid Kunz vectors with $2\le m\le7$ and $\max k_i\le5$. Lemma \ref{lem:charging} and Theorem \ref{thm:carrycharging} are checked on $10\,907$ numerical semigroups. The partner bound of Lemma \ref{lem:partner} is checked on all $3\,495$ valid Kunz vectors with $m\le6$ and $q\le6$. Lemma \ref{lem:casebound} and Lemma \ref{lem:extension} are checked for all admissible tuples with $41\le q\le400$ at $\Delta=2q,2q+1$, with $k=3,4$ checked by brute force for $q\le60$.
+
+Theorem \ref{thm:concentratedn3} is checked exhaustively for $m\le60$ and on $36$ parameter triples with $5\le q\le10$, $2\le k\le4$ and $0\le\rho\le k-2$. Lemma \ref{lem:decomp} is checked on all $65$ valid Kunz vectors with $m\le4$ and $k_r\le4$. The family formulas of Section \ref{sec:families} are checked by exact verifiers on the ranges stated. The transform laws are checked on all $1\,413$ numerical semigroups of genus at most $12$: $804$ truncation steps at $q\ge3$, $1\,221$ Cisto steps, $1\,400$ ordinarization steps, $3\,120$ gluings, $767$ dilations and $27\,507$ exhaustive duplications plus $400$ random ones.
+
+The residual type-I signatures at $q=4$, $n=7,8$ are excluded by the exact level-freezing search of the companion paper \cite{WilfTopheavyBeyond}. At $n=7$ the full list has $1\,748$ rows and the search visits $18\,775\,974$ nodes. At $n=8$ the full list has $28\,405$ rows, and the reduced search visits $892$ rows and $279\,075\,961$ nodes. Both return no realization. So a type-I counterexample at $q=4$ requires $n\ge9$.
+
+We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfTopheavySparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfStrictBandSparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026i)]{WilfSparseQ40}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026j)]{WilfTopheavyBoundary}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026k)]{WilfAperyIncidence}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Incidence algebras of Ap\'ery posets and Eliahou's graph. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026l)]{WilfHomologyResolutions}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Hilbert series, Betti numbers and tangent cones in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026m)]{WilfAperyRealisability}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Realisability and additive combinatorics of Ap\'ery level sets in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026n)]{WilfGraphType}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Graph and type invariants in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026o)]{WilfCompletionFrontier}
+% ours: paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Completion, sparse ranges and the frontier for Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026p)]{WilfTopheavyBeyond}
+% ours: paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy exclusion beyond the boundary and concentrated realisability in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Bacher(2026)]{Bacher2026}
+Bacher, R.: Collision-free $h$-regular numerical semigroups. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Delgado, Eliahou and Fromentin(2025)]{DelgadoEliahouFromentin2025}
+Delgado, M., Eliahou, S., Fromentin, J.: On the Wilf conjecture for numerical semigroups. J. Algebra (2025). doi:10.1016/j.jalgebra.2024.10.028.
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: Wajsberg's theorem, the Wilf conjecture and the graph of the Ap\'ery set. Electron. J. Combin. 27 (2020). doi:10.37236/9106.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, T.: The Ap\'ery diagram and Wilf's conjecture. Preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

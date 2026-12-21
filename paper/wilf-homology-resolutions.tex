@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - homology and resolutions at the Apery set
+% Version: v2 (2026-12-21) - homology and resolutions at the Apery set; compressed quotients at every depth, top Betti numbers and type equality
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these identities)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,11 +40,13 @@
 \allowdisplaybreaks
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\PF}{\operatorname{PF}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\type}{\operatorname{type}}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -70,6 +72,20 @@ When the tangent cone is Cohen--Macaulay, its Hilbert series is the sum of $t^{\
 Every two-generated semigroup has a Cohen--Macaulay tangent cone and satisfies $W_0(S)=W(S)=0$.
 The criterion shows that the tangent cone of the depth-four near-miss $\langle14,22,23\rangle\cup[56,\infty)$ is not Cohen--Macaulay, although its Hilbert function is nondecreasing.
 We also report exact counterexamples to several proposed bounds.
+We prove that every numerical semigroup of depth two satisfies $W_0\ge\rho\ge0$.
+We refute three conjectures of the incidence-algebra paper by explicit depth-two witnesses.
+We prove that $Q_1\simeq k[Y]/(Y)^2$ and $Q_w\simeq k[Y]/(Y)^q$ for $w\ge2$ when $rX_1\subset X\cap I_{r+1}$ and $qX_1\cap X$ is empty.
+We show that for every $q\ge4$ and $n\ge2$ there exists a numerical semigroup of depth $q$ and concentrated profile $(n,0,\dots,0)$ satisfying the hypotheses of the compressed quotient theorem.
+We prove the Eliahou--Kervaire Betti numbers of these quotients.
+We prove the top Betti number and regularity formulas, a tangent stabilization bound, and the equivalence $t=|X_q|$ with $\Max X=X_q$.
+We show that the semigroup $S_{11}$ has non-compressed quotients with $H(Q_1)=(1,3,3,3)$.
+We show that the semigroup $S_{12}$ has non-compressed quotients with $H(Q_1)=(1,3,3,3)$ and $H(Q_2)=(1,11,6,3)$.
+We show that the semigroups $\langle20,21\rangle\cup[99,\infty)$, $\langle20,21,22\rangle\cup[99,\infty)$ and $\langle20,21,23\rangle\cup[99,\infty)$ have non-compressed quotients, the last a Cohen--Macaulay one.
+We prove $\beta_{e-1,s}=1$ if and only if $s-\sum P\in\PF(S)$, and $\operatorname{reg}_R(k[S])=\sum P+c-e$.
+We prove $d_k(w)=d_w(w)$ for $k\ge w$ and $\dim\operatorname{gr}_m(k[S])_d=m$ for $d\ge D_0$.
+We show that $t=|X_4|$ does not force $W_0<0$, with the witness $\langle3,7\rangle_{12}$.
+We show that $t=|X_5|$ with $\alpha_5\ge4$ does not force $W_0<0$, with the witness $\langle22,24,27\rangle_{90}$.
+We show that $\alpha_4\ge n+1$ does not force $t=|X_4|$, with the witness $\langle29,32,33,38,41,48,53,63,66\rangle_{89}$.
 \end{abstract}
 
 \section{Introduction}
@@ -361,6 +377,8 @@ With $h_1=s$, $h_2=\binom{s+1}2$ and $h_3=\binom{s+2}3$, the equalities are dire
 
 We record the consequence for the bound at depth four.
 
+We record the existence at every depth.
+
 \begin{corollary}
 \label{cor:nobetti}
 No inequality valid for all standard graded algebras improves the bound $W_0(S)\ge-\binom n3$ on the family of Proposition \ref{prop:ef33}.
@@ -493,6 +511,206 @@ The four depth-four near-misses with $W_0=-1$ are
 \]
 We find the obstruction tuples $(61,2,4,3)$, $(69,2,4,3)$, $(70,2,4,3)$ and $(74,2,4,3)$ respectively. We find the obstruction $(96,2,5,3)$ for the depth-five example $\langle19,26,27\rangle_{90}$. We find the obstruction $(244,2,4,3)$ for the genus-$221$ example $\langle60,91,94,98\rangle_{240}$, and $(198,4,6,5)$ for $\langle32,54,55\rangle_{192}$. % claim-ok: exact checks of the paper's own certificates
 
+
+\section{Compressed Ap\'ery quotients at every depth}
+\label{sec:compressed}
+
+Let $A=P\cap L$, $B=A\setminus\{m\}$ with $|B|=n-1$, and $\widetilde A=\{0\}\cup A$. Put
+\[
+R=\mathbb K[t^bu:b\in\widetilde A],\qquad U=t^0u,
+\]
+\[
+J_{\mathrm{Ap}}=(t^\nu u^r:\nu\in r\widetilde A,\ \nu-m\in S),\qquad
+J_{\mathrm{hi}}^{(w)}=(t^\nu u^r:r\ge1,\ \nu\in rA,\
+\nu\ge (r+w)m-\rho),
+\]
+and $Q_w=R/(J_{\mathrm{Ap}}+J_{\mathrm{hi}}^{(w)}+(U))$. A degree-$r$ monomial $t^\nu u^r$ with $\nu\in r\widetilde A$ is zero in $Q_w$ if $\nu\in(r-1)\widetilde A$, or $\nu-m\in S$, or $\nu\in rA$ and $\nu\ge(r+w)m-\rho$. For a concentrated profile one has $B=X_1$ and $s=|X_1|=n-1$.
+
+We first prove compression at arbitrary depth under a level placement hypothesis.
+
+\begin{theorem}
+\label{thm:compressed}
+Let $S$ have depth $q\ge4$ and concentrated profile $(n,0,\dots,0)$ with $n\ge2$. Put $X_1=P_1\setminus\{m\}$ and $s=|X_1|=n-1$. Assume that for every $2\le r\le q-1$ the $r$-fold sumset $rX_1$ consists of $\binom{s+r-1}{r}$ distinct integers in $X\cap I_{r+1}$, and that $qX_1\cap X=\emptyset$. Then
+\[
+Q_1\simeq k[Y_1,\dots,Y_s]/(Y_1,\dots,Y_s)^2,\qquad
+Q_w\simeq k[Y_1,\dots,Y_s]/(Y_1,\dots,Y_s)^q\quad(w\ge2).
+\]
+\end{theorem}
+
+\begin{proof}
+Because the profile is concentrated, $P\cap L=\{m\}\cup X_1$ and $B=X_1$. For $1\le r\le q-1$, the hypothesis gives $rX_1\subset X\cap I_{r+1}$ with all multiset sums distinct. The intervals $I_{r+1}$ are pairwise disjoint, so distinct monomials of degree $r$ in $k[Y_x:x\in X_1]$ have distinct images in $R$. No value has a representation by fewer than $r$ elements of $X_1$, and all these values are Ap\'ery. For $w=1$, a value in $rX_1\subset I_{r+1}$ has level $r+1\ge r+w$, so every degree $r\ge2$ monomial is killed by the high condition. Degree one survives, and $qX_1\cap X=\emptyset$ gives nothing in degrees $r\ge q$. Hence $Q_1\simeq k[Y]/(Y)^2$. For $w\ge2$ and $1\le r\le q-1$, the level is $r+1\le r+w-1$, so nothing in degrees $1,\dots,q-1$ is killed. In degree $r\ge q$, write $x\in rX_1$ as $x=y+z$ with $y\in qX_1$ and $z\in(r-q)X_1\subseteq S$. By hypothesis $y\notin X$, so $y-m\in S$ and $x-m\in S$; hence every degree at least $q$ monomial is zero. The kernel contains no nonzero element of degree below $q$ and contains all degree-$q$ monomials, so it equals $(Y)^q$.
+\end{proof}
+
+We record the Betti numbers.
+
+\begin{corollary}
+\label{cor:compressedbetti}
+Under the hypotheses of Theorem \ref{thm:compressed}, the graded Betti numbers of $Q_w$ over $k[Y]$ are
+\[
+\beta_0=1,\qquad
+\beta_p=\sum_{i=1}^{s}\binom{i+d-2}{d-1}\binom{i-1}{p-1}\quad(1\le p\le s),
+\]
+with $d=2$ for $Q_1$ and $d=q$ for $Q_w$ with $w\ge2$.
+\end{corollary}
+
+\begin{proof}
+The formula is the Eliahou--Kervaire formula for the strongly stable ideal $(Y)^d$ of $k[Y_1,\dots,Y_s]$. Degree-$d$ monomials with maximal variable index $i$ are counted by $\binom{i+d-2}{d-1}$, and each contributes $\binom{i-1}{p-1}$ to the $p$-th syzygy.
+\end{proof}
+
+We record the existence at every depth.
+
+\begin{corollary}
+\label{cor:nobetti}
+For every $q\ge4$ and $n\ge2$ there is a numerical semigroup of depth $q$ and concentrated profile $(n,0,\dots,0)$ satisfying the hypotheses of Theorem \ref{thm:compressed}.
+\end{corollary}
+
+\begin{proof}
+Let $B=\{0,1,q,\dots,q^{n-3}\}$ be the base-$q$ $B_{q-1}$ set, and let $S$ be the shifted semigroup of \cite[Theorem 5]{WilfProof}: $K>\max((q-2)D,D+1)$, $m>(q-1)(K+D)$, $\rho=m-2K$, $c=qm-\rho$, $a=m+K$ and $S=\langle\{m\}\cup(a+B)\rangle\cup[c,\infty)$. It has depth $q$ and concentrated profile $(n,0,\dots,0)$, and it attains $W_0(S)-\rho(S)=\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$. The level placement $rX_1\subset I_{r+1}$ and $qX_1>c+m$ are proved in the same source. Hence the hypotheses hold. So the quotients saturate all condensed Macaulay inequalities for every $q\ge4$ and $n\ge2$. No inequality valid for all standard graded algebras improves the constant $\mathcal B_q(n)$ in the equality range $q\le6$ or $n\ge q$.
+\end{proof}
+
+\section{Non-compressed quotients and refutations}
+\label{sec:noncompressed}
+
+Compression does not extend to the corrected depth-eleven and depth-twelve extremal profiles.
+
+\begin{theorem}
+\label{thm:S11S12}
+The semigroup
+\[
+S_{11}=\langle1000,1001,1002,1003,2010,\dots,2015\rangle\cup[10999,\infty)
+\]
+has $q=11$, $n=10$, profile $(4,6,0^8)$, $m=1000$, $c=10999$, $\rho=1$, $e=931$ and $W_0=3112$, and its quotients satisfy
+\[
+H(Q_1)=(1,3,3,3),\quad H(Q_2)=(1,9,6,4),\quad H(Q_{11})=(1,9,17,19,15,15,3).
+\]
+\end{theorem}
+
+\begin{proof}
+Direct computation from the generators gives the stated invariants. The displayed Hilbert functions are obtained from the monomial criterion for $Q_w$. A compressed ring in $s=9$ variables would have $H(Q_1)=(1,3,0,\dots)$ and $H(Q_w)=(1,9,45,165,495,1287,3003,6435,12870,24310,43758)$. Hence $Q_1$ and $Q_2$ are not compressed.
+\end{proof}
+
+The depth-twelve profile behaves in the same way.
+
+\begin{theorem}
+\label{thm:S12}
+The semigroup
+\[
+S_{12}=\langle1000,1001,1002,1003,2010,\dots,2017\rangle\cup[11999,\infty)
+\]
+has $q=12$, $n=12$, profile $(4,8,0^9)$, $m=1000$, $c=11999$, $\rho=1$ and $W_0=5209$, and
+\[
+H(Q_1)=(1,3,3,3),\quad H(Q_2)=(1,11,6,3),\quad H(Q_{12})=(1,11,20,20,17,17,17).
+\]
+\end{theorem}
+
+\begin{proof}
+Direct computation from the generators gives the invariants. The same monomial criterion gives the displayed Hilbert functions.
+\end{proof}
+
+Concentrated profiles do not force compression.
+
+\begin{proposition}
+\label{prop:concnotcompressed}
+The semigroups $\langle20,21\rangle\cup[99,\infty)$ and $\langle20,21,22\rangle\cup[99,\infty)$ have non-compressed quotients. The semigroup $\langle20,21,23\rangle\cup[99,\infty)$ has a Cohen--Macaulay non-compressed quotient.
+\end{proposition}
+
+\begin{proof}
+For $\langle20,21\rangle\cup[99,\infty)$ one has $q=5$, $n=2$ and $Q_w\simeq k[Y]/(Y)^6$ for all $w$, with Hilbert function $(1,1,1,1,1,1,0)$. For $\langle20,21,22\rangle\cup[99,\infty)$ one has $q=5$ and Hilbert function $(1,2,2,2,2,2,0)$, below the saturated $(1,2,3,4,5,6,0)$. For $\langle20,21,23\rangle\cup[99,\infty)$ the Hilbert function is $(1,2,3,3,3,3,0)$, and exact rational Koszul homology gives graded Betti numbers $\beta_{0,0}=1$, $\beta_{1,3}=1$, $\beta_{1,6}=3$, $\beta_{2,7}=3$. Since the projective dimension is $2=s$, the quotient is Cohen--Macaulay but not compressed.
+\end{proof}
+
+\section{Top Betti numbers and tangent stabilization}
+\label{sec:topbetti}
+
+We next compute the top Betti number and the regularity.
+
+\begin{proposition}
+\label{prop:topbetti}
+Let $S$ have primitive set $P$, $e=|P|$ and conductor $c$. Let $R=k[x_p:p\in P]$ with $\deg x_p=p$. Then
+\[
+\beta_{e-1,s}(k[S])=
+\begin{cases}1,& s-\sum P\in\PF(S),\\ 0,&\text{otherwise},\end{cases}
+\qquad
+\operatorname{reg}_R(k[S])=\sum P+c-e.
+\]
+\end{proposition}
+
+\begin{proof}
+By the squarefree divisor complex, $\beta_{i,s}=\dim\widetilde H_{i-1}(\Delta_s)$, where $\Delta_s$ has faces $F\subseteq[e]$ with $s-\sum_{i\in F}p_i\in S$. Put $f=s-\sum P$. A face $F$ has complementary set $G=[e]\setminus F$ and condition $f+\sum_{i\in G}p_i\in S$. If $f\in\PF(S)$, then every nonempty $G$ gives a face, while $G=\varnothing$ is excluded. Hence $\Delta_s=\partial\Delta^{e-1}$ and $\widetilde H_{e-2}=1$. If $f\in S$, then $\Delta_s$ is a full simplex and is contractible. If $f\notin S$ and $f\notin\PF(S)$, some primitive $p_j$ has $f+p_j\notin S$, so $G=\{j\}$ is a non-face. A complex on $e$ vertices with such a missing face has vanishing $\widetilde H_{e-2}$. This proves the first formula and $\sum_s\beta_{e-1,s}=t(S)$.
+
+For the regularity, let $d=e-1-i$. If $s>\sum P+c-1-d$, then every $F$ of size at most $i$ is a face, because with $G=[e]\setminus F$ one has $|G|\ge d+1$ and $s-\sum_{i\in F}p_i\ge(c-d)+(d+1)>c$. Thus $\Delta_s$ contains the full $i$-skeleton and $\widetilde H_{i-1}=0$. Hence $\beta_{i,s}=0$ for $s>\sum P+c-e+i$. At $i=e-1$, $s=\sum P+c-1$ gives $\beta_{e-1,s}=1$, so the maximum shift is $\sum P+c-1$ and $\operatorname{reg}_R=\sum P+c-1-(e-1)=\sum P+c-e$.
+\end{proof}
+
+We next bound the stabilization degree of the tangent Hilbert function.
+
+\begin{proposition}
+\label{prop:stabilization}
+Put $d_k(w)=\ord(w+km)-k$ for $w\in\Ap(S,m)$ and $D_0=\max_w(w+d_w(w))$. Then $d_k(w)=d_w(w)$ for all $k\ge w$, and $\dim_k(\operatorname{gr}_m(k[S]))_d=m$ for all $d\ge D_0$.
+\end{proposition}
+
+\begin{proof}
+The deficit $d_k(w)$ is nondecreasing in $k$, by adding copies of $m$, and bounded by $d_w(w)$ by the finiteness argument of Theorem \ref{thm:cmcriterion}. Hence it is constant for $k\ge w$. For a fixed residue class $w$ and $d\ge D_0$, take $k=d-d_w(w)\ge w$. Then $\ord(w+km)=d_w(w)+k=d$, so every residue class contributes at least one element of order $d$. It contributes at most one, because two elements in the same class differ by $am$ with $a\ge1$, and their orders differ by at least $a$.
+\end{proof}
+
+\section{Type equality and the sign of $W_0$}
+\label{sec:typeequality}
+
+We next relate the type to the top level.
+
+\begin{proposition}
+\label{prop:toptype}
+For every numerical semigroup $S$ with $q=\lceil c/m\rceil$,
+\[
+t(S)=|X_q|\iff \Max X=X_q\iff \PF(S)\subseteq[c-m,c-1].
+\]
+\end{proposition}
+
+\begin{proof}
+We have $X_q\subseteq\Max X$. For $x\in X$ one has $x-m\in\PF(S)$ if and only if $x$ is maximal in $X\setminus\{0\}$. Since $X\subset[0,c+m)$ and $I_q=[c,c+m)$, maximality inside $I_q$ is exactly $x-m\ge c-m$. Thus $t>|X_q|$ if and only if $S$ has a pseudo-Frobenius number below $c-m$.
+\end{proof}
+
+Consequently the observations $W_0<0\Rightarrow t=|X_q|$ and $W_0<0\Rightarrow\alpha_q\ge n+1$ are the statements
+\[
+\PF(S)\not\subseteq[c-m,c-1]\Rightarrow W_0(S)\ge0,\qquad W_0(S)<0\Rightarrow\alpha_q(S)\ge n+1.
+\]
+They hold in several infinite families. These are the Eliahou--Fromentin $q=4$ family and the family of Delgado at every even depth $p=2r\ge4$. They also include the mixed-$B_3$ family at $q=4$ and the rigid $q=4$ concentrated $n=3$ negative case.
+
+None of the naive converses holds.
+
+We next show that the converses fail.
+
+\begin{proposition}
+\label{prop:conversefalse}
+The implications $t=|X_q|\Rightarrow W_0<0$ and $t=|X_q|$ with $\alpha_q\ge n+1\Rightarrow W_0<0$ are false. The implication $\alpha_q\ge n+1\Rightarrow t=|X_q|$ is false.
+\end{proposition}
+
+\begin{proof}
+The semigroup $\langle3,7\rangle_{12}$ has $q=4$, $t=1=|X_4|$, $W_0=0$ and $\alpha_4=1$. The semigroup $\langle22,24,27\rangle_{90}$ has $q=5$, $t=12=|X_5|$, $\alpha_5=5\ge4$ and $W_0=8$. The semigroup $\langle9,10,12,13\rangle_{18}$ has $q=2$, $t=5=|X_2|$, $\alpha_2=5=n+1$, $W_0=2$ and a Cohen--Macaulay tangent cone. The semigroup $\langle29,32,33,38,41,48,53,63,66\rangle_{89}$ has $q=4$, $t=11>|X_4|=9$, $\alpha_4=9=n+1$ and $W_0=143$.
+\end{proof}
+
+We record the depth-two bound.
+
+\begin{proposition}
+\label{prop:q2bound}
+For every numerical semigroup with $q=2$ one has $W_0\ge\rho\ge0$. Hence a Cohen--Macaulay tangent cone with $W_0<0$ has $q\ge3$.
+\end{proposition}
+
+\begin{proof}
+For $q=2$, all Ap\'ery elements in $I_1$ are the $n-1$ primitives, and every decomposable Ap\'ery element is a sum of two of them. So $|X\cap D|\le\binom n2$ and $W_0=n(n-1)-2|X\cap D|+\rho\ge\rho$.
+\end{proof}
+
+Finally we refute three conjectures of the incidence-algebra paper.
+
+\begin{proposition}
+\label{prop:incidencefalse}
+The conjectures C1, C4 and C5 of \cite{WilfAperyIncidence} are false.
+\end{proposition}
+
+\begin{proof}
+For $q=2$, write the Kunz vector entries $x_i\in\{1,2\}$, let $s=\max\{i:x_i=2\}$, $T=\{i\le s:x_i=2\}$, $A=[1,s]\setminus T$, $a=|A|$ and $r=|T|$. Then $W_0=a(a+1)-2|T\cap(A+A)|+\rho$ and $\widehat\mu(Q)=a+r+\rho-1-E$ with $E=\#\{(i,d)\in A^2:i+d\in T\}$. For C1, take $m=33$ and $A=\{2,5,6,12,13,15,16\}$: then $q=2$, $\rho=0$, $e=12$, $n=8$, $t=25$, $W_0=14$, $\widehat\mu(Q)=-15$, so $W_0+\widehat\mu(Q)=-1$. For C4, take $m=31$ and $A=\{2,3,7,8,12,13,15\}$: then $W_0=14$, $\widehat\mu(Q)=-14$ and $W_0+\widehat\mu(Q)=0$. For C5, take $m=17$ and $A=\{2,3,7,8\}$: then $W_0=2$ and $\widehat\mu(Q)=-1$.
+\end{proof}
+
+We also record that a Cohen--Macaulay tangent cone does not force $\alpha_q\le n$. For $m=17$ and $q=3$, the Kunz vector $(0,3,3,1,1,3,2,2,2,1,3,1,2,2,2,2,1)$ has $\alpha=(1,3,5,8)$, $n=6$, $\alpha_3=8>6$, $W_0=39$ and a Cohen--Macaulay tangent cone.
+
 \section{Checks and comments}
 \label{sec:checks}
 
@@ -567,6 +785,14 @@ Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98
 
 \bibitem[Marashdeh(2026)]{Marashdeh2026}
 Marashdeh, M. F.: An upper bound for the type of a numerical semigroup, and a reduction of Wilf's conjecture. arXiv:2608.12531 (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026r)]{WilfAperyIncidence}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Incidence algebras of Ap\'ery posets and Eliahou's graph. Preprint (2026).
+
+\bibitem[Project record(2026)]{WilfProof}
+% ours: internal proof note of the project
+Adrabi, A., Bennis, D., Fahid, B.: Proof note on the shifted family for the conjecture of Wilf. Project record (2026).
 
 \end{thebibliography}
 

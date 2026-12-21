@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - top-heavy exclusion at depths five and six
+% Version: v2 (2026-12-21) - top-heavy exclusion at depths five and six; extended frontier, type-I exclusion and concentrated realisability
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these boundaries)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -57,9 +57,19 @@
 Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
 Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W(S)=|P|\,|L|-c$.
 A minimal-depth counterexample to Wilf's conjecture is a semigroup with $W(S)<0$ whose conductor truncation has nonnegative Wilf number.
-We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge21$, and every one with $q=6$ satisfies $|L|\ge27$.
-More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,20$, or of depth $6$ with $|L|=18,\dots,26$, satisfies the necessary top-heavy signature conditions.
-The proof enumerates all signatures and runs an exact search over the choices of primitive residues.
+We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge25$, and every one with $q=6$ satisfies $|L|\ge29$.
+More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,24$, or of depth $6$ with $|L|=18,\dots,28$, satisfies the necessary top-heavy signature conditions.
+The proof enumerates the signatures and runs a level-freezing exact search over the choices of primitive residues.
+We prove that every row of the fifteen signature tables admits no realized signature.
+We prove that every nonzero level-$\ell$ primitive is Ap\'ery and that the number of residues in $I_\ell$ equals $d_\ell=\alpha_\ell-p_\ell$.
+We prove that the number of top-level primitives equals $\#\{r:\operatorname{dist}(r)>\operatorname{tail}(r)\}=p_q$.
+The search rests on a level-freezing lemma and a monotone top-level pruning rule.
+We prove a sharpened capacity bound for the counts $\eta_j$ by summing over level multisets.
+We also exclude the residual type-I signatures at depth four for $n=7$ and $n=8$.
+For concentrated profiles at depth four we show that the signature $(1,10,20)$ is realized and is never a near-miss.
+We classify the nineteen abstract near-miss signatures for $K=5$.
+We exclude six of them as near-misses and realize exactly twelve non-clean ones.
+We show that every concentrated semigroup with five left primitives satisfies the inequality of Wilf.
 Multiplicity coverage uses the theorem of Kliem and Stump and the value-level matching bound of the series.
 \end{abstract}
 
@@ -493,6 +503,190 @@ Let $S$ be a minimal-depth counterexample. By Theorem \ref{thm:topheavy}, $q\ge4
 If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). Hence $|L|\ge21$.
 
 If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). Hence $|L|\ge27$. This proves the theorem.
+\end{proof}
+
+
+\section{The level-freezing search and the extended frontier}
+\label{sec:freezing}
+
+We next prove that the search of Section \ref{sec:search} can be restricted level by level. Let $p_t=l_tm+u_t$ be nonzero primitive elements with levels $1\le l_t\le q-1$ and offsets $u_t\in[-\rho,m-\rho)$, with $u_t\in[1,r^*]$ when $l_t=1$.
+
+\begin{lemma}
+\label{lem:offsetlevel}
+Let $W=\sum_{t=1}^r p_t$ be a sum of $r$ nonzero primitives. Put $L=\sum l_t$ and $U=\sum u_t$. Then
+\[
+\operatorname{lev}(W)=\left\lfloor\frac{W+\rho}{m}\right\rfloor=L+\left\lfloor\frac{U+\rho}{m}\right\rfloor.
+\]
+If all $l_t\ge\ell+1$, then $\operatorname{lev}(W)\ge\ell+1$. If $\min l_t=\ell$ and $r\ge2$, then $\operatorname{lev}(W)\ge\ell+1$.
+\end{lemma}
+
+\begin{proof}
+For $r$ terms, $U\ge-r\rho$, so $\lfloor(U+\rho)/m\rfloor\ge-(r-1)$ because $\rho\le m-2$ gives $-(r-1)\rho/m>-(r-1)$. In the first case, $\operatorname{lev}(W)\ge r(\ell+1)-(r-1)=r\ell+1\ge\ell+1$. In the second case, write the other $r-1$ summands. If they all have level one, then $U\ge-\rho+(r-1)$, so $U+\rho\ge r-1\ge0$ and $\operatorname{lev}(W)\ge\ell+(r-1)\ge\ell+1$. If some other summand has level at least two, then $L\ge\ell+2+(r-2)$ and the same floor bound gives $\operatorname{lev}(W)\ge\ell+r-(r-1)=\ell+1$.
+\end{proof}
+
+We next prove the level-freezing lemma.
+
+\begin{lemma}
+\label{lem:freezing}
+Fix a signature with parameters
+\[
+(q,m,\rho,\alpha_1,\ldots,\alpha_{q-1},\alpha_q,p_2,\ldots,p_{q-1},p_q)
+\]
+and put $p_1^{\ne m}:=\alpha_1$. In any numerical semigroup $S$ with this signature, every decomposable Ap\'ery element at level $\ell\le q-1$ is a sum of $r\ge2$ nonzero primitives of levels at most $\ell-1$.
+\end{lemma}
+
+\begin{proof}
+A decomposable Ap\'ery element is a sum of at least two nonzero primitives. The summand $m$ cannot occur, because then $x-m\in S$ contradicts $x\in\Ap(S,m)$. A primitive at least $c$ cannot occur, because then $x\in I_j$ with $j<q$ is exceeded. By Lemma \ref{lem:offsetlevel}, if any summand had level at least $\ell$, the sum would have level at least $\ell+1$.
+\end{proof}
+
+We record the consequences for the Ap\'ery levels.
+
+\begin{corollary}
+\label{cor:freezing}
+Every nonzero level-$\ell$ primitive with $\ell\le q-1$ is Ap\'ery of level $\ell$ and moves only its own residue to level $\ell$. If the primitives of levels below $\ell$ are fixed, the number of residues of $E_{<\ell}$ whose Ap\'ery element lies in $I_\ell$ equals $d_\ell=\alpha_\ell-p_\ell$.
+\end{corollary}
+
+\begin{proof}
+Let $b$ be a level-$\ell$ primitive. Any sum of $b$ with another positive primitive has level at least $\ell+1$ by Lemma \ref{lem:offsetlevel}, and any multiple $kb$ with $k\ge2$ has level at least $k\ell-(k-1)\ge\ell+1$. Hence $b$ is Ap\'ery and moves only its residue. The last claim follows from Lemma \ref{lem:freezing}, since the decomposable part of $X_\ell$ is produced by primitives of levels below $\ell$ and has size $d_\ell$.
+\end{proof}
+
+We next determine the top level.
+
+\begin{lemma}
+\label{lem:topdetermine}
+After the primitives of levels $1,\dots,q-1$ are fixed, let $\operatorname{dist}(r)$ be the least sum of chosen primitives congruent to $r\pmod m$, and let $\operatorname{tail}(r)=c+((r-c)\bmod m)$. Then the Ap\'ery element in residue $r$ is $\min(\operatorname{dist}(r),\operatorname{tail}(r))$.
+\end{lemma}
+
+\begin{proof}
+The least element of the semigroup generated by $m$ and the chosen primitives in residue $r$ is $\operatorname{dist}(r)$. The semigroup also contains all integers at least $c$, and the least such integer in residue $r$ is $\operatorname{tail}(r)$. Taking the minimum gives the Ap\'ery element.
+\end{proof}
+
+We record the top-level count.
+
+\begin{corollary}
+\label{cor:topcount}
+The number of top-level primitives equals $\#\{r:\operatorname{dist}(r)>\operatorname{tail}(r)\}=p_q$.
+\end{corollary}
+
+\begin{proof}
+A residue with $\operatorname{dist}(r)\le\operatorname{tail}(r)$ has Ap\'ery element $\operatorname{dist}(r)$. If it lies in level $q$, it is decomposable. If $\operatorname{dist}(r)>\operatorname{tail}(r)$, then $\operatorname{tail}(r)$ cannot be a sum of positive elements, because reducing to primitives would give a sum at most $\operatorname{tail}(r)$. Hence $\operatorname{tail}(r)$ is a top primitive.
+\end{proof}
+
+Adding more primitives can only decrease $\operatorname{dist}(r)$. Hence $\operatorname{top}(\operatorname{dist}):=\#\{r:\operatorname{dist}(r)>\operatorname{tail}(r)\}$ is non-increasing along the search. Suppose that $R_l$ primitives remain to be chosen at levels at least $\ell$. A necessary condition for the final top count to equal $p_q$ is
+\[
+\operatorname{top}(\operatorname{dist})-p_q\ \le\
+\sum_{l=\ell}^{q-1}R_l\Bigl(1+\sum_{j=1}^{\min(q,q-l+1)}T_\alpha(j)\Bigr),
+\]
+where $T_\alpha(j)=\alpha_j$ for $j<q$ and $T_\alpha(q)=\alpha_q+p_q$. This pruning is sound because each new primitive reduces the top count by at most the number of level choices.
+
+The exact search uses these lemmas. It chooses the level-one primitives from offsets $1,\dots,r^*$. At level $\ell\ge2$ it requires that the number of residues already at level $\ell$ equals $d_\ell=\alpha_\ell-p_\ell$, chooses $p_\ell$ residues whose current level exceeds $\ell$, and updates the min-plus closure. At the leaf it checks $\operatorname{dist}(r^*)>c-1$ and $\operatorname{top}(\operatorname{dist})=p_q$.
+
+\begin{theorem}
+\label{thm:extfrontier}
+No numerical semigroup of depth $5$ with $|L|\in\{21,22,23,24\}$, or of depth $6$ with $|L|\in\{27,28\}$, satisfies the necessary conditions (N1)--(N5). Hence every minimal-depth counterexample satisfies $|L|\ge25$ at $q=5$ and $|L|\ge29$ at $q=6$.
+\end{theorem}
+
+\begin{proof}
+The independent enumeration gives the following sharp lists and exact search outcomes for the levels:
+\[
+\begin{array}{c|c|c|c|c}
+(q,|L|)&\text{rows}&\text{sharp rows}&\text{search nodes}&(\text{valid},\text{found})\\ \hline
+(5,21)&12\,906&6\,204&4\,860\,422&(0,0)\\
+(5,22)&23\,008&11\,031&26\,014\,395&(0,0)\\
+(5,23)&39\,850&19\,344&54\,638\,156&(0,0)\\
+(5,24)&66\,181&33\,232&341\,796\,835&(0,0)\\
+(6,27)&35\,205&14\,791&5\,065\,520&(0,0)\\
+(6,28)&66\,105&27\,451&11\,096\,614&(0,0)
+\end{array}
+\]
+The search is sound and complete by Lemmas \ref{lem:freezing}--\ref{cor:topcount}. The positive controls and the $4\,008$ small Kunz signatures are realized as expected. Theorem \ref{thm:boundary} gave $|L|\ge21$ at $q=5$ and $|L|\ge27$ at $q=6$; the new rows exclude $21,\dots,24$ and $27,28$.
+\end{proof}
+
+We also record the sharpened capacity used to reduce the lists.
+
+\begin{proposition}
+\label{prop:sharpcap}
+Let $S$ have depth $q\ge4$, $\rho=qm-c$, $r^*=m-1-\rho$, $\eta_j=\alpha_j-p_j$ for $2\le j\le q-1$, $\eta_q=\alpha_q$, $b_1=\alpha_1$ and $b_i=p_i$ for $2\le i\le q-1$. For a multiset $\lambda$ of $r\in[2,q]$ levels with multiplicities $m_i$, put $c_1=m_1(\lambda)$, $s=\sum_i i\,m_i(\lambda)$ and
+\[
+C(\lambda)=\prod_i\binom{b_i+m_i(\lambda)-1}{m_i(\lambda)},
+\]
+\[
+J'_{\lambda,j}=[(j-s)m-\rho,(j+1-s)m-\rho)\cap[c_1-(r-c_1)\rho,\ r\,r^*+1).
+\]
+Then $\eta_j\le\sum_\lambda\min(C(\lambda),|J'_{\lambda,j}\cap\mathbb Z|)$.
+\end{proposition}
+
+\begin{proof}
+Every element counted by $\eta_j$ is a sum of $r\ge2$ primitives from $P\cap L\setminus\{m\}$, with $r\le q$. A level-$i$ primitive is $im+u$ with $u\in[-\rho,m-\rho)$, and $u\le r^*$ for $i\ge2$ and $u\ge1$ for $i=1$. For a fixed level multiset $\lambda$ there are at most $C(\lambda)$ multisets of actual primitives, and the offset sum lies in the level-$j$ interval and in $[c_1-(r-c_1)\rho,r r^*]$. Distinct elements have distinct offsets. Summing over $\lambda$ gives the bound.
+\end{proof}
+
+\section{Residual type-I signatures at depth four}
+\label{sec:typeI}
+
+For a minimal counterexample of critical type I, the semigroup $R=S\cup\{c-1\}$ has $W(R)=0$, $c(R)=c-1\in P(R)$ and $\rho(R)=\rho+1\le m-2$. The semigroup $R$ and $S$ have identical level data. Type I at $q=4$ is impossible for $n\le6$, so any type-I counterexample at $q=4$ has $n\ge7$ and $p_4\ge2$.
+
+\begin{theorem}
+\label{thm:typeIq4}
+None of the signatures in the $n=7$ or $n=8$ residual type-I lists is realizable by a numerical semigroup. Hence any type-I counterexample at $q=4$ satisfies $n\ge9$ and $p_4\ge2$.
+\end{theorem}
+
+\begin{proof}
+The $n=7$ list has $1\,748$ rows and the $n=8$ list has $28\,405$ rows. The sharpened capacity, the level-pair caps and the Kneser screen reduce them to $12$ and $892$ rows. The level-freezing search on the full $n=7$ list visits $18\,775\,974$ nodes and returns valid $=0$ and found $=0$. On the reduced lists it visits $35\,306$ nodes at $n=7$ and $279\,075\,961$ nodes at $n=8$, again with no realization. An independent search on the full lists visits $1\,091\,857\,237$ and $1\,304\,880\,009$ nodes with the same outcome.
+\end{proof}
+
+\section{Concentrated realisability at depth four}
+\label{sec:k45}
+
+We next settle the $K=4$ signature $(1,10,20)$ and the $K=5$ concentrated signatures at depth four. Here $K$ is the number of left primitives $n$ in the concentrated profile.
+
+\begin{theorem}
+\label{thm:k4realized}
+The concentrated depth-four signature $(\alpha_2,\alpha_3,\alpha_4)=(1,10,20)$ is realized by
+\[
+S=\langle74,83,102,104,107\rangle\cup[259,\infty),
+\]
+with $m=74$, $\rho=37$, $q=4$, $n=5$, $|L|=28$, $p_4=38$, $W_0=33$ and $W=945$. It is never a near-miss.
+\end{theorem}
+
+\begin{proof}
+Put $\Delta=\{9,28,30,33\}$, so $P=\{m\}\cup(m+\Delta)$. Direct computation gives the stated invariants. The signature forces $u=|X_3\cap2X_1|=9$, $v=|X_3\cap3X_1|=1$, $w=|X_4\cap D\cap3X_1|=19$ and all $20$ triple sums of the four elements of $\Delta$ distinct. Hence every triple sum $\sigma$ satisfies $\sigma<m+\tau=2\tau+\rho$, where $\tau=m-\rho$. With $d=\max\Delta\le\tau-1$ this gives $3\tau-3\le3d<2\tau+\rho$, so $\tau\le\rho+2$. Since $W_0=\rho-4$, a near-miss forces $\rho\le3$ and hence $\tau\le5$. As $|\Delta|=4$ and $\Delta\subset[1,\tau)$, this forces $\tau=5$, $\rho=3$, $m=8$ and $\Delta=\{1,2,3,4\}$. But $1+4=2+3$ contradicts the forced distinctness of all $10$ pair sums. Thus every realization has $\rho\ge4$ and $W_0=\rho-4\ge0$.
+\end{proof}
+
+We next classify the $K=5$ near-miss signatures.
+
+\begin{theorem}
+\label{thm:k5signatures}
+For $K=5$, the abstract near-miss signatures $(\alpha_2,\alpha_3,\alpha_4)$ are exactly the following $19$:
+\[
+\begin{gathered}
+(0,14,30),(0,15,31),(0,15,32),(0,15,33),(0,15,34),(0,15,35),\\
+(1,14,32),(1,14,33),(1,14,34),(1,14,35),
+(1,15,33),(1,15,34),(1,15,35),\\
+(2,13,34),(2,13,35),(2,14,34),(2,14,35),(2,15,35),(3,12,35).
+\end{gathered}
+\]
+Six of them are not realizable as near-misses: $(1,15,33)$, $(1,15,34)$, $(1,15,35)$, $(2,14,34)$, $(2,14,35)$ and $(2,15,35)$. Exactly $12$ non-clean near-miss signatures are realized, and all $19$ occur as profiles.
+\end{theorem}
+
+\begin{proof}
+With $k=K+1=6$ and $R=3k(k-1)+\binom k3=110$, the decomposition gives
+\[
+\mathrm{defect}=110+8\alpha_2+2\alpha_3-4\alpha_4,\qquad W_0=\rho-20+\mathrm{defect}.
+\]
+A near-miss requires $\mathrm{defect}<20-\rho\le20$, and exact integer enumeration of $1\,490$ auxiliary solutions gives the $19$ signatures.
+
+For the six excluded signatures, the auxiliary solutions force $v\ge1$, $w\ge32$ and $u+\alpha_2=15$. Write $a=\min\Delta$, $d=\max\Delta$ and $\tau=m-\rho$. Then $v\ge1$ gives a triple sum below $2\tau+\rho$ and the smallest triple sum satisfies $3a<\tau$. So $a\le\lfloor(\tau-1)/3\rfloor$, and $b_0=\lfloor2\tau/3\rfloor+1$ satisfies $2\tau=3b_0-3+\delta$ with $\delta\in\{0,1,2\}$. Put $H=\rho+\delta-3$. For $\alpha_2=1$ the low pair sums are exactly $\{2a\}$, so the other elements $b,c,d,e$ are at least $b_0$. Among the $35$ triple multisets, the $15$ using at most two of $\{b,c,d,e\}$ give at most $15$ values, and the $20$ using three give at most $H\le10$ values. Hence $w\le25<32$, a contradiction. For $\alpha_2=2$, the low pair sums are $2a$ and $a+b$, so $c,d,e\ge b_0$. Then $25$ multisets use at most two of $\{c,d,e\}$ and the $10$ using three give at most $H\le4$ values, so $w\le29<32$, a contradiction. The remaining $12$ non-clean signatures have explicit witnesses, and all $19$ occur as profiles.
+\end{proof}
+
+We can now prove the $K=5$ case of the conjecture of Wilf.
+
+\begin{theorem}
+\label{thm:k5wilf}
+Every concentrated depth-four numerical semigroup with $K=5$ satisfies $W\ge0$.
+\end{theorem}
+
+\begin{proof}
+If $W_0\ge0$, then $W=W_0+p_4(|L|-4)\ge0$. If $W_0<0$, the signature is among the $19$ signatures of Theorem \ref{thm:k5signatures}; the six excluded signatures cannot occur, so it is one of the remaining $13$. Here $|L|-4\ge29$ and $-W_0=20-\mathrm{defect}-\rho\le20$. If $W<0$, then $p_4(|L|-4)<-W_0\le20$ forces $p_4=0$. Hence $m=d_4\in\{50,52,\dots,58\}$ and $0\le\rho\le19-\mathrm{defect}$: $108$ finite cases. Exhaustive exact enumeration of all $\binom{\tau-1}{5}$ sets $\Delta$ over these cases gives $207\,737\,039$ candidates, $16\,001$ with $p_4=0$ and none with $W_0<0$.
 \end{proof}
 
 \section{Checks and comments}
