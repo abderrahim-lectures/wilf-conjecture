@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-20) - fix the recalled Proposition 4.5 statement
+% Version: v3 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,8 +40,8 @@
 \allowdisplaybreaks
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{2}
-\newcommand{\releaseDate}{2026/12/20}
+\newcommand{\paperversion}{3}
+\newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
 \title{General-profile bounds at depths five, six and seven}
@@ -57,9 +57,9 @@ Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conduc
 
 \section{Introduction}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$ unless another meaning is stated. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$ unless another meaning is stated. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
 

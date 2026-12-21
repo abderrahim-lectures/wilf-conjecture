@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-21) - strict type bound, tau=1 locus, Conjecture 4.9 for q<=2, sumsets, type-driven cases K=5..7, refined |L|=20 bounds
+% Version: v4 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; state the literal B_3 gap and the intended (H2) hypothesis for EF Proposition 3.3
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,7 +44,7 @@
 \newcommand{\Max}{\operatorname{Max}}
 \newcommand{\Min}{\operatorname{Min}}
 \newcommand{\ord}{\operatorname{ord}}
-\newcommand{\paperversion}{3}
+\newcommand{\paperversion}{4}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -84,8 +84,8 @@ We decompose the top run of pseudo-Frobenius numbers and refine Proposition 5.1 
 We prove that Conjecture 4.9 of Marashdeh holds when $K\le e-1$.
 We prove that Conjecture 5.2 of Marashdeh is equivalent to the conjecture of Wilf on $K\ge e-1$.
 We prove the offset inequality $F\le\max L+p_q+\alpha_q$ and explicit bounds for $W$ and $W_0$.
-We give a counterexample to Proposition 3.3 of Eliahou and Fromentin with the semigroup $\langle11,17,18\rangle\cup[44,\infty)$.
-We prove a corrected family theorem with invariants for all $n$.
+We show that the literal $B_3$ hypothesis of Proposition 3.3 of Eliahou and Fromentin does not imply $W_0=-\binom n3$: the semigroup $\langle11,17,18\rangle\cup[44,\infty)$ has a $B_3$ set $A=\{17,18\}$ with $W_0=3$, and $A\cup2A\cup3A$ is not pairwise distinct modulo $11$.
+Under the intended pairwise-distinct hypothesis (H2) we prove a corrected family theorem with invariants for all $n$.
 We prove exact formulas in terms of $\kappa=|3A\cap(3m+A)|$ for every $A$ in the interval of Eliahou and Fromentin.
 We show that $W_0=-\binom n3+4\kappa$ in the $B_3$ case, with $0\le\kappa\le n-2$.
 We prove that a $B_3$ set $A$ has $\kappa=0$ if and only if (H2) holds. This means that the multiset sums of one, two and three elements of $A$ are pairwise distinct and nonzero modulo $m$.
@@ -136,9 +136,9 @@ We prove a fixed-set formula for $s$ in terms of the sets $F_1$, $W_0$ and $V_x$
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
 
@@ -150,7 +150,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 Two invariants of Eliahou and Marashdeh organize this paper. The Ap\'ery poset $Q(S)$ has ground set $X\setminus\{0\}$, where $X=\Ap(S,m)$ is the Ap\'ery set of $S$ with respect to $m$. Its order is $x\preceq_S y$ when $y-x\in S$. The graph $G(S)$ of Eliahou has a vertex set inside $X\setminus\{0\}$, and it joins $x$ and $y$ when $x+y\in X\setminus\{0\}$. The type $t(S)=|\PF(S)|$ counts the pseudo-Frobenius numbers.
 
-Section \ref{sec:identity} proves the graph--type identity and the type form of the matching bound of Eliahou. Section \ref{sec:tree} records the dynamics of types and graphs along the semigroup tree. Section \ref{sec:typebound} improves the type bound of D'Anna and Moscariello, and Section \ref{sec:typeme} proves a sharper form when $e<m$, its strict form and the $\tau=1$ locus. Section \ref{sec:K567} settles the cases $K=5$ for all $m$ and $K=6,7$ in ranges. Section \ref{sec:toprun} decomposes the top run of pseudo-Frobenius numbers and proves the offset inequality. Section \ref{sec:marashdeh49} proves Conjecture 4.9 of Marashdeh for $q\le2$. Section \ref{sec:sumsets} proves exact sumset identities for $L$ and the Ap\'ery set. Section \ref{sec:ef} gives a counterexample to a proposition of Eliahou and Fromentin and proves corrected family theorems. Section \ref{sec:hilbert} proves genus and socle bounds from a Hilbert function. Section \ref{sec:L19} proves the inequality of Wilf when $|L|\le19$. Section \ref{sec:checks} lists the exact checks and the open problems.
+Section \ref{sec:identity} proves the graph--type identity and the type form of the matching bound of Eliahou. Section \ref{sec:tree} records the dynamics of types and graphs along the semigroup tree. Section \ref{sec:typebound} improves the type bound of D'Anna and Moscariello, and Section \ref{sec:typeme} proves a sharper form when $e<m$, its strict form and the $\tau=1$ locus. Section \ref{sec:K567} settles the cases $K=5$ for all $m$ and $K=6,7$ in ranges. Section \ref{sec:toprun} decomposes the top run of pseudo-Frobenius numbers and proves the offset inequality. Section \ref{sec:marashdeh49} proves Conjecture 4.9 of Marashdeh for $q\le2$. Section \ref{sec:sumsets} proves exact sumset identities for $L$ and the Ap\'ery set. Section \ref{sec:ef} shows that the literal $B_3$ hypothesis of a proposition of Eliahou and Fromentin is insufficient and proves corrected family theorems under the intended hypothesis. Section \ref{sec:hilbert} proves genus and socle bounds from a Hilbert function. Section \ref{sec:L19} proves the inequality of Wilf when $|L|\le19$. Section \ref{sec:checks} lists the exact checks and the open problems.
 \section{The graph--type identity, the matching bound and a high-type case}
 \label{sec:identity}
 
@@ -1079,10 +1079,10 @@ When $\tau=\ell-q>0$ for a numerical semigroup with $q\ge2$, one has $|L+L|\ge2\
 If $\tau>0$, then $L$ is not an arithmetic progression, so Theorem \ref{thm:sumsetlower} gives $|L+L|\ge2\ell$. Theorem \ref{thm:sumsetupper} gives $|L+L|\le\ell+c-p_q$. Subtracting gives $c\ge\ell+p_q$. Since $g=c-\ell$ and $e=n+p_q$, this is $g\ge e-n$.
 \end{proof}
 
-\section{The Eliahou--Fromentin family: a refutation and corrected theorems}
+\section{The Eliahou--Fromentin family: a $B_3$ counterexample and corrected theorems}
 \label{sec:ef}
 
-Eliahou and Fromentin \cite[Proposition 3.3]{EliahouFromentin2019} assert that a $B_3$ set $A$ in the interval $[(3m+1)/2,(5m-1)/3]$ gives $W_0=-\binom n3$. We first refute this statement in Proposition \ref{prop:refuteef}.
+Eliahou and Fromentin \cite[Proposition 3.3]{EliahouFromentin2019} state that a $B_3$ set $A$ in the interval $[(3m+1)/2,(5m-1)/3]$ gives $W_0=-\binom n3$. In \cite[Section 3.2]{EliahouFromentin2019} the hypothesis is read as the stronger condition (H2) below, that the multiset sums of one, two and three elements of $A$ are pairwise distinct and nonzero modulo $m$; their Corollary 3.4 checks this condition. Under the literal $B_3$ reading the statement fails, as Proposition \ref{prop:refuteef} shows. Under (H2) the corrected family theorems below hold.
 
 \begin{proposition}
 \label{prop:refuteef}

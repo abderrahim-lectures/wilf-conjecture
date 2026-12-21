@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-20) - depth-five concentrated bound, sharpness, equality, p4 elimination, two subcases; writing habit; OMM support
+% Version: v2 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; fix the literals of cor:allk, Cor 6.2 and the abstract (k<=3 via Paper 6/4)
 \documentclass[]{interact}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -32,8 +32,8 @@
 \allowdisplaybreaks
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/20}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
 \title{The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay}
@@ -44,14 +44,14 @@
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
 \begin{abstract}
-Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q|D_q|+\rho$, where $D_q$ is the set of decomposable elements in the last interval. Eliahou and Fromentin conjecture that $W_0(S)\ge-\binom n3$ at depth $q=4$. We prove this bound for every concentrated profile $(k,0,0)$ with $k\ge4$, where all primitive elements below $c$ lie in the first interval. We show that $W_0(S)-\rho(S)\ge-\binom k3$. The proof counts monomials in a graded algebra attached to the first interval, the cumulative Ap\'ery algebra. We compute its Hilbert function and apply the condensed form of the theorem of Macaulay. A finite enumeration of the Macaulay-feasible tuples confirms the bound for $k\le12$.
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q|D_q|+\rho$, where $D_q$ is the set of decomposable elements in the last interval. Eliahou and Fromentin conjecture that $W_0(S)\ge-\binom n3$ at depth $q=4$. We prove this bound for every concentrated profile $(k,0,0)$ with $k\ge4$, where all primitive elements below $c$ lie in the first interval. We show that $W_0(S)-\rho(S)\ge-\binom k3$. The proof counts monomials in a graded algebra attached to the first interval, the cumulative Ap\'ery algebra. We compute its Hilbert function and apply the condensed form of the theorem of Macaulay. A finite enumeration of the Macaulay-feasible tuples confirms the bound for $4\le k\le12$.
 \end{abstract}
 
 \section{Introduction}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture is $W(S)\ge 0$. The conjecture is known for $e\le3$ \cite{FrobergGottliebHaggkvist1987}, for $c\le3m$ \cite[Theorem 1]{Eliahou2018}, for $e\ge m/3$ \cite[Theorem 1]{Eliahou2020}, and for $m\le19$ \cite{KliemStump2022}.
 
@@ -325,7 +325,7 @@ Let $S$ be a numerical semigroup with $q(S)=4$ and profile $(k,0,0)$. Then $W_0(
 \end{corollary}
 
 \begin{proof}
-For $k\ge4$ this is Theorem \ref{thm:C}. For $k\le3$ it is the case $k\le12$ of the corollary after Proposition \ref{prop:enum}. Since $\rho(S)\ge0$, we get $W_0(S)\ge W_0(S)-\rho(S)$, so Conjecture \ref{conj:42} holds for $S$.
+For $k\ge4$ this is Theorem \ref{thm:C}. For $k\le3$ the bound follows from \cite[Theorem 3.1]{WilfCorrectedConcentratedBound} with $q=4$, which gives $\mathcal B_4(k)=-\binom k3$ for every $k\ge1$; for $k=2$ the unshifted bound $W_0(S)\ge0$ also follows from \cite[Theorem 1.2]{WilfN2}. Since $\rho(S)\ge0$, we get $W_0(S)\ge W_0(S)-\rho(S)$, so Conjecture \ref{conj:42} holds for $S$.
 \end{proof}
 
 We derive the overlap inequality next (Corollary \ref{cor:overlap}).
@@ -383,7 +383,7 @@ b+d=78^{\langle2\rangle}=\binom{14}3,\qquad e=56^{\langle3\rangle}=\binom94 .
 The enumeration follows the Macaulay raises: for fixed $a,b,c$ the slack is decreasing in $d$ and $e$, so it is enough to take $d=(a+c)^{\langle2\rangle}-b$ and $e=b^{\langle3\rangle}$. We reproduced the check for $k\le12$ independently in Lean (native code, 0.03 seconds).
 
 \begin{corollary}
-Let $S$ be a numerical semigroup with $q(S)=4$ and profile $(k,0,0)$ with $k\le12$. Then
+Let $S$ be a numerical semigroup with $q(S)=4$ and profile $(k,0,0)$ with $4\le k\le12$. Then
 \[
 W_0(S)-\rho(S)\ge-\binom k3 .
 \]
@@ -414,6 +414,15 @@ Kliem, J., Stump, C.: A new face iterator for polyhedra and for more general fin
 
 \bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
 Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
 
 \end{thebibliography}
 

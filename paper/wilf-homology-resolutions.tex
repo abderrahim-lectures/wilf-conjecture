@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-21) - homology and resolutions at the Apery set; depth-13 extremal non-compression, compression criterion, Delgado family, duplications and symmetric classes
+% Version: v4 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these identities)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -46,7 +46,7 @@
 \newcommand{\C}{\binom}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\type}{\operatorname{type}}
-\newcommand{\paperversion}{3}
+\newcommand{\paperversion}{4}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -117,9 +117,9 @@ For the genus-23 almost symmetric witness with gap set $[1,12]\cup\{14,16,17,20,
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite[Chapter 1]{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite[Chapter 1]{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
 

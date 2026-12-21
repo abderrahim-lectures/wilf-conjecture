@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-20) - corrected general-profile bounds, sharpness of B_q, strong-failure threshold
+% Version: v2 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; fix the Boolean-table t_r inequality in the band proof
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -43,8 +43,8 @@
 \newcommand{\C}{\binom}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\Cq}{\mathcal C}
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/20}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
 \title{Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold}
@@ -62,9 +62,9 @@ Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conduc
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
 
@@ -292,13 +292,13 @@ By Lemma \ref{lem:bandexp}, the left side is $F(\lambda)+n(n-1)(q-1)$, where $F$
 
 For $0\le\theta<1$ define the Boolean table $\lambda^\theta_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$. Each threshold table satisfies the same three constraints and has entries in $\{0,1\}$. Also $\lambda_{r,w}=\int_0^1\lambda^\theta_{r,w}\,d\theta$. Since $F$ is affine, we get $F(\lambda)=\int_0^1F(\lambda^\theta)\,d\theta$.
 
-In a Boolean table, row $r$ is monotone in $w$. It therefore has a suffix of ones of length $t_r\in\{0,\dots,W_r\}$, where $W_r=q+1-r$. The vertical inequality forces $t_{r-1}\ge t_r+1$ whenever $t_r\ge1$. Hence the positive $t_r$ form an initial segment $t_2>t_3>\cdots>t_k\ge1$ for some $1\le k\le q$, with $k=1$ when no row is positive. All later $t_r$ vanish. Since $t_k\ge1=W_k$, induction gives $t_r\ge W_r$, and hence $t_r=W_r$ for $2\le r\le k$. In particular $\lambda^\theta_{r,W_r}=1$ for $2\le r\le k$ and the sum of row $r$ over $1\le w\le W_r-1$ is $t_r-1$.
+In a Boolean table, row $r$ is monotone in $w$. It therefore has a suffix of ones of length $t_r\in\{0,\dots,W_r\}$, where $W_r=q+1-r$. The vertical inequality forces $t_{r-1}\ge t_r+1$ whenever $t_r\ge1$. Hence the positive $t_r$ form an initial segment $t_2>t_3>\cdots>t_k\ge1$ for some $1\le k\le q$, with $k=1$ when no row is positive. All later $t_r$ vanish. Since $t_{r-1}\ge t_r+1$ for $3\le r\le k$ and $t_k\ge1$, we get $t_r\ge k+1-r$ for $2\le r\le k$. In particular $\lambda^\theta_{r,W_r}=1$ for $2\le r\le k$ and the sum of row $r$ over $1\le w\le W_r-1$ is $t_r-1$.
 
 Substitution in the expression of Lemma \ref{lem:bandexp} gives
 \[
 F(\lambda^\theta)=n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(t_r-1)-q\bigr).
 \]
-Since $t_r=W_r=q+1-r\ge k+1-r$ and $B_r>0$,
+Since $t_r\ge k+1-r$ and $B_r>0$,
 \[
 F(\lambda^\theta)\ \ge\ n(n-1)(q-1)+\sum_{r=2}^k B_r\bigl(n(k-r)-q\bigr).
 \]

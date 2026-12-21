@@ -1,4 +1,4 @@
-% Version: v7 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; all profiles at depths eleven to fifteen; profile-dependent constants
+% Version: v8 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; drop the stale q>150 open problem
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{7}
+\newcommand{\paperversion}{8}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -78,9 +78,9 @@ Hence the corrected general-profile bound holds for every profile at every depth
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
 
@@ -942,7 +942,7 @@ We record two further exact checks. In the realizability analysis, the level fil
 
 We record the exact checks for depths $13$, $14$ and $15$. At depth $13$, exact rational dual certificates cover $75\,570$ profiles and $6\,952\,440$ profile-cell cases with $p_{12}=0$ and $3\le n\le9$. The exact checks for $n=8,\dots,11$ verify the values of $\Delta_{13}$, $\mathrm{Slack}_{13}$ and every $F_{13}^{(k)}(n)$ in Table \ref{tab:q13caseA}. For $n=12,13$ they verify the constants in Table \ref{tab:q13caseBC} and the bounds of Lemma \ref{lem:rhobound}. The $23$ support-$\{1,2\}$ profiles at depth $13$ have $1\,479$ dual records: $7$ free records and $1\,472$ cell records on $92$ cells each. They cover $2\,116$ profile-cell cases, with minimum exact lower bounds $36$ and $70\,582\,395\,623/1\,560\,090$. At depths $14$ and $15$ the base packages use $116$ and $128$ cells. The profile counts and minimum bounds are those of Lemma \ref{lem:baseq1415}, with $6\,449\,664$ profile-cell cases at $q=15$, $n=8$. The propagated Boolean checks verify the six values of $\mathrm{Slack}_q(n)$ in the proof of Theorem \ref{thm:q1415}. The boundary certificates cover $25$ profiles and $2\,900$ cases at $q=14$, and $27$ profiles and $3\,456$ cases at $q=15$. The minimum exact lower bounds are $26$ and $1\,115\,574\,507\,976/6\,128\,925$ at $q=14$, and $14$ and $24\,537\,405\,881/33\,649$ at $q=15$. An independent exact checker rebuilds the programs from the definitions. It verifies every dual inequality, every stored bound and the full coverage. At depth $16$ the generated certificates cover $n=3,\dots,6$ and the boundary $n=15,16$. The exact check shows that the Boolean condition fails at $n=8$. % claim-ok: exact checks of the paper's own certificate packages
 
-We leave open the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. We also leave open the corrected general-profile bound at $q=16$, $n=8$ and at all depths $q\ge17$. We leave open the nonattainment of $\Bq_q(n)$ for $q>150$, the support-$\{1,2\}$ conjecture with $p_2\ge1$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself. % claim-ok: open problems
+We leave open the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. We also leave open the corrected general-profile bound at $q=16$, $n=8$ and at all depths $q\ge17$. We leave open the support-$\{1,2\}$ conjecture with $p_2\ge1$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself. % claim-ok: open problems
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-20) - depth-five concentrated bound, sharpness, equality, p4 elimination, two subcases; writing habit; OMM support
+% Version: v2 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; fix Cor 3.11 and the n<=2 case of Theorem 3.12
 \documentclass[]{interact}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -32,8 +32,8 @@
 \allowdisplaybreaks
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/20}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
 \title{A sharp bound at depth five for concentrated profiles}
@@ -49,9 +49,9 @@ Let $S\subseteq\mathbb N$ be a numerical semigroup of depth $q=\lceil c/m\rceil=
 
 \section{Introduction}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture is $W(S)\ge 0$.
 
@@ -380,7 +380,7 @@ Under the hypotheses of Proposition \ref{prop:p4elim}, one has $\Delta+\binom n4
 \end{corollary}
 
 \begin{proof}
-The rule of Pascal gives $\binom n4-\binom k4=\sum_{t=0}^{s-1}\binom{k+t}3\ge s\binom k3\ge s(k-2)$ for $k\ge3$. Hence Proposition \ref{prop:p4elim} gives $\Delta+\binom n4-\binom k4\ge s(s+p_1+4p_3)\ge s^2$. Since $t\mapsto t(t-1)^2/2$ is nondecreasing on the positive integers and $\Phi_5(t)=-\binom t4-t(t-1)^2/2$, the inequality $\Delta+\Phi_5(k)-\Phi_5(k+s)\ge0$ follows. The two implications follow from the definition of $\Delta$. The cases $k=1,2$ give $\Delta>0$ directly, since then $p_2\le1$.
+The rule of Pascal gives $\binom n4-\binom k4=\sum_{t=0}^{s-1}\binom{k+t}3\ge s\binom k3\ge s(k-2)$ for $k\ge3$. Hence Proposition \ref{prop:p4elim} gives $\Delta+\binom n4-\binom k4\ge s(s+p_1+4p_3-1)\ge s^2$. Since $t\mapsto t(t-1)^2/2$ is nondecreasing on the positive integers and $\Phi_5(t)=-\binom t4-t(t-1)^2/2$, the inequality $\Delta+\Phi_5(k)-\Phi_5(k+s)\ge0$ follows. The two implications follow from the definition of $\Delta$. The cases $k=1,2$ give $\Delta>0$ directly, since then $p_2\le1$.
 \end{proof}
 
 Two further profiles are now completely settled.
@@ -391,6 +391,7 @@ Let $S$ have $q=5$, $p_1=1$, $p_4=0$ and $\rho=0$. Then $W_0(S)-\rho(S)\ge\Phi_5
 \end{theorem}
 
 \begin{proof}
+If $n=1$ then $W_0=\rho=0=\Phi_5(1)$. If $n=2$ then $W_0\ge0\ge-1=\Phi_5(2)$ by \cite[Theorem 1.2]{WilfN2}. Assume now $n\ge3$.
 Here $P\cap L=\{m\}\cup P_2\cup P_3$ with $P_2\subset[2m,3m)$ and $P_3\subset[3m,4m)$. No representation of an Ap\'ery element uses $m$, so all higher Ap\'ery elements come from sums of elements of $B=P_2\cup P_3$. Now $2B$ contributes only to $I_4$ and $I_5$, sums of three elements have size at least $6m=c+m$, and hence $\alpha_2=p_2$, $\alpha_3=p_3$. If $y$ and $z$ are the contributions of $2B$ to $\alpha_4$ and $\alpha_5$, then $y+z\le|2B|\le\binom n2$, $d_5=n+y+z$ and $|L|=5+3p_2+2p_3+y$. Thus
 \[
 W_0=5(n-1)+(3n-5)p_2+(2n-5)p_3+(n-5)y-5z\ge5(n-1)-5\binom n2,
@@ -429,6 +430,11 @@ Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98
 
 \bibitem[Eliahou(2018)]{Eliahou2018}
 Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+
+\bibitem[Adrabi, Bennis and Fahid(2026)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
 
 \end{thebibliography}
 

@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - the depth-four bound for every profile
+% Version: v2 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; fix >= c in Section 4 and cite Paper 1 for k>=4
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no statement of Conjecture 4.2 as proved)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -66,9 +66,9 @@ The condensed form of the theorem of Macaulay controls their Hilbert functions.
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$. The conjecture is known for $e\le3$ \cite{FrobergGottliebHaggkvist1987}, for $c\le3m$ \cite[Theorem 1]{Eliahou2018}, for $e\ge m/3$ \cite[Theorem 1]{Eliahou2020}, and for $m\le19$ \cite{KliemStump2022}.
 
@@ -187,7 +187,7 @@ W_0(S)-\rho(S)\ \ge\ \mathcal B_q(n)\ \ge\ \mathcal C_q(n)=n^2-\binom{n+q-1}{q-1
 \]
 \end{theorem}
 
-At depth four this gives the bound of Conjecture \ref{conj:42} for concentrated profiles.
+At depth four this gives the bound of Conjecture \ref{conj:42} for concentrated profiles. For $k\ge4$ this bound was proved earlier in \cite[Theorem 5.4]{WilfDepth4Concentrated}.
 
 \begin{corollary}
 \label{cor:concq4}
@@ -205,7 +205,7 @@ We next treat the profiles $(k,0,s)$ with $k\ge1$ and $s=p_3\ge0$. If $s=0$, thi
 \[
 T=\langle P_1\rangle\cup[c,\infty).
 \]
-Then $T\subseteq S$ is a numerical semigroup with the same multiplicity $m$ and conductor $c$, and its left primitives are exactly $P_1$. Its profile is $(k,0,0)$ and $P_3\cap T=\emptyset$. Every sum of an element of $P_3$ with a positive element of $S$ is at least $P_3+m\ge(3m-\rho)+m>c$. Hence $L(S)=L(T)\sqcup P_3$ and $|L(S)|=|L(T)|+s$. By \eqref{eq:prop45q4} applied to $T$,
+Then $T\subseteq S$ is a numerical semigroup with the same multiplicity $m$ and conductor $c$, and its left primitives are exactly $P_1$. Its profile is $(k,0,0)$ and $P_3\cap T=\emptyset$. Every sum of an element of $P_3$ with a positive element of $S$ is at least $P_3+m\ge(3m-\rho)+m\ge c$. Hence $L(S)=L(T)\sqcup P_3$ and $|L(S)|=|L(T)|+s$. By \eqref{eq:prop45q4} applied to $T$,
 \[
 |L(T)|=1+3k+2\alpha_2(T)+\alpha_3(T)\ge1+3k.
 \]
@@ -605,6 +605,11 @@ Kliem, J., Stump, C.: A new face iterator for polyhedra and for more general fin
 
 \bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
 Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfDepth4Concentrated}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for concentrated profiles: Ap\'ery algebras and condensed Macaulay. Preprint (2026).
 
 \end{thebibliography}
 

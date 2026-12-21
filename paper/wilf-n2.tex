@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-20) - no near-misses with n=2: W0 >= 0 for |P cap L| = 2 at every depth
+% Version: v2 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction; restore the -2b_1 term in the u=1 line
 \documentclass[]{interact}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -32,8 +32,8 @@
 \allowdisplaybreaks
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/20}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
 \title{No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth}
@@ -50,9 +50,9 @@ Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conduc
 \section{Introduction}
 \label{sec:intro}
 
-Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds \cite{Eliahou2018,Delgado2020Survey}; the quantity
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements (the minimal generating set) and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds \cite{Eliahou2018,Delgado2020Survey}; the quantity
 \[
-W(S)=|P|\,|L|-c=e\,n-c
+W(S)=|P|\,|L|-c=e\,|L|-c
 \]
 is the Wilf number, and the conjecture is $W(S)\ge0$.
 
@@ -164,7 +164,7 @@ The last inequality is trivial when $u-2-s<0$, because then $u-1-\rho<0$. Theref
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{thm:n2}]
-If $u=1$, then \eqref{eq:W0} gives $W_0=\rho+2(q-\kappa)\ge0$, because $D_0=q-\kappa\ge b_1\ge0$. If $u\ge2$, then \eqref{eq:W0} and Lemma \ref{lem:pairing} give
+If $u=1$, then \eqref{eq:W0} gives $W_0=\rho+2(q-\kappa)-2b_1=\rho+2(D_0-b_1)\ge0$, because $D_0=q-\kappa\ge b_1\ge0$. If $u\ge2$, then \eqref{eq:W0} and Lemma \ref{lem:pairing} give
 \[
 \begin{aligned}
 W_0&=\rho+(u+1)D_0-2b_u-2b_1-2\sum_{r=2}^{u-1}b_r\\
