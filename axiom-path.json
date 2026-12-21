@@ -13436,6 +13436,288 @@
    "refs": [
     "Eliahou2018"
    ]
+  },
+  {
+   "id": "thm_large_C_2q50",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Large-C completion frontier C=38..50: |L|<=2q+50 for q>=26",
+   "statement": "Every numerical semigroup S with q(S)>=26 and |L(S)|<=2q(S)+50 satisfies W(S)>=0; equivalently every counterexample with q>=26 has |L|>=2q+51. Supersedes Theorem 4.1 of results/completion-pq-gapj-2.md (C<=37). Proof: analytic residue-doubling/partition classification for q>=2C+4 (independent Python check analytic_cert.py: 179,373; 218,387; 265,199; 321,310; 388,366; 468,415; 563,729 candidate shapes for C=44..50); exact C++ enumeration completion2 for 26<=q<=2C+3, C=38..50 (nA,nB,bad and kill counts in research/completion-pq-gapj-3/logs/completion2_38_43.out and completion2_44_50.out; C=50: nA=3,484,279 nB=41,759,304 nbad=59,586 pairs=221,036 closure=64,774 torsion=32,349 capk=30,117 match=93,365 sidon=1); the 852 residual OPEN shapes (430 at C=50) are killed by exact Kunz-CNF UNSAT checks for every rho (residual_kunz_final.json, all unsat/empty). Independent m4 Python cross-check reproduces C=36..45 counts/kills and the C=46..50 residual counts 20,52,112,230,430.",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "def_apery",
+    "thm_completion_C36_C37_m7",
+    "check_completion2_C38_C50",
+    "check_m4_independent_largeC",
+    "check_analytic_regime_2C4"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": "research/completion-pq-gapj-3/completion2.cpp"
+  },
+  {
+   "id": "check_completion2_C38_C50",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact C++ completion2 pipeline and residual Kunz-CNF certificates C=38..50",
+   "statement": "research/completion-pq-gapj-3/completion2.cpp (exact C++ integers; B_match max-flow, capk, top-two closure with d_{r*}=0, torsion class bound, sidon21) run on C=38..50 gives OPEN=0 after killing 852 residual shapes; logs completion2_38_43.out and completion2_44_50.out end ALL_DONE analytic_shapes=2404779 total_open=852; verify_residuals_kunz.py kills all 852 residuals for every rho in [0,m-2] by exact Kunz-CNF UNSAT/empty (residual_kunz_final.json, all_ok true; 845 in residual_kunz_c44_50_partial.json + 7 delta).",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/completion2.cpp"
+  },
+  {
+   "id": "check_m4_independent_largeC",
+   "kind": "example",
+   "status": "checked",
+   "name": "Independent Python enumeration and kill cross-check for C=36..50 (m4)",
+   "statement": "Member m4's from-scratch Python enumerator largeC.py reproduces nA,nB,bad for C=36..45 exactly: (61,243,1,634,932,130), (85,839,2,117,134,275), (119,124,2,727,150,467), (163,801,3,496,836,750), (223,328,4,462,628,1230), (302,134,5,672,012,2033), (405,767,7,178,710,3091), (541,295,9,051,956,4695), (717,550,11,371,074,6880), (945,666,14,236,068,10221). Its independent combine_kills.py reproduces bmatch/closure counts for C=36..45 (e.g. C=38: 467/553/313; C=45: 17551/12212/5910) and prefilter_summary.json leaves 20,52,112,230,430 residuals for C=46..50, matching completion2 OPEN. Files research/completion-pq-gapj-3/audit_m4/.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m4/largeC.py"
+  },
+  {
+   "id": "thm_small_q45_L18",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Small-depth layer q=4,5 |L|=18 (hence |L|<=18 for all depths)",
+   "statement": "Every numerical semigroup with q in {4,5} and |L|=18 satisfies W>=0; consequently every numerical semigroup with |L|<=18 (any q>=2) satisfies W>=0. Exact certificates: 24 partitions q=4 and 39 partitions q=5, 256 negative-margin (lambda,m) pairs, 46 B_match kills, 5,746 cadical tasks all UNSAT/empty (5,555 UNSAT + 191 empty), no SAT witness. Verifier audit_m7/verify_q45_claim.py (self-contained).",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "check_q45_L18_verifier"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": "research/completion-pq-gapj-3/audit_m7/verify_q45_claim.py"
+  },
+  {
+   "id": "check_q45_L18_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact q=4,5 |L|=18 cadical certificate",
+   "statement": "python3 research/completion-pq-gapj-3/audit_m7/verify_q45_claim.py exits 0: re-derives partitions, B3/B_match and checks q45_certificates.json: 5,746 tasks, 5,555 cadical UNSAT + 191 empty-pigeonhole; coordinator also re-ran 51 prior timeouts (all relaxation UNSAT, retry_q45.out).",
+   "depends_on": [
+    "def_W0",
+    "def_completion_inequality"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m7/verify_q45_claim.py"
+  },
+  {
+   "id": "thm_middle_3q6_q26",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Middle-depth completion: q>=26, |L|<=3q+6 (m8)",
+   "statement": "Every numerical semigroup with q(S)>=26 and |L(S)|<=3q(S)+6 satisfies W(S)>=0; equivalently every counterexample with q>=26 has |L|>=3q+7. Proof: k<=4, dominance-holding k>=2 (|R|<=4 with boundary |R|=4 at (A1,A2,r)=(1,5,6) killed explicitly), dominance-failing k=2,3,4 partner bounds, residual list of 11 shapes for q>=41 and 6/7 shapes for q=26..40, killed by 3-not-dividing-m closure or the order-3 coset theorem; finite range 26<=q<=80 and analytic tails q>=81. Verifier audit_m8/verify_q26_40.py exit 0 (4.3 s); coordinator independent enumeration audit_m8_k2.py confirms residual lists.",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "def_apery",
+    "check_m8_q26_40_verifier"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": "research/completion-pq-gapj-3/audit_m8/verify_q26_40.py"
+  },
+  {
+   "id": "check_m8_q26_40_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifier for q>=26 |L|<=3q+6 (m8)",
+   "statement": "python3 research/completion-pq-gapj-3/audit_m8/verify_q26_40.py exits 0 (4.3 s): predicate equivalence q<=20; k=3,4 dominance-failing enumeration 362,705 triples and 6,281 quadruples with partner maxima 10; k=2 A1=3..9 max partner 13 and cube (6,3,3) P_any<=12; 1,540 shapes A1 in {1,2} max P_any 20; finite residuals 6 shapes q=26..35 and 7 shapes q=36..40; 11 killed shapes for q>=41; analytic inequalities q=26..200 + monotone tails; writes q26_40_certificate.json.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m8/verify_q26_40.py"
+  },
+  {
+   "id": "errata_completion_pq_gapj2",
+   "kind": "example",
+   "status": "checked",
+   "name": "Errata in results/completion-pq-gapj-2.md Theorem 2.1 (repaired, statement unaffected)",
+   "statement": "Two gaps in the proof of Theorem 2.1 of results/completion-pq-gapj-2.md: (1) the ten residual pairs for k=2, A1 in {1,2} omit (r,A1,A2,mu,m)=(6,1,2,(2,2,1^5),22) with margin 42-q (negative for q>=43), killed by closure since 3 does not divide 22; (2) in the dominance-holding k>=2 case |R|<=3 fails at (A1,A2,r)=(1,5,6) where |R|=4 and lambda=(q-1,q-5,4,4,4), but D_rest<=3 still holds since (a2,a2) is inadmissible and only three cross pairs (a2,4) to zero remain. Both repaired in research/completion-pq-gapj-3/audit_m8/REPORT.md; statement of Theorem 2.1 unchanged.",
+   "depends_on": [
+    "thm_dominance_failing_3q6"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m8/verify_q26_40.py"
+  },
+  {
+   "id": "thm_pq1_frontier_nonrealisable_m5",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Non-realisability of the p_q=1 frontier signature (m5)",
+   "statement": "Every numerical semigroup with q=26, m=21, Delta=|L|-q=62 and h=#{r:d_r>0}=17 satisfies W>=0; in particular the formal p_q=1 frontier signature (q,n,alpha_q,H,delta,m,|L|,e,D)=(26,5,2,18,45,21,88,6,15) is non-realisable. Proof: W<0 forces D>=15 and B3 gives P_any>=15, P_pos>=12; exact enumeration of 71,806 partitions of 62 into 17 parts <=25 leaves 157 candidates, all with unique max L in {24,25}, Dmax<=11, 2Dmax<25, 25>Dmax+2u+3; residue-doubling forces 2i0=0 mod 21, impossible since 21 is odd. Verifiers audit_m5/verify_pq1_frontier.py and coordinator audit_m5_pq1.py pass.",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "def_apery",
+    "check_m5_pq1_verifier"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Svoray2026"
+   ],
+   "lean": "research/completion-pq-gapj-3/audit_m5/verify_pq1_frontier.py"
+  },
+  {
+   "id": "lem_sharper_positive_target_m5",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Sharpened positive-target bound D<=P_pos+alpha_q (m5)",
+   "statement": "For every numerical semigroup S, D=m-e=D_++D_0 with D_+=h-n+1 and D_0=alpha_q, hence D<=P_pos+alpha_q and equivalently P_pos>=h-n+1. Proof: positive-deficit non-decomposable Apery elements are exactly the n-1 primitives in P cap L \\ {m}; zero-deficit decomposable ones are X_q \\ P (count alpha_q); distinct positive-deficit targets determine distinct positive-admissible source pairs. Validated on all 1,729 valid Kunz vectors with 2<=m<=6, 1<=k_r<=5 by audit_m5/verify_sharper_bound.py.",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m5/verify_sharper_bound.py"
+  },
+  {
+   "id": "cor_pq1_sparse_2q46_m5",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "p_q=1 sparse bound: |L|>=2q+46 for q>=26 (m5)",
+   "statement": "Every counterexample to Wilf's conjecture with p_q=1 and q>=26 satisfies |L|>=2q+46. Proof: p_q=1 => e=n+1>=6 (n>=5 by Svoray 2026 A(3)), so D<=m-6; the saved m7 exact enumeration has OPEN=0 for C=36..41 and 71 OPEN residuals for C=42..45, of which 68 have T>m-6 and 3 have P_pos=10<h-n+1 (Lemma 5.2); C<=35 covered by results/completion-pq-gapj-2.md Theorem 4.1 (and m8 Theorem 1 for q>=29). Verifier audit_m5/verify_pq1_extension.py passes; Sidon check kills the former C=38,39 shapes.",
+   "depends_on": [
+    "def_completion_inequality",
+    "lem_sharper_positive_target_m5",
+    "thm_middle_3q6_q26",
+    "thm_completion_C36_C37_m7"
+   ],
+   "refs": [
+    "Svoray2026"
+   ],
+   "lean": "research/completion-pq-gapj-3/audit_m5/verify_pq1_extension.py"
+  },
+  {
+   "id": "check_m5_pq1_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact m5 p_q=1 verifiers",
+   "statement": "python3 research/completion-pq-gapj-3/audit_m5/verify_pq1_frontier.py, verify_sharper_bound.py and verify_pq1_extension.py exit 0: 9,802 predicate checks; 71,806 partitions / 157 candidates; 1,729 Kunz vectors 0 failures; 71 OPEN residuals excluded; Sidon 0 five-subsets; SHA256SUMS verified by audit_m5/run_all.sh.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m5/verify_pq1_frontier.py"
+  },
+  {
+   "id": "thm_dominance_failing_7q7_m6",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Dominance-failing large-|L| bound |L|<=floor((7q-7)/2) for q>=41 (m6)",
+   "statement": "Every numerical semigroup S with q(S)>=41 whose deficit partition is dominance-failing (k=|{r:2d_r>=q-1}|>=2 and A_2<=2A_1+2, d_{u_i}=q-A_i) and satisfies |L(S)|<=floor((7q-7)/2) has W(S)>=0; equivalently every dominance-failing counterexample with q>=41 has |L|>=floor((7q-5)/2). Proof: k<=4; k=4 partner bound 10; k=3 partner bound <=13 via exact s1=1,2,3 tables (max 7,6,5) and convexity; k=2 closure-holding via closure-subgroup theorem (W>=(m/3)r+3q+r>0), closure-failing via P_any<=Q<=13 (analytic q>=200; 202 exceptional tasks / 304,596 partitions for 41<=q<=199 with max P_any=6). Verifier audit_m6/verify_dom_7q7.py exit 0 (20 s).",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "def_apery",
+    "check_m6_dominance_verifier"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": "research/completion-pq-gapj-3/audit_m6/verify_dom_7q7.py"
+  },
+  {
+   "id": "check_m6_dominance_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifier for dominance-failing |L|<=floor((7q-7)/2) (m6)",
+   "statement": "python3 research/completion-pq-gapj-3/audit_m6/verify_dom_7q7.py exits 0 (20 s): A1 k<=4 both parities; A2 k=4 partner 10; A3 k=3 tables maxima 7,6,5 and convexity; B1 k=2 closure bound and analytic Q<=13 for q>=200; B2 202 exceptional tasks, 304,596 partitions, max P_any=6; C 404 small Kunz vectors identity and D<=P_any.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m6/verify_dom_7q7.py"
+  },
+  {
+   "id": "thm_dominance_q41_L141",
+   "kind": "theorem",
+   "status": "checked",
+   "name": "Finite dominance verification: q=41 |L|<=141 and 42<=q<=50 dominance-holding |L|<=3q+17",
+   "statement": "Every numerical semigroup with q=41 and |L|<=141 satisfies W>=0; every dominance-holding semigroup with 42<=q<=50 and |L|<=3q+17 satisfies W>=0. Proof: k=1 analytic for q>=41, r<=18 (verify_dominance_ext.py); k<=4 feasibility for r<=29; exact C++ scans dominance_all.cpp for dominance-failing q=41 r=7..17 (OPEN=0) and q=42..50 r=7..10 (OPEN=0), dominance-holding q=41 r=7..17 (OPEN=0) and q=42..50 r=7..17 (99 OPEN residual tasks, all killed by exact Kunz-CNF UNSAT, residual_kunz_dominance_hold_r11_17.json); q=41 r=18 has 2 residual k=3 shapes killed by Kunz-CNF (dominance_ext_certificate.json) and the unique k=5 boundary (20^5) killed by the 5-subset Sidon check (m6); dominance-failing q=42..50 r<=floor((q-7)/2)>=17 covered by m6 Theorem 4.1.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_dominance_failing_7q7_m6",
+    "check_dominance_ext_verifier"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/dominance_all.cpp"
+  },
+  {
+   "id": "check_dominance_ext_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact checks for the dominance extension and residual CNF kills",
+   "statement": "python3 research/completion-pq-gapj-3/verify_dominance_ext.py exits 0: k=1 analytic polynomial inequalities q=41..400 and tails for 0<=r<=18; k<=4 feasibility (max sum A_i < (k-2)q-r for 5<=k<=11, q>=41, r<=29); the two q=41,r=18 residual shapes killed by exact Kunz-CNF UNSAT for all rho. Plus verify_residuals_kunz.py on logs/dominance_hold_q42_50_r11_17.out: 99 items all unsat/empty (residual_kunz_dominance_hold_r11_17.json).",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/verify_dominance_ext.py"
+  },
+  {
+   "id": "check_analytic_regime_2C4",
+   "kind": "example",
+   "status": "checked",
+   "name": "Independent Python analytic-regime certificates q>=2C+4 for C=44..50",
+   "statement": "python3 research/completion-pq-gapj-3/analytic_cert.py 44 50 exits 0: verifies the residue-doubling hypotheses for all Part-B candidate shapes at q0=2C+4: 179,373 (C=44), 218,387 (45), 265,199 (46), 321,310 (47), 388,366 (48), 468,415 (49), 563,729 (50) shapes, matching the C++ analytic counts in completion2.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/analytic_cert.py"
+  },
+  {
+   "id": "thm_small_q45_L19",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Small-depth layer q=4,5 |L|=19 (hence |L|<=19 for all depths)",
+   "statement": "Every numerical semigroup with q in {4,5} and |L|<=19 satisfies W>=0; consequently every numerical semigroup with |L|<=19 (any q>=2) satisfies W>=0. Exact certificate: 27 partitions (q=4) and 47 (q=5), 425 negative-margin (lambda,m) pairs, 84 B_match kills, 9,861 cadical tasks (9,532 UNSAT + 329 empty-pigeonhole), no SAT witness. Verifier audit_m7/verify_layer_claim.py 19 (exit 0).",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "thm_small_q45_L18",
+    "check_q45_L19_verifier"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": "research/completion-pq-gapj-3/audit_m7/verify_layer_claim.py"
+  },
+  {
+   "id": "check_q45_L19_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact q=4,5 |L|=19 cadical certificate",
+   "statement": "python3 research/completion-pq-gapj-3/audit_m7/verify_layer_claim.py 19 exits 0: re-derives partitions, B3/B_match and checks results_L19.jsonl: 9,861 tasks, 9,532 cadical UNSAT + 329 empty-pigeonhole; 84 B_match kills; 425 negative-margin pairs.",
+   "depends_on": [
+    "def_W0",
+    "def_completion_inequality"
+   ],
+   "refs": [],
+   "lean": "research/completion-pq-gapj-3/audit_m7/verify_layer_claim.py"
   }
  ]
 }
