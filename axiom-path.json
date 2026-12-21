@@ -15528,6 +15528,213 @@
    ],
    "refs": [],
    "lean": "research/graph-type-3/verify_all.sh"
+  },
+  {
+   "id": "thm_m7_sparse_q41_L_3q17",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse Wilf theorem |L|<=3q+17 for q>=41 (swarm smxxj5jxq, m7; includes t=8..17)",
+   "statement": "Every numerical semigroup S with q(S)>=41 and |L(S)|<=3q+17 satisfies W(S)=e|L|-c>=0; equivalently every counterexample with q>=41 has |L|>=3q+18. For t=|L|-3q in {8..17} (Delta=2q+t): analytic branches k=0, k=1 dominance holds/fails (safe +1 bound), k>=2 dominance-holding (|T|<=3 gives D<=m/2+3; boundary R_s>=q-1 gives |T|<=2; all 274 partitions with |T|>=4 pass exact B3 positivity), k=2 dominance-failing A1>=A1kill(t) (P_any<=13), k=3 (P_any<=13, exact checks at t=15,16,17 of 3035/21918/68126 partitions), k=4 (P_any<=10), k>=5 impossible. Remaining k=2 dominance-failing A1<A1kill: exact classification gives 27,51,85,137,212,328,501,752,1116,1618 eventual shapes; exact C++ transient scans q=41..90 show no extra shapes with stabilization q_stab<=87<=90 (hence q>=91); order-3 closure forces 3|m and top deficits at {m/3,2m/3}; exact cycle DP over all 6173 (shape,m) pairs with 3|m gives maxD<=2m/3-1<2m/3+1 (worst maxD-Dcrit=-3 for t<=14, -2 for t=15..17), so W>=m*t/3+rho>0. Verifier .ultramath/smxxj5jxq/m7/verify.py (ALL SPARSE LAYER t=8..17 CHECKS PASSED).",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth",
+    "thm_sparse_q41_L_3q7_m1",
+    "thm_sparse_q41_L_3q7_coord"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": ".ultramath/smxxj5jxq/m7/verify.py"
+  },
+  {
+   "id": "check_m7_sparse_classification_dp",
+   "kind": "example",
+   "status": "checked",
+   "name": "m7 sparse t=8..17 classification, transient scans q=41..90 and 6173-pair order-3 DP",
+   "statement": "verify.py reproduces: admissibility criterion vs delta-bit direct on 27,132 small + 264,600 q=41..46 triples; eventual survivor counts 27,51,85,137,212,328,501,752,1116,1618; transient C++ scans q=41..90 show active shapes subset eventual (27,49,83,135,209,317,477,714,1056,1539) and 3|m pairs subset stabilized; stabilization q_stab=57..87<=90; order-3 DP over 6173 pairs (m=21..54) all maxD<Dcrit=2m/3+1 with maxD<=2m/3-1; DP validated against 5 t=7 exhaustive C++ maxima, 12 brute-force small-m cases (5 valid) and 2+4 exhaustive t=8 cases without order-3. dp_results.out has 6173 rows; SHA256SUMS OK.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q17"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m7/dp_results.out"
+  },
+  {
+   "id": "thm_m1_t8_exhaustive",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "t=8 sparse layer |L|<=3q+8 for q>=41 by exhaustive 14-pair Kunz search (m1)",
+   "statement": "Independent proof that q>=41 and |L|<=3q+8 implies W>=0: 27 eventual k=2 dominance-failing shapes at Delta=2q+8, order-3 closure kills 17 (no 3|m allowed), leaving 10 shapes and 14 (shape,m) pairs at m=21 (9), 24 (4), 27 (1); exhaustive exact C++ Kunz enumeration at q=41 yields 567,592,068 valid vectors with max D=12 (m=21), 14 (m=24), 16 (m=27), all <=2m/3 (thresholds 15/17/19), margins >=6q+72+rho, 6q+80+rho, 6q+88+rho; symbolic q-invariance all q>=41 and saved q=42,43,50 reruns identical. Verifier .ultramath/smxxj5jxq/m1/verify_t8.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth",
+    "thm_sparse_q41_L_3q7_m1",
+    "thm_sparse_q41_L_3q7_coord"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ".ultramath/smxxj5jxq/m1/verify_t8.py"
+  },
+  {
+   "id": "thm_m5_pf_small_bound_proved",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "|PF cap [1,m-1]| <= e-3 for q>=3, e>=3 (m5 proof)",
+   "statement": "Every numerical semigroup with q>=3 and e>=3 satisfies |PF(S) cap [1,m-1]| <= e-3. Equivalently if e>=3 and |PF cap [1,m-1]|=e-2 then q<=2; the q=2 equality families are Case II P={m} U [m+2,2m-1] U {2m+1} (c=m+2,e=m) and Case I A={1} U [3,m-1] through m<=26. Proof: B=PF cap[1,m-1] injects x->x+m into A={x:x+m in P}; if |B|=e-2 then Case I |A|=e-1 or Case II |A|=e-2; Case I z=A\\\\B fails only via z+z giving (W) translation-invariant A0=H subgroup contradiction gcd(m,A)=1 or q>=3, (D) T=A0 U {2z}=A0+A0 with Kneser |H|>=|A| forcing T=H for |A|>=3 plus |A|=2 check; Case II closure below m and x+h in S0 forces h=2m+r, x+A0 mod m subset A0 U {r}, x+r mod m in A0, induction gives A0=Z/m\\\\{r} and r=1. Verifier .ultramath/smxxj5jxq/m5/verify_thm64_equality.py etc; genus<=31 scan 23,663,126 semigroups 0 failures.",
+   "depends_on": [
+    "thm_m8_small_pf_bound",
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m5/REPORT.md"
+  },
+  {
+   "id": "thm_m5_thm64_equality_classification",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Equality in Theorem 6.4: exactly <3,7,11> and <3,8,13> (m5)",
+   "statement": "Among almost symmetric numerical semigroups with q>=3 and e>=3, equality t=(e-2)(Delta+1) in t<=|X_q|+sum mu_j <= (e-1)+Delta holds for exactly two semigroups: P=[3,7,11] (m=3,c=9,q=3,Delta=1,t=2,|L|=4,W=3) and P=[3,8,13] (m=3,c=11,q=4,Delta=1,t=2,|L|=5,W=4); the m8 report recorded only the first. Proof: e>=4 forces e=4,Delta=1; e=3 uses FGH t<=2 giving t=2,Delta=1; almost symmetry c=2q+2e-3 and 2q constraints leave seven (e,q,m,c) tuples; exhaustive subset check finds exactly two. Verifier verify_thm64_equality.py.",
+   "depends_on": [
+    "thm_m8_as_type_bound",
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "FrobergGottliebHaggkvist1987"
+   ],
+   "lean": ".ultramath/smxxj5jxq/m5/verify_thm64_equality.py"
+  },
+  {
+   "id": "thm_m5_d1delta1_classification",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Equality D=Delta=1 (Theorem 6.1) classified into Apery families Q2,Q3 (m5)",
+   "statement": "For e>=3, D=m-e=1 and Delta=|L|-q=1 iff S belongs to family Q2 (m>=4, 3<=d<=m, 1<=a<=floor((d-1)/2), Ap(S,m)={0} U {m+a} U {2m+r:1<=r<=d-1,r!=a} U {m+r:d<=r<=m-1}; c=m+d,q=2,|L|=3,e=m-1) or Q3 (m>=4, 2<=delta<=m, delta<=a<m, 2a<=m+delta-1, 2a!=m, Ap={0} U {m+a} U {3m+r:1<=r<=delta-1} U {2m+r:delta<=r<=m-1,r!=a}; c=2m+delta,q=3,|L|=4,e=m-1). In both n=2, unique decomposable nonzero Apery element 2w_a=w_{2a mod m}. Counts genus<=31: 679+201=880 matching exhaustive scan (all n=2, q in {2,3}). Verifier verify_eq61_families.py 31.",
+   "depends_on": [
+    "thm_m5_conj4_proved",
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m5/verify_eq61_families.py"
+  },
+  {
+   "id": "check_m5_genus31_classification_scan",
+   "kind": "example",
+   "status": "checked",
+   "name": "m5 genus<=31 exact scan: 23,663,126 semigroups, 0 failures, 880 Q2/Q3, 2 Thm6.4 equalities",
+   "statement": "scan_genus 31 (exact C++ gap tree): 23,663,126 semigroups; B_fail=0, B_eq2=133 all q=2/e=2, B3_fail=0, B3_eq=1147; thm61_checked=23,494,292 fail=0 eq=880 by_q q2:679 q3:201 by_n n2:880; thm64_checked=665,652 fail=0 eq=2 (P=[3,8,13] and P=[3,7,11]); genus counts match OEIS through 35 in m2 scan. Independent verify_scan_small.py 18 passes; coordinator reran scan_genus 31 to completion (118s) matching saved output except timing.",
+   "depends_on": [
+    "thm_m5_pf_small_bound_proved",
+    "thm_m5_thm64_equality_classification",
+    "thm_m5_d1delta1_classification"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m5/scan_genus.cpp"
+  },
+  {
+   "id": "thm_m4_lean_sparse_closure",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Lean 4 formalization: order-3 closure, self-pair bound, PF bound and high-deficit subgroup structure (m4 d7)",
+   "statement": "Over the project NS API in lean/NumericalSemigroup/Basic.lean, Lean 4 checks (axioms only [propext, Classical.choice, Quot.sound], no sorry/native_decide): kunz_le, deficit_kunz (d_r>=d_i+d_j-q-2), self_pair_bound, order3_closure_arith/order3_closure (q>=B+7, two deficits >=q-2 distinct u,v, rest<=B force u+v=m, 3|m, {u,v}={m/3,2m/3}) with B4/B5 corollaries; PFBound.lean proves |PF cap[1,m-1]|<=e-2 for q>=2 via injection, mod-closure and finite subgroup classification; DeficitSubgroup.lean proves highDeficitSet_structure: if q>=B+2A+3 and no deficit in (B,q-A), L={r:d_r>=q-A} satisfies m=(|L|+1)d, L={d,2d,...,|L|d}, corollaries |L|=1=>2|m, |L|=2=>3|m. Files .ultramath/smxxj5jxq/m4/{Order3Closure,PFBound,DeficitSubgroup}.lean; run_all.sh exit 0 with stress tests 9,463,625 order-3 vectors and 3,150,792 subgroup vectors.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m4/Order3Closure.lean; .ultramath/smxxj5jxq/m4/PFBound.lean; .ultramath/smxxj5jxq/m4/DeficitSubgroup.lean"
+  },
+  {
+   "id": "thm_m2_cisto_h_lt_m",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Cisto sign preservation W(A(S))>=0 on the extended class h<m(S) (m2)",
+   "statement": "Let S be a numerical semigroup with conductor c>m, genus g>3 and h=max(SG(S)\\\\{F(S)\\\\})<m(S). Then S is almost-ordinary S_{g,n}={0} U [g,g+n-2] U [g+n,inf) with 2<=n<=g-2; h=g-1; for T=A(S)=(S U {g-1})\\\\{g}, c(T)=g+n, |L(T)|=n, e(T)=g-1 for n=2,3 and g-2 for n>=4, and W(T)=g-4 (n=2), 2(g-3) (n=3), g(n-1)-3n (n>=4). Hence W(T)>=0 with equality uniquely at S=<4,6,7,9> (g=4,n=2,T=<3,7,8>,W=0). Proof: Cisto 2022 Def 3.1/Cor 3.7 special semigroup classification (verified from arXiv:2209.05803v1), exact primitive counting in T. Proved in .ultramath/smxxj5jxq/m2/PROOF_H_LT_M.md; verifier verify_cisto_scan.py.",
+   "depends_on": [
+    "check_m5_cisto_genus30",
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m2/verify_cisto_scan.py"
+  },
+  {
+   "id": "check_m2_cisto_genus35_split",
+   "kind": "example",
+   "status": "checked",
+   "name": "Cisto scan genus<=35: 171,108,962 genuine h>m transforms 0 flips, min margin 88; h<m formulas match",
+   "statement": "Exact gap-tree scan cisto_scan.cpp through genus 35: 171,202,690 semigroups, 171,109,490 applicable transforms split h>m 171,108,962 vs h<m 528 (h=m 0), 0 sign flips; genuine-domain min W(A)=88 unique at genus20 G=137618172926 (m=10,c=38,e=8->7,Delta e=-1,|L|=18,W=106->88); 563 genuine negative-Delta-e rows (de -4:6,-3:26,-2:119,-1:412) all interval-complete; Cisto Thm4.9 checked on 169,005,258 interval-gap cases 0 violations; h<m class 497 de=-1,31 de=0 matching S_{g,n} theorem. Correction: m5 min margin 0 at <4,6,7,9> lies in h<m special class outside Cisto non-special H. Verifier verify_cisto_scan.py; coordinator reproduced genus 22/26/30 scans byte-for-byte. Dead end: e>=m/3 fails for T'=<59,119>, T=T'\\\\{59} (m=118,e=4,W=6840).",
+   "depends_on": [
+    "thm_m2_cisto_h_lt_m",
+    "check_m5_cisto_genus30"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m2/verify_cisto_scan.py"
+  },
+  {
+   "id": "thm_m6_kk_n5_q23",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "K <= |L| at n=5: q=2 (K=0,|L|=6) and q=3 (K<=6<7<=|L|), sharp infinite families (m6)",
+   "statement": "For numerical semigroups with n=|P cap L|=5: (i) q=2 implies K=sum_{x in I_small} kappa(x)=0 and |L|=6; (ii) q=3 implies K<=6<7<=|L| (rank>=4 words exceed M; rank-3 words have kappa=0; pairs involving a level-2 generator have kappa=0; only the six level-1 cross pairs can carry, each kappa<=1). Sharpness: for every k>=1 the dilation families S_k=<147k,253k,255k,262k,265k> U [381k,inf) and S'_k=same U [648k,inf) have n=5, K=|L|-1: (q,|L|,K)=(3,7,6) and (5,27,26) respectively; base values k=1 exact-verified. Walk reduction Phi(M)=sum_{x in I_H,w<=M}(floor((M-w)/m)-kappa(x)), Phi(c+m-1)=|L|-K, Phi(M)>=1 for m<=M<2m; general n=5 inequality remains open beyond q=2,3. Verifier verify_results.py/verify_witnesses.py.",
+   "depends_on": [
+    "check_m5_kk_n5_exploratory",
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m6/verify_results.py"
+  },
+  {
+   "id": "check_m6_kk_n5_genus32_level1",
+   "kind": "example",
+   "status": "checked",
+   "name": "K<=|L| at n=5 exact scans: genus<=32 and level-1 m<=50 q<=8, 0 violations",
+   "statement": "Exact C++ gap-tree scan genus<=32: 38,858,196 semigroups, 312,171 with n=5, 0 violations of K<=|L|, min slack |L|-K=3 first at genus23 (m=12,c=30,P=[12,18,19,21,23,32,34],|L|=7,K=4), extending genus<=22 (22,297 n=5, min slack4). Level-1 exhaustive scan m<=50,q=2..8: 214,140,430 semigroups, 0 violations; min slack by q=2..8: 6,1,6,4,17,27,32. Coordinator reran both binaries and reproduced outputs byte-for-byte; SHA256SUMS 35 entries OK.",
+   "depends_on": [
+    "thm_m6_kk_n5_q23"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m6/src/kk_n5_scan2.cpp"
+  },
+  {
+   "id": "thm_gt3_K6_all_m",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every numerical semigroup with K_g=|V(G)|=6 satisfies W>=0",
+   "statement": "Let K_g=|V(G(S))|=m-1-t(S). If K_g=6 then W(S)>=0. Proof: m<=19 Kliem-Stump; m>=26 results/graph-type-2 Theorem 6b.2/high-type; m=20..25 exact DFS over residues with cycle/constant-triple/Fourier-Motzkin pair pruning: 23 (m,d) jobs, 47,165,506 configurations, all killed with needexact=0 (only (20,14) has 12 pair-killed leaves); saved verifier research/graph-type-3/m1_partial/verify_K6.sh.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_gt2_K6_ge26_K7_ge38",
+    "prop_gt2_residue_bound_beta"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": "research/graph-type-3/m1_partial/verify_K6.sh"
+  },
+  {
+   "id": "check_gt3_m1_K6_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m1 partial K_g=6 DFS verifier (23 jobs, re-run by coordinator)",
+   "statement": "bash research/graph-type-3/m1_partial/verify_K6.sh compiles dfs_verify.cpp and reruns jobs_K6.txt: 23 jobs, full configurations 47,165,506, leaves 12, needexact 0; K_g=7 partial outputs 94 jobs (73 needexact=0, 21 open, 158,568 leaves).",
+   "depends_on": [
+    "thm_gt3_K6_all_m"
+   ],
+   "refs": [],
+   "lean": "research/graph-type-3/m1_partial/verify_K6.sh"
   }
  ]
 }
