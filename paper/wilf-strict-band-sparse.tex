@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - strict profile-corrected bounds and extended sparse ranges
+% Version: v2 (2026-12-21) - strict profile-corrected bounds and extended sparse ranges; all-q strict non-attainment
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -60,10 +60,9 @@ Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(
 The number $W_0$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$, because $W(S)=W_0(S)+p_q(|L|-q)$ and $|L|\ge q$.
 For a profile $p=(p_1,\dots,p_{q-1})$ put $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})$.
 The band bound says $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)$.
-We prove the strict form $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ for all $q\le150$ and $2\le n\le q-1$.
-The same bound holds for arbitrary $q\ge7$ when $n=2$ or the minimizer is unique.
+We prove the strict form $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ for every $q\ge7$ and $2\le n\le q-1$.
 The constant $+1$ is sharp at $(q,n)=(7,2)$.
-We deduce that the profile-corrected inequality is never attained in this range, and that an equality $W_0(S)=\Bq_q(n)$ forces $L_p(S)\ge1$.
+We deduce that the profile-corrected inequality is never attained, and that an equality $W_0(S)=\Bq_q(n)$ forces $L_p(S)\ge1$.
 For a fixed profile $p$ we prove the profile bound $W_0(S)-\rho(S)\ge I_{\mathrm{full}}(p)-nL_p(S)$, and $I_{\mathrm{full}}(p)\ge\Bq_q(n)$.
 We prove that every numerical semigroup with $q\ge12$ and $|L|\le2q+11$ satisfies $W(S)\ge0$.
 Thus every counterexample satisfies $q\le25$ and $|L|\ge3q$, or $q\ge26$ and $|L|\ge2q+12$.
@@ -325,11 +324,10 @@ We prove the strict form of the band bound.
 
 \begin{theorem}
 \label{thm:strict}
-Let $q\ge7$ and $2\le n\le q-1$. Suppose that either $q\le150$, or $n=2$, or the minimum $\Bq_q(n)=\min_{1\le k\le q}\Bq_q^{(k)}(n)$ has a unique minimizer $k$. Then for every numerical semigroup $S$ of depth $q$ with $|P\cap L|=n$,
+Every numerical semigroup $S$ of depth $q\ge7$ with $2\le n\le q-1$ satisfies
 \[
 W_0(S)-\rho(S)+nL_p(S)\ \ge\ \Bq_q(n)+1.
 \]
-The bound therefore holds for every $q\le150$ and every $2\le n\le q-1$.
 \end{theorem}
 
 We prove the theorem in five steps. We begin with the threshold integration.
@@ -420,22 +418,33 @@ If $n=2$, then $B_r=\binom{r}{r}=1$ for every $r\ge2$, and all $h_r^{(w)}=\lambd
 We next treat multiple minimizing indices.
 
 \begin{proof}[Proof of Theorem \ref{thm:strict}, Step 5]
-An exact check of the integer function $F_q(k)$ covers $7\le q\le150$ and $3\le n\le q-1$. It shows that the only pairs with more than one minimizing index are $(q,n)=(11,3)$ with $\mathcal S=\{7,8\}$ and $(q,n)=(25,3)$ with $\mathcal S=\{16,17\}$. Both sets consist of two consecutive integers.
-
-Let $\mathcal S=\{k,k+1\}$ and put $d=q-k\ge3$. For every $b\in B$ and every $2\le r\le k$, Step 3 applied to a threshold array $E_k$ or $E_{k+1}$ shows that the level of the multiset of $r$ copies of $b$ lies in
+We show that the minimizing index is unique or a pair of consecutive integers. Recall $F_q(k)=\Bq_q^{(k)}(n)$ and put
 \[
-\{q-k+r,\ q-(k+1)+r\}=\{q-k+r-1,\ q-k+r\}.
+R_k:=q-(q-k-1)n,\qquad
+G(k):=\binom{n+k-1}{k}\frac{R_k}{k+1},\qquad D(k):=F_q(k)-F_q(k+1).
+\]
+A direct computation using $\binom{n+k}{k+1}=\binom{n+k-1}{k}\frac{n+k}{k+1}$ gives $D(k)=n^2-G(k)$. If $R_k\le0$, then $D(k)\ge n^2>0$. If $R_k>0$, then
+\[
+\frac{G(k+1)}{G(k)}=\frac{(n+k)(R_k+n)}{(k+2)R_k},
+\qquad
+(n+k)(R_k+n)-(k+2)R_k=(n-2)R_k+n(n+k)>0 .
+\]
+Hence $G$ is strictly increasing and $D$ is strictly decreasing on the set where $R_k>0$. This set is an upper interval in $k$, because $R_k$ increases with $k$. Thus $D$ has at most one zero, and the minimizers of $F_q$ form a singleton or a pair of consecutive integers.
+
+Suppose now that $\mathcal S(n,q)=\{k,k+1\}$ and $n\ge3$. The minimizer range of Step 3 gives $3\le k\le k+1\le q-2$, so $3\le k\le q-3$. By Step 2, for every $b\in B$ and every $2\le r\le k$, the level of the multiset of $r$ copies of $b$ lies in
+\[
+\{q-k+r-1,\ q-k+r\}.
 \]
 Put $u=z-1>0$ and $w=\alpha-(q-k-1)$. Then
 \begin{equation}
 \label{eq:multimin}
 0\le r u+w<2\qquad(2\le r\le k).
 \end{equation}
-Since $\alpha<1$, we have $w\in[-(q-k-1),-(q-k-2))$. As $u>0$, \eqref{eq:multimin} at $r=2$ gives $2u+w\ge0$, so $u\ge-w/2$. Then \eqref{eq:multimin} at $r=k$ gives
+Since $\alpha<1$, we have $w\in[-(q-k-1),-(q-k-2))$. As $u>0$, \eqref{eq:multimin} at $r=2$ gives $u\ge-w/2$. Then \eqref{eq:multimin} at $r=k$ gives
 \[
-2>ku+w\ge-\frac{k w}{2}+w=\frac{(k-2)(-w)}{2}>\frac{(k-2)(q-k-2)}2.
+2>ku+w\ge\frac{(k-2)(-w)}2>\frac{(k-2)(q-k-2)}2 .
 \]
-Thus $(k-2)(q-k-2)<4$. At $(q,k)=(11,7)$ this says $5\cdot2=10<4$, and at $(25,16)$ it says $14\cdot7=98<4$. Both are false. This excludes the two pairs with multiple minimizing indices. This proves the theorem.
+Thus $(k-2)(q-k-2)<4$. For $q\ge9$ and $3\le k\le q-3$, the function $(k-2)(q-k-2)$ is concave in $k$ and equals $q-5\ge4$ at both endpoints. Hence it is at least $4$ on the whole interval, a contradiction. For $q=7,8$ and $3\le n\le q-1$, a direct integer check shows $D(k)\ne0$ for $3\le k\le q-3$, so no pair of minimizers occurs. For $n=2$, Step 4 excludes every minimizer. This proves the theorem.
 \end{proof}
 
 We record the sharpness of the constant $+1$.
@@ -453,11 +462,11 @@ We record the non-attainment consequence.
 
 \begin{corollary}
 \label{cor:strictnonattain}
-Let $q\ge7$, $2\le n\le q-1$, and suppose that either $q\le150$, or $n=2$, or the minimizing index is unique. Then every profile in this range satisfies
+Let $q\ge7$ and $2\le n\le q-1$. Then every numerical semigroup $S$ of depth $q$ with $|P\cap L|=n$ satisfies
 \[
 W_0(S)-\rho(S)\ \ge\ \Bq_q(n)-nL_p(S)+1.
 \]
-Thus the profile-corrected inequality of Theorem \ref{thm:band} is never attained in this range, and the concentrated bound $W_0(S)-\rho(S)\ge\Bq_q(n)$ is strict.
+Thus the profile-corrected inequality of Theorem \ref{thm:band} is never attained, and the concentrated bound $W_0(S)-\rho(S)\ge\Bq_q(n)$ is strict.
 \end{corollary}
 
 \begin{proof}
@@ -761,13 +770,13 @@ The valid statements for $p_q=1$ are the following. Theorem \ref{thm:sparse2} co
 
 We list the exact checks behind the finite assertions. All are exact integer computations.
 
-For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the bound $(q-k)(k-2)\ge k$ for $7\le q\le150$ and $2\le n\le q-1$. It finds that for $n\ge3$ the only multiple minimizers with $q\le150$ are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$.
+For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the bound $(q-k)(k-2)\ge k$ for $7\le q\le150$ and $2\le n\le q-1$. It checks the ratio identity and the endpoint inequality $(k-2)(q-k-2)\ge4$ for $9\le q<500$. It checks by exact integer evaluation that no two consecutive minimizers occur for $q=7,8$ and $3\le n\le q-1$. For $q\le150$ and $n\ge3$, the only multiple minimizers are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$.
 
 For the saved enumeration, the verifier reads $63$ rows for $m\le10$ and $q\le10$, which cover $52\,441\,296$ semigroups. Every row satisfies $\min W_0\ge\Bq_q(n)$ and the strict gap $W_0-\rho+nL_p\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$. A second enumeration covers $m\le8$ and $q\le12$.
 
 For Theorem \ref{thm:sparse2}, the verifier checks the $21$ shapes of Case 3 for $C=8,9,10,11$ and all margins for $q\ge26$ and $m\ge20$; the smallest margin is $100$. It checks the elementary partition bound of Case 1 and the factor identity of Proposition \ref{prop:restriction} with its edge cases. It also checks the identities of Section \ref{sec:notation} on $1\,720$ valid Kunz vectors with $m\le6$ and coordinates at most $5$.
 
-The open problems include the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. They also include the extension of the strict bound to multiple minimizers for $q>150$, the sharp profile-dependent constant, and the conjecture of Wilf itself.
+The open problems include the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. They also include the sharp profile-dependent constant and the conjecture of Wilf itself.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

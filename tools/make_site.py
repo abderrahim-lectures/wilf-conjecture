@@ -201,7 +201,7 @@ SIMPLE_PROVED = [
     r"**Depths four to nine, every profile:** every numerical semigroup of depth $q\le9$ satisfies $W_0\ge\Phi_q(n)$ (depth 4: Paper 14 for all profiles and Paper 1 for concentrated profiles; depths 5 to 8: Paper 5 and Paper 6; depth 9: the project record with 150,656 exact dual certificates).",
     r"**Depth ten, every profile:** every depth-ten semigroup satisfies the corrected bound $W_0\ge B_{10}(n)$ for every $n$ (Paper 12 and the project record: 720,216 exact dual certificates, 359,856 for $n\le8$ and 360,360 for $n=9$). At depths eleven and twelve the same method gives $W_0\ge B_q(n)$ for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$.",
     r"**Corrected bounds at every depth:** the concentrated bound $W_0-\rho\ge B_q(n)$ holds for every $q\ge4$ (Paper 6), and the general-profile band bound $W_0-\rho+nL_p\ge B_q(n)$ holds for every profile and every $q\ge4$ (Paper 8).",
-    r"**Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ (Paper 11 for $q\le150$; all $q\ge7$ in the project record).",
+    r"**Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ (Paper 11).",
     r"**Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups [[bacher2026]]).",
     r"**Sparse ranges:** $W\ge0$ for $|L|\le17$, for $4\le q\le40$ with $|L|\le3q-1$ (Paper 13), and for $q\ge12$ with $|L|\le2q+11$ (Paper 11).",
     r"**Two left primitives:** if $|P\cap L|=2$, then $W_0\ge0$ at every depth, so $W\ge0$ (Paper 4).",
