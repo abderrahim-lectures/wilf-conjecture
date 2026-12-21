@@ -9,7 +9,7 @@ Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
 ## The series
 
-The work is split into fourteen self-contained papers, each on one problem:
+The work is split into fifteen self-contained papers, each on one problem:
 
 | Paper | Source | PDF |
 |---|---|---|
@@ -27,6 +27,7 @@ The work is split into fourteen self-contained papers, each on one problem:
 | The corrected general-profile bound at depth ten and the strong-failure threshold | [`paper/wilf-depth10-threshold.tex`](paper/wilf-depth10-threshold.tex) | [`pdf/wilf-depth10-threshold-v3.pdf`](pdf/wilf-depth10-threshold-v3.pdf) |
 | Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation | [`paper/wilf-sparse-q40.tex`](paper/wilf-sparse-q40.tex) | [`pdf/wilf-sparse-q40-v2.pdf`](pdf/wilf-sparse-q40-v2.pdf) |
 | The depth-four bound for every profile: a proof of Eliahou–Fromentin Conjecture 4.2 | [`paper/wilf-general-q4.tex`](paper/wilf-general-q4.tex) | [`pdf/wilf-general-q4-v1.pdf`](pdf/wilf-general-q4-v1.pdf) |
+| Top-heavy exclusion at depths five and six in Wilf's conjecture | [`paper/wilf-topheavy-boundary.tex`](paper/wilf-topheavy-boundary.tex) | [`pdf/wilf-topheavy-boundary-v1.pdf`](pdf/wilf-topheavy-boundary-v1.pdf) |
 
 The earlier combined account is kept in [`archive/wilf-conjecture.tex`](archive/wilf-conjecture.tex) with [`archive/wilf-conjecture-v2.pdf`](archive/wilf-conjecture-v2.pdf).
 
@@ -163,6 +164,8 @@ The paper proves the corrected universal concentrated bound $W_0(S)-\rho(S)\ge\m
 
 **Paper 14** proves Eliahou–Fromentin Conjecture 4.2 for every profile: every numerical semigroup of depth four satisfies $W_0(S)\ge-\binom n3$. The proof treats the concentrated case (recalled from the corrected concentrated bound), the profiles with $p_2=0$, the profiles with $p_1=1$, the elimination of $P_3$, and the central case $p_1\ge2$, $p_2\ge1$, $p_3=0$. Three standard graded quotient algebras and condensed Macaulay give the bounds in the central case, and two cutoff semigroups reduce the cases with a primitive in the third level to the case without one.
 
+**Paper 15** proves top-heavy exclusion at depths five and six: every minimal-depth counterexample with $q=5$ has $|L|\ge21$, and every one with $q=6$ has $|L|\ge27$. More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,20$, or of depth $6$ with $|L|=18,\dots,26$, satisfies the necessary top-heavy signature conditions (N1)–(N5). The proof enumerates all signatures and runs an exact, complete search over the primitive residues; multiplicity coverage uses Kliem–Stump and the value-level matching bound.
+
 ## The key lemma toward Wilf's conjecture
 
 Put $\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}$. The Key Lemma is: for every $q\ge4$ and every numerical semigroup $S$ with $q(S)=q$ and concentrated profile $(n,0,\dots,0)$,
@@ -171,14 +174,14 @@ The unshifted bound $W_0\ge\Phi_q(n)$ (all profiles) is proved for $q=4$, $q=5$,
 
 ## Scope
 
-The series proves the depth-four bound for every profile (Paper 14), the refutation of Conjecture 4.3, the sharp concentrated depth-five bound, $W_0\ge0$ for $|P\cap L|=2$ at every depth, $W_0(S)\ge\Phi_q(n)$ for every profile at depths five, six, seven, eight and nine (and for every $q\ge6$ at $p_{q-1}=0$, $n\ge q+1$), the corrected universal concentrated bound $W_0-\rho\ge\mathcal B_q(n)$ at every depth, the general-profile band bound $W_0-\rho+nL_p\ge\mathcal B_q(n)$ at every depth, the corrected general-profile bound at depth nine ($1\le n\le8$) and at depth ten (every $n$), and at depths eleven and twelve for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$; the strict profile-corrected bound for all $q\ge7$ and $2\le n\le q-1$; the strong-failure threshold $\rho_{\min}=1$; the top-heavy criterion; the depth-four concentrated $n=3$ classification; the sparse ranges $|L|\le17$, $4\le q\le40$ with $|L|\le3q-1$, and $q\ge12$ with $|L|\le2q+11$; the depth-four classification with three left primitives; the Region-B near-miss family; and top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$). The strong and ordinary $\Phi_q$ bounds at $q\ge8$, $3\le n<q$ are refuted by explicit Bacher semigroups. The remaining completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ and Wilf's conjecture in general remain open.
+The series proves the depth-four bound for every profile (Paper 14), the refutation of Conjecture 4.3, the sharp concentrated depth-five bound, $W_0\ge0$ for $|P\cap L|=2$ at every depth, $W_0(S)\ge\Phi_q(n)$ for every profile at depths five, six, seven, eight and nine (and for every $q\ge6$ at $p_{q-1}=0$, $n\ge q+1$), the corrected universal concentrated bound $W_0-\rho\ge\mathcal B_q(n)$ at every depth, the general-profile band bound $W_0-\rho+nL_p\ge\mathcal B_q(n)$ at every depth, the corrected general-profile bound at depth nine ($1\le n\le8$) and at depth ten (every $n$), and at depths eleven and twelve for $n\le6$, for $p_{q-1}>0$ and for $n\ge q+1$; the strict profile-corrected bound for all $q\ge7$ and $2\le n\le q-1$; the strong-failure threshold $\rho_{\min}=1$; the top-heavy criterion; the depth-four concentrated $n=3$ classification; the sparse ranges $|L|\le17$, $4\le q\le40$ with $|L|\le3q-1$, and $q\ge12$ with $|L|\le2q+11$; the depth-four classification with three left primitives; the Region-B near-miss family; and top-heavy exclusion at $q=5$ ($|L|\ge21$) and $q=6$ ($|L|\ge27$) (Paper 15). The strong and ordinary $\Phi_q$ bounds at $q\ge8$, $3\le n<q$ are refuted by explicit Bacher semigroups. The remaining completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ and Wilf's conjecture in general remain open.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `paper/` | the fourteen paper sources `wilf-*.tex`, plus `latexmkrc` (class files in `cls/`) |
-| `pdf/` | PDFs of the fourteen papers (latest version of each) |
+| `paper/` | the fifteen paper sources `wilf-*.tex`, plus `latexmkrc` (class files in `cls/`) |
+| `pdf/` | PDFs of the fifteen papers (latest version of each) |
 | `archive/` | the earlier combined paper source and PDF |
 | `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
 | `lean-omm/` | 64 Lean 4 + Mathlib files from the Open Math Model workspace |

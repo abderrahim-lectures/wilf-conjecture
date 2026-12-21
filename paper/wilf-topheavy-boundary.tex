@@ -1,0 +1,551 @@
+% Version: v1 (2026-12-21) - top-heavy exclusion at depths five and six
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (semantic statement search done; no prior statement of these boundaries)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (regional-sources log 2026-12-21-regional-wilf-topheavy-boundary.md)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Top-heavy exclusion at depths five and six in Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Top-heavy exclusion at depths five and six in Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W(S)=|P|\,|L|-c$.
+A minimal-depth counterexample to Wilf's conjecture is a semigroup with $W(S)<0$ whose conductor truncation has nonnegative Wilf number.
+We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge21$, and every one with $q=6$ satisfies $|L|\ge27$.
+More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,20$, or of depth $6$ with $|L|=18,\dots,26$, satisfies the necessary top-heavy signature conditions.
+The proof enumerates all signatures and runs an exact search over the choices of primitive residues.
+Multiplicity coverage uses the theorem of Kliem and Stump and the value-level matching bound of the series.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and set
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. For a semigroup $S$ of depth $q\ge4$, let
+\[
+T=(S\cap[0,c-m))\cup[c-m,\infty)
+\]
+be its conductor truncation. A \emph{minimal-depth counterexample} is a numerical semigroup with $W(S)<0$ and $W(T)\ge0$. Every counterexample contains one of minimal depth, because $W(T)<0$ would give a counterexample of smaller depth.
+
+The paper \cite[Theorem 4.1]{WilfNearMissTruncation} proves that every minimal-depth counterexample has $q\ge4$ and is top-heavy: it satisfies $\alpha_q\ge1$, where $\alpha_q$ counts the decomposable Ap\'ery elements in the top level. The paper \cite[Theorem 6.3]{WilfTopheavySparse} proves $W(S)\ge0$ when $4\le q\le25$ and $|L|\le3q-1$. Hence every counterexample with $4\le q\le25$ satisfies $|L|\ge3q$. At depth $5$ this gives $|L|\ge15$, and at depth $6$ it gives $|L|\ge18$.
+
+The present paper improves these boundaries at depths five and six.
+
+\begin{theorem}
+\label{thm:boundary}
+Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=5$, then $|L(S)|\ge21$. If $q(S)=6$, then $|L(S)|\ge27$.
+\end{theorem}
+
+The proof rests on a stronger finite statement. Conditions (N1)--(N5) below are necessary conditions on the invariants of a minimal-depth counterexample. They are stated in Section \ref{sec:signatures} and proved there.
+
+\begin{theorem}
+\label{thm:empty}
+For every pair $(q,L_0)$ in
+\[
+\{(5,L):15\le L\le20\}\ \cup\ \{(6,L):18\le L\le26\}
+\]
+there is no numerical semigroup $S$ of depth $q$ and $|L(S)|=L_0$ whose invariants satisfy (N1)--(N5).
+\end{theorem}
+
+We derive Theorem \ref{thm:boundary} from Theorem \ref{thm:empty}. A minimal-depth counterexample satisfies (N1)--(N5) by Lemma \ref{prop:N1N3} and Lemma \ref{prop:N4} below. At depth $5$ the sparse range excludes $|L|\le14$, and Theorem \ref{thm:empty} excludes $15\le|L|\le20$. At depth $6$ the sparse range excludes $|L|\le17$, and Theorem \ref{thm:empty} excludes $18\le|L|\le26$.
+
+Section \ref{sec:notation} fixes the notation and recalls the truncation identities, the exact criterion for the top-layer count and the depth bounds. Section \ref{sec:signatures} proves the conditions (N1)--(N5) and states the signature list. Section \ref{sec:search} proves the completeness of the primitive-residue search and records its outcome. Section \ref{sec:coverage} records the multiplicity coverage. Section \ref{sec:checks} lists the exact checks and the open frontier.
+
+\section{Notation and recalled results}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Put $q=\lceil c/m\rceil$, $\rho=qm-c$ and $L=S\cap[0,c)$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\quad S_j=S\cap I_j,\quad P_j=P\cap I_j,\quad p_j=|P_j|.
+\]
+We call $(p_1,\dots,p_{q-1})$ the profile of $S$; then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, and set $\alpha_q=|X_q\setminus P|$ and $d_q=|D\cap I_q|$. Put $H=\sum_{i=0}^{q-1}\alpha_i$.
+
+We recall two identities of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^{q}\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+We recall the truncation lemmas of the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 3.1]{WilfNearMissTruncation}}]
+\label{lem:truncation}
+Let $S$ have depth $q\ge4$, and let $T$ be its conductor truncation. Then $T$ is a numerical semigroup of depth $q-1$ with the same $m$ and $\rho$. For $0\le j\le q-2$ one has $P_j(T)=P_j(S)$ and $X_j(T)=X_j(S)$.
+\end{lemma}
+
+We also recall the remaining truncation invariants.
+
+\begin{lemma}[{\cite[Lemma 3.2]{WilfNearMissTruncation}}]
+\label{lem:truncinv}
+Under the hypotheses of Lemma \ref{lem:truncation},
+\[
+p_{q-1}(T)=p_{q-1}+p_q+\alpha_q,\qquad \alpha_{q-1}(T)=\alpha_{q-1}-p_{q-1},
+\]
+\[
+|L(T)|=|L|-H,\qquad e(T)=e+\alpha_q,\qquad n(T)=n-p_{q-1}.
+\]
+\end{lemma}
+
+Put $\delta:=|L(T)|-(q-1)$. By Lemma \ref{lem:truncinv} and Proposition \ref{prop:45},
+\[
+|L(T)|=\sum_{i=0}^{q-2}(q-1-i)\alpha_i,\qquad
+\delta=\sum_{i=1}^{q-2}(q-1-i)\alpha_i\ge0 .
+\]
+Also put
+\[
+D_0:=H-n=\sum_{i=2}^{q-1}(\alpha_i-p_i)\ge0,\qquad m_0:=H+\alpha_q .
+\]
+The next two theorems recall the top-heavy property and the exact criterion.
+
+\begin{theorem}[{\cite[Theorem 4.1]{WilfNearMissTruncation}}]
+\label{thm:topheavy}
+Let $S$ be a counterexample $W(S)<0$ of minimal depth $q$. Then $q\ge4$ and $\alpha_q\ge1$.
+\end{theorem}
+
+The next result is the exact criterion for the top-layer primitive count $p_q$ of the earlier paper.
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfTopheavySparse}}]
+\label{thm:criterion}
+Let $n\ge2$. There exist integers $p_q\ge0$ and $\rho\in[0,m-1]$ with $W(S)<0\le W(T)$ and the identities above if and only if the interval $[p_{\min},p_{\max}]$ is nonempty, where, with $A_0:=(q-n)D_0+q\alpha_q-n(n-1+\delta)$ and $B_0:=(q-1)D_0-(n+\alpha_q)\delta$,
+\[
+p_{\min}:=\max\!\left(0,\left\lceil\frac{B_0-m_0+1}{\delta+1}\right\rceil\right),
+\qquad
+p_{\max}:=\min\!\left(\left\lfloor\frac{A_0-1}{H+\delta-1}\right\rfloor,
+\left\lfloor\frac{A_0-B_0-1}{H-1}\right\rfloor\right).
+\]
+More precisely, with $A:=A_0-p_q(H+\delta-1)$ and $B:=B_0-p_q\delta$, one has $W(S)=\rho-A$ and $W(T)=\rho-B$. Hence the admissible $\rho$ are exactly $\max(0,B)\le\rho\le\min(A-1,m-1)$.
+\end{theorem}
+
+We record two consequences of Theorem \ref{thm:criterion}. First, by Proposition \ref{prop:22},
+\begin{equation}
+\label{eq:W0}
+W_0(S)=W(S)-p_q(|L|-q)=\rho-A_0,\qquad
+W_0(T)=W(T)-p_{q-1}(T)\delta=\rho-B-p_{q-1}(T)\delta .
+\end{equation}
+Indeed $|L|-q=H+\delta-1$. Second, the admissible $\rho$ satisfy $A\ge1$, $A\ge B+1$ and $B\le m-1$.
+
+We recall the bound on the truncation length.
+
+\begin{proposition}[{\cite[Proposition 3.3]{WilfTopheavySparse}}]
+\label{prop:delta}
+If $\alpha_q\ge1$, then $\delta\ge\lfloor q/2\rfloor-1$.
+\end{proposition}
+
+We recall the carry and level-pair bounds.
+
+\begin{lemma}[{\cite[Lemma 3.4]{WilfTopheavySparse}}]
+\label{lem:carry}
+Let $x\in X_i$ and $y\in X_j$ with $1\le i,j\le q-1$, and write $x=im+t$ and $y=jm+s$ with $t,s\in[-\rho,m-\rho)$. Then $x+y\in I_{i+j+\kappa}$ with
+\[
+\kappa=\Bigl\lfloor\frac{t+s+\rho}{m}\Bigr\rfloor\in\{-1,0,1\}.
+\]
+If $i=1$ or $j=1$, then $\kappa\ge0$.
+\end{lemma}
+
+We record the exact instances of the known cases and the depth bounds used below.
+
+\begin{proposition}[{\cite[Proposition 2.11]{WilfTopheavySparse}}]
+\label{prop:kliem}
+Let $S$ be a numerical semigroup with multiplicity $m\le19$. Then $W(S)\ge0$.
+\end{proposition}
+
+We also recall the bound of Eliahou.
+
+\begin{theorem}[{\cite[Theorem 1]{Eliahou2020}}]
+\label{thm:eliahou}
+Let $S$ be a numerical semigroup with $e\ge m/3$. Then $W(S)\ge0$.
+\end{theorem}
+
+We recall the small-$n$ theorem of Svoray.
+
+\begin{theorem}[{\cite[Theorem A(3)]{Svoray2026}}]
+\label{thm:svoray}
+Let $S$ be a numerical semigroup with at most four primitive elements below the conductor. Then $W(S)\ge0$.
+\end{theorem}
+
+For every integer $q\ge4$ put $\Phi_q(n):=n^2-\binom{n+q-2}{q-1}$. We recall the all-profile bounds at depths four, five and six.
+
+\begin{theorem}[{\cite[Theorem 1.1]{WilfGeneralQ4}}]
+\label{thm:depth4}
+Every numerical semigroup of depth $4$ satisfies $W_0(S)\ge\Phi_4(n)=-\binom n3$.
+\end{theorem}
+
+We also recall the depth-five bound of the companion paper.
+
+\begin{theorem}[{\cite[Theorem 3.10]{WilfGeneralProfiles}}]
+\label{thm:depth5}
+Every numerical semigroup of depth $5$ satisfies $W_0(S)\ge\Phi_5(n)$.
+\end{theorem}
+
+We also recall the depth-six bound.
+
+\begin{theorem}[{\cite[Theorem 4.4]{WilfGeneralProfiles}}]
+\label{thm:depth6}
+Every numerical semigroup of depth $6$ satisfies $W_0(S)\ge\Phi_6(n)$.
+\end{theorem}
+
+\section{Necessary conditions and signatures}
+\label{sec:signatures}
+
+We now prove the conditions (N1)--(N5). Let $S$ be a minimal-depth counterexample of depth $q\in\{5,6\}$ and let $L_0=|L(S)|$.
+
+The next proposition collects the first three conditions.
+
+\begin{lemma}
+\label{prop:N1N3}
+The invariants of $S$ satisfy the following conditions.
+\begin{enumerate}[label=(N\arabic*)]
+\item $n\ge5$, $m\ge20$, $e<m/3$ and $0\le\rho\le m-2$.
+\item $\alpha_q\ge1$ and $n(T)=n-p_{q-1}\ge2$.
+\item $W_0(S)\ge\Phi_q(n)$ and $W_0(T)\ge\Phi_{q-1}(n(T))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (N1), Theorem \ref{thm:svoray} gives $n\ge5$, Proposition \ref{prop:kliem} gives $m\ge20$, and Theorem \ref{thm:eliahou} gives $e<m/3$. Also $c-1$ is a gap of $S$. If $\rho=m-1$, then $c=qm-m+1$ and $c-1=(q-1)m\in S$, a contradiction. Hence $\rho\le m-2$.
+
+For (N2), Theorem \ref{thm:topheavy} gives $\alpha_q\ge1$. Suppose that $n(T)=1$. Then $P(T)\cap L(T)=\{m\}$ by Lemma \ref{lem:truncinv}. Every element of $L(T)$ is then a multiple of $m$, so $L(T)=\{0,m,\dots,(q-2)m\}$ and $|L(T)|=q-1$. Hence $\delta=0$, contradicting Proposition \ref{prop:delta} with $q\ge5$.
+
+For (N3), use Theorems \ref{thm:depth4}--\ref{thm:depth6}. If $q=5$, Theorem \ref{thm:depth5} gives $W_0(S)\ge\Phi_5(n)$, and Theorem \ref{thm:depth4} applied to $T$ gives $W_0(T)\ge\Phi_4(n(T))$. If $q=6$, Theorem \ref{thm:depth6} gives $W_0(S)\ge\Phi_6(n)$, and Theorem \ref{thm:depth5} applied to $T$ gives $W_0(T)\ge\Phi_5(n(T))$.
+\end{proof}
+
+We next record the exact level counts and the range of the admissible parameters.
+
+\begin{lemma}
+\label{prop:N4}
+With $p_1=\alpha_1+1$ and $d_i=\alpha_i-p_i$ for $2\le i\le q-1$, one has
+\begin{align*}
+\sum_{i=1}^{q-1}(q-i)\alpha_i&=L_0-q, &
+n&=\alpha_1+1+\sum_{i=2}^{q-1}p_i, &
+D_0&=\sum_{i=2}^{q-1}d_i, &
+H&=n+D_0,\\
+m&=H+\alpha_q+p_q, &
+e&=n+p_q, &
+\alpha_1&\le m-1-\rho .
+\end{align*}
+The integers $p_q$ and $\rho$ satisfy $p_{\min}\le p_q\le p_{\max}$ and
+\begin{multline*}
+\max\Bigl(0,\,B,\,A_0+\Phi_q(n),\,B+p_{q-1}(T)\delta+\Phi_{q-1}(n(T))\Bigr)
+\\
+\le\ \rho\ \le\ \min(A-1,m-2),
+\end{multline*}
+where $p_{q-1}(T)=p_{q-1}+p_q+\alpha_q$ and $A,B,p_{\min},p_{\max}$ are as in Theorem \ref{thm:criterion}.
+\end{lemma}
+
+\begin{proof}
+Proposition \ref{prop:45} gives $|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i$ with $\alpha_0=1$. Subtracting $q$ gives the first identity. Also $p_1=\alpha_1+1$, and $p_i\le\alpha_i$ for $2\le i\le q-1$ because $P_i\subseteq X_i$. Thus $n=\alpha_1+1+\sum_{i=2}^{q-1}p_i$, and $H=\sum_{i=0}^{q-1}\alpha_i=n+D_0$. Proposition \ref{prop:45} gives $m=d_q+p_q=H+\alpha_q+p_q$, and $e=n+p_q$. The level $I_1=[m-\rho,2m-\rho)$ meets the residues $1\le r\le m-1$ for $w_r=r+mk_r$ exactly when $r\le m-1-\rho$. Hence $\alpha_1\le m-1-\rho$.
+
+Theorem \ref{thm:criterion} gives $p_{\min}\le p_q\le p_{\max}$ and $B\le\rho\le A-1$. The bounds $0\le\rho\le m-2$ were proved in (N1). By \eqref{eq:W0}, the two inequalities of (N3) read $\rho\ge A_0+\Phi_q(n)$ and $\rho\ge B+p_{q-1}(T)\delta+\Phi_{q-1}(n(T))$. This proves the displayed range.
+\end{proof}
+
+We next record the fifth condition. For $2\le s\le q$ put
+\[
+\operatorname{cap}_s:=\sum_{\kappa\in\{-1,0,1\}}
+\min\!\Bigl(I_\kappa,\ \sum_{\substack{1\le j\le k\le q-1\\ j+k+\kappa=s}}\Pi(j,k)\Bigr),
+\]
+where $\Pi(j,j)=\binom{\alpha_j+1}{2}$, $\Pi(j,k)=\alpha_j\alpha_k$ for $j<k$, the pair $(1,1)$ is excluded for $\kappa=-1$, and
+\[
+I_{-1}:=\rho,\qquad I_0:=m,\qquad I_1:=m-\rho-1.
+\]
+
+\begin{lemma}
+\label{prop:N5}
+The invariants of $S$ satisfy
+\[
+d_s=\alpha_s-p_s\le\operatorname{cap}_s\quad(2\le s\le q-1),
+\]
+\[
+\alpha_q\le\operatorname{cap}_q .
+\]
+\end{lemma}
+
+\begin{proof}
+By \cite[Lemma 2.4]{WilfTopheavySparse}, every decomposable nonzero Ap\'ery element is a sum of two nonzero Ap\'ery elements. Fix $2\le s\le q$. An element counted by $d_s$ (or by $\alpha_q$ when $s=q$) is a sum $x+y$ with $x\in X_j$ and $y\in X_k$, where $1\le j\le k\le q-1$. Write $x=jm+t$ and $y=km+u$ with $t,u\in[-\rho,m-\rho)$. If $j=1$ or $k=1$, then $t,u$ are positive. Lemma \ref{lem:carry} gives a carry $\kappa\in\{-1,0,1\}$ with $j+k+\kappa=s$, and $\kappa\ge0$ when $j=1$ or $k=1$. For fixed $\kappa$, the offset $t+u$ lies in an interval of $I_\kappa$ integers. Also the number of unordered pairs is at most $\Pi(j,k)$. So the sums with this $\kappa$ number at most $\min(I_\kappa,\sum\Pi(j,k))$. Summing over $\kappa$ gives the bound.
+\end{proof}
+
+We now define the finite objects.
+
+\begin{definition}
+\label{def:signature}
+A signature of the pair $(q,L_0)$ is a tuple $(\alpha_1,\dots,\alpha_{q-1},p_2,\dots,p_{q-1},\alpha_q,p_q,m,e)$ of nonnegative integers, with the derived integers $n,D_0,H,\delta,A_0,B_0,p_{\min},p_{\max},A,B$ of Lemma \ref{prop:N1N3} and Lemma \ref{prop:N4}, for which there exists an integer $\rho$ such that (N1)--(N5) hold. A row is a pair $(\text{signature},\rho)$.
+\end{definition}
+
+The next proposition records the complete enumeration of the signatures.
+
+\begin{lemma}
+\label{prop:enumeration}
+For the fifteen pairs $(q,L_0)$ of Theorem \ref{thm:empty}, the signatures and rows are the finite lists counted in Table \ref{tab:sigs}.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{*{6}{r}}
+$q$ & $L_0$ & rows & distinct signatures & max $m$ & primitive choices\\ \hline
+5 & 15 & 0 & 0 & -- & 0\\
+5 & 16 & 45     & 6    & 22 & 4\,860\,504\\
+5 & 17 & 290    & 40   & 24 & 33\,689\,986\\
+5 & 18 & 996    & 132  & 29 & 422\,942\,293\\
+5 & 19 & 2\,834 & 337  & 32 & 4\,690\,009\,722\\
+5 & 20 & 6\,265 & 668  & 37 & 38\,964\,500\,979\\
+6 & 18 & 0 & 0 & -- & 0\\
+6 & 19 & 0 & 0 & -- & 0\\
+6 & 20 & 0 & 0 & -- & 0\\
+6 & 21 & 50     & 7    & 21 & 2\,023\,272\\
+6 & 22 & 593    & 88   & 25 & 55\,782\,948\\
+6 & 23 & 1\,673 & 227  & 28 & 275\,875\,705\\
+6 & 24 & 4\,074 & 495  & 31 & 1\,626\,689\,274\\
+6 & 25 & 8\,802 & 947  & 34 & 9\,918\,854\,605\\
+6 & 26 & 18\,008 & 1\,733 & 37 & 52\,732\,462\,237\\
+\end{tabular}
+\caption{Signatures of conditions (N1)--(N5) for the fifteen pairs $(q,L_0)$. The last column counts all choices of primitive residues by level before any closure pruning.}\label{tab:sigs}
+\end{table}
+
+\begin{proof}
+The conditions (N1)--(N5) bound every variable. First $\alpha_1,\dots,\alpha_{q-1}$ range over the finite solutions of $\sum_{i=1}^{q-1}(q-i)\alpha_i=L_0-q$. Next $p_2,\dots,p_{q-1}$ range over $0\le p_i\le\alpha_i$. Then $n$ is determined, and $n\ge5$. Also $\alpha_q\le\operatorname{cap}_q$, and this cap is bounded by the sum $\sum\Pi(j,k)$ over pairs $1\le j\le k\le q-1$ with $|j+k-q|\le1$. Finally $p_q$ satisfies $p_{\min}\le p_q\le p_{\max}$ and $e<m/3$ reads $3(n+p_q)<m=H+\alpha_q+p_q$, that is, $2p_q<H+\alpha_q-3n$. Then $m=H+\alpha_q+p_q$ and $e=n+p_q$ are determined. For each signature, $\rho$ ranges over the finite integer interval of (N4). Hence the lists are finite.
+
+An exact integer program enumerates them. A separate implementation lists every list again and matches it row by row. Table \ref{tab:sigs} records the counts. The values follow from exact integer loops over the ranges just described. The lists for $(5,15)$ and for $q=6$, $L_0=18,19,20$ are empty before any search.
+\end{proof}
+
+The next result is Theorem \ref{thm:empty}; we prove it in Section \ref{sec:search}.
+
+\section{The exact search}
+\label{sec:search}
+
+We next describe the search over primitive residues and prove its completeness.
+
+Let $B=P(S)\setminus\{m\}$ be the set of nonzero primitive generators. Every nonzero Ap\'ery element is either in $B$ or a sum of at least two elements of $B$. Indeed, if $w\in X\setminus\{0\}$ is primitive, then $w\in B$. If $w$ is not primitive, then $w=u+v$ with $u,v\in S^*$. Expanding in primitive generators gives a sum of at least two elements of $B$, and no summand is $m$ because $w\in X$. Conversely, $S=\langle m,B\rangle\cup[c,\infty)$ with $c=qm-\rho$ has Ap\'ery set
+\[
+w_r=\min\bigl(\operatorname{dist}_B(r),\ c+((r-c)\bmod m)\bigr)\qquad(1\le r\le m-1),
+\]
+where $\operatorname{dist}_B(r)$ is the least sum of elements of $B$ congruent to $r\bmod m$. Its conductor is exactly $c$ if and only if $\operatorname{dist}_B(r^*)\ge c+m-1$, where $r^*=m-1-\rho$.
+
+For a signature, the level of each primitive is fixed. A primitive of level $j$ has value $jm+t$ with $t\in[-\rho,m-\rho)\cap\mathbb Z\setminus\{0\}$; for $j=1$ one has $t\in[1,m-\rho)$. The number of primitives is $\alpha_1$ at level $1$, $p_j$ at level $j\in\{2,\dots,q-1\}$ and $p_q$ at level $q$.
+
+\begin{lemma}
+\label{lem:searchcomplete}
+Fix a row $(\sigma,\rho)$. The search lists every primitive set $B$ with the level counts of $\sigma$, and it visits every such set in increasing value order. At a leaf it checks the conductor and all level counts of $\sigma$. It reports a counterexample exactly when a semigroup with this row satisfies $W(S)<0$.
+\end{lemma}
+
+\begin{proof}
+List the candidate primitive values by level $j=1,\dots,q$, in increasing order. Choose exactly $\alpha_1$ from level $1$, $p_j$ from level $j\in\{2,\dots,q-1\}$ and $p_q$ from level $q$. Process the choices in increasing value order. Maintain $\operatorname{dist}(r)$ for the chosen set, with $\operatorname{dist}(0)=0$ and $\operatorname{dist}(r)=\infty$ initially. A candidate $b$ with residue $r_b$ can be taken only if $b<\operatorname{dist}(r_b)$. Otherwise $b$ lies in $\langle m,B'\rangle$ and is not primitive. On taking $b$, update $\operatorname{dist}$ by the exact cyclic minimum over multiples of $b$.
+
+For the pruning, compute the current Ap\'ery levels $w_s=\min(\operatorname{dist}(s),\text{tail}_s)$ and the cumulative counts $N_{\le j}$. Adding later primitives can only decrease $w_s$, so the levels can only decrease. Hence $N_{\le j}$ is a lower bound for the final count, and we discard a branch when $N_{\le j}>\sum_{i=1}^j\alpha_i$ (with $\alpha_q$ replaced by $\alpha_q+p_q$).
+
+At a leaf, check that the conductor is exact, that the level counts equal $\alpha_1,\dots,\alpha_{q-1},\alpha_q+p_q$, and that the primitive counts per level equal $\alpha_1,p_2,\dots,p_{q-1},p_q$. Then compute $L$ and $W=eL-c$. Every semigroup with the signature is reached: its primitive set $B$ is a valid choice, because each primitive $b$ is not in $\langle m,B_{<b}\rangle$. The maintained closure equals the exact minimum sums. The pruning is valid because the levels only decrease. The leaf checks match the invariants, and the row satisfies $W(S)<0$ by construction.
+\end{proof}
+
+We ran the search on every row of Table \ref{tab:sigs}. Table \ref{tab:search} records the totals.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{*{5}{r}}
+$q$ & $L_0$ & rows & nodes & leaves\\ \hline
+5 & 16 & 45     & 2\,373\,348       & 2\,142\,776\\
+5 & 17 & 290    & 17\,625\,599      & 15\,924\,484\\
+5 & 18 & 996    & 183\,976\,932     & 168\,751\,693\\
+5 & 19 & 2\,834  & 1\,685\,294\,745   & 1\,544\,699\,516\\
+5 & 20 & 6\,265  & 14\,796\,485\,969  & 13\,638\,282\,237\\
+6 & 21 & 50     & 664\,184          & 580\,554\\
+6 & 22 & 593    & 15\,040\,232      & 13\,472\,033\\
+6 & 23 & 1\,673  & 72\,049\,734      & 65\,693\,604\\
+6 & 24 & 4\,074  & 506\,838\,196     & 470\,374\,282\\
+6 & 25 & 8\,802  & 2\,724\,285\,391   & 2\,538\,324\,337\\
+6 & 26 & 18\,008 & 13\,023\,130\,250  & 12\,141\,901\,236\\
+\end{tabular}
+\caption{Exact search totals. Every search reports valid $=0$ and found $=0$. The totals are $10\,430$ rows at $q=5$ and $33\,200$ rows at $q=6$.}\label{tab:search}
+\end{table}
+
+\begin{proposition}
+\label{prop:searchoutcome}
+For every row of Table \ref{tab:sigs}, the search finds no realized signature: valid $=0$ and found $=0$.
+\end{proposition}
+
+\begin{proof}
+The search is exact integer arithmetic, and Lemma \ref{lem:searchcomplete} proves its completeness. The saved outputs report valid $=0$ and found $=0$ for every row. The row counts agree with Table \ref{tab:sigs}. The lists for $(5,15)$ and for $q=6$ with $L_0=18,19,20$ are empty, so there is nothing to search.
+\end{proof}
+
+We record the consequence for the conditions (N1)--(N5).
+
+\begin{lemma}
+\label{cor:noN}
+No numerical semigroup with multiplicity at least $20$ satisfies (N1)--(N5) for any of the fifteen pairs $(q,L_0)$ of Theorem \ref{thm:empty}.
+\end{lemma}
+
+\begin{proof}
+If such a semigroup existed, its invariants would give a row of Table \ref{tab:sigs}, and the search would realize it. This contradicts Proposition \ref{prop:searchoutcome}.
+\end{proof}
+
+We record the positive controls. The known semigroup $\langle19,26,27\rangle\cup[90,\infty)$ has $q=5$, $|L|=23$ and $e=7$; the search returns valid $=1$. A set of eight signatures with $m=20,\dots,22$ and $e=6,7$ gives valid $=21$. A signature at $q=6$, $m=12$, $e=4$ and $|L|=30$ gives valid $=1$. In each case found $=0$. These controls show that the search detects realized signatures.
+
+\begin{proof}[Proof of Theorem \ref{thm:empty}]
+Let $(q,L_0)$ be one of the fifteen pairs. Suppose that a numerical semigroup $S$ of depth $q$ and $|L(S)|=L_0$ satisfies (N1)--(N5). By (N1), $m\ge20$. Lemma \ref{cor:noN} gives a contradiction. Hence no such semigroup exists.
+\end{proof}
+
+\section{Multiplicity coverage}
+\label{sec:coverage}
+
+We next record an independent check of the multiplicity coverage. It uses the value-level matching bound of \cite[\S 6]{WilfTopheavySparse}.
+
+For $q,m,\Delta$ put $r^*=m-1-\rho$, $b_r=q$ for $r\le r^*$ and $b_r=q-1$ for $r>r^*$. The deficit coordinates are $d_r=b_r-k_r$, with $\Delta=\sum d_r=|L|-q$. Let $s=|\{r:w_r\in S^*+S^*\}|$. Then $W(S)=m\Delta+\rho-s(q+\Delta)$ \cite[\S 6]{WilfTopheavySparse}. That paper defines the partition bound $B_3(q,\Delta,m)$ (its Lemma 6.2) and the matching bound $B_{\mathrm{match}}(q,\Delta,m)$ (its matching construction).
+
+For fixed $(q,\Delta)$ let $M_{B_3}(q,\Delta)$ be the smallest $M\ge3$ with $B_3(q,\Delta,m)\le m\Delta/(q+\Delta)$ for all $m\ge M$. For $m\ge M_{B_3}(q,\Delta)$ we have $W(S)\ge0$. For $m<M_{B_3}$ and $m\ge20$ we test $B_{\mathrm{match}}(q,\Delta,m)(q+\Delta)\le m\Delta$; where this succeeds, we have $W(S)\ge0$. The remaining values are the matching-failing values. Table \ref{tab:coverage} lists the exact thresholds and the failing values.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{*{3}{r}*{3}{l}}
+$q$ & $L_0$ & $\Delta$ & $B_3$ threshold & matching-failing $m$ & max $m$\\ \hline
+5 & 15 & 10 & 23 & 20--22 & --\\
+5 & 16 & 11 & 22 & 20, 21 & 22\\
+5 & 17 & 12 & 30 & 20--22, 24--29 & 24\\
+5 & 18 & 13 & 30 & 20--29 & 29\\
+5 & 19 & 14 & 38 & 20--29, 31--37 & 32\\
+5 & 20 & 15 & 38 & 20--37 & 37\\
+6 & 18 & 12 & 17 & none & --\\
+6 & 19 & 13 & 19 & none & --\\
+6 & 20 & 14 & 22 & 21 & --\\
+6 & 21 & 15 & 21 & 20 & 21\\
+6 & 22 & 16 & 25 & 20--23 & 25\\
+6 & 23 & 17 & 29 & 20--27 & 28\\
+6 & 24 & 18 & 32 & 20--31 & 31\\
+6 & 25 & 19 & 36 & 20--35 & 34\\
+6 & 26 & 20 & 39 & 20--38 & 37\\
+\end{tabular}
+\caption{Value-level matching thresholds and failing multiplicities. The last column is the largest multiplicity among the signatures of Table \ref{tab:sigs}.}\label{tab:coverage}
+\end{table}
+
+The check confirms that every matching-failing $m$ below the threshold either occurs in the signature list, where it is searched, or has no signature at all. Every $m$ at or above the threshold is covered by $B_3$, and every $m\le19$ is covered by Proposition \ref{prop:kliem}. This gives an independent verification that no multiplicity is missed by the enumeration.
+
+We can now prove Theorem \ref{thm:boundary}.
+
+\begin{proof}[Proof of Theorem \ref{thm:boundary}]
+Let $S$ be a minimal-depth counterexample. By Theorem \ref{thm:topheavy}, $q\ge4$ and $\alpha_q\ge1$. By Lemmas \ref{prop:N1N3} and \ref{prop:N4}, conditions (N1)--(N4) hold.
+
+If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). Hence $|L|\ge21$.
+
+If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). Hence $|L|\ge27$. This proves the theorem.
+\end{proof}
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All of them use exact integer arithmetic.
+
+The fifteen signature lists of Table \ref{tab:sigs} were listed by an exact integer program. A separate implementation lists every list again and matches it row by row. The row counts are $0$, $45$ and $290$ for $q=5$ and $L_0=15,16,17$, and the counts of Table \ref{tab:sigs} for the remaining values. The independent checks also verify the identities $W_0=\rho-A_0$, $W=\rho-A$, the level and count identities, and the caps (N5) on $1\,039$ random valid Kunz semigroups with $q\in\{4,5,6\}$, with no failure.
+
+The search program is exact integer code. Its saved outputs report valid $=0$ and found $=0$ for every row of Table \ref{tab:sigs}. Positive controls confirm that it detects realized signatures. The semigroup $\langle19,26,27\rangle\cup[90,\infty)$ gives valid $=1$. Eight signatures with $m=20,\dots,22$ and $e=6,7$ give valid $=21$. A signature at $q=6$, $m=12$, $e=4$ and $|L|=30$ gives valid $=1$. The outputs are audited by row, valid and found counts and by SHA-256 hash values.
+
+The coverage thresholds and failing multiplicities of Table \ref{tab:coverage} were recomputed with exact integer arithmetic. In particular, at $(q,L_0)=(5,17)$ the threshold is $30$ and the matching-failing values are $20,21,22,24,\dots,29$; the largest signature multiplicity is $24$. At $(5,16)$ the threshold is $22$ and the failing values are $20,21$; the largest signature multiplicity is $22$.
+
+The open frontier is as follows. At $q=5$, $|L|=21$ has $12\,906$ rows and $1\,252$ distinct signatures, with $m\le40$ and $271\,386\,842\,663$ primitive choices; the $B_3$ threshold is $48$ and the matching-failing values are $20,\dots,47$. At $q=6$, $|L|=27$ has $35\,205$ rows and $3\,048$ distinct signatures, with $m\le41$ and $249\,986\,297\,245$ primitive choices; the threshold is $43$ and the failing values are $20,\dots,42$. These next cases are open. General top-heavy exclusion at $q=5,6$ for all $|L|$ remains open, and the conjecture of Wilf itself remains open.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in Wilf's conjecture: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfTopheavySparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy near-misses and sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfGeneralQ4}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The depth-four bound for every profile: a proof of Eliahou--Fromentin Conjecture 4.2. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). arXiv:1909.03699.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Kliem and Stump(2022)]{KliemStump2022}
+Kliem, J., Stump, C.: A new face iterator for polyhedra and for more general finite locally branched lattices. Discrete Comput. Geom. 67, 1147--1173 (2022).
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
+
+\end{thebibliography}
+
+\end{document}
