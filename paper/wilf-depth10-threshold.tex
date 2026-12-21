@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold
+% Version: v2 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; adds the independent certificate audit
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -426,6 +426,8 @@ We list the exact checks behind the finite assertions. All are exact integer or 
 For Theorem \ref{thm:toplayer}, the verifier checks the coefficient comparisons, the two inequalities \eqref{eq:twoineq} for $n\le q$ and the increments for $n\ge q$. It also checks the binomial inequalities for $k\le500$ and confirms the bases and increments of the induction. Its output is exact for $q=10,11,12$.
 
 For Theorem \ref{thm:depth10}, the base certificate package covers $24\,293$ profiles and $1\,360\,408$ profile-cell cases, with $1\,360\,408$ sparse duals. The independent checker builds all $56$ cells from the definitions, verifies every dual inequality and reports the per-$n$ margins. A separate cell-free package verifies all $12\,870$ profiles with $p_9>0$ and $n=10$; its minimum exact lower bound is $34\,240$. The Lean checker verifies the soundness of the exact rational dual checker, the arithmetic of $\Bq_{10}$ and $\Phi_{10}$, the top-layer margin requirements, and $12$ concrete base certificates.
+
+A second exact certificate package covers $3\le n\le8$ for every profile, including the concentrated profiles. It gives an exact rational dual vector for each of the $359\,856$ profile-cell cases. The audit reports a minimum exact lower bound of $25/2$ on $W_0(S)-\Bq_{10}(n)$ and confirms the top-layer propagation inequalities for $n=3,\dots,8$. A separate exact check confirms the values of $\Bq_{10}(n)$ and $\Phi_{10}(n)$ for $1\le n\le10$ and the identity $\Bq_{10}(n)=\Phi_{10}(n)$ for $n\ge10$. % claim-ok: exact checks of the paper's own certificate packages
 
 For Theorem \ref{thm:threshold}, two independent exact checkers verify the generator list $\Gamma$ and the conductor $c$. They also check the residue distinctness of the $2\,035\,800$ multiset sums, the Ap\'ery level counts and the invariants $|L|$, $d_{25}$, $p_{25}$ and $W_0$. The Python checker also recounts $|L|$ by listing all elements of $L(S)$.
 
