@@ -232,7 +232,7 @@ Put $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$, $B_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2
 | `archive/` | the earlier combined paper source and PDF |
 | `lean/` | native Lean 4 checks (no Mathlib): `hilbert.lean`, `general.lean`, `q5.lean`, `witness.lean`, `completion.lean`, `keylemma_search.lean` with their outputs |
 | `lean-omm/` | 64 Lean 4 + Mathlib files from the Open Math Model workspace |
-| `axiom-path.json`, `axiom-path.html` | the path from axioms to results to conjectures (the live counts are printed on the site; 809 nodes, 1,947 dependency links and 540 citation links at this writing; the HTML is a self-contained interactive app with search, filters, four graph layouts, minimap, KaTeX statements, Lean links and a debugger) |
+| `axiom-path.json`, `axiom-path.html` | the path from axioms to results to conjectures (the live counts are printed on the site; 958 nodes, 2,291 dependency links and 604 citation links at this writing; the HTML is a self-contained interactive app with search, filters, four graph layouts, minimap, KaTeX statements, Lean links and a debugger) |
 | `tools/` | `make_site.py` (builds `docs/index.html` with pre-rendered KaTeX, bold/inline-markdown rendering, clickable citations and paper links), `update_site.sh` (syncs the axiom path, rebuilds the site and pushes), `vendor/katex.min.js` |
 | `docs/` | GitHub Pages site: landing page, the interactive axiom path and the PDFs |
 | `writing-style.md` | the writing habits of the papers in scope, followed in the abstracts and introductions |
