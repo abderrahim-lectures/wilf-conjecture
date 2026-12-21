@@ -905,6 +905,12 @@ footer .omm b{color:var(--ink)}
           "papers", len(papers), "refs", len(REFERENCES), "nodes", n_nodes, "deps", n_deps,
           "cites", n_cites, "lean", n_lean, "leanfiles", n_lean_files, "open", n_open,
           "missing", n_missing, "refuted", n_refuted)
+    # Guard (owner directive 2026-12-21): a raw Python string with \\command
+    # reaches KaTeX as a line break (\\) and drops the command; fail the build
+    # instead of publishing broken formulas.
+    bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
+    if bad:
+        raise SystemExit(f"make_site: {bad} KaTeX error/newline artifact(s) in docs/index.html; check double backslashes in math strings")
 
 
 if __name__ == "__main__":

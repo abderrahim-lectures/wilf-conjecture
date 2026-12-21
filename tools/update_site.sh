@@ -66,7 +66,11 @@ if [ -n "$(git status --porcelain)" ]; then
   git -c user.name='Abderrahim Adrabi' \
       -c user.email='184391033+abderrahim-lectures@users.noreply.github.com' \
       commit -m "wilf-conjecture: update GitHub Pages content, progress and axiom path"
-  git push origin main
+  if ! git push origin main; then
+    git fetch origin
+    git merge --no-edit origin/main
+    git push origin main
+  fi
   echo "pushed $(git rev-parse --short HEAD)"
 else
   echo "no changes to publish"
