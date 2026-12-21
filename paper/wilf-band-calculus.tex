@@ -1,0 +1,710 @@
+% Version: v1 (2026-12-21) - the band-polytope bound: exact calculus, non-attainment and a general-profile strengthening
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (regional-sources log 2026-12-21-regional-wilf-band-calculus.md)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The band-polytope bound in Wilf's conjecture: exact calculus, non-attainment and a general-profile strengthening},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\Cq}{\mathcal C}
+\newcommand{\Rq}{\mathcal R}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{The band-polytope bound in Wilf's conjecture: exact calculus, non-attainment and a general-profile strengthening}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, K\'enitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{14pt}
+\begin{abstract}
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$ and $\rho=qm-c$.
+Five integer bounds on the Eliahou number $W_0(S)-\rho(S)$ are known.
+They are the profile bound $C_q(n)$, the refined band bound $R_q(n)$, the band bound $\Bq_q(n)$, the band-polytope bound $L_q(n)$ and the strong bound $\Phi_q(n)$.
+We prove that $L_q(n)$ is the minimum of one explicit sum over an index $s$.
+We prove that the successive differences of $k\mapsto(q-k)(T-H_k)$ equal $T-E_k$ for an explicit rational number $E_k$, and we read off the minimizers of $R_q(n)$ and $\Bq_q(n)$.
+We show that the terms $k=1$ and $k=2$ never lower the minimum defining $R_q(n)$, so for $q\ge4$ and $n\ge2$ this minimum runs over $3\le k\le q$.
+We prove that the successive differences of $L_q(n)$ in $s$ have the sign of $1-\rho_s$ for an explicit decreasing sequence $\rho_s$, and we give closed forms at $n=2$ and $n=3$.
+For $n=2$ we prove $L_q(2)=-\lfloor(q-2)^2/8\rfloor$, $\Bq_q(2)=-\lfloor(q-3)^2/4\rfloor$ and $\Rq_q(2)=-\lfloor(q-1)^2/4\rfloor$, with minimizers nearest to $(q-2)/4$.
+We prove the chain $C_q(n)<R_q(n)\le\Bq_q(n)\le L_q(n)\le\Phi_q(n)$ for $q\ge5$, classify all equalities in the chain, and show that $R_q(n)=\Bq_q(n)$ exactly when $n=1$.
+We prove that $\Bq_q(n)=\Phi_q(n)$, $L_q(n)=\Phi_q(n)$ and $\Bq_q(n)=L_q(n)$ are equivalent, and hold exactly when $q\le6$, $n=1$, or $n\ge q$.
+We prove that $L_q(n)=\Phi_q(n)$ exactly when $q\le7$, $n=1$, $n\ge q$, or $(q,n)\in\{(8,2),(8,7)\}$.
+We show that all five bounds decrease strictly with $q$, and that $\Phi_q$ and $C_q$ are strictly concave as functions of $n$.
+For concentrated profiles with $n=3$ and $q\ge8$, we prove $W_0(S)-\rho(S)\ge L_q(3)+1$, so the bound $L_q(3)$ is never attained.
+We give a general criterion that excludes the attainment of $L_q(n)$ when the unique minimizer lies in a certain range.
+We state a general-profile strengthening of the band bound, and we show that the monotone band relaxation fails to prove it at depth eight: at $(q,n)=(8,3)$ the monotone table $E_6$ has value $-38<L_8(3)=-29$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor and $P$ its set of primitive elements. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds, where $e=|P|$ is the embedding dimension; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=e\,|L|-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+Following Eliahou and Fromentin \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $W_0(S)$ is the Eliahou number and $p_q$ counts the primitive elements in the last interval. Write $q=\lceil c/m\rceil$ for the depth and $\rho=qm-c$. The quantity $W_0(S)$ is a lower bound for $W(S)$ when $|L|\ge q$, and this inequality always holds.
+
+Eliahou \cite[Proposition 4.5]{Eliahou2018} proved the identities that decompose $W_0(S)-\rho$ into the band numbers of the Ap\'ery set. Integrating the resulting linear form over the Boolean level sets gives the corrected concentrated bound $W_0(S)-\rho(S)\ge\Bq_q(n)$ of \cite[Theorem 3.1]{WilfCorrectedConcentratedBound} and the general-profile bound $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)$ of \cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}. Here
+\[
+\Bq_q(n):=\min_{1\le k\le q}(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr),\qquad
+\Phi_q(n):=n^2-\binom{n+q-2}{q-1},
+\]
+\[
+\Cq_q(n):=n^2-\binom{n+q-1}{q-1}.
+\]
+The last threshold follows from the concentrated bound of \cite[Theorem 3.1]{WilfCorrectedConcentratedBound}. For concentrated profiles the level-window lemma of \cite[Lemma 4.1]{WilfStrictBandSparse} restricts the levels of the band numbers, and integration then gives a sharper minimum:
+\[
+W_0(S)-\rho(S)\ \ge\ L_q(n):=\min_{1\le k\le q}F_k(q,n).
+\]
+The bound is Theorem 4.3 of \cite{WilfStrictBandSparse}, and Theorem 4.5 there gives $L_q(n)\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$, with equality only at $(q,n)=(7,2)$ by Corollary 4.6.
+
+This paper determines the calculus of these integer functions. For each $n$ we compare the five sequences $\Cq_q$, $\Rq_q$, $\Bq_q$, $L_q$ and $\Phi_q$ in $q$, and we locate every minimizer. We also settle the question left open in Remark 4.7 of \cite{WilfStrictBandSparse}: whether a concentrated semigroup reaches $L_q(n)$ when $L_q(n)<\Phi_q(n)$. We prove that $L_q(3)$ is never reached for $q\ge8$. We also give a criterion that excludes the attainment of $L_q(n)$ when the unique minimizer lies in a certain range.
+
+The paper is organised as follows. Section \ref{sec:notation} fixes the notation and recalls the results of the series. Section \ref{sec:calculus} proves the reduced single-sum formula for $L_q(n)$, the exact minimizer criteria for $\Rq_q$, $\Bq_q$ and $L_q$, and the closed forms at $n=2$ and $n=3$. Section \ref{sec:chain} proves the comparison chain and classifies all its equalities. Section \ref{sec:nonattain} proves the non-attainment theorem for $n=3$ and the general criterion. Section \ref{sec:conjecture} states the general-profile strengthening and records the obstruction to the current method. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and recalled results}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and embedding dimension $e=|P|$. Put $q=\lceil c/m\rceil$, $\rho=qm-c\in[0,m-1]$ and $L=S\cap[0,c)$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+We call $(p_1,\dots,p_{q-1})$ the profile of $S$; then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, set $\alpha_q=|X_q\setminus P|$ and $d_q=|D\cap I_q|$ with $D=S^*+S^*$. Put $B=P\cap L\setminus\{m\}$ and
+\[
+L_p:=\sum_{j=1}^{q-1}(j-1)p_j.
+\]
+
+We recall two identities of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+We next recall the band numbers. For $r\ge2$ and $1\le j\le q$, let $\beta_{j,r}$ be the number of elements of $X_j$ that lie in $rB$ and in no $sB$ with $s<r$. For $j=q$ we take $X_q\setminus P$ in place of $X_j$. Put
+\[
+H_m:=\binom{n+m-1}{m},\qquad B_r:=\binom{n+r-2}{r},\qquad
+h_r^{(w)}:=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}\quad(w\ge1).
+\]
+We recall the expansion of $W_0$ from the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 2.5]{WilfGeneralProfiles}}]
+\label{lem:expansion}
+Assume $q\ge4$. Put $b_j=\sum_{r\ge2}\beta_{j,r}$, $D_0=\sum_{j=2}^q b_j$ and $J=\sum_{j=2}^q j\,b_j$. Then
+\[
+W_0(S)-\rho=n(n-1)(q-1)-nL_p+(n-1)qD_0-nJ.
+\]
+\end{lemma}
+
+We recall the normalized bands and their monotonicity.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfGeneralProfiles}}]
+\label{lem:lambda}
+Put $W_r=q+1-r$ and $\lambda_{r,w}=h_r^{(w)}/B_r$ for $2\le r\le q$ and $0\le w\le W_r$, with $\lambda_{r,0}=0$. Then
+\[
+0\le\lambda_{r,w}\le1,\qquad \lambda_{r,w}\le\lambda_{r,w+1},\qquad
+\lambda_{r,w}\le\lambda_{r-1,w}\ \ (r\ge3).
+\]
+\end{lemma}
+
+We write the expansion of Lemma \ref{lem:expansion} in the band numbers.
+
+\begin{lemma}[{\cite[Lemma 2.9]{WilfCorrectedGeneralProfiles}}]
+\label{lem:bandexp}
+Assume $q\ge4$. Then
+\[
+W_0(S)-\rho+nL_p
+=n(n-1)(q-1)+\sum_{r=2}^q\Bigl(-q\,h_r^{(q+1-r)}+n\sum_{w=1}^{q-r}h_r^{(w)}\Bigr).
+\]
+\end{lemma}
+
+We record three compact identities for the Wilf numbers.
+
+\begin{lemma}
+\label{lem:compact}
+Assume $q\ge4$ and put $P_w=\sum_{j=1}^{w}p_j$. With $d_q$ as in Proposition \ref{prop:45},
+\[
+\begin{gathered}
+|L|=1+(q-1)n-L_p+\sum_{j=2}^{q}(q-j)b_j,\\
+W-\rho=e(q-1)(n-1)-eL_p+\sum_{j=2}^{q}\bigl(e(q-j)-q\bigr)b_j,\qquad
+L_p=\sum_{w=1}^{q-2}(n-P_w).
+\end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:expansion} we have $n|L|=n(n-1)(q-1)-nL_p+(n-1)qD_0-nJ+qn$. Using $d_q=n+D_0$ and $W_0=\rho+n|L|-qd_q$ we get $n|L|=n(n-1)(q-1)-nL_p+nq+qD_0-nJ+qD_0$, so $|L|=1+(q-1)n-L_p+qD_0-J$. Since $qD_0-J=\sum_{j=2}^q(q-j)b_j$, this proves the first identity. For the second one, Proposition \ref{prop:22} and $e=n+p_q$ give $W-\rho=W_0-\rho+p_q(|L|-q)=e(|L|-q)-qD_0$. Substitution of the first identity gives the claim. For the third identity, each $p_j$ is counted in $n-P_w$ exactly for $w<j$, that is, $j-1$ times.
+\end{proof}
+
+We recall the band numbers of the concentrated bound and the criterion of \cite{WilfCorrectedGeneralProfiles}.
+
+\begin{lemma}[{\cite[Lemma 2.10]{WilfCorrectedGeneralProfiles}}]
+\label{lem:criterion}
+For integers $q\ge4$ and $n\ge1$, one has $\Bq_q(n)=\Phi_q(n)$ if and only if $q\in\{4,5,6\}$ or $n=1$ or $n\ge q$. Here $\Bq_q^{(k)}(n):=(q-k)(n^2-H_k)$ and $\Bq_q(n)=\min_{1\le k\le q}\Bq_q^{(k)}(n)$.
+\end{lemma}
+
+We recall the general-profile band bound.
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfCorrectedGeneralProfiles}}]
+\label{thm:band}
+Let $S$ be a numerical semigroup of depth $q\ge4$ and let $n=|P\cap L|\ge1$. Then
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+We recall the level window for concentrated profiles.
+
+\begin{lemma}[{\cite[Lemma 4.1]{WilfStrictBandSparse}}]
+\label{lem:window}
+Assume that $S$ is concentrated of depth $q\ge4$. Let $2\le r\le q$. Then $\beta_{j,r}=0$ unless $r\le j\le2r-1$.
+\end{lemma}
+
+We recall the band-polytope bound for concentrated profiles.
+
+\begin{theorem}[{\cite[Theorem 4.3]{WilfStrictBandSparse}}]
+\label{thm:bandmin}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ with $n=|P\cap L|$. Then $W_0(S)-\rho(S)\ge L_q(n)$, where
+\[
+F_k(q,n)=\begin{cases}
+H_k\bigl(n(q+1-2k)+2k-q\bigr)-n,&1\le k\le\lfloor(q+1)/2\rfloor,\\[2pt]
+aH_a+(k-q)H_k-n,\quad a=q+1-k,&\lfloor(q+1)/2\rfloor<k\le q.
+\end{cases}
+\]
+\end{theorem}
+
+We recall the strict form of the band bound and its equality case.
+
+\begin{theorem}[{\cite[Theorem 4.5]{WilfStrictBandSparse}}]
+\label{thm:bandminstrict}
+Let $q\ge7$ and $2\le n\le q-1$. Then $L_q(n)\ge\Bq_q(n)+1$.
+\end{theorem}
+
+We record the equality case of the strict form.
+
+\begin{corollary}[{\cite[Corollary 4.6]{WilfStrictBandSparse}}]
+\label{cor:bandmineq}
+Let $q\ge7$ and $2\le n\le q-1$. Then $L_q(n)=\Bq_q(n)+1$ holds only at $(q,n)=(7,2)$, and it holds there.
+\end{corollary}
+
+We finally recall the strict profile-corrected bound.
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfStrictBandSparse}}]
+\label{thm:strict}
+Every numerical semigroup $S$ of depth $q\ge7$ with $2\le n\le q-1$ satisfies $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$.
+\end{theorem}
+
+We also define the refined band bound of the series. Put
+\[
+\Rq_q^{(k)}(n):=(q-k)\bigl(n-H_k\bigr),\qquad \Rq_q(n):=\min_{3\le k\le q}\Rq_q^{(k)}(n).
+\]
+By the proof of Theorem \ref{thm:bandmin} in \cite{WilfStrictBandSparse} the closed form satisfies
+\begin{equation}
+\label{eq:Fkform}
+F_k(q,n)=\Bq_q^{(k)}(n)+n\sum_{r=2}^{k}B_r\bigl(t_r^{\min}(k)-(k+1-r)\bigr),
+\end{equation}
+where $t_r^{\min}(k):=\max(1,k+1-r,q+2-2r)$ for $2\le r\le k$. This identity is used in Section \ref{sec:nonattain}.
+
+\section{The reduced formula and the minimizers}
+\label{sec:calculus}
+
+In this section we replace the two-case formula for $L_q(n)$ by a single sum, and we determine the minimizers of $\Bq_q$, $\Rq_q$ and $L_q$. We first prove the reduced formula.
+
+\begin{theorem}
+\label{thm:reduced}
+For all integers $q\ge4$ and $n\ge1$ one has
+\[
+L_q(n)=\min_{0\le s\le\lfloor(q-2)/2\rfloor}G_{q,n}(s),\qquad
+G_{q,n}(s):=n\Bigl(\binom{n+s}{s}-1\Bigr)-s\binom{n+q-s-1}{n-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $F_k$ be the piecewise function of Theorem \ref{thm:bandmin}. We first show that every value in the first case of $F_k$ is nonnegative. If $2k\le q+1$, then
+\[
+F_k(q,n)=H_k\bigl[(n-1)(q-2k)+n\bigr]-n.
+\]
+If $q-2k\ge0$, the bracket is at least $n$, and $H_k\ge H_1=n$, so $F_k\ge n^2-n\ge0$. If $q-2k=-1$, the bracket equals $1$, so $F_k=H_k-n\ge0$. In both cases $F_k\ge0$. Also $F_q(q,n)=0$. Hence
+\[
+\min_{1\le k\le q}F_k(q,n)=\min_{\lfloor(q+1)/2\rfloor<k\le q}F_k(q,n).
+\]
+
+We next substitute $s=q-k$. The condition $k>\lfloor(q+1)/2\rfloor$ is equivalent to
+\[
+0\le s\le q-1-\lfloor(q+1)/2\rfloor=\lfloor(q-2)/2\rfloor.
+\]
+For such $k$ the second case of Theorem \ref{thm:bandmin} reads, with $a=q+1-k=s+1$,
+\[
+F_k(q,n)=(s+1)H_{s+1}-sH_{q-s}-n.
+\]
+Now $(s+1)H_{s+1}=(s+1)\binom{n+s}{s+1}=n\binom{n+s}{s}$ and $H_{q-s}=\binom{n+q-s-1}{q-s}=\binom{n+q-s-1}{n-1}$. Substitution gives $F_{q-s}(q,n)=G_{q,n}(s)$, and this proves the claim.
+\end{proof}
+
+We next give the minimizer criterion for the bounds $\Bq_q$ and $\Rq_q$. For $q\ge4$ and $n\ge2$ put
+\begin{equation}
+\label{eq:Ek}
+E_k(q,n):=\frac{H_k\bigl(n(k+1)-q(n-1)\bigr)}{k+1}\qquad(1\le k\le q-1).
+\end{equation}
+
+\begin{theorem}
+\label{thm:Ek}
+Let $q\ge4$, $n\ge2$ and $T>0$, and let $H_k$ be as in Lemma \ref{lem:expansion}. Then
+\[
+(q-k)(T-H_k)-(q-k-1)(T-H_{k+1})=T-E_k(q,n)\qquad(1\le k\le q-1).
+\]
+The sequence $E_k(q,n)$ is nonpositive up to a threshold and strictly increasing after it. Hence $k\mapsto(q-k)(T-H_k)$ decreases while $E_k<T$ and increases while $E_k>T$, and its minimum is at the first $k$ with $E_k\ge T$.
+\end{theorem}
+
+\begin{proof}
+Using $H_{k+1}=H_k(n+k)/(k+1)$ we get
+\[
+\begin{aligned}
+&(q-k)(T-H_k)-(q-k-1)(T-H_{k+1})\\
+&\quad=T+H_k\left(\frac{(q-k-1)(n+k)}{k+1}-(q-k)\right)\\
+&\quad=T+H_k\frac{n(q-k-1)-q}{k+1}=T-E_k(q,n).
+\end{aligned}
+\]
+The second factor $n(k+1)-q(n-1)$ of $E_k$ is strictly increasing in $k$ and is positive exactly when $k+1>q(n-1)/n$. On this range,
+\[
+\frac{H_{k+1}/(k+2)}{H_k/(k+1)}=\frac{n+k}{k+2}\ge1
+\]
+because $n\ge2$. Hence $E_k$ is strictly increasing on its positive range and nonpositive before it. The sign of $E_k-T$ is the sign of the backward difference, so the sequence decreases while $E_k<T$ and increases while $E_k>T$. In particular the minimum is attained at the first index with $E_k\ge T$, or at $k=q$ when no such index exists.
+\end{proof}
+
+We deduce the two criteria. For $n=1$ both minima vanish, so we restrict to $n\ge2$.
+
+\begin{corollary}
+\label{cor:Bmins}
+Let $q\ge4$ and $n\ge2$, and let $E_k(q,n)$ be as in Theorem \ref{thm:Ek}. Then $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-H_k)$, and the minimum is attained at the first $k$ with $E_k(q,n)\ge n^2$.
+\end{corollary}
+
+We record the corresponding criterion for the refined bound.
+
+\begin{corollary}
+\label{cor:Rmins}
+Let $q\ge4$, $n\ge2$ and $E_k(q,n)$ as in Theorem \ref{thm:Ek}. Then $\Rq_q(n)=\min_{3\le k\le q}(q-k)(n-H_k)$. Neither $k=1$ nor $k=2$ lowers the minimum over $1\le k\le q$.
+\end{corollary}
+
+\begin{proof}
+For $T=n$ one has $(q-1)(n-H_1)=0$. We claim that $E_2(q,n)\le n$ for $q\ge4$ and $n\ge2$. If $n\ge4$, then $E_2=\frac{n(n+1)(3n-q(n-1))}{6}\le\frac{n(n+1)(4-n)}{6}\le n$. For $n=2$ we have $E_2=6-q\le2$. For $n=3$ we have $E_2=2(9-2q)\le2\le3$. Thus $f_n(2)-f_n(3)=n-E_2\ge0$, where $f_n(k)=(q-k)(n-H_k)$. Also $f_n(1)=0>f_n(3)$, because $H_3=\binom{n+2}{3}>n$ for $n\ge2$. Hence the minimum over $1\le k\le q$ equals the minimum over $3\le k\le q$.
+\end{proof}
+
+We turn to the minimizer criterion for $L_q$ in the variable $s$ of Theorem \ref{thm:reduced}.
+
+\begin{theorem}
+\label{thm:rhos}
+Let $q\ge4$, $n\ge2$ and $G_{q,n}$ as in Theorem \ref{thm:reduced}. For $0\le s\le\lfloor(q-2)/2\rfloor-1$ one has
+\[
+G_{q,n}(s+1)-G_{q,n}(s)=A_s(1-\rho_s),\qquad
+A_s:=\frac{n^2\binom{n+s}{s}}{s+1}>0,
+\]
+where
+\[
+\rho_s:=\frac{\binom{n+q-s-1}{n-1}(q-sn)(s+1)}{n^2\binom{n+s}{s}(n+q-s-1)}.
+\]
+The sequence $\rho_s$ decreases strictly on its positive range. Hence $G_{q,n}$ decreases while $\rho_s>1$ and increases while $\rho_s<1$, and its minimum is at the first $s$ with $\rho_s\le1$ or at the right endpoint.
+\end{theorem}
+
+\begin{proof}
+We first compute the two parts of the difference. Since $\binom{n+s+1}{s+1}-\binom{n+s}{s}=\binom{n+s}{s}n/(s+1)$, the first part is
+\[
+n\Bigl[\binom{n+s+1}{s+1}-\binom{n+s}{s}\Bigr]=\frac{n^2\binom{n+s}{s}}{s+1}=A_s.
+\]
+Put $C_s=\binom{n+q-s-1}{n-1}$. Then $C_{s+1}=C_s(q-s)/(n+q-s-1)$ and
+\[
+(s+1)C_{s+1}-sC_s=C_s\frac{(s+1)(q-s)-s(n+q-s-1)}{n+q-s-1}=C_s\frac{q-sn}{n+q-s-1}.
+\]
+Subtracting the two parts gives $G_{q,n}(s+1)-G_{q,n}(s)=A_s(1-\rho_s)$.
+
+We next show that $\rho_s$ decreases strictly while it is positive. If $q-sn\le0$, then $\rho_s\le0$ and the difference is positive. Suppose that $q-sn>0$, so $\rho_s>0$. Using the two ratios $\binom{n+q-s-2}{n-1}/\binom{n+q-s-1}{n-1}=(q-s)/(n+q-s-1)$ and $\binom{n+s}{s}/\binom{n+s+1}{s+1}=(s+1)/(n+s+1)$ we get
+\begin{equation}
+\label{eq:rhoratio}
+\frac{\rho_{s+1}}{\rho_s}=\frac{(q-s)(q-sn-n)(s+2)}{(q-sn)(n+q-s-2)(n+s+1)}.
+\end{equation}
+If $q-sn-n\le0$, then the right side is nonpositive, so $\rho_{s+1}\le0<\rho_s$. If $q-sn-n>0$, all factors are positive, and each numerator factor is at most the matching denominator factor. The two strict inequalities $s+2<n+s+1$ for $n\ge2$ and $q-sn-n<q-sn$ make the quotient less than $1$. Thus $\rho_s$ decreases strictly on its positive range, and the sign statement follows from $A_s>0$.
+\end{proof}
+
+We now compute $L_q$ at $n=2$ and $n=3$.
+
+\begin{theorem}
+\label{thm:n2}
+For every $q\ge4$ one has
+\[
+L_q(2)=-\Bigl\lfloor\frac{(q-2)^2}{8}\Bigr\rfloor,\qquad
+\Bq_q(2)=-\Bigl\lfloor\frac{(q-3)^2}{4}\Bigr\rfloor,\qquad
+\Rq_q(2)=-\Bigl\lfloor\frac{(q-1)^2}{4}\Bigr\rfloor.
+\]
+The minimizers of $G_{q,2}$ are the integers nearest to $(q-2)/4$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:reduced}, $G_{q,2}(s)=2\bigl(\binom{s+2}{s}-1\bigr)-s\binom{q-s+1}{1}=(s+2)(s+1)-2-s(q-s+1)=s(2s+2-q)$. This is a quadratic with vertex $s_0=(q-2)/4$ and vertex value $-X$, where $X=(q-2)^2/8$. Write $G_{q,2}(s)=2(s-s_0)^2-X$. For every integer $s$ we have $2(s-s_0)^2\ge0$, so $G_{q,2}(s)\ge-X$, and since $G_{q,2}(s)$ is an integer, $G_{q,2}(s)\ge-\lfloor X\rfloor$. Let $s$ be a nearest integer to $s_0$, so $d=|s-s_0|\in\{0,1/4,1/2\}$. If $q-2$ is a multiple of $4$, then $X$ is an integer and $d=0$. If $q-2\equiv2\pmod4$, then $X$ has fractional part $1/2$ and $d=1/2$. If $q-2$ is odd, then $X\equiv1/8\pmod1$ and $d=1/4$. In the three cases $2d^2=X-\lfloor X\rfloor$, so $G_{q,2}(s)=-\lfloor X\rfloor$. The nearest integers lie in $[0,\lfloor(q-2)/2\rfloor]$, so the minimum is $L_q(2)=-\lfloor(q-2)^2/8\rfloor$.
+
+For $\Bq_q(2)$ we have $\Bq_q^{(k)}(2)=(q-k)(4-(k+1))=-(q-k)(k-3)$. The maximum of $(q-k)(k-3)$ over integers is attained at $k=(q+3)/2$ and equals $\lfloor(q-3)^2/4\rfloor$. For $\Rq_q(2)$ we have $\Rq_q^{(k)}(2)=(q-k)(2-(k+1))=-(q-k)(k-1)$. The maximum of $(q-k)(k-1)$ over $3\le k\le q$ equals $\lfloor(q-1)^2/4\rfloor$, attained at $k=(q+1)/2$ for $q\ge5$ and at $k=3$ for $q=4$. This proves the two formulas.
+\end{proof}
+
+We next compute $L_q$ at $n=3$.
+
+\begin{theorem}
+\label{thm:n3}
+Let $q\ge4$, write $q=4m+r$ with $m=\lfloor q/4\rfloor$ and $r\in\{0,1,2,3\}$. Then the minimum in Theorem \ref{thm:reduced} is attained uniquely at $s=m$, and
+\[
+L_q(3)=\begin{cases}
+-\dfrac{m(8m^2+3m-9)}{2},&r=0,\\[1mm]
+-\dfrac{m(8m^2+9m-5)}{2},&r=1,\\[1mm]
+-\dfrac{m(8m^2+15m+1)}{2},&r=2,\\[1mm]
+-\dfrac{m(8m^2+21m+9)}{2},&r=3.
+\end{cases}
+\]
+Equivalently, with $a=\lceil(q+1)/4\rceil$, one has $L_q(3)=a\binom{a+2}{2}-(a-1)\binom{q+3-a}{2}-3$, and the unique minimizer of $F_k(q,3)$ is $k^*=q-m=\lfloor3(q+1)/4\rfloor$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:reduced}, $G_{q,3}(s)=3\bigl(\binom{s+3}{s}-1\bigr)-s\binom{q-s+2}{2}$. A direct expansion gives
+\begin{equation}
+\label{eq:diff3}
+G_{q,3}(s+1)-G_{q,3}(s)=\frac{(4q+18)s-q^2-q+18}{2},
+\end{equation}
+whose real root is $s_0=(q^2+q-18)/(4q+18)$. Now
+\[
+\frac q4-s_0=\frac{7}{8}+\frac{9}{16q+72},
+\]
+and this lies strictly between $7/8$ and $1$. Hence $\lfloor q/4\rfloor-1<s_0<\lfloor q/4\rfloor$. The right side of \eqref{eq:diff3} is a positive multiple of $s-s_0$, so the differences are negative for $s\le m-1$ and positive for $s\ge m$. Thus $s=m$ is the unique minimizer of $G_{q,3}$. Since $F_{q-1}(q,3)=\Phi_q(3)<0$, the minimum is negative and lies in the second case of Theorem \ref{thm:bandmin}. Substitution of $q=4m+r$ and $s=m$ in $G_{q,3}$ gives the four expressions. Since $k=q-s$, the unique minimizer of $F_k(q,3)$ is $k^*=q-m$. Finally $q-m=3m+r=\lfloor3(q+1)/4\rfloor$, and $a=q+1-k^*=m+1=\lceil(q+1)/4\rceil$. The second formula for $L_q(3)$ is $F_{k^*}(q,3)$ in the second case of Theorem \ref{thm:bandmin}.
+\end{proof}
+
+\section{The chain of bounds and its equalities}
+\label{sec:chain}
+
+In this section we compare the five bounds. We first prove the chain.
+
+\begin{theorem}
+\label{thm:chain}
+Let $q\ge5$ and $n\ge1$. Then
+\[
+\Cq_q(n)<\Rq_q(n)\le\Bq_q(n)\le L_q(n)\le\Phi_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+We prove the four inequalities in turn.
+
+\emph{$\Bq_q\le L_q$.} By \eqref{eq:Fkform} we have $F_k(q,n)\ge\Bq_q^{(k)}(n)$, because $t_r^{\min}(k)\ge k+1-r$. Taking the minimum over $k$ gives $L_q(n)\ge\Bq_q(n)$.
+
+\emph{$L_q\le\Phi_q$.} The index $k=q-1$ lies in the second case of Theorem \ref{thm:bandmin} with $a=2$, and $F_{q-1}(q,n)=2H_2-H_{q-1}-n=n^2-\binom{n+q-2}{q-1}=\Phi_q(n)$. Hence $L_q(n)\le\Phi_q(n)$.
+
+\emph{$\Cq_q<\Bq_q$.} Put $V=\binom{n+q-1}{q-1}=\sum_{j=0}^{q-1}H_j$ and $V_k=\sum_{j=k}^{q-1}H_j$. For $1\le k\le q-1$ the sequence $H_j$ increases, so $(q-k)H_k\le V_k$. Hence
+\[
+\Bq_q^{(k)}(n)=n^2(q-k)-(q-k)H_k\ge n^2(q-k)-V_k\ge n^2(q-k)-V\ge n^2-V=\Cq_q(n).
+\]
+The last inequality is an equality only if $k=q-1$, and $\Bq_q^{(q-1)}(n)=\Phi_q(n)>\Cq_q(n)$ because $\binom{n+q-2}{q-2}>0$. For $k=q$ we have $\Bq_q^{(q)}(n)=0>\Cq_q(n)$, because $V>n^2$ for $q\ge4$ and $n\ge1$. Thus $\Cq_q(n)<\Bq_q(n)$.
+
+\emph{$\Rq_q\le\Bq_q$.} For $k\ge3$ we have $\Rq_q^{(k)}(n)\le\Bq_q^{(k)}(n)$, because $n\le n^2$. Also $\Bq_q^{(1)}=(q-1)(n^2-n)\ge0$, $\Bq_q^{(2)}=(q-2)n(n-1)/2\ge0$ and $\Bq_q^{(q)}=0$. Hence $\Bq_q(n)=\min_{3\le k\le q}\Bq_q^{(k)}(n)\le0$, and taking minima over $3\le k\le q$ gives $\Rq_q(n)\le\Bq_q(n)$.
+
+\emph{$\Cq_q<\Rq_q$.} Let $3\le k\le q$ and put $t=q-k\ge0$. We show that $\Rq_q^{(k)}(n)>\Cq_q(n)$, that is,
+\[
+V-tH_k+nt-n^2>0.
+\]
+Since $V=\sum_{j=0}^{q-1}H_j$, the left side equals $\sum_{j=0}^{k-1}H_j+\sum_{j=k}^{q-1}(H_j-H_k)+nt-n^2$. If $t\ge n$, this is at least $1>0$. Suppose now that $1\le t\le n-1$. For $t=1$ we have $k=q-1\ge4$ and the left side is at least $\binom{n+k-1}{k-1}+n-n^2\ge\binom{n+3}{3}+n-n^2>0$. For $t\ge2$, the sequence $H_j$ increases, so $\sum_{j=k}^{q-1}(H_j-H_k)\ge H_k(n-1)/(k+1)$. Also $H_k/(k+1)\ge(n+1)(n+2)/8$, because $H_k/(k+1)=\frac{k}{(k+1)n}\binom{n+k-1}{k}\ge\frac{3}{4n}\binom{n+2}{3}$. Hence
+\[
+\begin{aligned}
+V-tH_k+nt-n^2&\ge\frac{(n+1)(n+2)}{2}
++\frac{(n-1)(n+1)(n+2)}{8}+2n-n^2\\
+&=\frac{n^3-2n^2+27n+6}{8}>0.
+\end{aligned}
+\]
+This completes the proof.
+\end{proof}
+
+The next result identifies when the refined bound meets the band bound.
+
+\begin{theorem}
+\label{thm:RBeq}
+Let $q\ge4$ and $n\ge1$. Then $\Rq_q(n)=\Bq_q(n)$ if and only if $n=1$.
+\end{theorem}
+
+\begin{proof}
+For $n=1$ we have $H_k=1$ for every $k$, so $\Rq_q^{(k)}=(q-k)(1-1)=0=\Bq_q^{(k)}$ for all $k$, and both minima vanish. Suppose now that $n\ge2$. If $\Bq_q(n)<0$, let $k^*$ be a minimizer. Then $k^*\ge3$, because $\Bq_q^{(1)}\ge0$, $\Bq_q^{(2)}\ge0$ and $\Bq_q^{(q)}=0>\Bq_q(n)$. Hence $\Rq_q^{(k^*)}=\Bq_q(n)-n(n-1)(q-k^*)<\Bq_q(n)$ unless $k^*=q$, which cannot occur because $\Bq_q(n)<0=\Bq_q^{(q)}$. Thus $\Rq_q(n)<\Bq_q(n)$. If $\Bq_q(n)=0$ and $n\ge2$, then $\Phi_q(n)=\Bq_q^{(q-1)}(n)\ge0$. This forces $(q,n)=(4,2)$: for $q=4$ the inequality is $4\ge\binom{4}{3}$, and for $q\ge5$ it fails because $\binom{n+q-2}{q-1}\ge\binom{q}{q-1}=q>4=n^2$. At $(q,n)=(4,2)$ we have $\Rq_4(2)=-2<0=\Bq_4(2)$. This proves the claim.
+\end{proof}
+
+We next classify the pairs where the three bounds $\Bq_q$, $L_q$ and $\Phi_q$ agree.
+
+\begin{theorem}
+\label{thm:chaineq}
+Let $q\ge4$ and $n\ge1$. The following are equivalent: $\Bq_q(n)=\Phi_q(n)$; $L_q(n)=\Phi_q(n)$; $\Bq_q(n)=L_q(n)$; and $q\le6$ or $n=1$ or $n\ge q$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:criterion}, $\Bq_q(n)=\Phi_q(n)$ holds exactly when $q\le6$ or $n=1$ or $n\ge q$. By Theorem \ref{thm:chain} we have $\Bq_q\le L_q\le\Phi_q$, so $\Bq_q=\Phi_q$ implies both $L_q=\Phi_q$ and $\Bq_q=L_q$. Conversely, if $q\ge7$ and $2\le n\le q-1$, then Theorem \ref{thm:bandminstrict} gives $L_q(n)\ge\Bq_q(n)+1$, so the three equalities fail. This proves the equivalence.
+\end{proof}
+
+We refine the last statement for the band-polytope bound.
+
+\begin{theorem}
+\label{thm:LPhieq}
+Let $q\ge4$ and $n\ge1$. Then $L_q(n)=\Phi_q(n)$ if and only if
+\[
+q\le7\quad\text{or}\quad n=1\quad\text{or}\quad n\ge q
+\quad\text{or}\quad (q,n)\in\{(8,2),(8,7)\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $q\ge8$, $2\le n\le q-1$ and $(q,n)\notin\{(8,2),(8,7)\}$. We show that $L_q(n)<\Phi_q(n)$. For $q=8$ we evaluate the minimum directly and get $L_8(n)=\Phi_8(n)-(2,8,15,6)$ for $n=3,4,5,6$. Hence $L_8(n)<\Phi_8(n)$ in this case. Suppose now that $q\ge9$. We use the index $k=q-2$, which lies in the second case of Theorem \ref{thm:bandmin} because $q-2>(q+1)/2$. Put $X=\binom{n+q-3}{n-1}$. Since $\binom{n+q-2}{q-1}=X(n+q-2)/(q-1)$, we obtain
+\[
+\Phi_q(n)-F_{q-2}(q,n)=X\frac{q-n}{q-1}-\frac{n^2(n+1)}{2}.
+\]
+For fixed $n\ge2$ the right side increases with $q$, so it is enough to check $q_0=\max(9,n+1)$. For $2\le n\le8$ at $q_0=9$ the two terms are $(7,6)$, $(27,18)$, $(75,40)$, $(165,75)$, $(297,126)$, $(429,196)$ and $(429,288)$ for $n=2,\dots,8$. In each row the first term is larger. For $n\ge9$ at $q_0=n+1$ the inequality reads $\binom{2n-2}{n-1}>n^3(n+1)/2$. It holds at $n=9$, since $12\,870>3\,645$. The ratio of the left side for $n\mapsto n+1$ is $2(2n-1)/n\ge34/9$, while the ratio of the right side is $(n+1)^2(n+2)/n^3\le1100/729<34/9$. Induction gives the claim for all $n\ge9$. Thus $L_q(n)\le F_{q-2}(q,n)<\Phi_q(n)$.
+
+Conversely, suppose that $q\le7$ or $n=1$ or $n\ge q$ or $(q,n)\in\{(8,2),(8,7)\}$. If $q\le6$ or $n=1$ or $n\ge q$, Theorem \ref{thm:chaineq} gives $L_q(n)=\Phi_q(n)$. For $q=7$ and $2\le n\le6$ we use the identity $F_{q-1}(q,n)=\Phi_q(n)$ and evaluate $720(F_k(7,n)-\Phi_7(n))$. The values for $k=1,\dots,7$ are
+\[
+\begin{aligned}
+&n(n-1)(n^4+16n^3+101n^2+326n+4200),\\
+&n(n-1)(n+1)(n^3+15n^2+86n+1680),\\
+&n(n-1)(n+1)(n^3+15n^2+326n+840),\\
+&n(n-1)(n+1)(n+7)(n^2+8n+60),\\
+&n(n-1)(n+1)(n^3+3n^2-34n+168),\\
+&0,\qquad 720\Bigl(\binom{n+5}{6}-n^2\Bigr).
+\end{aligned}
+\]
+All entries are nonnegative for $n\ge2$. The cubic in the fifth line is positive at $n=2,3$ and has positive derivative for $n\ge3$. The binomial in the last line dominates $n^2$. Hence $L_7(n)=\Phi_7(n)$. At last, direct evaluation gives $L_8(2)=\Phi_8(2)=-4$ and $L_8(7)=\Phi_8(7)=-1\,667$. This proves the criterion.
+\end{proof}
+
+We record the threshold that separates the strong bound from the band-polytope bound.
+
+\begin{remark}
+\label{rem:M}
+Put $M(q,n):=\Phi_q(n)-L_q(n)$. This is the minimum of $F(\lambda)-\Phi_q(n)$ over the feasible Boolean tables, and it agrees with the threshold of Section 4 of \cite{WilfCorrectedConcentratedBound}. By Theorem \ref{thm:LPhieq}, $M(q,n)>0$ exactly outside the range listed there. The values are $M(8,3),M(8,4),M(8,5)=2,8,15$, $M(8,6)=6$, and $M(12,5)=562$, $M(14,4)=412$, $M(20,3)=314$. Theorem \ref{thm:n2} gives the infinite family $M(q,2)=4-q+\lfloor(q-2)^2/8\rfloor$.
+\end{remark}
+
+We next prove that all five bounds decrease strictly with the depth.
+
+\begin{theorem}
+\label{thm:mono}
+Let $n\ge2$ and $q\ge4$. Then each of the five bounds of Theorem \ref{thm:chain} decreases strictly with $q$. For every fixed $q\ge4$ the second forward difference in $n$ of $\Phi_q(n)$ and of $\Cq_q(n)$ is negative.
+\end{theorem}
+
+\begin{proof}
+We treat the five functions in turn.
+
+For $\Phi_q$ we have $\Phi_{q+1}(n)-\Phi_q(n)=-\binom{n+q-2}{q}<0$. For $\Cq_q$ we have $\Cq_{q+1}(n)-\Cq_q(n)=-\binom{n+q-1}{q-1}<0$. The second difference of $\Phi_q$ in $n$ is $2-\binom{n+q-2}{q-3}$, and that of $\Cq_q$ is $2-\binom{n+q-1}{q-3}$. Both binomial coefficients are at least $\binom{n+2}{1}>2$ for $q=4$ and increase with $q$. Hence both second differences are negative.
+
+For $L_q$ suppose first that $L_q(n)<0$. Let $s^*$ be a minimizer with $s^*\ge1$, which exists because $G_{q,n}(0)=0$. Then $G_{q+1,n}(s^*)-G_{q,n}(s^*)=-s^*\bigl[\binom{n+q-s^*}{n-1}-\binom{n+q-s^*-1}{n-1}\bigr]<0$, so $L_{q+1}(n)\le G_{q+1,n}(s^*)<L_q(n)$. The case $L_q(n)=0$ occurs only at $(q,n)=(4,2)$: indeed $\Phi_q(n)<0$ for $q\ge5$ and $n\ge2$, so $L_q(n)\le\Phi_q(n)<0$. At $(4,2)$ we have $L_5(2)=-1<0=L_4(2)$.
+
+For $\Bq_q$ the value is negative except at $(q,n)=(4,2)$, where $\Bq_4(2)=0$ and $\Bq_5(2)=-1<0=\Bq_4(2)$ holds. If $\Bq_q(n)<0$, let $k^*$ be a minimizer. Then $k^*\le q-1$ and $n^2-H_{k^*}<0$, so $\Bq_{q+1}(n)\le\Bq_{q+1}^{(k^*)}(n)=\Bq_q(n)+(n^2-H_{k^*})<\Bq_q(n)$.
+
+For $\Rq_q$ we have $\Rq_q(n)<0$, because the index $k=q-1$ gives $n-\binom{n+q-2}{n-1}<0$. At a minimizer $k^*\in[3,q-1]$ we have $n-H_{k^*}<0$, so $\Rq_{q+1}(n)\le\Rq_q(n)+(n-H_{k^*})<\Rq_q(n)$. This proves the theorem.
+\end{proof}
+
+\section{Non-attainment of the band-polytope minimum}
+\label{sec:nonattain}
+
+In this section we prove that the bound $L_q(n)$ is not attained in a large range. We first treat the case $n=3$.
+
+\begin{theorem}
+\label{thm:nonattain3}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge8$ with $n=|P\cap L|=3$, and let $\lambda$ be its normalized band table as in Lemma \ref{lem:lambda}. Then
+\[
+W_0(S)-\rho(S)\ \ge\ L_q(3)+1,
+\]
+where $L_q$ is the bound of Theorem \ref{thm:bandmin}.
+\end{theorem}
+
+\begin{proof}
+Let $B=(P\cap L)\setminus\{m\}$. Since $n=3$, we have $B=\{m+u,m+v\}$ with $0<u<v<\tau$, where $\tau:=m-\rho$. By Theorem \ref{thm:n3} the minimum $L_q(3)$ is attained at the unique index $k^*=\lfloor3(q+1)/4\rfloor$. Write $q=4m_0+r$ with $0\le r\le3$; then $k^*=3m_0+r$. For $q\ge8$ we have $m_0\ge2$, and the relations
+\[
+k^*\le q-2,\qquad 2k^*\ge q+1,\qquad 3k^*\ge2q+2
+\]
+are immediate: the first is $m_0\ge2$, the second is $2m_0+r\ge1$, and the third is $m_0+r\ge2$. Also $k^*>\lfloor(q+1)/2\rfloor$, so $k^*$ lies in the second case of Theorem \ref{thm:bandmin}.
+
+We use the threshold representation of the bound. By Lemma \ref{lem:bandexp}, $W_0(S)-\rho(S)=F(\lambda)$, where $F$ is the affine function of the normalized band table $\lambda$ with values
+\[
+F(\lambda^\theta)=n(n-1)(q-1)+\sum_{r=2}^{k}B_r\bigl(n(t_r-1)-q\bigr)
+\]
+on a Boolean table $\lambda^\theta$ with suffix lengths $t_2>\dots>t_k\ge1$. By the proof of Theorem \ref{thm:bandmin} in \cite{WilfStrictBandSparse} we have $F(\lambda^\theta)\ge L_q(3)$ for almost every $\theta$, and equality holds when $k=k^*$ and $t_r=t_r^{\min}(k^*)$ for $2\le r\le k^*$.
+
+Assume for a contradiction that $W_0(S)-\rho(S)=L_q(3)$. Since $W_0-\rho=\int_0^1F(\lambda^\theta)\,d\theta$ and $F(\lambda^\theta)\ge L_q(3)$, we have $F(\lambda^\theta)=L_q(3)$ for almost every $\theta$. For such a $\theta$, the uniqueness of the minimizer forces $k=k^*$, and the positivity of the coefficients $nB_r$ forces $t_r=t_r^{\min}(k^*)$ for $2\le r\le k^*$. Hence $\lambda$ is the Boolean table with these suffix lengths, so for every $2\le r\le q$ all $B_r$ elements of row $r$ lie in the single level $\ell_r=q+1-t_r^{\min}(k^*)$.
+
+We compute two levels. For $r=3$ we have $t_3^{\min}(k^*)=\max(1,k^*-2,q-4)=q-4$, because $k^*\le q-2$. Hence $\ell_3=5$. For $r=k^*$ we have $t_{k^*}^{\min}(k^*)=\max(1,1,q+2-2k^*)=1$, because $2k^*\ge q+1$. Hence $\ell_{k^*}=q$.
+
+We read two sums of $B$. For $n=3$ we have $B_r=\binom{r+1}{r}=r+1$. The equality $\beta_{5,3}=B_3$ means that every $3$-multiset of $B$ gives a distinct Ap\'ery element in level $5$. In particular the sum $3(m+u)$ lies in $I_5$, which gives $3u\ge\tau+m$. The equality $\beta_{q,k^*}=B_{k^*}$ means that every $k^*$-multiset of $B$ gives a distinct Ap\'ery element in level $q$. In particular $k^*(m+v)$ lies in $I_q$, which gives $k^*v<\tau+(q-k^*)m$.
+
+We deduce a contradiction. Since $u<\tau$, the inequality $3u\ge\tau+m$ implies $3\tau>m+\tau$, that is, $\tau>m/2$. Hence $v>u\ge(\tau+m)/3>m/2$. Also $\tau\le m$. Combining the two sums we get
+\[
+\frac{k^*m}{2}<\frac{k^*(\tau+m)}{3}\le k^*u<k^*v<\tau+(q-k^*)m\le(q-k^*+1)m.
+\]
+Thus $k^*<2(q-k^*+1)$, that is, $3k^*<2q+2$. This contradicts $3k^*\ge2q+2$. Therefore equality is impossible, and $W_0(S)-\rho(S)\ge L_q(3)+1$.
+\end{proof}
+
+The proof gives a criterion for a general $n$.
+
+\begin{proposition}
+\label{prop:criterion}
+Let $q\ge8$ and $3\le n\le q-1$. Suppose that the minimum $L_q(n)$ of Theorem \ref{thm:bandmin} is attained at a unique index $k^*$ with
+\[
+k^*\le q-2,\qquad 2k^*\ge q+1,\qquad 3k^*\ge2q+2.
+\]
+Then every concentrated numerical semigroup $S$ of depth $q$ with $|P\cap L|=n$ whose band numbers vanish outside the window of Lemma \ref{lem:window} satisfies $W_0(S)-\rho(S)\ge L_q(n)+1$.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be such a semigroup and let $B=(P\cap L)\setminus\{m\}$. Then $|B|=n-1\ge2$, so we may choose $m+u<m+v$ in $B$ with $0<u<v<\tau$ and $\tau=m-\rho$. We repeat the proof of Theorem \ref{thm:nonattain3}. Equality $W_0(S)-\rho(S)=L_q(n)$ forces $\lambda$ to be the Boolean table with suffix lengths $t_r^{\min}(k^*)$ for $2\le r\le k^*$. Since $k^*\le q-2$ and $2k^*\ge q+1$, the levels are $\ell_3=5$ and $\ell_{k^*}=q$. The counts $B_3=\binom{n+1}{3}$ and $B_{k^*}=\binom{n+k^*-2}{k^*}$ equal the numbers of multisets of the corresponding sizes from $B$. Hence every such multiset gives a distinct Ap\'ery element in the given level. The multisets of three copies of $m+u$ and of $k^*$ copies of $m+v$ give $3u\ge\tau+m$ and $k^*v<\tau+(q-k^*)m$. As in the proof of Theorem \ref{thm:nonattain3} these imply $3k^*<2q+2$, a contradiction.
+\end{proof}
+
+We record an integrality refinement of the strict bounds.
+
+\begin{remark}
+\label{rem:integrality}
+Let $d=\gcd(n,q)$. By Lemma \ref{lem:compact} every term of $W_0-\rho+nL_p=n(n-1)(q-1)+\sum_{j=2}^q(n(q-j)-q)b_j$ is a multiple of $d$, so $d\mid W_0-\rho+nL_p$. Also
+\[
+\Bq_q^{(k)}(n)=(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr)
+\equiv k\binom{n+k-1}{k}=n\binom{n+k-1}{k-1}\equiv0\pmod d
+\]
+for every $k$. Hence $d\mid\Bq_q(n)$, and \eqref{eq:Fkform} gives $d\mid L_q(n)$. Therefore the strict bounds $W_0-\rho+nL_p\ge\Bq_q(n)+1$ of Theorem \ref{thm:strict} and $W_0-\rho\ge L_q(n)+1$ of Proposition \ref{prop:criterion} improve to gaps at least $d$. For a concentrated semigroup $W_0-\rho\equiv0\pmod d$ by Lemma \ref{lem:compact}.
+\end{remark}
+
+\section{The general-profile strengthening}
+\label{sec:conjecture}
+
+The band-polytope bound of Theorem \ref{thm:bandmin} holds for concentrated profiles. The profile correction suggests the following statement for all profiles.
+
+\begin{conjecture}
+\label{conj:L}
+Let $S$ be a numerical semigroup of depth $q\ge4$ with $n=|P\cap L|\ge1$. Then
+\[
+W_0(S)-\rho(S)+nL_p(S)\ \ge\ L_q(n).
+\]
+\end{conjecture}
+
+We explain why the statement strengthens Theorem \ref{thm:band}. By Theorem \ref{thm:chain} we have $L_q(n)\ge\Bq_q(n)$, and by Corollary \ref{cor:bandmineq} the inequality is strict for $q\ge7$ and $2\le n\le q-1$. Hence Conjecture \ref{conj:L} improves the band bound precisely where the bound is not trivial. The statement does not contradict the strong bound $\Phi_q$, because $L_q(n)\le\Phi_q(n)$ by Theorem \ref{thm:chain} and the strong bound fails for large $q$ by \cite[Section 4]{WilfCorrectedConcentratedBound}.
+
+We next show why the monotone band relaxation cannot prove Conjecture \ref{conj:L}. For a monotone Boolean suffix table with positive row lengths $t_2>\dots>t_k\ge1$ put
+\[
+F(\lambda):=n(n-1)(q-1)+\sum_{r=2}^{k}B_r\bigl(n(t_r-1)-q\bigr).
+\]
+
+\begin{lemma}
+\label{lem:boolmin}
+Let $q\ge4$ and $n\ge1$. The minimum of $F$ over all monotone Boolean suffix tables equals $\Bq_q(n)$, and it is attained at $t_r=k+1-r$ for a minimizing index $k$.
+\end{lemma}
+
+\begin{proof}
+For fixed $k$ the function $F$ increases in each $t_r$, because $nB_r>0$. Hence its minimum is at $t_r=k+1-r$. Substitution gives
+\[
+F_{\min}(k)=n(n-1)(q-1)+\sum_{r=2}^{k}B_r\bigl(n(k-r)-q\bigr).
+\]
+By the hockey-stick identities $\sum_{r=2}^{k}B_r=H_k-n$ and $n\sum_{r=2}^{k}rB_r=(n-1)(kH_k-n)$, a direct expansion gives $F_{\min}(k)=(q-k)(n^2-H_k)=\Bq_q^{(k)}(n)$. Taking the minimum over $k$ proves the claim.
+\end{proof}
+
+The next result records the obstruction at depth eight.
+
+\begin{proposition}
+\label{prop:obstruction}
+Let $q=8$ and $n=3$. The monotone Boolean suffix table $E_6$ of Lemma \ref{lem:boolmin} with row lengths $(5,4,3,2,1)$ satisfies $F(E_6)=-38$. Since $L_8(3)=-29$, the minimum of $F$ over the monotone tables is strictly smaller than $L_8(3)$.
+\end{proposition}
+
+\begin{proof}
+At $n=3$ and $q=8$ we have $n(n-1)(q-1)=42$ and $B_2=3$, $B_3=4$, $B_4=5$, $B_5=6$, $B_6=7$. Hence
+\[
+\begin{aligned}
+F(E_6)&=42+3(12-8)+4(9-8)+5(6-8)+6(3-8)+7(0-8)\\
+&=42+12+4-10-30-56=-38.
+\end{aligned}
+\]
+By Lemma \ref{lem:boolmin} this is $\Bq_8(3)$, and Theorem \ref{thm:n3} gives $L_8(3)=F_6(8,3)=-29$.
+\end{proof}
+
+We record the exact check of Conjecture \ref{conj:L} in Section \ref{sec:checks}.
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+We record the exact computations. The exact checker for these computations is published in the public repository of the series. The reduced formula of Theorem \ref{thm:reduced} was checked against the piecewise formula of Theorem \ref{thm:bandmin} for $4\le q\le60$ and $1\le n\le60$, with no failure. An independent Boolean suffix computation confirms $L_q(n)$ on $340$ pairs with $4\le q\le20$ and $1\le n\le20$. The difference identity and the monotonicity of $E_k$ and of $\rho_s$ were checked for $4\le q\le80$ and $2\le n\le60$. The closed forms at $n=2$ and $n=3$ were checked for $q\le200$ and $q\le300$, and the unique minimizer $s=\lfloor q/4\rfloor$ was checked for $q\le300$. The chain and the equality criteria of Theorems \ref{thm:chain}, \ref{thm:RBeq}, \ref{thm:chaineq} and \ref{thm:LPhieq} were checked for $4\le q\le60$ and $1\le n\le60$. The identity for $\Phi_q-F_{q-2}$ is positive for $9\le q\le200$ and $2\le n\le q-1$, with minimum margin $1$ at $(9,2)$. The threshold values of Remark \ref{rem:M} and the values $L_8(n)$ were checked directly.
+
+For the non-attainment results, the index $k^*=\lfloor3(q+1)/4\rfloor$ satisfies the three conditions of Theorem \ref{thm:nonattain3} for $8\le q\le500$, and $L_q(3)<\Phi_q(3)$ there. The criterion of Proposition \ref{prop:criterion} holds on $1\,941$ pairs with $3\le n\le20$, $8\le q\le120$ and $n\le q-1$. In this grid there is one pair with $L_q(n)=\Phi_q(n)$, namely $(8,7)$, and one tie of minimizers, at $(16,4)$ with minimizers $12$ and $13$ and value $-1\,544$.
+
+For Conjecture \ref{conj:L} the check covers $391\,850$ Kunz vectors, which represent $367\,109$ distinct semigroups: all valid Kunz vectors with $m\le8$ and depth at most $8$, together with the extended windows $(m,q_{\max})=(4,16),(5,14),(6,11),(7,8)$. There is no failure. The minimum slack is $0$ and occurs only at $q=4$ and $n=1$. In the strict range $q\ge7$ and $2\le n\le q-1$ the check covers $300\,659$ instances, the minimum slack is $1$, and equality never occurs. Nine non-concentrated extremal profiles at depth $13$ and the known boundary families also satisfy the inequality. % claim-ok: exact checks of the paper's own certificates
+
+We leave open the following problems. We leave open the conjecture of Wilf itself. We leave open Conjecture \ref{conj:L} for general profiles. For concentrated profiles we leave open whether $L_q(n)+1$ is attained when $L_q(n)<\Phi_q(n)$, and we leave open the tie at $(q,n)=(16,4)$. We also leave open a closed form for the minimizer of $L_q(n)$ at $n\ge4$. We leave open the true minimum in the interval $[L_q(n),\Phi_q(n)]$ and the limit of $L_q(n)/\Bq_q(n)$ as $q\to\infty$ for fixed $n\ge2$.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfStrictBandSparse}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Strict profile-corrected bounds and extended sparse ranges in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}

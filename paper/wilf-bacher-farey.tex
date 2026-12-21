@@ -1,0 +1,529 @@
+% Version: v1 (2026-12-21) - Bacher families: exact formulas, an extremal Phi_q family, type and near-misses
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Farey-interval Bacher families: exact formulas, an extremal family and near-misses for Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{Farey-interval Bacher families: exact formulas, an extremal family and near-misses for Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q=\lceil c/m\rceil$ and $\rho=qm-c$. Write $L=S\cap[0,c)$ and $n=|P\cap L|$, where $P$ is the primitive set. The Eliahou number is $W_0(S)=n|L|-q d_q+\rho$, where $d_q$ is the number of decomposable elements in the last interval $[c,c+m)$. Bacher studies collision-free $h$-regular semigroups through an $h$-Farey interval $(a'/b',a/b]$ and an excess $x$. We prove exact formulas for $d_q$, $p_q$, $q$, $|L|$, $W_0$ and the Wilf number $W$ on this class. We also record the completion identity $qW=|L|W_0-(|L|-q)(\ell|L|-c)$ for these invariants. We give the same formulas for the constructed semigroups of Bacher with zero excess. We construct an explicit family of concentrated Bacher semigroups with $W_0-\rho=\Phi_q(n)$ for every $q\ge4$ and $n\ge3$, where $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$. This family reaches $\Bq_q(n)$ when $q\le6$, and it stays above $\Bq_q(n)+1$ for $q\ge7$ and $3\le n\le q-1$. We also show that the Ap\'ery poset of such a semigroup is a multiset-containment poset plus a set of isolated elements. Its type and top Ap\'ery count satisfy $t=m-s+s_h$ and $\alpha_q=s_h$. For $n\ge3$ and $h\ge3$ we get $\alpha_q\ge n+1$. Finally, we give a depth-six family with $W_0<0$ and unbounded $|L|$, and we record the smallest Eliahou-negative Bacher semigroups.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, with multiplicity $m$, conductor $c$, primitive set $P$ and embedding dimension $e=|P|$. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The number $W(S)=e\,|L|-c$ is the Wilf number. Let $q=\lceil c/m\rceil$ be the depth and let $\rho=qm-c$. The number $W_0(S)$ of Eliahou and Fromentin \cite{EliahouFromentin2019} is a lower bound for $W(S)$.
+
+Bacher \cite{Bacher2026} studies two classes of numerical semigroups. A semigroup is $h$-regular when the $h$-fold sumset of its left generators lies in $[c,c+m)$. It is collision-free when every element below $c+m$ is a unique sum of generators. By \cite[Section 3]{Bacher2026}, these semigroups are related to an $h$-Farey interval $(a'/b',a/b]$ and an excess $x$. He proves an exact formula for $W_0$ in terms of these parameters and shows that every collision-free $h$-regular semigroup is Wilf-positive \cite[Theorems 12 and 14]{Bacher2026}.
+
+Section \ref{sec:formulas} gives the standard invariants of a collision-free $h$-regular semigroup from the Farey parameters. Section \ref{sec:family} asks which values of the corrected concentrated bound $\Bq_q(n)$ are reached inside these families. Here the main idea is that the Farey parameters control the Ap\'ery set exactly.
+
+We prove the following results. Section \ref{sec:formulas} gives exact formulas for $d_q$, $p_q$, $e$, $q$, $|L|$, $W_0$ and $W$ (Theorem \ref{thm:A}). Section \ref{sec:family} constructs a family of Bacher semigroups with $W_0-\rho=\Phi_q(n)$ for every $q\ge4$ and $n\ge3$ (Theorem \ref{thm:Bfamily}). This family reaches $\Bq_q(n)$ at depths four, five and six. Section \ref{sec:type} describes the Ap\'ery poset of a collision-free $h$-regular semigroup and computes its type and top Ap\'ery count (Proposition \ref{prop:type}). Section \ref{sec:examples} records near-misses, including a depth-six family with unbounded $|L|$, and lists corrections to some formulas in the preprint \cite{Bacher2026}. Section \ref{sec:checks} records the exact checks and the open problems.
+
+\section{Recalled definitions and results}
+\label{sec:recall}
+
+We keep the notation of the earlier papers of the series \cite{WilfCorrectedGeneralProfiles,WilfCorrectedConcentratedBound}. We first recall the definitions used throughout.
+
+\begin{definition}[{\cite[Section 2]{WilfCorrectedGeneralProfiles}}]
+\label{def:series}
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$ and $\rho=qm-c$. Let $I_j=[jm-\rho,(j+1)m-\rho)$ for $0\le j\le q$. Put $p_q=|P\cap I_q|$ and let $d_q$ be the number of decomposable elements of the Ap\'ery set in $I_q$. The Eliahou number is
+\[
+W_0(S)=n|L|-q\,d_q+\rho.
+\]
+For $q\ge4$ and $n\ge1$ put
+\[
+\Bq_q(n)=\min_{1\le k\le q}(q-k)\Bigl(n^2-\C{n+k-1}{k}\Bigr),
+\qquad
+\Phi_q(n)=n^2-\C{n+q-2}{q-1}.
+\]
+\end{definition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:W0W}
+Let $S$ be a numerical semigroup of depth $q$ and put $p_q=|P\cap[c,c+m)|$. Then
+\[
+W(S)=W_0(S)+p_q(|L|-q).
+\]
+\end{proposition}
+
+We next recall results about the bound $\Bq_q$. Proposition \ref{prop:ap} is the identity of Eliahou and Fromentin for the Ap\'ery numbers.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:ap}
+Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$, and let $\alpha_j=|X\cap I_j|$ for $0\le j\le q-1$. Let $\alpha_q=|(X\cap I_q)\setminus P|$ and $\alpha_0=1$. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,
+\qquad
+|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i.
+\]
+\end{proposition}
+
+We next recall when the minimum in $\Bq_q$ is reached at $k=q-1$.
+
+\begin{lemma}[{\cite[Lemma 2.10]{WilfCorrectedGeneralProfiles}}]
+\label{lem:criterion}
+For integers $q\ge4$ and $n\ge1$,
+\[
+\Bq_q(n)=\Phi_q(n)
+\quad\Longleftrightarrow\quad
+q\in\{4,5,6\}\ \text{or}\ n=1\ \text{or}\ n\ge q.
+\]
+\end{lemma}
+
+We next recall the strict form of the concentrated bound.
+
+\begin{corollary}[{\cite[Corollary 4.2]{WilfCorrectedGeneralProfiles}}]
+\label{cor:strict}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge7$ with $2\le n\le q-1$. Then
+\[
+W_0(S)-\rho(S)\ge\Bq_q(n)+1.
+\]
+\end{corollary}
+
+By \cite[Section 1]{Bacher2026}, a finite set $\Delta\subset\mathbb N$ is a $B_h$ set when the sums of $h$ elements are distinct up to permutation. We now recall the Bacher definitions, with $h\ge2$ an integer.
+
+\begin{definition}[{\cite[Section 1]{Bacher2026}}]
+\label{def:farey}
+A fraction $a/b$ is an $h$-Farey fraction when it is reduced and its denominator $b$ is at most $h$. Two consecutive such fractions form an $h$-Farey interval $(a'/b',a/b]$, with $ab'-a'b=1$. Let $S=\langle\gamma_0,\dots,\gamma_{\ell-1}\rangle_c$ be a numerical semigroup with $m=\gamma_0$ and left generators below $c$. Set $\Gamma=\{\gamma_1,\dots,\gamma_{\ell-1}\}$.
+\end{definition}
+
+We next recall the regularity condition.
+
+\begin{definition}[{\cite[Definition 3]{Bacher2026}}]
+\label{def:regular}
+The semigroup $S$ is $h$-regular when $h\Gamma\subset[c,c+m)$.
+\end{definition}
+
+We next recall the collision condition.
+
+\begin{definition}[{\cite[Definition 4]{Bacher2026}}]
+\label{def:collision}
+The semigroup $S$ is collision-free when every element below $c+m$ is a unique combination of generators.
+\end{definition}
+
+We next recall the split condition.
+
+\begin{definition}[{\cite[Definition 6]{Bacher2026}}]
+\label{def:split}
+The semigroup $S$ is split when $\Gamma/m\subset(a'/b',a/b)$ and the sumsets $i\Gamma$ with $0\le i\le h$ lie in disjoint intervals modulo $m$.
+\end{definition}
+
+We next recall the constructed semigroup.
+
+\begin{definition}[{\cite[Definition 8]{Bacher2026}}]
+\label{def:hat}
+Let $\Delta$ be a finite $B_h$ set containing $0$, with $d=\max\Delta$. The semigroup $\widehat S(h,a/b,\Delta)=\langle\hat m,\hat\Gamma\rangle_{\hat c}$ has
+\[
+\hat m=(b+b')(hd+1)-bb'd,
+\]
+\[
+\hat\Gamma=(a+a')(hd+1)-ab'd+\Delta,
+\]
+and $\hat c=h\max\hat\Gamma+1-\hat m$.
+\end{definition}
+
+We next recall the exact formula for the Eliahou number of a collision-free $h$-regular semigroup. Put $s_i=(({\ell-1})/i)=\C{\ell+i-2}{i}$ for $0\le i\le h$, and $s=((\ell)/h)=\C{\ell+h-1}{h}$. Let $\phi_i'=\operatorname{frac}(ia'/b')$ and $\phi_i=\operatorname{frac}(-ia/b)$.
+
+\begin{proposition}[{\cite[Theorem 12 and equations (10)--(13)]{Bacher2026}}]
+\label{prop:bacher12}
+Let $S$ be a collision-free $h$-regular semigroup with $h$-Farey interval $(a'/b',a/b]$ and excess $x$. Then $W_0(S)=E_0(h,a/b,\ell)+\ell x+\rho$, where $E_0$ has the equivalent forms
+\[
+E_0=-\ell\sum_{i=0}^{h-1}\phi'_{h-i}s_i+\phi'_h s
+=-(h-1)s_h+\ell\sum_{i=0}^{h-1}\phi_{h-i}s_i-\phi_h s,
+\]
+\begin{gather*}
+E_0=-\lfloor h\phi'_1\rfloor s
++\ell\sum_{j=1}^{\lfloor h\phi'_1\rfloor}
+\Bigl(\!\Bigl(\frac{\ell}{h-\lceil j/\phi'_1\rceil}\Bigr)\!\Bigr),\\
+E_0=-(h-1)s_h+\lfloor h\phi_1\rfloor s
+-\ell\sum_{j=1}^{\lfloor h\phi_1\rfloor}
+\Bigl(\!\Bigl(\frac{\ell}{h-\lceil j/\phi_1\rceil}\Bigr)\!\Bigr).
+\end{gather*}
+\end{proposition}
+
+We next recall the structure of the Ap\'ery set and the count of left elements.
+
+\begin{proposition}[{\cite[Sections 3.2 and 4.1]{Bacher2026}}]
+\label{prop:bacher-ap}
+Let $S$ be a collision-free $h$-regular semigroup with left generators $\Gamma$ and $\ell=|P\cap L|$. Then $\Gamma$ is a $B_h$ set, the sumsets $i\Gamma$ with $0\le i\le h$ are pairwise disjoint modulo $m$, and
+\[
+\Ap(S,m)=\bigsqcup_{i=0}^{h}i\Gamma\sqcup P_q,
+\qquad
+|i\Gamma|=s_i,\quad |h\Gamma|=s_h.
+\]
+For $\lambda\in i\Gamma$ one has
+\[
+\Bigl\lceil\frac{c-\lambda}{m}\Bigr\rceil
+=\Bigl\lfloor\frac{(h-i)a'}{b'}\Bigr\rfloor+x(\lambda),
+\qquad x(\lambda)\in\{0,1\}.
+\]
+\end{proposition}
+
+We next recall that the constructed semigroups are canonical, split and have zero excess.
+
+\begin{proposition}[{\cite[Proposition 9]{Bacher2026}}]
+\label{prop:bacher9}
+For every $h\ge2$, every $h$-Farey fraction $a/b$ and every finite $B_h$ set $\Delta$ containing $0$, the semigroup $\widehat S(h,a/b,\Delta)$ is canonical, split and has $x=0$.
+\end{proposition}
+
+We finish the section with two Bacher theorems on the sign of $E_0$ and on the inequality of Wilf.
+
+\begin{proposition}[{\cite[Theorems 13 and 14]{Bacher2026}}]
+\label{prop:bacher-sign}
+Let $S$ be a collision-free $h$-regular semigroup with $h$-Farey fraction $a/b$ and $\ell=|P\cap L|$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\ell\ge3$ and $\operatorname{frac}(a/b)\ne1/h$, then $E_0(h,a/b,\ell)<0$.
+\item One has $W(S)\ge0$.
+\end{enumerate}
+\end{proposition}
+
+\section{Exact formulas on collision-free $h$-regular semigroups}
+\label{sec:formulas}
+
+This section serves the main idea by computing the invariants from the parameters of Definition \ref{def:hat}. Since the Farey parameters determine the invariants, the formulas below are exact.
+
+\begin{theorem}
+\label{thm:A}
+Let $S$ be a collision-free $h$-regular semigroup of depth $q$ with $h$-Farey interval $(a'/b',a/b]$, $\ell=|P\cap L|$, excess $x$ and $s_i=\C{\ell+i-2}{i}$. Put $s=\C{\ell+h-1}{h}$ and $\Delta=|L|-q$. Then
+\begin{gather*}
+|i\Gamma|=s_i\ (0\le i\le h),\qquad d_q=s,\qquad p_q=m-s,\qquad e=\ell+m-s,\\
+q=\Bigl\lfloor\frac{ha'}{b'}\Bigr\rfloor+x(0),\qquad
+|L|=\sum_{i=0}^{h-1}\Bigl\lfloor\frac{(h-i)a'}{b'}\Bigr\rfloor s_i+x,
+\end{gather*}
+\[
+W_0=E_0(h,a/b,\ell)+\ell x+\rho,
+\qquad
+W=W_0+(m-s)\Delta.
+\]
+\end{theorem}
+
+We next record the completion identity.
+
+\begin{corollary}
+\label{cor:completion}
+Under the conditions of Theorem \ref{thm:A} one has
+\[
+qW=|L|W_0-\Delta(\ell|L|-c)
+=q(E_0+\ell x+\rho)+\Delta\bigl(E_0+\ell x+q(m-\ell)-\ell\Delta\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:bacher-ap}, the sumsets $i\Gamma$ are pairwise disjoint modulo $m$, with $|i\Gamma|=s_i$ for $0\le i\le h$. The Ap\'ery set is the disjoint union of the sets $i\Gamma$ with $0\le i\le h$ and $P_q$. Hence $d_q=|X|-|P_q|=\sum_{i=0}^h s_i$. The multiset version of the Chu--Vandermonde identity gives $\sum_{i=0}^h s_i=\C{\ell+h-1}{h}=s$. So $d_q=s$ and $p_q=m-s$, and then $e=\ell+p_q=\ell+m-s$.
+
+We next count the left elements. Each $\lambda\in i\Gamma$ with $0\le i<h$ determines $\lceil(c-\lambda)/m\rceil$ left elements. By Proposition \ref{prop:bacher-ap} this number is $\lfloor(h-i)a'/b'\rfloor+x(\lambda)$. Summing over all $i$ and all $\lambda$ gives the formula for $|L|$. At $\lambda=0$ we have $i=0$ and $x(0)\in\{0,1\}$, so $q=\lceil c/m\rceil=\lfloor ha'/b'\rfloor+x(0)$.
+
+The formulas for $W_0$ and $W$ are Proposition \ref{prop:bacher12} and Proposition \ref{prop:W0W}.
+\end{proof}
+
+\begin{proof}
+Write $|L|=q+\Delta$ and $c=qm-\rho$. The identity $W_0=\ell|L|-c+q p_q$ and $W=W_0+p_q\Delta$ give the relation between the two sides. We expand the right side as
+\[
+(q+\Delta)W_0-\Delta(\ell|L|-c)=qW_0+\Delta(W_0-\ell|L|+c)=qW_0+q p_q\Delta=qW.
+\]
+Replacing $W_0$ by $E_0+\ell x+\rho$ and using $c=qm-\rho$ gives the last displayed form.
+\end{proof}
+
+We next specialise the formula to the constructed semigroups. For these semigroups $x=0$ and the following expressions hold.
+
+\begin{corollary}
+\label{cor:hat}
+Let $\widehat S=\widehat S(h,a/b,\Delta)$ with $d=\max\Delta$ and $\ell=|\Delta|+1$. Then
+\[
+q=\Bigl\lfloor\frac{ha'}{b'}\Bigr\rfloor,
+\qquad
+m=(b+b')(hd+1)-bb'd,
+\]
+\[
+\rho=\phi_h m+\frac{(h-b)(hd+1)}{b}
+=\frac{m\,((-ha)\bmod b)+(h-b)(hd+1)}{b}.
+\]
+The formulas of Theorem \ref{thm:A} hold for $\widehat S$ with $x=0$.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:bacher9}, the semigroup $\widehat S$ is canonical, split and has $x=0$. The formulas for $m$ and $\rho$ are the definition of $\widehat S$ and the parameter formula of Bacher. Theorem \ref{thm:A} applies because the constructed semigroup is collision-free and $h$-regular.
+\end{proof}
+
+We remark that the case $b=h$ is simpler. Then $a/b$ has denominator $h$ and the formulas reduce to $q=a-1$ and $\rho=0$. We use this case for several infinite families.
+
+\section{An extremal family for \texorpdfstring{$\Phi_q$}{Phi\_q}}
+\label{sec:family}
+
+This section serves the main idea by realising the bound $\Phi_q(n)$ inside the Bacher families. The next theorem gives an explicit family with equality.
+
+\begin{theorem}
+\label{thm:Bfamily}
+For every $q\ge4$ and every $n\ge3$ there is a concentrated collision-free $(q-1)$-regular Bacher semigroup $S_q$ of depth $q$ with
+\[
+W_0(S_q)-\rho(S_q)=\Phi_q(n).
+\]
+For $q=4$ one takes $h=3$ and $a/b=5/3$. For $q\ge5$ one takes $h=q-1$ and $a/b=(q-2)/(q-3)$. In both cases one takes any $B_h$ set $\Delta$ of size $n-1$ containing $0$.
+\end{theorem}
+
+\begin{proof}
+Let $q\ge5$ and put $h=q-1$, $a=h-1$ and $b=h-2$. The predecessor of $a/b$ in the $h$-Farey order is $a'/b'=h/(h-1)$, because
+\[
+ab'-a'b=(h-1)^2-h(h-2)=1.
+\]
+Hence $\phi'_1=\operatorname{frac}(h/(h-1))=1/(h-1)$. It follows that $\lfloor h\phi'_1\rfloor=1$ and $\lceil1/\phi'_1\rceil=h-1$. We use form (12) of Proposition \ref{prop:bacher12}. Since $s=\C{n+h-1}{h}$ and $h-\lceil1/\phi'_1\rceil=1$, we get
+\[
+E_0(h,a/b,n)=-\lfloor h\phi'_1\rfloor s+n\C{n}{1}
+=-s+n^2=n^2-\C{n+h-1}{h}.
+\]
+Also $q=\lfloor ha'/b'\rfloor=\lfloor h^2/(h-1)\rfloor=h+1$. So $h=q-1$ and
+\[
+E_0(h,a/b,n)=n^2-\C{n+q-2}{q-1}=\Phi_q(n).
+\]
+For $q=4$ we take $h=3$ and $a/b=5/3$. Its predecessor is $3/2$. Then $\phi'_1=1/2$, $\lfloor3/2\rfloor=1$ and $\lceil2\rceil=2=h-1$. The same computation gives
+\[
+E_0(3,5/3,n)=-s+n^2=n^2-\C{n+2}{3}=\Phi_4(n),
+\]
+because $s=\C{n+2}{3}$. Also $\lfloor3\cdot3/2\rfloor=4=q$.
+
+By Proposition \ref{prop:bacher9}, the semigroup $\widehat S(h,a/b,\Delta)$ is split, collision-free and has $x=0$. By Corollary \ref{cor:hat}, $W_0=E_0+\rho$. Hence $W_0-\rho=E_0=\Phi_q(n)$.
+
+It remains to check that the profile is concentrated. By Definition \ref{def:hat}, every left generator satisfies $\gamma/m\in(a'/b',a/b)$. For $q\ge5$ we have $a/b=1+1/(h-2)$, so $\gamma<m+m/(h-2)$. We claim that $\rho<m(h-3)/(h-2)$. By Corollary \ref{cor:hat},
+\[
+\frac{\rho}{m}=\frac{h-4}{h-2}+\frac{2(hd+1)}{(h-2)m}
+\]
+with $d=\max\Delta$. This is below $(h-3)/(h-2)$ exactly when $2(hd+1)<m$. Now
+\[
+m-2(hd+1)=d(h^2-2h-2)+2h-5>0
+\]
+for $h\ge4$ and $d\ge1$. Hence $\gamma<2m-\rho$ and every left generator lies in $I_1=[m,2m-\rho)$. For $q=4$ one has $a/b=5/3<2$ and $\rho=0$, so $\gamma<2m$. Thus the profile is concentrated in all cases.
+\end{proof}
+
+We next identify the cases where this family reaches the corrected bound.
+
+\begin{corollary}
+\label{cor:attain}
+For $q\in\{4,5,6\}$ and $n\ge3$, the family of Theorem \ref{thm:Bfamily} satisfies $W_0(S_q)=\rho(S_q)+\Bq_q(n)$. For $q\ge7$ and $3\le n\le q-1$, it satisfies $W_0(S_q)-\rho(S_q)=\Phi_q(n)>\Bq_q(n)$, and it respects Corollary \ref{cor:strict}.
+\end{corollary}
+
+\begin{proof}
+For $q\le6$, Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$. Theorem \ref{thm:Bfamily} then gives $W_0(S_q)-\rho(S_q)=\Bq_q(n)$. For $q\ge7$ and $3\le n\le q-1$, Lemma \ref{lem:criterion} gives $\Bq_q(n)<\Phi_q(n)$. Corollary \ref{cor:strict} is the lower bound $W_0-\rho\ge\Bq_q(n)+1$, and the family satisfies it because $\Phi_q(n)\ge\Bq_q(n)+1$.
+\end{proof}
+
+We record an explicit choice for the set $\Delta$. For $n\ge3$ and $h\ge3$, the set
+\[
+\Delta=\{0,1,h+1,(h+1)^2,\dots,(h+1)^{n-3}\}
+\]
+is a $B_h$ set. Indeed, every sum of $h$ elements has digits $0\le c_i\le h$ in base $h+1$, so the sum determines the multiset of summands. Hence the family is explicit.
+
+\section{Type and Ap\'ery structure}
+\label{sec:type}
+
+The main idea of the paper is that the Farey parameters determine the invariants. This section serves that idea by describing the Ap\'ery poset built from the parameters. We first prove that the maximal Ap\'ery elements determine the type.
+
+\begin{proposition}
+\label{prop:type}
+Let $S$ be a collision-free $h$-regular numerical semigroup with $\ell=|P\cap L|\ge2$ and $h\ge2$. Then
+\[
+\operatorname{Max}\Ap(S,m)=h\Gamma\sqcup P_q,
+\qquad
+\operatorname{PF}(S)=(h\Gamma-m)\sqcup(P_q-m)\subset[c-m,c),
+\]
+and
+\[
+t=|\operatorname{PF}(S)|=m-s+s_h,
+\qquad
+\alpha_q=s_h=\C{\ell+h-2}{h}.
+\]
+\end{proposition}
+
+We next describe the order on the Ap\'ery set.
+
+\begin{proposition}
+\label{prop:poset}
+Let $S$ be a collision-free $h$-regular numerical semigroup with $\ell=|P\cap L|\ge2$ and $h\ge2$. The Ap\'ery poset is the disjoint union of the multiset-containment poset on multisets of at most $h$ elements of $\Gamma$ and a set of isolated elements $P_q$.
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:bacher-ap}, the Ap\'ery set is the disjoint union of the sumsets $i\Gamma$ with $0\le i\le h$ and $P_q$. Take $x\in i\Gamma$ and $y\in j\Gamma$ with $y-x\in S$. Then $x,y<c+m$, and $y$ is a sum of generators in two ways: from the representation of $x$ and from an added combination. Since $S$ is collision-free, the representation of $y$ is unique. Hence the multiset of elements of $\Gamma$ that sums to $x$ is contained in the multiset that sums to $y$. No element of $P_q$ occurs in these representations because all summands are below $c$. So the order on the union of the $i\Gamma$ is multiset containment. Distinct multisets give distinct sums, since $S$ is collision-free. Finally, elements of $P_q$ are pairwise incomparable because their differences lie in $(-m,m)\setminus\{0\}$ and no such difference lies in $S$. Thus the Ap\'ery poset is the disjoint union stated.
+\end{proof}
+
+\begin{proof}
+By Proposition \ref{prop:bacher-ap}, the Ap\'ery set is the disjoint union of the sumsets $i\Gamma$ with $0\le i\le h$ and $P_q$. A standard identity relates the maximal elements of $\Ap(S,m)$ to the pseudo-Frobenius set: $x\in\Ap(S,m)$ is maximal in the Ap\'ery order exactly when $x+m\in\operatorname{PF}(S)$. See \cite[Section 2]{Eliahou2018}.
+
+Every element of $h\Gamma$ and of $P_q$ lies in $[c,c+m)$. Adding a nonzero element $s\in S$ gives an element at least $c+m$, which is larger than every element of $\Ap(S,m)$. So these elements are maximal. Now take $x\in i\Gamma$ with $i<h$. Pick $\gamma\in\Gamma$, which exists because $\ell\ge2$. Then $x+\gamma\in(i+1)\Gamma\subset\Ap(S,m)$, so $x$ is not maximal. This proves the first two claims.
+
+The type is the number of maximal elements. Hence $t=|h\Gamma|+|P_q|=s_h+p_q$. By Theorem \ref{thm:A}, $p_q=m-s$. This gives the formula for $t$. For $\alpha_q$ we use Proposition \ref{prop:ap}: $\alpha_q=|(X\cap I_q)\setminus P|$. The elements of $X\cap I_q$ are $h\Gamma\sqcup P_q$, and the primitive ones are exactly $P_q$. Hence $\alpha_q=|h\Gamma|=s_h$.
+\end{proof}
+
+We next record a consequence for the type.
+
+\begin{corollary}
+\label{cor:type}
+For a collision-free $h$-regular semigroup with $\ell\ge3$ and $h\ge3$, one has $\alpha_q=s_h\ge\ell+1$.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:type}, $\alpha_q=s_h=\C{\ell+h-2}{h}$. For $h=3$ this is $\C{\ell+1}{3}\ge\ell+1$ for $\ell\ge3$, with equality at $\ell=3$. The binomial coefficient is increasing in $h$ for fixed $\ell\ge3$, and increasing in $\ell$ for fixed $h\ge3$. This proves the claim.
+\end{proof}
+
+\section{Examples, near-misses and corrections}
+\label{sec:examples}
+
+This section serves the main idea by showing that the Bacher families contain the smallest Eliahou-negative semigroups. We first compute the smallest example.
+
+\begin{example}
+\label{ex:smallest}
+Let $S=\widehat S(3,5/3,\{0,1\})$. With $h=3$, $a/b=5/3$, $a'/b'=3/2$ and $d=1$, Definition \ref{def:hat} gives
+\[
+m=(3+2)\cdot4-6=14,\qquad
+\Gamma=8\cdot4-10+\{0,1\}=\{22,23\},
+\]
+and $c=3\cdot23+1-14=56$. So $S=\langle14,22,23\rangle_{56}$. By Theorem \ref{thm:A} and Corollary \ref{cor:hat}, with $\ell=3$ and $x=0$,
+\[
+(d_4,p_4,e,q)=(\C{5}{3},\,14-10,\,3+4,\,\lfloor9/2\rfloor)=(10,4,7,4),
+\]
+\[
+|L|=4+3\cdot2+1\cdot3=13,\qquad \rho=0.
+\]
+By Proposition \ref{prop:bacher12}, $E_0(3,5/3,3)=-10+9=-1$. Hence $W_0=-1$ and $W=W_0+4(13-4)=35$.
+\end{example}
+
+We next record the smallest Eliahou-negative Bacher semigroups. The first five examples of Eliahou-negative semigroups were found by the search of Fromentin up to genus $60$, as quoted by Bacher \cite[Section 1]{Bacher2026}. They are
+\[
+\langle14,22,23\rangle_{56},\quad
+\langle16,25,26\rangle_{64},\quad
+\langle17,26,28\rangle_{68},
+\]
+\[
+\langle17,27,28\rangle_{68},\quad
+\langle18,28,29\rangle_{72}.
+\]
+The first of these is the semigroup of Example \ref{ex:smallest}. Each of the next four is also a Bacher semigroup \cite[Section 5]{Bacher2026}. Direct computation gives $W_0=-1$ in each case, and the Wilf numbers are $53,62,62,71$. Since every semigroup with conductor below $56$ has genus below $56$, the search of Fromentin quoted by Bacher excludes Eliahou-negative semigroups below conductor $56$.
+
+We next give a depth-six family with unbounded $|L|$.
+
+\begin{corollary}
+\label{cor:q6}
+Let $\ell\ge3$ and let $\Delta$ be a $B_4$ set of size $\ell-1$ containing $0$. Then $S=\widehat S(4,7/4,\Delta)$ has depth $6$, $W_0(S)<0$, $W(S)\ge0$ and
+\[
+|L(S)|=6+5(\ell-1)+3\C{\ell}{2}+\C{\ell+1}{3}.
+\]
+So $|L(S)|$ is unbounded on this family.
+\end{corollary}
+
+\begin{proof}
+Here $h=4$, $a/b=7/4$ and $\operatorname{frac}(a/b)=3/4\ne1/4$. Proposition \ref{prop:bacher-sign} gives $E_0<0$. Since $x=0$ by Proposition \ref{prop:bacher9}, we get $W_0=E_0+\rho<0$. Proposition \ref{prop:bacher-sign} gives $W\ge0$.
+
+The predecessor of $7/4$ in the $4$-Farey order is $5/3$, because $7\cdot3-5\cdot4=1$. Now $s_0=1$, $s_1=\ell-1$, $s_2=\C{\ell}{2}$ and $s_3=\C{\ell+1}{3}$. Also
+\[
+\Bigl\lfloor\frac{4\cdot5}{3}\Bigr\rfloor=6,\quad
+\Bigl\lfloor\frac{3\cdot5}{3}\Bigr\rfloor=5,\quad
+\Bigl\lfloor\frac{2\cdot5}{3}\Bigr\rfloor=3,\quad
+\Bigl\lfloor\frac{5}{3}\Bigr\rfloor=1.
+\]
+Theorem \ref{thm:A} with $x=0$ gives the formula for $|L|$. At $i=0$ we get $q=\lfloor20/3\rfloor=6$. Since the terms grow in $\ell$, $|L|$ is unbounded.
+\end{proof}
+
+We next record an example at the strict bound.
+
+\begin{example}
+\label{ex:strict}
+Let $S=\widehat S(6,5/4,\{0\})$. Here $h=6$, $a/b=5/4$ and $a'/b'=6/5$, because $5\cdot5-6\cdot4=1$. With $d=0$ and $\ell=2$, Definition \ref{def:hat} gives
+\[
+m=9,\qquad \Gamma=\{11\},\qquad c=6\cdot11+1-9=58.
+\]
+By Corollary \ref{cor:hat}, $q=\lfloor36/5\rfloor=7$ and $\rho=63-58=5$. All $s_i$ with $0\le i\le 6$ equal $1$, so $s=7$, $d_7=7$, $p_7=2$ and $e=4$. Theorem \ref{thm:A} gives
+\[
+|L|=7+6+4+3+2+1=23,
+\]
+and $W_0=2\cdot23-7\cdot7+5=2$, $W=4\cdot23-58=34$. The profile is concentrated, so $L_p=0$ and $W_0-\rho+nL_p=-3$. Also $\Bq_7(2)=-4$, so this equals $\Bq_7(2)+1$ and the strict bound of Corollary \ref{cor:strict} is sharp.
+\end{example}
+
+We finish the section with corrections to the preprint \cite{Bacher2026}, version 11. None affects the main theorems.
+\begin{enumerate}[label=(\roman*)]
+\item In Section 1, the inequality $b+b'\le h$ should read $b+b'>h$. The mediant $(a+a')/(b+b')$ lies between the two fractions, so its denominator exceeds $h$.
+\item The definition of $\phi_i$ should use the denominator $b$: $\phi_i=\operatorname{frac}(-ia/b)$.
+\item The modulus in the formula for $\kappa_j$ should be $b+b'$.
+\item In the proof of Theorem 17, the identity $s_0+\dots+s_{h-1}=(h-1)s_h/\ell$ should read $h s_h/(\ell-1)$. Then $E=- (h-1)s_h+\ell x$ is positive and nonzero. The conclusion $E\ge0$ still holds.
+\end{enumerate}
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+We record the exact checks. The formulas of Theorem \ref{thm:A} and Corollary \ref{cor:hat} were checked with integer arithmetic on 14 explicit formula instances and 454 constructed members. The family of Theorem \ref{thm:Bfamily} was checked for $q=4,\dots,61$ and $n=3,\dots,40$, with 2{,}204 cases and no failure. The identities of Bacher and Theorems 1, 2, 12--20 were checked on 16{,}128 parameter cases, 3{,}238 small semigroups and 4{,}140, 1{,}600, 850 and 686 constructed cases. The values in Examples \ref{ex:smallest} and \ref{ex:strict} were checked directly. % claim-ok: exact checks of the paper's own certificate packages
+
+We leave open the following problems. We leave open the conjecture of Wilf itself. We leave open the corrected general-profile bound $W_0\ge\Bq_q(n)$ at depth $17$ with $p_{16}=0$ and $n=9$, at depth $18$ in general, and at all depths $q\ge19$. We also leave open the sharp constant above $\Bq_q(n)$ for $q\ge7$ and $2\le n\le q-1$. The family of Theorem \ref{thm:Bfamily} reaches $\Phi_q(n)$, which is larger than $\Bq_q(n)$ in this range. It is also open whether $\Bq_q(n)+1$ is reached at pairs other than $(7,2)$ inside the Bacher families. Finally, conjectures 23--26 of Bacher \cite{Bacher2026} remain open.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Bacher(2026)]{Bacher2026}
+Bacher, A.: Families of Eliahou semigroups linked to Farey intervals. arXiv:2604.25051v11 (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}
