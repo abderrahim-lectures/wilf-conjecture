@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-21) - dominance-failing boundary |L| <= 3q+6, small-depth frontiers, large-C frontier |L| <= 2q+37, and the p_q = 1 branch
+% Version: v3 (2026-12-21) - large-C frontier |L| <= 2q+50, |L| <= 19 at every depth, |L| <= 3q+6 for q >= 26, dominance-failing bound floor((7q-7)/2), and the p_q = 1 frontier
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,7 +40,7 @@
 \allowdisplaybreaks
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -58,21 +58,20 @@ Write $L=S\cap[0,c)$, $n=|P\cap L|$ and $q=\lceil c/m\rceil$.
 The completion inequality relates the Wilf number $W(S)=|P|\,|L|-c$ to the arithmetic of $|L|$ and $c$.
 We prove that every numerical semigroup with $|L|\le3q-1$ satisfies the completion inequality.
 We prove that every semigroup with $q\ge12$ and $|L|\le2q+18$ satisfies it, and every one with $q\ge10$ and $|L|\le2q+13$.
-We prove that every semigroup with $q\ge26$ and $|L|\le2q+25$ satisfies it, and we give the exact small-depth frontier for $4\le q\le25$.
+We prove that every semigroup with $q\ge26$ and $|L|\le2q+50$ satisfies it, and we give the exact small-depth frontier for $4\le q\le25$, including $|L|\le19$ at every depth.
 For $q\ge41$, $k\in\{2,3,4\}$ and $A_2\le2A_1+2$, we prove the dominance-failing inequality
 \[
 \binom{k+1}{2}+R\sum_{i=1}^k g(A_i)\ \le\ \frac{20(\Delta_0+R)}{q+\Delta_0+R}
 \]
 for every $R\in[0,R_{\max}]$, where $g(1)=1$ and $g(d)=1/(d-1)$ for $d\ge2$.
-We deduce that every counterexample has $q\ge4$, $|L|\ge3q$, $|L|\ge3q+7$ when $q\ge41$, and $|L|\ge2q+38$ when $q\ge26$.
-We prove that every semigroup with $q\ge41$ and $|L|\le3q+6$ satisfies the completion inequality.
+When the large deficits satisfy a closure inequality, we prove that they form a subgroup of order $d$ and obtain $W(S)\ge m(C-(d-2)q)/d+2q+C$ for $|L|=2q+C$. We deduce that every counterexample has $q\ge4$, $|L|\ge3q$, $|L|\ge3q+7$ when $q\ge26$, and $|L|\ge2q+51$ when $q\ge26$.
+We prove that every semigroup with $q\ge41$, dominance-failing deficits and $|L|\le\lfloor(7q-7)/2\rfloor$ satisfies the completion inequality.
+We prove it for every semigroup with $q=41$ and $|L|\le141$, and for every one with $42\le q\le50$ and $|L|\le3q+17$.
 For depth at least nine, multiplicity $21$ and deficit partition $(q-1,q-2,2,2,1^5)$, we prove $s\le14$ and $W(S)\ge42+\rho(S)>0$.
 We prove the completion inequality at depths six to nine up to $|L|\le20,22,28,29$.
 We prove it at depths ten to eighteen up to $|L|\le40,43,47,48,51,54,57,60,63$.
-We prove that every semigroup with $q\ge26$ and $|L|\le2q+37$ satisfies it.
-For a minimal-depth counterexample with $p_q=1$ we prove $e=n+1$, $m=H+\alpha_q+1$, $H=m-1-\alpha_q$ and $\alpha_q(|L|-H+1)\ge nH$.
-We record the formal frontier signature of this branch.
-
+For a minimal-depth counterexample with $p_q=1$ we prove $e=n+1$, $m=H+\alpha_q+1$, $H=m-1-\alpha_q$, $\alpha_q(|L|-H+1)\ge nH$, $D\le P_{\mathrm{pos}}+\alpha_q$ and $|L|\ge2q+46$ when $q\ge26$.
+We prove that every numerical semigroup with $q=26$, $m=21$, $|L|=88$ and $h=17$ satisfies the completion inequality, so the formal frontier signature at $q=26$ and $|L|=88$ does not occur.
 \end{abstract}
 
 \section{Introduction}
@@ -104,7 +103,11 @@ For $n\ell\ge c$ one has $W_0\ge n\ell-c\ge0$. For $n\ell<c$, the \emph{completi
 \end{equation}
 which is equivalent to $W(S)\ge0$ by the third identity.
 
-Section \ref{sec:notation} fixes the notation and recalls the sparse inputs. Section \ref{sec:deficit} proves the deficit relaxation. Section \ref{sec:sparse} proves the all-depth sparse theorem and the boundary ranges. Section \ref{sec:dominance} proves the order-three coset bound and the dominance-failing boundary at depth at least forty-one. Section \ref{sec:smalldepths} proves the layers at depths six to nine and the frontier at depths ten to eighteen. Section \ref{sec:largeC} proves the frontier at large $C$. Section \ref{sec:pq1} records the branch $p_q=1$. Section \ref{sec:pq} records the completion threshold and exact patterns. Section \ref{sec:checks} lists the exact checks and the open problems.
+We also improve the frontier of counterexamples at every depth. We prove that every counterexample satisfies $|L|\ge20$ when $q\in\{4,5\}$ and $|L|\ge3q+7$ when $q\ge26$. For $q=41$ a counterexample satisfies $|L|\ge142$, and for $42\le q\le50$ it satisfies $|L|\ge3q+18$. We prove that a dominance-failing counterexample with $q\ge41$ satisfies $|L|\ge\lfloor(7q-5)/2\rfloor$.
+
+Section \ref{sec:notation} fixes the notation and recalls the sparse inputs and the bound of Svoray. Section \ref{sec:deficit} proves the deficit relaxation. Section \ref{sec:sparse} proves the all-depth sparse theorem and the boundary ranges. Section \ref{sec:dominance} proves the order-three coset bound, the closure--subgroup bound and the dominance-failing boundary at depth at least forty-one. Section \ref{sec:smalldepths} proves the layers at depths four to nine and the frontier at depths ten to eighteen. Section \ref{sec:largeC} proves the frontier at large $C$.
+
+Section \ref{sec:pq1} records the branch $p_q=1$, the sharper positive-target bound and the frontier signature. Section \ref{sec:pq} records the completion threshold and exact patterns. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled results}
 \label{sec:notation}
@@ -147,6 +150,13 @@ The conjecture of Wilf holds for every numerical semigroup that satisfies one of
 \item $|L|\le12$;
 \item $m\le19$.
 \end{enumerate}
+\end{theorem}
+
+We recall the bound of Svoray on the number of primitives below the conductor.
+
+\begin{theorem}[{\cite[Theorem A(3)]{Svoray2026}}]
+\label{thm:svorayn}
+Let $S$ be a numerical semigroup with $|P\cap L|\le4$. Then $W(S)\ge0$.
 \end{theorem}
 
 We recall the sparse ranges of the series.
@@ -386,8 +396,6 @@ The main ingredient is the residue-doubling lemma. Suppose that $\lambda$ has a 
 If $P_t(\lambda)\ge11$, Lemma \ref{lem:partition} reduces the remaining cases to finitely many shapes. For $L=q+12$ the unique crude-margin shape is $\lambda=(q-2,2^3,1^8)$ at $m=21$ and $q\ge121$. Since $m=21$ is odd, $2i_0\equiv0\pmod{21}$ has no solution, so the residue-doubling lemma eliminates it for $q\ge9$. The remaining shapes for $12\le C\le25$ are finite and checked exactly as recorded in Section \ref{sec:checks}.
 \end{proof}
 
-
-
 \section{The dominance-failing boundary at depth at least forty-one}
 \label{sec:dominance}
 
@@ -430,21 +438,16 @@ The pair $(q-2,1)$ has the unique admissible target $0$.
 The pairs $(2,2)$, $(2,1)$ and $(1,1)$ have no admissible target.
 Counting pair occurrences with their multiplicities gives $P_{\mathrm{pos}}=5$, $P_{\mathrm{zero}}=14$ and $P_{\mathrm{any}}=15$.
 
-Suppose that $s=15$. Then all $15$ pair occurrences have distinct target residues. The pair $(q-1,q-1)$ has the unique target value $q-2$. Let $x$ be the residue with $d_x=q-1$ and let $y$ be the residue with $d_y=q-2$. Then $2x\equiv y\pmod{21}$ and $x\ne y$.
-We claim that $2y\in\{0,x,y\}\pmod{21}$. The pair $(q-2,q-2)$ has no admissible target. If $2y\notin\{0,x,y\}$, then $d_{2y}\le2$, while the Kunz inequality for $(y,y)$ gives $k_{2y}\le2k_y+1\le2A_2+1=5$. On the other hand, $k_{2y}=b_{2y}-d_{2y}\ge(q-1)-2=q-3\ge6$, a contradiction. Hence $2y\in\{0,x,y\}$.
-We also claim that $x+y\in\{0,x,y\}\pmod{21}$. The pair $(q-1,q-2)$ has no admissible target. If $x+y\notin\{0,x,y\}$, then $d_{x+y}\le2$ and $k_{x+y}\ge q-3\ge6$. The Kunz inequality for $(x,y)$ gives $k_{x+y}\le k_x+k_y+1\le A_1+A_2+1=4$, a contradiction. Hence $x+y\in\{0,x,y\}$.
-Lemma \ref{lem:closure3} now gives $\{x,y\}=\{7,14\}$.
+Suppose that $s=15$. Then all $15$ pair occurrences have distinct target residues. The pair $(q-1,q-1)$ has the unique target value $q-2$. Let $x$ be the residue with $d_x=q-1$ and let $y$ be the residue with $d_y=q-2$. Then $2x\equiv y\pmod{21}$ and $x\ne y$. We claim that $2y\in\{0,x,y\}\pmod{21}$. The pair $(q-2,q-2)$ has no admissible target. If $2y\notin\{0,x,y\}$, then $d_{2y}\le2$, while the Kunz inequality for $(y,y)$ gives $k_{2y}\le2k_y+1\le2A_2+1=5$. On the other hand, $k_{2y}=b_{2y}-d_{2y}\ge(q-1)-2=q-3\ge6$, a contradiction. Hence $2y\in\{0,x,y\}$. We also claim that $x+y\in\{0,x,y\}\pmod{21}$.
+
+The pair $(q-1,q-2)$ has no admissible target. If $x+y\notin\{0,x,y\}$, then $d_{x+y}\le2$ and $k_{x+y}\ge q-3\ge6$. The Kunz inequality for $(x,y)$ gives $k_{x+y}\le k_x+k_y+1\le A_1+A_2+1=4$, a contradiction. Hence $x+y\in\{0,x,y\}$. Lemma \ref{lem:closure3} now gives $\{x,y\}=\{7,14\}$.
 
 The pair $(x,x)$ gives the target residue $y$, so $w_x+w_x=w_y$. Write $2x=y+21\varepsilon$ with $\varepsilon\in\{0,1\}$. Then $2w_x=w_y$ gives $2k_x+\varepsilon=k_y$. Since $d_x=q-1$, we have $k_x=1$, and since $d_y=q-2$, we have $k_y\le2$.
 For $x=14$ and $y=7$ one has $\varepsilon=1$, hence $k_y=3$, a contradiction. Therefore $x=7$, $y=14$ and $k_y=2$.
 
-Let $H=\{0,7,14\}$. This is a subgroup of order $3$ of $\mathbb Z/21\mathbb Z$. The five residues with deficit $1$ and the two residues with deficit $2$ are seven residues outside $H$.
-The group $\mathbb Z/21\mathbb Z$ is the disjoint union of six cosets of $H$. Hence two of the seven residues, say $u$ and $v$, lie in the same coset.
-Then $v-u\in\{7,14\}$. The four pair occurrences $(x,u)$, $(y,u)$, $(x,v)$ and $(y,v)$ are admissible and distinct.
-Their target residues are $u+7$, $u+14$, $v+7$ and $v+14$. These four residues lie in the three-element set $u+H=\{u,u+7,u+14\}$.
-Hence two occurrences have the same target residue. This contradicts the distinctness of the $15$ target residues. Therefore $s\le14$.
-Finally, $W(S)=21\Delta+\rho-s(q+\Delta)\ge21(2q+6)+\rho-14(3q+6)=42+\rho>0$.
-\end{proof}
+Let $H=\{0,7,14\}$. This is a subgroup of order $3$ of $\mathbb Z/21\mathbb Z$. The five residues with deficit $1$ and the two residues with deficit $2$ are seven residues outside $H$. The group $\mathbb Z/21\mathbb Z$ is the disjoint union of six cosets of $H$. Hence two of the seven residues, say $u$ and $v$, lie in the same coset. Then $v-u\in\{7,14\}$. The four pair occurrences $(x,u)$, $(y,u)$, $(x,v)$ and $(y,v)$ are admissible and distinct.
+
+Their target residues are $u+7$, $u+14$, $v+7$ and $v+14$. These four residues lie in the three-element set $u+H=\{u,u+7,u+14\}$. Hence two occurrences have the same target residue. This contradicts the distinctness of the $15$ target residues. Therefore $s\le14$. Finally, $W(S)=21\Delta+\rho-s(q+\Delta)\ge21(2q+6)+\rho-14(3q+6)=42+\rho>0$. \end{proof}
 
 We next recall the pair sum bound for decomposable elements.
 
@@ -495,94 +498,101 @@ s\le\binom{k+1}{2}+\sum_{u\in\mathcal L}\begin{cases}\sigma,&A_u=1,\\[2pt] \lflo
 \]
 \end{lemma}
 
-We can now prove the dominance-failing boundary.
+Let $\mathcal L=\{r\in[1,m-1]:2d_r\ge q-1\}$ and $k=|\mathcal L|$. Write $\mathcal L=\{u_1,\dots,u_k\}$ and $d_{u_i}=q-A_i$ with $1\le A_1\le\dots\le A_k\le(q+1)/2$. We call the deficit partition dominance-failing if $k\ge2$ and $A_2\le2A_1+2$, and dominance-holding if $k\ge2$ and $A_2\ge2A_1+3$.
+
+We can now prove the middle-depth boundary.
 
 \begin{theorem}
 \label{thm:dom3q6}
-Every numerical semigroup $S$ with $q(S)\ge41$ and $|L(S)|\le3q(S)+6$ satisfies $W(S)\ge0$.
+Every numerical semigroup $S$ with $q(S)\ge26$ and $|L(S)|\le3q(S)+6$ satisfies $W(S)\ge0$.
 \end{theorem}
 
 \begin{proof}
-Suppose that $W(S)<0$. By part (5) of Theorem \ref{prop:kliem} we have $m\ge20$, and by Theorem \ref{thm:eliahou} we have $e<m/3$. Hence $s=m-e>2m/3\ge40/3$, so $s\ge14$.
-Put $\Delta=|L|-q\le2q+6$. If $\Delta\le2q-1$, then Theorem \ref{thm:sparseall} gives $W(S)\ge0$, a contradiction. Hence $\Delta=2q+r$ with $0\le r\le6$.
-Let $\lambda$ be the deficit partition of $\Delta$, let $\mathcal L=\{r:2d_r\ge q-1\}$ and $k=|\mathcal L|$. Every decomposition has an endpoint in $\mathcal L$ by Lemma \ref{lem:pairsumbound}. Since $k(q-1)/2\le\Delta\le2q+6$ and $q\ge41$, we get $k\le4$.
-Write $\mathcal L=\{u_1,\dots,u_k\}$ and $A_i=q-d_{u_i}$, ordered so that $1\le A_1\le\dots\le A_k\le(q+1)/2$. Put $y:=m\Delta/(q+\Delta)=m(2q+r)/(3q+r)$ and $h:=m/2-1$. Let $a_2$ be the second largest positive deficit, with $a_2=0$ when there is one positive part.
-
-\emph{Case $k=1$.} Let $x$ be the unique element of $\mathcal L$ and put $A=A_1=q-d_x$. Every decomposition involves $x$, and the sum of the other deficits is $\sigma=\Delta-d_x=q+A+r$.
-If dominance holds, that is $a_2<q-2A-2$, then Corollary \ref{cor:selfpair} gives $2x\equiv0\pmod m$ and $x=m/2$. By Lemma \ref{lem:cycle} we have $s=s_x\le h$. For $A\ge2$, Lemma \ref{lem:dropzero} gives $s\le\sigma/(A-1)$.
-For $A\ge2$ and $\sigma\ge(A-1)h$, we get $\Delta=q-A+\sigma\ge q-A+(A-1)(m/2-1)\ge q+7$. Hence $\Delta>q$ and $y>m/2>h\ge s$.
-For $A\ge2$ and $\sigma<(A-1)h$, put $z=\sigma/(A-1)<h$. Then $m>2z+2$, and
+Suppose that $W(S)<0$. By part (5) of Theorem \ref{prop:kliem} we have $m\ge20$, and by Theorem \ref{thm:eliahou} we have $e<m/3$. Hence $s=m-e>2m/3\ge40/3$, so $s\ge14$. Put $\Delta=|L|-q\le2q+6$. If $\Delta\le2q-1$, then Theorem \ref{thm:sparseall} gives $W(S)\ge0$, a contradiction. Hence $\Delta=2q+r$ with $0\le r\le6$. By Lemma \ref{lem:pairsumbound} every decomposition has an endpoint in $\mathcal L$. If $k=0$, then $s=0$ and $W=m\Delta+\rho\ge0$, a contradiction. Since $k(q-1)/2\le\Delta\le2q+6$ and $q\ge26$, we get $k\le4$. Put $A_i=q-d_{u_i}$ as above and
 \[
-y>\frac{(2z+2)(2q+r)}{3q+r}>z\ge s,
+\sigma:=\Delta-\sum_{i=1}^k(q-A_i)=(2-k)q+r+\sum_{i=1}^kA_i\ge0.
 \]
-because $(2z+2)(2q+r)-z(3q+r)=z(q+r)+4q+2r>0$.
-For $A=1$, we have $d_x=q-1$ and $s=s_x\le\sigma$. Indeed, the case $2x\equiv0\pmod m$ is already proved, so every source $j$ of a decomposition involving $x$ satisfies $j\ne x$ and $d_j\ge1$.
-If $d_j=0$, the deficit identity \eqref{eq:defeq} forces $\varepsilon=0$, $\delta_r=0$ and $\delta_j=1$, so $r=x+j\ge1+(m-\rho)>r^*$, a contradiction. Thus $s\le\min(h,q+1+r)$.
-If $m\le4q-2$, then $h=m/2-1\le m(q-1)/(2q-1)\le y$, since $(m/2-1)(2q-1)\le m(q-1)$ and $(q-1)(3q+r)\le(2q+r)(2q-1)$.
-If $m\ge4q-1$, then $y\ge q+1+r$, because $(4q-1)(2q+r)-(q+1+r)(3q+r)=5q^2-5q-2r-r^2>0$ for $q\ge41$ and $r\le6$. Hence $s\le q+1+r\le y$.
-If dominance fails, that is $a_2\ge q-2A-2$, then $a_2<(q-1)/2$ gives $A>(q-3)/4$. By Lemma \ref{lem:drop}, we get $s=s_x\le\Delta/(A-1)<4(2q+6)/(q-7)\le40/3<14$, a contradiction.
+For $k\ge2$ put $a_2:=d_{u_2}=q-A_2$; for $k=1$ put $a_2:=\max_{j\ne u_1}d_j$.
 
-\emph{Case $k\ge2$ and $A_2\ge2A_1+3$.} The largest deficit $a_1=q-A_1$ is unique. Let $x$ be its residue and put $A=A_1$ and $\sigma=\Delta-d_x=q+A+r$.
-Dominance $a_2<q-2A-2$ holds, so Corollary \ref{cor:selfpair} gives $x=m/2$. By Lemma \ref{lem:cycle}, $s_x\le h$.
-For $A\ge2$, Lemma \ref{lem:dropzero} gives $s_x\le\sigma/(A-1)$. For $A=1$, the source argument above gives $s_x\le\sigma$.
-Let $R=\{u\ne x:d_u\ge A_2-1\}$. Every witnessing pair that avoids $x$ has both endpoints in $R$. Indeed, a pair $(u,v)$ with $d_u<A_2-1$ and $d_v\le a_2$ has deficit sum at most $A_2-2+q-A_2=q-2$, contradicting Lemma \ref{lem:pairsumbound}.
-Let $R_s=\Delta-a_1-a_2=r+A+A_2$. Every element of $R$ except the residue with deficit $a_2$ has deficit at least $A_2-1=:\tau$, so $|R|\le1+\lfloor R_s/\tau\rfloor$. This gives $|R|\le3$ for $A\ge2$ and $|R|\le4$ for $A=1$.
-Every two elements of $R$ other than the residue with deficit $a_2$ have sum at most $R_s\le(3q+21)/4<q-1$. Hence they cannot form a witnessing pair by Lemma \ref{lem:pairsumbound}.
-Therefore every decomposable residue not counted by $s_x$ has a witnessing pair involving the residue with deficit $a_2$. There are at most $|R|$ such residues, and there is at most one when $R_s<\tau$.
+We say that dominance holds if $a_2<q-2A_1-2$, and that dominance fails otherwise. For $k\ge2$, dominance holds exactly when $A_2\ge2A_1+3$. Put $y:=m\Delta/(q+\Delta)$.
 
-Suppose that $A\ge2$. If $\sigma\ge(A-1)h$, then $s\le h+3=m/2+2\le y$, because $10(q+r)\ge6q+2r$.
-If $\sigma<(A-1)h$, put $z=\sigma/(A-1)<h$. Then $m>2z+2$ and $s\le z+3$.
-If $R_s<\tau$, then $s\le z+1$ and $y>(2z+2)(2q+r)/(3q+r)>z+1$.
-If $R_s\ge\tau$ and $z\le31/3$, then $y\ge40/3\ge z+3$.
-If $R_s\ge\tau$ and $z>31/3$, then $3(q+A+r)>31(A-1)$, so $A<(3q+3r+31)/28$. Hence
+\emph{Case $k=1$.} Write $A=A_1$ and $u_1=i$, so $d_i=q-A$ and $\sigma=q+A+r$. Every decomposition involves $i$. If dominance holds, then Corollary \ref{cor:selfpair} gives $2i\equiv0\pmod m$; so $m$ is even, $i=m/2$, and Lemma \ref{lem:cycle} gives $s\le h=m/2-1$. If $A\ge2$ and $\sigma\ge(A-1)h$, then $\Delta\ge q-A+(A-1)(m/2-1)\ge q+7$, hence $y>m/2>h\ge s$. If $A\ge2$ and $\sigma<(A-1)h$, put $x=\sigma/(A-1)<h$. Then $m>2x+2$ and $y>(2x+2)(2q+r)/(3q+r)>x\ge s$, because $(2x+2)(2q+r)-x(3q+r)=x(q+r)+4q+2r>0$. If $A=1$, then every source $j$ of a decomposition involving $i$ has $d_j\ge1$, so $s\le\min(h,\sigma)=\min(m/2-1,q+1+r)$.
+
+Indeed, $d_j=0$ would force $\varepsilon=0$, $\delta_r=0$ and $\delta_j=1$ in \eqref{eq:defeq}, so $r=i+j\ge1+(m-\rho)>r^*$, a contradiction. If $m\le4q-2$, then $h=(m-2)/2\le m(q-1)/(2q-1)\le y$, since $(m-2)(2q-1)\le2m(q-1)$ and $\Delta\ge q-1$. If $m\ge4q-1$, then $y\ge(4q-1)(2q+r)/(3q+r)\ge q+1+r$, because $5q^2-5q-2r-r^2\ge0$ for $q\ge26$ and $r\le6$. Thus $s\le y$ in both cases.
+
+If dominance fails, then $a_2\ge q-2A-2$ and $a_2<(q-1)/2$ (by the definition of $\mathcal L$), so $A>(q-3)/4$. For $q\ge26$ this forces $A\ge2$. By Lemma \ref{lem:drop},
 \[
-z(q+r)-(5q+r)=\frac{(q+r)^2+5q+r-4qA}{A-1}>0.
+s\le\frac{\sigma}{A-1}=\frac{q+A+r}{A-1}<\frac{2(3q+1+2r)}{q-7}\le\frac{40}{3}\le y .
 \]
-Consequently $y>(2z+2)(2q+r)/(3q+r)>z+3\ge s$.
-If $A=1$, then $d_x=q-1$, $s_x\le\min(h,\sigma)$ and $s\le s_x+4$.
-If $\sigma\ge h$, then $s\le h+4=m/2+3\le y$.
-If $\sigma<h$, then $m>2\sigma+2=2q+2r+4$.
-If $R_s<\tau$, then $s\le\sigma+1=q+r+2$, and
+Here the middle inequality is $6(3q+1+2r)\le40(q-7)$, which holds for $q\ge26$ and $r\le6$; the last inequality is $60(2q+r)\ge40(3q+r)$, which is $20r\ge0$.
+Thus $s\le y$ and $W=m\Delta+\rho-s(q+\Delta)\ge\rho\ge0$ in all cases.
+
+\emph{Case $k\ge2$ and dominance holds.} Put $A=A_1$ and $i=u_1$. By $A_1\le A_2$, the residue $i$ carries the unique maximal deficit $d_i=q-A$, and $a_2=d_{u_2}=q-A_2<q-2A-2$. By Corollary \ref{cor:selfpair} we get $m$ even and $i=m/2$. Let $s_i$ be the number of decomposable residues with a witnessing pair involving $i$, and put $D_{\mathrm{rest}}=s-s_i$. By Lemmas \ref{lem:cycle} and \ref{lem:dropzero},
 \[
-(2q+2r+4)(2q+r)-(q+r+2)(3q+r)=(q+r+2)(q+r)>0.
+s_i\le\begin{cases}\min(h,\sigma/(A-1)),&A\ge2,\\ \min(h,\sigma),&A=1,\end{cases}
+\qquad \sigma=\Delta-d_i=q+A+r .
 \]
-If $R_s\ge\tau$, then $s\le\sigma+4=q+r+5$, and
+For $A=1$ we use the source argument of the case $k=1$. Put $\tau:=A_2-1$ and $U:=\{r\ne i:d_r\ge\tau\}$.
+
+Every decomposable pair avoiding $i$ has both endpoints in $U$. Indeed, if one endpoint has deficit below $\tau$, then the other is at most $a_2=q-A_2$, and the sum is at most $(A_2-2)+(q-A_2)=q-2<q-1$, contradicting Lemma \ref{lem:pairsumbound}.
+
+Also $u_2\in U$, because $q-A_2\ge A_2-1$ is equivalent to $A_2\le(q+1)/2$. With $U_s:=\Delta-(q-A)-(q-A_2)=r+A+A_2$, we have $|U|\le1+\lfloor U_s/\tau\rfloor\le4$ for $r\le6$ and $A_2\ge2A+3$. Indeed, $|U|\ge5$ would give $4\tau\le U_s$, hence $4(A_2-1)\le r+A+A_2$ and $r+A+4\ge3A_2\ge6A+9$, so $r-5\ge5A$, which is impossible. Moreover, $|U|=4$ is possible only for $(A,A_2,r)=(1,5,6)$. Indeed, $3\tau\le U_s$ gives $r+A+3\ge2A_2\ge4A+6$, so $A\le1$; then $A=1$, $2A_2\le r+4\le10$ with $A_2\ge5$ gives $A_2=5$, and $12\le U_s=r+6$ gives $r=6$. In this boundary case $\lambda=(q-1,q-5,4,4,4)$. By Lemma \ref{lem:feasible} the pair $(a_2,a_2)$ has admissible targets $\{q-11,q-10,q-9\}$, disjoint from $\{0\}\cup\operatorname{supp}(\lambda)$ for $q\ge26$.
+
+Only the three cross pairs $(a_2,4)$ remain, and each is admissible only to the target $0$. So at most three distinct target residues occur. If $|U|=3$, write $U=\{u_2,u,v\}$. Then $U_s\le r+(3q-3)/4\le(3q+21)/4<q-1$ for $q\ge26$; here $A+A_2\le(3q-3)/4$ follows from $A_2\ge2A+3$ and $A_2\le(q+1)/2$. So the pair $(u,v)$ is not admissible by Lemma \ref{lem:pairsumbound}.
+
+Also $u,v$ are non-$a_2$ elements of $U$, so $d_u,d_v\le U_s-\tau=r+A+1\le12$; here $U_s\ge2\tau$ gives $A\le r-1\le5$. Hence $2d_u,2d_v\le24<q-1$, and the pairs $(u,u),(v,v)$ are also not admissible. Only pairs involving $a_2$ are decomposable, so $D_{\mathrm{rest}}\le3$. If $|U|\le2$, the total number of unordered source pairs from $U$ with repetition is at most three, so $D_{\mathrm{rest}}\le3$. If $U_s<\tau$, then $U=\{u_2\}$ and $D_{\mathrm{rest}}\le1$. Thus always $D_{\mathrm{rest}}\le3$, and $D_{\mathrm{rest}}\le1$ when $U_s<\tau$.
+
+We now bound $s=s_i+D_{\mathrm{rest}}$ in the remaining cases. If $A\ge2$ and $U_s<\tau$, then $\sigma\ge(A-1)h$ gives $s\le h+1=m/2\le y$. Otherwise $x=\sigma/(A-1)<h$, so $m>2x+2$ and $y>(2x+2)(2q+r)/(3q+r)>x+1\ge s$, because $(2x+2)(2q+r)-(x+1)(3q+r)=(x+1)(q+r)>0$. If $A\ge2$ and $U_s\ge\tau$, then $\sigma\ge(A-1)h$ gives $s\le h+3=m/2+2\le y$. Indeed, $m(2q+r)/(3q+r)\ge(m+4)/2$ is equivalent to $(m-12)q+(m-4)r\ge0$, which holds for $m\ge20$. Otherwise $x=\sigma/(A-1)<h$ and $s\le x+3$. If $x\le31/3$, then $y\ge20(2q+r)/(3q+r)\ge40/3\ge x+3$. If $x>31/3$, then $3(q+A+r)>31(A-1)$, so $28A<3q+3r+31$. Hence
 \[
-(2q+2r+4)(2q+r)-(q+r+5)(3q+r)=(q+r)^2-7q-r>0.
+x(q+r)-(5q+r)=\frac{(q+r)^2+5q+r-4qA}{A-1}>\frac{4q^2+11qr+7r^2+4q+7r}{7(A-1)}>0 .
 \]
-In both cases $y>(2\sigma+2)(2q+r)/(3q+r)\ge s$.
+Thus $y>(2x+2)(2q+r)/(3q+r)>x+3\ge s$, since $(2x+2)(2q+r)-(x+3)(3q+r)=x(q+r)-(5q+r)>0$. If $A=1$, then $\sigma=q+1+r$ and $s\le\min(h,\sigma)+3$. If $\sigma\ge h$, then $s\le h+3=m/2+2\le y$ as above. If $\sigma<h$, then $m>2\sigma+2=2q+2r+4$.
 
-\emph{Case $k\ge2$ and $A_2\le2A_1+2$.} Lemma \ref{lem:partner} gives
+For $U_s<\tau$, we have $s\le\sigma+1=q+r+2$ and
 \[
-s\le\binom{k+1}{2}+\sum_{u\in\mathcal L}\begin{cases}\sigma_{\mathcal L},&A_u=1,\\[2pt] \lfloor\sigma_{\mathcal L}/(A_u-1)\rfloor,&A_u\ge2,\end{cases}
+(2q+2r+4)(2q+r)-(q+r+2)(3q+r)=(q+r)(q+r+2)>0 .
 \]
-where
+For $U_s\ge\tau$, we have $s\le\sigma+3=q+r+4$ and
 \[
-\sigma_{\mathcal L}=\sum_{r\in[1,m-1]\setminus\mathcal L}d_r=\sum_{i=1}^kA_i-(k-2)q+r.
+(2q+2r+4)(2q+r)-(q+r+4)(3q+r)=(q+r)^2-4q>0
 \]
-If this bound is at most $13$, then $W(S)\ge20(2q+r)+\rho-13(3q+r)=q+7r+\rho>0$, a contradiction. We show that it is at most $13$ in all cases.
+for $q\ge26$. In every case $s\le y$, hence $W\ge\rho\ge0$.
 
-For $k=3$, feasibility gives $q-r\le\sum A_i\le3A_1+(q+5)/2$, so $A_1\ge(q-2r-5)/6$.
-For $41\le q\le80$ and $r\le6$, exact enumeration of the feasible triples gives a partner bound at most $9$.
-For $q\ge81$, we have $A_1\ge11$ and $\sum A_i\le A_1+q+1$, so $\sigma_{\mathcal L}\le A_1+r+1\le A_1+7$.
-Each floor is at most $\lfloor(A_1+7)/(A_1-1)\rfloor\le2$. Hence the partner bound is at most $6+3\cdot2=12\le13$.
+\emph{Case $k\ge2$ and dominance fails.} Here $A_2\le2A_1+2$. By Lemma \ref{lem:partner},
+\[
+s\le s_{\mathrm{part}}:=\binom{k+1}{2}+\sum_{u\in\mathcal L}\begin{cases}\sigma,&A_u=1,\\ \lfloor\sigma/(A_u-1)\rfloor,&A_u\ge2.\end{cases}
+\]
+If $s_{\mathrm{part}}\le13$, then $W\ge m\Delta-13(q+\Delta)\ge20(2q+r)-13(3q+r)=q+7r>0$, a contradiction.
 
-For $k=4$, put $T=\sum A_i$. Then $\sigma_{\mathcal L}=T-2q+r$, so $T=2q-r+\sigma_{\mathcal L}$.
-We have $T\le A_1+(2A_1+2)+(q+1)=3A_1+q+3$, so $A_1\ge(q-r-3)/3\ge11$.
-Also $\sigma_{\mathcal L}=T-2q+r\le4(q+1)/2-2q+r=r+2\le8$. All $A_u\ge11$, so all floors vanish and the partner bound is at most $\binom52=10\le13$.
+For $k=3$, feasibility $\sum A_i=\sigma+q-r\ge q-r$ together with $A_2\le2A_1+2$ and $A_3\le(q+1)/2$ gives $A_1\ge\lceil(q-2r-5)/6\rceil$. Exact enumeration of all feasible triples for $26\le q\le80$ and $0\le r\le6$ gives $362\,705$ tuples, and all have $s_{\mathrm{part}}\le10\le13$. For $q\ge81$ we have $A_1\ge11$ and $\sigma\le A_1+r+1\le A_1+7$ (because $A_2+A_3\le q+1$). Each floor in Lemma \ref{lem:partner} is at most $\lfloor(A_1+7)/(A_1-1)\rfloor\le2$, so $s_{\mathrm{part}}\le6+3\cdot2=12\le13$.
 
-For $k=2$, we have $\sigma_{\mathcal L}=r+A_1+A_2$. If $A_1\ge10$, then $\sigma_{\mathcal L}\le3A_1+8<5(A_1-1)$, so each floor is at most $4$ and the partner bound is at most $3+4+4=11\le13$.
-For $3\le A_1\le9$, exact evaluation of the finitely many triples $(r,A_1,A_2)$ with $A_1\le A_2\le2A_1+2$ gives a partner bound at most $13$, except the single triple $(r,A_1,A_2)=(6,3,3)$ where the bound is $15$.
-For the triple $(6,3,3)$, the partition is $\lambda=(q-3,q-3,\mu)$ with $\mu\vdash12$. No pair of large parts has an admissible target. A cross pair with a small part $b$ requires $b\ge2$. The partition $\mu$ has at most six parts at least $2$. Hence $P_{\mathrm{any}}\le2\cdot6=12\le13$, and $s\le12$.
+For $k=4$, put $S:=\sum A_i=\sigma+2q-r$. Then $S\ge2q-r$ and $S\le A_1+(2A_1+2)+2(q+1)/2=3A_1+q+3$, so $A_1\ge\lceil(q-r-3)/3\rceil$. Also $\sigma=S-2q+r\le4(q+1)/2-2q+r=r+2\le8$. Exact enumeration for $26\le q\le80$ and $0\le r\le6$ gives $6\,281$ tuples, and all have $s_{\mathrm{part}}\le10\le13$. For $q\ge81$ we have $A_1\ge24$, so every floor is $\lfloor\sigma/(A_i-1)\rfloor\le\lfloor8/23\rfloor=0$ and $s_{\mathrm{part}}\le\binom52=10\le13$.
 
-It remains to consider $A_1\in\{1,2\}$ and $A_2\le2A_1+2\le6$. Then $\sigma_{\mathcal L}=r+A_1+A_2\le14$.
-Exact enumeration of all partitions $\mu\vdash\sigma_{\mathcal L}$ ($1\,540$ instances) gives a positive margin $m(2q+r)-B_3(q,\Delta,m)(3q+r)$ for all $q\ge41$ and $m\ge\max(20,h+2)$, except ten residual pairs $(\lambda,m)$.
-Two residual pairs have $r=5$: $(A_1,A_2,\mu,m)=(1,2,(2,1^6),22)$ with $B_3=15$, and $(2,2,(2,2,1^5),20)$ with $B_3=14$. In both, the rest parts are at most $2$ and $2m-3B_3<0$, so the margin is negative for all $q\ge41$.
-Let $x,y$ be the residues of two parts with the two largest deficits. If a target $t\in\{2x,x+y,2y\}\bmod m$ lies outside $\{0,x,y\}$, then $d_t\le2$ and $k_t\ge(q-1)-2=q-3\ge38$. The Kunz inequality gives $k_t\le k_x+k_y+1\le A_1+A_2+1\le5$, a contradiction. Hence $2x,x+y,2y\in\{0,x,y\}$, and Lemma \ref{lem:closure3} gives $3\mid m$. This is impossible for $m=22$ and $m=20$.
+For $k=2$, we have $\sigma=r+A_1+A_2$. If $A_1\ge10$, then $\sigma\le3A_1+8<5(A_1-1)$, so each floor is at most $4$ and $s_{\mathrm{part}}\le3+4+4=11\le13$. If $3\le A_1\le9$, exact evaluation of Lemma \ref{lem:partner} over $0\le r\le6$ and $A_1\le A_2\le2A_1+2$ gives $s_{\mathrm{part}}\le13$, except the single cube $(r,A_1,A_2)=(6,3,3)$ where $s_{\mathrm{part}}=15$. For this cube $\lambda=(q-3,q-3,\mu)$ with $\mu\vdash12$; exact $B_3$ evaluation gives $P_{\mathrm{any}}\le12$ for all $q\ge26$, so $s\le12$ and $W\ge20\Delta-12\ell=4q+8r>0$. If $A_1\in\{1,2\}$, then $A_2\le2A_1+2\le6$ and $\sigma=r+A_1+A_2\le14$. Enumerating all partitions $\mu\vdash\sigma$ gives $1\,540$ shapes $\lambda=(q-A_1,q-A_2,\mu)$ with partner bound above $13$.
 
-Eight residual pairs have $r=6$. Seven of them have $m\in\{20,22,23,25\}$. In these cases the rest parts are at most $3$, so the same argument gives $d_t\le3$ and $k_t\ge q-4\ge37$. The Kunz inequality gives $k_t\le A_1+A_2+1\le9$, a contradiction. Hence $3\mid m$, which is impossible for these values of $m$.
-The last residual is $(A_1,A_2,\mu,m)=(1,2,(2,2,1^5),21)$. Here $\lambda=(q-1,q-2,2,2,1^5)$ and $m=21$.
-Theorem \ref{thm:order3} gives $s\le14$. On the other hand, $W(S)<0$ gives $s>21(2q+6)/(3q+6)=14+42/(3q+6)>14$, a contradiction.
+For each shape and each $q\ge26$, we evaluated the exact $B_3$ margin \eqref{eq:B3margin} over all integers $m\ge\max(20,h+1)$, using the exact interval formula for $B_3(q,\Delta,m)$. For $q=26,\dots,80$ the complete residual set is contained in the following eleven shapes $(r,A_1,A_2,\mu,m)$:
+\[
+\begin{aligned}
+&(5,1,2,(2,1^6),22),\ (5,2,2,(2,2,1^5),20),\\
+&(6,1,2,(3,1^6),22),\ (6,1,2,(2,2,1^5),20),\ (6,1,2,(2,2,1^5),21),\\
+&(6,1,2,(2,2,1^5),22),\ (6,1,2,(2,1^7),25),\\
+&(6,2,2,(3,2,1^5),20),\ (6,2,2,(2,2,2,1^4),20),\\
+&(6,2,2,(2,2,1^6),22),\ (6,2,2,(2,2,1^6),23).
+\end{aligned}
+\]
+For $q=26,\dots,35$ exactly the six shapes with $m\in\{20,21,23\}$ occur.
+
+For $q=36,\dots,40$ the additional shape $(5,1,2,(2,1^6),22)$ occurs, so seven shapes occur. For $q\ge81$, we have $P_{\mathrm{any}}\le20$ for all $1\,540$ shapes; if $m\ge31$, then
+\[
+m\Delta-B_3\ell\ge m(2q+r)-20(3q+r)=(2m-60)q+(m-20)r>0 .
+\]
+So only $m\in[20,30]$ matter, and the linear-in-$q$ check leaves exactly the eleven shapes. Each has $A_1,A_2\le2$, rest parts at most $3$, and $m\in\{20,21,22,23,25\}$.
+
+It remains to kill the eleven residual shapes. Suppose that $3\nmid m$, and let $x\ne y$ be the residues of the two large deficits $q-A_1$ and $q-A_2$. If some $t\in\{2x,x+y,2y\}\bmod m$ does not lie in $\{0,x,y\}$, then $d_t\le3$ (rest parts are at most $3$). The Kunz inequality gives $k_t\le A_1+A_2+1\le5$: for $2x$ we have $2k_x+1\le5$, for $x+y$ we have $k_x+k_y+1\le5$, and for $2y$ the same as for $2x$. Hence $d_t\ge(q-1)-5=q-6\ge20>3$, a contradiction. Thus $2x,x+y,2y\in\{0,x,y\}$.
+
+Since $x\ne y$ are nonzero mod $m$, the relations $2x\equiv x$ and $x+y\equiv x$ are impossible; hence $2x\equiv y$ or $0$, and $x+y\equiv0$, $y$ or $x$. This forces $x+y\equiv0$ and $3x\equiv0\pmod m$: if $2x\equiv0$, then $x=m/2=-x=y$, a contradiction. Thus $3\mid m$, a contradiction. So no semigroup exists with any of the ten residual shapes that have $m\ne21$.
+
+The only residual with $3\mid m$ is $m=21$ and $\lambda=(q-1,q-2,2,2,1^5)$, the shape $(6,1,2,(2,2,1^5),21)$. Theorem \ref{thm:order3} gives $s\le14$, and hence $W\ge21(2q+6)+\rho-14(3q+6)=42+\rho>0$.
 
 All cases are exhausted. Hence $W(S)\ge0$.
 \end{proof}
@@ -591,7 +601,7 @@ We state the boundary for counterexamples.
 
 \begin{corollary}
 \label{cor:domfrontier}
-Every counterexample to the conjecture of Wilf with $q\ge41$ satisfies $|L|\ge3q+7$.
+Every counterexample to the conjecture of Wilf with $q\ge26$ satisfies $|L|\ge3q+7$.
 \end{corollary}
 
 \begin{proof}
@@ -606,10 +616,188 @@ At $q=41$ the partition $\lambda=(39,39,2,2,1^5)$ of $\Delta=87$ has $P_{\mathrm
 Its crude margin is $20\cdot87-14\cdot128=-52<0$. Hence the value-level relaxation alone stops at $|L|=3q+5$, while Theorem \ref{thm:dom3q6} reaches $|L|=3q+6$.
 \end{remark}
 
+We next record two closure facts for residues. We first bound the number of decomposable residues from a coset cycle.
+
+\begin{lemma}
+\label{lem:cosetcycle}
+Let $H$ be a subgroup of $\mathbb Z/m\mathbb Z$ of order $d\ge2$. Suppose that every decomposition $w_t=w_u+w_v$ with $t\in[1,m-1]$ has a source in $H$. Then $D\le m-m/d-1$.
+\end{lemma}
+
+\begin{proof}
+Put $T=\{t\in[1,m-1]:w_t\in S^*+S^*\}$, so $D=|T|$. For each $t\in T$ choose one decomposition $w_t=w_u+w_v$, and put $f(t)=v$ with $u\in H$; put $v=t-u\in C$ for the coset $C=t+H$. The equality reads in Kunz coordinates as
+\[
+\begin{gathered}
+k_t=k_u+k_v+\varepsilon_t,\qquad \varepsilon_t=\mathbf 1_{\{u+v\ge m\}}\in\{0,1\},\\
+k_u\ge1 .
+\end{gathered}
+\]
+
+If $f$ had a cycle $t_1\mapsto t_2\mapsto\dots\mapsto t_\ell\mapsto t_1$ inside $T\cap C$, adding would give $0=\sum_{i=1}^\ell(k_{u_i}+\varepsilon_{t_i})>0$, a contradiction. So the functional graph of $f$ on $T\cap C$ has no cycle. If $C\ne H$, then $|C|=d$ and $T\cap C\ne C$; otherwise $f$ would map the finite set $C$ into itself and have a cycle. Hence $|T\cap C|\le d-1$. For the coset $C=H$, we have $0\notin T$ and $f(t)=v\ne0$ because $v$ is a source residue in $\{1,\dots,m-1\}$.
+
+If $T\cap H=H\setminus\{0\}$, then $f$ maps the $(d-1)$-element set $H\setminus\{0\}$ into itself and has a cycle, a contradiction. Hence $|T\cap H|\le d-2$. Adding over the $m/d-1$ nonzero cosets and over $H$ gives $D\le(d-2)+(m/d-1)(d-1)=m-m/d-1$. \end{proof}
+
+We next prove a closure--subgroup bound. It excludes the residual case of Theorem \ref{thm:dom7q7} with $k=2$.
+
+\begin{theorem}
+\label{thm:closureclosed}
+Let $\mathcal L=\{r\in[1,m-1]:2d_r\ge q-1\}$, $k=|\mathcal L|$, and let $a_2=\max\{d_r:r\notin\mathcal L\}$ (with $a_2=0$ if $\mathcal L=[1,m-1]$). Assume
+\[
+2a_2<q-1,\qquad d_r+d_s>q+a_2+2\quad\text{for all }r,s\in\mathcal L .
+\]
+Then $\mathcal L\cup\{0\}$ is a subgroup of order $d=k+1$ of $\mathbb Z/m\mathbb Z$, and $D\le m-m/d-1$. If $|L|=2q+C$, then
+\[
+W(S)\ge\frac{m}{d}\bigl(C-(d-2)q\bigr)+2q+C .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $r,s\in\mathcal L$ and put $t=(r+s)\bmod m$. If $t\notin\mathcal L\cup\{0\}$, then $d_t\le a_2$. The Kunz inequality for $(r,s)$ gives $k_t\le k_r+k_s+\varepsilon$ with $\varepsilon\in\{0,1\}$, while $k_r\le q-d_r$, $k_s\le q-d_s$ and $b_t\ge q-1$. Hence $d_t=b_t-k_t\ge(q-1)-(2q-d_r-d_s+1)=d_r+d_s-q-2>a_2$, a contradiction. Thus $\mathcal L\cup\{0\}$ is closed under addition. A finite subsemigroup with at least one element of the finite group $\mathbb Z/m\mathbb Z$ is a subgroup: multiples of a nonzero element eventually return to $0$, which gives its inverse. Let $H=\mathcal L\cup\{0\}$; its order $d=k+1$ divides $m$.
+
+Every decomposition has a source in $\mathcal L\subseteq H$ by Lemma \ref{lem:pairsumbound}. So Lemma \ref{lem:cosetcycle} gives $D\le m-m/d-1$. Substituting this bound into \eqref{eq:deficitW} with $\Delta=q+C$ gives
+\[
+W\ge m(q+C)-\Bigl(m-\frac{m}{d}-1\Bigr)(2q+C)=\frac{m}{d}\bigl(C-(d-2)q\bigr)+2q+C .
+\]
+\end{proof}
+
+We can now prove the dominance-failing bound beyond $|L|=3q+6$.
+
+\begin{theorem}
+\label{thm:dom7q7}
+Let $S$ be a numerical semigroup with $q(S)\ge41$ whose deficit partition is dominance-failing. If $|L(S)|\le\lfloor(7q(S)-7)/2\rfloor$, then $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $W(S)<0$. By part (5) of Theorem \ref{prop:kliem} we have $m\ge20$, and by Theorem \ref{thm:eliahou} we have $D=m-e>2m/3\ge40/3$, so $D\ge14$.
+If $\Delta\le2q-1$, then Theorem \ref{thm:sparseall} gives $W(S)\ge0$, a contradiction. Hence write $\Delta=2q+r$ with $0\le r\le R:=\lfloor(q-7)/2\rfloor$, so $|L|=3q+r$.
+Put $\sigma:=\Delta-\sum_{i=1}^k(q-A_i)=r+\sum A_i-(k-2)q\ge0$.
+
+To bound $k$, note that $d_u=q-A_u\ge q-A_{\max}=\lfloor q/2\rfloor$ for $u\in\mathcal L$. Hence $k\lfloor q/2\rfloor\le\Delta=2q+r$. If $k\ge5$, then $5\lfloor q/2\rfloor\le2q+R$; for $q=2t$ this is $5t\le4t+t-4$, and for $q=2t+1$ it is $5t\le4t+2+t-3$. Both are impossible. Since $k\ge2$ by hypothesis, we get $k\in\{2,3,4\}$.
+
+For $k=4$, write $q=2t$. Then $A_{\max}=t$, $\sigma\le r\le R=t-4$, and $A_1\ge S-3A_{\max}=2q+\sigma-r-3t=t+\sigma-r\ge\sigma+4$. For $q=2t+1$, $A_{\max}=t+1$ and $S\le4t+4=2q+2$, so $\sigma\le r+2\le t-1$, and $A_1\ge S-3A_{\max}\ge(2q+\sigma-r)-3(t+1)=t-1+\sigma-r\ge\sigma+2$. In both cases $A_1-1\ge\sigma$, so every floor in Lemma \ref{lem:partner} vanishes: $D\le\binom52=10<14\le D$, a contradiction.
+
+For $k=3$, put $s_i:=A_i-1\ge0$. Then $S=3+s_1+s_2+s_3$ and dominance-failing gives $s_2\le2s_1+3$. Since $\sigma=r+S-q$, we get $\sigma\le s_1+s_2-2$ for $q=2t$ (because $A_3\le t$) and $\sigma\le s_1+s_2-1$ for $q=2t+1$ (because $A_3\le t+1$). Thus $\sigma\le s_1+s_2-1$ for even and odd $q$. If $A_1=1$ ($s_1=0$), then $A_2\le2A_1+2=4$. For $q=2t$, $S\le1+4+t$, so $\sigma\le R+5+t-2t=1$ and $D\le6+3\sigma\le9<14$. For $q=2t+1$, $S\le1+4+(t+1)$, so $\sigma\le(t-3)+6+t+1-(2t+1)=2$ and $D\le6+3\sigma\le12<14$. If $A_1\ge2$ ($s_1\ge1$), then Lemma \ref{lem:partner} gives
+\[
+D\le6+\sum_{i=1}^3\Bigl\lfloor\frac{\sigma}{s_i}\Bigr\rfloor
+\le6+\Bigl\lfloor\sigma\Bigl(\frac1{s_1}+\frac1{s_2}+\frac1{s_3}\Bigr)\Bigr\rfloor
+\le6+\Bigl\lfloor\sigma\Bigl(\frac1{s_1}+\frac2{s_2}\Bigr)\Bigr\rfloor .
+\]
+If $s_1\ge4$, then $\sigma\le s_1+s_2-1<s_1+s_2$ and $s_2\le2s_1+3$, so
+\[
+\begin{gathered}
+\sigma\Bigl(\frac1{s_1}+\frac2{s_2}\Bigr)<(s_1+s_2)\Bigl(\frac1{s_1}+\frac2{s_2}\Bigr)\\
+=3+x+\frac2x,\qquad x:=\frac{s_2}{s_1}\in\Bigl[1,\,2+\frac3{s_1}\Bigr].
+\end{gathered}
+\]
+The function $g(x)=3+x+2/x$ is convex, so its maximum on that interval is at an endpoint.
+
+We have $g(1)=6$ and
+\[
+g\Bigl(2+\frac3{s_1}\Bigr)=5+\frac3{s_1}+\frac{2s_1}{2s_1+3}\le6+\frac3{s_1}\le6+\frac34<7 .
+\]
+Hence $\sigma(1/s_1+2/s_2)<7$, so the integer sum of floors is at most $6$ and $D\le12<14$. If $s_1\in\{1,2,3\}$, then $\sigma\le s_1+s_2-1$ and $s_1\le s_2\le2s_1+3$, so the sum of floors is at most $\lfloor\sigma/s_1\rfloor+2\lfloor\sigma/s_2\rfloor$. Exact evaluation gives the maxima $7,6,5$ for $s_1=1,2,3$. Hence $D\le6+7=13<14$, a contradiction.
+
+For $k=2$, we have $\sigma=r+A_1+A_2$ and Lemma \ref{lem:partner} gives
+\[
+D\le3+\Bigl\lfloor\frac{\sigma}{A_1-1}\Bigr\rfloor
++\Bigl\lfloor\frac{\sigma}{A_2-1}\Bigr\rfloor .
+\]
+Put $a:=\max\{d_r:r\notin\mathcal L\}$. Since $r\notin\mathcal L$ gives $2d_r<q-1$, we have $a\le M:=\lfloor(q-2)/2\rfloor$, so $2a<q-1$. If $a<q-2A_2-2$, then $q+a+2<2q-2A_2=2(q-A_2)$. Hence $d_r+d_s\ge2(q-A_2)>q+a+2$ for all $r,s\in\mathcal L$. Theorem \ref{thm:closureclosed} with $k=2$, $d=3$ and $C=|L|-2q=q+r$ gives
+\[
+W(S)\ge\frac m3\bigl(C-q\bigr)+2q+C=\frac m3\,r+3q+r>0,
+\]
+a contradiction. If $a\ge q-2A_2-2$, then $2A_2\ge q-M-2$, so $A_2\ge\lceil(q-M-2)/2\rceil$ and $A_1\ge\lceil(A_2-2)/2\rceil$. For $q\ge41$ this gives $A_2\ge10$ and $A_1\ge4$. A cross pair $(q-A_i,b)$ with a rest part $b\le M$ is admissible only if $b\ge A_i-1$.
+
+Indeed, a positive target $c\ge1$ requires $b-A_i\in\{c-1,c,c+1\}$, hence $b\ge c+A_i-1\ge A_i$; a zero target requires $b\in\{A_i-1,A_i,A_i+1\}$; and a positive target equal to $q-A_1$ or $q-A_2$ would force $b\ge q-A_{\max}=\lfloor q/2\rfloor>M$. Therefore
+\[
+P_{\mathrm{any}}\le Q:=3+\Bigl\lfloor\frac{\sigma}{A_1-1}\Bigr\rfloor
++\Bigl\lfloor\frac{\sigma}{A_2-1}\Bigr\rfloor .
+\]
+If $Q\le13$, then $D\le P_{\mathrm{any}}\le13<14\le D$, a contradiction. We bound $Q$ in the remaining range.
+
+In the analytic range $q\ge200$, put $x:=A_1-1$ and $y:=A_2-1$. Then $x\ge1$, $y\ge x$, $y\le2x+3$, and $q\le4y+6$ by the lower bounds on $A_2$. Also $\sigma\le(q-7)/2+x+y+2=(q-3)/2+x+y\le x+3y+3/2$. With $t':=y/x\in[1,2+3/x]$,
+\[
+\begin{gathered}
+\sigma\Bigl(\frac1x+\frac1y\Bigr)\le\Bigl(x+3y+\frac32\Bigr)\Bigl(\frac1x+\frac1y\Bigr)\\
+=4+3t'+\frac1{t'}+\frac{1.5}{x}+\frac{1.5}{xt'} .
+\end{gathered}
+\]
+The right side increases in $t'$, so it is at most its value at $t'=2+3/x$:
+\[
+4+6+\frac9x+\frac{x}{2x+3}+\frac{1.5}x+\frac{1.5}{2x+3}=10+\frac{10.5}{x}+\frac{x+1.5}{2x+3}.
+\]
+Moreover $x=A_1-1\ge(A_2-4)/2\ge(y-3)/2\ge(q-18)/8$, so $q\ge200$ gives $x\ge23$. For $x\ge22$, the inequality $10.5/x+(x+1.5)/(2x+3)<1$ is equivalent to $2x^2-39x-63>0$, which holds at $x=22$ and increases for $x\ge22$. Hence $\sigma(1/x+1/y)<11$, so the sum of floors in $Q$ is at most $10$ and $Q\le13$.
+
+In the finite range $41\le q\le199$, exact enumeration of all integer tuples $(q,A_1,A_2,r)$ with $A_1\le A_2\le\lfloor(q+1)/2\rfloor$, $A_2\le2A_1+2$, $0\le r\le R$, $\sigma=r+A_1+A_2\ge\max(0,q-2A_2-2)$ and $Q\ge14$ gives exactly $202$ tuples, all with $q\le98$. For each tuple we take the exact enumeration of all partitions $\mu\vdash\sigma$ with parts at most $M$ and at least one part at least $\max(1,q-2A_2-2)$. We form $\lambda=(q-A_1,q-A_2)\cup\mu$ and compute $P_{\mathrm{any}}$ exactly. There are $304\,596$ partitions, and the maximum of $P_{\mathrm{any}}$ is $6\le13$. Hence $D\le P_{\mathrm{any}}\le13<14\le D$, a contradiction.
+
+All cases are exhausted, so $W(S)\ge0$.
+\end{proof}
+
+We state the resulting bound for counterexamples.
+
+\begin{corollary}
+\label{cor:dom7q7}
+Every dominance-failing counterexample to the conjecture of Wilf with $q\ge41$ satisfies $|L|\ge\lfloor(7q-5)/2\rfloor$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:dom7q7} gives this statement.
+\end{proof}
+
+We next record the finite bounds at depths forty-one to fifty.
+
+\begin{theorem}
+\label{thm:domq41}
+Every numerical semigroup $S$ with $q(S)=41$ and $|L(S)|\le141$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Put $r=|L|-3q\le18$. If $r\le6$, Theorem \ref{thm:dom3q6} applies. For $7\le r\le17$, Theorem \ref{thm:dom7q7} covers the dominance-failing branch. In the dominance-holding branch, exact enumeration covers every feasible $(k,A_1,\dots,A_k,\mu,m)$. It applies the kill bounds $B_3$, $B_{\mathrm{match}}$, closure, torsion and the $5$-subset Sidon check. The scans for $7\le r\le17$ report zero open cases. At $r=18$ the exact enumeration handles $20\,666\,219$ shapes, with $25\,663$ negative-margin shapes. Of these, $2\,698$ are killed by the cap on $k$, $17\,313$ by $B_{\mathrm{match}}$, and $5\,650$ by closure or torsion, leaving two residual shapes.
+
+They are $\lambda=(39,22,21,3,2^5,1^5)$ at $m=20$ and $T=15$, and $\lambda=(39,22,21,2^6,1^6)$ at $m=22$ and $T=16$; both are dominance-holding with $k=3$.
+
+The exact Kunz-CNF check has no solution for every $\rho\in[0,m-2]$. For the dominance-failing branch at $q=41$ and $r=18$, the unique feasible $k=5$ shape is $\lambda=(20^5)$ at $m=21$. No $5$ elements of $\mathbb Z/21\mathbb Z$ have all $15$ pair sums distinct, nonzero and outside the set, so no such semigroup exists for this shape. Hence every case at $q=41$ with $r\le18$ satisfies $W(S)\ge0$. \end{proof}
+
+We next treat the range from forty-two to fifty.
+
+\begin{theorem}
+\label{thm:domq42_50}
+Every numerical semigroup $S$ with $42\le q(S)\le50$ and $|L(S)|\le3q(S)+17$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Put $r=|L|-3q\le17$. For $r\le6$, Theorem \ref{thm:dom3q6} applies. For $r\ge7$, every dominance-failing partition satisfies $r\le\lfloor(q-7)/2\rfloor$ because $q\ge42$, so Theorem \ref{thm:dom7q7} applies to that branch.
+In the dominance-holding branch, the exact enumeration for $42\le q\le50$ covers $7\le r\le10$ with zero open cases. The scan for $11\le r\le17$ produces $99$ open residual tasks, namely $1$ at $(42,13)$, $3$ at $(43,14)$ and at most $16$ at $q\le50$, with $7\,062\,387$ shapes at $q=50$ and $r=17$. The exact Kunz-CNF check kills all $99$ residual tasks for every $\rho\in[0,m-2]$.
+Hence every case in the stated range satisfies $W(S)\ge0$.
+\end{proof}
+
 \section{Small depths}
 \label{sec:smalldepths}
 
-We first prove the layers at depths six to nine. For a partition $\lambda$ with $h$ parts, let $B_{\mathrm{match}}(q,\Delta,m)$ be the matching bound of \cite[\S 6]{WilfTopheavySparse}. It is the maximum size of a matching between source-pair occurrences and target occurrences, with capacity $n_c$ for a positive part $c$ and capacity $m-1-h$ for the zero target. We note that distinct decomposable residues have distinct witnessing pairs and distinct target residues. Hence $s$ is at most the size of such a matching.
+We first prove the layers at depths four and five.
+
+\begin{theorem}
+\label{thm:smallq45}
+Every numerical semigroup $S$ with $q(S)\in\{4,5\}$ and $|L(S)|\le19$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Fix $q\in\{4,5\}$ and $L=|L|\le19$. Put $\Delta=L-q$ and $h=|\lambda|$. Enumerate all partitions $\lambda\vdash\Delta$ with parts at most $q-1$. For $L=18$ the enumeration gives $24$ and $39$ partitions at $q=4,5$. For $L=19$ it gives $27$ and $47$ partitions. The enumeration gives $256$ negative-margin pairs $(\lambda,m)$ for $L=18$ and $425$ for $L=19$, and $46$ kills by $B_{\mathrm{match}}$ for $L=18$ and $84$ for $L=19$. The remaining cases are $5\,746$ exact CNF tasks for $L=18$ and $9\,861$ for $L=19$.
+
+Each task is UNSAT or has empty domain: $5\,555$ UNSAT and $191$ empty for $L=18$, and $9\,532$ UNSAT and $329$ empty for $L=19$. No task has a solution. Hence every partition has a nonnegative margin or is killed by the exact check, and $W(S)\ge0$.
+\end{proof}
+
+We record the resulting all-depth bound for small $|L|$.
+
+\begin{corollary}
+\label{cor:allL19}
+Every numerical semigroup $S$ with $|L(S)|\le19$ satisfies $W(S)\ge0$.
+\end{corollary}
+
+\begin{proof}
+For $q\le3$, Theorem \ref{thm:depth3} gives $W_0(S)\ge0$ and hence $W(S)\ge0$. For $q\in\{4,5\}$ use Theorem \ref{thm:smallq45}. For $q=6$ use Theorem \ref{thm:smallq69}. For $q\ge7$ we have $19\le3q-1$, so Theorem \ref{thm:sparseall} applies.
+\end{proof}
+
+We next prove the layers at depths six to nine. For a partition $\lambda$ with $h$ parts, let $B_{\mathrm{match}}(q,\Delta,m)$ be the matching bound of \cite[\S 6]{WilfTopheavySparse}. It is the maximum size of a matching between source-pair occurrences and target occurrences, with capacity $n_c$ for a positive part $c$ and capacity $m-1-h$ for the zero target. We note that distinct decomposable residues have distinct witnessing pairs and distinct target residues. Hence $s$ is at most the size of such a matching.
 
 \begin{theorem}
 \label{thm:smallq69}
@@ -621,9 +809,7 @@ satisfies $W(S)\ge0$.
 \end{theorem}
 
 \begin{proof}
-Fix $q$, $L=|L|$ and $\Delta=L-q$. Enumerate all partitions $\lambda\vdash\Delta$ with parts at most $q-1$, and put $h=|\lambda|$.
-For each $\lambda$, the margin $m\Delta-B_3(q,\Delta,m)(q+\Delta)$ is a function of $m$ with slope $-q$ before $m_{\mathrm{sat}}$ and slope $\Delta$ afterwards. Its minimum over $m\ge\max(20,h+2)$ is therefore attained at $m=\max(20,h+2,m_{\mathrm{sat}})$.
-The exact enumeration gives the following complete list of partitions with negative margin:
+Fix $q$, $L=|L|$ and $\Delta=L-q$. Enumerate all partitions $\lambda\vdash\Delta$ with parts at most $q-1$, and put $h=|\lambda|$. For each $\lambda$, the margin $m\Delta-B_3(q,\Delta,m)(q+\Delta)$ is a function of $m$ with slope $-q$ before $m_{\mathrm{sat}}$ and slope $\Delta$ afterwards. Its minimum over $m\ge\max(20,h+2)$ is therefore attained at $m=\max(20,h+2,m_{\mathrm{sat}})$. The exact enumeration gives the following complete list of partitions with negative margin:
 \[
 \begin{array}{c|c|c|c|c|c}
 q&L&\lambda&m&T&\text{kill}\\ \hline
@@ -634,9 +820,8 @@ q&L&\lambda&m&T&\text{kill}\\ \hline
 \end{array}
 \]
 Here $T=\lfloor m\Delta/L\rfloor+1$, so $W(S)<0$ is equivalent to $s\ge T$.
-For the killed cases, the exact CNF encoding of the decomposition relaxation has no solution for every $\rho\in[0,m-2]$. The encoding uses the variables $k_r$ with $k_r=b_r-d_r$, the exact multiplicities of the parts, the equations $k_i+k_j+\varepsilon=k_t$ for each witnessing pair, and the bound $s\ge T$.
-For the row at $q=8$, we have $s\le B_{\mathrm{match}}=13<T=15$.
-Every remaining case has a nonnegative margin, so $s\le B_3(q,\Delta,m)\le m\Delta/(q+\Delta)$. Thus $W(S)\ge\rho\ge0$.
+
+For the killed cases, the exact CNF encoding of the decomposition relaxation has no solution for every $\rho\in[0,m-2]$. The encoding uses the variables $k_r$ with $k_r=b_r-d_r$, the exact multiplicities of the parts, the equations $k_i+k_j+\varepsilon=k_t$ for each witnessing pair, and the bound $s\ge T$. For the row at $q=8$, we have $s\le B_{\mathrm{match}}=13<T=15$. Every remaining case has a nonnegative margin, so $s\le B_3(q,\Delta,m)\le m\Delta/(q+\Delta)$. Thus $W(S)\ge\rho\ge0$.
 \end{proof}
 
 We next prove the frontier at depths ten to eighteen.
@@ -651,15 +836,9 @@ satisfies $W(S)\ge0$.
 \end{theorem}
 
 \begin{proof}
-Put $\Delta=|L|-q$ and $C=\Delta-q$. The base ranges are $|L|\le2q+13$ at $q=10,11$ by Theorem \ref{thm:boundary2q13} and $|L|\le2q+18$ at $12\le q\le18$ by Theorem \ref{thm:boundary2q18}.
-For every further layer up to the stated bound, every partition $\lambda\vdash\Delta$ with parts at most $q-1$ and every $m\ge\max(20,h+2)$ is checked exactly.
-The verifier checks that one of three conditions holds for each partition.
-The crude margin $m\Delta-B_3(q,\Delta,m)(q+\Delta)$ is nonnegative.
-The matching bound satisfies $B_{\mathrm{match}}(q,\Delta,m)\le\lfloor m\Delta/(q+\Delta)\rfloor$.
-The exact CNF encoding of the decomposition relaxation, with the full Kunz inequalities and $s\ge T$, has no solution for every $\rho\in[0,m-2]$.
-The re-run of the audited verifier closes every layer for $10\le q\le18$ with exactly $100$ residual cases with no solution.
-It records $3\,408$ admissibility comparisons, $6\,163$ semigroups, $5\,473$ coset hypotheses, one dichotomy, four closure hypotheses and eight order-three orbit systems with no rational solution.
-Hence $W(S)\ge0$ in every layer.
+Put $\Delta=|L|-q$ and $C=\Delta-q$. The base ranges are $|L|\le2q+13$ at $q=10,11$ by Theorem \ref{thm:boundary2q13} and $|L|\le2q+18$ at $12\le q\le18$ by Theorem \ref{thm:boundary2q18}. For every further layer up to the stated bound, every partition $\lambda\vdash\Delta$ with parts at most $q-1$ and every $m\ge\max(20,h+2)$ is checked exactly. The verifier checks that one of three conditions holds for each partition. The crude margin $m\Delta-B_3(q,\Delta,m)(q+\Delta)$ is nonnegative. The matching bound satisfies $B_{\mathrm{match}}(q,\Delta,m)\le\lfloor m\Delta/(q+\Delta)\rfloor$.
+
+The exact CNF encoding of the decomposition relaxation, with the full Kunz inequalities and $s\ge T$, has no solution for every $\rho\in[0,m-2]$. The re-run of the audited verifier closes every layer for $10\le q\le18$ with exactly $100$ residual cases with no solution. It records $3\,408$ admissibility comparisons, $6\,163$ semigroups, $5\,473$ coset hypotheses, one dichotomy, four closure hypotheses and eight order-three orbit systems with no rational solution. Hence $W(S)\ge0$ in every layer.
 \end{proof}
 
 We record the resulting small-depth frontier.
@@ -668,13 +847,13 @@ We record the resulting small-depth frontier.
 \label{cor:smallfrontier}
 For $4\le q\le25$ put $L_{\max}(q)=2q+C_q$, where
 \[
-(C_q)_{q=4}^{25}=(4,4,7,7,11,10,20,21,23,22,23,24,25,26,27,23,24,25,25,25,25,25).
+(C_q)_{q=4}^{25}=(11,9,8,8,12,11,20,21,23,22,23,24,25,26,27,23,24,25,25,25,25,25).
 \]
 Then every numerical semigroup with $4\le q\le25$ and $|L|\le L_{\max}(q)$ satisfies $W(S)\ge0$.
 \end{corollary}
 
 \begin{proof}
-For $4\le q\le9$ the bound is the exact partition evaluation of \eqref{eq:B3margin} at the critical multiplicity, together with Theorem \ref{thm:smallq69}.
+For $q=4,5$ the bound is Theorem \ref{thm:smallq45}. For $6\le q\le9$ the bound is Theorem \ref{thm:smallq69}.
 For $10\le q\le18$ the bound is Theorem \ref{thm:frontier1018}.
 For $19\le q\le25$ the bound is the exact partition evaluation of \eqref{eq:B3margin} at the critical multiplicity.
 The values agree with Theorem \ref{thm:sparse25} when $C_q\ge q-1$ and improve it otherwise.
@@ -684,48 +863,110 @@ We can now state the frontier for counterexamples.
 
 \begin{corollary}
 \label{cor:frontier}
-Every counterexample to the conjecture of Wilf satisfies $|L|\ge18$ and
+Every counterexample to the conjecture of Wilf satisfies $|L|\ge20$ and
 \[
 |L|\ge
 \begin{cases}
-L_{\max}(q)+1,&4\le q\le25,\\
-\max(3q,\,2q+38),&26\le q\le40,\\
-3q+7,&q\ge41.
+21,23,29,30,&q=6,7,8,9,\\
+41,44,48,49,52,55,58,61,64,&10\le q\le18,\\
+62,65,68,70,72,74,76,&19\le q\le25,\\
+2q+51,&26\le q\le40,\\
+142,&q=41,\\
+3q+18,&42\le q\le50,\\
+3q+7,&q\ge51.
 \end{cases}
 \]
 \end{corollary}
 
 \begin{proof}
-The bound $|L|\ge18$ is the union of the known exclusions below depth four. For $4\le q\le25$ use Corollary \ref{cor:smallfrontier}. For $26\le q\le40$ use Corollary \ref{cor:Cfrontier} and Corollary \ref{cor:sparselower}. For $q\ge41$ use Corollary \ref{cor:domfrontier}.
+For $q\le3$ we have $W_0(S)\ge0$ by Theorem \ref{thm:depth3}. For $4\le q\le25$ use Corollary \ref{cor:smallfrontier}, with $L_{\max}(4)=L_{\max}(5)=19$ and the values of Theorem \ref{thm:frontier1018}; Corollary \ref{cor:allL19} gives the initial bound $|L|\ge20$.
+For $26\le q\le40$ use Corollary \ref{cor:Cfrontier}, which gives $|L|\ge2q+51$.
+For $q=41$ use Theorem \ref{thm:domq41}. For $42\le q\le50$ use Theorem \ref{thm:domq42_50}.
+For $q\ge51$ use Corollary \ref{cor:domfrontier}, which gives $|L|\ge3q+7$.
 \end{proof}
 
 \section{The frontier at large $C$}
 \label{sec:largeC}
 
-We next extend the frontier at depths at least twenty-six.
+We first state the residue-doubling lemma that drives the large-$C$ reduction.
+
+\begin{lemma}
+\label{lem:resdoubling}
+Let $S$ have deficit partition $\lambda$ with a unique maximum part $L=q-1-u$ at residue $i_0\in\{1,\dots,m-1\}$, and put $D_{\max}=\max(\lambda\setminus\{L\})$ (with $D_{\max}=0$ if $h=1$). Assume
+\[
+L>D_{\max},\qquad 2D_{\max}<q-1,\qquad q-1>D_{\max}+2u+3 .
+\]
+Then every decomposition uses $i_0$, and $2i_0\equiv0\pmod m$.
+\end{lemma}
+
+\begin{proof}
+A decomposition $w_i+w_j=w_t$ with $i,j,t\in[1,m-1]$ has $d_i,d_j>0$. Indeed, $d_i=0$ gives $w_i\ge c$, while $w_j\ge m+1$, so $w_i+w_j\ge c+m+1>c+m-1\ge w_t$, a contradiction. For such a decomposition, \eqref{eq:defeq} gives $d_i+d_j-d_t\in\{q-1,q,q+1\}\ge q-1$. If both source parts were at most $D_{\max}$, then $d_i+d_j-d_t\le2D_{\max}<q-1$, a contradiction. So every decomposition has a source equal to $L$. Since $L$ occurs once, every decomposition uses residue $i_0$. We have $k_{i_0}=b_{i_0}-L\le u+1$, and every $r\ne i_0$ satisfies $d_r\le D_{\max}$ and $b_r\ge q-1$, hence $k_r\ge q-1-D_{\max}$. If $2i_0\not\equiv0\pmod m$, put $r=2i_0\bmod m\ne0$ and $\varepsilon=\lfloor2i_0/m\rfloor\in\{0,1\}$.
+
+The Ap\'ery inequality $2w_{i_0}\ge w_r$ gives $2k_{i_0}+\varepsilon\ge k_r$, so $2u+3\ge2k_{i_0}+\varepsilon\ge k_r\ge q-1-D_{\max}$, contradicting $q-1>D_{\max}+2u+3$. Thus $2i_0\equiv0\pmod m$.
+\end{proof}
+
+We next record the counting consequence when the residue doubles to zero.
+
+\begin{lemma}
+\label{lem:resdoublezero}
+Under the hypotheses of Lemma \ref{lem:resdoubling} with $2i_0\equiv0\pmod m$, we have $m$ even, $i_0=m/2$ and $D\le m/2-1$.
+\end{lemma}
+
+\begin{proof}
+Since $2i_0\equiv0\pmod m$, $m$ is even and $i_0=m/2$. Every decomposition is $w_{i_0}+w_x=w_{x+i_0}$ with $x\in\{1,\dots,m-1\}\setminus\{i_0\}$. The map $x\mapsto x+i_0\pmod m$ partitions these $m-2$ residues into $(m-2)/2$ pairs $\{x,x+i_0\}$. Both members of a pair cannot be targets: if $w_{i_0}+w_x=w_{x+i_0}$ and $w_{i_0}+w_{x+i_0}=w_x$, adding gives $2w_{i_0}=0$, which is impossible. Hence at most one target occurs per pair, so $D\le(m-2)/2=m/2-1$.
+\end{proof}
+
+We next extend the frontier at depths at least twenty-six. Theorem \ref{thm:sparse2q12} covers the range $q\ge12$ and $|L|\le2q+12$.
 
 \begin{theorem}
 \label{thm:largeC}
-Every numerical semigroup $S$ with $q(S)\ge26$ and $|L(S)|\le2q(S)+37$ satisfies $W(S)\ge0$.
+Every numerical semigroup $S$ with $q(S)\ge26$ and $|L(S)|\le2q(S)+50$ satisfies $W(S)\ge0$.
 \end{theorem}
 
 \begin{proof}
-Put $\ell=|L|$, $\Delta=\ell-q$ and $C=\Delta-q=\ell-2q$. If $C\le q-1$, then $\ell\le3q-1$ and Theorem \ref{thm:sparseall} applies.
-Assume $C\ge q$, so $0\le C\le37$. Every partition $\lambda\vdash q+C$ with parts at most $q-1$ and every $m\ge\max(20,h+2)$ is processed at the critical multiplicity by four exact tests. These are the admissible-pair bound $B_3$, the closure obstruction, the torsion-class bound for the residual partitions with $3\mid m$, and the cap on the number $k$ of large deficits.
-For $q\ge2C+4$ an analytic residue-doubling and partition theorem covers every candidate shape. For $C=36$ and $C=37$ the analytic regime has $33\,501$ and $41\,797$ candidate shapes, and all pass.
-For $26\le q\le2C+3$ the exact enumeration covers every candidate shape for every $C\le37$. The two new layers $C=36$ and $C=37$ have $130$ and $275$ negative-margin shapes, and the exact run closes all residual cases with no open case. We reproduce its counts at $C=36$ by an independent enumeration.
-Hence every case with $q\ge26$ and $|L|\le2q+37$ satisfies $W(S)\ge0$.
+Put $\ell=|L|$, $\Delta=\ell-q$ and $C=\Delta-q=\ell-2q$. If $C\le q-1$, then $\ell\le3q-1$ and Theorem \ref{thm:sparseall} applies. Assume $C\ge q$, so $0\le C\le50$. Write $\Delta=q+C$, $s=C+1$ and $t=q-1$. Put $\Delta=q+C$, $s=C+1$ and $t=q-1$. The partition classification reduces every bad partition to two cases: a large second part, or a unique maximum with a residual partition. For the second case, Lemmas \ref{lem:resdoubling} and \ref{lem:resdoublezero} together with the partition reduction exclude every shape with $q\ge2C+4$: each candidate shape either contradicts the residue doubling or gives $D\le m/2-1$ and $W>0$.
+
+The exact Python check verifies the criterion at $q_0=2C+4$ for $C=44,\dots,50$, with $179\,373$, $218\,387$, $265\,199$, $321\,310$, $388\,366$, $468\,415$ and $563\,729$ candidate shapes. The first case cannot occur for $q\ge2C+4$, since $q-1>2(C+1)$. For $26\le q\le2C+3$, the exact enumeration processes every partition $\lambda\vdash q+C$ with parts at most $q-1$ and every $m\ge\max(20,h+2)$. It computes the complete bad list and tries in order the cap on $k$, the matching bound $B_{\mathrm{match}}$, closure, torsion and the Sidon check on $Z_{21}$.
+
+The counts for $38\le C\le50$ are in Table \ref{tab:largeC}. The trace ends with $2\,404\,779$ analytic shapes and $852$ open residual lines. Each residual shape is killed by the exact Kunz-CNF check for every $\rho\in[0,m-2]$. An independent Python enumeration gives the same $n_A$, $n_B$ and bad counts for $36\le C\le45$. It also gives the same matching and closure survivor counts. Its first filter of the open lists for $46\le C\le50$ leaves $20,52,112,230,430$ residual tasks, which match the last column of Table \ref{tab:largeC}.
+
+Hence every case with $q\ge26$ and $|L|\le2q+50$ satisfies $W(S)\ge0$.
+
 \end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{r|r|r|r|r|r|r|r|r}
+$C$&$n_A$&$n_B$&bad&pairs&closure&torsion&cap+match&open\\ \hline
+38&119\,124&2\,727\,150&467&1\,333&553&312&467&0\\
+39&163\,801&3\,496\,836&750&2\,246&926&460&859&0\\
+40&223\,328&4\,462\,628&1\,230&3\,903&1\,565&784&1\,552&0\\
+41&302\,134&5\,672\,012&2\,033&6\,420&2\,473&1\,198&2\,748&0\\
+42&405\,767&7\,178\,710&3\,091&10\,191&3\,887&1\,778&4\,525&0\\
+43&541\,295&9\,051\,956&4\,695&16\,066&5\,925&2\,789&7\,350&0\\
+44&717\,550&11\,371\,074&6\,880&23\,908&8\,509&4\,066&11\,331&1\\
+45&945\,666&14\,236\,068&10\,221&35\,673&12\,212&5\,902&17\,551&7\\
+46&1\,239\,469&17\,761\,774&15\,009&53\,548&17\,882&8\,594&27\,050&20\\
+47&1\,616\,371&22\,092\,676&21\,413&77\,539&25\,075&12\,262&40\,149&52\\
+48&2\,097\,735&27\,393\,648&30\,268&110\,752&34\,477&17\,128&59\,034&112\\
+49&2\,709\,690&33\,870\,448&43\,130&158\,223&47\,968&23\,448&86\,575&230\\
+50&3\,484\,279&41\,759\,304&59\,586&221\,036&64\,774&32\,349&123\,482&430
+\end{tabular}
+\caption{Exact counts for the large-$C$ layers $38\le C\le50$.}
+\label{tab:largeC}
+\end{table}
 
 The next statement follows from Theorem \ref{thm:largeC}.
 
 \begin{corollary}
 \label{cor:Cfrontier}
-Every counterexample to the conjecture of Wilf with $q\ge26$ satisfies $|L|\ge2q+38$.
+Every counterexample to the conjecture of Wilf with $q\ge26$ satisfies $|L|\ge2q+51$.
 \end{corollary}
 
 \begin{proof}
-This is the negation of the bound $|L|\le2q+37$.
+This is the negation of the bound $|L|\le2q+50$.
 \end{proof}
 
 \section{The branch $p_q=1$}
@@ -785,6 +1026,24 @@ eH-m-\alpha_q(|L|-H)<0.
 Hence $\alpha_q(|L|-H+1)>eH-m=(n+1)H-(H+\alpha_q+1)=nH-\alpha_q-1$. Since $\alpha_q(|L|-H+1)$ and $nH$ are integers, we get $\alpha_q(|L|-H+1)\ge nH$.
 \end{proof}
 
+We next sharpen the positive-target bound by the amount $p_q$.
+
+\begin{lemma}
+\label{lem:sharper}
+For every numerical semigroup $S$,
+\[
+D=m-e\le P_{\mathrm{pos}}+\alpha_q,
+\qquad\text{equivalently}\qquad
+P_{\mathrm{pos}}\ge h-n+1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $D_+:=\#\{r:d_r>0,\ w_r\in S^*+S^*\}$ and $D_0:=\#\{r:d_r=0,\ w_r\in S^*+S^*\}$, so $D=D_++D_0$. A positive-deficit residue is primitive exactly when its Ap\'ery element is a minimal generator in $L\setminus\{m\}$. If $w_r$ with $d_r>0$ is primitive, then $w_r<c$ and so $w_r\in P\cap L\setminus\{m\}$. Conversely, a primitive $g\in P\cap L\setminus\{m\}$ is a minimal generator and hence an Ap\'ery element $w_r$ in its residue class; if $g=w_r+tm$ with $t\ge1$, then $g$ is a sum of nonzero elements. Also $g<c$ forces $d_r>0$.
+
+There are $n-1$ elements in $P\cap L\setminus\{m\}$, so among the $h$ positive-deficit residues, $h-(n-1)=h-n+1$ are decomposable. Thus $D_+=h-n+1$. Zero-deficit residues are exactly the Ap\'ery elements in $I_q$. By definition $X_q$ contains $p_q$ primitive and $\alpha_q=|X_q\setminus P|$ decomposable elements, so $D_0=\alpha_q$. Every decomposable positive-deficit target determines a distinct positive-admissible source-pair occurrence, so $P_{\mathrm{pos}}\ge D_+$. Since $D=m-n-p_q=(h+1+p_q+\alpha_q)-n-p_q=h-n+1+\alpha_q$, we get $D=D_++D_0\le P_{\mathrm{pos}}+\alpha_q$ and $P_{\mathrm{pos}}\ge h-n+1$.
+\end{proof}
+
 We next recall a restriction on minimal-depth counterexamples.
 
 \begin{proposition}[{\cite[Proposition 7.1]{WilfStrictBandSparse}}]
@@ -799,6 +1058,36 @@ q\,\alpha_q\ >\ e\,(n-1).
 \]
 \end{proposition}
 
+We next exclude the formal frontier signature.
+
+\begin{theorem}
+\label{thm:pq1frontier}
+Every numerical semigroup $S$ with $q(S)=26$, $m(S)=21$, $|L(S)|=88$ and $h=17$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Assume that $W(S)<0$. Since $0\le\rho\le m-2=19$, we have
+\[
+W=m\Delta+\rho-D(q+\Delta)=21\cdot62+\rho-88D=1302+\rho-88D<0 .
+\]
+If $D\le14$, then $W\ge1302-88\cdot14=70>0$, a contradiction. Hence $D\ge15$. The deficit partition $\lambda=(d_r:d_r>0)$ partitions $\Delta=62$ into $h=17$ positive parts, each at most $q-1=25$. Also $z=m-1-h=3$. By \eqref{eq:Pbound}, $D\le\min(P_{\mathrm{any}},P_{\mathrm{pos}}+3)$. Since $D\ge15$, we get $P_{\mathrm{any}}\ge15$ and $P_{\mathrm{pos}}\ge12$. Lemma \ref{lem:sharper} with $\alpha_q=2$ gives the sharper filter $P_{\mathrm{pos}}\ge13$. The exact enumeration of all partitions of $62$ into $17$ positive parts at most $25$ gives $71\,806$ partitions.
+
+Exactly $157$ satisfy $P_{\mathrm{any}}\ge15$ and $P_{\mathrm{pos}}\ge12$, and exactly $96$ satisfy the sharpened $P_{\mathrm{any}}\ge15$ and $P_{\mathrm{pos}}\ge13$. Every one of the $157$ has a unique maximum part $L\in\{24,25\}$, so $u=25-L\in\{0,1\}$, and second largest part $D_{\max}\le11$. Hence $L>D_{\max}$, $2D_{\max}\le22<25=q-1$, and $25>D_{\max}+2u+3$; the worst case is $11+2+3=16<25$. Let $i_0\in\{1,\dots,20\}$ be the residue with the unique maximum part $L$. By Lemma \ref{lem:resdoubling}, the existence of $S$ forces $2i_0\equiv0\pmod{21}$. But $\gcd(2,21)=1$ and $i_0\not\equiv0$, so no such $i_0$ exists, a contradiction. Therefore $W(S)\ge0$.
+\end{proof}
+
+We record the resulting bound for the branch $p_q=1$.
+
+\begin{corollary}
+\label{cor:pq1sparse}
+Every counterexample to the conjecture of Wilf with $p_q=1$ and $q\ge26$ satisfies $|L|\ge2q+46$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:svorayn}, a counterexample has $n\ge5$. For $p_q=1$ this gives $e=n+1\ge6$, hence $D=m-e=m-n-1\le m-6$. For $|L|=2q+C$, the inequality $W<0$ forces $D\ge T:=\lfloor m(q+C)/(2q+C)\rfloor+1$. So a $p_q=1$ counterexample requires $T\le m-6$. By Lemma \ref{lem:sharper} it also requires $P_{\mathrm{pos}}\ge h-n+1$, which is $n\ge h+1-P_{\mathrm{pos}}$. Together with $5\le n\le h+1$ and $n\le m-T-1$, this gives a finite exact test that excludes each residual shape. The saved exact enumeration gives no open case for $36\le C\le41$, and $71$ open residual lines for $42\le C\le45$: $1,5,17,48$ lines at $C=42,43,44,45$.
+
+Of these $71$ lines, $68$ have $T>m-6$: they have $m=20$ and $T=15$, or the single $m=21$ and $T=16$ line at $C=45$. The remaining $3$ lines are $(C,q,m,T,h,P_{\mathrm{pos}})=(43,26,22,16,15,10)$, $(44,27,22,16,15,10)$ and $(45,28,22,16,15,10)$. Here $m-T-1=5$, so $n=5$, and the sharper bound would require $P_{\mathrm{pos}}\ge h-n+1=11>10$, a contradiction. For $C\le35$ the bound follows from Theorem \ref{thm:largeC}. Hence $|L|\ge2q+46$. Theorem \ref{thm:largeC} actually gives the stronger bound $|L|\ge2q+51$ for all $q\ge26$.
+\end{proof}
+
 We record the consequences for $p_q=1$ and a formal frontier signature.
 
 \begin{remark}
@@ -809,7 +1098,7 @@ The formal signature
 q=26,\quad n=5,\quad \alpha_q=2,\quad H=18,\quad |L|=88=2q+36,\quad m=21,\quad |L(T)|=70
 \]
 satisfies the inequalities of Proposition \ref{prop:pq1a} and Proposition \ref{prop:restriction}. Indeed, $\alpha_q(|L|-H+1)=142\ge90=nH$, $q\alpha_q=52>24=n^2-1$, and $q\alpha_q=52>24=e(n-1)$.
-Hence these inequalities alone do not exclude this case. The exact theorems above exclude it by additional structure.
+Hence these inequalities alone do not exclude this case. Theorem \ref{thm:pq1frontier} excludes it by additional structure.
 \end{remark}
 
 \section{The completion threshold and exact patterns}
@@ -849,16 +1138,36 @@ The partition enumeration behind Theorem \ref{thm:boundary2q18} covers $156\,850
 
 Theorem \ref{thm:completion2q25} is checked by an exact verifier. It handles $208$ Kunz-vector identity cases and the analytic regime $q\ge2C+4$ for $8\,056$ candidate shapes. It also covers the finite range $26\le q\le2C+3$ with $12\le C\le25$ ($1\,094$ partitions and $185\,702$ candidate instances, zero failures), and the full partition enumeration for $C=12,\dots,16$. An independent check proves $|L|\le2q+12\Rightarrow W\ge0$ for all $q\ge12$, using exact partitions for $q=12,26,27$, symbolic shape enumeration for $q\ge28$, and the single residual shape $(q-2,2^3,1^8)$ at $m=21$.
 
-Theorem \ref{thm:dom3q6} is checked by an exact integer verifier. It tests the finite partner and $B_3$ cases, the closure exclusions for the residual pairs with $3\nmid m$, the order-three residual count, and the analytic endpoint polynomial inequalities for $0\le r\le6$. The formula $P_{\mathrm{any}}=15$ and the admissible-target table of Theorem \ref{thm:order3} are checked for every $9\le q\le60$.
+Theorem \ref{thm:dom3q6} is checked by an exact integer verifier. It tests the predicate agreement for $q=2,\dots,20$. It enumerates the $k=3$ and $k=4$ dominance-failing tuples for $26\le q\le80$ and $0\le r\le6$: $362\,705$ triples and $6\,281$ quadruples, with maximum partner bound $10$. For $k=2$ and $3\le A_1\le9$, the maximum partner bound is $13$, except the cube $(6,3,3)$ where $P_{\mathrm{any}}\le12$. We check the $1\,540$ shapes with $A_1\in\{1,2\}$ and $\max P_{\mathrm{any}}=20$.
+
+We verify that the residual set for $q=26,\dots,80$ consists only of the eleven shapes in the proof. We check the six and seven shape split for $q\le40$, and we check the analytic tail $q\ge81$.
+
+It also checks the kills of the eleven residual shapes, the $|U|=4$ boundary at $(A_1,A_2,r)=(1,5,6)$ with $\lambda=(q-1,q-5,4,4,4)$, and the finite core of Theorem \ref{thm:order3}. The formula $P_{\mathrm{any}}=15$ and the admissible-target table of Theorem \ref{thm:order3} are checked for every $9\le q\le60$.
+
+Theorem \ref{thm:dom7q7} is checked by an exact integer verifier that passes in $20$ s. It tests the $202$ tuples with $Q\ge14$ and the $304\,596$ closure-failing partitions, with maximum $P_{\mathrm{any}}=6$. It verifies the analytic inequality for $q\ge200$ and the endpoint polynomials, and it checks the boundary obstructions at $q=41$, $r=18$. For the two residual shapes at $q=41$, $r=18$, namely $\lambda=(39,22,21,3,2^5,1^5)$ at $m=20$ and $\lambda=(39,22,21,2^6,1^6)$ at $m=22$, the exact Kunz-CNF check gives no solution.
+
+By the scans around them, there are $20\,666\,219$ shapes for $q=41$, $r=18$, and $2\,986\,739$ to $20\,436\,000$ shapes for the failing rows and $337\,028$ to $2\,164\,575$ shapes for the holding rows.
+
+For $42\le q\le50$, every failing row with $7\le r\le10$ and every holding row with $7\le r\le10$ has no open case. For the holding rows with $11\le r\le17$ there are $99$ open tasks, and the exact Kunz-CNF check kills all $99$. For $q=41$ and $r=18$, the unique feasible $k=5$ shape is $\lambda=(20^5)$ at $m=21$; no $5$-subset of $\mathbb Z/21\mathbb Z\setminus\{0\}$ has all $15$ pair sums distinct, nonzero and outside the subset. We check the $15\,504$ subsets and find no solution.
+
+Theorem \ref{thm:smallq45} is checked by an exact integer enumeration and an exact CNF check. For $q=4,5$ and $|L|=18$ it gives $24$ and $39$ partitions, $256$ negative-margin pairs and $46$ matching kills; the $5\,746$ remaining tasks have no solution ($5\,555$ UNSAT and $191$ empty). For $|L|=19$ it gives $27$ and $47$ partitions, $425$ negative-margin pairs and $84$ matching kills; the $9\,861$ remaining tasks have no solution ($9\,532$ UNSAT and $329$ empty).
 
 Theorem \ref{thm:smallq69} is checked by an exact integer enumeration of the partitions and by an exact SAT check. We note that the complete list of negative-margin partitions is the table of the proof, and each listed CNF instance has no solution for every $\rho\in[0,m-2]$.
 For Theorem \ref{thm:frontier1018}, the audited verifier was re-run from source. It closes every layer for $10\le q\le18$ with exactly $100$ residual cases with no solution. It records $3\,408$ admissibility comparisons, $6\,163$ semigroups, $5\,473$ coset hypotheses, one dichotomy, four closure hypotheses and eight order-three orbit systems with no rational solution.
 
-For Theorem \ref{thm:largeC} the exact runs for $C=36$ and $C=37$ record $n_A=61\,243$ and $n_B=1\,634\,932$ at $C=36$, and $n_A=85\,839$ and $n_B=2\,117\,134$ at $C=37$. We find $130$ and $275$ negative-margin shapes and $0$ open cases. We close the residual cases with counts $175,92,68$ at $C=36$ and $404,188,139$ at $C=37$. We count $33\,501$ and $41\,797$ candidate shapes in the analytic regime, and all pass. We reproduce the counts at $C=36$ by an independent enumeration.
+For Theorem \ref{thm:largeC} the exact run covers $C=38,\dots,50$ and records the counts of Table \ref{tab:largeC}. We count $179\,373$, $218\,387$, $265\,199$, $321\,310$, $388\,366$, $468\,415$ and $563\,729$ candidate shapes at $C=44,\dots,50$ in the analytic regime. We record $2\,404\,779$ analytic shapes and $852$ open residual lines in the trace, and the exact Kunz-CNF check kills every residual shape. An independent Python enumeration gives the same $n_A$, $n_B$ and bad counts for $36\le C\le45$. It also gives the same matching and closure survivor counts. Its first filter for $46\le C\le50$ leaves $20,52,112,230,430$ residual tasks, matching Table \ref{tab:largeC}.
+
+Lemma \ref{lem:sharper} is checked on all $1\,729$ valid Kunz vectors with $2\le m\le6$ and $1\le k_r\le5$, with zero failures. Theorem \ref{thm:pq1frontier} is checked by the exact enumeration of the $71\,806$ partitions of $62$ into $17$ positive parts at most $25$; $157$ satisfy $P_{\mathrm{any}}\ge15$ and $P_{\mathrm{pos}}\ge12$, and $96$ satisfy the sharpened filter. We check the admissibility predicate on $9\,802$ triples at $q=26$. Corollary \ref{cor:pq1sparse} is checked by reading the $71$ open lines of the exact enumeration for $C=42,\dots,45$: $68$ have $T>m-6$, and the remaining $3$ fail $P_{\mathrm{pos}}\ge h-n+1$.
+
+We also record that the $C=38$ and $C=39$ residual shapes $\lambda=(13^5)$ and $\lambda=(14,13^4)$ are killed by the Sidon check on $5$-subsets of $\mathbb Z/21\mathbb Z$.
 
 We record a correction of an earlier auxiliary scan, which printed the frontier values $46,49,51,54,57,60$ at $q=13,\dots,18$. We note that the scan evaluated the crude margin only at the two saturation endpoints. For the witness $q=13$, $C=19$, $\lambda=(12,11,2,2,1^5)$ we have margin $-3$ and matching bound $15$ at $m=21$, with the forced solution $7+14\equiv0\pmod{21}$. The exact layer checks of Theorem \ref{thm:frontier1018} use all multiplicities and give the corrected frontier table.
 
-We leave open the completion inequality for $|L|\ge L_{\max}(q)+1$ when $4\le q\le25$, for $|L|\ge2q+38$ when $26\le q\le40$, and for $|L|\ge3q+7$ when $q\ge41$. We record that the first open crude enumeration at large $C$ is $C=38$. We also leave open the layers $q=4,5$ with $|L|=18$, the $p_q=1$ branch outside the sparse ranges, the top-heavy branch in general, and the conjecture of Wilf itself. The local prior-art audit found no earlier statement of the all-depth sparse completion bound, the dominance-failing boundary, the small-depth frontier or the large-$C$ frontier.
+We correct two details of the earlier proof of Theorem \ref{thm:dom3q6} in this paper. We first note that the ten residual pairs listed there omit $(r,A_1,A_2,\mu,m)=(6,1,2,(2,2,1^5),22)$. Its margin is $42-q$, and the closure argument kills it since $3\nmid22$. We next note that the bound $|U|\le3$ holds only for $A\ge2$; at $(A_1,A_2,r)=(1,5,6)$ we have $|U|=4$, but the pair $(a_2,a_2)$ is not admissible and at most three cross pairs remain. Thus the statement is unchanged, and the proof above includes both repairs.
+
+We leave open the completion inequality for $|L|\ge L_{\max}(q)+1$ when $4\le q\le25$. We also leave open the range $|L|\ge2q+51$ when $26\le q\le40$, the range $|L|\ge142$ at $q=41$, the range $|L|\ge3q+18$ when $42\le q\le50$, and the range $|L|\ge3q+7$ when $q\ge51$. For dominance-failing partitions at $q\ge41$ the open range starts at $|L|=\lfloor(7q-5)/2\rfloor$. We record that the first open crude enumeration at large $C$ is $C=51$. We also leave open the layer $q=4,5$ with $|L|=20$, the branch $p_q=1$ beyond $C=45$, the top-heavy branch in general, and the conjecture of Wilf itself.
+
+The local prior-art audit found no earlier statement of the all-depth sparse completion bound, the dominance-failing boundary, the small-depth frontier or the large-$C$ frontier.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -932,6 +1241,9 @@ Delgado, M., Eliahou, S., Fromentin, J.: A verification of Wilf's conjecture up 
 
 \bibitem[Eliahou(2020)]{Eliahou2020}
 Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). doi:10.37236/9106.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
 
 \bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
 Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
