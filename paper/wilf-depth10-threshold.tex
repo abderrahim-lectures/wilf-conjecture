@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; adds the independent certificate audit
+% Version: v3 (2026-12-21) - corrected general-profile bound at depth ten and the strong-failure threshold; adds the base bound at depths eleven and twelve
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -62,6 +62,8 @@ We prove that for every numerical semigroup of depth $10$ and every $n\ge1$, one
 The proof combines exact dual certificates for the base profiles with $p_9=0$, a recalled large-$n$ bound and an analytic theorem for the top layer.
 We prove the top-layer theorem for $q\in\{10,11,12\}$: if $p_{q-1}>0$, then $W_0(S)\ge\Bq_q(n)$ for every $n$.
 The proof removes the top layer and bounds the change of $W_0$ through a deletion identity.
+Exact dual certificates at depths $11$ and $12$ give $W_0(S)\ge\Bq_q(n)$ for every non-concentrated profile with $p_{q-1}=0$ and $3\le n\le6$.
+Together with the concentrated bound and the large-$n$ bound, this proves $W_0(S)\ge\Bq_q(n)$ for every profile at these depths with $n\le6$.
 We also determine the global strong-failure threshold: the minimum of $\rho$ over semigroups with $W_0(S)\ge\Phi_q(n)>W_0(S)-\rho(S)$ is $1$.
 The minimum is reached by a concentrated semigroup of depth $25$ with $n=8$.
 \end{abstract}
@@ -83,7 +85,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 The earlier papers of the series prove the depth-four and depth-five concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the band bound $W_0-\rho+nL_p\ge\Bq_q(n)$ with its strict form and the extended sparse range \cite{WilfCorrectedGeneralProfiles,WilfStrictBandSparse}.
 
-This paper settles depth ten and the strong-failure threshold. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
+This paper settles depth ten and the strong-failure threshold. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:q1112} proves the base bound at depths eleven and twelve for $n\le6$ and records the residual range. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -358,6 +360,44 @@ The values of $\Bq_{10}(n)$ for $n=1,\dots,12$ are
 with minimizing indices $k=1,6,7,7,8,8,8,8,8,9,9,9$. Also $\Bq_{10}(n)=\Phi_{10}(n)$ for $n\ge10$.
 \end{remark}
 
+\section{The base bound at depths eleven and twelve}
+\label{sec:q1112}
+
+We next record exact base certificates at depths eleven and twelve. They extend the range of Lemma \ref{lem:basecert} to these depths for $3\le n\le6$.
+
+\begin{lemma}
+\label{lem:baseq1112}
+Let $q\in\{11,12\}$ and let $S$ have depth $q$, $p_{q-1}=0$ and $3\le n\le6$. Assume that $S$ is not concentrated. Then $W_0(S)\ge\Bq_q(n)$.
+\end{lemma}
+
+\begin{proof}
+We use the base relaxation of Lemma \ref{lem:basecert} at depths $q=11$ and $q=12$. The interval $[0,1)$ of $\alpha=\rho/m$ is cut at the Farey breakpoints $\{a/b:1\le b\le10\}$ for $q=11$ and $\{a/b:1\le b\le11\}$ for $q=12$. This gives $64$ cells for $q=11$ and $84$ cells for $q=12$. For every profile with $p_{q-1}=0$ and $3\le n\le6$ the package gives an exact rational dual vector $y\le0$ with $A^Ty\le c$. The vector yields a certified lower bound $L_B\le W_0(S)-\Bq_q(n)$. Weak duality gives $W_0(S)-\Bq_q(n)\ge L_B>-1$, and integrality gives $W_0(S)\ge\Bq_q(n)$.
+
+The certificate files cover all non-concentrated profiles in this range. The numbers of profiles and profile-cell cases are $44$ and $2\,816$ for $q=11$, $n=3$; $164$ and $10\,496$ for $q=11$, $n=4$; $494$ and $31\,616$ for $q=11$, $n=5$; $1\,286$ and $82\,304$ for $q=11$, $n=6$; $54$ and $4\,536$ for $q=12$, $n=3$; $219$ and $18\,396$ for $q=12$, $n=4$; $714$ and $59\,976$ for $q=12$, $n=5$; and $2\,001$ and $168\,084$ for $q=12$, $n=6$. There are $378\,224$ cases in total. An independent exact checker with rational arithmetic verifies the coverage, every dual inequality and every margin. The smallest certified lower bounds for $q=11$ and $n=3,4,5,6$ are $46/3$, $500/9$, $2\,127/22$ and $120\,994/715$. The smallest certified lower bounds for $q=12$ and $n=3,4,5,6$ are $157/7$, $7\,471/99$, $45\,803/264$ and $14\,077/65$.
+\end{proof}
+
+We combine the certificates with the concentrated bound and the large-$n$ bound.
+
+\begin{theorem}
+\label{thm:q1112}
+Let $q\in\{11,12\}$ and let $S$ have depth $q$. Then $W_0(S)\ge\Bq_q(n)$ in each of the following cases: $1\le n\le6$, or $n\ge q+1$, or $p_{q-1}>0$.
+\end{theorem}
+
+\begin{proof}
+If $n=1$, then $P\cap L=\{m\}$, $d_q=1$ and $|L|=q$ by Proposition \ref{prop:45}. Hence $W_0=\rho\ge0=\Bq_q(1)$. If $n=2$, then $W_0(S)\ge0$ by Theorem \ref{thm:n2}. Also $\Bq_q(2)=\min_{1\le k\le q}(q-k)(3-k)\le0$, because the value at $k=3$ is $0$. Hence $W_0(S)\ge\Bq_q(2)$.
+
+Suppose next that $3\le n\le6$. If $p_{q-1}>0$, then Theorem \ref{thm:toplayer} gives $W_0(S)\ge\Bq_q(n)$. If $p_{q-1}=0$ and $S$ is concentrated, then Theorem \ref{thm:concband} gives $W_0(S)\ge\Bq_q(n)$. If $p_{q-1}=0$ and $S$ is not concentrated, then Lemma \ref{lem:baseq1112} gives $W_0(S)\ge\Bq_q(n)$.
+
+If $p_{q-1}>0$, Theorem \ref{thm:toplayer} gives the bound for every $n$. Finally, suppose that $n\ge q+1$. If $p_{q-1}>0$, the same theorem gives the bound. If $p_{q-1}=0$, Corollary \ref{cor:largen} gives $W_0(S)\ge\Phi_q(n)$, and Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$ because $n\ge q$. Hence $W_0(S)\ge\Bq_q(n)$. These cases cover the statement.
+\end{proof}
+
+We record the ranges that remain open at these depths.
+
+\begin{remark}
+\label{rem:q1112open}
+For $q=11$ the bound is proved for $n\le6$, for $n\ge12$ and for $p_{10}>0$. The remaining case is $p_{10}=0$ with $7\le n\le11$. For $q=12$ the bound is proved for $n\le6$, for $n\ge13$ and for $p_{11}>0$. The remaining case is $p_{11}=0$ with $7\le n\le12$.
+\end{remark}
+
 \section{The strong-failure threshold}
 \label{sec:threshold}
 
@@ -431,7 +471,7 @@ A second exact certificate package covers $3\le n\le8$ for every profile, includ
 
 For Theorem \ref{thm:threshold}, two independent exact checkers verify the generator list $\Gamma$ and the conductor $c$. They also check the residue distinctness of the $2\,035\,800$ multiset sums, the Ap\'ery level counts and the invariants $|L|$, $d_{25}$, $p_{25}$ and $W_0$. The Python checker also recounts $|L|$ by listing all elements of $L(S)$.
 
-Two further exact checks are recorded. In the realizability analysis, the level filtration holds and the theorem of Kneser applies, while the naive Cauchy-Davenport inequality for $L_a+L_b$ is false; the exact check records $119\,273$ failures. The partial base certificates at $q=11$ and $q=12$ cover $n\le5$ and $n\le4$ in turn; the remaining ranges are open.
+Two further exact checks are recorded. In the realizability analysis, the level filtration holds and the theorem of Kneser applies, while the naive Cauchy-Davenport inequality for $L_a+L_b$ is false; the exact check records $119\,273$ failures. For Lemma \ref{lem:baseq1112}, the exact checker verifies all $378\,224$ profile-cell cases at depths $11$ and $12$ with rational arithmetic and exact margins. The remaining ranges are $p_{q-1}=0$ with $7\le n\le11$ at depth $11$ and with $7\le n\le12$ at depth $12$.
 
 The open problems include the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. They also include the nonattainment of $\Bq_q(n)$ for $q>150$, the support-$\{1,2\}$ conjecture with $p_2\ge1$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself.
 
