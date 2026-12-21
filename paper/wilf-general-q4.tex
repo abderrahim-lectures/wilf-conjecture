@@ -1,0 +1,611 @@
+% Version: v1 (2026-12-21) - the depth-four bound for every profile
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (semantic statement search done; no statement of Conjecture 4.2 as proved)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (regional-sources log 2026-12-21-regional-wilf-general-q4.md)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The depth-four bound for every profile: a proof of Eliahou-Fromentin Conjecture 4.2},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\C}{\binom}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/21}
+
+\begin{document}
+\title{The depth-four bound for every profile: a proof of Eliahou--Fromentin Conjecture 4.2}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ is the number of decomposable elements in the last interval $[c,c+m)$.
+Eliahou and Fromentin conjecture that $W_0(S)\ge-\binom n3$ when $q=4$.
+We prove this bound for every semigroup of depth four, with no restriction on the profile.
+The proof treats the concentrated case, the profiles with $p_2=0$, the profiles with $p_1=1$, the elimination of $P_3$, and the central case with $p_1\ge2$, $p_2\ge1$, $p_3=0$.
+Three standard graded quotient algebras attached to the primitive elements below the conductor give the bounds.
+The condensed form of the theorem of Macaulay controls their Hilbert functions.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, $c=\max(\mathbb N\setminus S)+1$ its conductor, $P$ its set of primitive elements and $e=|P|$ its embedding dimension. Write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e\,n\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The quantity
+\[
+W(S)=|P|\,|L|-c=e\,n-c
+\]
+is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$. The conjecture is known for $e\le3$ \cite{FrobergGottliebHaggkvist1987}, for $c\le3m$ \cite[Theorem 1]{Eliahou2018}, for $e\ge m/3$ \cite[Theorem 1]{Eliahou2020}, and for $m\le19$ \cite{KliemStump2022}.
+
+Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and set
+\[
+W_0(S)=n|L|-q\,d_q+\rho,\qquad d_q=|D\cap[c,c+m)|.
+\]
+By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)$, where $p_q=|P\cap[c,c+m)|$. Hence $W_0(S)$ is a lower bound for the Wilf number. For $q\le3$ one has $W_0(S)\ge0$ \cite[Theorem 1.3]{EliahouFromentin2019}. At depth four Eliahou and Fromentin pose the following conjecture.
+
+\begin{conjecture}[{\cite[Conjecture 4.2]{EliahouFromentin2019}}]
+\label{conj:42}
+Let $S$ be a numerical semigroup with $q=4$ and $|P\cap L|=n$. Then $W_0(S)\ge-\binom n3$.
+\end{conjecture}
+
+The concentrated case of this conjecture, where all primitive elements below $c$ lie in the first interval, was proved in \cite[Theorem 3.1]{WilfCorrectedConcentratedBound}. The case $n=2$ was settled at every depth in \cite{WilfN2}. The present paper proves Conjecture \ref{conj:42} for every profile.
+
+\begin{theorem}
+\label{thm:q4all}
+For each numerical semigroup $S$ whose depth equals four, the inequality $W_0(S)\ge-\binom n3$ holds, with $n=|P\cap L|$.
+\end{theorem}
+
+The next remark records the shape of the proof.
+
+\begin{remark}
+\label{rem:cases}
+The proof of Theorem \ref{thm:q4all} treats five cases: concentrated; $p_2=0$; $p_1=1$; $p_1\ge2$, $p_2\ge1$, $p_3>0$; and the central case $p_1\ge2$, $p_2\ge1$, $p_3=0$. Two cutoff semigroups reduce the cases with a primitive in the third level to the case without one.
+\end{remark}
+
+Section \ref{sec:notation} fixes the notation and recalls the identities and the condensed form of the theorem of Macaulay. Section \ref{sec:concentrated} treats the concentrated case. Section \ref{sec:p2zero} treats the profiles with $p_2=0$ and $p_3>0$. Section \ref{sec:p1one} treats the profiles with $p_1=1$. Section \ref{sec:eliminate} reduces the case $p_1\ge2$, $p_2\ge1$, $p_3>0$ to the central case. Section \ref{sec:central} treats the central case $p_1\ge2$, $p_2\ge1$, $p_3=0$. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and recalled identities}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$ and conductor $c$. Put $\rho=4m-c\in[0,m-1]$ and $e_0=m-\rho$. In fact $\rho\le m-2$, because $\rho=m-1$ gives $c=3m+1$ and then $c-1=3m\in S$, a contradiction. For $j\ge0$ let
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\quad S_j=S\cap I_j,\quad P_j=P\cap S_j,\quad p_j=|P_j|,
+\]
+so that $P\cap L=P_1\cup P_2\cup P_3$ and $n=p_1+p_2+p_3$. Also $p_1\ge1$, because $m\in P_1$. Let $S^*=S\setminus\{0\}$ and $D=S^*+S^*$. Let
+\[
+X=\Ap(S,m)=\{x\in S:x-m\notin S\},\qquad X_j=X\cap S_j,
+\]
+with $\alpha_0=1$, $\alpha_j=|X_j|$ for $1\le j\le3$, and $\alpha_4=|X_4\setminus P|$. Then $\alpha_1=p_1-1$ and $P_j\subseteq X_j$ for $j\ge2$.
+
+We recall an identity of Eliahou.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup with depth $q$ and $d_q=|D\cap I_q|$. Then
+\[
+d_q=\sum_{i=0}^{q}\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i .
+\]
+\end{proposition}
+
+At depth four, Proposition \ref{prop:45} gives
+\begin{equation}
+\label{eq:prop45q4}
+d_4=1+\alpha_1+\alpha_2+\alpha_3+\alpha_4,\qquad
+|L|=4+3\alpha_1+2\alpha_2+\alpha_3 .
+\end{equation}
+Since $n=1+\alpha_1+p_2+p_3$ and $W_0=n|L|-4d_4+\rho$, substitution gives
+\begin{equation}
+\label{eq:W0gen}
+W_0-\rho=4(n-1)+(3n-4)\alpha_1+(2n-4)\alpha_2+(n-4)\alpha_3-4\alpha_4 .
+\end{equation}
+
+We use the condensed form of the theorem of Macaulay.
+
+\begin{theorem}[{\cite[Theorem 5.10]{Eliahou2018}, condensed Macaulay}]
+\label{thm:macaulay}
+Let $R=\bigoplus_{i\ge0}R_i$ be a standard graded algebra over a field with Hilbert function $h_i=\dim R_i$. Let $r\ge1$ and let $x\ge r-1$ be the unique real number with $h_r=\binom xr$. Then
+\[
+h_{r-1}\ge\binom{x-1}{r-1},\qquad h_{r+1}\le\binom{x+1}{r+1}.
+\]
+\end{theorem}
+
+The next lemma records the consequences of Theorem \ref{thm:macaulay} that we use.
+
+\begin{lemma}
+\label{lem:macaulay}
+Let $R$ be a standard graded algebra over a field with Hilbert function $(h_i)$. Then
+\begin{align}
+h_2&\le \binom{h_1+1}{2}, \label{eq:21} \tag{2.1}\\
+3h_3&\le (h_1+2)h_2 &&\text{if }h_3>0, \label{eq:22} \tag{2.2}\\
+4h_4&\le (h_1+1)(h_2+h_3) &&\text{if }h_4>0\text{ and }h_1\ge1. \label{eq:23} \tag{2.3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Inequality \eqref{eq:21} is Theorem \ref{thm:macaulay} with $r=1$. For \eqref{eq:22}, write $h_3=\binom y3$ with $y\ge2$. Theorem \ref{thm:macaulay} gives $h_2\ge\binom{y-1}2$ and $h_1\ge y-2$. Hence $y\le h_1+2$ and $3h_3=y\binom{y-1}2\le(h_1+2)h_2$.
+
+For \eqref{eq:23}, write $h_4=\binom x4$ with $x\ge3$. Iterating Theorem \ref{thm:macaulay} gives
+\[
+h_3\ge A:=\binom{x-1}3,\qquad h_2\ge B:=\binom{x-2}2,\qquad h_1\ge x-3.
+\]
+Since $h_1\ge1$, we get $x-1\le h_1+2$ and $2(x-1)/3\le h_1+1$. Also $4\binom x4=xA$ and $2A=\frac{2(x-1)}3B$. Hence
+\[
+4h_4\le(h_1+3)A\le(h_1+1)(A+B)\le(h_1+1)(h_2+h_3).
+\]
+This proves the lemma.
+\end{proof}
+
+\section{The concentrated case}
+\label{sec:concentrated}
+
+We first recall the concentrated bound of the earlier paper. For integers $q\ge4$ and $n\ge1$ put
+\[
+\mathcal B_q(n):=\min_{1\le k\le q}(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr),\qquad
+\mathcal C_q(n):=n^2-\binom{n+q-1}{q-1}.
+\]
+
+\begin{theorem}[{\cite[Theorem 3.1]{WilfCorrectedConcentratedBound}}]
+\label{thm:correctedconc}
+Let $S$ be a concentrated numerical semigroup of depth $q\ge4$ and let $n=|P\cap L|\ge1$. Then
+\[
+W_0(S)-\rho(S)\ \ge\ \mathcal B_q(n)\ \ge\ \mathcal C_q(n)=n^2-\binom{n+q-1}{q-1}.
+\]
+\end{theorem}
+
+At depth four this gives the bound of Conjecture \ref{conj:42} for concentrated profiles.
+
+\begin{corollary}
+\label{cor:concq4}
+For every numerical semigroup $S$ of depth four with concentrated profile $(k,0,0)$, one has $W_0(S)\ge-\binom k3$.
+\end{corollary}
+
+\begin{proof}
+For $k\ge1$ one has $\mathcal B_4(k)=-\binom k3$. Indeed, with $j$ the index in the minimum, the four terms are $3k^2$, $k(k-1)$, $k^2-\binom{k+2}3=-\binom k3$, and $0$. The first two terms are nonnegative, and the last two are at most $0$. Hence the minimum is $-\binom k3$. Theorem \ref{thm:correctedconc} with $q=4$ gives $W_0(S)-\rho(S)\ge-\binom k3$. Since $\rho(S)\ge0$, we get $W_0(S)\ge-\binom k3$.
+\end{proof}
+
+\section{Profiles with $p_2=0$}
+\label{sec:p2zero}
+
+We next treat the profiles $(k,0,s)$ with $k\ge1$ and $s=p_3\ge0$. If $s=0$, this is the concentrated case. Assume that $s>0$. Put
+\[
+T=\langle P_1\rangle\cup[c,\infty).
+\]
+Then $T\subseteq S$ is a numerical semigroup with the same multiplicity $m$ and conductor $c$, and its left primitives are exactly $P_1$. Its profile is $(k,0,0)$ and $P_3\cap T=\emptyset$. Every sum of an element of $P_3$ with a positive element of $S$ is at least $P_3+m\ge(3m-\rho)+m>c$. Hence $L(S)=L(T)\sqcup P_3$ and $|L(S)|=|L(T)|+s$. By \eqref{eq:prop45q4} applied to $T$,
+\[
+|L(T)|=1+3k+2\alpha_2(T)+\alpha_3(T)\ge1+3k.
+\]
+
+Let $x\in I_4\cap D(S)$ with $x\notin D_4(T)$. Choose a positive decomposition $x=a+b$ with $a,b\in S$. Both summands are at most $c-1$, since $x<c+m$ and the other summand is positive. If both summands lie in $T$, then $x\in T$ and $x$ is decomposable in $T$, a contradiction. So one summand, say $a$, lies in $L(S)\setminus L(T)=P_3$. Then
+\[
+b=x-a<c+m-(3m-\rho)=2m.
+\]
+A positive element of $S$ below $2m$ is primitive. Since $P_2=\emptyset$, we have $b\in P_1$. Also $x$ cannot have two summands in $P_3$, because $2P_3\ge6m-2\rho>c+m$ while $x<c+m$. Hence $D_4(T)\subseteq D_4(S)$, every new decomposable element lies in $P_3+P_1$, and
+\[
+0\le d_4(S)-d_4(T)\le sk.
+\]
+Now $n(S)=k+s$ and $n(T)=k$. Using $|L(S)|\ge1+3k+s$, we obtain
+\begin{align*}
+W_0(S)-W_0(T)
+&=s|L(S)|+ks-4\bigl(d_4(S)-d_4(T)\bigr)\\
+&\ge s|L(S)|+ks-4ks=s\bigl(|L(S)|-3k\bigr)\\
+&\ge s(1+s).
+\end{align*}
+Corollary \ref{cor:concq4} gives $W_0(T)\ge-\binom k3$. Hence, for $s>0$,
+\[
+W_0(S)+\binom{k+s}3\ge-\binom k3+s(1+s)+\binom{k+s}3
+=s(1+s)+\sum_{j=0}^{s-1}\binom{k+j}2>0 .
+\]
+This proves the bound $W_0(S)\ge-\binom{k+s}3$.
+
+\section{Profiles with $p_1=1$}
+\label{sec:p1one}
+
+We now treat the profiles $(1,p_2,p_3)$. Write $a=p_2$, $b=p_3$ and $s=a+b$. Then $n=s+1$ and $A=P\cap L=\{m\}\cup P_2\cup P_3$. Put
+\[
+Q=\binom{a+1}2,\qquad P=ab,\qquad R_n=3n(n-1)+\binom n3 .
+\]
+
+\subsection{Cumulative vanishing and exact counts}
+\label{sec:p1counts}
+
+Let $\widetilde A=\{0\}\cup A$ and consider the standard graded algebra $R=\mathbb K[t^\nu u:\nu\in\widetilde A]$. Define
+\[
+J_{\mathrm{Ap}}=(t^\nu u^j:\nu\in j\widetilde A,\ \nu-m\in S),
+\]
+and let $J_{\mathrm{hi}}$ be generated by the monomials $t^\nu u^j$ with $j\ge1$, $\nu\in jA$ and $\nu\ge jm+e_0$. Put $I=J_{\mathrm{Ap}}+J_{\mathrm{hi}}+(U)$ with $U=t^0u$.
+
+A monomial $t^\nu u^j$ lies in $I$ if and only if one of the following holds: (a) $j\ge1$ and $\nu\in(j-1)\widetilde A$; (b) $\nu-m\in S$; (c) $\nu\in jA$ and $\nu\ge jm+e_0$. The degree-one survivors are exactly $X_1$: the monomial $0$ is killed by (a), $m$ by (b), and each element of $P_2\cup P_3$ by (c), because $P_2\cup P_3\subseteq[2m-\rho,\infty)$ and the cutoff is $m+e_0=2m-\rho$. Here $p_1=1$, so $(R/I)_1=0$. Since $R/I$ is generated in degree one, all its positive-degree pieces vanish.
+
+In particular $X_2\cap2A=\emptyset$. Every nonprimitive element of $X_2$ is a sum of exactly two elements of $A$, while $P_2\subset X_2$. Hence $X_2=P_2\sqcup(X_2\cap2A)$ and $\alpha_2=|X_2|=p_2$. Moreover no sum of Ap\'ery elements can contain $m$ as a summand, and
+\[
+3(2m-\rho)=6m-3\rho>4m-\rho=c,\qquad
+4(2m-\rho)=8m-4\rho>5m-\rho=c+m.
+\]
+Hence $X_3\cap3A=\emptyset$ and $Y\cap4A=\emptyset$, where $Y=X_4\cap D$. Every element of $X_3\setminus P_3$ is a sum of two or three elements of $A$, and every element of $Y$ is a sum of two, three or four elements of $A$. Thus
+\[
+\alpha_2=p_2,\qquad \alpha_3=p_3+u,\qquad \alpha_4=b_2+w-o,
+\]
+where
+\[
+u=|X_3\cap2A|,\quad w=|Y\cap3A|,\quad b_2=|Y\cap2A|,\quad
+o=|Y\cap2A\cap3A|.
+\]
+Substituting into \eqref{eq:W0gen} with $\alpha_1=0$ and $n=1+p_2+p_3$ gives
+\begin{equation}
+\label{eq:p1eq1}
+W_0+\binom n3
+=\rho+R_n+(n-4)u-4w-np_2-2np_3-4b_2+4o .
+\end{equation}
+
+\subsection{Elementary bounds}
+\label{sec:p1bounds}
+
+We record six elementary bounds. The first three concern $u$ and $b_2$, the next two concern $w$, and the last combines them.
+\begin{align}
+u&=|X_3\cap2P_2|\le Q=\binom{a+1}2, \label{eq:51} \tag{5.1}\\
+\rho&\ge u, \label{eq:52} \tag{5.2}\\
+b_2&\le Q-u+P, \label{eq:53} \tag{5.3}\\
+w>0&\Longrightarrow 2\rho-m\ge w, \label{eq:54} \tag{5.4}\\
+m&=1+\alpha_1+\alpha_2+\alpha_3+\alpha_4+p_4
+   \ge1+s+u+b_2+w-o, \label{eq:55} \tag{5.5}\\
+w>0&\Longrightarrow 2\rho\ge1+s+u+b_2+2w-o. \label{eq:56} \tag{5.6}
+\end{align}
+Here $p_4=|P\cap I_4|$. For \eqref{eq:51}, an Ap\'ery pair in $X_3$ cannot involve $m$. A pair $P_2+P_3$ is at least $(2m-\rho)+(3m-\rho)=5m-2\rho>c$, and $2P_3$ is larger. Thus only $2P_2$ contributes. For \eqref{eq:52}, $2P_2\ge c-\rho$ and $X_3\subset[3m-\rho,c)\subset[c-\rho,c)$, an interval of length $\rho$. For \eqref{eq:53}, in $Y\cap2A$ pairs involving $m$ are not Ap\'ery and $P_3+P_3>c+m$. At most $Q-u$ values come from $P_2+P_2$ outside $X_3\cap2P_2$, and at most $P=ab$ come from $P_2+P_3$.
+
+For \eqref{eq:54}, an Ap\'ery triple has no $m$ summand and no $P_3$ summand, since $P_3+2P_2\ge7m-3\rho>c+m$. So it lies in $3P_2\subseteq[c+2e_0,c+m)$, an interval of length $(c+m)-(c+2e_0)=2\rho-m$. Formula \eqref{eq:55} counts the Ap\'ery elements. Formula \eqref{eq:56} inserts \eqref{eq:54} into \eqref{eq:55}.
+
+\subsection{The subcase $w=0$}
+\label{sec:p1w0}
+
+If $w=0$, then $o=0$. By \eqref{eq:51}--\eqref{eq:53} and \eqref{eq:p1eq1},
+\begin{align*}
+W_0+\binom n3
+&\ge\rho+R_n+(n-4)u-np_2-2np_3-4(Q-u+P)\\
+&\ge R_n-np_2-2np_3-4(Q+P)\\
+&=\binom n3+b(b+1-a).
+\end{align*}
+We claim that $\binom n3\ge ab$. If $ab=0$, this is clear. If $a=1$ or $b=1$, it is direct. If $a,b\ge2$, then $n\ge5$ and $\binom n3\ge\binom n2\ge ab$. Hence
+\begin{equation}
+\label{eq:p1w0}
+W_0+\binom n3\ge b(b+1)\ge0 .
+\end{equation}
+
+\subsection{The subcase $w>0$}
+\label{sec:p1wpos}
+
+Assume that $w>0$. Then $a\ge1$. Inserting \eqref{eq:56} for $\rho$ and \eqref{eq:53} for $b_2$ into \eqref{eq:p1eq1} gives
+\begin{equation}
+\label{eq:p1wpos}
+W_0+\binom n3\ge K_3+nu-3w,\qquad
+K_3=R_n-\frac72(Q+P)+\frac{1+s}2-np_2-2np_3 .
+\end{equation}
+We apply \eqref{eq:22} to the quotient of $R_A=\mathbb K[t^aq:a\in A]$ by
+\[
+J=J_{\mathrm{Ap}}+(t^\eta q^2:\eta\in2A,\ \eta\ge c).
+\]
+The algebra $R_A/J$ is standard graded and generated in degree one. Its degree-one survivors are $A\setminus\{m\}=P_2\cup P_3$, of size $n-1$. In degree two the killed monomials remove exactly $Y\cap2A$ from $X\cap2A$, leaving $X_3\cap2A$, of size $u$. In degree three the survivors are $X\cap3A=Y\cap3A$, of size $w$. In degree four they are $X\cap4A=Y\cap4A=\emptyset$, and degrees at least five vanish. Multiples of the killed degree-two generators have exponent at least $c+m$, while every higher Ap\'ery survivor is below $c+m$. So degrees three and four are unaffected. The quotient has Hilbert function $(1,n-1,u,w,0,\ldots)$.
+% reproof-ok: "standard graded" names the grading, not a cited fact
+
+Write $w=\binom y3$ with real $y\ge2$. By \eqref{eq:22}, $u\ge\binom{y-1}2$ and $n-1\ge y-2$, so $y\le n+1$ and $3w=y\binom{y-1}2\le yu$. Therefore
+\[
+nu-3w\ge(n-y)u\ge-u\ge-Q .
+\]
+Hence $W_0+\binom n3\ge K_3-Q$. The exact polynomial identity
+\[
+12(K_3-Q)
+=a(a-1)(2a-1)+6ab(a-1)+6ab^2+2b^3+12b^2+16b+6
+\]
+holds. For integers $a\ge1$ and $b\ge0$, every term on the right is nonnegative and the constant term is $6$. Hence $12(K_3-Q)\ge6$. Since $W_0+\binom n3$ is an integer,
+\begin{equation}
+\label{eq:p1wpos2}
+W_0+\binom n3\ge1 .
+\end{equation}
+Together \eqref{eq:p1w0} and \eqref{eq:p1wpos2} prove the bound for $p_1=1$.
+
+\section{Elimination of $P_3$}
+\label{sec:eliminate}
+
+We next reduce the profiles with $p_1\ge2$, $p_2\ge1$ and $p_3>0$ to the case $p_3=0$. Let $s=p_3>0$ and put
+\[
+U=\langle P_1\cup P_2\rangle\cup[c,\infty).
+\]
+Then $U\subseteq S$ has the same multiplicity $m$ and conductor $c$, and its left primitives are exactly $P_1\cup P_2$. Its profile is $(p_1,p_2,0)$ and $P_3\cap U=\emptyset$. As in Section \ref{sec:p2zero}, every sum involving $P_3$ and a positive element of $S$ is at least $c$. Hence $L(S)=L(U)\sqcup P_3$ and $|L(S)|=|L(U)|+s$.
+
+Let $x\in I_4\cap D(S)$ be a decomposable element not in $D_4(U)$, and write $x=a+b$ with $a,b\in S$ positive. Both summands are below $c$, and at least one summand, say $a$, is not in $U$. Hence $a\in L(S)\setminus L(U)=P_3$ and
+\[
+b=x-a<c+m-(3m-\rho)=2m.
+\]
+A positive element of $S$ below $2m$ is primitive. Since $P_3\subseteq[3m-\rho,4m-\rho)$ and $3m-\rho>2m$, and since $P_4\subseteq[c,c+m)$ starts at $c=4m-\rho>2m$, we get $b\in P_1\cup P_2$. Two summands in $P_3$ are impossible because $2P_3\ge6m-2\rho>c+m$. Therefore every new decomposable element lies in $P_3+(P_1\cup P_2)$, and
+\[
+0\le d_4(S)-d_4(U)\le sk,\qquad k=p_1+p_2.
+\]
+Hence
+\begin{equation}
+\label{eq:elim}
+W_0(S)-W_0(U)\ge s\bigl(|L(S)|-3k\bigr).
+\end{equation}
+Now $|L(S)|\ge1+3p_1+2p_2+s$ by \eqref{eq:prop45q4}, $\alpha_2\ge p_2$ and $\alpha_3\ge p_3=s$. Since $k=p_1+p_2$, we get $W_0(S)-W_0(U)\ge s(1+s-p_2)$.
+
+The central case proved in Section \ref{sec:central} gives $W_0(U)\ge-\binom k3$. With $n=k+s$,
+\begin{align*}
+W_0(S)+\binom n3
+&\ge-\binom k3+s(1+s-p_2)+\binom{k+s}3\\
+&=s(1+s-p_2)+\sum_{j=0}^{s-1}\binom{k+j}2\\
+&\ge s\Bigl(1+s-p_2+\binom k2\Bigr).
+\end{align*}
+Since $p_2\le k-2$ and $\binom k2\ge k-2$ for $k\ge3$, the bracket is at least $1+s-p_2+k-2=p_1-1+s\ge s+1$. Hence
+\[
+W_0(S)+\binom n3\ge s(s+1)>0 .
+\]
+This proves the bound when $p_3>0$, and reduces every profile with $p_3>0$ to the central case.
+
+\section{The central case}
+\label{sec:central}
+
+It remains to treat the profiles with $p_1\ge2$, $p_2\ge1$ and $p_3=0$. Put $n=p_1+p_2$, $A=P\cap L=P_1\cup P_2$ and $Y=X_4\cap D=X_4\setminus P$. Recall that $P_1=\{m\}\cup X_1$ with $|X_1|=p_1-1$, and that $P_2\subseteq X_2$.
+
+\subsection{Exact-length counts}
+\label{sec:centralcounts}
+
+Let $jA$ be the exact $j$-fold sumset of $A$, where entries may repeat, and put $\widetilde A=\{0\}\cup A$ and $3\widetilde A=\{0\}\cup A\cup2A\cup3A$. Define
+\[
+\begin{aligned}
+a&=|X_2\cap2A|,& u&=|X_3\cap2A|,& r&=|X_3\cap(3A\setminus2A)|,\\
+b_2&=|Y\cap2A|,& b_3&=|Y\cap(3A\setminus2A)|,&
+b_4&=|Y\cap(4A\setminus3\widetilde A)|,
+\end{aligned}
+\]
+and put $\mathrm{ov}_3=|X_3\cap2A\cap3A|$, $o=|Y\cap2A\cap3A|$, and
+\[
+v=|X_3\cap3A|=r+\mathrm{ov}_3,\qquad
+w=|Y\cap3A|=b_3+o,\qquad z=|Y\cap4A|.
+\]
+Every nonprimitive element of $X_2$ is a sum of exactly two elements of $A$. Every element of $X_3$ is a sum of two or three elements of $A$. Every element of $Y$ is a sum of two, three or four elements of $A$. Hence
+\begin{equation}
+\label{eq:61}
+\alpha_2=p_2+a,\qquad \alpha_3=u+r,\qquad \alpha_4=b_2+b_3+b_4 .
+\end{equation}
+
+\subsection{Hilbert functions}
+\label{sec:centralhilbert}
+
+We record three standard graded quotients generated in degree one. The next lemma supplies the Hilbert functions that give the bounds of the central case.
+
+\begin{lemma}
+\label{lem:hilbert}
+The following standard graded quotients are generated in degree one and have Hilbert functions
+\begin{align}
+H_1&=(1,n-1,a+u+b_2,\ v+w,\ z,\ 0,\ldots), \label{eq:71} \tag{7.1}\\
+H_1'&=(1,n-1,a+u,\ v+w,\ z,\ 0,\ldots), \label{eq:72} \tag{7.2}\\
+H_2&=(1,p_1-1,\ a,\ r,\ b_4,\ 0,\ldots). \label{eq:73} \tag{7.3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $H_1$, take $R_A=\mathbb K[t^aq:a\in A]$ with $\deg(t^aq)=1$ and quotient by
+\[
+J_{\mathrm{Ap}}=(t^\nu q^j:\nu\in jA,\ \nu-m\in S).
+\]
+This is a monomial ideal, because $\nu-m\in S$ and $a\in A\subseteq S$ imply $\nu+a-m\in S$. The degree-$j$ survivors are $X\cap jA$. For $j=1$ they are $A\setminus\{m\}$, of size $n-1$. For $j=2$ they are $(X_2\cap2A)\sqcup(X_3\cap2A)\sqcup(Y\cap2A)$, of size $a+u+b_2$. For $j=3$ they are $(X_3\cap3A)\sqcup(Y\cap3A)$, of size $v+w$. For $j=4$ they are $Y\cap4A$, of size $z$. For $j\ge5$ they vanish, because $jA\ge5m\ge c+m$ while every Ap\'ery element is below $c+m$. This proves \eqref{eq:71}.
+
+For $H_1'$, quotient $R_A/J_{\mathrm{Ap}}$ further by the degree-two monomials $t^\nu q^2$ with $\nu\in2A$ and $\nu\ge c$. These kill exactly the $b_2$ degree-two survivors $Y\cap2A$. Every multiple of such a monomial by a degree-one generator has exponent at least $c+m$, while every degree-three or degree-four Ap\'ery survivor is below $c+m$. Hence no higher-degree survivor is affected, and we get \eqref{eq:72}.
+
+For $H_2$, use the cumulative algebra $R=\mathbb K[t^\nu u:\nu\in\widetilde A]$, the element $U=t^0u$, the ideals $J_{\mathrm{Ap}}$ and $J_{\mathrm{hi}}$ of Section \ref{sec:p1counts}, and $I=J_{\mathrm{Ap}}+J_{\mathrm{hi}}+(U)$. The monomial membership criterion of that section holds for any $A\subseteq S$: (a) $j\ge1$ and $\nu\in(j-1)\widetilde A$; (b) $\nu-m\in S$; (c) $\nu\in jA$ and $\nu\ge jm+e_0$. Counting survivors for $A=P_1\cup P_2$:
+\begin{itemize}
+\item $j=0$: the exponent is $1$.
+\item $j=1$: $0$ is killed by (a), $m$ by (b), and every element of $P_2\subseteq[2m-\rho,3m-\rho)$ by (c), since the cutoff is $m+e_0=2m-\rho$. The survivors are $X_1$, of size $p_1-1$.
+\item $j=2$: new exponents lie in $2A$. Rules (b) and (c) leave exactly the Ap\'ery elements below $2m+e_0=3m-\rho$, namely $X_2\cap2A$, of size $a$.
+\item $j=3$: new exponents are $3A\setminus2A$. The cutoff is $3m+e_0=4m-\rho=c$, so the survivors are exactly $X_3\cap(3A\setminus2A)$, of size $r$.
+\item $j=4$: new exponents are $4A\setminus3\widetilde A$. The cutoff $4m+e_0=5m-\rho=c+m$ is the Ap\'ery bound, so the survivors are exactly $Y\cap(4A\setminus3\widetilde A)$, of size $b_4$.
+\item $j\ge5$: a new exponent is at least $jm\ge5m\ge c+m$, so it is not Ap\'ery and does not survive.
+\end{itemize}
+This proves \eqref{eq:73}.
+\end{proof}
+
+\subsection{Consequences of condensed Macaulay}
+\label{sec:centralmacaulay}
+
+We apply Lemma \ref{lem:macaulay} to the Hilbert functions of Lemma \ref{lem:hilbert}. This gives
+\begin{align}
+h+b_2&\le U_0:=\binom n2,\qquad h:=a+u, \label{eq:74} \tag{7.4}\\
+3h_3&\le(n+1)h,\qquad h_3:=v+w=r+b_3+\mathrm{ov}_3+o, \label{eq:75} \tag{7.5}\\
+4b_4&\le p_1(a+r). \label{eq:76} \tag{7.6}
+\end{align}
+The formula for the size of the Ap\'ery set gives
+\begin{equation}
+\label{eq:mcount}
+m=n+h+r+b_2+b_3+b_4+p_4,\qquad p_4:=|P\cap I_4|\ge0 .
+\end{equation}
+Indeed $m=|\Ap(S,m)|=1+\alpha_1+\alpha_2+\alpha_3+\alpha_4+p_4$, and substitution of \eqref{eq:61} gives $1+(p_1-1)+(p_2+a)+(u+r)+(b_2+b_3+b_4)+p_4=n+h+r+b_2+b_3+b_4+p_4$.
+
+Put $R_n=3n(n-1)+\binom n3$, $S_2'=R_n+(n-4)h-4h_3$ and $S_3=p_1(a+r)-4b_4$. Then $S_3\ge0$ by \eqref{eq:76}. By \eqref{eq:75} and $h\le U_0$ from \eqref{eq:74},
+\[
+S_2'\ge R_n+(n-4)h-\frac43(n+1)h
+=R_n-\frac{n+16}{3}h\ge R_n-\frac{n+16}{3}U_0=0,
+\]
+because $R_n=\frac{n+16}{3}U_0$. From \eqref{eq:W0gen} and \eqref{eq:61}, direct expansion gives
+\begin{align}
+\mathcal W:=W_0+\binom n3
+&=\rho+R_n-np_2+(2n-4)a+(n-4)(u+r)-4(b_2+b_3+b_4)\nonumber\\
+&=\rho+G, \label{eq:77} \tag{7.7}
+\end{align}
+where
+\begin{equation}
+\label{eq:Gdef}
+G:=S_2'+S_3+p_2(a+r)+4\mathrm{ov}_3+4o-np_2-4b_2 .
+\end{equation}
+Also, from \eqref{eq:74} and \eqref{eq:75},
+\begin{equation}
+\label{eq:b3bound}
+b_2\le U_0-h,\qquad b_3\le\frac{n+1}{3}h-r .
+\end{equation}
+
+\subsection{The case $2\rho\le m$}
+\label{sec:centralhalf}
+
+Assume that $2\rho\le m$. There are $n-1$ elements in $A\setminus\{m\}=X_1\cup P_2$. Hence there are $M:=\binom{n+1}3$ unordered triples with repetition from $A\setminus\{m\}$. An Ap\'ery triple cannot use $m$, so every value counted by $h_3=|X\cap3A|$ has a triple representation from $A\setminus\{m\}$. Choose one representation for each value and split it into three groups:
+\begin{itemize}
+\item pure $P_2$ triples, $K_3:=\binom{p_2+2}3$ in number, have value at least $3(2m-\rho)=6m-3\rho\ge5m-\rho=c+m$ when $2\rho\le m$, so none is selected;
+\item triples with exactly two $P_2$ summands and one element of $X_1$, $K_2:=(p_1-1)\binom{p_2+1}2$ in number, have values in $[5m-2\rho,5m-\rho)$, an interval of length $\rho$, so at most $\min(\rho,K_2)$ are selected;
+\item the remaining $M-K_3-K_2$ representations contribute distinct values.
+\end{itemize}
+Therefore, with $Q_0:=K_3+K_2-\min(\rho,K_2)\ge0$ and $C:=M-Q_0\in[0,M]$,
+\begin{equation}
+\label{eq:h3rep}
+h_3\le C .
+\end{equation}
+Using \eqref{eq:77}, \eqref{eq:75} and \eqref{eq:74}, and dropping the nonnegative terms $S_3,p_2(a+r),4\mathrm{ov}_3,4o$ in $G$, we get
+\[
+\mathcal W\ge\rho-np_2+D+nh-4\min\Bigl(\frac{n+1}{3}h,C\Bigr),
+\]
+where $D:=R_n-4U_0=n(n-1)+\binom n3=\frac{n+4}{n+1}M$. Since $0\le C\le M=\frac{n+1}{3}U_0$ and $0\le h\le U_0$, The function in $h$ is linear on the intervals $[0,3C/(n+1)]$ and $[3C/(n+1),U_0]$. It decreases on the first and increases on the second. Hence its minimum is at $h=3C/(n+1)$. Its value there is $D-\frac{n+4}{n+1}C=\lambda(M-C)=\lambda Q_0$, where $\lambda=(n+4)/(n+1)$. Thus
+\[
+\mathcal W\ge\rho-np_2+\lambda Q_0 .
+\]
+The right side is decreasing in $\rho$ for $\rho\le K_2$ and increasing for $\rho\ge K_2$. Its minimum is at $\rho=K_2$, so
+\begin{equation}
+\label{eq:WK}
+\mathcal W\ge K_2+\lambda K_3-np_2 .
+\end{equation}
+We check the boundary cases.
+\begin{itemize}
+\item If $p_2=1$, then $K_2=n-2$ and $K_3=1$. The bound is $\lambda-2=-\frac{n-2}{n+1}>-1$, so integrality gives $\mathcal W\ge0$.
+\item If $p_2=2$ and $p_1\ge3$, then $K_2+K_3-np_2=p_1-3\ge0$.
+\item If $p_2\ge3$, then
+\[
+K_2+K_3-np_2=\frac{p_2}{2}\bigl(p_1(p_2-1)-p_2-1\bigr)
++\frac{p_2(p_2-1)(p_2-2)}6\ge0 .
+\]
+\item If $p_1=p_2=2$, then $n=4$, $K_2=3$, $K_3=4$, and the bound is $3+\frac85\cdot4-8=\frac75>0$.
+\end{itemize}
+Thus $\mathcal W\ge0$ whenever $2\rho\le m$.
+
+\subsection{The case $2\rho>m$}
+\label{sec:centraltwice}
+
+Assume that $2\rho>m$. Put $H:=m+2G$. Since $2\rho>m$, we have $2\mathcal W=2\rho+2G>m+2G=H$. So it is enough to prove $H>0$. Expanding with \eqref{eq:77}, \eqref{eq:mcount} and $h_3=r+b_3+\mathrm{ov}_3+o$ gives
+\begin{equation}
+\label{eq:Hformula}
+H=2R_n+n-2np_2+p_4+2na+(2n-7)(h+r)-7(b_2+b_3+b_4).
+\end{equation}
+By \eqref{eq:76} and \eqref{eq:b3bound},
+\[
+b_2+b_3+b_4\le U_0+\frac{n-2}{3}h-r+b_4 .
+\]
+Substituting in \eqref{eq:Hformula} yields
+\[
+H\ge2R_n+n-2np_2-7U_0+p_4+2n(a+r)-7b_4-\frac{n+7}{3}h .
+\]
+Since $4b_4\le p_1(a+r)$,
+\[
+2n(a+r)-7b_4\ge\Bigl(2n-\frac74p_1\Bigr)(a+r)
+=\frac{p_1+8p_2}{4}(a+r)\ge0 .
+\]
+Dropping this term and $p_4\ge0$, and using $h\le U_0$, we get
+\[
+H\ge2R_n+n-2np_2-7U_0-\frac{n+7}{3}U_0
+=\binom{n+2}{3}-2np_2 .
+\]
+Finally $p_2\le n-2$, so
+\[
+H\ge\binom{n+2}{3}-2n(n-2)
+=\frac{n(n^2-9n+26)}6>0,
+\]
+since $n^2-9n+26$ has discriminant $81-104=-23<0$. Therefore $2\mathcal W>H>0$, so $\mathcal W>0$.
+
+This proves $W_0(S)+\binom n3\ge0$ in the central case. Together with the earlier sections, this proves Theorem \ref{thm:q4all} and Conjecture \ref{conj:42}.
+
+\section{Checks and comments}
+\label{sec:checks}
+
+We list the exact checks behind the finite assertions. All of them use exact integer arithmetic.
+
+The case split of the proof covers every profile. Section \ref{sec:concentrated} treats $p_2=p_3=0$. Section \ref{sec:p2zero} treats $p_2=0$ and $p_3>0$. Section \ref{sec:p1one} treats $p_1=1$. Section \ref{sec:eliminate} reduces $p_1\ge2$, $p_2\ge1$, $p_3>0$ to the central case, and Section \ref{sec:central} treats $p_1\ge2$, $p_2\ge1$, $p_3=0$. Since $p_1\ge1$ always, these cases are exhaustive.
+
+The next remark records the exact enumeration checks.
+
+\begin{remark}
+\label{rem:checks}
+Exact enumeration checks every depth-four semigroup with multiplicity at most $13$: $2\,324\,288$ semigroups, none violating the bound. It confirms the identities and inequalities of the proof. A check through multiplicity $16$ covers $77\,441\,735$ semigroups with no failure.
+\end{remark}
+
+Exact monomial counting confirms the three Hilbert functions \eqref{eq:71}--\eqref{eq:73} on all semigroups with multiplicity at most $13$.
+
+Conjecture \ref{conj:42} alone does not prove the conjecture of Wilf at depth four. By \cite[Proposition 2.2]{EliahouFromentin2019}, one has
+\[
+W(S)=W_0(S)+p_4\,(|L|-4),\qquad p_4=|P\cap[c,c+m)|.
+\]
+So one needs a lower bound on the top-layer contribution $p_4(|L|-4)$. The target $W_0(S)\ge0$ is also false at depth four: the semigroup $\langle14,22,23\rangle\cup[56,\infty)$ has $W_0(S)=-1$. Eliahou--Fromentin Conjecture 4.3 is false as stated \cite{WilfDepth4Examples}. The conjecture of Wilf in general remains open, and a complete formal proof is not yet available.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfCorrectedConcentratedBound}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfDepth4Examples}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Depth-four counterexamples and a refutation of Eliahou--Fromentin Conjecture 4.3. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Fr\"oberg et~al.(1987)]{FrobergGottliebHaggkvist1987}
+Fr\"oberg, R., Gottlieb, C., H\"aggkvist, R.: On numerical semigroups. Semigroup Forum 35, 63--83 (1987).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). arXiv:1909.03699.
+
+\bibitem[Kliem and Stump(2022)]{KliemStump2022}
+Kliem, J., Stump, C.: A new face iterator for polyhedra and for more general finite locally branched lattices. Discrete Comput. Geom. 67, 1147--1173 (2022).
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}
