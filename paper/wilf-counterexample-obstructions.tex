@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-21) - Cisto unbounded drop, Apéry multiplicity bound and Frobenius duality, refined matching bound and the p_q=1 frontier
+% Version: v3 (2026-12-21) - |L|<=3q+7 at q>=41, p_q=1 non-realisability and q=9 frontier, sharp defect theorem, almost symmetric bounds
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -52,7 +52,7 @@
 }
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
-\enlargethispage{10pt}
+\enlargethispage{25pt}
 \begin{abstract}
 Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
 Write $L=S\cap[0,c)$, $n=|P\cap L|$ and $q=\lceil c/m\rceil$.
@@ -62,7 +62,7 @@ We derive a sparse partner bound and extend the exclusion to $|L|\le3q+1$ when $
 We prove that every numerical semigroup with $q\ge4$ and $|L|\le3q-1$ satisfies $W(S)\ge0$.
 We classify the concentrated profile with three left primitives at the sparse boundary.
 We deduce $5\le n$, $p_q<M(n-1)<n-1$ and $e\le2n-2$ for a counterexample.
-We prove that every numerical semigroup with $q\ge41$, $m\ge20$ and $\Delta\le2q+1$ in the dominance-failing case satisfies $W\ge0$.
+We prove that every numerical semigroup with $q\ge41$, $m\ge20$, $\Delta\le2q+1$ and $k\ge2$ in the dominance-failing case satisfies $W\ge0$.
 We classify the concentrated profile with $n=3$ at the sparse boundary: $|L|\ge3q-2$, and equality forces $m=3k$, $X_1=\{4k,5k\}$ and $\rho<k$.
 We deduce that a concentrated semigroup of depth $q\ge5$ with $n=3$ has $|L|\ne3q-1$.
 We reduce the $a_1=q-1$ dominance-failing family to $h\le6$, $D\le21$ and $m\le32$.
@@ -77,7 +77,14 @@ We prove the sharpened Ap\'ery multiplicity bound $m-1\le(e-1)(|L|-q+1)$ and its
 We deduce that $|L|\ge q-1+\lceil m/(e-1)\rceil$ when $e<m$ and $(m,e)\ne(3,2)$.
 We prove the defect criterion $W\ge(e-2)q-\delta$ for $e<m$.
 We prove a refined primitive-aware matching bound.
-We prove that a minimal-depth counterexample with $p_q=1$ satisfies $|L|\ge3q+6$ for $8\le q\le29$, $q\ne9$, and $|L|\ge3q+4$ for $q=9$ and $q=30$.
+We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+7$ satisfies $W(S)\ge0$.
+We prove that the sharp formal $p_q=1$ signatures $\lambda_q$ and $\mu_q$ are not realisable.
+We prove that a minimal-depth counterexample with $p_q=1$ satisfies $|L|\ge3q+6$ for $8\le q\le29$, $q\ne9$, $|L|\ge40$ at $q=9$, and $|L|\ge3q+4$ at $q=30$.
+We prove the sharp Ap\'ery defect inequality $D\le(e-1)\Delta-(e-2)$ for $3\le e<m$, with equality if and only if $D=\Delta=1$.
+We prove $|\mathrm{PF}(S)\cap[1,m-1]|\le e-2$ for every numerical semigroup with $q\ge2$.
+We prove that an almost symmetric semigroup with $q\ge2$ satisfies $|X_q|\le e-1$ and $\alpha_q\le n-1$.
+We prove that an almost symmetric semigroup with $q\ge3$ satisfies $t\ge2|X_q|-1$, with equality only when it is symmetric. We deduce that a non-symmetric almost symmetric semigroup with $q\ge3$ has $t\ge3$.
+We prove that an almost symmetric semigroup with $q\ge3$ and $e\ge3$ satisfies $t\le(e-2)(\Delta+1)$ and $W\ge(e-2)(q-1)+1>0$.
 We refute $\delta\le(e-2)q$ and $u\le2t$.
 \end{abstract}
 
@@ -336,6 +343,108 @@ Every counterexample with $q\ge41$ in the dominance-failing case satisfies $|L|\
 
 \begin{proof}
 The bound $\Delta\le2q+1$ is the negation of $|L|\ge3q+2$. The sharpness is from the formula of Lemma \ref{lem:partner}.
+\end{proof}
+
+We next extend the sparse range to $|L|\le3q+7$ at $q\ge41$. We use three more lemmas.
+
+\begin{lemma}
+\label{lem:selfpair}
+If $d_i=q-A$ and $2i\not\equiv0\pmod m$, then $d_{2i\bmod m}\ge q-2A-2$.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:defeq} to the pair $(i,i)$. The target is $r=2i\bmod m\ne0$, and $\eta_{iir}=2\delta_i-\delta_r-\varepsilon\ge-2$. Hence $d_r\ge2(q-A)-q-2=q-2A-2$.
+\end{proof}
+
+We next record an involution bound.
+
+\begin{lemma}
+\label{lem:involution}
+Let $m$ be even and put $u=m/2$. Then at most $m/2-1$ targets $r$ admit a decomposition $w_r=w_u+w_x$ for some $x\ne0$.
+\end{lemma}
+
+\begin{proof}
+Consider the $m/2-1$ pairs $\{x,x+u\}$ of $j\mapsto j+u\pmod m$ on $\{1,\dots,m-1\}\setminus\{u\}$. The two possible targets are $x$ and $x+u$. If both $w_{x+u}=w_u+w_x$ and $w_x=w_u+w_{x+u}$ held, subtraction would give $2w_u=0$, impossible. For fixed $u$ each target has the unique source $x=r-u\bmod m$. Hence at most one target occurs per pair.
+\end{proof}
+
+We next bound the source pairs.
+
+\begin{lemma}
+\label{lem:sourcepair}
+Let $\lambda$ be a deficit partition of $\Delta$ with multiplicities $n_a$. Let $P_{\mathrm{any}}$ count the unordered source-pair occurrences admissible to a target in $\operatorname{supp}(\lambda)\cup\{0\}$, and let $P_{\mathrm{pos}}$ count those admissible to a positive target. Then
+\[
+D\le B_3(q,\Delta,m):=\min\bigl(P_{\mathrm{any}},\ P_{\mathrm{pos}}+m-1-h\bigr).
+\]
+Also the minimum of $m\Delta-B_3(q,\Delta,m)(q+\Delta)$ over integers $m\ge\max(20,h+1)$ is attained at $m_*=\max(20,h+1+P_{\mathrm{any}}-P_{\mathrm{pos}})$.
+\end{lemma}
+
+\begin{proof}
+A fixed source pair $(i,j)$ has the single target residue $(i+j)\bmod m$. Choosing one witnessing pair for each decomposable target therefore maps the decomposable targets one-to-one into admissible source-pair occurrences, so $D\le P_{\mathrm{any}}$. Decomposable targets with positive deficit lie in $\operatorname{supp}(\lambda)$ and are witnessed by pairs admissible to a positive target, so there are at most $P_{\mathrm{pos}}$ of them. Decomposable targets with zero deficit number at most $m-1-h$. Hence $D\le P_{\mathrm{pos}}+m-1-h$.
+
+Put $f(m)=m\Delta-\min(P_{\mathrm{any}},P_{\mathrm{pos}}+m-1-h)(q+\Delta)$. For $m\le h+1+P_{\mathrm{any}}-P_{\mathrm{pos}}$ we have $f(m)=-mq+\text{constant}$, which decreases with $m$. For larger $m$ we have $f(m)=m\Delta-P_{\mathrm{any}}(q+\Delta)$, which increases with $m$. Hence the minimum over integers $m\ge\max(20,h+1)$ is at $m_*$.
+\end{proof}
+
+We next prove the order-three closure.
+
+\begin{lemma}
+\label{lem:order3}
+Suppose a numerical semigroup with $q\ge41$ has a deficit partition with two parts $a_1,a_2\ge q-2$ at distinct residues $u,v$, and all other deficits at most $4$. Then $u+v\equiv0\pmod m$ and $3u\equiv0\pmod m$.
+\end{lemma}
+
+\begin{proof}
+A nonzero target $r=(u+v)\bmod m$ would satisfy $d_r\ge d_u+d_v-q-1\ge2(q-2)-q-1=q-5\ge36>4$ by \eqref{eq:defeq}. This is impossible, and $r\notin\{u,v\}$ since $u,v\ne0$. Hence $r=0$ and $u+v\equiv0$. For the self-pair $(u,u)$, a nonzero target $r=2u\bmod m$ would satisfy $d_r\ge2(q-2)-q-1=q-5>4$. So $r=v$; it cannot equal $u$ since $u\ne0$ and $2u\equiv0$ would give $v\equiv-u\equiv u$. Thus $2u\equiv v\equiv-u$, that is, $3u\equiv0$.
+\end{proof}
+
+We can now prove the extended sparse range.
+
+\begin{theorem}
+\label{thm:sparse3q7}
+Every numerical semigroup $S$ with $q(S)\ge41$ and $|L(S)|\le3q(S)+7$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:dominanceextension} and the companion paper, it remains to treat $\Delta=|L|-q=2q+7$. Put $\mathcal L=\{r:d_r\ge(q-1)/2\}$ and $k=|\mathcal L|$. By Lemma \ref{lem:deficitidentity} every decomposition has an endpoint in $\mathcal L$. Also $k(q-1)/2\le\Delta=2q+7$ gives $k\le4$ for $q\ge41$.
+
+Write the large deficits as $a_i=q-A_i$ with $1\le A_1\le\dots\le A_k\le(q+1)/2$, and let $R$ be the sum of the remaining deficits. Then $R=2q+7-kq+\sum_{i=1}^kA_i$. Dominance holds when $A_2\ge2A_1+3$ and fails when $A_2\le2A_1+2$.
+
+If $k=0$, then $D=0$ and $W=m\Delta+\rho>0$.
+
+Suppose $k=1$ and dominance holds. By Lemma \ref{lem:selfpair} the large residue is $u=m/2$, and Lemma \ref{lem:involution} gives $D\le m/2-1$. Since $\Delta>q$, we get $m\Delta/(q+\Delta)>m/2>D$, so $W>0$.
+
+Suppose $k=1$ and dominance fails. Then $a_2\ge q-2A_1-2$ and $a_2<(q-1)/2$, so $A_1\ge A_{\min}:=\lfloor(q-3)/4\rfloor+1\ge10$. Every decomposition involves $u$, and for $w_u+w_j=w_r$ we get $d_j-d_r=q-d_u-\eta=A_1-\eta\ge A_1-1$. Since distinct targets have distinct sources and $\sum d_j\le\Delta-q+A_1$, we obtain $D\le(\Delta-q+A_{\min})/(A_{\min}-1)$. An exact check for $41\le q\le1999$ and the bound $(6q+30)/(q-7)<40/3\le20\Delta/(q+\Delta)$ for $q\ge2000$ show $D\le20\Delta/(q+\Delta)$. Hence $W\ge\rho\ge0$.
+
+Suppose $k\ge2$ and dominance holds. By Lemma \ref{lem:selfpair} the top deficit lies at $u=m/2$, and Lemma \ref{lem:involution} bounds the targets witnessed by pairs involving $u$ by $m/2-1$. A decomposition avoiding $u$ has both sources in $R_0=\{r\ne u:d_r\ge A_2-1\}$. Let $v$ be the residue of $a_2$ and $T=R_0\setminus\{v\}$. Then $\sum_{t\in T}d_t\le A_1+A_2+7$, so $|T|\le\lfloor(A_1+A_2+7)/(A_2-1)\rfloor$. This is at most $2$, except at $(A_1,A_2)=(1,5)$ where it is $3$, and it is at most $1$ when $A_1\ge7$. Also $A_1+A_2+7\le(3q+25)/4<q-1$ for $q\ge41$, so no two elements of $T$ form a decomposition. Thus $D\le m/2+|T|\le m/2+3$. For $m\ge20$ and $q\ge41$ one has $m(2q+7)/(3q+7)\ge m/2+3$, so $W\ge\rho\ge0$.
+
+Suppose $k=2$, dominance fails and $A_1\ge7$. Then $R=7+A_1+A_2\le3A_1+9$. There are at most $3$ large-large pairs and at most $R/(A_i-1)$ cross pairs for each large $A_i$, so $P_{\mathrm{any}}\le3+2R/(A_1-1)\le13$. If $m_*\le20$, then $20\Delta-P_{\mathrm{any}}(q+\Delta)\ge20(2q+7)-13(3q+7)=q+49>0$. If $m_*>20$, then $h+1-P_{\mathrm{pos}}\ge7$ and $7(2q+7)-13q=q+49>0$. Hence $W\ge0$.
+
+Suppose $k=3$. Dominance must fail. Put $R=A_1+A_2+A_3-q+7$. Then $R\le A_1+8$ and $R\le3A_1+19/2-q/2$. If $A_1\le3$, then $R<0$ for $q\ge41$. If $4\le A_1\le9$, then $P_{\mathrm{any}}\le6+\lfloor3R/(A_1-1)\rfloor\le12$. If $A_1\ge10$, then $3R/(A_1-1)\le3+27/(A_1-1)\le6$, so again $P_{\mathrm{any}}\le12$. Then either $20\Delta-P_{\mathrm{any}}(q+\Delta)\ge4q+56>0$, or $m_*>20$ and $8(2q+7)-12q=4q+56>0$. Hence $W\ge0$.
+
+Suppose $k=4$. Then $R\le9$ and $A_1\ge12$. A cross pair needs a rest part at least $A_i-1\ge11$, which is impossible. So $P_{\mathrm{any}}\le\binom52=10$, and $20\Delta-10(q+\Delta)=10q+70>0$. Hence $W\ge0$. Finally $k\ge5$ is impossible since $5(q-1)/2>2q+7$ for $q\ge41$.
+
+It remains to treat $k=2$, dominance failing, $A_1\le6$. For $A_1=1,\dots,6$, $A_1\le A_2\le2A_1+2$ and each partition $\mu$ of $R=7+A_1+A_2$, put $\lambda=(q-A_1,q-A_2)\cup\mu$. Exact computation of $h,P_{\mathrm{any}},P_{\mathrm{pos}}$ and the bound of Lemma \ref{lem:sourcepair} leaves exactly the following $13$ shapes:
+\[
+\begin{gathered}
+(1,1,(2,2,1^5)),\ (1,2,(2,1^8)),\ (1,2,(2,2,1^6)),\ (1,2,(2,2,2,1^4)),\\
+(1,2,(3,1^7)),\ (1,2,(3,2,1^5)),\ (2,2,(2,2,1^7)),\ (2,2,(2,2,2,1^5)),\\
+(2,2,(2,2,2,2,1^3)),\ (2,2,(3,2,1^6)),\ (2,2,(3,2,2,1^4)),\ (2,2,(3,3,1^5)),\ (2,2,(4,2,1^5)).
+\end{gathered}
+\]
+Every shape has its two largest deficits in $\{q-1,q-2\}$ and all other deficits at most $4$, so Lemma \ref{lem:order3} forces $3\mid m$. The exact allowed multiplicities $m\ge\max(20,h+1)$ with $m\Delta<B_3(q,\Delta,m)(q+\Delta)$ show that the only allowed multiples of $3$ are:
+\[
+\begin{array}{c|c|c|c}
+\text{case} & \text{shape} & m & \max D\\ \hline
+A & (1,2,(2,2,1^6)) & 21 & 12\\
+A & (1,2,(2,2,1^6)) & 24 & 14\\
+B & (1,2,(3,2,1^5)) & 21 & 10\\
+C & (1,2,(2,2,2,1^4)) & 21 & 12\\
+D & (2,2,(2,2,2,1^5)) & 21 & 12
+\end{array}
+\]
+The other nine shapes have no allowed multiple of $3$, so they satisfy $W\ge0$.
+
+For each of the five cases, an exact Kunz search places the two top deficits at the two order-three roots. It assigns the remaining deficits to residues in a one-to-one way, and it checks every $\rho$ and all Kunz inequalities. It computes $D$ from the Ap\'ery set. The search gives the valid-vector counts $4\,740\,120$, $26\,476\,905$, $1\,111\,110$, $2\,750\,910$ and $12\,928\,890$ and the maximum values of $D$ in the table. For fixed shape, every deficit entry is a constant in $\{1,2,3,4\}$ or a large entry $q-A$ with $A\in\{1,2\}$, while $\delta_r,\varepsilon\in\{0,1\}$ do not depend on $q$. Each Kunz inequality and each equality test is a linear comparison in $q$. An exact check of all coefficient combinations shows that its truth value is constant for $q\ge41$. Hence the $q=41$ counts apply to every $q\ge41$.
+
+For $m=21$ and $D\le12$ we get $W=21(2q+7)+\rho-D(3q+7)\ge6q+63+\rho>0$. For case B with $D\le10$ we get $W\ge12q+77+\rho>0$. For $m=24$ and $D\le14$ we get $W\ge6q+70+\rho>0$. Thus every case satisfies $W>0$, and the theorem follows.
 \end{proof}
 
 \section{The concentrated profile with three left primitives}
@@ -682,12 +791,89 @@ We refute two further inequalities.
 We have $\delta\le(e-2)q$ failing at $S=\langle8,15,27\rangle$, where $e=3$, $q=7$, $\delta=8$ and $(e-2)q=7$. We have $c=53$, $|L|=22$, $t=2$ and $W=13$ there. We have $u\le2t$ failing at $S=\langle17,29,53\rangle$, where $t=2$ and $u=5$; there $c=278$, $|L|=134$ and $W=124$. We find $u\ge t-1$ sharp at $S=\langle3,11,13\rangle$, where $t=2$ and $u=1$.
 \end{remark}
 
-For $3\le e<m$, with $D=m-e$ and $\Delta=|L|-q\ge1$, we record the conjecture
-\begin{conjecture}
-\label{conj:sharp}
-$D\le(e-1)\Delta-(e-2)$, with equality if and only if $D=\Delta=1$.
-\end{conjecture}
-We note that this is equivalent to $m\le(e-1)(|L|-q)+2$. We check it on $6\,134$ semigroups with $3\le e<m$ of genus at most $15$ ($104$ equality cases, all with $D=\Delta=1$) and on $1\,500$ fixed-seed samples, with no failure.
+We next prove the sharp Ap\'ery defect inequality.
+
+\begin{theorem}
+\label{thm:conj4proved}
+For every numerical semigroup with $3\le e<m$ and $\Delta=|L|-q\ge1$, one has $D=m-e\le(e-1)\Delta-(e-2)$, with equality if and only if $D=\Delta=1$.
+\end{theorem}
+
+\begin{proof}
+Put $P'=P\setminus\{m\}$, so $|P'|=e-1$, and put $A_{>0}=\{s\in L\setminus\{0\}:m\nmid s\}$, so $|A_{>0}|=\Delta$. For $\omega\in X\setminus\{0\}$ let $\Phi(\omega)=\{(s,g)\in A_{>0}\times P':s+g=\omega\}$. The sets $\Phi(\omega)$ are disjoint. Also $\Phi(\omega)$ is empty for primitive $\omega\in P'$ and not empty for decomposable $\omega$. Let $U_{\mathrm{used}}$ be the union over the $D$ decomposable elements, and let $U$ be the complement of $U_{\mathrm{used}}$ in $A_{>0}\times P'$. Put $u=|U|$ and $E=|U_{\mathrm{used}}|-D\ge0$; then $D=(e-1)\Delta-u-E$.
+
+Call $g\in P'$ good if $(s,g)\notin U$ for every $s\in A_{>0}$. Every good $g$ is small and lies in $A_{>0}$. If $q_{\mathrm{good}}$ is the number of good primitives, then $q_{\mathrm{good}}\ge e-1-u$. For distinct good $g_1,\dots,g_t$, all ordered pairs $(g_i,g_j)$ with $i\ne j$ are used and collide in pairs at $g_i+g_j$. Hence $E\ge\binom t2\ge\binom{\max(0,e-1-u)}2$. Put $m_0=e-1$. If $u\ge e-2$, then $D\le m_0\Delta-u\le m_0\Delta-(m_0-1)$. If $u\le e-3$, then $D\le m_0\Delta-u-\binom{m_0-u}{2}$. The elementary inequality $u+\binom{m_0-u}{2}\ge m_0-1$, with equality if and only if $m_0-u\in\{1,2\}$, gives the bound.
+
+Assume equality. Then $u+E=m_0-1$, $E=\binom{q_{\mathrm{good}}}2$, $q_{\mathrm{good}}=m_0-u$, every bad primitive has exactly one unused pair, and $m_0-u\in\{1,2\}$. If $u=m_0-1$, then there is one good primitive and $E=0$. A bad primitive at least $c$ forces $\Delta=1$. Otherwise all bad primitives are small, and the unique unused pair of every bad $h$ must be $(g,h)$ with $g$ the good primitive, since otherwise $(h,g)$ and $(g,h)$ collide. Also two bad primitives collide. Hence there is at most one bad primitive, $m_0=2$, $e=3$, $m=2\Delta+2$ and $D=2\Delta-1$. The Wilf inequality for $e=3$ gives $0\le W\le q(1-2\Delta)+5\Delta$, forcing $\Delta\le2$ and $q\le3$. The residual case $m=6$, $e=3$, $\Delta=2$ is excluded by a direct check of all $7\le g<h\le17$. Thus $\Delta=1$.
+
+If $u=m_0-2$, then there are two good primitives and $E=1$, and the good-good collision already accounts for $E=1$. Any small bad $h$ produces a second collision at $g_i+h$, unless its unused source equals both $g_1$ and $g_2$, which is impossible. Hence either there are no bad primitives, and then $m_0=2$ and the same argument for $e=3$ gives $\Delta=1$, or every bad primitive is at least $c$, which forces $\Delta=1$. In all cases $\Delta=1$ and then $D=1$. The converse is immediate.
+\end{proof}
+
+We next record the special-class bounds. We say that a numerical semigroup is almost symmetric when $2g=F+t$, that is, $2|L|+t=c+1$.
+
+\begin{theorem}
+\label{thm:pfbound}
+Every numerical semigroup with $q=\lceil c/m\rceil\ge2$ satisfies $|\PF(S)\cap[1,m-1]|\le e-2$. The bound is sharp for every $e\ge2$.
+\end{theorem}
+
+\begin{proof}
+Let $B=\PF(S)\cap[1,m-1]$. For $x\in B$, $x+m\in S$ and $x+m<2m$, so $x+m$ is primitive. The map $x\mapsto x+m$ maps $B$ one-to-one into $P\setminus\{m\}$, so $|B|+1\le e$. Suppose $|B|=e-1$. Then $P=\{m\}\cup\{m+x:x\in B\}$. For $x,y\in B$, we have $x+m+y\in S$ and $x+m+y\le3m-2<3m$, so it is a sum of at most two generators from $P$. We show $s\bmod m\in B\cup\{0\}$ by induction on $s=x+y$. If $s<m$, then $s+m\in[m+1,2m-1]$ can only be one generator $m+z$ with $z\in B$, so $s=z$. If $s=m$, then $s\bmod m=0$. If $s>m$, then $s+m\in(2m,3m-2)$ is $m+(m+z)$ with $z\in B$, or $(m+z_1)+(m+z_2)$ with $z_1+z_2=s-m<s$ and $0<z_1+z_2<m$. Then induction applies. Thus $H=B\cup\{0\}$ is a finite subsemigroup of the group $\mathbb Z/m\mathbb Z$, hence a subgroup of order $e$. Its elements are $\{0,m/e,2m/e,\dots,(e-1)m/e\}$. Then $P=\{(m/e)e,(m/e)(e+1),\dots,(m/e)(2e-1)\}$. If $m/e>1$, then all generators share a factor greater than $1$, contradicting $\gcd(P)=1$. So $e=m$, $P=\{m,m+1,\dots,2m-1\}$, and the semigroup is $\{0\}\cup[m,\infty)$ with $c=m$ and $q=1$, a contradiction. The family $S_m=\{0\}\cup\{m\}\cup[m+2,\infty)$ has $e=m$ and $|\PF(S_m)\cap[1,m-1]|=m-2$, so the bound is sharp.
+\end{proof}
+
+We next bound the top-level Ap\'ery set for almost symmetric semigroups.
+
+\begin{theorem}
+\label{thm:aSbound}
+Let $S$ be almost symmetric with $q\ge2$. Then $|X_q|=|\PF(S)\cap[1,m-1]|+1\le e-1$ and $\alpha_q=|X_q\setminus P|\le n-1$.
+\end{theorem}
+
+\begin{proof}
+The top-gap bijection $X_q\leftrightarrow\PF(S)\cap[c-m,c-1]$, $x\mapsto x-m$, and the almost-symmetric symmetry $f\mapsto F-f$ on $\PF(S)\setminus\{F\}$ give $|\PF(S)\cap[c-m,c-1]|=|B|+1$ with $B=\PF(S)\cap[1,m-1]$. Hence $|X_q|=|B|+1\le e-1$ by Theorem \ref{thm:pfbound}. Every primitive in $I_q$ lies in $X_q$, so $p_q\le|X_q|$ and $\alpha_q=|X_q|-p_q\le e-1-p_q=n-1$.
+\end{proof}
+
+We next bound the type of an almost symmetric semigroup.
+
+\begin{theorem}
+\label{thm:aStype}
+Let $S$ be almost symmetric with $q\ge3$. Then $t\ge2|X_q|-1$, and $t=|X_q|$ if and only if $t=1$ if and only if $S$ is symmetric.
+\end{theorem}
+
+\begin{proof}
+For $q\ge3$ we have $c-m>m$, so $B$ and $F-B\subseteq\PF(S)$ are disjoint and avoid $F$. Hence $t\ge|B|+|F-B|+1=2|B|+1=2|X_q|-1$. If $t=|X_q|$, then $|X_q|\le1$. Since $X_q\ne\emptyset$, we get $|X_q|=1$ and $t=1$, so $S$ is symmetric. Conversely, if $S$ is symmetric, then $\PF(S)=\{F\}$, $t=1$, and $F\in[c-m,c-1]$, so $|X_q|=1$.
+\end{proof}
+
+We next record a consequence for non-symmetric semigroups.
+
+\begin{corollary}
+\label{cor:aSnonSymmetric}
+Let $S$ be an almost symmetric semigroup with $q\ge3$. If $S$ is not symmetric, then $|X_q|\ge2$ and $t\ge2|X_q|-1\ge3$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:aStype}, $t=|X_q|$ holds if and only if $S$ is symmetric. If $S$ is not symmetric, then $t\ne|X_q|$ and $t\ge2|X_q|-1$. Also $|X_q|\ge2$, since $|X_q|=1$ would give $t=1$ and then $t=|X_q|$. Hence $t\ge3$.
+\end{proof}
+
+We next recall the level decomposition of the Ap\'ery poset.
+
+\begin{proposition}[{\cite[Proposition 4.3]{WilfGraphType}}]
+\label{prop:leveldecomp}
+For $q\ge2$, put $\mu_j:=|(\PF(S)+m)\cap I_j|$ for $1\le j\le q$. Then
+\[
+t=p_q+\alpha_q+\sum_{j=1}^{q-1}\mu_j,\qquad \mu_j\le\alpha_j\ (1\le j\le q-1).
+\]
+\end{proposition}
+
+We next prove the Wilf bound for almost symmetric semigroups.
+
+\begin{theorem}
+\label{thm:aSwilf}
+Let $S$ be almost symmetric with $q\ge3$ and $e\ge3$. Put $\Delta=|L|-q$. Then $\Delta\ge1$, $t\le(e-2)(\Delta+1)$, $W\ge(e-2)(q-1)+1>0$ and $W_0\ge(e-2)(q-1)+1-p_q\Delta$.
+\end{theorem}
+
+\begin{proof}
+By Proposition \ref{prop:leveldecomp}, $t=|X_q|+\sum_{j=1}^{q-1}\mu_j$ with $\mu_j\le\alpha_j$. By Theorem \ref{thm:pfbound} and $|X_q|\le e-1$, we get $t\le e-1+\Delta$. If $e\ge4$, then $e-1+\Delta\le(e-2)(\Delta+1)$ since $(e-3)\Delta\ge1$. If $e=3$, then every $3$-generated semigroup has $t\le2$ by the theorem of Fr\"oberg, Gottlieb and H\"aggkvist recorded in \cite[\S 3.1]{Delgado2020Survey}, while $(e-2)(\Delta+1)=\Delta+1\ge2$ once $\Delta\ge1$. If $\Delta=0$, then $\alpha_j=0$ for $j<q$, $|L|=q$ and $d_q=1+\alpha_q=m-p_q$, so $|X_q|=p_q+\alpha_q=m-1$. Theorem \ref{thm:pfbound} gives $|X_q|\le e-1$, forcing $e=m$. Then maximal embedding dimension gives $t=m-1$, and $2|L|+t=c+1$ yields $\rho=(q-1)(m-2)>m-2$, contradicting $\rho\le m-2$. Thus $\Delta\ge1$. The bounds on $W$ and $W_0$ follow from $W=(e-2)|L|-t+1$ and $W=W_0+p_q\Delta$.
+\end{proof}
+
+We note that equality $t=(e-2)(\Delta+1)$ is attained at $S=\langle3,7,11\rangle$, where $q=3$, $e=3$, $t=2$, $\Delta=1$ and $W=3$.
 
 \section{The refined matching bound and the branch $p_q=1$}
 \label{sec:pq1}
@@ -766,10 +952,10 @@ We can now prove the corrected frontier.
 \begin{theorem}
 \label{thm:pq1frontier}
 Every minimal-depth counterexample with $p_q=1$ satisfies
-\[
-|L(S)|\ge3q+6\quad(8\le q\le29,\ q\ne9),\qquad
-|L(S)|\ge3q+4\quad(q=9\ \text{and}\ q=30).
-\]
+\begin{gather*}
+|L(S)|\ge3q+6\quad(8\le q\le29,\ q\ne9),\\
+|L(S)|\ge40\quad(q=9),\qquad |L(S)|\ge3q+4\quad(q=30).
+\end{gather*}
 \end{theorem}
 
 \begin{proof}
@@ -786,9 +972,26 @@ Let $A=qm-e|L|$ and $B=(q-1)m-(e+\alpha_q)|L(T)|$. The inequality $W(S)<0$ gives
 By Proposition \ref{prop:topheavydelta}, $\delta\ge\lfloor q/2\rfloor-1$. By Lemma \ref{lem:refinedmatch} and \eqref{eq:flowbounds}, the flow bounds hold. Theorem \ref{thm:pqcriterion} holds with $p_q=1$.
 
 An exact integer partition scan runs over all partitions $\lambda$ of $\Delta\le2q+5$ with parts at most $q-1$. It checks all admissible values of the parameters $h$, $n$, $\alpha_q$, $m$ and $\rho$ against these conditions and against \eqref{eq:flowbounds}. The scan returns no partition for $8\le q\le29$, $q\ne9$. It returns a partition at $\Delta=2q+4$ for $q=9$ and for $q=30$. Hence no counterexample exists in the first range, and $|L|\ge3q+4$ at $q=9$ and $q=30$.
+
+We next improve the bound at $q=9$ to $|L|\ge40$. The first case is $\Delta=22$, with the signature $\lambda=(6,4,4,4,4)$: $m=21$, levels $3^1$, $5^4$ and $9^{15}$. Every level-$9$ target lies in $((c+D)\cup(D+D))\cap E$, where $c$ is the unique level-$3$ residue, $D$ the four level-$5$ residues and $E$ the $15$ level-$9$ residues. Exhaustion of all $20\binom{19}{4}=77\,520$ pairs $(c,D)$ gives maximum $12<14$. Since the profile requires $14$ decomposable level-$9$ elements, the signature is not realisable. The divisor criterion of Kneser with $d=7$ also excludes $\rho=0,1$, and $d=7$ is not admissible at $\rho=2$.
+
+The independent partition scan over $\Delta\le30$ checks $14\,958$ partitions and finds exactly $73$ hits. They lie at $\Delta=22$ (one hit), $\Delta=26$ (one hit, $m=28$, $\alpha_q=20$), and at $\Delta=27,28,29,30$ with counts $4,18,15,34$ (all $m\le36$). The $\Delta=26$ hit $\lambda=(6,4^5)$ is not realisable: $p_5=4$ forces $2c\in D$, and exact enumeration of all $328\,900$ pairs with $2c\in D$ gives maximum $18<20$ decomposable level-$9$ targets. The $71$ hits at $\Delta=27,\dots,30$ are excluded by exact carry-form checks over every primitive-profile allocation and every admissible $\rho$: $297+1010+1512+4904=7723$ calls, all with no solution. Hence every minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge40$. The first layer not covered is $\Delta=31$, $|L|=40$.
 \end{proof}
 
 We next record sharp formal families for the relaxation. For $q\ge13$ put $\lambda_q=(q-1,q-2,2,2,1^5)$. Then $h=9$, $\Delta=2q+6$, $n=5$, $p_q=1$, $\alpha_q=10$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=2$, $p_{q-2}=2$, $p_{q-1}=1$. We get $|L|=3q+6$, $A=3q-36$ and the refined flow $15$. For $q\ge30$ put $\mu_q=(q-2,4^3,3^4,2^4,1^4)$. Then $h=16$, $\Delta=q+34$, $n=6$, $p_q=1$, $\alpha_q=4$, $m=22$, $e=7$, $D=15$ and the profile is $p_1=1$, $p_2=1$, $p_{q-4}=3$, $p_{q-3}=1$. We get $|L|=2q+34$ and the refined flow $15$. At $q=30$ this gives $|L|=94=3q+4$, the exception. For $q=9$ put $\lambda=(6,4,4,4,4)$. Then $h=5$, $n=5$, $p_q=1$, $\alpha_q=14$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=1$, $p_3=1$, $p_5=3$. We get $|L|=31=3q+4$.
+
+We next prove that the two families $\lambda_q$ and $\mu_q$ are not realisable as exact primitive profiles.
+
+\begin{proposition}
+\label{prop:nonreal}
+For every allowed $q$ and $\rho$, no numerical semigroup has the primitive profile of $\lambda_q$, and no numerical semigroup has the primitive profile of $\mu_q$.
+\end{proposition}
+
+\begin{proof}
+For $\lambda_q$ ($q\ge13$, $m=21$), use the carry-zone notation $\kappa(r,s)=\varepsilon_t+\mathbf 1_{r+s\ge m}-\varepsilon_r-\varepsilon_s$ with $t=(r+s)\bmod m$. The unique level-$2$ residue $b$ satisfies $p_2=0$, so $w_b$ is decomposable. A decomposition $w_b=w_r+w_s$ with $\ell_b=2$ forces $\ell_r=\ell_s=1$ and $\kappa=0$. There is a unique level-$1$ residue $a$, so $b\equiv2a\pmod{21}$ and $\kappa(a,a)=0$. For $a,b\in A=[1,r^*]$ this gives $2a\le r^*$ and $b=2a\in A$. Hence $\kappa(s,a)\ge0$ and $\kappa(s,b)\ge0$ for every nonzero source $s$, by the zone table. A level $q-1$ target can only be a sum of a level $q-2$ source and $a$ with $\kappa=0$. Indeed, low plus low is at most $4<q-1$, and high plus high is at least $2(q-2)-1>q-1$. Also level $1$ plus level $q-1$ plus $\kappa\ge0$ exceeds $q-1$. There are only $\alpha_{q-2}=2$ level $q-2$ sources, so at most $2$ level $q-1$ Ap\'ery elements are decomposable. The profile requires $\alpha_{q-1}-p_{q-1}=5-1=4$. This is a contradiction.
+
+For $\mu_q$ ($q\ge30$, $m=22$), the unique level-$2$ residue $a$ has all other $20$ nonzero residues at high levels at least $q-4\ge26$. The Kunz inequality at $(a,a)$ forces $2a\equiv0\pmod{22}$: the target $2a\bmod22$ cannot be high, since that would require level at least $26>2+2+1=5$, and it cannot equal $a$. So $a=11$. Translation by $a$ pairs the $20$ high residues into $10$ pairs. If both $x$ and $x+a$ were decomposable, the only possible sources are $a$ plus the other element of the pair. Indeed, high plus high exceeds $q$ and low plus low is at most $5<q-4$. Adding the two equality equations gives $0=4+\kappa(x,a)+\kappa(x+a,a)\ge2$, impossible. Thus at most $10$ high Ap\'ery elements are decomposable, while the formal profile has $20-(3+1+0+0+1)=15$ decomposable high residues. This is a contradiction.
+\end{proof}
 
 We record a correction. We note that an earlier version of the partition scan removed partitions with $\mathrm{mult}(q-1)$ or with $P_{\mathrm{pos}}<h+1-n_{\min}$ before the loop on $n$. The first condition is not sound, because the inequality of $P_{\mathrm{pos}}$ is existential over $n\in[n_{\min},h+1]$ and $h+1-n$ decreases with $n$. We record the missed signature at $q=30$, $\Delta=64$: it is $\lambda=(28,4^3,3^4,2^4,1^4)$, with $h=16$, $n=6$, $\alpha_q=4$, $m=22$, $e=7$ and $D=15$. We find that the corrected scan has no early condition and matches an independent run over all $8\le q\le30$.
 
@@ -805,11 +1008,21 @@ The residual type-I signatures at $q=4$, $n=7,8$ are excluded by the exact level
 
 We record the checks for the later sections. We check the partner bound on $21\,846$ small Kunz vectors and on the range $41\le q\le250$. The bound $|L|\le3q+6$ at $q\ge41$ is Theorem 5.2 of the companion paper \cite{WilfCompletionFrontier}; the partner closure gives a second route to $|L|\le3q+3$ there. We check Theorem \ref{thm:cistodrop} on $252$ Cisto cases and on all $255\,429$ transforms of genus at most $22$. We also check the witnesses $S_{17,6}$, $S_{20,7}$ and $S_{450,150}$.
 
-We check the duality identities of Theorem \ref{thm:duality} and Theorem \ref{thm:reflection} on $1\,724$ small Kunz semigroups and on $4\,006$ grid and gap checks. We check Theorem \ref{thm:multbound} and Conjecture \ref{conj:sharp} on $6\,964$ semigroups of genus at most $15$, on $6\,163$ Kunz vectors and on $6\,134$ cases, with $1\,500$ fixed-seed samples.
+We check the duality identities of Theorem \ref{thm:duality} and Theorem \ref{thm:reflection} on $1\,724$ small Kunz semigroups and on $4\,006$ grid and gap checks. We check Theorem \ref{thm:multbound} and Theorem \ref{thm:conj4proved} on $6\,964$ semigroups of genus at most $15$, on $6\,163$ Kunz vectors and on $6\,134$ cases, with $1\,500$ fixed-seed samples. We also check Theorem \ref{thm:conj4proved} on all $33\,110$ semigroups of genus at most $18$; the $180$ equality cases all have $D=\Delta=1$. We check it on $249\,745$ semigroups with $3\le e<m$ of genus at most $22$; the $321$ equality cases all have $D=\Delta=1$. We check the almost-symmetric theorems on $5\,311\,726$ semigroups of genus at most $28$ with no failure.
 
 We check Lemma \ref{lem:refinedmatch} and Theorem \ref{thm:pq1frontier} by the corrected partition scan over $8\le q\le30$. We find the first hits at $\Delta=22$ for $q=9$ and at $\Delta=64$ for $q=30$. We also check $3\,495$ valid Kunz vectors and the grid $41\le q\le80$.
 
-We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+7$, the branch $p_q=1$ for $q\ge31$, the inequality $\mathcal K\le|L|$ at $n=5$, and Conjecture \ref{conj:sharp} for $e\ge4$ and $\Delta\ge5$. We also leave open Cisto sign preservation, the realisability of the sharp formal signatures, and the machine checks of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
+We check the sparse range of Theorem \ref{thm:sparse3q7} by exact integer computation. The classification gives $13$ eventual shapes and their allowed multiplicities, with $11$ active shapes at each $q=41,\dots,55$, and an independent scan at $q=41,42$ checks $2\,877\,151$ and $2\,934\,812$ partitions. We find from the five exhaustive searches $4\,740\,120$, $26\,476\,905$, $1\,111\,110$, $2\,750\,910$ and $25\,857\,780$ valid Kunz vectors, with maximum $D$ equal to $12,14,10,12,12$. We check the analytic branches in exact rational arithmetic.
+
+We check Proposition \ref{prop:nonreal} and the $q=9$ frontier of Theorem \ref{thm:pq1frontier} by exact computation. We check the pair count for $\lambda=(6,4,4,4,4)$ on $77\,520$ pairs, and the $\Delta=26$ count on $328\,900$ pairs. We scan $14\,958$ partitions over $\Delta\le30$, and the exact carry-form checks make $7\,723$ calls, all with no solution.
+
+We check Theorem \ref{thm:conj4proved} on $33\,110$ semigroups of genus at most $18$ and on $249\,745$ semigroups with $3\le e<m$ of genus at most $22$. We find no violation in the independent finite search for $e=4$ and $\Delta=5$. We check the almost-symmetric theorems on $5\,311\,726$ semigroups of genus at most $28$ and on a Python scan of genus at most $19$.
+
+We extend the Cisto scan to genus $30$. We find $14\,369\,795$ applicable transforms with no sign flip. We find that the minimum of the sign-flip margin is $0$, attained at $\langle4,6,7,9\rangle$. We find that the least genus with embedding-dimension change at most $-2$ is $24$, and with change $-3$ is $28$. For the inequality $\mathcal K\le|L|$ at $n=5$, exact checks cover all $22\,297$ such semigroups of genus at most $22$, with minimum slack $4$, and the case $q=2$ is proved. We find the near-miss witness $\langle147,253,255,262,265\rangle\cup[648,\infty)$ with $|L|=27$ and $\mathcal K=26$.
+
+We prove the sharpened Ap\'ery multiplicity bound and its equality classification in Lean 4 over the project library. So all declarations use only the standard Mathlib axioms.
+
+We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+8$, the branch $p_q=1$ beyond the frontier $|L|\ge40$ at $q=9$ and for $q\ge31$, and the inequality $\mathcal K\le|L|$ at $n=5$. We also leave open Cisto sign preservation in general and the equality cases of Theorem \ref{thm:aSwilf}. We leave open the equality classification of Theorem \ref{thm:conj4proved} beyond the checked range, the bound $|\PF(S)\cap[1,m-1]|\le e-3$ for $q\ge3$ and $e\ge3$, and the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
