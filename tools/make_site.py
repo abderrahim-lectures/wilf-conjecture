@@ -328,7 +328,7 @@ MILESTONES = [
 
 CONJECTURES = [
     (r"**Wilf's conjecture:** $W(S)=e|L|-c\ge0$ for every numerical semigroup $S$.", r"[[wilf1978]]", "open",
-     r"Twenty-one papers: bounds through depth $15$, sparse ranges $|L|\le3q-1$ for all $q\ge2$, $q\ge12$ with $|L|\le2q+18$, $q\ge10$ with $|L|\le2q+13$, $q\ge26$ with $|L|\le2q+50$ and with $|L|\le3q+6$, $q=41$ with $|L|\le141$, $42\le q\le50$ with $|L|\le3q+17$, dominance-failing $q\ge41$ with $|L|\le\lfloor(7q-7)/2\rfloor$, $|L|\le19$ at every depth, $|L|\ge2q+45$ at $19\le q\le25$, top-heavy exclusion $|L|\ge32$ at $q=5$ and $|L|\ge35$ at $q=6$, the sparse range $|L|\le3q+7$ at $q\ge41$, refutations of stronger bounds, and an axiom path with one missing node (the completion inequality)."),
+     r"Twenty-five papers: bounds through depth $15$, sparse ranges $|L|\le3q-1$ for all $q\ge2$, $q\ge12$ with $|L|\le2q+18$, $q\ge10$ with $|L|\le2q+13$, $q\ge26$ with $|L|\le2q+50$ and with $|L|\le3q+6$, $q=41$ with $|L|\le141$, $42\le q\le50$ with $|L|\le3q+17$, dominance-failing $q\ge41$ with $|L|\le\lfloor(7q-7)/2\rfloor$, $|L|\le19$ at every depth, $|L|\ge2q+45$ at $19\le q\le25$, top-heavy exclusion $|L|\ge32$ at $q=5$ and $|L|\ge35$ at $q=6$, the sparse range $|L|\le3q+7$ at $q\ge41$, refutations of stronger bounds, and an axiom path with one missing node (the completion inequality)."),
     (r"**Eliahou–Fromentin Conjecture 4.2:** at depth $q=4$, $W_0(S)\ge-\binom n3$ for every profile.", r"[[ef2019]]", "proved",
      r"Concentrated profiles in Paper 1; all profiles in Paper 14."),
     (r"**Eliahou–Fromentin Conjecture 4.3:** the description of the semigroups where the minimum of $W_0-\rho$ is attained [[ef2019]].", r"[[ef2019]]", "refuted",
