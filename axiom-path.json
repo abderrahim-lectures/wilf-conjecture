@@ -15057,6 +15057,213 @@
    ],
    "refs": [],
    "lean": "research/completion-pq-gapj-4/m8/verify_inv_coset_bound.py"
+  },
+  {
+   "id": "def_bacher_eliahou_normalization",
+   "kind": "definition",
+   "status": "proved",
+   "name": "Bacher Eliahou number equals W_0",
+   "statement": "For a numerical semigroup S with k=|L|, l=n=|P cap L|, r=p_q, s=d_q=m-p_q, q=ceil(c/m), rho=qm-c, Bacher's Eliahou number E=k l+q r-c=k l-q s+rho equals the project invariant W_0=n|L|-q d_q+rho, and W=e|L|-c=W_0+p_q(|L|-q) with E<=W. Verified on all explicit Bacher examples and algebraically from the definitions (sources/bacher-2026.txt lines 47-65).",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/bacher-farey/verify_formulas.py"
+  },
+  {
+   "id": "thm_bacher_theorem12_identities",
+   "kind": "theorem",
+   "status": "checked",
+   "name": "Bacher Theorem 12: E_0 forms (10)-(13) and E=E_0+l x+rho",
+   "statement": "For collision-free h-regular S, E=W_0=E_0(h,a/b,l)+l x+rho with E_0 given by the four equivalent forms (10)-(13); eqs (4),(8),(9), Theorem 13 (E_0<0 unless frac(a/b)=1/h, where E_0=0) and Lemma 15 were checked exactly in 16,128 parameter cases (h<=18, l<=8) and 176 constructed cases, 0 failures. Script research/bacher-farey/verify_identities.py.",
+   "depends_on": [
+    "def_bacher_eliahou_normalization"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/bacher-farey/verify_identities.py"
+  },
+  {
+   "id": "thm_bacher_family_formulas",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact Farey-parameter formulas for collision-free h-regular semigroups",
+   "statement": "Let S be collision-free h-regular with h-Farey interval (a'/b',a/b], l=|P cap L|, excess x, s_i=((l-1)/i), s=((l)/h), q=ceil(c/m), rho=qm-c, Delta=|L|-q. Then |iGamma|=s_i, d_q=s, p_q=m-s, e=l+m-s, q=floor(h a'/b')+x(0), |L|=sum_{i=0}^{h-1} floor((h-i)a'/b') s_i + x, W_0=E_0+l x+rho, W=E_0+l x+rho+(m-s)Delta, and qW=q(E_0+l x+rho)+Delta(E_0+l x+q(m-l)-l Delta). For S_hat(h,a/b,Delta) one has x=0, m=(b+b')(hd+1)-bb'd, rho=phi_h m+(h-b)(hd+1)/b (b=h gives q=a-1, rho=0). Verified on 12 explicit collision-free examples, 2 huge witnesses and 454 constructed members (research/bacher-farey/verify_formulas.py).",
+   "depends_on": [
+    "def_bacher_eliahou_normalization",
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/bacher-farey/verify_formulas.py"
+  },
+  {
+   "id": "thm_bacher_equality_family_phi",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact Phi_q equality family inside Bacher's family",
+   "statement": "For h>=4, a/b=(h-1)/(h-2) (Farey predecessor h/(h-1)), q=h+1 and l>=3, E_0(h,a/b,l)=l^2-C(l+h-1,h)=Phi_q(l); and E_0(3,5/3,l)=Phi_4(l). Hence the Bacher semigroups S_hat(h,a/b,Delta) (Delta a B_h set of size l-1) satisfy W_0-rho=Phi_q(l), giving equality in B_q(l) for q=4,5,6 (where B_q=Phi_q) and W_0-rho=Phi_q(l)>B_q(l) for q>=7, 2<=l<q. Proof from formula (12): phi'_1=1/(h-1), floor(h phi'_1)=1, ceil(1/phi'_1)=h-1. Verified for q=4..61, l=3..40 (2,204 cases) in research/bacher-farey/verify_new_family.py.",
+   "depends_on": [
+    "thm_bacher_family_formulas",
+    "def_phi_q"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/bacher-farey/verify_new_family.py"
+  },
+  {
+   "id": "thm_bacher_type_top",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Top-level Apery elements and type of collision-free h-regular semigroups",
+   "statement": "For every collision-free h-regular S, X = disjoint union_{i=0}^h i Gamma disjoint union P_q; Max X = X_q, so the type is t=|PF(S)|=|X_q|=p_q+alpha_q=m-s+s_h with alpha_q=s_h=((l-1)/h). Hence for l>=3, h>=3, alpha_q>=l+1=n+1 and t=|X_q|, so every Eliahou-negative Bacher semigroup satisfies the record's implications t=|X_q| and alpha_q>=n+1.",
+   "depends_on": [
+    "def_apery",
+    "def_bacher_eliahou_normalization"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/bacher-farey/verify_formulas.py"
+  },
+  {
+   "id": "ex_bacher_smallest_nearmiss",
+   "kind": "example",
+   "status": "checked",
+   "name": "Smallest Eliahou-negative Bacher semigroup is a near-miss",
+   "statement": "<14,22,23>_56 = S_hat(3,5/3,{0,1}): m=14, c=56, q=4, rho=0, n=3, e=7, |L|=13, d_4=10, p_4=4, W_0=E=-1, W=35>0; it is the first of the five genus<=60 Eliahou-negative semigroups of Fromentin quoted by Bacher (lines 66-69), and any semigroup with conductor <56 has genus <56<=60, so conductor 56 is minimal. Exact checks in research/bacher-farey/verify_families.py and verify_formulas.py.",
+   "depends_on": [
+    "def_bacher_eliahou_normalization",
+    "def_W0"
+   ],
+   "refs": [
+    "Bacher2026"
+   ]
+  },
+  {
+   "id": "check_bacher_farey_package",
+   "kind": "example",
+   "status": "checked",
+   "name": "Single-command exact Bacher-Farey verification package",
+   "statement": "bash research/bacher-farey/run_all.sh exits 0: identities 16,128 cases; Theorems 1-2 on 3,238 small semigroups; Theorems 17-20 on 686/4,140/850/1,600 cases; formula checks 14 cases; equality family 2,204 cases; 454 constructed members and 113,435 extended scan members with 0 violations of B_q, band, strict +1 and completion, 45 extended Phi violations, 0 obstruction hits; b=h scan 1,647 Phi violations (q>=4), 0 B_q/strict violations; sharpness at (7,2) and Bacher Figure 4 q=5,|L|=42 checked by verify_sharpness.py.",
+   "depends_on": [
+    "thm_bacher_theorem12_identities",
+    "thm_bacher_family_formulas",
+    "thm_bacher_equality_family_phi",
+    "ex_bacher_smallest_nearmiss"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/bacher-farey/run_all.sh"
+  },
+  {
+   "id": "ex_bacher_strict_sharp_at_7_2",
+   "kind": "example",
+   "status": "checked",
+   "name": "Strict band bound B_q(n)+1 is sharp at (q,n)=(7,2)",
+   "statement": "Two Bacher semigroups S_hat(6,5/4,{0}) (m=9,c=58,q=7,rho=5,n=2,|L|=23,W_0=2,W=34,L_p=0) and S_hat(6,6/5,{0}) (m=11,c=68,q=7,rho=9,n=2,|L|=22,W_0=4,W=64,L_p=1) both satisfy W_0-rho+n L_p=-3=B_7(2)+1, so the strict profile-corrected band bound cannot be improved from +1 to +2. Exact direct checks in research/bacher-farey/verify_sharpness.py (sharpness_results.json).",
+   "depends_on": [
+    "thm_bacher_family_formulas",
+    "def_W0"
+   ],
+   "refs": [
+    "Bacher2026"
+   ],
+   "lean": "research/bacher-farey/verify_sharpness.py"
+  },
+  {
+   "id": "thm_proof_patterns_master_core",
+   "kind": "theorem",
+   "name": "Common-core identity package for W_0, W and completion",
+   "lean": "research/proof-patterns/verify_core.py:check_core",
+   "depends_on": [
+    "def_W0",
+    "def_wilf",
+    "lem_completion_qW_identity",
+    "m8_lem_completion_pq_identity"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "statement": "For every numerical semigroup S with q>=4, d_q=sum_{i=0}^q alpha_i=m-p_q, |L|=sum_{i=0}^{q-1}(q-i)alpha_i, e=n+p_q, W_0=n|L|-q d_q+rho=n|L|-c+q p_q=q p_q-Delta with Delta=c-n|L|, W=e|L|-c=W_0+p_q(|L|-q)=p_q|L|-Delta, and qW=|L|W_0-(|L|-q)(n|L|-c)=q p_q|L|-qDelta. Since |L|>=q, the completion inequality |L|W_0>=(|L|-q)(n|L|-c) is equivalent to W>=0 and to Delta<=p_q|L|; W_0>=0 is equivalent to Delta<=q p_q. Checked exactly on 391,850 enumerated semigroups with no failure.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_proof_patterns_boolean_minimization",
+   "kind": "theorem",
+   "name": "Band threshold minimization: B_q(n) and the concentrated L_q(n)",
+   "lean": "research/proof-patterns/verify_symbolic.py:F_of_array",
+   "depends_on": [
+    "def_phi_q",
+    "thm_general_profile_band_bound",
+    "thm_hom3_band_minimum"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Let B_r=binom(n+r-2,r), H_k=binom(n+k-1,k), and F(t)=n(n-1)(q-1)+sum_{r=2}^k B_r(n(t_r-1)-q) for a strict suffix partition t_2>...>t_k>=1. Then min F = min_k (q-k)(n^2-H_k)=B_q(n); the sum identities sum_{r=2}^k B_r=H_k-n and n sum_{r=2}^k rB_r=(n-1)(kH_k-n) prove F_min(k)=(q-k)(n^2-H_k). Under the concentrated level-window restriction t_r>=max(1,q+2-2r,k+1-r), the minimum is L_q(n)=min_k F_k(q,n) (homology-resolutions-3 Thm 4.1). Exact checks: 24,420 binomial triples, 56 (q,n) Boolean minimizations q<=10, n<=8.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_proof_patterns_m7_Lq3_nonattainment",
+   "kind": "theorem",
+   "name": "Non-attainment of L_q(3) and general L_q non-attainment criterion (m7)",
+   "lean": "research/proof-patterns/verify_m7.py:main",
+   "depends_on": [
+    "thm_hom3_band_minimum",
+    "def_W0",
+    "thm_proof_patterns_boolean_minimization"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019"
+   ],
+   "statement": "For concentrated numerical semigroups of depth q>=8 with n=|P cap L|=3, W_0(S)-rho(S)>=L_q(3)+1; L_q(3) is never attained. The unique minimiser is k*=floor(3(q+1)/4) and L_q(3)=a C(a+2,2)-(a-1)C(q+3-a,2)-3 with a=ceil((q+1)/4). More generally, if the unique minimiser k* of L_q(n) satisfies k*<=q-2, k*>=(q+1)/2 and 3k*>=2q+2, then L_q(n) is not attained by a concentrated semigroup. Exact verifier: q=8..500 and the grid 3<=n<=20, 8<=q<=120 (criterion holds in 1,941 pairs; the only tie in the grid is (16,4)).",
+   "status": "proved"
+  },
+  {
+   "id": "conj_proof_patterns_general_Lq_bound",
+   "kind": "conjecture",
+   "name": "General-profile band-polytope strengthening: W_0-rho+nL_p >= L_q(n)",
+   "lean": "research/proof-patterns/verify_core.py:main",
+   "depends_on": [
+    "thm_proof_patterns_boolean_minimization",
+    "thm_general_profile_band_bound",
+    "thm_hom3_band_minimum"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For every numerical semigroup S of depth q>=4 with n=|P cap L|>=1, W_0(S)-rho(S)+nL_p(S) >= L_q(n):=min_{1<=k<=q} F_k(q,n). Since L_q(n)>=B_q(n), with equality iff q<=6 or n=1 or n>=q, this strengthens the proved profile-corrected band bound in the range q>=7, 2<=n<=q-1 (where L_q>=B_q+1). Checked exactly on 391,850 semigroups (m<=8 depth<=8 plus extended Kunz windows to q=16) with no failure; in the strict range 300,659 semigroups checked, min slack 1. Obstruction to the monotone-band proof: at (q,n)=(8,3) the extremal Boolean array E_6 has F(E_6)=B_8(3)=-38<L_8(3)=-29<Phi_8(3)=-27, so additional realizable-level constraints are necessary.",
+   "status": "open"
+  },
+  {
+   "id": "check_proof_patterns_core_enumeration",
+   "kind": "example",
+   "name": "Exact proof-pattern certificates: identities, bands, master bound and families",
+   "lean": "research/proof-patterns/run_all.sh",
+   "depends_on": [
+    "thm_proof_patterns_master_core",
+    "thm_proof_patterns_boolean_minimization",
+    "conj_proof_patterns_general_Lq_bound",
+    "thm_proof_patterns_m7_Lq3_nonattainment"
+   ],
+   "refs": [
+    "Eliahou2018",
+    "EliahouFromentin2019",
+    "Bacher2026"
+   ],
+   "statement": "bash research/proof-patterns/run_all.sh exits 0 with exact integer arithmetic (no floats). Certificates: 391,850 semigroups checked for all core identities and the master bound (0 failures); 24,741 for the band expansion and compact/e-form identities; 300,659 in the strict range q>=7,2<=n<=q-1; 24,420 binomial identity triples and 1,080 (q,n) checks; families verified exactly: EF m=10..80, depth-5 odd m=19..71, ordinary m<=25 z<=m-2, Bacher (18,10),(78,5), strong witnesses (20,3),(12,5), support-{1,2} S_k k=2..7, Delgado R=2..6, nine q=13 LP-extremal non-concentrated realizations, half-offset q=4,7.",
+   "status": "checked"
   }
  ]
 }
