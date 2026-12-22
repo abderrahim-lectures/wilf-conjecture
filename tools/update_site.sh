@@ -15,6 +15,8 @@ if [ -x "$RESEARCH_IDEAS/tools/scripts/openmathos/omos.sh" ] && [ -f "$OMM_CONFI
   mkdir -p "$AX_DIR"
   OPENMATHOS_CONFIG_DIR="$OMM_CONFIG_DIR" bash "$RESEARCH_IDEAS/tools/scripts/openmathos/omos.sh" \
     get axiom-path/axiom-path.json "$AX_DIR/axiom-path.json" >/dev/null 2>&1 || true
+  # A failed download can leave an error JSON; never merge an empty node list.
+  python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); assert d.get('nodes')" "$AX_DIR/axiom-path.json" 2>/dev/null || rm -f "$AX_DIR/axiom-path.json"
 fi
 
 if [ -f "$AX_DIR/axiom-path.json" ]; then

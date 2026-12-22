@@ -66,6 +66,8 @@ PAPERS = [
      r"Mechanical necessity and realisability for every rational mechanical table, the exact level formula for saturated sumsets, and the classification of negative-gap Boolean activation tables for $8\le q\le16$: exactly the offset-survivors, with $5$, $9$, $17$ and $34$ tables at $q=12,14,15,16$, $65$ in all, each realised by an explicit concentrated semigroup."),
     ("wilf-conjecture-l", "Paper 25", "Conjecture L · proofs at depths seven and ten and equality outside the band regime",
      r"Conjecture L states that $F=W_0-\rho+nL_p\ge L_q(n)$ for every numerical semigroup of depth $q\ge4$. The paper proves $L_q(n)\ge\mathcal B_q(n)$ with equality exactly when $q\le6$, $n=1$ or $n\ge q$; proves $F\ge-19$ at $(7,3)$ and $F\ge-63$ at $(10,3)$ for every profile with $n=3$ by exact rational dual and box-tree certificates; gives $\delta(7,3)=-19$ and $-63\le\delta(10,3)\le-46$; proves equality in Conjecture L at the seven pairs $(7,2..6),(8,2),(8,7)$ outside the band regime; records the conflict grid (1699 of 1701 pairs); proves the integrality obstruction $d=\gcd(n,q)\mid F,\mathcal B_q,\Phi_q,L_q$ and the $(16,4)$ obstruction; and solves the AMED class $e=m-1$ with $F\ge q-2\ge2$ and sharp families. Version 2 proves the sharp $n=2$ bound $F\ge\Phi_q(2)=4-q$, refutes the prediction $\mathcal B_q(2)+\gcd(q,2)$ for every $q\ge9$, and proves $F\ge-1540$ at $(16,4)$."),
+    ("wilf-codimension-stratified", "Paper 26", "Codimension-stratified bounds and interpolation in the codimension",
+     "We study lower bounds on $F=W_0-\\rho+nL_p$ in terms of the codimension $D=m-e$. We prove $F=n(n-1)(q-1)+q(n-1)D-nJ\\ge n(n-1)(q-1)-qD$, a piecewise-linear interpolation between the band numbers, and the exact minimum at codimensions $0,1,2,3$. For $n=2$ we prove $F\\ge2\\lceil q/(D+1)\\rceil-D-3+\\gcd(q,D+1)$, sharp for every $1\\le D\\le q-1$. We classify near-attainment and treat Arf, symmetric, two-generated and pseudo-symmetric semigroups."),
 ]
 
 DEFS = [
@@ -308,7 +310,7 @@ RANGES = [
     (r"$42\le q\le50$ and $|L|\le3q+17$", r"$W\ge0$", r"Paper 20 v3"),
     (r"$q\ge41$, dominance-failing, $|L|\le\lfloor(7q-7)/2\rfloor$", r"$W\ge0$", r"Paper 20 v3"),
     (r"$q\ge41$ and $|L|\le3q+17$", r"$W\ge0$", r"Paper 21 v5"),
-    (r"14 small-depth layers $(5,21),\\dots,(18,65)$", r"$W\ge0$", r"Paper 20 v6"),
+    (r"14 small-depth layers $(5,21),\dots,(18,65)$", r"$W\ge0$", r"Paper 20 v6"),
     (r"$q\le10$ and $m\le31$; $q=7,8,9$ and $m=32$", r"$W\ge0$", r"Paper 15 v7"),
     (r"$q=4,5$ and $|L|\le19$", r"$W\ge0$", r"Paper 20 v3"),
     (r"$q=6,7,8,9$ and $|L|\le20,22,28,29$", r"$W\ge0$", r"Paper 20"),
@@ -403,9 +405,7 @@ def tex_text(s: str) -> str:
     for a, b in TEX_FIX:
         s = re.sub(a, b, s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"\*([^*
-    ("wilf-codimension-stratified", "Paper 26", "Codimension-stratified bounds and interpolation in the codimension",
-     "We study lower bounds on $F=W_0-\\rho+nL_p$ in terms of the codimension $D=m-e$. We prove $F=n(n-1)(q-1)+q(n-1)D-nJ\\ge n(n-1)(q-1)-qD$, a piecewise-linear interpolation between the band numbers, and the exact minimum at codimensions $0,1,2,3$. For $n=2$ we prove $F\\ge2\\lceil q/(D+1)\\rceil-D-3+\\gcd(q,D+1)$, sharp for every $1\\le D\\le q-1$. We classify near-attainment and treat Arf, symmetric, two-generated and pseudo-symmetric semigroups."),\n]+)\*", r"<em>\1</em>", s)
+    s = re.sub(r"\*([^*\n]+)\*", r"<em>\1</em>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"[ \t\n]+", " ", s)
     return s
