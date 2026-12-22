@@ -232,7 +232,7 @@ SIMPLE_PROVED = [
     r"**Sharpness:** for every $q\ge7$ and $2\le n\le q-1$, the profile-corrected bound is never attained: $W_0-\rho+nL_p\ge B_q(n)+1$ (Paper 11). For concentrated profiles the exact band-polytope minimum is $L_q(n)=\min_{1\le k\le q}F_k(q,n)$, with $L_q(n)\ge B_q(n)+1$ and equality only at $(7,2)$ (Paper 11 v4).",
     r"**Bacher families (Paper 22 v2):** for collision-free $h$-regular semigroups the invariants $d_q$, $p_q$, $q$, $|L|$, $W_0$ and $W$ are given by exact formulas in the Farey parameters, with $q=\lfloor ha'/b'\rfloor$; the Bacher-class identity $F=\mathcal B_q^{(h)}(n)+nC$ classifies $F=\mathcal B_q(n)+1$ at the four triples $(4,3,4),(5,2,3),(5,2,5),(7,2,6)$; the explicit family $\widehat S(h,a/b,\Delta)$ with $h=q-1$ and $a/b=(q-2)/(q-3)$ satisfies $W_0-\rho=\Phi_q(n)$, and a non-concentrated family has profile $(1,n-1,0,\dots,0)$ and the same value; the Ap\'ery poset is multiset containment plus isolated top elements and $t=m-s+s_h$, $\alpha_q=s_h$; and the Theorem 17 formula is corrected to $E=s_h(h+\ell-1)/(\ell-1)-\ell>0$.",
     r"**Strong-failure threshold:** the smallest $\rho$ for which $W_0\ge\Phi_q(n)>W_0-\rho$ is $\rho_{\min}=1$, reached at $(q,n)=(25,8)$; the literal minimum over all strong failures is $0$ (Bacher semigroups [[bacher2026]]).",
-    r"**Sparse ranges:** $W\ge0$ for $|L|\le19$ at every depth (Paper 20 v3), for all $q\ge2$ with $|L|\le3q-1$ (Paper 20), for $q\ge12$ with $|L|\le2q+18$ and for $q\ge10$ with $|L|\le2q+13$ (Paper 20), for $q\ge12$ with $|L|\le2q+12$ (Paper 11), for $q\ge26$ with $|L|\le2q+50$ and with $|L|\le3q+6$ (Paper 20 v3), for $q=41$ with $|L|\le141$ and for $42\le q\le50$ with $|L|\le3q+17$ (Paper 20 v3), for dominance-failing deficits at $q\ge41$ with $|L|\le\lfloor(7q-7)/2\rfloor$ (Paper 20 v3), for $q\ge41$ with $|L|\le3q+17$ (Paper 21 v5), for $19\le q\le25$ with $|L|\le2q+47$ (Paper 20 v6), and at the 14 small-depth layers $(5,21),(6,22),(7,24),(8,30),(9,31),(10,42),(11,45),(12,49),(13,50),(14,53),(15,56),(16,59),(17,62),(18,65)$ (Paper 20 v6); the small depths $q=5$ with $|L|\le21$, $q=6,\dots,9$ with $|L|\le27,31,35,39$ and the frontier at depths $10,\dots,18$ with $|L|\le44,47,51,52,55,58,61,64,67$ (Paper 20 v7); the sharper positive-target bound $D\le P_{\mathrm{pos}}+\alpha_q$, the $p_q=1$ bound $|L|\ge2q+46$ and the exclusion of the formal frontier signature at $q=26$, $|L|=88$ (Paper 20 v3); and $W\ge0$ for $19\le q\le25$ and $|L|\le2q+47$, so every counterexample at these depths has $|L|\ge2q+48$ (Paper 20 v6).",
+    r"**Sparse ranges:** $W\ge0$ for $|L|\le19$ at every depth (Paper 20 v3), for all $q\ge2$ with $|L|\le3q-1$ (Paper 20), for $q\ge12$ with $|L|\le2q+18$ and for $q\ge10$ with $|L|\le2q+13$ (Paper 20), for $q\ge12$ with $|L|\le2q+12$ (Paper 11), for $q\ge26$ with $|L|\le2q+50$ and with $|L|\le3q+6$ (Paper 20 v3), for $q=41$ with $|L|\le141$ and for $42\le q\le50$ with $|L|\le3q+17$ (Paper 20 v3), for dominance-failing deficits at $q\ge41$ with $|L|\le\lfloor(7q-7)/2\rfloor$ (Paper 20 v3), for $q\ge41$ with $|L|\le3q+17$ (Paper 21 v5), for $19\le q\le25$ with $|L|\le2q+47$ (Paper 20 v6), and at the 14 small-depth layers $(5,21)$, $(6,22)$, $(7,24)$, $(8,30)$, $(9,31)$, $(10,42)$, $(11,45)$, $(12,49)$, $(13,50)$, $(14,53)$, $(15,56)$, $(16,59)$, $(17,62)$, $(18,65)$ (Paper 20 v6); the small depths $q=5$ with $|L|\le21$, $q=6,\dots,9$ with $|L|\le27,31,35,39$ and the frontier at depths $10,\dots,18$ with $|L|\le44,47,51,52,55,58,61,64,67$ (Paper 20 v7); the sharper positive-target bound $D\le P_{\mathrm{pos}}+\alpha_q$, the $p_q=1$ bound $|L|\ge2q+46$ and the exclusion of the formal frontier signature at $q=26$, $|L|=88$ (Paper 20 v3); and $W\ge0$ for $19\le q\le25$ and $|L|\le2q+47$, so every counterexample at these depths has $|L|\ge2q+48$ (Paper 20 v6).",
     r"**Two left primitives:** if $|P\cap L|=2$, then $W_0\ge0$ at every depth, so $W\ge0$ (Paper 4).",
     r"**Near-miss structure and top-heavy exclusion:** every minimal-depth counterexample is top-heavy ($\alpha_q\ge1$); conductor truncation gives exact identities for the change in $W_0$ and $W$; every minimal-depth counterexample has $|L|\ge32$ at $q=5$, $|L|\ge36$ at $q=6$ and $|L|\ge37,42,45,49$ at $q=7,8,9,10$ (Paper 15 v8); no semigroup with $|L|=15,\dots,31$ at $q=5$ or $|L|=18,\dots,35$ at $q=6$ satisfies the top-heavy signature conditions, the frontier cells being excluded by the Hilbert--Macaulay LP obstruction, the sharpened level window and the level-freezing search; no type-I minimal-depth counterexample at $q=4$ has $n\le14$; every semigroup of depth at most ten and multiplicity at most thirty-one, and of depths seven to nine with multiplicity thirty-two, satisfies Wilf's inequality; concentrated depth-four signatures with seven left primitives satisfy Wilf's inequality for every multiplicity, and both formal signatures are excluded by the linear program, by the optimal additive inequality with constant $3$ and by a perfect-basis obstruction; the constant $3$ is already optimal under the weaker condition $W_{\rm fake}<0$ by an explicit family and an audit of the earlier sample; the level-three capacity bound for $p_3=0$ is sharp on the type-I frontier; every depth-four minimal-depth counterexample has $|L|\ge30$ and the direct Kunz box covers $m\le33$ at $q=7,\dots,10$; and an explicit family shows the full relaxation cannot bound $|L|$ (Paper 15 v10).",
     r"**Graph and type invariants (Paper 19 v6):** the graph--type identity $|V(G)|=m-1-t$, the sharpened type bounds $t\le(e-2)(|L|-q+1)+1$ and $t\le(e-2)(|L|-q)+1$ for $e<m$, the strict bound $t\le(e-2)\tau$ for $\tau\ge2$, the $\tau=1$ locus, the equality classifications at depths two and three, $|L|\ge q+2$ when $3\le e<m$ and $W\le0$, tree-edge dynamics, the offset inequality, Wilf for $|L|\le19$, Conjecture 4.9 of Marashdeh for $q\le2$ and on every gluing and dilation, exact sumset identities for $L$, the cases $K=5$ for all $m$, $K=6$ for $m\ge26$ and $K=7$ for $m\ge38$, refined deficit bounds for the $|L|=20$ cell, the direct Eliahou-negative family with unbounded $n$, the minimum-genus results for the questions of Delgado, the gluing and dilation transformation laws, the equality classifications through genus 33, the Eliahou-graph census through genus 29, $K_g=7$ and $K_g=8$ ($m\ge44$) implying $W\ge0$, the top-window lemma and identity B, and the fixed-genus bound $(e-1)|L|\ge2(m-1)$ for $m\le g\le2m-2$ with the single exception $(9,13)$.",
@@ -643,6 +643,22 @@ def main():
             f' <a class="tl-pdf" href="pdf/{pdf}">Read the paper (PDF)</a></div></li>')
     timeline_html = "".join(timeline_items)
 
+    def result_cards(items, cls):
+        out = []
+        for t in items:
+            mm = re.match(r"^\*\*(.+?)\*\*:?\s*(.*)$", t, re.S)
+            if mm:
+                lead, body = mm.group(1), mm.group(2)
+            else:
+                lead, body = "", t
+            out.append('<article class="res-card ' + cls + '">' +
+                       (f'<div class="res-lead">{render_mixed(lead, cache)}</div>' if lead else '') +
+                       f'<div class="res-body">{render_mixed(body, cache)}</div></article>')
+        return "".join(out)
+    proved_cards = result_cards(SIMPLE_PROVED, "proved")
+    refuted_cards = result_cards(SIMPLE_REFUTED, "refuted")
+    open_cards = result_cards(SIMPLE_OPEN, "open")
+
     defs_html = table(["Symbol", "Meaning"],
                       [(render_mixed(a, cache), render_mixed(b, cache)) for a, b in DEFS],
                       cls="tbl defs")
@@ -713,7 +729,7 @@ def main():
 <title>__TITLE__</title>
 <meta name="description" content="Twenty-seven self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
 <meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="Eighteen papers, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
+<meta property="og:description" content="__NPAPERS__ papers, a timeline of discoveries, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
@@ -763,6 +779,36 @@ h3{font-size:16px;margin:0 0 8px}
 .tl-title{font-size:15.5px;font-weight:650;color:var(--ink)}
 .tl-text{font-size:14.6px;line-height:1.55}
 .tl-pdf{font-size:13px;margin-left:8px;white-space:nowrap}
+.prose p,.prose li,.tl-text,.res-lead,.res-body,.conc-stmt,.conc-ours,.feature p,.box li,.ref-cite,.ref-simple,.cellstate,table.tbl td,table.tbl th{overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.katex{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.res-lead .katex,.res-body .katex,.conc-stmt .katex,.conc-ours .katex,.tl-text .katex,.ref-cite .katex,.ref-simple .katex,.feature p .katex,.prose p .katex{display:inline-block}
+.res-card,.conc-card,.feature,.box,.tl-text{min-width:0;max-width:100%}
+.res-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.res-jump-link{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
+.res-jump-link:hover{border-color:var(--accent);text-decoration:none}
+.res-jump-link b{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);font-variant-numeric:tabular-nums}
+.res-jump-link i,.res-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.res-jump-link.proved i,.res-board.proved .res-dot{background:var(--ok)}
+.res-jump-link.refuted i,.res-board.refuted .res-dot{background:var(--bad)}
+.res-jump-link.open i,.res-board.open .res-dot{background:var(--warn)}
+.res-board{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:16px;padding:18px 20px 20px;box-shadow:var(--shadow);margin:0 0 18px;scroll-margin-top:74px}
+.res-board.proved{border-top-color:var(--ok)}
+.res-board.refuted{border-top-color:var(--bad)}
+.res-board.open{border-top-color:var(--warn)}
+.res-board-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.res-board-head .res-dot{width:11px;height:11px;flex:none}
+.res-board-head h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.res-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:12px;align-items:start}
+.res-card{background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 15px 13px;min-width:0}
+.res-card.proved{border-left-color:var(--ok)}
+.res-card.refuted{border-left-color:var(--bad)}
+.res-card.open{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 6%,var(--surface))}
+.res-lead{font-size:14.2px;font-weight:650;color:var(--ink);line-height:1.45;margin-bottom:4px}
+.res-body{font-size:13.8px;line-height:1.55;color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
+.res-body a,.res-lead a{color:var(--accent)}
+@media (max-width:560px){.res-board{padding:14px 12px 14px}.res-card{padding:10px 12px 11px}}
 .conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
 .conc-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);display:grid;grid-template-rows:auto auto auto;grid-row:span 3;gap:10px}
 @supports (grid-template-rows: subgrid){.conc-card{grid-template-rows:subgrid}}
@@ -841,11 +887,12 @@ footer .omm b{color:var(--ink)}
     </a>
     <div class="navlinks">
       <a href="#problem">Problem</a>
+      <a href="#timeline">Timeline</a>
       <a href="#results">Results</a>
       <a href="#conjectures">Conjectures</a>
       <a href="#progress">Progress</a>
-      <a href="#timeline">Timeline</a>
       <a href="#axiom-path">Axiom path</a>
+      <a href="#lean">Lean</a>
       <a href="#references">References</a>
       <a class="gh" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -891,23 +938,35 @@ footer .omm b{color:var(--ink)}
   </div>
 </section>
 
-<section id="results">
-  <div class="wrap">
-    <h2>Results in simple terms</h2>
-    <p class="sec-sub">The short version of what the series proves, refutes and leaves open. Each item links to the paper and, where relevant, to the reference.</p>
-    <div class="grid2">
-      <div class="box proved"><h3>What is proved</h3><ul>__SIMPLE_PROVED__</ul></div>
-      <div class="box refuted"><h3>What is refuted or corrected</h3><ul>__SIMPLE_REFUTED__</ul></div>
-    </div>
-    <div class="box open" style="margin-top:16px"><h3>What is still open</h3><ul>__SIMPLE_OPEN__</ul></div>
-  </div>
-</section>
-
 <section id="timeline">
   <div class="wrap">
     <h2>Timeline of discoveries</h2>
     <p class="sec-sub">The series in the order the results were found. Each step states what was proved, refuted or corrected, and links to the paper, so a reader can follow the arguments from the first paper to the last.</p>
     <ol class="timeline">__TIMELINE__</ol>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>Results in simple terms</h2>
+    <p class="sec-sub">The short version of what the series proves, refutes and leaves open. Each card links to the paper and, where relevant, to the reference.</p>
+    <div class="res-jump">
+      <a class="res-jump-link proved" href="#res-proved"><i></i>Proved <b>__NPROVED__</b></a>
+      <a class="res-jump-link refuted" href="#res-refuted"><i></i>Refuted or corrected <b>__NREFUTED__</b></a>
+      <a class="res-jump-link open" href="#res-open"><i></i>Still open <b>__NOPEN__</b></a>
+    </div>
+    <div class="res-board proved" id="res-proved">
+      <div class="res-board-head"><span class="res-dot"></span><h3>What is proved</h3><span class="res-count">__NPROVED__</span></div>
+      <div class="res-grid">__SIMPLE_PROVED__</div>
+    </div>
+    <div class="res-board refuted" id="res-refuted">
+      <div class="res-board-head"><span class="res-dot"></span><h3>What is refuted or corrected</h3><span class="res-count">__NREFUTED__</span></div>
+      <div class="res-grid">__SIMPLE_REFUTED__</div>
+    </div>
+    <div class="res-board open" id="res-open">
+      <div class="res-board-head"><span class="res-dot"></span><h3>What is still open</h3><span class="res-count">__NOPEN__</span></div>
+      <div class="res-grid">__SIMPLE_OPEN__</div>
+    </div>
   </div>
 </section>
 
@@ -951,14 +1010,6 @@ footer .omm b{color:var(--ink)}
   </div>
 </section>
 
-<section id="references">
-  <div class="wrap">
-    <h2>References</h2>
-    <p class="sec-sub">Every citation on this page links to the corresponding entry. External links open the DOI or arXiv page.</p>
-    __REFERENCES__
-  </div>
-</section>
-
 <section id="lean">
   <div class="wrap">
     <h2>Lean checks and computations</h2>
@@ -969,6 +1020,14 @@ footer .omm b{color:var(--ink)}
       <div class="feature"><h3>Exact arithmetic</h3><p>Every rational LP certificate and every finite search is checked in exact integer or rational arithmetic; the depth-8 theorem rests on three independent certificate packages, the depth-10 bound on 720,216 exact dual certificates, and the sparse range up to depth 40 on the residue-aware cycle DP.</p></div>
     </div>
     <a class="btn" href="https://github.com/abderrahim-lectures/wilf-conjecture/tree/main/lean" target="_blank" rel="noopener">Browse the Lean checks</a>
+  </div>
+</section>
+
+<section id="references">
+  <div class="wrap">
+    <h2>References</h2>
+    <p class="sec-sub">Every citation on this page links to the corresponding entry. External links open the DOI or arXiv page.</p>
+    __REFERENCES__
   </div>
 </section>
 
@@ -992,8 +1051,11 @@ footer .omm b{color:var(--ink)}
     page = (page.replace("__TITLE__", html.escape(TITLE))
                 .replace("__IDEA__", idea_html).replace("__DEFS__", defs_html)
                 .replace("__FORMAL__", formal_html).replace("__METHODS__", methods_html)
-                .replace("__SIMPLE_PROVED__", lis(SIMPLE_PROVED)).replace("__SIMPLE_REFUTED__", lis(SIMPLE_REFUTED))
-                .replace("__SIMPLE_OPEN__", lis(SIMPLE_OPEN))
+                .replace("__SIMPLE_PROVED__", proved_cards).replace("__SIMPLE_REFUTED__", refuted_cards)
+                .replace("__SIMPLE_OPEN__", open_cards)
+                .replace("__NPROVED__", str(len(SIMPLE_PROVED)))
+                .replace("__NREFUTED__", str(len(SIMPLE_REFUTED)))
+                .replace("__NOPEN__", str(len(SIMPLE_OPEN)))
                 .replace("__TIMELINE__", timeline_html)
                 .replace("__CONJECTURES__", conc_html).replace("__STATUSBAR__", status_bar)
                 .replace("__PROGRESS_TABLE__", progress_table).replace("__RANGES_TABLE__", ranges_table)
