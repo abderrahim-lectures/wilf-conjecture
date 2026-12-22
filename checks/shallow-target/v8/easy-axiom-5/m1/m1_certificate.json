@@ -1,0 +1,328 @@
+{
+  "algebra_grid": {
+    "AO_equality_rows": [
+      [
+        4,
+        1
+      ]
+    ],
+    "A_gt_B_for_q_4_5_6_D_ge_1": true,
+    "A_le_O": true,
+    "A_lt_O_and_B_lt_O_for_D_ge_2": true,
+    "B_lt_O": true,
+    "rows": 11400
+  },
+  "all_checks_passed": true,
+  "kunz_boxes": {
+    "boxes": [
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        11,
+        3
+      ]
+    ],
+    "equality_rows": [
+      {
+        "D_q": 6,
+        "W": 0,
+        "e": 2,
+        "ell": 12,
+        "k": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "m": 4,
+        "q": 6,
+        "rho": 0,
+        "s": 2,
+        "slack": 0
+      },
+      {
+        "D_q": 6,
+        "W": 0,
+        "e": 2,
+        "ell": 10,
+        "k": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "m": 5,
+        "q": 4,
+        "rho": 0,
+        "s": 3,
+        "slack": 0
+      },
+      {
+        "D_q": 10,
+        "W": 0,
+        "e": 2,
+        "ell": 15,
+        "k": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "m": 6,
+        "q": 5,
+        "rho": 0,
+        "s": 4,
+        "slack": 0
+      },
+      {
+        "D_q": 15,
+        "W": 0,
+        "e": 2,
+        "ell": 21,
+        "k": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "m": 7,
+        "q": 6,
+        "rho": 0,
+        "s": 5,
+        "slack": 0
+      }
+    ],
+    "minimum_slack_q4s2": 0,
+    "minimum_slack_row": {
+      "D_q": 6,
+      "e": 2,
+      "k": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "m": 4,
+      "q": 6,
+      "rho": 0,
+      "s": 2,
+      "slack": 0
+    },
+    "new_AB_rows": 74094,
+    "new_A_rows": 74094,
+    "new_Bclean_rows": 74169,
+    "new_not_old_rows": 854,
+    "new_not_old_witness_min": null,
+    "old_range_rows": 73240,
+    "q_ge_4_s_ge_2_rows": 74240,
+    "residual_box_rows": 597,
+    "residual_new_AB_rows": 453,
+    "rows": 211866,
+    "violations_equality_restriction": 0,
+    "violations_lp_bound": 0,
+    "violations_new_range": 0,
+    "violations_node1_scan": 0,
+    "violations_residual_strict": 0,
+    "violations_strict_range": 0
+  },
+  "reproduction_command": "cd research/easy-axiom-5/m1 && python3 verify.py",
+  "weight_multiset_grid": {
+    "N_range": [
+      1,
+      6
+    ],
+    "bound_tight_rows": 53,
+    "multisets_checked": 6310,
+    "q_range": [
+      4,
+      8
+    ]
+  },
+  "witnesses": [
+    {
+      "A_bound": "28",
+      "A_condition": true,
+      "A_strict_condition": false,
+      "B_bound": "841/40",
+      "B_clean_condition": true,
+      "D_q": 14,
+      "P": [
+        10,
+        11,
+        12,
+        25
+      ],
+      "W": 32,
+      "c": 40,
+      "e": 4,
+      "ell": 18,
+      "k": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "label": "W0_q4_residual_newA_equality",
+      "m": 10,
+      "max_AB_bound": "28",
+      "old_range_e2_ge_s_qm1": false,
+      "q": 4,
+      "residual_box": true,
+      "rho": 0,
+      "s": 6,
+      "slack": 32,
+      "w": [
+        0,
+        11,
+        12,
+        23,
+        24,
+        25,
+        36,
+        37,
+        48,
+        49
+      ]
+    },
+    {
+      "A_bound": "21",
+      "A_condition": true,
+      "A_strict_condition": true,
+      "B_bound": "1369/72",
+      "B_clean_condition": true,
+      "D_q": 18,
+      "P": [
+        8,
+        17,
+        18,
+        19
+      ],
+      "W": 48,
+      "c": 48,
+      "e": 4,
+      "ell": 24,
+      "k": [
+        0,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        6
+      ],
+      "label": "W1_q6_new_not_old",
+      "m": 8,
+      "max_AB_bound": "21",
+      "old_range_e2_ge_s_qm1": false,
+      "q": 6,
+      "residual_box": false,
+      "rho": 0,
+      "s": 4,
+      "slack": 48,
+      "w": [
+        0,
+        17,
+        18,
+        19,
+        36,
+        37,
+        38,
+        55
+      ]
+    },
+    {
+      "A_bound": "940/49",
+      "A_condition": true,
+      "A_strict_condition": true,
+      "B_bound": "1681/88",
+      "B_clean_condition": true,
+      "D_q": 20,
+      "P": [
+        8,
+        17,
+        18,
+        27
+      ],
+      "W": 52,
+      "c": 56,
+      "e": 4,
+      "ell": 27,
+      "k": [
+        0,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "label": "W2_q7_new_not_old",
+      "m": 8,
+      "max_AB_bound": "940/49",
+      "old_range_e2_ge_s_qm1": false,
+      "q": 7,
+      "residual_box": false,
+      "rho": 0,
+      "s": 4,
+      "slack": 52,
+      "w": [
+        0,
+        17,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63
+      ]
+    }
+  ]
+}

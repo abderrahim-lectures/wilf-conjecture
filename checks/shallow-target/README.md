@@ -21,3 +21,12 @@ The directories under `v7/` hold the accepted packages of 2026-12-22.
 - `shallow-target-4/m4/verify.py` checks 149,078 Kunz vectors, 278,046 witness pairs, the weighted witness-degree inequality, the boundary D = q - 3 and the slice T = 0, rho = 0.
 - `shallow-target-4/m5/verify.py` rebuilds 135 semigroups of the Delgado family, 12 of the B_3 family, 40 T_{m,k} and the depth-four target illustrations; it checks the all-profile threshold values Phi_q(3), Phi_q(4).
 - `shallow-target-4/m2/verify.py` is the independent audit: 33,281 semigroups of genus at most 18, 153,835 witness-pair checks, 21,778 partitions, the profile table for xi = 4..9, and all 31 finite equality layers through 80,353,381 assignments.
+
+## Version 8 exact checkers
+
+The directories under `v8/` hold the accepted packages of the final reports of 2026-12-22.
+
+- `easy-axiom-5/m1/run_all.sh` runs `verify.py` (6,310 weight-multiset rows, 211,866 Kunz rows, 597 residual-box rows) for the refined witness-pair bound, the clean node-1 ranges and the equality restriction.
+- `easy-axiom-5/followup-m3/run_all.sh` builds and checks `scan_eta1.cpp` (ET1 output SHA-256) and runs `verify.py` (1,359,288 inequality rows, 9,501 restricted-H checks, 72 principal ideals) for the strict S4 theorem and the q=2 and r=1 formulas.
+- `shallow-target-4/m7/verify.py` checks 733 assertions on the half-deficit families and the exact box with 102,756,465 profile rows for the h <= 3 target theorem.
+- `shallow-target-4/m8/verify.py` builds and runs `layer_search.cpp` to check all 19 finite equality layers, the 64 shapes and 2 exceptional u=8 profiles, and the analytic u=8 exclusions.

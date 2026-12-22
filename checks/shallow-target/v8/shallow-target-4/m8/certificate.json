@@ -1,0 +1,343 @@
+{
+  "checks_passed": [
+    "19_finite_layers_zero_profile_matches",
+    "4_requested_layers_independent_python_candidates",
+    "u8_Lemma1_Lemma2_bruteforce_t17_19",
+    "u8_symbolic_64_shapes_2_fails",
+    "u8_fail_forced_targets",
+    "u8fail_q29_60_all_kunz_invalid"
+  ],
+  "direction": "d1",
+  "finite_layer_count": 19,
+  "finite_layers": [
+    {
+      "Delta": 9,
+      "candidates": 323,
+      "eq": 0,
+      "groups": 284,
+      "kunz_valid": 0,
+      "leaves": 718204,
+      "max_m": 42,
+      "profile_matches": 0,
+      "q": 4
+    },
+    {
+      "Delta": 10,
+      "candidates": 351,
+      "eq": 0,
+      "groups": 296,
+      "kunz_valid": 0,
+      "leaves": 1853608,
+      "max_m": 35,
+      "profile_matches": 0,
+      "q": 5
+    },
+    {
+      "Delta": 10,
+      "candidates": 717,
+      "eq": 0,
+      "groups": 627,
+      "kunz_valid": 0,
+      "leaves": 9737264,
+      "max_m": 53,
+      "profile_matches": 0,
+      "q": 4
+    },
+    {
+      "Delta": 11,
+      "candidates": 704,
+      "eq": 0,
+      "groups": 502,
+      "kunz_valid": 0,
+      "leaves": 2926346,
+      "max_m": 41,
+      "profile_matches": 0,
+      "q": 5
+    },
+    {
+      "Delta": 12,
+      "candidates": 230,
+      "eq": 0,
+      "groups": 169,
+      "kunz_valid": 0,
+      "leaves": 16905,
+      "max_m": 32,
+      "profile_matches": 0,
+      "q": 6
+    },
+    {
+      "Delta": 13,
+      "candidates": 494,
+      "eq": 0,
+      "groups": 373,
+      "kunz_valid": 0,
+      "leaves": 105683,
+      "max_m": 40,
+      "profile_matches": 0,
+      "q": 6
+    },
+    {
+      "Delta": 14,
+      "candidates": 346,
+      "eq": 0,
+      "groups": 195,
+      "kunz_valid": 0,
+      "leaves": 26403,
+      "max_m": 32,
+      "profile_matches": 0,
+      "q": 7
+    },
+    {
+      "Delta": 15,
+      "candidates": 120,
+      "eq": 0,
+      "groups": 69,
+      "kunz_valid": 0,
+      "leaves": 525,
+      "max_m": 20,
+      "profile_matches": 0,
+      "q": 8
+    },
+    {
+      "Delta": 16,
+      "candidates": 88,
+      "eq": 0,
+      "groups": 82,
+      "kunz_valid": 0,
+      "leaves": 33953,
+      "max_m": 24,
+      "profile_matches": 0,
+      "q": 9
+    },
+    {
+      "Delta": 17,
+      "candidates": 8,
+      "eq": 0,
+      "groups": 8,
+      "kunz_valid": 0,
+      "leaves": 0,
+      "max_m": 17,
+      "profile_matches": 0,
+      "q": 10
+    },
+    {
+      "Delta": 18,
+      "candidates": 4,
+      "eq": 0,
+      "groups": 3,
+      "kunz_valid": 0,
+      "leaves": 3,
+      "max_m": 8,
+      "profile_matches": 0,
+      "q": 11
+    },
+    {
+      "Delta": 19,
+      "candidates": 3,
+      "eq": 0,
+      "groups": 3,
+      "kunz_valid": 0,
+      "leaves": 5,
+      "max_m": 10,
+      "profile_matches": 0,
+      "q": 12
+    },
+    {
+      "Delta": 20,
+      "candidates": 5,
+      "eq": 0,
+      "groups": 5,
+      "kunz_valid": 0,
+      "leaves": 13,
+      "max_m": 12,
+      "profile_matches": 0,
+      "q": 13
+    },
+    {
+      "Delta": 21,
+      "candidates": 1,
+      "eq": 0,
+      "groups": 1,
+      "kunz_valid": 0,
+      "leaves": 56,
+      "max_m": 10,
+      "profile_matches": 0,
+      "q": 14
+    },
+    {
+      "Delta": 22,
+      "candidates": 2,
+      "eq": 0,
+      "groups": 2,
+      "kunz_valid": 0,
+      "leaves": 420,
+      "max_m": 11,
+      "profile_matches": 0,
+      "q": 15
+    },
+    {
+      "Delta": 23,
+      "candidates": 0,
+      "eq": 0,
+      "groups": 0,
+      "kunz_valid": 0,
+      "leaves": 0,
+      "max_m": 0,
+      "profile_matches": 0,
+      "q": 16
+    },
+    {
+      "Delta": 24,
+      "candidates": 6,
+      "eq": 0,
+      "groups": 6,
+      "kunz_valid": 0,
+      "leaves": 931,
+      "max_m": 15,
+      "profile_matches": 0,
+      "q": 17
+    },
+    {
+      "Delta": 11,
+      "candidates": 1624,
+      "eq": 0,
+      "groups": 820,
+      "kunz_valid": 0,
+      "leaves": 119596258,
+      "max_m": 64,
+      "profile_matches": 0,
+      "q": 4
+    },
+    {
+      "Delta": 12,
+      "candidates": 1753,
+      "eq": 0,
+      "groups": 1217,
+      "kunz_valid": 0,
+      "leaves": 102188290,
+      "max_m": 56,
+      "profile_matches": 0,
+      "q": 5
+    }
+  ],
+  "member": "m8",
+  "python_candidate_crosscheck": {
+    "(4, 9)": {
+      "candidates": 323,
+      "identities_ok": true,
+      "max_m": 42
+    },
+    "(5, 10)": {
+      "candidates": 351,
+      "identities_ok": true,
+      "max_m": 35
+    },
+    "(6, 12)": {
+      "candidates": 230,
+      "identities_ok": true,
+      "max_m": 32
+    },
+    "(7, 14)": {
+      "candidates": 346,
+      "identities_ok": true,
+      "max_m": 32
+    }
+  },
+  "swarm": "smxyo5fti",
+  "u8_fail_forced_targets": {
+    "(1, (2, 2, 2, 1, 1, 1))": {
+      "forced_choices": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    "(1, (3, 2, 2, 1, 1))": {
+      "forced_choices": [
+        [
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    }
+  },
+  "u8_structural_bruteforce": {
+    "17": {
+      "ok": true,
+      "q": 18,
+      "shapes": 64
+    },
+    "18": {
+      "ok": true,
+      "q": 19,
+      "shapes": 64
+    },
+    "19": {
+      "ok": true,
+      "q": 20,
+      "shapes": 64
+    }
+  },
+  "u8_symbolic_profiles": {
+    "fails": [
+      {
+        "A": 5,
+        "A_minus_n": 1,
+        "T": 3,
+        "Tmax": 3,
+        "d": 1,
+        "h": 6,
+        "mu": [
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "n": 4,
+        "rho_zero": false
+      },
+      {
+        "A": 6,
+        "A_minus_n": 1,
+        "T": 3,
+        "Tmax": 3,
+        "d": 1,
+        "h": 7,
+        "mu": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "n": 5,
+        "rho_zero": false
+      }
+    ],
+    "maxA": 9,
+    "maxTmax": 3,
+    "profiles": 128,
+    "shapes": 64
+  },
+  "u8fail_supplement": {
+    "eq": 0,
+    "groups": 612,
+    "kunz_valid": 0,
+    "leaves": 9948,
+    "profile_matches": 2814,
+    "qmax": 60,
+    "qmin": 29
+  }
+}
