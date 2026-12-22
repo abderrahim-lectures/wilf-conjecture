@@ -672,7 +672,7 @@ def main():
     ranges_rows = [(render_mixed(a, cache), render_mixed(b, cache), render_mixed(c, cache)) for a, b, c in RANGES]
     ranges_table = table(["Condition", "Result", "Source"], ranges_rows)
 
-    conc_rows = []
+    conc_cards = []
     for stmt, who, state, ours in CONJECTURES:
         cls = "open"
         sl = state.lower()
@@ -682,10 +682,15 @@ def main():
             cls = "refuted"
         elif sl.startswith("partial"):
             cls = "partial"
-        conc_rows.append((render_mixed(stmt, cache), render_mixed(who, cache),
-                          f'<span class="badge {cls}">{render_mixed(state, cache)}</span>',
-                          render_mixed(ours, cache)))
-    conc_table = table(["Conjecture or problem", "Author", "State", "What this series adds"], conc_rows)
+        conc_cards.append(
+            f'<article class="conc-card {cls}">'
+            f'<div class="conc-top"><span class="badge {cls}">{render_mixed(state, cache)}</span>'
+            f'<span class="conc-who">{render_mixed(who, cache)}</span></div>'
+            f'<div class="conc-stmt">{render_mixed(stmt, cache)}</div>'
+            f'<div class="conc-ours"><span class="conc-label">What this series adds</span>'
+            f'{render_mixed(ours, cache)}</div>'
+            f'</article>')
+    conc_html = '<div class="conc-grid">' + "".join(conc_cards) + '</div>'
 
     ref_items = []
     for i, r in enumerate(REFERENCES, 1):
@@ -770,6 +775,17 @@ h3{font-size:16px;margin:0 0 8px}
 .tl-title{font-size:15.5px;font-weight:650;color:var(--ink)}
 .tl-text{font-size:14.6px;line-height:1.55}
 .tl-pdf{font-size:13px;margin-left:8px;white-space:nowrap}
+.conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:stretch}
+.conc-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.conc-card.proved{border-top-color:var(--ok)}
+.conc-card.refuted{border-top-color:var(--bad)}
+.conc-card.partial{border-top-color:var(--warn)}
+.conc-card.open{border-top-color:var(--open)}
+.conc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.conc-who{font-size:13px;color:var(--muted)}
+.conc-stmt{font-size:15.2px;line-height:1.5;color:var(--ink)}
+.conc-ours{margin-top:auto;font-size:14px;line-height:1.5;background:var(--surface2);border-left:3px solid var(--line);border-radius:0 10px 10px 0;padding:9px 12px}
+.conc-label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .paper-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px;scroll-margin-top:74px}
 .paper-top{display:flex;align-items:center;gap:10px;margin:0 0 9px;flex-wrap:wrap;font-size:15px}
 .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:#eef2ff;border:1px solid #c7d2fe;padding:2px 9px;border-radius:999px}
@@ -909,7 +925,7 @@ footer .omm b{color:var(--ink)}
 <section id="conjectures">
   <div class="wrap">
     <h2>Conjectures of other authors and their state</h2>
-    <p class="sec-sub">Problems stated in the literature, their present state, and what this series contributes to each one. The author entries link to the reference.</p>
+    <p class="sec-sub">Problems stated in the literature, one card each: the conjecture, its author (linked to the reference), its present state, and what this series contributes.</p>
     __CONJECTURES__
   </div>
 </section>
@@ -998,7 +1014,7 @@ footer .omm b{color:var(--ink)}
                 .replace("__SIMPLE_PROVED__", lis(SIMPLE_PROVED)).replace("__SIMPLE_REFUTED__", lis(SIMPLE_REFUTED))
                 .replace("__SIMPLE_OPEN__", lis(SIMPLE_OPEN))
                 .replace("__TIMELINE__", timeline_html)
-                .replace("__CONJECTURES__", conc_table).replace("__STATUSBAR__", status_bar)
+                .replace("__CONJECTURES__", conc_html).replace("__STATUSBAR__", status_bar)
                 .replace("__PROGRESS_TABLE__", progress_table).replace("__RANGES_TABLE__", ranges_table)
                 .replace("__MILESTONES__", lis(MILESTONES))
                 .replace("__CARDS__", "".join(cards))
