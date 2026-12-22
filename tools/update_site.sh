@@ -38,6 +38,13 @@ for i in ("check_q10_base_certificates", "check_q10_p9_direct_certificates"):
     t = "thm_q10_corrected_general_profile_B10"
     if n and t in (n.get("depends_on") or []):
         n["depends_on"] = [x for x in n["depends_on"] if x != t]
+# Break the obstruction citation cycles: the theorem depends on its lemmas,
+# not the other way round.
+for i in ("lem_m2_kdc_closure_q9", "lem_m2_region_allocation_bound_q9", "lem_m2_alloc_refined_cnf"):
+    n = by.get(i)
+    t = "thm_m2_q9_pq1_L_ge_52"
+    if n and t in (n.get("depends_on") or []):
+        n["depends_on"] = [x for x in n["depends_on"] if x != t]
 out = {
     "project": src.get("project", "wilf-conjecture"),
     "title": old.get("title") or src.get("title") or "Wilf's conjecture: corrected Apery bounds, near-miss structure and sparse ranges",

@@ -19735,6 +19735,734 @@
    "refs": [],
    "statement": "Of the 148 open non-concentrated exception profiles at q=7..12,n>=3, 35 are proved: 14 by exact all-cell type-window LP duals (780 Fraction duals, all lb>H-1), 22 by full-alpha exact 3D CAD lower bounds (all n=3 exceptions q=7..11 and 4 of 6 at q=12), with one overlap at q=9,n=3,p=(2,0,1,0^5). Remaining 113 explicitly listed; no counterexample found.",
    "status": "proved"
+  },
+  {
+   "id": "thm_m8_sparse_q41_L_3q29",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse Wilf theorem |L|<=3q+29 for q>=41 (swarm smxym6ggh, m8)",
+   "statement": "Every numerical semigroup S with q(S)>=41 and |L(S)|<=3q+29 satisfies W=e|L|-c>=0; equivalently every counterexample with q>=41 has |L|>=3q+30. Extends thm_m7_sparse_q41_L_3q26 through t=|L|-3q=27,28,29. Proof: order-3 coset covering bound D<=2m/3-1; involution parity lemma; exact B_match max-flow; exact small-q survivor kills; repaired A1=1 k=3 branch. Counts: k=2 dominance-failing eventual shapes 33307/43124/55516; k=2 df counted shapes 3507107060/6972505344/8183073770 with 112937/147344/178784 closure-failing shapes checked and B4-killed (0 survivors); k=2 dominance-holding all closure-holding; t=29 four residual SAT jobs with 83 saved CNFs (re-solved UNSAT by cadical and kissat), plus t=28/29 small-q survivors settled by closure/B_match/parity; 0 SAT. Verifiers verify_t27.py and verify_t28_t29.py exit 0 (coordinator reran, outputs byte-identical). First open layer after this package alone is t=30.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q26",
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": ".ultramath/smxym6ggh/m8/verify_t27.py"
+  },
+  {
+   "id": "lem_m8_order3_coset_covering",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Order-3 coset covering bound D<=2m/3-1 (m8)",
+   "statement": "Let S have deficits d_r, q=ceil(c/m), with mathcal L={r:2d_r>=q-1}={u,v}, d_u=q-A1, d_v=q-A2, all other deficits <=M, and q-A1-A2-1>M, q-2A1-1>M. Then 3|m, {u,v}={m/3,2m/3}, and D=#{r:w_r in S*+S*}<=2m/3-1. Proof: order-3 closure forces u+v=0, 2u=v mod m, 3|m; every decomposable target has source in {u,v}; on each nonzero coset of H={0,u,v} a predecessor map on 3 elements has a positive-weight periodic orbit if all three decompose, giving 0>0; on H at most one of u,v decomposes (det [[1,-2],[-2,1]]=-3). Hence D<=2(m/3-1)+1=2m/3-1.",
+   "depends_on": [
+    "thm_m8_sparse_q41_L_3q29"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m8/verify_t27.py"
+  },
+  {
+   "id": "lem_m8_involution_parity",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Involution parity obstruction at even m (m8)",
+   "statement": "If the largest deficit d_u=q-A1 is unique, all other deficits are <=M with q-2A1-1>M, then m is even and u=m/2. If P={other deficit values >=theta} has odd cardinality and v-A1-1>=theta for all v in P, then no valid Kunz vector with that deficit shape exists at this m: +u maps C_P (residues carrying values in P) into itself, contradicting odd cardinality under a fixed-point-free involution.",
+   "depends_on": [
+    "thm_m8_sparse_q41_L_3q29"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m8/verify_t28_t29.py"
+  },
+  {
+   "id": "lem_m8_a1_k3_repair",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Repair of prior m7 A1=1 k=3 dominance-failing enumeration",
+   "statement": "The prior summary-branches smallq_branches.cpp run_k3 starts A1=2 and omitted the A1=1 k=3 dominance-failing branch. Exact enumeration: cases 36,75,142,252,426,693,1093,1680,2526 for t=18..26; only one B4-negative survivor at t=26, q=41 A=(1,2,21) mu=(2,2,1^5), bad m={22}, killed by order-3 closure (3|m, 3 does not divide 22). For t=27/28/29 the omitted branch has 3727/5409/7736 cases and 5/14/39 B4-survivors, all killed by closure/flow/A1 obstruction lemma. Prior t<=26 theorem unchanged.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q26"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m8/verify_t28_t29.py"
+  },
+  {
+   "id": "check_m8_t27_t28_t29_verify",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verification of sparse layers t=27,28,29 (m8)",
+   "statement": "Coordinator re-ran verify_t27.py and verify_t28_t29.py: exit 0, outputs byte-identical to saved verify_t27.out/verify_t28_t29.out. Checks admissibility, order-3 residue algebra, five-subset lemma, k=1 exact Fraction bounds, k=2 df scans (3507107060/6972505344/8183073770 shapes; 112937/147344/178784 checked closure-failing, all B4-killed), k=2 dh scans, all small-q survivors, 83 saved Kunz CNFs for t=29 jobs re-solved UNSAT by cadical195 and kissat404, A1=1 branch; audit_kunz_sat.py 124 actual semigroups; SHA256SUMS 103/103 OK; sq_t27/28/29.out byte-identical to m7 saved outputs.",
+   "depends_on": [
+    "thm_m8_sparse_q41_L_3q29"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m8/verify_t28_t29.py"
+  },
+  {
+   "id": "check_m4_q9_lrat_manifest",
+   "kind": "example",
+   "status": "checked",
+   "name": "Proof-producing LRAT certificate layer for q=9 carry-form CNFs (m4)",
+   "statement": "Deterministic CNF rebuild from sweep records, CaDiCaL 2.1.2 --lrat proofs, standalone C++ LRAT checker (RUP + RAT groups, active deletions, ID hygiene, final empty clause), independent pure-Python RUP checker, SHA-256 manifest. Verified 500-entry stratified manifest across Delta=37..41: 391 VERIFIED_UNSAT (215,417,420 proof bytes; 1,507,398 RUP additions, 0 RAT) checked by both checkers; 109 EMPTY_PRESAT; all 1,437 available pre-SAT-empty records rebuilt empty; kissat404 cross-check 391/391 UNSAT; self-tests reject six corrupt variants; SAT branch decoded and raw-checked. Coordinator reran run_all.sh exit 0 with failures=0.",
+   "depends_on": [
+    "thm_m2_q9_pq1_L_ge_48"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m4/run_all.sh"
+  },
+  {
+   "id": "lem_m1_level_closure_necessity",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Level-closure necessity and global/regional CNF relaxations for q=9 p_q=1 (m1)",
+   "statement": "For a numerical semigroup with q=9, p_q=1, levels l_r=k_r+eps_r satisfy l_r in [1+eps_r,9], l_{r*}=9, exact multiplicities n_u=mult(9-u) (u<=8), n_9=alpha_q+1, and carry Kunz inequalities l_t<=l_r+l_s+kappa(r,s). Dropping rho/eps/kappa gives global closure l_t<=l_r+l_s+1 with the same multiplicities; fixing rho keeps exact epsilon and kappa (regional closure). Both are necessary conditions, so UNSAT is a sound obstruction. Exact sweep at Delta=41: 13,572 hits (11,014 partitions, 286,875 (hit,rho) calls); global closure UNSAT 2,973 hits = 68,041 calls, SAT 10,599 hits. Coordinator --full rerun exit 0: all 13,572 CNF SHA rebuilt, all 2,973 U re-solved UNSAT by kissat404 (rebuilt and saved explicit CNFs).",
+   "depends_on": [
+    "thm_m3_q9_pq1_L_ge_46",
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m1/scripts/verify_closure_delta41.py"
+  },
+  {
+   "id": "lem_m1_cumulative_kneser_q9",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Cumulative Kneser filter from global level closure (m1)",
+   "statement": "With T_k={r:l_r<=k}, N_k=sum_{u<=k} n_u, global closure implies T_a+T_b subset {0} union T_{a+b+1}; for every d|m, Kneser gives d(ceil(N_a/d)+ceil(N_b/d)-1)<=N_{a+b+1}+1. At Delta=41 this exact arithmetic test refutes 292 hits / 7,765 calls.",
+   "depends_on": [
+    "lem_m1_level_closure_necessity"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m1/scripts/kneser_filter.py"
+  },
+  {
+   "id": "lem_m1_reflection_level_bound",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Reflection duality level lower bound (m1)",
+   "statement": "For r'=(r*-r) mod m, r nonzero with r' nonzero, w_r+w_{r'}=w_{r*}+m h_r with h_r>=0, equivalently l_r+l_{r'}>=q if r,r'<=r*, else >=q+1. Verified on all 111,775 actual q=9 p_q=1 Kunz vectors with m<=8, zero violations; adds clauses to regional closure.",
+   "depends_on": [
+    "lem_m1_level_closure_necessity"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m1/scripts/enumerate_q9_kunz.py"
+  },
+  {
+   "id": "check_m1_global_closure_delta41",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact global-closure sweep at Delta=41 (m1)",
+   "statement": "verify_closure_delta41.py exit 0 (quick 65.8s; full 2286.4s coordinator rerun): 13,572 certificate records complete; U=2,973 hits/68,041 calls, S=10,599; 13,572 rebuilt CNF SHA matches; all 2,973 U re-solved UNSAT with kissat404 from both rebuilt CNFs and saved explicit U CNFs; Kneser 292 hits/7765 calls; regional sample 100 calls reproduced (21 R-UNSAT, 1 extra reflection-UNSAT); exhaustive q=9 Kunz counts m=4..7; barrier families k=1..20.",
+   "depends_on": [
+    "lem_m1_level_closure_necessity"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m1/scripts/verify_closure_delta41.py"
+  },
+  {
+   "id": "thm_m1_barrier_q9_formal_family",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Infinite formal-hit families passing global and regional closure (m1)",
+   "statement": "For every k>=1, lambda_k={1:10k,2:5k,3:10k,4:10k,5:k,6:10k,7:3k,8:2k} with h=51k, Delta=192k, n=15k, alpha_q=390k^2, m=390k^2+51k+2 satisfies all Theorem 3.5.3 formal conditions and global closure (explicit interval coloring N=(2,5,15,16,26,36,41,51)k); a second family lambda'_k={1:9k,2:7k,3:2k,4:4k,5:2k,6:7k}, h=31k, Delta=97k, n=9k+1, alpha_q=100k^2, m=100k^2+31k+2, rho=0 is even regionally closure-SAT. Hence formal scan, global closure and regional closure alone cannot bound Delta. Exact polynomial/interval verification for k=1..20 plus monotone quadratic identities valid for all k>=1.",
+   "depends_on": [
+    "lem_m1_level_closure_necessity"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m1/scripts/closure_barrier.py"
+  },
+  {
+   "id": "check_m5_t27_survivors_verify",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact kill of t=27 K3_SURV and K4DH_SURV (m5)",
+   "statement": "K3_SURV q=41 A=(2,2,21) mu=(3,2,2,1,1,1,1): h=10, Pany=15, bad_m={20}, order-3 closure forces 3|m and 3 does not divide 20; m>=21 gives W>=39. K4DH_SURV q=41 A=(2,20,20,21) mu=(2,1^6): h=11, Pany=15, bad_m={20}; at m=20 exact B_match max-flow is 14 (two (21,39) occurrences target unique value-20 residue), so W>=80+rho>0. Admissibility cross-checked on 39,380 triples.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q26"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m5/scripts/verify_t27_survivors.py"
+  },
+  {
+   "id": "check_m5_live_settle_t272829_certs",
+   "kind": "example",
+   "status": "checked",
+   "name": "Complete non-k5 small-q survivor settlement t=27,28,29 (m5)",
+   "statement": "272 saved DIMACS CNFs rebuilt/text/SHA matched and re-solved UNSAT by cadical195; 38 closure kills, 539 rho-calls killed by exact B_match max-flow, 1 pre-SAT empty, 0 SAT; K5 families F1..F4 killed by 15,504-subset five-subset lemma in Z/21Z; total 273 records verified. Counts: t27 2 shapes/2 rows/1 closure/19B/0 UNSAT; t28 14/15/7/134B/19 UNSAT; t29 50/63/30/386B/1 empty/253 UNSAT. Coordinator reran verify_m5.py exit 0, output identical except wall time; SHA256SUMS 345/345 OK.",
+   "depends_on": [
+    "thm_m8_sparse_q41_L_3q29"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m5/scripts/verify_live_settle.py"
+  },
+  {
+   "id": "ex_m5_t27_cycle_bound_sharpness",
+   "kind": "example",
+   "status": "checked",
+   "name": "Actual semigroups attaining D=2m/3-1 at sparse t=27 (m5)",
+   "statement": "Raw Apéry-level verified semigroups at m=33, q=41, t=27 (Delta=109, ell=150), rho=0,1,2, deficit profile A=(1,2), mu=(2^10,1^10): e=12, D=21=2m/3-1, c=1353-rho, W=447+rho. Certifies sharpness of the order-3 coset/cycle bound D<=2m/3-1 on an actual semigroup.",
+   "depends_on": [
+    "lem_m8_order3_coset_covering"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m5/certs/t27_worst_witness.json"
+  },
+  {
+   "id": "ex_m5_q9_delta41_semigroups",
+   "kind": "example",
+   "status": "checked",
+   "name": "Nine actual q=9 p_q=1 Delta=41 semigroups (m5)",
+   "statement": "Global Kunz SAT constructed nine actual numerical semigroups with q=9, p_q=1, |L|=50 (Delta=41): m=34 (rho=0..5), m=35 (rho=0,2), m=36 (rho=0); each raw Apéry verified (Kunz inequalities, c=9m-rho, ell=50, primitives from actual w_r+w_s=w_t, e, D, W=e*ell-c=m*Delta+rho-D*(q+Delta)); all W>0, minimum W=535 at m=35,rho=0. Shows the open layer is nonempty constructively; no W<0 witness found.",
+   "depends_on": [
+    "lem_m1_level_closure_necessity"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m5/certs/q9_delta41_examples.json"
+  },
+  {
+   "id": "lem_m6_wilf_identity_lean",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Wilf identity in deficit form (Lean, m6)",
+   "statement": "Lean theorem SparseAudit.wilf_identity: for integers, e=m-D, ell=q+Delta, c=q*m-rho implies e*ell-c=m*Delta+rho-D*(q+Delta). Axioms [propext, Quot.sound] only. Part of independent Lean audit package.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/SparseAudit.lean"
+  },
+  {
+   "id": "lem_m6_order3_closure_lean",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Order-3 closure arithmetic and residue conclusion (Lean, m6)",
+   "statement": "Lean theorems SparseAudit.order3_closure and order3_closure_dvd: deficits d on nonzero residues with Kunz lower bound d((i+j) mod m)>=d_i+d_j-q-1; two distinct residues with deficits q-A1, q-A2 and all others <=M; if q-A1-A2-1>M and q-2A1-1>M then there exists t>0 with m=3t and {u,v}={t,2t}. Axioms [propext, Classical.choice, Quot.sound] only.",
+   "depends_on": [
+    "lem_m8_order3_coset_covering"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/SparseAudit.lean"
+  },
+  {
+   "id": "lem_m6_k3_t27_m20_infeasible_lean",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Exact t=27 K3 m=20 infeasibility in Lean (m6)",
+   "statement": "Lean theorem SparseAudit.k3_t27_m20_infeasible, standard axioms only; complements the exact t=27 K3 closure kill at m=20.",
+   "depends_on": [
+    "check_m5_t27_survivors_verify"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/SparseAudit.lean"
+  },
+  {
+   "id": "lem_m6_cycle_identities_lean",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Order-3 cycle identities in Lean (m6)",
+   "statement": "Lean theorems SparseAudit.cycle_u_identities, cycle_v_identities, cycle_mixed_identities, no_cycle_equality (axioms propext etc.) formalize the uniform cycle-bound arithmetic.",
+   "depends_on": [
+    "lem_m8_order3_coset_covering"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/SparseAudit.lean"
+  },
+  {
+   "id": "lem_m6_five_subset_sum_lemma_lean",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Five-subset sum lemma in Z/21Z in Lean (m6)",
+   "statement": "Lean theorem SparseAudit.five_subset_sum_lemma: no 5-subset of nonzero residues mod 21 has its 15 unordered sums distinct, nonzero and disjoint from S. Proved by native_decide (documented reflection axiom SparseAudit.five_subset_sum_lemma._native.native_decide.ax_1_1); also independently verified by exact Python enumeration of 15,504 subsets.",
+   "depends_on": [
+    "check_m5_t27_survivors_verify"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/FiveSubset.lean"
+  },
+  {
+   "id": "check_m6_d2_outputs_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Independent audit of classifier/scan/DP outputs for t=27..30 (m6)",
+   "statement": "audit_d2.py recomputed classifier pair counts for 33,307/43,124/55,516 rows (t=27..29) plus stabilised 3|m pair sets 65,067/86,475/113,875; dp_input matches; fast_scan_t27 2,349,890 rows, 32,023 active shapes, 64,309 pairs all checked; dp_t27/28/29 rows 65,067/86,475/113,875 all maxD<=2m/3; DH jobs 525/859/1,388 all valid; 435,371 stabilised rows closure-validated. Coordinator reran run_all.sh exit 0; all audit steps pass (dp_t28/29 newly available also checked).",
+   "depends_on": [
+    "check_m8_t27_t28_t29_verify"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/audit_d2.py"
+  },
+  {
+   "id": "check_m6_t2829_kunz_sat_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Independent t=28/29 survivor Kunz-SAT audit (m6)",
+   "statement": "Fresh exact Kunz CNF validated on all 6,135 valid Kunz vectors m=4..7, q=2..5 (6,063 positive-deficit bidirectional tests); all 49 kept (survivor,bad m) rows for t=28/29 (12+37 tasks) checked for every rho: 953 calls = 945 UNSAT + 8 pre-SAT empty, 0 SAT, 0 MODEL_BAD. Coordinator reran run_all.sh exit 0.",
+   "depends_on": [
+    "check_m8_t27_t28_t29_verify"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/audit_t28_29_sat.py"
+  },
+  {
+   "id": "check_m6_a1_k3_repair",
+   "kind": "example",
+   "status": "checked",
+   "name": "Independent A1=1 k=3 dominance-failing branch audit and prior repair (m6)",
+   "statement": "audit_a1_k3.py independently confirms prior t<=26 has one A1=1 B4 survivor at t=26 killed by order-3 closure; t=27/28/29 branch cases 3727/5409/7736 with 5/14/39 B4-survivors all killed after closure by flow (unkilled=0). Coordinator reran run_all.sh exit 0.",
+   "depends_on": [
+    "lem_m8_a1_k3_repair"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/audit_a1_k3.py"
+  },
+  {
+   "id": "check_m6_cycle_bound_instantiation",
+   "kind": "example",
+   "status": "checked",
+   "name": "Cycle-bound instantiation audit (m6)",
+   "statement": "audit_cycle_bound.py: 32 delta-bit eta identities, wrap geometry on 4,950 3-cycles m<=300, W positivity on 150,480 cases, closure at q_min for 132,000+ classifier shapes, 435,371 stabilized DP rows valid. Coordinator reran run_all.sh exit 0.",
+   "depends_on": [
+    "lem_m8_order3_coset_covering"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/audit_cycle_bound.py"
+  },
+  {
+   "id": "check_m6_kdc_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "KDC/Kneser filter soundness audit and Delta=41 scan baseline (m6)",
+   "statement": "audit_kdc.py: 6,938 actual q=9 Kunz vectors m<=6, zero false kills, zero size mismatches; brute-force sumset/stabilizer check on all 790 actual vectors m=4,5 passes; scan_pq1_hits(9,41) reproduced 11,014 partitions / 13,572 hits. Coordinator reran run_all.sh exit 0.",
+   "depends_on": [
+    "lem_m1_level_closure_necessity"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m6/audit_kdc.py"
+  },
+  {
+   "id": "thm_m3_uniform_order3_cycle_bound",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Uniform order-3 cycle bound D<=2m/3-1 for all t>=0 (m3)",
+   "statement": "Let m=3u>=3, u=m/3, v=2u, deficits d_u=q-A_u, d_v=q-A_v with A_u,A_v>=1 and all other deficits <=M, 2M<q-1. Then D<=2m/3-1. Proof: source dichotomy forces every decomposition to use u or v; target u only as v+v and v only as u+u; on each 3-cycle C_x, all 32 delta-bit eta sums give all-u 3A_u<=2 impossible, all-v 3A_v<=1 impossible, mixed 2-cycle A_u+A_v<=1 impossible; both u,v decomposing also forces A_u+A_v<=1. Verified by verify_cycle_lemma.py (exit 0): 32 patterns, 4,950 cycles m<=300, 131,947 classifier shapes, 584,726 saved DP rows consistent, 282,150 W-margin cases. Corollary kills stabilised k=2 dominance-failing branch for all t.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "thm_m7_sparse_q41_L_3q26"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m3/verify_cycle_lemma.py"
+  },
+  {
+   "id": "thm_m3_large_q_sparse_uniform",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Uniform large-q sparse theorem q>=Q(t) and |L|=3q+t => W>=0 (m3)",
+   "statement": "For every t>=0 define K(t)=floor(2(t+5)/5)+2 and Q(t)=max(41,4t+2,t+6K(t)). Every numerical semigroup with q>=Q(t) and |L|=3q+t satisfies W=e|L|-c>=0. Proof by the complete branch decomposition: k=0, k=1 dominance holding/failing (D<=7 when q>=4t+2), k=2 dominance holding (closure contradiction or |T|<=3 and W>=m(q+t)/2-3(3q+t)>=q+7t), k=2 dominance failing (A1>=K => Pany<=13 => W>=q+7t; A1<K => closure holds and cycle bound gives W>=mt/3+3q+t+rho), k>=3 branches thresholds <Q, k>=6 impossible. Verified by verify_large_q_uniform.py exit 0 (all integer thresholds/margins). Q(27..35)=111,118,119,126,127,130,135,138,143.",
+   "depends_on": [
+    "thm_m3_uniform_order3_cycle_bound"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m3/verify_large_q_uniform.py"
+  },
+  {
+   "id": "thm_m3_k2dh_kill",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Complete k=2 dominance-holding kill for q>=3t+2 and exact scans t=27..34 (m3)",
+   "statement": "For q>=3t+2 every k=2 dominance-holding shape is impossible or has W>=0: closure contradicts A2>=2A1+3 via self-pair; closure failure forces 3A2>=q-t+2>=2t+4>2t+3 hence |T|<=3, D<=m/2+3, W>=q+7t>0. For q=41..3t+1 exact scans k2dh_scan.py check margin-unresolved partitions 1,455/4,544/9,971/19,049/33,498/55,973/89,844/140,109 for t=27..34 with zero survivors; independent scan_k2dh.py checks 13,634/18,234/24,206/31,938/41,879 |T|>=4 partitions all closure-holding.",
+   "depends_on": [
+    "thm_m3_large_q_sparse_uniform"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m3/k2dh_scan.py"
+  },
+  {
+   "id": "thm_m3_sparse_q41_L_3q34",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse Wilf theorem |L|<=3q+34 for q>=41; first open layer t=35 (m3 + m8)",
+   "statement": "Every numerical semigroup S with q(S)>=41 and |L(S)|<=3q+34 satisfies W=e|L|-c>=0; equivalently every counterexample with q>=41 has |L|>=3q+35. Combines t=27..29 (thm_m8_sparse_q41_L_3q29; also independently m7 DP) and t=30..34 from m3 layer verifiers. For t=30..34: exact k2df scans checked 1,106,199/1,911,030/3,054,362/4,219,099/5,164,790 closure-failing shapes with 0 survivors and min B4 710/720/730/584/593; k2dh zero survivors; small-q survivors 129/295/623/1,217/2,246 settled (K3 closure, DH B_match/parity, K5 five-subset, 1,810 jobs, 39,936 saved Kunz CNFs all UNSAT, 0 SAT); A1=1 branch 10,921/15,238/21,037/28,763/38,980 cases settled. Coordinator reran analytic verifiers and k2dh_scan; independently re-ran compute_all/classification and manifest coverage for t=30..34, sampled 40 CNFs per layer rebuilt/text/SHA-matched UNSAT under cadical195 and kissat404; t=30 full verify_t30.py rerun exit 0. First open layer t=35, analytic tail q>=Q(35)=143; open band q=41..142.",
+   "depends_on": [
+    "thm_m8_sparse_q41_L_3q29",
+    "thm_m3_large_q_sparse_uniform",
+    "thm_m3_k2dh_kill",
+    "thm_m3_uniform_order3_cycle_bound"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m3/verify_t34.py"
+  },
+  {
+   "id": "check_m3_layers_t30_t34_verify",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verification of sparse layers t=30..34 (m3)",
+   "statement": "Coordinator reran verify_large_q_uniform.py, verify_cycle_lemma.py, verify_barriers.py, k2dh_scan.py 27..34 (all exit 0); ran a coordinator verifier recomputing compute_all for t=31..34 (job/classification counts matched), validating all 39,936 manifest records' coverage of 1,810 jobs x (m-1) rho values and exact K, and rebuilding/checking 40 sampled CNFs per layer x t30..34 UNSAT under cadical195 and kissat404; t=30 full verify_t30.py also rerun; SHA256SUMS 27/27 OK. Saved layer logs verify_t30.out/verify_t31..34_fast.out all pass (total 4,510 survivors, 39,936 certificates, 0 SAT). Barrier certificate t=104,q=42,A=(2,20) verified.",
+   "depends_on": [
+    "thm_m3_sparse_q41_L_3q34"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m3/verify_t34.py"
+  },
+  {
+   "id": "thm_m7_sparse_q41_L_3q30",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse Wilf theorem |L|<=3q+30 for q>=41 via DP/transient scan (m7)",
+   "statement": "Every numerical semigroup S with q(S)>=41 and |L(S)|<=3q+30 satisfies W=e|L|-c>=0; equivalently every counterexample with q>=41 has |L|>=3q+31. Second independent proof of t=27..30 (extends thm_m7_sparse_q41_L_3q26): small-q exact branch enumeration with all survivors killed (SAT/flow/closure/five-subset lemma), k=2 dominance-failing eventual classifier 33307/43124/55516/71139 survivors, transient exact scans q=41..q_stab-1 over 16,051,047 rows, order-3 cycle DP over 414,772 stabilized 3|m rows all maxD<=2m/3 (worst gap -1), 207 (shape,m) cases / 4,377 saved Kunz CNF UNSAT certificates with zero SAT. Verifier verify.py exit 0 (coordinator fast rerun exit 0). A1=1 k=3 repair t=18..30 included. Current combined sparse frontier superseded to t=35 by thm_m3_sparse_q41_L_3q34.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q26",
+    "lem_m8_a1_k3_repair"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m7/verify.py"
+  },
+  {
+   "id": "check_m7_verify_t27_t30",
+   "kind": "example",
+   "status": "checked",
+   "name": "Independent verification of m7 sparse t=27..30 DP package",
+   "statement": "Coordinator reran verify.py --skip-scan-rerun --skip-classify-rerun --skip-smallq-rerun: exit 0 (476.6s), output matches saved verify.out except skipped classifier line and timings. Re-solved all 4,377 saved CNF certificates UNSAT with cadical195, tar SHA verified; SAT encoder brute validation 280 cases; k=2 dominance-holding shapes 6932/9617/13209/17998 and DP jobs 525/859/1388/2170 checked; smallq survivors 6/18/54/129 killed; transient scans 2,349,890/3,344,594/4,320,841/6,035,722 rows; DP rows 65,067/86,475/113,875/149,355 all maxD<=2m/3; order3_dp reproduces 300 prior t=26 rows exactly; C++ sources identical to prior accepted m7 for 3/3 files. SHA256SUMS 98/98 OK.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q30"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m7/verify.py"
+  },
+  {
+   "id": "lem_m2_kdc_closure_q9",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Kneser divisor closure criterion (KDC) for q=9 p_q=1 (m2)",
+   "statement": "Let l_0=0, l_r=q-d_r levels, L_a={r in Z/m: l_r<=a}, S[a]=|L_a|=1+sum_{j<=a} mult(q-j). Global closure gives L_{a1}+...+L_{ak} subseteq L_r for r=sum a_t+k-1<=8. Since r*=m-1-rho has level q>r, r* notin L_r, so the stabilizer H of the sumset has order d|m with d<m and (m/d) not dividing r*, and Kneser gives S[r] >= d(sum ceil(S[a_t]/d)-(k-1)). If no admissible divisor d satisfies this for any tuple with r<=8, the hit is non-realisable for all rho in its range. Implementation kdc.py checks all 21 nondecreasing tuples; validated on all 6,938 valid q=9 level vectors m=4,5,6 (2,911 p_q=1) with zero false kills; kills 44,810/66,672 calls in Delta=41/42 and 96,519 pre-SAT at Delta=43.",
+   "depends_on": [],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m2/kdc.py"
+  },
+  {
+   "id": "lem_m2_region_allocation_bound_q9",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Target-region and allocation-additive pair bounds for q=9 p_q=1 (m2)",
+   "statement": "For allocation h_u=|R_u cap H| (u=2..9, h_1=0), l_u=n_u-h_u, l_9>=1, the exact region/carry geometry of potential level-9 pairs gives upper bounds P_L,P_H on potential pairs targeting L=[1,r*] and H=[r*+1,m-1] (LL/LH/HH classes with kappa 0,1,-1). With p_q=1, decomposable level-9 targets are l_9-1 in L and h_9 in H (or l_9 and h_9-1), so realisability requires (l_9-1<=P_L and h_9<=P_H) or (h_9>=1, l_9<=P_L and h_9-1<=P_H); also the capped pair bound Pcap(h)>=alpha_q. If no admissible allocation satisfies both, the call is impossible (status A): kills 3,482/5,516 calls in Delta=41/42 (8,016 at Delta=43). Exact geometry validated for 3<=m<=24 (caps), 3<=m<=18 (target region), 3<=m<=40 (kappa), all actual p_q=1 vectors m<=6.",
+   "depends_on": [],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m2/regionbound.py"
+  },
+  {
+   "id": "lem_m2_alloc_refined_cnf",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Single-selector allocation-refined carry-form CNF equisatisfiability (m2)",
+   "statement": "For a call surviving B,K,A, let mathcal H be the nonempty set of allocations satisfying the region/allocation necessary conditions. Take the exact base carry-form CNF (sat_exist or slackk), add selector s_h for each h in H, gate exact H-level counts s_h => #{r in H: l_r=u}=h_u (u=2..9), and add OR_h s_h. Any realising semigroup has an allocation in H and satisfies its gate; conversely a model selects some h and satisfies exact H counts, hence is equisatisfiable with the exact CNF restricted to surviving allocations. Cut hard-tail CPU 2.5-3.5x; all UNSAT certificates sampled with plain exact CNF+kissat404; 30 positive controls accepted.",
+   "depends_on": [
+    "lem_m2_region_allocation_bound_q9",
+    "lem_m2_kdc_closure_q9"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m2/sat_alloc.py"
+  },
+  {
+   "id": "thm_m2_q9_pq1_L_ge_52",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "q=9 p_q=1 frontier |L|>=52 (Delta>=43) (swarm smxym6ggh, m2)",
+   "statement": "Every minimal-depth p_q=1 counterexample to Wilf's conjecture with q=9 has |L|>=52 (equiv. Delta=|L|-q>=43). Extends report 4 (Delta<=40) by complete layers Delta=41 and 42. Exact canonical counts (priority B<K<A<U, S=0): Delta=41: 11,014 partitions, 13,572 hits, 286,875 calls = B 172,686, K 44,810, A 3,482, U 65,897; Delta=42: 12,446 partitions, 17,779 hits, 428,410 calls = B 254,956, K 66,672, A 5,516, U 101,266. Totals closed: 23,460 partitions, 31,351 hits, 715,285 calls, 548,122 pre-SAT kills (76.6%), 167,163 UNSAT, 0 SAT. Verifiers verify_delta41.py and verify_delta42.py exit 0 (coordinator reran run_all.sh; coordinate full SHA manifest 120/120). First open layer Delta=43 (|L|=52), exact pre-SAT counts recorded (14,008 partitions, 26,460 hits, 625,495 calls; residual 152,280 SAT calls not swept).",
+   "depends_on": [
+    "thm_m2_q9_pq1_L_ge_48",
+    "lem_m2_kdc_closure_q9",
+    "lem_m2_region_allocation_bound_q9",
+    "lem_m2_alloc_refined_cnf",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m2/verify_delta42.py"
+  },
+  {
+   "id": "check_m2_q9_delta41_42_sat",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verification of q=9 p_q=1 layers Delta=41 and 42 (m2)",
+   "statement": "Coordinator ran run_all.sh: verify_delta41.py exit 0 (53.7s) and verify_delta42.py exit 0; checks formal scan totals, all 13,572+17,779 certificate records complete/unique, every B/K/A/U status re-derived exactly from pair bound/KDC/allocation existence, zero SAT/witnesses, filter geometry validations, 6,938 actual q=9 level vectors m<=6 (2,911 p_q=1), 30 single-selector positive controls, 40/20 stratified U calls re-solved UNSAT with unstrengthened plain exact CNF+kissat404, provenance and prior-cert SHA; SHA256SUMS 120/120 OK. Delta=43 exact pre-SAT summary saved (residual 152,280 calls, open).",
+   "depends_on": [
+    "thm_m2_q9_pq1_L_ge_52"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m2/run_all.sh"
+  },
+  {
+   "id": "ex_m2_delta43_presat_barrier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Delta=43 exact presat barrier and first open q=9 p_q=1 layer (m2)",
+   "statement": "Exact scan and pre-SAT classification at Delta=43 (|L|=52): 14,008 partitions, 26,460 hits, 625,495 calls = B 368,680, K 96,519, A 8,016, residual 152,280 calls not SAT-swept (30-call sample mean 0.331 CPU-s/call, extrapolated ~14 CPU-hours). No Delta=43 obstruction is claimed; first open q=9 p_q=1 layer is Delta=43.",
+   "depends_on": [
+    "thm_m2_q9_pq1_L_ge_52"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxym6ggh/m2/certs/delta43_presat_summary.json"
+  },
+  {
+   "id": "thm_tb7_q4_L_ge_32",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=4 satisfies |L|>=32 (m5/D1)",
+   "statement": "Cell (q,|L|)=(4,31) excluded. The accepted necessary-condition enumeration has 986,203 rows (SHA a21c73020f2920804ab79a3817bbe6b5adaa75f87b5e84a910a864f58c9d4bfc; canonical and independent enumerators byte-identical). 17,641 distinct LP keys = 17,384 exact Fraction LP Farkas certificates + 257 survivor keys; filtering gives 2,420 LP-survivor rows = 1,267 sharpened-window certificates + 1,153 sharp-feasible rows = 698 width certificates + 455 width-feasible rows. All certificates bad=0; all 455 rows have p_q=0 and W in [-18,-1]. Exact level-freezing search with only the audited future-multiset coverage pruning over all 455 rows gives nodes=20,667,527, leaves=0, valid=0, found=0, canonical SHA d452179a092ad4a675a5966db00edacdb304017ff4cdeb9cf39b72447b0800e8. Pruned/unpruned row-equal on 6,948 exhaustive q=4 m=5..10 signatures (valid=69,649) and 500 random m=11..40 signatures (valid=7,981). Combined with accepted L<=30 cells, every minimal-depth counterexample at q=4 has |L|>=32.",
+   "depends_on": [
+    "thm_tb6_q4_L_ge_31",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D1_q4_L31/src/verify_all.py"
+  },
+  {
+   "id": "check_tb7_d1_q4_L31",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D1 (4,31) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-7/D1_q4_L31/run_all.sh --saved-only (30.0 s, exit 0): D1_Q4_L31_VERIFY_PASSED, MANIFEST_OK files=60; all 17,384+1,267+698 exact Fraction certificates bad=0; exact partitions 17,641/2,420/1,153/455; all 455 final rows p_q=0 W in [-18,-1]. Independently reran build/search_q4 over all 455 rows: nodes=20,667,527 leaves=valid=found=0, all ROW lines identical to saved canonical log; enumerators/search_q4 byte-identical to accepted prior sources; controls row-equal.",
+   "depends_on": [
+    "thm_tb7_q4_L_ge_32"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D1_q4_L31/run_all.sh"
+  },
+  {
+   "id": "thm_tb7_q5_L_ge_38",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=5 satisfies |L|>=38 (m3/D3)",
+   "statement": "Cell (q,|L|)=(5,37) excluded. 9,799,395 rows (SHA 6137969dc6912c3242bef9f3c6434403714b24ebb8a8e63b2b497885da823a50; full Python reference byte-identical). 133,827 keys = 130,963 exact LP Farkas certificates + 2,864 survivor keys -> 43,649 LP-survivor rows (SHA 3314fa90aca3326961da7001c401871ca75e1d1a6f668fd639a36b76ba29d7f1) = 14,893 sharpened-window certificates + 28,756 sharp-feasible rows (SHA f26d6068b6c80f4f2f99edff37dcf7e63430cf3e1b708a1c9e285984f3c2595a) = 5,389 width certificates + 23,367 width-feasible rows (SHA 31feb65895b5d1ac32e544f57a74186b7cb5b1ca41e9e23e9293185cc3f35e78); width_fail empty. All 151,245 certificates bad=0. Exact search_v7 over all 23,367 rows in 94 chunks gives nodes=2,032,063,168, leaves=0, valid=0, found=0, canonical SHA 3323cca2c0b2e7dab2fa0c4e0c744677af68af5e75b23c700e6007d4fa7d4172, log SHA 66f1b1a35ffaad72cdcfa2d7c8517537fd71d7d476842813362aabac7d7279fe. Controls: 1,109+2,000+2,000 rows row-equal pruned/unpruned; actual L=37 50-row unpruned control 5,880,635,314 nodes vs v7 43,944 nodes both zero. Combined with accepted L<=36 at q=5, every minimal-depth counterexample at q=5 has |L|>=38.",
+   "depends_on": [
+    "thm_tb6_q5_L_ge_37",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search",
+    "lem_tb5_search_v7_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D3_q5_L37/scripts/verify_all.py"
+  },
+  {
+   "id": "check_tb7_d3_q5_L37",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D3 (5,37) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-7/D3_q5_L37/run_all.sh (exit 0): enum L=37 recomputed SHA 6137969d..., L=36/35 accepted SHAs reproduced, L=25 C++=Python; verify_farkas 130,963 bad=0, sharp 14,893 bad=0, width 5,389 bad=0; audit partitions exact; search 23,367 rows / 2,032,063,168 nodes / zero result canonical SHA 3323cca2..., log SHA 66f1b1a3...; positive controls and actual L=37 50-row sample pass; D3_Q5_L37_VERIFY_PASSED, manifest 285 entries OK. Independent aggregation of 94 chunk logs matched rows/nodes/zeros.",
+   "depends_on": [
+    "thm_tb7_q5_L_ge_38"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D3_q5_L37/run_all.sh"
+  },
+  {
+   "id": "thm_tb7_q6_L_ge_41",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=6 satisfies |L|>=41 (m6/D2)",
+   "statement": "Cell (q,|L|)=(6,40) excluded. 10,602,412 rows (SHA 7bfc90fa0a00d064725112efe1bbb8abc687099c67c58b5d9be2298d65a80f55; enumerator reproduces accepted L=36..39 SHAs byte-identically; verify_rows_q6 bad=0 all rows). 206,673 keys = 200,324 LP certificates + 6,349 survivor keys -> 103,586 LP-survivor rows (SHA d928eae19f98150ce82146adbdf7dc540bc533fc176449dbae511d6a82af935d) = 45,280 sharp certificates + 58,306 sharp-feasible rows (SHA 34529252d640a4d97f5dd1c96273ca4db7be04752ea4ce15f16a920eecf92a1f) = 8,675 width certificates + 49,631 width-feasible rows (SHA 45f0c37f69e5866193f2f816c50766d88f5698dce95f1d03d9222ff753a147c0); width_fail empty. All certificates bad=0. Exact search_v7 over all 49,631 rows gives nodes=253,237,099, leaves=0, valid=0, found=0, canonical SHA 5c8b04f194abaf6ee3f6f951adbded4a5896aa1ca9adf0bbdd246f8750eb3457, log SHA d5ceed9f1fb354ca2b0c9c03e54a04f1cd3742c75adcb2366c6be0caff404155. Strict positive controls 1,109+2,000+2,000 row-equal. Combined with accepted L<=39 at q=6, every minimal-depth counterexample at q=6 has |L|>=41.",
+   "depends_on": [
+    "thm_tb6_q6_L_ge_40",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search",
+    "lem_tb5_search_v7_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D2_q6_L40/scripts/audit_q6_L40.py"
+  },
+  {
+   "id": "check_tb7_d2_q6_L40",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D2 (6,40) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-7/D2_q6_L40/run_all.sh (exit 0): ENUM_OK L=36/37/38/39 accepted SHAs and L=40 regeneration SHA 7bfc90fa...; verify_rows_q6 bad=0 on 10,602,412 rows; verify_farkas 200,324 bad=0; sharp 45,280 bad=0; width 8,675 bad=0; strict controls pass; search rerun SEARCH_RERUN_PASSED rows=49,631 nodes=253,237,099 leaves=valid=found=0 canonical SHA 5c8b04f1...; exact partitions audit passed; SHA256SUMS 219 files OK; D2_Q6_L40_ALL_CHECKS_PASSED.",
+   "depends_on": [
+    "thm_tb7_q6_L_ge_41"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D2_q6_L40/run_all.sh"
+  },
+  {
+   "id": "thm_tb7_q7_L_ge_42",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=7 satisfies |L|>=42 (m4/D4)",
+   "statement": "Cell (q,|L|)=(7,41) excluded. 6,795,906 rows (SHA c19ddf4432c50c7713855d984051cafca35493b6ae4644398c795c662e29bce8) produced byte-identically by three independent enumerators and checked row-by-row by verify_rows; repTab overflow certificate max_slots=9 max_occ=7 max_bound=11440 at m=63,rho=27. Exact search_pruned (accepted m1 search_v7 with only OpenMP/ROW-driver patch; exact patch audit; source SHA 131d48d0...) over 136 deterministic 50,000-row shards gives nodes=3,587,827,937, leaves=0, valid=0, found=0. Positive controls 2,171 m<=15 (valid 3,276,991) + 1,350 m>15,e<=8 (valid 35,952) rows agree pruned/unpruned row-by-row; baseline (7,24) reproduces SHA and nodes 2,156/742. Combined with accepted L<=40 at q=7, every minimal-depth counterexample at q=7 has |L|>=42.",
+   "depends_on": [
+    "thm_tb6_q7_L_ge_41",
+    "lem_level_freezing_exact_search",
+    "lem_tb5_search_v7_prunings",
+    "lem_tb6_maxdec_proof_scope"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D4/src/verify_all.py"
+  },
+  {
+   "id": "check_tb7_d4_q7_L41",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D4 (7,41) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-7/D4/run_all.sh (339.3 s, exit 0): SOURCE_AUDIT_PASSED, enum_m7 and indep_enum_fast re-enumerated byte-identically (6,795,906 rows SHA c19ddf44...), VERIFY_ROWS PASS all rows, REP_BOUND PASS max_bound=11440, aggregate audit of 136 shard logs matched 3,587,827,937 nodes / zero result, rerun shards s000 and s013 exact (59,372,559 and 215,943,610 nodes), live controls row-equal, baseline reproduced; VERIFY_ALL_PASSED, manifest 171 entries OK.",
+   "depends_on": [
+    "thm_tb7_q7_L_ge_42"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D4/run_all.sh"
+  },
+  {
+   "id": "lem_tb7_k10_search_prunings",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Sound prunings for the K=10 forced-both concentrated search (m7/D5)",
+   "statement": "On top of the accepted search_k9_fast prunings (accepted lemmas for forced-both signatures with all pair sums distinct incl. doubles and disjoint from Delta/Bad_U), the K=10 batch search adds two sound necessary prunings. (i) Golomb-span lower bound: distinct pair sums including doubles imply all positive differences delta_j-delta_i are distinct (a collision gives delta_j+delta_k=delta_l+delta_i with distinct pair multisets), so for any t+1 future elements f_0<...<f_t, f_t-f_0>=C(t+1,2) and f_t>=next+t(t+1)/2; setting g_t>=LB_t and greedily skipping only forbidden values preserves g_t<=f_t componentwise for every feasible completion. (ii) Slot/matching bounds: current good V/W values can only become permanently bad as Delta,pair sums,triple sums grow (monotone badness), and each new final good triple value must be realized by a distinct future triple multiset whose g-sum is <= the value/its W-window lower bound while occupying a distinct currently free slot (V slots in (0,tau) with triCount=0, not Delta/pairMark; W slots in [tau,T) with triCount=0, not pairMark, and if s>=m then t=s-m in (0,tau) with triCount[t]=0 not Delta/pairMark); greedy decreasing-lower-bound interval matching gives maximum matching sizes M_V,M_W, hence V_final<=V_cur+M_V and W_final<=W_cur+M_W. Controls: 139 actual semigroups agree exactly on leaves AND found counts between new and baseline binary (new nodes 23,272 vs 24,292); 110 random search-reachable sets (K=8,9,10), 960 prefix checks, 0 violations; full 15,680-case output reproduced.",
+   "depends_on": [
+    "lem_tb6_k9_search_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D5/scripts/search_k10_batch.cpp"
+  },
+  {
+   "id": "thm_tb7_K10_forced775_no_Wneg",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "All 775 forced-both K=10 concentrated depth-4 signatures admit no W<0 realization (m7/D5)",
+   "statement": "K=10 auxiliary stream independently re-validated: 13,144,005 solutions, 2,043 signatures, 775 forced-both (all g=alpha2+U=55,V>=1). Bound A kills 102; exact sharp D3 kills 16; remaining 657 signatures / 15,680 p4=0 rho-cases searched with search_k10_batch (exact, no cap): 2,251,290 nodes, leaves=0, found=0, max case 18,665 at (13,43,217),rho=2, canonical SHA 5c5cbf8e3598e81346ff4327d6cfa8795023a29619d740e4a9e79fba4b11cddf; all p4>=1 cases D3-killed (52 pmax>=1 signatures). Hence every one of the 775 forced-both K=10 signatures (and all p4>=1 cases) admits no W<0 realization; K=10 forced-both closed. K=10 nonforced and K>=11 remain open.",
+   "depends_on": [
+    "prop_tb6_K10_partial",
+    "lem_tb7_k10_search_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D5/scripts/verify_k10_full.py"
+  },
+  {
+   "id": "check_tb7_d5_k10",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D5 complete K=10 forced-both exclusion",
+   "statement": "Coordinator audited the two new pruning proofs, rebuilt sources (binaries byte-identical), ran verify_k10_full.py in isolated copy (all 6 steps pass: 13,144,005 aux/2,043 sigs/775 forced/102+16 kills/657 sigs 15,680 p4=0 cases; canonical 2,251,290 nodes zero leaves/found no cap SHA 5c5cbf8e...; 174-case sample rerun identical), independently reran all 15,680 cases from scratch with the rebuilt batch binary (2 shards) reproducing the canonical file byte-identically SHA 5c5cbf8e..., and confirmed 139 controls agree on leaves AND found (new 23,272 vs baseline 24,292 nodes).",
+   "depends_on": [
+    "thm_tb7_K10_forced775_no_Wneg"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D5/run_all.sh"
+  },
+  {
+   "id": "lem_tb7_k9_nonforced_bounds",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Elementary K=9 nonforced bounds and reduction (m8/D6; corrected Lemma 3 proof)",
+   "statement": "For K=9 concentrated depth-4 signatures, with g=alpha2+U and loss=45-g=coll+inD_low+badHigh: (Lemma 1) number LP of pair multisets with sum<tau satisfies alpha2<=LP<=A:=alpha2+loss. (Lemma 2, V>=1) with m_up=max(0,9-alpha2-loss), b0=floor(2tau/3)+1, L=T-3b0, W<=165-C(m_up+2,3)-V+min(C(m_up+2,3),max(0,L)). (Lemma 3) every tuple has W<=max(0,min(T-1,3tau-6)-max(tau,3e1)+1) and e1>=ceil(tau/2) if A=0 else e1>=max(1,10-A). Corrected proof of the e1 bound: split on LP; if LP=0 then all pair sums>=tau, e1>=ceil(tau/2), and 9 distinct elements in [e1,tau-2] force tau-1-e1>=9 hence tau>=20 and e1>=10>=10-A (A>=0); if LP>=1 then 2e1<tau and the diagonal plus pairs {e1,e_j} with e_j<tau-e1 give LP>=10-e1, so LP<=A yields e1>=10-A. Reduction: raw nonforced W<0 cases 17,305 (538 sigs) = 16,598 p4=0 + 707 p4=1; D3gen filter leaves 16,001 cases/513 sigs (eliminates 1,304 cases/25 sigs); range bound leaves 13,829 cases/483 sigs (13,434 p4=0 + 395 p4=1; eliminates 2,172 cases/30 sigs; total 3,476/55).",
+   "depends_on": [
+    "lem_tb6_k9_search_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D6/scripts/make_reduction.py"
+  },
+  {
+   "id": "thm_tb7_K9_nonforced_p4ge1_no_Wneg",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every K=9 concentrated depth-4 signature admits no W<0 realization with p4>=1 (m8/D6)",
+   "statement": "Exact audit of sols_k9.txt (SHA 27f3f975...): 2,655,082 auxiliary solutions, 941 signatures, 403 forced-both (excluded all p4 by thm_tb6_K9_forced403_no_Wneg), 538 nonforced (1,704,593 raw solutions; pmax 497x0, 41x1; all p4>=2 impossible). After the elementary D3gen+range reduction to 13,829 cases, the p4=1 slice has 395 cases / 29 signatures, all searched with search_k9_gen (exact integer, no cap): 3,893,542 nodes, leaves=0, found=0, max case 69,630 nodes, canonical SHA be61ba90a410764c371164688669d6ec68dd9cbd8c1d2c10064e45b0982c1d61; 395/395 keys covered. Hence all 941 K=9 concentrated depth-4 signatures admit no W<0 realization with p4>=1. The 483 nonforced signatures / 13,434 p4=0 reduced cases remain open (wall), no exclusion claimed; 5-case pilot 6,734,177 nodes leaves=found=0 saved. Controls: 124 brute groups/2,552 realizations exact found match, 23 tight actual semigroups found>=1 and inherited search_k agrees, 4 reduced p4=1 cross-checks found=0.",
+   "depends_on": [
+    "thm_tb6_K9_forced403_no_Wneg",
+    "lem_tb7_k9_nonforced_bounds"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D6/scripts/verify_all.py"
+  },
+  {
+   "id": "check_tb7_d6_k9",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D6 K=9 nonforced package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-7/D6/run_all.sh --verify (exit 0): canonical reduction regenerated byte-identically, D6_VERIFY_PASSED, D6_CONTROLS_PASSED (124 groups/2552 realizations, 23 tight actual, 4 crosschecks), D6_ALL_CHECKS_PASSED; independently reran all 395 p4>=1 cases with search_k9_gen producing byte-identical output SHA be61ba90... (3,893,542 nodes zero); audited make_reduction and Lemmas 1-3, sent back once for corrected Lemma 3 proof (old sentence A>0=>LP>=1 false; LP=0/LP>=1 split) and corrected case-count table (17,305 raw = 16,598+707, 16,001/513 after D3gen, 13,829/483 after range, total 3,476 cases/55 sigs); updated REPORT SHA 9ade6ccb... and SHA256SUMS verified. Random Python check of Lemmas 1-3 on 5,000 sets/rho found 0 violations.",
+   "depends_on": [
+    "thm_tb7_K9_nonforced_p4ge1_no_Wneg",
+    "lem_tb7_k9_nonforced_bounds"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D6/run_all.sh"
+  },
+  {
+   "id": "open_tb7_k9_p4zero_residual",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "Open wall: K=9 nonforced p4=0 residual (483 signatures / 13,434 reduced cases)",
+   "statement": "After the accepted D3gen+range reduction, 483 nonforced K=9 concentrated depth-4 signatures / 13,434 p4=0 rho-cases (dmax distribution {0:5930,1:4968,2:1813,3:573,4:132,5:18}) remain open for W<0 realizability. Exact reduced case data cases_genD3R.txt (SHA 54833c4c...) and allowed_genD3R.txt (SHA f959195c...) with verifier and resumable driver are saved in research/topheavy-beyond-7/D6; 5-case pilot outputs/p4zero_pilot_heavy.txt (6,734,177 nodes, leaves=found=0, not an exclusion claim). No claim is made for these cases.",
+   "depends_on": [
+    "lem_tb7_k9_nonforced_bounds",
+    "thm_tb7_K9_nonforced_p4ge1_no_Wneg"
+   ],
+   "refs": []
+  },
+  {
+   "id": "thm_tb7_direct_kunz_m37_q789",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Direct Kunz search excludes m=37 at q=7,8,9 (m2/D7)",
+   "statement": "Exact fixed-(q,m) enumeration with accepted gen_rows_stream and independent verify_rows plus exact fast_search mode 1 in 500,000-row shards certifies: q=7 2,660,524 rows (SHA f5a36a9fd067501b96a38c461329664822ed6fb62d145c189106e118eec2558b), 6 shards, 1,087,013,860 nodes; q=8 10,801,768 rows (SHA b1b6fcfa68a063745441f8381c81d435bbb8d73f36c3d687ef94d4740f3590cb), 22 shards, 3,015,359,821 nodes; q=9 42,600,955 rows (SHA f3fa466e2824772fc39c3498f088380ed4dbd26bcc0ff718cc64745b47bbc253), 86 shards, 8,894,836,897 nodes. Total 56,063,247 rows, 114 shards, 12,997,210,578 nodes, every shard log leaves=valid=found=0. Sources/binaries byte-identical to accepted D6; enumerator cross-checks EQUAL; positive controls mode0=mode1=noblev per row. Hence no minimal-depth counterexample at (7,37),(8,37),(9,37); with prior box, every semigroup with 7<=q<=9 and m<=37 has W>=0 (and q=10,m<=36 with D8).",
+   "depends_on": [
+    "thm_tb6_direct_kunz_m_le_35_m36_q789",
+    "lem_tb5_fast_search_prunings",
+    "lem_tb6_maxdec_proof_scope",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D7_m37/verify.py"
+  },
+  {
+   "id": "check_tb7_d7_m37",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D7 m=37 direct Kunz package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-7/D7_m37/run_all.sh (exit 0): source/binary SHA equal to accepted D6; m37 q7/q8/q9 OK; FULL rows=56,063,247 nodes=12,997,210,578 shards=114 leaves=valid=found=0; enumerator cross-checks OK; positive controls mode0=mode1=noblev per row; VERIFY_D7_ALL_PASSED (including --deep shard rehash). Independent aggregation matched 6+22+86 shards, exact row-list SHAs and zero results.",
+   "depends_on": [
+    "thm_tb7_direct_kunz_m37_q789"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D7_m37/run_all.sh"
+  },
+  {
+   "id": "thm_tb7_direct_kunz_m36_q10",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Direct Kunz cell (q,m)=(10,36) complete and excluded (m1/D8)",
+   "statement": "All necessary-condition rows for q=10,m=36 generated by accepted gen_rows_stream 10 36 30: 98,753,235 rows (6,091,796,570 bytes, SHA 8290b6bfcf664afdcd3e77a41eb96450102b7a51ae63ae46eebd55d6c3c4ada7); independently row-verified VERIFY_ROWS PASS q=10 rows=98753235 bad=0. Deterministic 198 shards (197x500,000 + 253,235) searched by accepted fast_search mode 1, no cap: 13,426,025,480 nodes, leaves=0, valid=0, found=0, all 198 DONE lines exact, canonical log SHA 4daf7d0b842f47df64e8843b75eeeeb3407cb7a30d02df97f4c3ebbbcb28a932; sample s_0000 rerun exact (14,020,512 nodes); controls mode0/mode1/noblev agree per row on 3,490+100 genuine semigroups. Sources/binaries byte-identical to accepted D6. Hence no minimal-depth counterexample at (10,36), and combined with prior and D7 the direct Kunz box q=7..10,m<=36 plus q=7,8,9,m=37 is complete.",
+   "depends_on": [
+    "thm_tb6_direct_kunz_m_le_35_m36_q789",
+    "thm_tb7_direct_kunz_m37_q789",
+    "lem_tb5_fast_search_prunings",
+    "lem_tb6_maxdec_proof_scope",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D8_m36_q10/verify.py"
+  },
+  {
+   "id": "check_tb7_d8_m36_q10",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D8 (10,36) direct Kunz package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-7/D8_m36_q10/run_all.sh (exit 0): SOURCE/BINARY SHA OK and equal to D6; ROW LIST OK rows=98,753,235 shards=198 sha=8290b6bf... bytes=6,091,796,570; VERIFY_ROWS LOG OK; SEARCH LOGS OK nodes=13,426,025,480 canonical_sha=4daf7d0b...; SAMPLE SHARD RERUN OK s_0000 nodes=14,020,512; POSITIVE CONTROLS OK; VERIFY_D8_ALL_PASSED. Independent aggregation of all 198 logs reproduced exact totals, chunk sizes, zeros, max shard s_0173=367,952,426 nodes; package SHA256SUMS OK.",
+   "depends_on": [
+    "thm_tb7_direct_kunz_m36_q10"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-7/D8_m36_q10/run_all.sh"
   }
  ]
 }
