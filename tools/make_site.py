@@ -336,6 +336,63 @@ MILESTONES = [
     r"**December 22, 2026.** New Paper 27 on the shallow target $W_0(S)\ge -p_q(S)$: boundary cases, tree-edge and truncation formulas, gluing descent, the shifted family, logical relations with three open inequalities, two exact witnesses, sharpened forms, the implication to Wilf's conjecture and exact checkers in the public repository.",
 ]
 
+TIMELINE = [
+    (1, "Dec 19–20", "Depth four, concentrated profiles",
+     r"Start here. At depth four, when the primitives below the conductor lie in the first level (profile $(k,0,0)$), the Eliahou number satisfies $W_0-\rho\ge-\binom{k}{3}$. This gives Eliahou–Fromentin Conjecture 4.2 in that case (Paper 1)."),
+    (2, "Dec 19–20", "Conjecture 4.3 is refuted",
+     r"Depth-four semigroups can have negative Eliahou number, and the description in Eliahou–Fromentin Conjecture 4.3 is false: $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ has $W_0-\rho=-3$ for every $m\ge10$ (Paper 2)."),
+    (3, "Dec 20", "Depth five, sharp bound",
+     r"At depth five the sharp bound $W_0-\rho\ge\Phi_5(n)$ holds for concentrated profiles, with a clean equality case; the naive depth-five analogue fails (Paper 3)."),
+    (4, "Dec 20", "Two left primitives",
+     r"If $n=|P\cap L|=2$, then $W_0\ge0$ at every depth, so $W\ge0$: there are no near-misses with two left primitives (Paper 4)."),
+    (5, "Dec 20", "Depths 5–7 for every profile",
+     r"For every profile, $W_0\ge\Phi_q(n)$ at depths 5, 6 and 7, by truncation, Macaulay bands and exact rational dual certificates (Paper 5)."),
+    (6, "Dec 20", "Depth eight and the corrected concentrated bound",
+     r"Every depth-eight semigroup satisfies $W_0\ge\Phi_8(n)$. The concentrated bound $\Phi_q$ fails from depth eight on, so the corrected universal concentrated bound $W_0-\rho\ge\mathcal B_q(n)$ takes its place at every $q\ge4$ (Paper 6)."),
+    (7, "Dec 20", "Truncation and top-heavy structure",
+     r"Exact formulas for the change of $W_0$ and $W$ under conductor truncation; every minimal-depth counterexample is top-heavy; the Gap-J principle (Paper 7)."),
+    (8, "Dec 20", "The band bound for every profile",
+     r"$W_0-\rho+nL_p\ge\mathcal B_q(n)$ for every profile and every $q\ge4$, its sharpness criterion, and the depth-nine bound $W_0\ge\mathcal B_9(n)$ (Paper 8)."),
+    (9, "Dec 20", "Top-heavy near-misses and sparse ranges",
+     r"An exact interval criterion for $p_q$; the depth-four $n=3$ classification; Region-B and mixed-$B_3$ near-miss families; $W\ge0$ for $4\le q\le25$ and $|L|\le3q-1$ (Paper 9)."),
+    (10, "Dec 20", "Depth-four classification and Region B",
+     r"The depth-four classification with three left primitives; clean regions for $K=3,4,5$; an infinite Region-B family for every $K\ge7$; sharpness of $p_4\ge3K-3$ (Paper 10)."),
+    (11, "Dec 20", "Strict band bound and the band-polytope minimum",
+     r"The strict bound $W_0-\rho+nL_p\ge\mathcal B_q(n)+1$ for $q\ge7$; the exact band-polytope minimum $L_q(n)\ge\mathcal B_q(n)+1$ with equality only at $(7,2)$; strict non-attainment at depths 11 and 12; the sparse range $q\ge12$, $|L|\le2q+12$ (Paper 11)."),
+    (12, "Dec 21", "Depth ten and the strong-failure threshold",
+     r"The corrected bound $W_0\ge\mathcal B_q(n)$ at depth ten for every $n$, at depths 11–16 for every profile, and at depth 17 with a cap polytope (175 cap certificates, 5,442 dual records); the strong-failure threshold is $\rho_{\min}=1$, at $(25,8)$ (Paper 12)."),
+    (13, "Dec 21", "Sparse ranges to depth forty",
+     r"Every semigroup with $4\le q\le40$ and $|L|\le3q-1$ satisfies $W\ge0$; the value-level matching relaxation fails for every $q\ge26$ (Paper 13)."),
+    (14, "Dec 21", "Conjecture 4.2 in full",
+     r"Every numerical semigroup of depth four satisfies $W_0\ge-\binom n3$, with no restriction on the profile: Eliahou–Fromentin Conjecture 4.2 proved in full (Paper 14)."),
+    (15, "Dec 21", "Top-heavy exclusion at depths five and six",
+     r"Every minimal-depth counterexample has $|L|\ge32$ at $q=5$ and $|L|\ge35$ at $q=6$; no semigroup with smaller $|L|$ satisfies the top-heavy signature conditions, by a Hilbert–Macaulay linear-programming obstruction (Paper 15)."),
+    (16, "Dec 21", "The Apéry poset and Eliahou's graph",
+     r"The Apéry set is order-convex and every interval of $Q(S)$ is an initial interval of $S$; $\mu_Q(x,y)=\mu_S(y-x)$; $|V(G)|=m-1-t$; cycle-rank bounds and Möbius moments (Paper 16)."),
+    (17, "Dec 21", "Hilbert series, Betti numbers and tangent cones",
+     r"An exact Hilbert series identity and genus formula for the graded Betti numbers; the type bound $t\ge|X_q|$; compressed Apéry quotients at every depth; a Cohen–Macaulay tangent-cone criterion (Paper 17)."),
+    (18, "Dec 21", "Realisability of Apéry levels",
+     r"A carry-form Kunz criterion for realisability; the refutation of the support-$\{1,2\}$ bound $W_0\ge0$; the asymptotic sharpness of $\mathcal B_q(n)$ on support-$\{1,2\}$ profiles (Paper 18)."),
+    (19, "Dec 21", "Graph and type invariants",
+     r"The type form of Eliahou's matching bound; $t\le(e-2)(|L|-q)+1$ and the strict bound $t\le(e-2)\tau$; a refutation of Eliahou–Fromentin Proposition 3.3; $|L|\le19$; Marashdeh Conjecture 4.9 for $q\le2$ (Paper 19)."),
+    (20, "Dec 21", "The completion frontier",
+     r"$W\ge0$ for $|L|\le3q-1$ at every depth $q\ge2$, for $|L|\le19$ at every depth, and the frontier table at depths 10–18 (Paper 20)."),
+    (21, "Dec 21", "Obstructions to counterexamples",
+     r"The carry-charging criterion, $|L|\le3q+7$ at $q\ge41$, the sharp defect inequality $D\le(e-1)\Delta-(e-2)$, and the almost-symmetric bounds (Paper 21)."),
+    (22, "Dec 22", "Farey-interval Bacher families",
+     r"Exact formulas for $d_q$, $p_q$, $e$, $q$, $|L|$, $W_0$ and $W$ on collision-free $h$-regular semigroups, the Bacher-class identity for $F$, and near-misses (Paper 22)."),
+    (23, "Dec 22", "The band-polytope calculus",
+     r"The five bounds form the chain $C_q(n)<R_q(n)\le\mathcal B_q(n)\le L_q(n)\le\Phi_q(n)$ with all equalities; closed form of $L_q(n)$; minimizers from the difference identity $E_k$; non-attainment of $L_q(3)$ for $q\ge8$; the obstruction $E_6$ at $(8,3)$ (Paper 23)."),
+    (24, "Dec 22", "Mechanical Apéry tables",
+     r"Mechanical necessity and realisability, and the classification of negative-gap Boolean activation tables for $8\le q\le16$: the 65 offset-survivors, all mechanical (Paper 24)."),
+    (25, "Dec 22", "Conjecture L",
+     r"$F=W_0-\rho+nL_p\ge L_q(n)$; $L_q(n)\ge\mathcal B_q(n)$ with equality exactly when $q\le6$, $n=1$ or $n\ge q$; proofs at $(7,3)$ and $(10,3)$; equality outside the band regime (Paper 25)."),
+    (26, "Dec 22", "Codimension-stratified bounds",
+     r"$F=n(n-1)(q-1)+q(n-1)D-nJ\ge n(n-1)(q-1)-qD$; piecewise-linear interpolation in the codimension $D=m-e$; exact minima at $D=0,1,2,3$ (Paper 26)."),
+    (27, "Dec 22", r"The shallow target $W_0\ge-p_q$",
+     r"Boundary cases $|L|=q$ and $|L|\le q+1$, tree-edge and truncation formulas, gluing descent, the shifted family, the comparison with three open inequalities, and the proof that $W_0\ge-p_q$ implies Wilf's conjecture (Paper 27)."),
+]
+
 CONJECTURES = [
     (r"**Wilf's conjecture:** $W(S)=e|L|-c\ge0$ for every numerical semigroup $S$.", r"[[wilf1978]]", "open",
      r"Twenty-seven papers: bounds through depth $17$, sparse ranges $|L|\le3q-1$ for all $q\ge2$, $q\ge12$ with $|L|\le2q+18$, $q\ge10$ with $|L|\le2q+13$, $q\ge26$ with $|L|\le2q+50$ and with $|L|\le3q+6$, $q=41$ with $|L|\le141$, $42\le q\le50$ with $|L|\le3q+17$, dominance-failing $q\ge41$ with $|L|\le\lfloor(7q-7)/2\rfloor$, $|L|\le19$ at every depth, $|L|\ge2q+45$ at $19\le q\le25$, top-heavy exclusion $|L|\ge32$ at $q=5$, $|L|\ge36$ at $q=6$ and $|L|\ge37,42,45,49$ at $q=7,8,9,10$, the sparse range $|L|\le3q+17$ at $q\ge41$, $|L|\le2q+47$ at $19\le q\le25$, refutations of stronger bounds, and an axiom path with one missing node (the completion inequality). Paper 27 proves that the shallow target $W_0(S)\ge -p_q(S)$ implies Wilf's conjecture, gives its boundary and shifted cases, and localizes every counterexample to $q\ge4$, $n\ge3$, $|L|\ge q+2$, $W_0<0$ and $|W_0|>p_q$."),
@@ -556,6 +613,7 @@ def main():
 
     texts = [p["abstract"] for p in papers] + [p["simple"] for p in papers] + [IDEA, FORMAL, METHODS]
     texts += SIMPLE_PROVED + SIMPLE_REFUTED + SIMPLE_OPEN + MILESTONES
+    texts += [f'{d} {t} {x}' for (_, d, t, x) in TIMELINE]
     texts += [c[0] + " " + c[3] for c in CONJECTURES]
     texts += [d[0] + " " + d[1] for d in DEFS]
     texts += [r["cite"] + " " + r["simple"] for r in REFERENCES]
@@ -586,6 +644,16 @@ def main():
 
     def lis(items):
         return "".join(f"<li>{render_mixed(t, cache)}</li>" for t in items)
+
+    timeline_items = []
+    for pno, date, title, text in TIMELINE:
+        pdf = papers[pno - 1]["pdf"]
+        timeline_items.append(
+            f'<li><div class="tl-head"><span class="tl-date">{esc(date)}</span>'
+            f'<span class="tl-title">{render_mixed(title, cache)}</span></div>'
+            f'<div class="tl-text">{render_mixed(text, cache)}'
+            f' <a class="tl-pdf" href="pdf/{pdf}">Read the paper (PDF)</a></div></li>')
+    timeline_html = "".join(timeline_items)
 
     defs_html = table(["Symbol", "Meaning"],
                       [(render_mixed(a, cache), render_mixed(b, cache)) for a, b in DEFS],
@@ -693,6 +761,15 @@ h3{font-size:16px;margin:0 0 8px}
 .sec-sub{color:var(--muted);margin:0 0 20px;max-width:880px}
 .prose{max-width:940px;font-size:15.5px}.prose p{margin:0 0 13px}
 .math-display{margin:14px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;text-align:center}
+.timeline{list-style:none;counter-reset:tl;padding:0;margin:0}
+.timeline li{counter-increment:tl;position:relative;padding:0 0 18px 46px;border-left:2px solid var(--line);margin-left:14px}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:4px}
+.timeline li::before{content:counter(tl);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin-bottom:3px}
+.tl-date{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tl-title{font-size:15.5px;font-weight:650;color:var(--ink)}
+.tl-text{font-size:14.6px;line-height:1.55}
+.tl-pdf{font-size:13px;margin-left:8px;white-space:nowrap}
 .paper-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px;scroll-margin-top:74px}
 .paper-top{display:flex;align-items:center;gap:10px;margin:0 0 9px;flex-wrap:wrap;font-size:15px}
 .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:#eef2ff;border:1px solid #c7d2fe;padding:2px 9px;border-radius:999px}
@@ -821,6 +898,14 @@ footer .omm b{color:var(--ink)}
   </div>
 </section>
 
+<section id="timeline">
+  <div class="wrap">
+    <h2>Timeline of discoveries</h2>
+    <p class="sec-sub">The series in the order the results were found. Each step states what was proved, refuted or corrected, and links to the paper, so a reader can follow the arguments from the first paper to the last.</p>
+    <ol class="timeline">__TIMELINE__</ol>
+  </div>
+</section>
+
 <section id="conjectures">
   <div class="wrap">
     <h2>Conjectures of other authors and their state</h2>
@@ -912,6 +997,7 @@ footer .omm b{color:var(--ink)}
                 .replace("__FORMAL__", formal_html).replace("__METHODS__", methods_html)
                 .replace("__SIMPLE_PROVED__", lis(SIMPLE_PROVED)).replace("__SIMPLE_REFUTED__", lis(SIMPLE_REFUTED))
                 .replace("__SIMPLE_OPEN__", lis(SIMPLE_OPEN))
+                .replace("__TIMELINE__", timeline_html)
                 .replace("__CONJECTURES__", conc_table).replace("__STATUSBAR__", status_bar)
                 .replace("__PROGRESS_TABLE__", progress_table).replace("__RANGES_TABLE__", ranges_table)
                 .replace("__MILESTONES__", lis(MILESTONES))
