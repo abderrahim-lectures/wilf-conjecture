@@ -3262,7 +3262,7 @@
    "refs": [
     "FrobergGottliebHaggkvist1987"
    ],
-   "statement": "Conjecture (m1, verified on 7,685,999 q=4 semigroups m<=14, 343,100 Kunz-box semigroups m<=9, 57,288 random 20<=m<=200 q>=4, and 1,575 concentrated q=4 m<=100): for q>=4, q alpha_q <= eD+q(n-1)+rho. By the profile identity, (C) together with e>=q implies W>=0, and for q=4 it would imply W>=0 for all profiles (using e<=3 Froberg-Gottlieb-Haggkvist and e>=4 from (C)), hence Wilf for c<=4m. The stronger alpha_q<=D+n-1 is false (<13,21,23,24,30>).",
+   "statement": "Conjecture (m1, verified on 7,685,999 q=4 semigroups m<=14, 343,100 Kunz-box semigroups, and extended to 235,188,239 q=4 semigroups m<=17 by m6): for q>=4, q alpha_q <= e D_prof + q(n-1)+rho, where D_prof=sum_{i=1}^{q-2}(q-1-i)alpha_i (the completion profile coordinate). By the profile identity, (C) together with e>=q implies W>=0, and for q=4 it would imply W>=0 for all profiles (FGH e<=3, e>=4 from (C)), hence Wilf for c<=4m. Partial: (C) proved for alpha_q<=1 and for n<=2; exact equivalence (C)<=>W>=(e-q)Sigma; (C') alpha_q<=D_prof+n-1+floor(rho/q) implies (C) for e>=q; open in general. Corrections: the literal D=m-e reading is false (S_t=<9,9t+1,9t+3,9t+4>, t>=6; m7/m8); the stronger alpha_q<=D_prof+n-1 is false (<13,21,23,24,30>).",
    "status": "open"
   },
   {
@@ -8969,7 +8969,7 @@
    "lean": "research/counterexample-construction/verify_identities.py",
    "name": "rho-free deficit inequality e*D_q >= s*q (checked, open)",
    "refs": [],
-   "statement": "For every numerical semigroup, e*D_q >= s*q with D_q=sum(q-k_i), s=#{decomposable nonzero Apéry elements}, e=m-s. It would imply W>=0 whenever rho=0 (since W=eD_q-sq-(e-1)rho). Checked with equality only at e=2 or s=0 on all 6,163 valid Kunz vectors with m<=7, max k_i<=5 (verify_identities.py); open in general.",
+   "statement": "For every numerical semigroup, e*D_q >= s*q with D_q=sum(q-k_i), s=#{decomposable nonzero Apéry elements}, e=m-s. It would imply W>=0 whenever rho=0 (since W=eD_q-sq-(e-1)rho). Checked with equality only at e=2 or s=0 on all 6,163 valid Kunz vectors with m<=7, max k_i<=5 (verify_identities.py); open in general. PARTIAL (Easy-axiom II, 2026-12-22): exact identity eD_q-sq=W+(e-1)rho; W>=0 implies it and rho=0 makes it equivalent to special Wilf; proved (s+1)D_q>=s q (m3), holds for s=0, s=1, e>=s, and in known Wilf ranges plus e>=m/4 with e*rho>=m (DELF Thm 4.2) and under Zhai's inequality threshold 2(e-1)rho>=(e-2)(m-1); open in general for e<m/3 and small rho.",
    "status": "open"
   },
   {
@@ -10945,7 +10945,7 @@
    "lean": ".ultramath/smxwys2zb/m1/work/verify_all_m1.py",
    "name": "Numerical-duplication downset inequality (blacklozenge blacklozenge)",
    "refs": [],
-   "statement": "For every numerical semigroup S and proper S-ideal E=B+S with r=|B|, b odd, D=S\\E, delta=|D|, alpha=max(0,max D-F(S)): (e+r)delta <= 2r|L|+2(e+r-1)alpha+2W(S). Proved when r>=e or r=1; checked on 2,964 exhaustive small ideals and ~10,000 random ideals (0 violations, min slack 0 only at r=e); open for 2<=r<=e-1. Equivalent form: (e+r)(2 ell_E+delta)>=2c_T.",
+   "statement": "For every numerical semigroup S and proper S-ideal E=B+S with r=|B| minimal, b odd, D=S\\E, delta=|D|, alpha=max(0,max D-F(S)): (e+r)delta <= 2r|L|+2(e+r-1)alpha+2W(S), equivalently 2r|L|+2(e+r-1)alpha+2W(S)-(e+r)delta=(e+r)(2 ell_E+delta)-2c_T with c_T=c+alpha, ell_E=|L|+alpha-delta. Proved for r>=e and r=1 (under W(S)>=0 for the printed r>=e proof; r=1 also follows unconditionally from Zhai's inequality; exact identities and box/random checks in m1/m3); open for 2<=r<=e-1. Correction: the brief auxiliary claim e(T)=e+r for T={0} union E is false (m5/m7/m2); only c(T)=c+alpha and |L(T)|=ell_E+1 hold.",
    "status": "open"
   },
   {
@@ -12219,17 +12219,21 @@
   },
   {
    "depends_on": [
+    "check_q45_L18_verifier",
+    "def_W0",
     "def_completion_inequality",
-    "def_W0"
+    "thm_small_q45_L18",
+    "thm_wilf_L_le_19"
    ],
    "id": "open_q4_q5_L18",
    "kind": "conjecture",
    "name": "Small-depth layers q=4,5 with |L|=18",
    "refs": [
-    "KliemStump2022"
+    "KliemStump2022",
+    "Bacher2026"
    ],
-   "statement": "Every numerical semigroup with q=4 and |L|=18, or q=5 and |L|=18, satisfies W>=0. Exact task list has 173+37 surviving (lambda,m) pairs and 5746 (lambda,m,rho) SAT/Kunz tasks; partial run processed 1400 tasks (1029 relaxation UNSAT, 320 Kunz UNSAT, 51 timeouts, 0 SAT witnesses). Resumable verifier research/completion-pq-gapj-2/verify_small_q45_fast.py; no counterexample found.",
-   "status": "open"
+   "statement": "Every numerical semigroup with q=4 and |L|=18, or q=5 and |L|=18, satisfies W>=0. PROVED (Easy-axiom II, 2026-12-22): stale duplicate of thm_small_q45_L18 (and stronger thm_wilf_L_le_19); verify_q45_claim.py exits 0 on 5746 tasks (5555 cadical UNSAT + 191 empty-pigeonhole), and independently the B3/B_match survivor filter gives 210 pairs with max qm=176<=200 so Bacher arXiv:2604.25051v11 gives W>=0 (research/easy-axiom-2/m5/verify_q45_L18_bacher.py).",
+   "status": "proved"
   },
   {
    "depends_on": [
@@ -18178,6 +18182,381 @@
    ],
    "refs": [],
    "lean": ".ultramath/smxy17dm3/m8/certs/hrank_enum3.cpp"
+  },
+  {
+   "id": "check_tb5_reverification_beyond4",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator re-verification of results/topheavy-beyond-4.md",
+   "statement": "Re-ran research/topheavy-beyond-4/run_all.sh: all checks passed through m2,m3,m4,m5,m6,m8; m7 audit initially failed only from fixed temp-file collision with a parallel session (NUL-corrupted _audit_indep.tmp), and isolated audit research/topheavy-beyond-5/audit_m7_isolated.py reproduced q=7..10 cells/hashes through (10,47); independent m4 audit reproduced all 65 m7 cells byte-identically. m2 verify-only (Q4_FRONTIER_VERIFY_PASSED) plus coordinator partition audit; m1 deep verify (389,996 Farkas + 61,701 sharp + 14,621 width bad=0).",
+   "depends_on": [
+    "check_tb4_m7_frontier_audit",
+    "thm_tb4_q7_q10_frontiers"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-5/verify_m2_partitions.py"
+  },
+  {
+   "id": "lem_tb5_typeI_corrected_aux_system",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Corrected auxiliary Hilbert-Macaulay system and triple-window assembly for type-I q=4 (m3)",
+   "statement": "For type-I q=4, the earlier restrictions ov3<=min(u,r), o<=b3 are invalid in general (witnesses m=7, Kunz (0,1,2,3,4,1,2); m=5, (0,3,2,1,4)). The valid closed system uses H1=(1,n-1,a+u+b2,v+w,z), H1'=(1,n-1,a+u,v+w,z), H1''=(1,n-1,a+u,v,z), H2=(1,p1-1,a,r,b4), with 0<=ov3<=u, 0<=o<=b2, u<=C(k+1,2)+k p2+C(p2+1,2), b2<=k p2+C(p2+1,2) (and b2<=26,u<=91 when p2=p3=1). The triple-window bound A<=N_{Delta^3}(k,tau,rho,S)+p2 min(C(k+1,2),S+rho)+C(p2+1,2) min(hmax,max(0,rho-1))+b2+b4 holds; level-3 primitives cannot occur in a level-4 triple when m>3rho. Positive controls: 18,403 p3>0 and 693 p3=0 depth-four semigroups m<=9 pass.",
+   "depends_on": [
+    "thm_tb4_typeI_q4_n_le_14",
+    "lem_tb4_triple_window_bound"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m3/verify_n15.py"
+  },
+  {
+   "id": "thm_tb5_typeI_q4_n_le_15",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "No type-I minimal-depth counterexample at q=4 has n<=15 (m3)",
+   "statement": "The saved n=15 type-I screen has 3,762 survivors (SHA-256 2ed45b43e585ea2494df3c3e50f34258a78f7af0a2ed00c2024af888d0b9d36f), 184 with p3=1 and 3,578 with p3=0. Part 1 (p3=1): 180 rows infeasible in the corrected HM system; 4 rows alpha2=1, m=572..575 have 18 feasible boxes, all killed by the triple-window bound (min margin 109, S<=5). Part 2 (p3=0): corrected enumeration + triple-window kills 3,574 rows, leaving 4 rows profile (13,2,0), alpha2=2, alpha3=102, A=520..523, m=639..642, rho=73..85; a=0,u=102,r=0,b4=0. A pair-count/closure/refined-q1 bound (E=0, p+A2+B4+B5=3, b2<=A2+B4, closure a=0 => min Delta>rho so q2=0, V-distinctness q1) kills all 13 feasible b2 cases with min margin 1 (row A=521,b2=0,p=2). Combined with n<=14: no type-I minimal-depth counterexample at q=4 has n<=15. Exact C++ and Python verifiers pass; corrected enumeration still kills the saved n=12,13,14 lists (24/203/988).",
+   "depends_on": [
+    "lem_tb5_typeI_corrected_aux_system",
+    "thm_tb4_typeI_q4_n_le_14"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m3/src/verify_n15.cpp"
+  },
+  {
+   "id": "check_tb5_m3_n15_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m3 exact verifier package for n=15 type-I exclusion",
+   "statement": "Coordinator re-ran bash .ultramath/smxy17cya/m3/run.sh (exit 0, 78s): SHA-256 of 3,762-row screen matches; C++ and independent Python verifiers print VERIFY_N15 PASSED / VERIFY_N15_PY PASSED; corrected enumeration audit of n=12,13,14 lists all killed; positive controls 18,403 p3>0, 693 p3=0, 6,034 bound cases pass; ALL N15 TYPE-I CHECKS PASSED.",
+   "depends_on": [
+    "thm_tb5_typeI_q4_n_le_15"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m3/run.sh"
+  },
+  {
+   "id": "thm_tb5_q4_frontier_L_ge_30",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=4 satisfies |L|>=30 (m2)",
+   "statement": "Cells (q,|L|)=(4,L) for L=4..29 are excluded by exact (N1)-(N5)+p_q-criterion+depth-bound enumeration, exact rational level-profile Hilbert-Macaulay Farkas certificates, sharpened-window certificates, width-LP certificates at L=29, and exact level-freezing search. L=4..12 have 0 rows; L=13..29 have 1,557,136 rows, 44,601 LP certs, 3,761 sharp certs, 465 width certs, 2,189 searched rows, 11,111,711,587 nodes, all leaves=0 valid=0 found=0. All sharp/width-feasible surviving rows have p_4=0, so the result also excludes type-I q=4 counterexamples in this range (type I has p_4>=1). L=30 is reduced to 704,049 rows -> 1,908 LP-surviving -> 870 sharp-feasible -> 341 width-feasible rows (unsearched, open).",
+   "depends_on": [
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m2/run_all.sh"
+  },
+  {
+   "id": "check_tb5_m2_q4_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "m2 exact verifier and coordinator partition audit for q=4 frontier",
+   "statement": "Coordinator re-ran bash .ultramath/smxy17cya/m2/run_all.sh --verify-only (exit 0, 139.7s): Q4_FRONTIER_VERIFY_PASSED bad=0, independent re-enumeration symmetric difference 0 all L=4..29, SHA256SUMS_OK, positive control rows=4 leaves=45 valid=10 found=0. Coordinator research/topheavy-beyond-5/verify_m2_partitions.py independently checked every stage partition and p_4=0 on all surviving rows: PASSED (1,557,136 rows; 44,601+3,761+465=48,827 certs; 2,189 search rows; 11,111,711,587 nodes; L=30 partial counts 704,049/1,908/870/341).",
+   "depends_on": [
+    "thm_tb5_q4_frontier_L_ge_30"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-5/verify_m2_partitions.py"
+  },
+  {
+   "id": "lem_tb5_search_v7_prunings",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Exact coverage and level-2 forced prunings for level-freezing search (m1)",
+   "statement": "At a partial level-freezing state with exact current distances d_s and left primitives remaining at current level lev, precompute repTab[lev][left][B] = number of multisets of future primitives (levels lev..q-1) with lower-bound cost <=B (level-1 primitive >=m+1, level j>=2 >=jm-rho). Every final covered nonzero residue maps injectively to a pair (s,future multiset) with cost <= maxv-d_s, so the number of covered nonzero residues is at most sum_{s:d_s<inf} repTab[lev][left][maxv-d_s]-1; pruning when this is <m-1-p_q is sound. At level 2, a current level-3 residue can leave level 3 only by choosing that same residue as a later level-2 primitive, so at least cur3-(alpha3-p3) such residues must occur among the available candidates; pruning when left or available count is too small is sound.",
+   "depends_on": [
+    "def_apery",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m1/scripts/search_v7.cpp"
+  },
+  {
+   "id": "thm_tb5_q5_L_ge_36_q6_L_ge_38",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Minimal-depth frontiers advance to |L|>=36 at q=5 and |L|>=38 at q=6 (m1)",
+   "statement": "Six exact cells excluded with exact audits: (5,32) 5,586 width-feasible rows / 50,763,408 nodes; (5,33) 7,600 / 111,715,489; (5,34) 10,371 / 231,908,948; (5,35) 13,919 / 469,448,235; (6,36) 14,177 / 22,986,649; (6,37) 20,005 / 40,853,457; total 71,658 rows, 927,676,186 nodes, leaves=valid=found=0. Upstream exact chain totals 20,199,404 rows, 389,996 LP Farkas certs, 61,701 sharp certs, 14,621 width certs, all bad=0. Combined with prior q=5 L<=31 and q=6 L<=35 exclusions, every minimal-depth counterexample satisfies |L|>=36 at q=5 and |L|>=38 at q=6. Positive controls: search_v7 matched unpruned indep_search on 1,109 exhaustive small-m q=5 and 2,000 random q=5 + 2,000 random q=6 semigroups (valid/found identical). Prior fast3 indep_search4 is unsound (misses 77/3771 valid control rows) and is not used.",
+   "depends_on": [
+    "lem_tb5_search_v7_prunings",
+    "thm_tb4_q6_L35_excluded",
+    "prop_tb4_q5_L32_reduction"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m1/scripts/audit_q5_L33_fast.py"
+  },
+  {
+   "id": "check_tb5_m1_six_cells",
+   "kind": "example",
+   "status": "checked",
+   "name": "m1 exact certificate and coordinator deep verification for six q=5/6 cells",
+   "statement": "Coordinator ran research/topheavy-beyond-5/verify_m1_deep.sh: all six audit scripts reproduce full row counts/SHA and LP/sharp/width partitions/search logs; exact Farkas verifier rechecked 38190+49756+64285+81616+66320+89829=389,996 certs bad=0; sharp/width rechecked 61,701+14,621 certs bad=0; positive control 1109 rows matched; M1_DEEP_VERIFY_PASSED. Upstream full counts: (5,32) 1,883,477 rows; (5,33) 2,675,705; (5,34) 3,755,710; (5,35) 5,205,724; (6,36) 2,749,240; (6,37) 3,929,548.",
+   "depends_on": [
+    "thm_tb5_q5_L_ge_36_q6_L_ge_38"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-5/verify_m1_deep.sh"
+  },
+  {
+   "id": "lem_tb5_fast_search_prunings",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Cumulative level-count monotonicity and nested Hall pruning for fixed-(q,m) Kunz search (m8)",
+   "statement": "For a partial level-freezing state define clamped level x(r) (1..q+1, q+1 for infinity). Adding primitives only decreases x. At a valid leaf #{r: x(r)<=j}=sum_{i<=j} alpha_i for j<=q-1, and sum_{i=1}^{q-1}alpha_i+alpha_q=m-1-p_q for j=q, so any partial state with #{x<=j}>target for any j is pruned soundly. Also remaining primitive slots at levels l>=lev require distinct residues with x greater than their level, so sum_{l=L}^{q-1} r_l <= #{r:x(r)>L} for every L>=lev; violation prunes soundly. Baseline mode 0 reproduces accepted (10,32) chunk0 nodes=20,279,518 exactly.",
+   "depends_on": [
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m8/fast_search.cpp"
+  },
+  {
+   "id": "thm_tb5_direct_kunz_m_le_33",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Direct Kunz search extends the verified box to q=7..10, m<=33 (m8)",
+   "statement": "Exact fixed-(q,m) signature enumeration (same accepted (N1)-(N5)+criterion+depth-bound gen_rows) plus exact pruned level-freezing search certifies: (q,m)=(10,32) 20,795,375 rows / 1,861,107,309 nodes; (7,33) 877,994 / 227,209,146; (8,33) 3,079,682 / 543,566,931; (9,33) 10,975,408 / 1,443,973,528; (10,33) 31,583,813 / 3,185,093,234; all leaves=valid=found=0. Total 67,312,272 rows, 7,260,950,148 nodes. Together with prior m<=31 and m=32 at q=7,8,9, every numerical semigroup with 7<=q<=10 and m<=33 satisfies W>=0.",
+   "depends_on": [
+    "lem_tb5_fast_search_prunings",
+    "thm_tb4_m8_direct_kunz_m_le_31"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m8/verify.py"
+  },
+  {
+   "id": "check_tb5_m8_fast_search",
+   "kind": "example",
+   "status": "checked",
+   "name": "m8 verifier and coordinator spot checks for direct Kunz extension",
+   "statement": "Coordinator re-ran bash .ultramath/smxy17cya/m8/run_all.sh (exit 0, 32s): VERIFY_M8_ALL_PASSED; all 84 q10/m32 chunk logs and four m33 logs total exact rows/nodes with found=0; row and input-chunk SHA manifests verified; baseline mode0 chunk0=20,279,518; positive controls q=2..6 valid counts 30,96,228,408,719 match modes 0/1. Coordinator independently regenerated q7,m33 row list (877,994 rows, SHA 899b56ce...); reran chunks 0000 and 0050 in mode1 reproducing nodes 5,832,999 and 5,296,466.",
+   "depends_on": [
+    "thm_tb5_direct_kunz_m_le_33"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m8/run_all.sh"
+  },
+  {
+   "id": "lem_tb5_Wfake_identity",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Audit of prior W<0 sampling: W_fake=n|L|-c=W-p_q|L|=W_0-q p_q (m6)",
+   "statement": "In .ultramath/smxxp4gfx/m2/verify_improved.py, semigroup_invariants builds primitives only below c and omits P_q, so it returns e=n and prior_W=n|L|-c = W-p_q|L| = W_0-q p_q, not W=e|L|-c. Exact reproduction of seed-5 sample: 87 valid cases, 74 with prior_W<0, 0 with true W<0 and 0 with true W_0<0; identity holds in all 87. Reported 40/21 example q=4,m=48,rho=17,Delta=(22,23,27,28) has |L|=25,n=5,p_4=25,e=30,c=175,true W=575,W_0=50,prior_W=-50.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m6/verify_wneg_constant3.py"
+  },
+  {
+   "id": "thm_tb5_Wfake_constant3",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Optimal constant 3 under the weak condition W_fake<0; actual W<0 supremum at most 3 (m6)",
+   "statement": "For every q>=4,A>=1 put tau=(q-1)A+2, E(A,q)=floor(((A+1)(q+Aq(q-1)/2)-q tau)/(q-1))+1, and for rho>=max(0,E(A,q)) let m=tau+rho,c=qm-rho,S=<m,m+1,...,m+A> U [c,inf). Then S is level-1 concentrated with |L|=q+Aq(q-1)/2, alpha_0=1, alpha_1=...=alpha_{q-1}=A, alpha_2=alpha_3=A, alpha_q=1, p_q=rho, e=A+1+rho, W_fake=(A+1)|L|-c<0, W>0, and ratio (N2-alpha2)A/(N3-alpha3+N2)=3A(A-1)/(A^2+6A-1)=3-3(7A-1)/(A^2+6A-1)->3. Hence sup ratio over level-1 concentrated S with W_fake<0 is 3. Since W<0 implies W_fake<0, the supremum over actual W<0 is at most 3 (equality and even non-emptiness open). Exhaustive exact scans found 0 actual W<0 cases: 6,665 (m<=16,q<=10), 16,086 (tau<=8,rho<=120,q<=8), 152,005 (A=1,m<=50,q<=12).",
+   "depends_on": [
+    "lem_tb5_Wfake_identity",
+    "thm_tb4_m2_constant_three"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m6/verify_wneg_constant3.py"
+  },
+  {
+   "id": "check_tb5_m6_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m6 exact verifier for W_fake audit and family theorem",
+   "statement": "Coordinator re-ran bash .ultramath/smxy17cya/m6/run.sh (exit 0, ~10s): seed-5 audit 87 valid/74 prior negative/0 true W<0; 40/21 example W=575; family recomputation 93 cases and A<=5000 Fraction identities; large instance q=4,A=30,rho=1879,m=1971,c=6005,L=184,W_fake=-301,W=345435; exhaustive C++ scan output 6665/16086/152005 cases, all wneg=0, EXHAUSTIVE SCAN OK; SHA256SUMS verify.",
+   "depends_on": [
+    "thm_tb5_Wfake_constant3"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m6/run.sh"
+  },
+  {
+   "id": "lem_tb5_carry_corrected_set_formulas",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Carry-corrected exact set formulas for concentrated depth-4 invariants (m5)",
+   "statement": "For concentrated depth-4 S=<m,m+Delta> U [4m-rho,inf), tau=m-rho,T=2m-rho, D_t distinct t-fold sums of Delta: alpha2=|(D2 cap [1,tau))\\Delta|; U=|X3 cap 2X1|=|{s in D2 cap [tau,T): s notin BadU}|, BadU=m({0} U Delta U D2_low); V=|X3 cap 3X1|=|D3 cap (0,tau)\\(Delta U D2_low)|; o=|{s in V raw: m+s in D2}|; alpha3=U+V-o; Q4=|X4 cap D cap 4X1|=|{s in D4 cap (0,tau): s notin Delta U D2_low U D3_low, m+s notin D2}|; W=|X4 cap D cap 3X1|=|{s in D3 cap [tau,T): s notin D2, s notin BadW}|, BadW=m({0} U Delta U D2_low U D3_low); q=|{s in Q4: m+s in W}|; alpha4=W+Q4-q. Verified against direct level definition on 1,316 random semigroups (K=2..6). Carry-free formulas are false (witness m=26,rho=2,Delta=(2,3,4,5,8,22): actual (8,10,1) vs carry-free (8,12,12)).",
+   "depends_on": [
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m5/work/verify_set_formulas.py"
+  },
+  {
+   "id": "thm_tb5_K8_open115_no_Wneg",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "All 115 open concentrated depth-4 K=8 signatures have no W<0 realization (m5)",
+   "statement": "The 505,407 auxiliary solutions/415 signatures of K=8 split into 191 forced-both and 224 nonforced; the 111 previously excluded forced-both leave 80 boundary, and the 35 nonforced open split into 29 with g=alpha2+U in {35,36}, V>=1 and 6 with V=0. All 115 have p_max=0, so W<0 requires p4=0 and rho<=83-defect. Exact sequential search over 648 exact rho-cases (514 forced-boundary after D3 rho filter, 31 deficit-1 after D3 kills g=36 and a deficit-1 D3 bound m_up=7-alpha2 kills all but 31, 103 V=0 cases for the six V=0 signatures) gives nodes=114,984,200, leaves=0, found=0 (max case 1,698,582 nodes, no cap). Hence none of the 115 admits a W<0 realization; combined with prior 66+45 forced-both kills, all 191 forced-both K=8 signatures have no W<0 realization. K=8 all-m Wilf is NOT claimed: the 189 nonforced signatures with translation-family near-misses were not searched for possible separate p4=0 W<0 realizations.",
+   "depends_on": [
+    "prop_tb4_m5_K8_K9_partial",
+    "lem_tb5_carry_corrected_set_formulas"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m5/work/verify_k8_open.py"
+  },
+  {
+   "id": "prop_tb5_K9_partial",
+   "kind": "proposition",
+   "status": "checked",
+   "name": "Partial K=9 concentrated classification after bound A and partial D3 (m5)",
+   "statement": "K=9 has 2,655,082 auxiliary solutions/941 signatures; 403 forced-both; bound A kills 73 leaving 330; sharp D3 (exact m<=4 tables and trivial bound m>=5) kills 31 further, leaving 299 signatures/4,163 rho-cases unsearched (9 have p_max=1). Not proved, no exclusion claimed.",
+   "depends_on": [
+    "prop_tb4_m5_K8_K9_partial"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m5/work/k9_partial_audit.py"
+  },
+  {
+   "id": "check_tb5_m5_k8_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m5 exact verifier for K=8 open 115 and K=9 partial",
+   "statement": "Coordinator re-ran bash .ultramath/smxy17cya/m5/run_all.sh --verify (exit 0, 32s): D3 brute-force recomputation matches saved tables on 137 (m,L) entries; 505,407 aux/415 sigs audited; forced split 66/45/80; 115 open/6 V=0; p_max=0 all 115; allowed_k8 and cases_k8 recomputed byte-exact; 648/648 canonical search outputs found=0 leaves=0 total nodes=114,984,200 (forced 43,380,677, nf35 8,189,259, v0 63,414,264); carry formulas pass 1,316 random semigroups; pruning crosscheck 84 K=3,4 cases matches brute force. Coordinator spot-reran 5 cases incl max case (v0 3,31,105 rho=6 nodes=1,698,582) and matched canonical exactly; 231/648 resumed fixed-code reproduction cases matched canonical (all 103 v0 included); full remaining reproduction in background.",
+   "depends_on": [
+    "thm_tb5_K8_open115_no_Wneg",
+    "prop_tb5_K9_partial"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17cya/m5/run_all.sh"
+  },
+  {
+   "id": "thm_deficit_sum_bounds",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Deficit-sum bounds: (s+1)D_q>=s q, D_q>=q for s>=2, equality classification (m3)",
+   "statement": "For every numerical semigroup with d_i=q-k_i, D_q=sum d_i, s=#{decomposable nonzero Apery elements}=m-e: (1) s=0 => D_q>=0; (2) s=1 => 2 D_q>=q; (3) s>=2 => D_q>=q; (4) s>=1 => (s+1)D_q>=s q. Proof: each decomposable r has w_r=w_a+w_b giving d_a+d_b=q+eps+d_r; child-load c_x<=s+1 gives (4); two distinct witness pairs give (3) by overlap check. Equality in (4) with s>=1 iff s=1, q even, there is x with 2x<m, k_x=q/2, k_y=q for all y!=x. Corollaries: eD_q>=s q holds for s=0, s=1, and for s>=2 with e>=s (hence e>=s, m<=2e); D_q<q => s<=1; D_q<q/2 => s=0. Verified on 6163 Kunz vectors (m<=7,max k<=5), 6948 genus<=15 semigroups, 4000 random semigroups.",
+   "depends_on": [
+    "lem_deficit_identity"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-2/m3/verify_m3.py"
+  },
+  {
+   "id": "cor_deficit_rho_literature_ranges",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Ranges for e D_q >= s q from literature and DELF Thm 4.2 / Zhai (m5/m2)",
+   "statement": "Exact identity eD_q-sq=W+(e-1)rho. Hence W>=0 implies the rho-free deficit inequality, and rho=0 makes it equivalent to special Wilf. It holds in all known Wilf ranges (Bacher c<=200; DELF g<=100; special g<=120; m<=19; e>=m/3; e<=4 or n<=4; q<=3; rho=0 with e>=m/4; almost-symmetric) and, using DELF 2025 Theorem 4.2 e|L|>=c-m+rho for e>=m/4, in the new range e>=m/4 with e*rho>=m (in particular rho>=4). Zhai's inequality W>=-(e-2)(m-1)/2 (Svoray 2026 eq.(1.3)) gives eD_q-sq>=0 whenever 2(e-1)rho>=(e-2)(m-1). Verified exactly on 6163 Kunz vectors and finite boxes; e>=m/4,rho>=4 arithmetic checked to m<=500.",
+   "depends_on": [
+    "lem_deficit_identity"
+   ],
+   "refs": [
+    "Bacher2026",
+    "Svoray2026",
+    "DELF2025",
+    "Eliahou2020",
+    "Eliahou2024",
+    "FrobergGottliebHaggkvist1987",
+    "DAnnaMoscariello2023",
+    "KliemStump2022",
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/easy-axiom-2/m5/verify_literature_corollaries.py"
+  },
+  {
+   "id": "lem_implication_slacks",
+   "kind": "lemma",
+   "status": "checked",
+   "name": "Exact implication slack algebra for F, B, C, E, C_s and completion (m7)",
+   "statement": "With sF=W, sB=eD_q-sq=W+(e-1)rho, sC=eD_prof+q(n-1)+rho-q alpha_q=W-(e-q)Sigma, sE=W0+p_q=W-p_q(ell-q-1), sCs=e*s+q(n-1)+rho-q alpha_q=q Sigma+(e-q)s+rho, R_comp=ell W0-(ell-q)(n ell-c)=qW: sB-sF=(e-1)rho; sC-sF=(q-e)Sigma; sE-sF=-p_q(ell-q-1); sC-sB=(q-e)Sigma-(e-1)rho; sCs-sC=e(s-D_prof). Hence F=>B always; B<=>F at rho=0; F=>C on e<=q; C=>F on e>=q; C=>B when (q-e)Sigma<=(e-1)rho; B=>C when >=; E=>F=>B and E=>C on e<=q; F=>E if p_q=0 or ell=q; completion inequality <=>W>=0; C(all q>=4)=>Wilf for q<=5 (c<=5m). Verified on 66486 Kunz vectors, 3614 random semigroups, and the S_t family t=6..40.",
+   "depends_on": [
+    "def_W0",
+    "lem_completion_profile_identity",
+    "lem_deficit_identity"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-2/m7/verify_implications.py"
+  },
+  {
+   "id": "ex_C_Dme_refutation",
+   "kind": "example",
+   "status": "refuted",
+   "name": "Literal Criterion (C) with D=m-e refuted by S_t=<9,9t+1,9t+3,9t+4> (m7/m8)",
+   "statement": "The task-brief reading D=m-e of Criterion (C), i.e. q*alpha_q <= e*(m-e)+q(n-1)+rho, is false for every t>=6 at S_t=<9,9t+1,9t+3,9t+4>. There m=9, q=2t, rho=0, c=18t, |L|=5t, e=4, n=4, p_q=0, s=5, Sigma=3, alpha_t=3, alpha_{2t}=5, D_prof=3(t-1), D_q=3t, W=2t; q*alpha_q=10t > 20+6t=e(m-e)+q(n-1)+rho while the D_prof version has slack 8t-12>0. Smallest witness S_6=<9,55,57,58> (q=12, LHS 60, RHS 56). The D=m-e slack equals q*Sigma+(e-q)s+rho and is trivially nonnegative for e>=q. Hence Criterion (C) must be read with D_prof=sum_{i=1}^{q-2}(q-1-i)alpha_i.",
+   "depends_on": [
+    "lem_completion_profile_identity"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-2/m7/verify_implications.py"
+  },
+  {
+   "id": "ex_m6_T_et_refutation",
+   "kind": "example",
+   "status": "refuted",
+   "name": "For T={0} union E, e(T)=e+r is false; c(T)=c+alpha, |L(T)|=ell_E+1 (m5/m7)",
+   "statement": "The task-brief auxiliary claim that T={0} union E (E=B+S proper) has e(T)=e+r is false in general: S=<2,3>, E=2+S gives e=2,r=1,e(T)=2<3; S=<2,3>, E=(3+S) union (4+S) gives e(T)=3<4; S=<2,3>, E=4+S gives e(T)=4>3; S=<3,4>, E=4+S gives e(T)=4 != 3=e+r. What is true: c(T)=c+alpha and |L(T)|=ell_E+1, and the algebraic equivalence 2r ell+2(e+r-1)alpha+2W-(e+r)delta=(e+r)(2 ell_E+delta)-2 c_T holds exactly.",
+   "depends_on": [
+    "thm_m6_duplication_identity"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-2/m5/verify_m6_T_claim.py"
+  },
+  {
+   "id": "thm_cand_d7_partial",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Partial cases of W_0>=-p_q and T=>C1 (m8)",
+   "statement": "With Delta=|L|-q, D_q=Delta+rho, s=m-e, Tslack=W0+p_q=n Delta+rho+p_q-sq: (Lemma) s>=1=>Delta>=floor(q/2), s>=2=>Delta>=q-1; T holds if s=0, or s=1 and n>=3, or s>=2 and (n-s)(q-1)+rho+p_q>=s; hence for s<=2, q>=s+1 and n>=s+1, q=4 with s<=3, q=4 with n<=3, n<=2, 2<=q<=3, Delta<=1 (last uses |L|<=3q-1; q=4,n=3 uses W0>=-1 and Svoray n<=4). Also T implies eD_q>=sq (exact: C1slack-Tslack=p_q(D_q-1)+(n-1)rho>=0 when D_q>=1; D_q=0 gives 0=0). Box check: 92,129,036 q>=4 Kunz rows in 3 disjoint boxes, 0 violations of T, B, C(D_prof), W>=0. Note: the q<=3 proof uses W0>=0; W0>=rho is false (m=7,k=(3,1,1,2,2,2),q=3,rho=5,W0=2).",
+   "depends_on": [
+    "def_W0",
+    "thm_n2_W0_nonnegative",
+    "conj42",
+    "thm_sparse_allq_L_le_3q_minus_1"
+   ],
+   "refs": [
+    "Svoray2026",
+    "EliahouFromentin2019"
+   ],
+   "lean": "research/easy-axiom-2/m8/verify_implications.py"
+  },
+  {
+   "id": "check_easy2_criterionC_m6",
+   "kind": "example",
+   "status": "checked",
+   "name": "Criterion (C) verified on 235,188,239 q=4 semigroups m<=17 and boxes (m6)",
+   "statement": "Exhaustive exact check of all 235,188,239 depth-4 semigroups with m<=17 (m<=14 subtotal 7,685,999) plus six Kunz boxes (m,Q)=(6,5),(7,5),(8,6),(9,6),(8,8),(9,8) (counts 1155,3998,51262,204615,275337,1365395): 0 violations of (C) with D_prof, (C') alpha_q<=D_prof+n-1+floor(rho/q), and W>=0; 0 cases n<=2 with alpha_q>=2; D=m-e variant verified on small q<=4 boxes and refuted globally by S_t. Also proved for all q>=4: alpha_q<=1 => (C), n<=2 => alpha_q<=1, hence (C) for n<=2; (C')=>q s<=q(|L|-q)+rho=>(C) when e>=q; (C)+e>=q=>(Def) eD_q>=s q.",
+   "depends_on": [
+    "conj_q4_criterion_C"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-2/m6/verify_all.py"
+  },
+  {
+   "id": "check_m1_downset_partial",
+   "kind": "example",
+   "status": "checked",
+   "name": "Downset inequality exact identities, r=1/r>=e proofs and box/random checks (m1)",
+   "statement": "For proper S-ideal E and r<e: s=delta-(e-r+1)>=0 and exact identities slack=2W+2r eta+2(e-1)alpha-(e-r)delta=(e+r)(ell+eta)-2c+(e+r-2)alpha and slack-F(e,r)=2[(e+r-1)eta-g-1]+(e+r-2)s with eta=ell+alpha-delta, F(e,r)=e^2-e-r^2+3r. Hence G:2c<=(e+r)(ell+eta) implies the downset inequality. r=1 principal ideal has delta=alpha=b, eta=ell, slack=2ell+(e-1)b+2W (positive if W>=0; separate Zhai proof gives unconditional positivity); r>=e proof needs W>=0. Checked 26,986 exhaustive pairs m<=6,k<=3 (min slack 4 for r<e, min slack-F=0) and 5,392 random r<e pairs m<=30 (min slack 9): 0 violations; no proof of G/H in general; open 2<=r<=e-1.",
+   "depends_on": [
+    "thm_m6_duplication_identity"
+   ],
+   "refs": [
+    "Svoray2026"
+   ],
+   "lean": "research/easy-axiom-2/m1/verify_m6.py"
+  },
+  {
+   "id": "check_easy2_master_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Master exact verifier for Easy-axiom II package",
+   "statement": "bash research/easy-axiom-2/run_all.sh re-runs node-1 certificates (verify_q45_claim.py, verify_layer_claim.py 19), m5 (Bacher c<=200 reduction + literature + m6-T correction), m7 (axiom duplicate resolution + implication algebra + D=m-e refutation), m3 (deficit-sum bounds), m2 (independent audit), m8 (aux candidates + 92,129,036-row box), m1 checked partial package, m6 Criterion C exhaustive run, and coordinator verify_claimA.py; all exit 0. No floating point in any assertion.",
+   "depends_on": [
+    "thm_deficit_sum_bounds",
+    "lem_implication_slacks",
+    "thm_cand_d7_partial",
+    "check_easy2_criterionC_m6",
+    "check_m1_downset_partial"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-2/run_all.sh"
   }
  ]
 }
