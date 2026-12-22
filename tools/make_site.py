@@ -799,26 +799,26 @@ h3{font-size:16px;margin:0 0 8px}
 .res-board-head .res-dot{width:11px;height:11px;flex:none}
 .res-board-head h3{margin:0;font-size:18px;letter-spacing:-.01em}
 .res-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
-.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:12px;align-items:start}
-.res-card{background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 15px 13px;min-width:0}
+.res-grid{column-count:2;column-gap:12px;display:block}
+.res-card{background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 15px 13px;min-width:0;break-inside:avoid;margin:0 0 12px}
 .res-card.proved{border-left-color:var(--ok)}
 .res-card.refuted{border-left-color:var(--bad)}
 .res-card.open{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 6%,var(--surface))}
-.res-lead{font-size:14.2px;font-weight:650;color:var(--ink);line-height:1.45;margin-bottom:4px}
-.res-body{font-size:13.8px;line-height:1.55;color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
+.res-lead{font-size:14.8px;font-weight:650;color:var(--ink);line-height:1.45;margin-bottom:4px}
+.res-body{font-size:14.1px;line-height:1.58;color:color-mix(in srgb,var(--ink) 90%,var(--muted))}
 .res-body a,.res-lead a{color:var(--accent)}
+@media (max-width:900px){.res-grid,.conc-grid{column-count:1}}
 @media (max-width:560px){.res-board{padding:14px 12px 14px}.res-card{padding:10px 12px 11px}}
-.conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
-.conc-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);display:grid;grid-template-rows:auto auto auto;grid-row:span 3;gap:10px}
-@supports (grid-template-rows: subgrid){.conc-card{grid-template-rows:subgrid}}
+.conc-grid{column-count:2;column-gap:16px;display:block}
+.conc-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:block;break-inside:avoid;margin:0 0 16px}
 .conc-card.proved{border-top-color:var(--ok)}
 .conc-card.refuted{border-top-color:var(--bad)}
 .conc-card.partial{border-top-color:var(--warn)}
 .conc-card.open{border-top-color:var(--open)}
 .conc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .conc-who{font-size:13px;color:var(--muted)}
-.conc-stmt{font-size:15.2px;line-height:1.5;color:var(--ink)}
-.conc-ours{margin-top:0;align-self:start;font-size:14px;line-height:1.5;background:var(--surface2);border-left:3px solid var(--line);border-radius:0 10px 10px 0;padding:9px 12px}
+.conc-stmt{font-size:15.4px;line-height:1.55;color:var(--ink)}
+.conc-ours{margin:10px 0 0;font-size:14.2px;line-height:1.55;background:var(--surface2);border-left:3px solid var(--line);border-radius:0 10px 10px 0;padding:9px 12px;overflow-wrap:anywhere}
 .conc-label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .paper-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px;scroll-margin-top:74px}
 .paper-top{display:flex;align-items:center;gap:10px;margin:0 0 9px;flex-wrap:wrap;font-size:15px}
