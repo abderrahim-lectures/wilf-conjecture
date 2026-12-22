@@ -1,3 +1,4 @@
+import NumericalSemigroup.Kunz
 import NumericalSemigroup.Basic
 import NumericalSemigroup.AperyDiagram
 import NumericalSemigroup.Counterexample

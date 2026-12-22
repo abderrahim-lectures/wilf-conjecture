@@ -15,7 +15,8 @@ The default target `NumericalSemigroup` imports every module in `NumericalSemigr
 ## Files
 
 - `NumericalSemigroup.lean`: the root module; it imports all library files.
-- `NumericalSemigroup/*.lean`: the library, 84 files (61 older files plus 23 files from the research workspace, including the `MacaulayReal/` directory).
+- `NumericalSemigroup/*.lean`: the library, 85 files (61 older files plus 23 files from the research workspace, including the `MacaulayReal/` directory, and `Kunz.lean`).
+- `NumericalSemigroup/Kunz.lean`: Kunz coordinates built on TauCeti's `aperySet` and `IsNumericalSemigroup`: `aperyElem_eq`, `mem_iff_kunz_le` (reconstruction), `kunz_zero`, `one_le_kunz`, the two Kunz inequalities `kunz_add_le` and `kunz_add_carry`, and `kunz_injective`.
 - `CheckAxioms.lean`, `CheckAxiomsFull.lean`, `CheckGeneralQ4.lean`: axiom checks for named theorems.
 - Lean certificate files cited in `axiom-path.json` under `research/` and `.ultramath/` are kept at the cited paths in the repository root.
 
