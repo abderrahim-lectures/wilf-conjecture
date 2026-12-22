@@ -1,0 +1,109 @@
+{
+  "grid_sanity_cases": 4212,
+  "note": "Infinite proofs are in REPORT.md; exhaustive box output is in box_verify.out.",
+  "witnesses": [
+    {
+      "D": 13,
+      "W": 33,
+      "c": 42,
+      "e": 5,
+      "ell": 15,
+      "k": [
+        0,
+        3,
+        3,
+        3,
+        4,
+        1,
+        4,
+        1,
+        4,
+        2,
+        2
+      ],
+      "m": 11,
+      "name": "m11",
+      "new_condition": "e^2 >= s*(q-1)",
+      "old_condition_fails": "e^2 < s*(2q+3)",
+      "primitive_residues": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "q": 4,
+      "rat_lhs": 3600,
+      "rat_rhs": 2601,
+      "rho": 2,
+      "s": 6,
+      "slack": 41,
+      "w": [
+        0,
+        34,
+        35,
+        36,
+        48,
+        16,
+        50,
+        18,
+        52,
+        31,
+        32
+      ]
+    },
+    {
+      "D": 17,
+      "W": 69,
+      "c": 51,
+      "e": 6,
+      "ell": 20,
+      "k": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        4,
+        2,
+        3,
+        1,
+        2,
+        3,
+        4,
+        3
+      ],
+      "m": 13,
+      "name": "m13",
+      "new_condition": "e^2 >= s*(q-1)",
+      "old_condition_fails": "e^2 < s*(2q+3)",
+      "primitive_residues": [
+        1,
+        4,
+        6,
+        8,
+        12
+      ],
+      "q": 4,
+      "rat_lhs": 6048,
+      "rat_rhs": 3600,
+      "rho": 1,
+      "s": 7,
+      "slack": 74,
+      "w": [
+        0,
+        14,
+        28,
+        42,
+        43,
+        57,
+        32,
+        46,
+        21,
+        35,
+        49,
+        63,
+        51
+      ]
+    }
+  ]
+}

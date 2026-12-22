@@ -1,0 +1,207 @@
+{
+  "W_equals_t_minus_1_witness": {
+    "W": 2,
+    "e": 4,
+    "ell": 2,
+    "k": [
+      2,
+      1,
+      1
+    ],
+    "m": 4,
+    "q": 2,
+    "t": 3
+  },
+  "box_A_semigroups": {
+    "W_bound_fail": 0,
+    "almost": 5541,
+    "almost_q_ge_2": 5534,
+    "almost_t1": 915,
+    "almost_t2": 313,
+    "almost_t_ge_3": 4306,
+    "m_range": [
+      2,
+      8
+    ],
+    "min_W_t_margin": 0,
+    "min_type_margin": 0,
+    "node1_fail": 0,
+    "qmax": 7,
+    "rows": 155253,
+    "type_bound_fail": 0
+  },
+  "box_B1_ideals": {
+    "G_eq": 50,
+    "G_fail": 0,
+    "H_res_checked": 418951,
+    "eq_G_t_ge_3_q_ge_2": 0,
+    "eq_slack_t_ge_3_q_ge_2": 0,
+    "gap": 4,
+    "h_res_min_witness": {
+      "H": 2,
+      "e": 3,
+      "ell": 3,
+      "k": [
+        1,
+        2,
+        1
+      ],
+      "lam": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "m": 4,
+      "q": 2,
+      "r": 2,
+      "t": 2
+    },
+    "ideals": 770495,
+    "m_range": [
+      2,
+      8
+    ],
+    "min_G": 0,
+    "min_G_t_ge_3_q_ge_2": 4,
+    "min_H_res": 2,
+    "min_slack": 0,
+    "min_slack_t_ge_3_q_ge_2": 4,
+    "node3_fail": 0,
+    "qmax": 4,
+    "semigroups_almost": 856,
+    "slack_eq": 10
+  },
+  "box_B2_ideals": {
+    "G_eq": 66,
+    "G_fail": 0,
+    "H_res_checked": 536596,
+    "eq_G_t_ge_3_q_ge_2": 0,
+    "eq_slack_t_ge_3_q_ge_2": 0,
+    "gap": 5,
+    "h_res_min_witness": {
+      "H": 2,
+      "e": 3,
+      "ell": 3,
+      "k": [
+        1,
+        2,
+        1
+      ],
+      "lam": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "m": 4,
+      "q": 2,
+      "r": 2,
+      "t": 2
+    },
+    "ideals": 1562302,
+    "m_range": [
+      2,
+      7
+    ],
+    "min_G": 0,
+    "min_G_t_ge_3_q_ge_2": 4,
+    "min_H_res": 2,
+    "min_slack": 0,
+    "min_slack_t_ge_3_q_ge_2": 4,
+    "node3_fail": 0,
+    "qmax": 6,
+    "semigroups_almost": 1010,
+    "slack_eq": 11
+  },
+  "elapsed_seconds_integer_note": "timing omitted from certificate; run time printed only",
+  "gen_lambdas_crosscheck": {
+    "exact": true,
+    "gap": 3,
+    "m_range": [
+      2,
+      5
+    ],
+    "qmax": 4,
+    "semigroups_checked": 212,
+    "valid_lambdas_compared": 9537
+  },
+  "m2_family": {
+    "all_slack_zero": true,
+    "b_range": [
+      3,
+      41
+    ],
+    "count": 20,
+    "sample": [
+      [
+        3,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        5,
+        2,
+        4,
+        2,
+        0,
+        0
+      ],
+      [
+        7,
+        3,
+        6,
+        2,
+        0,
+        0
+      ]
+    ]
+  },
+  "pseudo_witness_345": {
+    "G": 0,
+    "c": 3,
+    "ell": 1,
+    "k": [
+      1,
+      1
+    ],
+    "m": 3,
+    "r": 3,
+    "slack": 0,
+    "t": 2
+  },
+  "q1_family": {
+    "all_slack_zero": true,
+    "count": 38,
+    "m_range": [
+      3,
+      40
+    ],
+    "sample": [
+      [
+        3,
+        2,
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        3,
+        4,
+        0,
+        0
+      ],
+      [
+        5,
+        4,
+        5,
+        0,
+        0
+      ]
+    ]
+  }
+}

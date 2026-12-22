@@ -1,0 +1,485 @@
+{
+  "all_finite_layers_zero_equality": true,
+  "checks_passed": [
+    "Lemma1_Lemma2_bruteforce_u4_7",
+    "symbolic_profile_elimination_u4_7",
+    "finite_layers_31_zero_equality"
+  ],
+  "direction": "d2",
+  "finite_layer_count": 31,
+  "finite_layers": [
+    {
+      "Delta": 7,
+      "assignments": 3515229,
+      "candidates": 82,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 2108371,
+      "max_m": 26,
+      "q": 4,
+      "u": 4
+    },
+    {
+      "Delta": 8,
+      "assignments": 391463,
+      "candidates": 71,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 128588,
+      "max_m": 24,
+      "q": 5,
+      "u": 4
+    },
+    {
+      "Delta": 9,
+      "assignments": 7728,
+      "candidates": 13,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 536,
+      "max_m": 10,
+      "q": 6,
+      "u": 4
+    },
+    {
+      "Delta": 10,
+      "assignments": 11244,
+      "candidates": 12,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 752,
+      "max_m": 12,
+      "q": 7,
+      "u": 4
+    },
+    {
+      "Delta": 11,
+      "assignments": 0,
+      "candidates": 0,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 0,
+      "max_m": 0,
+      "q": 8,
+      "u": 4
+    },
+    {
+      "Delta": 12,
+      "assignments": 1239,
+      "candidates": 6,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 931,
+      "max_m": 15,
+      "q": 9,
+      "u": 4
+    },
+    {
+      "Delta": 8,
+      "assignments": 29679858,
+      "candidates": 168,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 14789685,
+      "max_m": 31,
+      "q": 4,
+      "u": 5
+    },
+    {
+      "Delta": 9,
+      "assignments": 11196316,
+      "candidates": 165,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 2630391,
+      "max_m": 29,
+      "q": 5,
+      "u": 5
+    },
+    {
+      "Delta": 10,
+      "assignments": 274001,
+      "candidates": 43,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 18305,
+      "max_m": 14,
+      "q": 6,
+      "u": 5
+    },
+    {
+      "Delta": 11,
+      "assignments": 19425,
+      "candidates": 22,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 1009,
+      "max_m": 17,
+      "q": 7,
+      "u": 5
+    },
+    {
+      "Delta": 12,
+      "assignments": 7146,
+      "candidates": 9,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 233,
+      "max_m": 11,
+      "q": 8,
+      "u": 5
+    },
+    {
+      "Delta": 13,
+      "assignments": 15804,
+      "candidates": 8,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 298,
+      "max_m": 13,
+      "q": 9,
+      "u": 5
+    },
+    {
+      "Delta": 14,
+      "assignments": 0,
+      "candidates": 0,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 0,
+      "max_m": 0,
+      "q": 10,
+      "u": 5
+    },
+    {
+      "Delta": 15,
+      "assignments": 1239,
+      "candidates": 6,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 931,
+      "max_m": 15,
+      "q": 11,
+      "u": 5
+    },
+    {
+      "Delta": 11,
+      "assignments": 14659054,
+      "candidates": 123,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 270724,
+      "max_m": 32,
+      "q": 6,
+      "u": 6
+    },
+    {
+      "Delta": 12,
+      "assignments": 1279779,
+      "candidates": 90,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 92017,
+      "max_m": 24,
+      "q": 7,
+      "u": 6
+    },
+    {
+      "Delta": 13,
+      "assignments": 251720,
+      "candidates": 15,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 2047,
+      "max_m": 17,
+      "q": 8,
+      "u": 6
+    },
+    {
+      "Delta": 14,
+      "assignments": 30702,
+      "candidates": 24,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 832,
+      "max_m": 20,
+      "q": 9,
+      "u": 6
+    },
+    {
+      "Delta": 15,
+      "assignments": 84,
+      "candidates": 1,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 56,
+      "max_m": 10,
+      "q": 10,
+      "u": 6
+    },
+    {
+      "Delta": 16,
+      "assignments": 612,
+      "candidates": 2,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 226,
+      "max_m": 11,
+      "q": 11,
+      "u": 6
+    },
+    {
+      "Delta": 17,
+      "assignments": 0,
+      "candidates": 0,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 0,
+      "max_m": 0,
+      "q": 12,
+      "u": 6
+    },
+    {
+      "Delta": 18,
+      "assignments": 1239,
+      "candidates": 6,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 931,
+      "max_m": 15,
+      "q": 13,
+      "u": 6
+    },
+    {
+      "Delta": 13,
+      "assignments": 16895216,
+      "candidates": 167,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 400498,
+      "max_m": 27,
+      "q": 7,
+      "u": 7
+    },
+    {
+      "Delta": 14,
+      "assignments": 555492,
+      "candidates": 42,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 9312,
+      "max_m": 14,
+      "q": 8,
+      "u": 7
+    },
+    {
+      "Delta": 15,
+      "assignments": 1547784,
+      "candidates": 24,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 11982,
+      "max_m": 17,
+      "q": 9,
+      "u": 7
+    },
+    {
+      "Delta": 16,
+      "assignments": 3780,
+      "candidates": 4,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 80,
+      "max_m": 9,
+      "q": 10,
+      "u": 7
+    },
+    {
+      "Delta": 17,
+      "assignments": 5292,
+      "candidates": 4,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 135,
+      "max_m": 11,
+      "q": 11,
+      "u": 7
+    },
+    {
+      "Delta": 18,
+      "assignments": 84,
+      "candidates": 1,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 56,
+      "max_m": 10,
+      "q": 12,
+      "u": 7
+    },
+    {
+      "Delta": 19,
+      "assignments": 612,
+      "candidates": 2,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 226,
+      "max_m": 11,
+      "q": 13,
+      "u": 7
+    },
+    {
+      "Delta": 20,
+      "assignments": 0,
+      "candidates": 0,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 0,
+      "max_m": 0,
+      "q": 14,
+      "u": 7
+    },
+    {
+      "Delta": 21,
+      "assignments": 1239,
+      "candidates": 6,
+      "eq_nonstd": 0,
+      "eq_std": 0,
+      "kunz_valid": 931,
+      "max_m": 15,
+      "q": 15,
+      "u": 7
+    }
+  ],
+  "member": "m6",
+  "structural_admissibility_bruteforce": {
+    "4": {
+      "all_match": true,
+      "q_checked": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "5": {
+      "all_match": true,
+      "q_checked": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "6": {
+      "all_match": true,
+      "q_checked": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "7": {
+      "all_match": true,
+      "q_checked": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  },
+  "swarm": "smxyih9bx",
+  "symbolic_profile_elimination": {
+    "4": {
+      "fails": [],
+      "maxA": 5,
+      "maxTmax": 1,
+      "min_n_minus_A": 1,
+      "profiles": 14,
+      "shapes": 7,
+      "total_T_checks": 20,
+      "u": 4
+    },
+    "5": {
+      "fails": [],
+      "maxA": 6,
+      "maxTmax": 2,
+      "min_n_minus_A": 0,
+      "profiles": 26,
+      "shapes": 13,
+      "total_T_checks": 42,
+      "u": 5
+    },
+    "6": {
+      "fails": [],
+      "maxA": 7,
+      "maxTmax": 2,
+      "min_n_minus_A": 0,
+      "profiles": 48,
+      "shapes": 24,
+      "total_T_checks": 79,
+      "u": 6
+    },
+    "7": {
+      "fails": [],
+      "maxA": 8,
+      "maxTmax": 2,
+      "min_n_minus_A": 0,
+      "profiles": 78,
+      "shapes": 39,
+      "total_T_checks": 138,
+      "u": 7
+    }
+  },
+  "total_valid_kunz_vectors": 20470083,
+  "u8_profile_bound_failures": {
+    "fails": [
+      {
+        "A": 5,
+        "T": 3,
+        "Tmax": 3,
+        "d": 1,
+        "h": 6,
+        "mu": [
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "n": 4,
+        "n_minus_A": -1,
+        "rho_zero": false
+      },
+      {
+        "A": 6,
+        "T": 3,
+        "Tmax": 3,
+        "d": 1,
+        "h": 7,
+        "mu": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "n": 5,
+        "n_minus_A": -1,
+        "rho_zero": false
+      }
+    ],
+    "profiles": 128,
+    "shapes": 64
+  }
+}

@@ -1,4 +1,4 @@
-% Version: v5 (2026-12-22) - shifted family n>=4 and equality reduction, ideal-Apery injection, restricted H at E_0=1 and S4
+% Version: v6 (2026-12-22) - further target/equality layers, sharper C1 pair bounds, new C3 classes
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,7 +40,7 @@
 \allowdisplaybreaks
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
-\newcommand{\paperversion}{5}
+\newcommand{\paperversion}{6}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -53,7 +53,7 @@
 \maketitle
 \enlargethispage{6pt}
 \begin{abstract}
-Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q=\lceil c/m\rceil$, remainder $\rho=qm-c$, primitive set $P$ and $L=S\cap[0,c)$. Write $n=|P\cap L|$, $e=|P|$, $p_q=|P\cap[c,c+m)|$, $W_0(S)=n|L|-q\,d_q+\rho$ and $W(S)=e|L|-c$. The shallow target is the inequality $W_0(S)\ge -p_q(S)$ for every numerical semigroup. We study what this target reduces to and how it relates to three open inequalities. For every semigroup with $q\ge2$ and $|L|=q$ we prove $W_0=W=\rho$, $n=1$, $p_q=m-1$, $d_q=1$ and positive target slack. We prove that every semigroup with $|L|\le q+1$ satisfies the target and $W(S)\ge0$. Along the tree edge from a parent $R$ to $S=R\setminus\{x\}$ we prove an exact formula for $\sigma_T(S)-\sigma_T(R)$. We bound its decrease by $1$ when $r=1$ and by $q+2$ when $r=0$. We deduce a dichotomy for a minimal-genus target counterexample. In type (I) one has $r=1$, $\sigma_T(R)=0$, $\sigma_T(S)=-1$ and zero nonnegative edge terms. In type (II) one has $r=0$, $0\le\sigma_T(R)\le q+1$ and an explicit bound on the edge terms. Along conductor truncation $T$ we prove an exact formula for $\sigma_T(T)-\sigma_T(S)$. We prove that a minimal-depth target counterexample satisfies $q\,p_{q-1}+(q+1)\alpha_q\ge1+(n-1)H+p_{q-1}|L(T)|$. If $p_{q-1}=0$, then $\alpha_q\ge1$ and $(n-1)H\le(q+1)\alpha_q-1$. We prove a multi-step truncation formula for $\sigma_T(U_Q)$ at every intermediate depth $Q$. A proper gluing $S=k_1S_1+k_2S_2$ preserves target failures downwards. If $\sigma_T(S)<0$, then $\sigma_T(S_i)<0$ for some $i$ and $|L(S_i)|<|L(S)|$. No target counterexample minimal in $|L|$ is a proper gluing. For the shifted family we prove the exact Ap\'ery profile $\alpha_0=1$, $\alpha_1=n-1$, $\alpha_2=0$, $\alpha_{r+1}=|rB|$ and $d_q=n+\sum_{r=2}^{q-1}|rB|$. We evaluate $\sigma_T(S)=2(m-K)-\mathcal R(B)$ on the shifted family. We prove that the target holds for every shifted semigroup with $|B|=2$ at depth at least four. We prove that it also holds when $n\ge q+1$ at depth at least five. We define three slacks that compare the target with the inequalities $eD_q\ge qs$, criterion (C), and a downset inequality for proper ideals. For $q\ge2$, we prove that $\sigma_T(S)\ge0$ implies $\sigma_1(S)\ge0$, that is, $eD_q\ge qs$. We prove that $eD_q\ge qs$ implies the target when $\kappa=p_q(D_q-1)+(n-1)\rho\le0$. For $q\ge4$ with $\eta\ge0$, we prove that $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ implies $W_0(S)+p_q(S)\ge0$. For $q\ge4$ with $\eta\le0$, we prove that $W_0(S)+p_q(S)\ge0$ implies $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $q\ge4$ with $\eta=0$, we prove that $W_0(S)+p_q(S)\ge0$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ are equivalent. For $q\ge4$, if $e\ge q$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$, then $eD_q\ge qs$. For $q\ge4$, if $(q-e)\Sigma\ge(e-1)\rho$ and $eD_q\ge qs$, then $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $S_1=\langle4,10,11,17\rangle$ we prove $\sigma_T=9$, $\tau=1$ and $\beta_E\le0$ for every proper $S_1$-ideal $E$. For $S_2=\langle6,14,15,16,17,25\rangle$ we prove $\sigma_T=25$, $\tau=3$, and $\beta_E=4$ for the ideal with minimal generator $C=\{6,25\}$. For a proper $S$-ideal $E$, if $2\tau\ge(e-r)\ell-(e+r-2)\alpha_E$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. If $r\ge e$ and $|L|\ge q+1$, then $\sigma_T(S)\ge0$ implies the downset inequality for $E$. For a proper $S$-ideal $E$, we prove that $\beta_E\ge\tau$ and (C3) for $E$ imply $\sigma_T(S)\ge0$. We state three sharpened inequalities that each imply the target. We prove that (C1), (C2) and a downset inequality for $E$ with $\max(-(e-1)\rho,(e-q)\Sigma,\beta_E)\ge\tau$ imply the target. We prove that $\sigma_T(S)\ge0$ implies $W(S)\ge0$ for every numerical semigroup. We prove that every target counterexample satisfies $q\ge4$, $n\ge3$, $W_0<0$ and $|W_0|>p_q$, with $|L|\ge2q+1$ when $q\in\{4,5\}$ and $|L|\ge2q+2$ when $q\ge6$. For $q\ge4$ and $n\ge3$ we prove the target when $\Delta=|L|-q\le q$, and for $q\ge6$ when $\Delta\le q+1$. We extend this to $\Delta\le q+2$, and we prove that equality $W_0=-p_q$ is impossible in this range. We classify equality $W_0=-p_q$ on $|L|=q+1$: it occurs only for $\langle3,4\rangle\cup[6,\infty)$ and $\langle3,5\rangle\cup[8,\infty)$. For symmetric, pseudo-symmetric or almost symmetric $S$ of depth $q\ge2$, we prove $\sigma_T(S)\ge0$. For these classes, equality $W_0(S)=-p_q(S)$ holds if and only if $e=2$ and $p_q=0$. For (C1) we prove $D_q\ge0$ if $s=0$, $2D_q\ge q$ if $s=1$, $D_q\ge q$ if $s\ge2$, and $(s+1)D_q\ge sq$ if $s\ge1$. Hence (C1) holds when $e\ge s$, and $D_q<q$ forces $s\le1$. For $s\ge2$ and $\rho\ge1$ we prove that $e(q-1+\rho)\ge sq$ implies $eD_q\ge sq$. We prove that $D_q=q$ forces (C1), with equality only for $\langle4,4t+1\rangle$, and we prove the equality trichotomy for $eD_q=sq$. We prove that $s\ge2$ and $e^2\ge s(2q+3)$ imply $eD_q\ge sq$. For criterion (C) we prove it when $\alpha_q\le1$, hence when $n\le2$, and when $e\ge q$ and $\alpha_q\le D_\alpha+n-1+\lfloor\rho/q\rfloor$. We refute criterion (C) at the semigroup $S_{65}=\langle65,131,133,134,139,141,146,151,153,158,159,161,162\rangle$. For the downset inequality we prove it when $r\ge e$ and $W(S)\ge0$, and when $r=1$ and $W(S)\ge0$. For symmetric and pseudo-symmetric $S$ we prove the downset inequality for every proper $S$-ideal, with the equality cases. We prove that the sharp form $\operatorname{slack}\ge F(e,r)$ is false, that the unrestricted $H$ inequality is false, and that the restricted $H$ inequality has sharp constant $2$. Under numerical duplication, the downset inequality is equivalent to $W(S')\ge(e+r-2)(t-1)$. We prove that every shifted-family semigroup with $n\ge4$ at depth $q\ge4$ satisfies $W_0(S)+p_q(S)>0$, and we deduce that the shallow target holds for every shifted-family semigroup. We prove that every numerical semigroup with $4\le e<m$ and either $n\le3$ or $p_q>0$ satisfies $W(S)\ge1$. Hence every Wilf-equality semigroup with $e<m$ has $e=n=4$ and $p_q=0$, with $q\ge4$, $\Delta\ge q+3$, $s\ge5$ and $m\ge9$. We prove that every proper $S$-ideal with $r$ minimal generators and $E_0=1$ satisfies $m-r\le(e-1)E_0$. When $e<m$ and $r<e$, we prove that the $H$-margin is at least $4$ at $q\ge3$, and at least $2$ at $q=2$ with equality exactly for $a=s=\rho=1$. We also prove that the $G$-margin and the slack are at least $2$, and that the slack is at least $4(e-1)$ when $r=e-1$.
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q=\lceil c/m\rceil$, remainder $\rho=qm-c$, primitive set $P$ and $L=S\cap[0,c)$. Write $n=|P\cap L|$, $e=|P|$, $p_q=|P\cap[c,c+m)|$, $W_0(S)=n|L|-q\,d_q+\rho$ and $W(S)=e|L|-c$. The shallow target is the inequality $W_0(S)\ge -p_q(S)$ for every numerical semigroup. We study what this target reduces to and how it relates to three open inequalities. For every semigroup with $q\ge2$ and $|L|=q$ we prove $W_0=W=\rho$, $n=1$, $p_q=m-1$, $d_q=1$ and positive target slack. We prove that every semigroup with $|L|\le q+1$ satisfies the target and $W(S)\ge0$. Along the tree edge from a parent $R$ to $S=R\setminus\{x\}$ we prove an exact formula for $\sigma_T(S)-\sigma_T(R)$. We bound its decrease by $1$ when $r=1$ and by $q+2$ when $r=0$. We deduce a dichotomy for a minimal-genus target counterexample. In type (I) one has $r=1$, $\sigma_T(R)=0$, $\sigma_T(S)=-1$ and zero nonnegative edge terms. In type (II) one has $r=0$, $0\le\sigma_T(R)\le q+1$ and an explicit bound on the edge terms. Along conductor truncation $T$ we prove an exact formula for $\sigma_T(T)-\sigma_T(S)$. We prove that a minimal-depth target counterexample satisfies $q\,p_{q-1}+(q+1)\alpha_q\ge1+(n-1)H+p_{q-1}|L(T)|$. If $p_{q-1}=0$, then $\alpha_q\ge1$ and $(n-1)H\le(q+1)\alpha_q-1$. We prove a multi-step truncation formula for $\sigma_T(U_Q)$ at every intermediate depth $Q$. A proper gluing $S=k_1S_1+k_2S_2$ preserves target failures downwards. If $\sigma_T(S)<0$, then $\sigma_T(S_i)<0$ for some $i$ and $|L(S_i)|<|L(S)|$. No target counterexample minimal in $|L|$ is a proper gluing. For the shifted family we prove the exact Ap\'ery profile $\alpha_0=1$, $\alpha_1=n-1$, $\alpha_2=0$, $\alpha_{r+1}=|rB|$ and $d_q=n+\sum_{r=2}^{q-1}|rB|$. We evaluate $\sigma_T(S)=2(m-K)-\mathcal R(B)$ on the shifted family. We prove that the target holds for every shifted semigroup with $|B|=2$ at depth at least four. We prove that it also holds when $n\ge q+1$ at depth at least five. We define three slacks that compare the target with the inequalities $eD_q\ge qs$, criterion (C), and a downset inequality for proper ideals. For $q\ge2$, we prove that $\sigma_T(S)\ge0$ implies $\sigma_1(S)\ge0$, that is, $eD_q\ge qs$. We prove that $eD_q\ge qs$ implies the target when $\kappa=p_q(D_q-1)+(n-1)\rho\le0$. For $q\ge4$ with $\eta\ge0$, we prove that $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ implies $W_0(S)+p_q(S)\ge0$. For $q\ge4$ with $\eta\le0$, we prove that $W_0(S)+p_q(S)\ge0$ implies $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $q\ge4$ with $\eta=0$, we prove that $W_0(S)+p_q(S)\ge0$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ are equivalent. For $q\ge4$, if $e\ge q$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$, then $eD_q\ge qs$. For $q\ge4$, if $(q-e)\Sigma\ge(e-1)\rho$ and $eD_q\ge qs$, then $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $S_1=\langle4,10,11,17\rangle$ we prove $\sigma_T=9$, $\tau=1$ and $\beta_E\le0$ for every proper $S_1$-ideal $E$. For $S_2=\langle6,14,15,16,17,25\rangle$ we prove $\sigma_T=25$, $\tau=3$, and $\beta_E=4$ for the ideal with minimal generator $C=\{6,25\}$. For a proper $S$-ideal $E$, if $2\tau\ge(e-r)\ell-(e+r-2)\alpha_E$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. For (C3) we prove that if $r\ge e$ and $|L|\ge q+1$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. For a proper $S$-ideal $E$, we prove that $\beta_E\ge\tau$ and (C3) for $E$ imply $\sigma_T(S)\ge0$. We state three sharpened inequalities that each imply the target. We prove that (C1), (C2) and a downset inequality for $E$ with $\max(-(e-1)\rho,(e-q)\Sigma,\beta_E)\ge\tau$ imply the target. We prove that $\sigma_T(S)\ge0$ implies $W(S)\ge0$ for every numerical semigroup. We prove that every target counterexample satisfies $q\ge4$, $n\ge3$, $W_0<0$ and $|W_0|>p_q$, with $|L|\ge2q+1$ when $q\in\{4,5\}$ and $|L|\ge2q+2$ when $q\ge6$. For $q\ge4$ and $n\ge3$ we prove the target when $\Delta=|L|-q\le q$, and for $q\ge6$ when $\Delta\le q+1$. We extend this to $\Delta\le q+2$, and we prove that equality $W_0=-p_q$ is impossible in this range. We classify equality $W_0=-p_q$ on $|L|=q+1$: it occurs only for $\langle3,4\rangle\cup[6,\infty)$ and $\langle3,5\rangle\cup[8,\infty)$. For symmetric, pseudo-symmetric or almost symmetric $S$ of depth $q\ge2$, we prove $\sigma_T(S)\ge0$. For these classes, equality $W_0(S)=-p_q(S)$ holds if and only if $e=2$ and $p_q=0$. For (C1) we prove $D_q\ge0$ if $s=0$, $2D_q\ge q$ if $s=1$, $D_q\ge q$ if $s\ge2$, and $(s+1)D_q\ge sq$ if $s\ge1$. Hence (C1) holds when $e\ge s$, and $D_q<q$ forces $s\le1$. For $s\ge2$ and $\rho\ge1$ we prove that $e(q-1+\rho)\ge sq$ implies $eD_q\ge sq$. We prove that $D_q=q$ forces (C1), with equality only for $\langle4,4t+1\rangle$, and we prove the equality trichotomy for $eD_q=sq$. We prove that $s\ge2$ and $e^2\ge s(2q+3)$ imply $eD_q\ge sq$. For criterion (C) we prove it when $\alpha_q\le1$, hence when $n\le2$, and when $e\ge q$ and $\alpha_q\le D_\alpha+n-1+\lfloor\rho/q\rfloor$. We refute criterion (C) at the semigroup $S_{65}=\langle65,131,133,134,139,141,146,151,153,158,159,161,162\rangle$. For the downset inequality we prove it when $r\ge e$ and $W(S)\ge0$, and when $r=1$ and $W(S)\ge0$. For symmetric and pseudo-symmetric $S$ we prove the downset inequality for every proper $S$-ideal, with the equality cases. We prove that the sharp form $\operatorname{slack}\ge F(e,r)$ is false, that the unrestricted $H$ inequality is false, and that the restricted $H$ inequality has sharp constant $2$. Under numerical duplication, the downset inequality is equivalent to $W(S')\ge(e+r-2)(t-1)$. We prove that every shifted-family semigroup with $n\ge4$ at depth $q\ge4$ satisfies $W_0(S)+p_q(S)>0$, and we deduce that the shallow target holds for every shifted-family semigroup. We prove that every numerical semigroup with $4\le e<m$ and either $n\le3$ or $p_q>0$ satisfies $W(S)\ge1$. Hence every Wilf-equality semigroup with $e<m$ has $e=n=4$ and $p_q=0$, with $q\ge4$, $\Delta\ge q+3$, $s\ge5$ and $m\ge9$. We prove that every proper $S$-ideal with $r$ minimal generators and $E_0=1$ satisfies $m-r\le(e-1)E_0$. When $e<m$ and $r<e$, we prove that the $H$-margin is at least $4$ at $q\ge3$, and at least $2$ at $q=2$ with equality exactly for $a=s=\rho=1$. We also prove that the $G$-margin and the slack are at least $2$, and that the slack is at least $4(e-1)$ when $r=e-1$. We prove that the target holds for every semigroup with $s\le1$, and for every semigroup with $s\ge2$ and $n\ge s$. In this range equality holds only for $\langle3,a\rangle$ and $\langle4,a\rangle$. We prove that $q\le\Delta+1$ when $s\ge2$. We show that equality $W_0=-p_q$ is impossible on the layers $\Delta\le q+4$, on $\Delta\le q+5$ for $q\ge6$, and on $\Delta\le q+6$ for $q\ge7$. For (C1) we prove $8(q-1)s\le(2D_q+1)^2$. We deduce the range $e^2\ge s(q-1)$ and the strict range $e^2\ge sq$. At equality we prove $e^2<sq$. We prove that $8(q-1)se^2>(2sq+e-2)^2$ implies $eD_q\ge sq$. We put $c_0=\lceil q/2\rceil$ and prove $s\le(2c_0D_q+q-1)^2/(8(q-1)(2c_0^2-q+1))$. We put $Q_1=8(q-1)(2c_0^2-q+1)$ and use this bound below. We deduce that $Q_1e^2s>(2c_0qs+e(q-1)-2c_0)^2$ implies $eD_q\ge sq$. We prove that $D_q=q+1$ forces $e\ge s$. We prove that $D_q=q+2$ forces $e\ge s$ when $e\ge5$. We prove $D_q\ge q+2$ when $q\ge4$, $s\ge2$ and $e<s$, and $D_q\ge q+3$ when also $e\ge5$. For $q=2$ we prove $eD_q-sq=(m-s)u-2s\ge0$, with equality exactly when $A$ is empty or when $m=3$ and $A=\{1\}$. For proper ideals we prove $\delta\ge e-r+1$ and $E_0\ge1$. When $r=m$, we prove $\operatorname{slack}=C(S)+(m+e)E_0+(m+e-2)\alpha_E$ with $C(S)=(m+e)\ell-2c$. We prove $C(S)\ge0$ in eight cases. The cases are $q\le2$, $q=3$, $e=2$, $s=0$, $s=1$, and three ranges with $s\ge2$. The three ranges are $2eq\ge(m+e-2)\rho$, $\Delta\ge q$, and $(2e-s+2)\Delta\ge2(s-2)$ with $\Delta\ge1$. They include all $\rho=0$ semigroups and the range $e<s$. For pseudo-symmetric $S$ we prove the downset inequality for every proper $S$-ideal, with equality exactly when $S=\langle3,4,5\rangle$ and $E=[3,\infty)$. For almost symmetric $S$ we prove the downset inequality and the $G$-margin for every proper $S$-ideal, with the equality cases classified. For all $q=2$ semigroups with $u>s$, where $u$ is the number of residues with $k_r=1$, we prove $(e+1)E_0+2W-(e-1)\ell\ge2$ for every proper $S$-ideal with $r<e$. On the slice $E_0=1$ and $\delta=2$, we classify all pairs $(S,E)$ and prove $\operatorname{slack}\ge4(e-1)$, with equality classified. We prove (C3) strictly for every $\delta=2$ pair with $W\ge0$.
 \end{abstract}
 
 \section{Introduction}
@@ -93,7 +93,7 @@ We call these statements (C1), (C2) and (C3). We leave all three open. We determ
 
 We also prove the target for small deficit when $q\ge4$, $n\ge3$ and $|L|-q\le q$, and when $q\ge6$ and $|L|-q\le q+1$ (Theorem \ref{thm:smallDelta}). We classify equality on $|L|=q+1$ (Theorem \ref{thm:equalityq1}) and treat the symmetric, pseudo-symmetric and almost symmetric classes (Proposition \ref{prop:targetclasses}). We record partial results for (C1), (C2) and (C3) (Section \ref{sec:targetmore}).
 
-Section \ref{sec:notation} fixes the notation and recalls the results of the series that later sections use. Section \ref{sec:boundary} proves the target for $|L|=q$ and $|L|\le q+1$, and proves the tree-edge and truncation formulas. Section \ref{sec:gluing} proves the gluing descent and treats the shifted family. Section \ref{sec:logical} proves the relations between the target and (C1), (C2), (C3), the two witnesses and the combined criterion. Section \ref{sec:targetmore} proves the small-deficit case, classifies equality on $|L|=q+1$, treats the structured classes and records partial results for the three open inequalities. Section \ref{sec:checks} lists the exact checks and the open problems.
+Section \ref{sec:notation} fixes the notation and recalls the results of the series that later sections use. Section \ref{sec:boundary} proves the target for $|L|=q$ and $|L|\le q+1$, and proves the tree-edge and truncation formulas. Section \ref{sec:gluing} proves the gluing descent and treats the shifted family. Section \ref{sec:logical} proves the relations between the target and (C1), (C2), (C3), the two witnesses and the combined criterion. Section \ref{sec:targetmore} proves the small-deficit case, classifies equality on $|L|=q+1$, treats the structured classes and records partial results for the three open inequalities. Section \ref{sec:further} proves the target for $s\le1$ and $n\ge s$, excludes further equality layers, proves sharper bounds for (C1) and treats new classes of the downset inequality. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled results}
 \label{sec:notation}
@@ -1438,6 +1438,511 @@ Suppose $q=2$. Then $\ell=a+2$ from the proof of Theorem \ref{thm:Heta1}. Since 
 
 Together, Theorems \ref{thm:C1band}, \ref{thm:C2refute} and \ref{thm:quadratic} describe the new (C1) range and refute (C2). Theorems \ref{thm:C3sym}, \ref{thm:C3psym} and \ref{thm:C3sharpfalse} and Propositions \ref{prop:Hfalse} and \ref{prop:Hsharp2} describe the downset inequality and its sharp forms. Theorems \ref{thm:shiftedn4} and \ref{thm:equalityfour} and Corollaries \ref{cor:shiftedall} and \ref{cor:equalityfour} settle the shifted family and the reduction of Wilf equality. Theorems \ref{thm:idealap}, \ref{thm:Heta1} and \ref{thm:S4} and Corollary \ref{cor:Heta1slack} sharpen the downset inequality at $E_0=1$.
 
+\section{Further ranges for the target, (C1) and the downset inequality}
+\label{sec:further}
+
+This section extends the target, the first inequality (C1) and the downset inequality (C3) in three directions. We first prove the target for small $s=m-e$ and for $n\ge s$, and we exclude new equality layers of $W_0=-p_q$. We then prove sharper pair bounds for (C1) and two new boundary cases. We finally prove new cases of (C3), including all almost symmetric semigroups and the slice $E_0=1$, $\delta=2$.
+
+\subsection{The target for small $s$ and for $n\ge s$}
+
+Write $H_S=\{r\in[1,m-1]:d_r>0\}$, $h=|H_S|$ and $D=\sum_{r\in H_S}(d_r-1)=\Delta-h$. Let $T$ be the number of positive-deficit decomposable nonzero Ap\'ery elements, and let $\alpha_q=|X_q\setminus P|$. Then
+\[
+s=T+\alpha_q,\qquad n=1+h-T,\qquad m=1+h+p_q+\alpha_q.
+\]
+We first bound the deficit sum from below.
+
+\begin{lemma}
+\label{lem:deficitsupport}
+If $s\ge2$, then $q\le D+3$. Hence $q\le\Delta-h+3\le\Delta+1$.
+\end{lemma}
+
+\begin{proof}
+Choose two distinct decomposable residues $r_1\ne r_2$, with witness pairs $P_1=\{a_1,b_1\}$ and $P_2=\{a_2,b_2\}$. The unordered pairs are distinct. If $P_1=P_2$, then the two sums give the same Ap\'ery element, so $r_1=r_2$, which is impossible.
+
+For a pair with distinct entries, Lemma \ref{lem:strictparent} gives $d_a+d_b\ge q-1$. After subtracting one from each entry, the contribution to $D$ is at least $q-3$. For a loop pair $\{a,a\}$, Lemma \ref{lem:strictparent} gives $2d_a-d_r\in\{q-1,q,q+1\}$. Hence $d_a-1\ge\lceil(q-1)/2\rceil-1$.
+
+If one pair is not a loop, then $D\ge q-3$. If both pairs are loops, they lie at two distinct vertices, and
+\[
+D\ge2\Bigl(\Bigl\lceil\frac{q-1}{2}\Bigr\rceil-1\Bigr)\ge q-3.
+\]
+Thus $q\le D+3$. Since $s\ge2$ forces $h\ge2$, we get $D+3=\Delta-h+3\le\Delta+1$.
+\end{proof}
+
+We now treat $s\le1$ and $n\ge s$.
+
+\begin{proposition}[{\cite[Lemma 2.5]{Svoray2026}}]
+\label{prop:svoraystrict}
+Let $S$ be a numerical semigroup with $e=3<m$. Then $3\ell>c$.
+\end{proposition}
+
+We use this bound in the next result.
+
+\begin{theorem}
+\label{thm:targetsmall}
+Let $S\ne\mathbb N$. The following hold.
+\begin{enumerate}[label=(\roman*)]
+\item If $s=0$, then $W_0(S)+p_q(S)>0$.
+\item If $s=1$, then $W_0(S)+p_q(S)\ge0$. Equality holds exactly for $S=\langle3,a\rangle$ with $a\ge4$ and $3\nmid a$.
+\item If $s\ge2$ and $n\ge s+1$, then $W_0(S)+p_q(S)>0$.
+\item If $s\ge2$ and $n=s$, then
+\[
+W_0(S)+p_q(S)=s(s+T-4+e_0)+\rho+p_q,\qquad e_0=D+3-q\ge0.
+\]
+The value is positive in every case except $(s,n)=(2,2)$. In that case it is at least $0$, with equality exactly for $S=\langle4,a\rangle$ with $a\ge5$ odd.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $s=0$ gives $T=\alpha_q=0$ and $m=e$. Hence
+\[
+W_0+p_q=n\Delta+\rho+p_q\ge0.
+\]
+If equality held, then $\Delta=\rho=p_q=0$. Then $\ell=q$ and all $d_r$ vanish. So $S=\{0,m,\dots,(q-1)m\}\cup[qm,\infty)$. Its top level has $m-1$ primitive elements, which contradicts $p_q=0$.
+
+For (ii), let $r$ be the unique decomposable nonzero Ap\'ery residue, with witness pair $\{a,b\}$. We have $d_a,d_b\ge d_r+1$ and $d_a+d_b-d_r\in\{q-1,q,q+1\}$. This set is $\{q,q+1\}$ when $\rho=0$. Put $\sigma=W_0+p_q$.
+
+First suppose $d_r>0$. Then $T=1$, $\alpha_q=0$ and $n=h\ge2$. Also $\sigma=h\Delta-q+\rho+p_q$. If $a\ne b$, then $H_S$ contains $a,b,r$, so $\Delta\ge q+1$ and $h\ge3$. Hence $\sigma\ge3(q+1)-q>0$. If $a=b$, then $h\ge2$ and $\Delta\ge(d_a+d_r)\ge(q+2)/2$. Hence $q\le2\Delta-2$ and $\sigma\ge2\Delta-q\ge2$.
+
+Now suppose $d_r=0$. Then $T=0$, $\alpha_q=1$, $n=1+h$ and $\sigma=(1+h)\Delta-q+\rho+p_q$. If $a\ne b$, then $h\ge2$ and $\Delta\ge q-1$. So $\sigma\ge(1+h)\Delta-(\Delta+1)\ge h^2-1>0$. If $a=b$, then $2d_a\in\{q-1,q,q+1\}$ and $\Delta\ge d_a$. If $h\ge2$, then $q\le2\Delta-1$ and $\sigma\ge(h-1)\Delta+1>0$. If $h=1$, then $\Delta=d_a$. The three values of $q$ give:
+\begin{itemize}
+\item $q=2\Delta-1$: $\sigma=1+\rho+p_q>0$;
+\item $q=2\Delta$: $\sigma=\rho+p_q$, with equality exactly when $\rho=p_q=0$;
+\item $q=2\Delta+1$: here $\rho\ge1$, so $\sigma=\rho+p_q-1\ge0$, with equality exactly when $\rho=1$ and $p_q=0$.
+\end{itemize}
+In the equality alternatives, $h=1$, $T=0$, $\alpha_q=1$ and $p_q=0$. Thus $m=3$ and $e=2$, so $S=\langle3,a\rangle$ with $a\ge4$ and $3\nmid a$. The converse follows by direct computation.
+
+For (iii), Lemma \ref{lem:deficitsupport} gives $q\le\Delta+1$. Put $t=n-s-1\ge0$. Then
+\[
+\sigma=W_0+p_q\ge n\Delta-s(\Delta+1)+\rho+p_q=(n-s)\Delta-s+\rho+p_q.
+\]
+If $t\ge1$, then $(n-s)\Delta-s=(1+t)\Delta-s>0$. If $t=0$, then $n=s+1$, $h=s+T$ and $\Delta=h+D=s+T+D$. Hence $(n-s)\Delta-s=T+D\ge0$. If one of $T,D,\rho,p_q$ is positive, then $\sigma>0$. If all four vanish, then all $d_v=1$ on $H_S$ and $\rho=0$. A witness pair has $d_a=d_b=1$ and $d_a+d_b-d_r=2$. Since $\rho=0$, this forces $q=2$. Then $\sigma=n\Delta-qs=(s+1)s-2s=s(s-1)>0$, a contradiction.
+
+For (iv), put $e_0=D+3-q\ge0$. From $W_0+p_q=n\Delta-qs+\rho+p_q$ and $\Delta=h+D$, we get
+\[
+\sigma=s(\Delta-q)+\rho+p_q=s(h+D-q)+\rho+p_q=s(s+T-4+e_0)+\rho+p_q.
+\]
+If $s\ge5$, this is positive. If $s=4$, equality would force $T=e_0=\rho=p_q=0$. Then $h=3$, $D=q-3$, $\Delta=q$, $\alpha_q=4$, $m=8$, $e=4$ and $W=0$. This contradicts Corollary \ref{cor:equalityfour}, which forces $s\ge5$ and $m\ge9$.
+
+Let $s=3$ and $n=3$. Then $\sigma=3(T+e_0-1)+\rho+p_q$. The value is positive unless $T+e_0\le1$ and $\rho=p_q=0$. If $T+e_0=1$, then either $(T,e_0)=(1,0)$ or $(0,1)$. In both cases $h\ge2$, $\Delta=q$, $\alpha_q=s-T$ and $m=6$. Also $e=3$ and $W=0$. This contradicts Proposition \ref{prop:svoraystrict}. If $T=e_0=0$, then $h=2$, $D=q-3$, $\Delta=q-1$ and $\sigma=\rho+p_q-3$. The three decomposable targets use the three pairs from two elements. Their sum gives $3\Delta=3(q-1)$. Thus every triangle value equals $q-1$, so $q$ is odd and $d_a=d_b=(q-1)/2$. The same residue argument as in the proof of Lemma \ref{lem:deficitsupport} gives $\rho\ge3$. If $\sigma=0$, then $\rho=3$, $p_q=0$, $m=6$ and $H_S\subset\{3,4,5\}$. Checking the three pairs gives a contradiction: $\{3,4\}$ and $\{3,5\}$ give residue $0$, and $\{4,5\}$ gives the residue $4\in H_S$. Hence $\sigma>0$.
+
+Finally let $s=2$ and $n=2$. Theorem \ref{thm:n2} gives $W_0\ge0$. Equality forces $e=n=2$ and $p_q=0$, so $S$ is two-generated with $m\ge3$. Then $s=2$ gives $m=4$, hence $S=\langle4,a\rangle$ with $a\ge5$ odd. The converse is direct.
+\end{proof}
+
+We record the consequence for the target.
+
+\begin{corollary}
+\label{cor:targetsmall}
+The target holds for every semigroup with $s\le1$, and for every semigroup with $s\ge2$ and $n\ge s$. In this range, equality holds exactly for $S=\langle3,a\rangle$ with $a\ge4$ and $3\nmid a$, or $S=\langle4,a\rangle$ with $a\ge5$ odd. Both have $e=2$ and $p_q=0$.
+\end{corollary}
+\begin{proof}
+Combine Theorem \ref{thm:targetsmall} with the case $n\le2$ of Theorem \ref{thm:n2}. For $s=2$, $n=1$ would give $s=0$ by the identity $s=1+\Sigma+\alpha_q-n$. Thus $n\ge2$, and the equality cases are the two families in Theorem \ref{thm:targetsmall}.
+\end{proof}
+
+We next exclude $\Delta=q+3$ and three further layers of the equality $W_0=-p_q$.
+
+\begin{lemma}
+\label{lem:layers}
+Let $q\ge4$ and $n\ge3$. Put $t=q-1$ and $\Delta=t+u$. Then equality $W_0=-p_q$ is impossible for
+\[
+\Delta\le q+4,\qquad \Delta\le q+5\ (q\ge6),\qquad \Delta\le q+6\ (q\ge7).
+\]
+\end{lemma}
+\begin{proof}
+For $u\le3$ the assertion is Theorem \ref{thm:equalitylayer3}. For $u\in\{4,5,6,7\}$, let $\lambda$ be the partition of $t+u$ formed by the positive $d_r$. For a partition $\lambda$ of $t+u$ with parts at most $t$, let $N_t(\lambda)$ count unordered pairs of part occurrences, loops allowed, with sum at least $t$. For $u\ge2$ and $t\ge2u+1$, one has $N_t(\lambda)\ge4$ exactly when
+\[
+\lambda=(t-d)\cup\mu,\qquad 0\le d\le\lfloor u/2\rfloor,\quad \mu\vdash u+d,\quad \#\{i:\mu_i\ge d\}\ge3.
+\]
+Then $N_t(\lambda)=1+\#\{i:\mu_i\ge d\}$, and all parts of $\mu$ are below $t/2$. This follows by counting the pairs that meet a part at least $t/2$; the total sum $t+u$ with $t\ge2u+1$ forces a largest part $t-d$ with $d\le u/2$.
+
+For $u\in\{4,5,6,7\}$, the number of pairs $(d,\mu)$ is $7,13,24,39$. For each pair and each of the two cases $\rho=0$ and $\rho>0$, let $A(d,\mu)$ be the number of cross-pairs whose deficit is allowed by the strict-parent relation. Let $T_{\max}(d,\mu)$ be the largest number of positive-deficit targets allowed by all Hall inequalities. Exact enumeration gives:
+\begin{center}
+\begin{tabular}{cccccc}
+$u$ & $\#(d,\mu)$ & $\#(d,\mu,\text{case})$ & $\max A$ & $\max T_{\max}$ & $\min(1+h-T-A)$\\ \hline
+$4$ & $7$ & $14$ & $5$ & $1$ & $1$\\
+$5$ & $13$ & $26$ & $6$ & $2$ & $0$\\
+$6$ & $24$ & $48$ & $7$ & $2$ & $0$\\
+$7$ & $39$ & $78$ & $8$ & $2$ & $0$
+\end{tabular}
+\end{center}
+Here the minimum is taken over all allowed $T\le T_{\max}$ with $1+h-T\ge3$. Thus $A\le1+h-T=n$ for every allowed $T$.
+
+If $N_t(\lambda)\le3$, then $s\le N_t\le3$ and $qs\le3q<3\Delta\le n\Delta$. Otherwise the profile has the displayed form. The allowed cross-pairs satisfy the Hall inequalities, so $A\le n$ and $s\le A\le n$. Hence $qs\le qn<n\Delta$, because $\Delta>q$. Thus
+\[
+W_0+p_q=n\Delta-qs+\rho+p_q>0
+\]
+for $u\in\{4,5,6,7\}$ and $q\ge2u+2$. The remaining layers with $q<2u+2$ are finitely many: $(q,q+3)$ for $4\le q\le9$, $(q,q+4)$ for $4\le q\le11$, $(q,q+5)$ for $6\le q\le13$, and $(q,q+6)$ for $7\le q\le15$. Exact profile enumeration gives no equality row in these $31$ layers.
+\end{proof}
+
+We collect the consequence in the next theorem.
+
+\begin{theorem}
+\label{thm:equalitylayers}
+Let $S$ have $q\ge4$ and $n\ge3$. Then $W_0(S)\ne-p_q(S)$ when
+\[
+\Delta\le q+4;\qquad \Delta\le q+5\ (q\ge6);\qquad \Delta\le q+6\ (q\ge7).
+\]
+Hence equality $W_0=-p_q$ holds exactly for the two-generated semigroups in the union of the following ranges: $q\le3$; $n\le2$; $q\ge4$, $n\ge3$, $\Delta\le q+4$; $q\ge6$, $n\ge3$, $\Delta\le q+5$; and $q\ge7$, $n\ge3$, $\Delta\le q+6$.
+\end{theorem}
+\begin{proof}
+The strict inequality in these ranges is Lemma \ref{lem:layers}. The equality cases with $q\le3$ or $n\le2$ are the earlier classification. The two-generated semigroups satisfy $e=2$, $p_q=0$ and $W_0=W=0$.
+\end{proof}
+
+\subsection{Sharper bounds for (C1)}
+
+We improve the quadratic range for node 1. For each decomposable nonzero residue $r$, choose one witness pair $\{a,b\}$ with $w_r=w_a+w_b$. Distinct residues give distinct pairs. Put $\delta_x=q-k_x$. Then $w_r=w_a+w_b$ gives $\delta_a+\delta_b=q+\delta_r+\varepsilon\ge q$, where $\varepsilon\in\{0,1\}$. Thus $s$ distinct unordered pairs satisfy $\delta_a+\delta_b\ge q$.
+
+\begin{lemma}
+\label{lem:witnesspair}
+Let $q\ge2$, let $D=\sum_{x=1}^{m-1}\delta_x$, and let $s$ distinct unordered pairs, loops allowed, satisfy $\delta_a+\delta_b\ge q$. Then
+\[
+8(q-1)s\le(2D+1)^2.
+\]
+\end{lemma}
+\begin{proof}
+Put $H'=\{x:\delta_x\ge q/2\}$ with $h=|H'|$, and $L'=\{x:0<\delta_x<q/2\}$. Since $\delta_x\le q-1$, a pair meeting a zero weight has sum at most $q-1$. A pair inside $L'$ has sum below $q$. Thus every pair lies inside $H'$ or meets both $H'$ and $L'$. Hence $s\le h(h+1)/2+h|L'|$.
+
+Also $\sum_{x\in H'}\delta_x\ge hq/2$, and every element of $L'$ has weight at least $1$. Thus $|L'|\le D-hq/2$. Therefore
+\[
+s\le-\frac{q-1}{2}h^2+\Bigl(D+\frac12\Bigr)h\le\frac{(D+1/2)^2}{2(q-1)}=\frac{(2D+1)^2}{8(q-1)}.
+\]
+\end{proof}
+
+We apply the bound to node 1.
+
+\begin{theorem}
+\label{thm:C1quadratic2}
+Let $q\ge4$ and $s\ge2$. If
+\[
+8(q-1)se^2>(2sq+e-2)^2,
+\]
+then $eD_q\ge sq$.
+\end{theorem}
+\begin{proof}
+Suppose $eD_q<sq$. Then $eD_q\le sq-1$, so $2D_q+1\le(2sq+e-2)/e$. Squaring and applying Lemma \ref{lem:witnesspair} with $D=D_q$ gives $8(q-1)se^2\le(2sq+e-2)^2$, a contradiction.
+\end{proof}
+
+We record the clean range as a corollary.
+
+\begin{corollary}
+\label{cor:C1clean}
+For $q\ge4$ and $s\ge2$, the condition $e^2\ge s(q-1)$ implies $eD_q\ge sq$.
+\end{corollary}
+\begin{proof}
+Put $R=s(q-1)$, $\lambda=R/e^2\le1$ and $\delta=(e-2)/e^2\ge0$. Since $R\ge6$, we have $e\ge3$. Also $q/(q-1)\le4/3$, $\delta\le1/8$ and $\delta^2\le(2/9)\lambda$. With $A=2\lambda q/(q-1)$, we get
+\[
+A^2\le\frac{64}{9}\lambda^2\le\frac{64}{9}\lambda,\qquad
+2A\delta\le\frac{6}{9}\lambda,\qquad
+\delta^2\le\frac{2}{9}\lambda.
+\]
+Adding gives $(A+\delta)^2\le8\lambda$. Thus $(2sq+e-2)^2\le8(q-1)se^2$. Theorem \ref{thm:C1quadratic2} applies.
+\end{proof}
+
+We next record the strict subrange.
+
+\begin{corollary}
+\label{cor:C1strict}
+If $q\ge4$, $s\ge2$ and $e^2\ge sq$, then $eD_q>sq$.
+\end{corollary}
+\begin{proof}
+Here $e\ge3$ and $sq\le e^2$. Thus
+\[
+(2sq+e)^2=4(sq)^2+4sqe+e^2\le e^2\Bigl(\frac{16}{3}sq+1\Bigr).
+\]
+Since $s\ge2$ and $q\ge4$, we have $\frac{16}{3}q+\frac1s<8(q-1)$. Hence $(2sq+e)^2<8(q-1)se^2$. Theorem \ref{thm:C1quadratic2} gives $eD_q\ge sq$. Equality would give $(2D_q+1)^2e^2\ge8(q-1)se^2$, a contradiction.
+\end{proof}
+
+We also record the restriction at equality.
+
+\begin{corollary}
+\label{cor:C1equality}
+If $q\ge4$, $s\ge2$ and $eD_q=sq$, then $e^2<sq$.
+\end{corollary}
+\begin{proof}
+This is the contrapositive of Corollary \ref{cor:C1strict}.
+\end{proof}
+
+We also improve the pair bound for $D_q$.
+
+\begin{theorem}
+\label{thm:C1pair}
+For every proper numerical semigroup and every $q\ge3$, let $c_0=\lceil q/2\rceil$ and $D_q=\Delta+\rho$. Then
+\[
+s\le\frac{(2c_0D_q+q-1)^2}{8(q-1)(2c_0^2-q+1)}.
+\]
+\end{theorem}
+\begin{proof}
+Put $x_r=q-k_r\ge0$. Then $D_q=\sum_r x_r$. Every witness pair has $x_a+x_b=q+\varepsilon+x_r\ge q$. Put $H'=\{x>0\}$, $A'=\{x\ge c_0\}$ and $L'=\{x<c_0\}$. Let $a=|A'|$, $X=\sum_{A'}x$ and $Y=D_q-X$.
+
+No witness pair lies in $L'$, because $2(c_0-1)<q$. There are at most $a(a+1)/2\le X^2/(2c_0^2)+X/(2c_0)$ pairs inside $A'$. For $y\in L'$ with weight $w\in[1,c_0-1]$, a partner in $A'$ has weight at least $q-w$. There are at most $X/(q-w)\le Xw/(q-1)$ such partners, because $w(q-w)\ge q-1$. Summing over $y\in L'$ gives at most $XY/(q-1)$ pairs that meet $L'$. Hence
+\[
+s\le\Bigl(\frac{D_q}{q-1}+\frac1{2c_0}\Bigr)X-\Bigl(\frac1{q-1}-\frac1{2c_0^2}\Bigr)X^2.
+\]
+The quadratic has negative leading coefficient, because $2c_0^2\ge q^2/2>q-1$. Maximizing over real $X$ gives the displayed bound.
+\end{proof}
+
+We collect the resulting range.
+
+\begin{corollary}
+\label{cor:C1pairrange}
+Let $Q_1=8(q-1)(2c_0^2-q+1)$. If
+\[
+Q_1e^2s>(2c_0qs+e(q-1)-2c_0)^2,
+\]
+then $eD_q\ge sq$.
+\end{corollary}
+\begin{proof}
+If $eD_q<sq$, then $D_q\le(sq-1)/e$. The right side of Theorem \ref{thm:C1pair} increases in $D_q$. Hence $Q_1se^2\le(2c_0(sq-1)+e(q-1))^2$, which contradicts the displayed inequality.
+\end{proof}
+
+We next treat two boundary layers of $D_q$.
+
+\begin{theorem}
+\label{thm:C1boundary1}
+Let $q\ge4$, $s\ge2$ and $D_q=q+1$. Then $e\ge s$.
+\end{theorem}
+\begin{proof}
+Suppose two distinct non-loop witness pairs exist. Their weights are at least $q$. If they are disjoint, then $2q\le D_q=q+1$, impossible. If they share a vertex $z$, then $2q\le D_q+x_z$, so $x_z\ge q-1$. Thus such a $z$ is unique, with $x_z=q-1$. Then every non-loop pair is $\{z,y\}$ with $x_y\ge1$. The remaining weight is $2$, so there are at most two non-loop pairs and at most one loop. The exceptional case $q=4$, $x_y=2$ still gives at most three pairs.
+
+If at most one non-loop pair exists, a loop $\{y,y\}$ needs $x_y\ge\lceil q/2\rceil$. Thus there are at most two loops and at most three pairs in total. Hence $s\le3$. If $e<s$, then $e\ge2$ forces $s=3$, $e=2$ and $m=5$. A two-generated semigroup $S=\langle5,a\rangle$ has $D_q=(q(m-2)+\rho)/2=q+1$. This gives $\rho=2-q<0$, a contradiction. Thus $e\ge s$.
+
+\end{proof}
+
+We record the consequence for the first boundary layer.
+
+\begin{corollary}
+\label{cor:C1boundary1}
+Let $q\ge4$, $s\ge2$ and $e<s$. Then $D_q\ge q+2$. If also $q(s-e)\le2e$, then (C1) holds.
+\end{corollary}
+\begin{proof}
+Theorem \ref{thm:Dqq} gives $e\ge s$ when $D_q=q$, and Theorem \ref{thm:C1boundary1} gives $e\ge s$ when $D_q=q+1$. Hence $e<s$ forces $D_q\ge q+2$. If $q(s-e)\le2e$, then $eD_q\ge e(q+2)\ge sq$.
+\end{proof}
+
+We next treat the next boundary layer.
+
+\begin{theorem}
+\label{thm:C1boundary2}
+Let $q\ge4$, $s\ge2$, $e\ge5$ and $D_q=q+2$. Then $e\ge s$.
+\end{theorem}
+\begin{proof}
+Suppose $e<s$. Then $s\ge6$. For $q=5,6$, Theorem \ref{thm:C1pair} gives $448s\le46^2$ and $520s\le53^2$. These bound $s$ by $4$ and $5$, a contradiction. For $q\ge7$, intersecting non-loop pairs force a unique $z$ with $x_z\in\{q-2,q-1\}$. The remaining weight is at most $4$, so there are at most three non-loop pairs. A loop outside $z$ needs $x_y\ge\lceil q/2\rceil\ge4$. Hence there are at most four pairs in total.
+
+For $q=4$, Theorem \ref{thm:C1pair} gives $120s\le27^2$, so $s\le6$. With $s\ge6$ and $e\ge5$, we get $e=5$, $s=6$ and $m=11$. The exact enumeration of all valid Kunz vectors with $m=11$, $q=4$ and $D_q=6$ has $3067$ rows. Its largest $s$ is $5$. Thus no such row exists. Hence $e\ge s$.
+\end{proof}
+We record the consequence for the second boundary layer.
+
+\begin{corollary}
+\label{cor:C1boundary2}
+Let $q\ge4$, $s\ge2$, $e\ge5$ and $e<s$. Then $D_q\ge q+3$. If also $q(s-e)\le3e$, then (C1) holds.
+\end{corollary}
+\begin{proof}
+Theorem \ref{thm:C1boundary2} and the earlier boundary cases force $D_q\ge q+3$. If $q(s-e)\le3e$, then $eD_q\ge e(q+3)\ge sq$.
+\end{proof}
+
+We record the complete $q=2$ case of (C1).
+
+\begin{theorem}
+\label{thm:node1q2}
+Let $q=2$. Put $A=\{r:k_r=1\}$, $u=|A|$ and $s=m-e$. Then
+\[
+eD_q-sq=(m-s)u-2s\ge0.
+\]
+Equality holds exactly when $A$ is empty or when $m=3$ and $A=\{1\}$. The second case is $S=\langle3,4\rangle$ with $e=2$ and $\rho=0$.
+\end{theorem}
+\begin{proof}
+Every $k_r$ lies in $\{1,2\}$. The decomposable nonzero Ap\'ery elements are the elements of $((A+A)\cap[1,m-1])\setminus A$. Thus $s\le m-1-u$, so $m-s\ge u+1$. Also $s\le u(u+1)/2$, because pair sums are unordered pairs with repetition. Hence
+\[
+(m-s)u-2s\ge u(u+1)-2s\ge0.
+\]
+Equality forces $s=m-1-u=u(u+1)/2$. Thus $[1,m-1]=A\sqcup(A+A)$, with all pair sums distinct and below $m$. If $u\ge3$, then $1\notin A+A$ gives $1\in A$. Then $2=1+1$ gives $2\notin A$, $3\notin A+A$ gives $3\in A$, $4=1+3$ gives $4\notin A$, and $5\notin A+A$ gives $5\in A$. But $6=1+5=3+3$, a collision. If $u=2$, write $A=\{1,x\}$ with $x\ge3$. Then $m=6$, and the three elements $2,1+x,2x$ cannot be distinct, below $6$ and outside $A$. If $u=1$, then $A=\{a\}$ and equality gives $m=3$ and $a=1$. Conversely these two cases give equality.
+\end{proof}
+
+\subsection{New cases of the downset inequality}
+
+We first record two elementary ideal bounds. Let $E$ be a proper nonempty $S$-ideal, $r$ its number of minimal generators, $\delta=|S\setminus E|$ and $E_0=\ell+\alpha_E-\delta$.
+
+\begin{lemma}
+\label{lem:deltabound}
+For every proper $S$-ideal, $\delta\ge e-r+1$. Equality holds exactly when $B\subseteq P$ and $S\setminus E=\{0\}\cup(P\setminus B)$, where $B$ is the set of minimal ideal generators.
+\end{lemma}
+\begin{proof}
+If $p\in P\cap E$, write $p=b+x$ with $b\in B$ and $x\in S$. Since $p$ is primitive, $x=0$, so $p=b\in B$. Thus $P\setminus B\subseteq S\setminus E$. Also $0\in S\setminus E$ and $0\notin P$. This gives the bound and the equality case.
+\end{proof}
+
+We next treat the case with no element in the boundary range.
+
+\begin{lemma}
+\label{lem:eta1all}
+For every proper $S$-ideal, $E_0\ge1$. If $E_0=0$, then $E=[c+\alpha_E,\infty)$ and $r=m$.
+\end{lemma}
+\begin{proof}
+The $m$ boundary values of $\Ap(E,m)$ are distinct in $[c+\alpha_E,c+\alpha_E+m-1]$. If $E_0=0$, there are no elements of $E$ in this range, so these values are consecutive. Hence $E=[c+\alpha_E,\infty)$. No difference of two boundary values lies in $S\setminus\{0\}$, so all $m$ are minimal generators and $r=m$.
+\end{proof}
+
+We next treat ideals with $r=m$.
+
+\begin{theorem}
+\label{thm:C3rm}
+Let $E$ be a proper $S$-ideal with $r=m$ minimal generators. Then
+\[
+\operatorname{slack}=C(S)+(m+e)E_0+(m+e-2)\alpha_E,\qquad C(S):=(m+e)\ell-2c.
+\]
+Thus, for a fixed $S$, (C3) holds for every ideal with $r=m$ exactly when $C(S)\ge0$. In that case equality holds exactly for $S=T_{m,q}$ and $E=[c,\infty)$.
+\end{theorem}
+\begin{proof}
+From $E_0=\ell+\alpha_E-\delta$ and $r=m$, the general slack identity gives the displayed formula. For the equivalence with $C(S)\ge0$, use that $E=[c,\infty)$ has $r=m$ and $\alpha_E=E_0=0$.
+\end{proof}
+
+We next prove $C(S)\ge0$ in eight cases.
+
+\begin{theorem}
+\label{thm:C3rmC}
+Let $S$ be a numerical semigroup. Then $C(S)\ge0$, with equality exactly for $S=T_{m,q}$, in each of the eight cases below.
+\begin{enumerate}[label=(\arabic*)]
+\item $q\le2$;
+\item $q=3$;
+\item $e=2$;
+\item $s=0$;
+\item $s=1$;
+\item $s\ge2$ and $2eq\ge(m+e-2)\rho$;
+\item $s\ge2$ and $\Delta\ge q$;
+\item $s\ge2$, $\Delta\ge1$ and $(2e-s+2)\Delta\ge2(s-2)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $C(S)=2W+s\ell=(m+e)\Delta+2\rho-sq$. If $s>0$, then $\Delta\ge1$. Also $q\le2\Delta+2$, from a witness pair $h_a+h_b=q+\sigma+h_r\ge q$ with $h_x=q-k_x\le\Delta+1$. We treat the eight cases.
+\begin{enumerate}[label=(\arabic*)]
+\item For $q=2$, put $u=D_q$ and $\Delta=|B|-\rho$. Then $s\le m-1-\Delta-\rho$. The cases $\Delta=1$ and $\Delta\ge2$ give $C(S)\ge0$ from the bounds $2m+2\rho-3s$ and $2m\Delta-(m-1-\Delta)(\Delta+2)$.
+\item For $q=3$, the theorem of Eliahou $c\le3m$ gives $W\ge0$, so $C=2W+s\ell\ge0$.
+\item For $e=2$, the semigroup is two-generated and $W=0$, so $C=s\ell\ge0$.
+\item For $s=0$, $C=2(m\Delta+\rho)\ge0$.
+\item For $s=1$, $2D_q\ge q$ gives the result after splitting on $\rho\ge q/2$ and $\rho<q/2$.
+\item For $s\ge2$, $D_q\ge q$ gives $C\ge(m+e)q-(m+e-2)\rho-sq=2eq-(m+e-2)\rho$.
+\item For $s\ge2$ and $\Delta\ge q$, we get $C\ge(m+e)\Delta+2\rho-sq\ge2eq$.
+\item For $s\ge2$, use $\rho\ge q-\Delta$ and $q\le2\Delta+2$. Then $C\ge(2e-s+2)\Delta-2(s-2)$.
+\end{enumerate}
+In the boundary cases, the theorem on $D_q=q$ forces $s\in\{2,3\}$. The remaining equations are impossible or force $T_{m,q}$.
+\end{proof}
+
+We next prove (C3) and the $G$-margin on all almost symmetric semigroups.
+
+\begin{theorem}[{\cite[Theorem 11.13]{WilfCounterexampleObstructions}}]
+\label{thm:recasymbound}
+Let $S$ be almost symmetric with $q\ge2$. Then $|X_q|\le e-1$ and $\alpha_q\le n-1$.
+\end{theorem}
+
+We also recall the level decomposition.
+
+\begin{proposition}[{\cite[Proposition 11.16]{WilfCounterexampleObstructions}}]
+\label{prop:recleveldecomp}
+For an almost symmetric semigroup $S$ with $q\ge2$, put $\mu_j=|(\operatorname{PF}(S)+m)\cap I_j|$ for $1\le j\le q$. Then
+\[
+t(S)=|X_q|+\sum_{j=1}^{q-1}\mu_j,\qquad \mu_j\le\alpha_j\quad(1\le j\le q-1).
+\]
+\end{proposition}
+
+We also recall the low-dimensional type bound.
+
+\begin{proposition}[{\cite[\S3.1]{Delgado2020Survey}}]
+\label{prop:fghe}
+Every numerical semigroup with $e\le3$ satisfies $t\le2$.
+\end{proposition}
+
+We now apply these bounds.
+
+\begin{theorem}
+\label{thm:C3asym}
+Let $S$ be almost symmetric with conductor $c=2\ell+t-1$, where $t$ is the type. Let $E$ be a proper nonempty $S$-ideal. Then
+\[
+\operatorname{slack}=(e+r-4)\ell+(e+r-2)\alpha_E+(e+r)E_0-2(t-1)\ge0.
+\]
+Equality holds exactly in one of two cases: $m=2$, $S=\langle2,s\rangle$ with $s\ge3$ odd, and $E=[c,\infty)$; or $m\ge3$, $S=\{0\}\cup[m,\infty)$ and $E=[c,\infty)=[m,\infty)$.
+
+Also
+\[
+(e+r)(\ell+E_0)-2c=(e+r-4)\ell+(e+r)E_0-2(t-1)\ge0.
+\]
+Equality holds exactly in one of two cases: $S=\{0\}\cup[m,\infty)$ with $m\ge2$ and $E=[b,\infty)$ for some $b\ge m$; or $m=2$, $S=\langle2,s\rangle$ with $s\ge5$ odd and $E=[b,\infty)$ for some $b\ge s-1$.
+\end{theorem}
+\begin{proof}
+Use $c=2\ell+t-1$ and $W=(e-2)\ell-(t-1)$ in the slack identity. For $q\ge2$, Proposition \ref{prop:recleveldecomp} and Theorem \ref{thm:recasymbound} give $t\le|X_q|+\sum_{j=1}^{q-1}\alpha_j\le e-1+\ell-q$. If $t\ge3$, then $e\ge4$ by Proposition \ref{prop:fghe}. Hence
+\[
+(e-2)\ell-2(t-1)\ge(e-4)(\ell-q)+(e-2)(q-2)\ge0,
+\]
+so $W=(e-2)\ell-(t-1)\ge t-1$. The cases $q=1$, $t=1$ and $t=2$ are checked directly. The latter two are the symmetric and pseudo-symmetric cases of Theorems \ref{thm:C3sym} and \ref{thm:C3psym}. For $t\ge3$ and $r=1$, we have $E_0=\ell$ and $\operatorname{slack}=2W+2\ell+(e-1)\alpha_E>0$. For $r\ge2$, $(e+r-4)\ell\ge(e-2)\ell$. Equality would force $\alpha_E=E_0=0$, so $E=[c,\infty)$ and $r=m\ge e\ge4$; this gives $2\ell>0$, a contradiction. The equality case for the $G$-margin is similar.
+\end{proof}
+
+We next prove restricted $H$ on the $q=2$ range $u>s$.
+
+\begin{theorem}
+\label{thm:C3q2class}
+Let $q=2$, $A=\{r:k_r=1\}$, $u=|A|$ and $s=|((A+A)_{<m})\setminus A|$. Assume $e<m$ and $u>s$. Then every proper $S$-ideal with $r<e$ satisfies
+\[
+(e+1)E_0+2W-(e-1)\ell\ge2.
+\]
+\end{theorem}
+\begin{proof}
+Put $v=u-\rho=|A\cap[1,\max B]|$ with $B=\{r:k_r=2\}$. Since $s\ge1$, we have $v\ge1$. For an ideal with $E_0=1$, direct algebra gives
+\[
+H_1-2=m(v-1)+(1-s)(v+3)+2u-2v-2,
+\]
+where $H_1$ is the left side. Also $s\le v(v+1)/2$ and $s\le m-1-u$. If $v=1$, then $s=1$ and $H_1-2=2(u-2)\ge0$. If $v=2$, then $s\le3$ and $H_1-2\ge3u-4s\ge0$, with small $u$ checked directly. If $v\ge3$, then
+\[
+H_1-2\ge u(v+1)-4s\ge u(v-3)+4\ge4.
+\]
+Thus $H_1\ge2$. Since $r<e$ forces $E_0\ge1$ by Lemma \ref{lem:eta1all}, we have
+\[
+(e+1)E_0+2W-(e-1)\ell=H_1+(e+1)(E_0-1).
+\]
+This is at least $2$. Equality holds exactly for $v=1,u=2,s=1$, that is $A=\{a,m-1\}$ with $2a\le m-2$.
+\end{proof}
+
+We finally treat the slice $E_0=1$, $\delta=2$.
+
+\begin{theorem}
+\label{thm:C3delta2}
+Let $E$ be a proper nonempty $S$-ideal with $r<e$, $\delta=2$ and $E_0=1$. Put $c_T=c+\alpha_E$. Then $e=m$, $r=e-1$, and there exist integers $m\ge2$, $p$ and $c_T$ with $m+2\le c_T\le2m$ and $\lceil(c_T+m)/2\rceil\le p<c_T$ such that
+\[
+S=\{0,m,p\}\cup[c_T,\infty),\qquad E=\{m\}\cup[c_T,\infty).
+\]
+Conversely every such triple gives a pair with $e=m$, $r=m-1$, $\delta=2$, $E_0=1$, $\ell+\alpha_E=3$, $c(T)=c_T$, $g=c_T-3$, $\alpha_E\in\{0,1,2\}$ and $\operatorname{slack}=8m-4-2c_T=4(e-1)+2(2e-c_T)\ge4(e-1)>0$.
+\end{theorem}
+\begin{proof}
+From Lemma \ref{lem:deltabound}, $\delta=2\ge e-r+1$. With $r<e$, this gives $e-r=1$ and equality in Lemma \ref{lem:deltabound}. Hence $S\setminus E=\{0,p\}$ with $p\in P$, and $B=P\setminus\{p\}$. Since $E_0=|E\cap[0,c_T)|=1$, we have $E=\{b\}\cup[c_T,\infty)$ and $S\cap[0,c_T)=\{0,m,p\}$ with $m=\min\{b,p\}$.
+
+If $p=m$, then $2m\in E$ would give a nonprimitive generator or an element below $m$. So $b=m$. Then $2m\in S$ gives $c_T\le2m$. Since $p$ is primitive and $p>m$, we get $S\cap[0,c_T)=\{0,m,p\}$.
+
+Put $J=[c_T,c_T+m)$. The nonprimitive elements of $J$ are $\{2m,m+p,2p\}\cap J$. Since $2p\ge c_T$ and $2p\in E=B+S$, we get $2p\ge c_T+m$. Hence $|J\setminus P|=2$ and $e=2+(m-2)=m$. The converse and the formulas follow by checking the generated sets.
+\end{proof}
+
+We record the equality case and the $G$-margin on this slice.
+
+\begin{corollary}
+\label{cor:C3delta2eq}
+Under the hypotheses of Theorem \ref{thm:C3delta2}, equality $\operatorname{slack}=4(e-1)$ holds exactly when $c_T=2m=2e$. In that case
+\[
+S=\{0,m,p\}\cup[2m,\infty),\qquad \lceil3m/2\rceil\le p<2m,\qquad E=\{m\}\cup[2m,\infty).
+\]
+The $G$-margin is at least $2$ in the slice.
+\end{corollary}
+\begin{proof}
+The formulas of Theorem \ref{thm:C3delta2} give $\operatorname{slack}-4(e-1)=2(2e-c_T)$. Since $c_T\le2m=2e$, equality holds exactly when $c_T=2e$. The $G$-margin is $4m-2c_T+2\ge2$.
+\end{proof}
+
+We record the consequence for all $\delta=2$ pairs.
+
+\begin{corollary}
+\label{cor:C3delta2W}
+Let $E$ be a proper nonempty $S$-ideal with $r<e$ and $\delta=2$. If $W(S)\ge0$, then (C3) holds strictly for $E$.
+\end{corollary}
+\begin{proof}
+Lemma \ref{lem:deltabound} forces $r=e-1$. If $E_0=1$, Theorem \ref{thm:C3delta2} gives $\operatorname{slack}\ge4(e-1)>0$. If $E_0\ge2$, then
+\[
+\operatorname{slack}=2W+2(e-1)(E_0+\alpha_E)-2\ge4(e-1)-2>0.
+\]
+\end{proof}
+
+Theorems \ref{thm:targetsmall}, \ref{thm:equalitylayers}, \ref{thm:C1quadratic2}, \ref{thm:C1pair}, \ref{thm:C1boundary1}, \ref{thm:C1boundary2} and \ref{thm:node1q2} and Corollaries \ref{cor:targetsmall}, \ref{cor:C1clean}, \ref{cor:C1strict}, \ref{cor:C1equality}, \ref{cor:C1pairrange}, \ref{cor:C1boundary1} and \ref{cor:C1boundary2} extend the target and (C1). Theorems \ref{thm:C3rm}, \ref{thm:C3rmC}, \ref{thm:C3asym}, \ref{thm:C3q2class} and \ref{thm:C3delta2}, Corollary \ref{cor:C3delta2eq} and Corollary \ref{cor:C3delta2W} extend the downset inequality.
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1463,7 +1968,9 @@ We check Theorem \ref{thm:shiftedn4} by exact integer and rational computation. 
 We check Theorem \ref{thm:equalityfour} by exact integer computation. The verifier enumerates all $54\,508$ valid Kunz vectors with $2\le m\le7$ and $1\le k_r\le8$. It finds $68$ rows with $W=0$, all with $e=2$ or $e=m$. It checks $14\,565$ rows in the strict range with no failure. It also checks the Ap\'ery-diagram inequality on $9\,404$ rows with no failure.
 
 We check Theorems \ref{thm:idealap}, \ref{thm:Heta1} and \ref{thm:S4} by exact integer computation. The verifier checks $65\,756$ ideal pairs at $q=2$ for $m=4,\dots,9$, $1\,516$ pairs with $q\le3$, and $2\,437$ fixed random pairs. It finds no violation of the injection bound and minimum $H$-margin $2$. It checks $272$ structured equality rows, all with $H$-margin $2$, and the finite exclusion $a=2,s=3,h=5$. The exact checks and certificates are published in the public repository of the series.
-We leave open the shallow target for every numerical semigroup. The remaining cases have $q\ge4$, $n\ge3$, and either $q\in\{4,5\}$ with $|L|-q\ge q+1$ or $q\ge6$ with $|L|-q\ge q+2$. We leave open Conjecture \ref{conj:equality}. We leave open the general form of the three inequalities (C1), (C2) and (C3). The case $2\le r\le e-1$ of (C3) with $E_0\ge2$ remains open. We leave open the universal implication from (C1) to the target when $\kappa>0$. We also leave open the comparison of the target and (C2) outside the set $\eta=0$. We leave open both directions between the target and (C3). The witnesses of Proposition \ref{prop:witnesses} show that the scalar values of $W$ alone do not decide those directions. We leave open the general form of the conjecture of Wilf.
+For Lemma \ref{lem:deficitsupport} and Theorem \ref{thm:targetsmall} the verifier checks $91\,021$ and $58\,057$ Kunz rows with no target violation and no failure of the strict-parent or deficit-support bounds. It also checks the two-generated equality families directly. For Lemma \ref{lem:layers} and Theorem \ref{thm:equalitylayers} the verifier checks the structural shape and the allowed pairs by exact enumeration of $78$ symbolic profiles. It checks all $31$ finite boundary layers and finds no equality row. For Lemma \ref{lem:witnesspair} and Theorem \ref{thm:C1quadratic2} the verifier checks $92\,035\,356$ Kunz rows with no failure; $5\,064\,248$ rows lie in the new range. For Theorem \ref{thm:C1pair} the verifier checks $42\,156$ Kunz rows and both boundary layers. It checks the $q=4$ enumeration of $3\,067$ rows, whose largest $s$ is $5$. For Theorem \ref{thm:node1q2} the verifier checks all $2^{m-1}-1$ $\{1,2\}$ vectors for $m\le26$ and finds no violation and exactly the listed equality rows. For Theorem \ref{thm:C3asym} the verifier checks $155\,253$ semigroups and $2\,332\,797$ ideal pairs with no failure. For Theorem \ref{thm:C3rm} it checks $38\,418$ ideals, $3\,595$ of them with $r=m$. For Theorem \ref{thm:C3q2class} and Theorem \ref{thm:C3delta2} it checks $36\,971\,477$ ideal pairs. For the slice $E_0=1$, $\delta=2$ it checks $752$ semigroups and $95\,803$ ideals, with $34\,657$ pairs satisfying $r<e$, and finds no failure; the minimum $G$-margin is $2$. The exact checkers and certificates are published with the paper.
+
+We leave open the shallow target for every numerical semigroup. After Theorem \ref{thm:targetsmall}, the remaining cases have $q\ge4$, $n\ge3$, $s\ge2$ and $n<s$. We leave open Conjecture \ref{conj:equality}. The smallest open equality layers are $(q,\Delta)=(4,9)$, $(5,10)$, $(6,12)$, $(7,14)$ and $q\ge8$ with $\Delta\ge q+7$. In the slice $p_q=0$, the four-generated class $E_0$ with $e=4$, $m>4$ and $W=0$ remains open. For (C1), the open region is $q\ge4$, $s\ge2$, $e<s$, with $e^2<s(q-1)$ and $8(q-1)se^2\le(2sq+e-2)^2$. For (C3), the general case $2\le r\le e-1$ remains open, as does the case $r\ge e$ without $W\ge0$. The restricted $H$ inequality remains open for $E_0\ge2$ with $q\ge3$, and for $q=2$ with $u\le s$. The general $S4$ inequality remains open for $r<e$. We leave open the universal implication from (C1) to the target when $\kappa>0$. We also leave open the comparison of the target and (C2) outside the set $\eta=0$. We leave open both directions between the target and (C3). The witnesses of Proposition \ref{prop:witnesses} show that the scalar values of $W$ alone do not decide those directions. We leave open the general form of the conjecture of Wilf.
 
 \begin{thebibliography}{99}
 

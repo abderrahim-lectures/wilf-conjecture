@@ -1,0 +1,29 @@
+{
+  "ALL_CHECKS_PASS": true,
+  "T_mq_family_m_le_12_q_le_6": {
+    "failures": 0,
+    "rows": 66
+  },
+  "box_m_le_6_Q_le_3_lam_le_3_or_2": {
+    "condition_Cmargin_negative": 0,
+    "condition_Cmargin_zero_nonT": 0,
+    "ideals": 38418,
+    "q_le_2Delta_plus_2_fail": 0,
+    "r_eq_m_equality_T_c": 14,
+    "r_eq_m_equality_nontrivial": 0,
+    "r_eq_m_ideals": 3595,
+    "r_eq_m_identity_fail": 0,
+    "r_eq_m_negative_slack": 0,
+    "semigroups": 264,
+    "semigroups_satisfying_conditions": 264
+  },
+  "q1_family_m_le_50": {
+    "failures": 0,
+    "rows": 49
+  },
+  "q2_exhaustive_m_le_12": {
+    "eq_T_rows": 11,
+    "failures": 0,
+    "rows": 4083
+  }
+}
