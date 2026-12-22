@@ -17504,6 +17504,408 @@
     "KliemStump2022"
    ],
    "lean": ".ultramath/smxxp7k8a/m5/verify.py"
+  },
+  {
+   "id": "thm_m3_d4_lean_conj4_ineq",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Lean 4 proof of Conjecture 4 / Theorem 6.1 inequality D <= (e-1)Delta-(e-2)",
+   "statement": "In Lean 4 over NumericalSemigroup.NS: for every numerical semigroup S with 3 <= S.embeddingDim, S.embeddingDim < S.mult and 1 <= S.L.card - S.q, (S.mult : Z) - S.embeddingDim <= (S.embeddingDim - 1)*(S.L.card - S.q) - (S.embeddingDim - 2), i.e. D = m-e <= (e-1)Delta-(e-2) with Delta=|L|-q. Formalized via an abstract pair-counting/collision lemma, the Apéry decomposition lemma, good/bad primitive counting and the elementary choose-inequality choose g 2 + (m0-g) >= m0-1. Axioms only [propext, Classical.choice, Quot.sound]; no sorry/admit/native_decide. Supporting declarations in .ultramath/smxy17dm3/m3/Conj4.lean; run_all.sh exit 0.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m3/Conj4.lean:NumericalSemigroup.Conj4.conj4_ineq"
+  },
+  {
+   "id": "thm_m3_d4_lean_conj4_equality_ge4",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Lean 4 equality classification in Theorem 6.1 for e >= 4",
+   "statement": "In Lean 4 over NumericalSemigroup.NS: for every numerical semigroup S with 4 <= S.embeddingDim, S.embeddingDim < S.mult and 1 <= S.L.card - S.q, equality D = (e-1)Delta-(e-2) holds iff Delta = |L|-q = 1 and D = m-e = 1. Proof: equality in the pair-counting chain gives |Good| in {1,2}, E = choose |Good| 2 and bad=unused; fiber/collision arguments rule out small bad primitives and force Delta=1. Axioms only [propext, Classical.choice, Quot.sound]. Residual e=3 equality case (FGH bound + finite check) is not formalized.",
+   "depends_on": [
+    "thm_m3_d4_lean_conj4_ineq",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m3/Conj4.lean:NumericalSemigroup.Conj4.conj4_equality_iff_ge4"
+  },
+  {
+   "id": "thm_m3_d4_lean_pq1_paircount",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Lean 4 additive level-9 pair-count obstruction for p_q=1 (alpha_q <= |goodPairs|)",
+   "statement": "In Lean 4 over NumericalSemigroup.NS: define level of residue r by lev r = (aperyRep r + rho)/mult. If w_t = w_i + w_j and t = (i+j) mod m then |lev i + lev j - lev t| <= 1 (lev_carry); every nonzero non-primitive Apéry element is a sum of two nonzero Apéry elements (decomp_apery_pair); at q=9, |X_q \\ P| = alpha_q <= |goodPairs|, where goodPairs is the Sym2 set of unordered pairs of nonzero residues with level sum in {8,9,10}. This is the analytic pair-count obstruction used to kill 398 of 3,745 formal p_q=1 hits at Delta=31..36 (exact Python certificates in .ultramath/smxxj5jxq/m3). Axioms only [propext, Classical.choice, Quot.sound]; no sorry/admit/native_decide.",
+   "depends_on": [
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m3/PQ1PairCount.lean:NumericalSemigroup.PQ1PairCount.alpha_q_le_goodPairs"
+  },
+  {
+   "id": "check_m3_d4_lean_run_all",
+   "kind": "example",
+   "status": "checked",
+   "name": "Reproduction package for m3 d4 Lean formalizations",
+   "statement": "bash .ultramath/smxy17dm3/m3/run_all.sh exits 0: compiles Conj4.lean and PQ1PairCount.lean, prints #print axioms for all main declarations (only [propext, Classical.choice, Quot.sound]), and runs exact integer cross-checks: verify_conj4_kunz_check.py (1,724 valid Kunz vectors, 854 domain cases, 21 equality cases all Delta=D=1) and verify_level_carry.py (2,512 valid Kunz vectors, 800 q=9 instances, zero violations). SHA256SUMS 16/16 OK.",
+   "depends_on": [
+    "thm_m3_d4_lean_conj4_ineq",
+    "thm_m3_d4_lean_conj4_equality_ge4",
+    "thm_m3_d4_lean_pq1_paircount"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m3/CheckConj4.lean"
+  },
+  {
+   "id": "thm_structd2_gluing_bound",
+   "kind": "theorem",
+   "name": "Sharp gluing bound W(S) >= m(S)+2 and codimension nonattainment",
+   "lean": "research/structured-d-2/m7/verify.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For a proper gluing S=k1S1+k2S2 of numerical semigroups S1,S2 != N (k1,k2>=2 coprime, k1 in S2\\{0}, k2 in S1\\{0}) with W(S_i)>=0, W(S)>=m(S)+2, sharp at <4,6,9>=2<2,3>+3<2,3> (W=6=m+2). Then n=e, p_q=0, W0=W and F=W-rho+eL_p>=3>B_q(n)+1,L_q(n)+1, so no proper gluing of Wilf semigroups attains B_q(n), B_q(n)+1, L_q(n) or L_q(n)+1. Verified on 13,700 gluings of 109 components and the sharp witness; coordinator box 3,064 gluings.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_n2_min_lemma",
+   "kind": "lemma",
+   "name": "All-q n=2 lower bound f(q,D) >= 4-q",
+   "lean": "research/structured-d-2/m8/verify.py:check_min_lemma",
+   "depends_on": [
+    "thm_structd_n2_D_exact"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For q>=4 and 1<=D<=q-1, f(q,D)=2ceil(q/(D+1))-D-3+gcd(q,D+1) >= 4-q, with equality iff D=q-2 or (q,D)=(4,3). Proved by writing d=D+1; checked for q<=500 and boundary q<=1000.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_n2_near_attainment_all_q",
+   "kind": "theorem",
+   "name": "All-q n=2 near-attainment classification and fixed-excess thresholds",
+   "lean": "research/structured-d-2/m4/StructuredDArithmetic.lean:StructuredDAudit.near_attainment_all_q",
+   "depends_on": [
+    "thm_structd2_n2_min_lemma",
+    "thm_structd_n2_D_exact"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "With B_q(2)=-floor((q-3)^2/4), L_q(2)=-floor((q-2)^2/8), for all q>=4 and 1<=D<=q-1: f(q,D)=B_q(2) iff (q,D) in {(4,2),(4,3),(5,3),(6,4)}; f=B+1 iff {(5,2),(5,4),(7,5)}; f=L iff {(4,2),(4,3),(5,3),(6,4),(7,5),(8,6)}; f=L+1 iff {(5,2),(5,4),(7,4),(9,7)}. No further solution for q>120 (indeed q>7 for B/B+1, q>9 for L/L+1). For fixed k, Q_B(k)=min{q:4-q-B_q(2)>k}, Q_L(k)=min{q:4-q-L_q(2)>k} bound all solutions; complete k<=30 tables saved (max hit q=21). Lean formalization in StructuredDArithmetic.lean (standard axioms); independent exact checks in m8.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_n2_W0_minima",
+   "kind": "theorem",
+   "name": "Exact W0 minima for n=2 and all codimensions",
+   "lean": "research/structured-d-2/m8/verify.py:check_w0_families",
+   "depends_on": [
+    "thm_n2_W0_nonnegative",
+    "thm_structd2_n2_near_attainment_all_q"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For n=|P cap L|=2 and q>=4: min W0 = 2 when D=0 (attained by X={0,3q-2,3q+2}, m=3, rho=0, F=2q-2); and min W0 = 0 for every 1<=D<=q-1, attained by an explicit Apery-chain family for every (q,D) (Case A gcd(q+1,u)=1; Case B g>=2 via mB=g mod u). Together with W0>=0 (wilf-completion Thm 2.1) this determines the minimum. Checked q<=30 general witnesses and q<=120 families.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_pseudo_symmetric_n2",
+   "kind": "theorem",
+   "name": "Pseudo-symmetric n=2 classification: m=3 and two families",
+   "lean": "research/structured-d-2/m2/verify.py:main",
+   "depends_on": [
+    "thm_structd_pseudo_symmetric"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "A pseudo-symmetric numerical semigroup of depth q>=4 with |P cap L|=2 has m=3 and Kunz vector exactly (0,(q+1)/2,q) for q odd or (0,q,q/2) for q even; then e=3, D=0, p_q=1, c=3q or 3q-1, |L|=(c-1)/2, W0=q-1, F=2(q-1)>0. None attains B_q(2),B_q(2)+1,L_q(2),L_q(2)+1. At q=2 the exception k=(0,1,2,1), m=4,n=2,D=1,F=0 exists. Checked 198 formula cases and boxes m<=7; proof via residue injection v=-b and pairing v-ku=(m-k-1)u contradicting v primitive when m>=4.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_symmetric_D1",
+   "kind": "theorem",
+   "name": "Symmetric D=1 realizability for all (q,n)",
+   "lean": "research/structured-d-2/m2/verify.py:main",
+   "depends_on": [
+    "thm_structd_symmetric_two_gen"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Every symmetric numerical semigroup of depth q>=4 with D=1 and |P cap L|=n has m=n+1, e=n, p_q=0, J=q, F=n(n-1)(q-1)-q, W0=W=(n-2)c/2; and for every q>=4,n>=2 such a semigroup exists, realized by family E (q=2a>=4, k=(0,a^{m-2},2a)) or family O (q=2a+1>=5, k=(0,2a+1,a^{m-2})) with m=n+1. These are the AMED minimum, never attaining B_q or L_q. Checked 5,373 family instances and 4,479 symmetric D=1 box semigroups.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_equality_defect_strata",
+   "kind": "theorem",
+   "name": "Sharp n=2 W bound and W=0/1 classifications in D=0, n<=2, q=2 strata",
+   "lean": "research/structured-d-2/m6/verify.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For n=2,D>=1, R=D+1, g=gcd(q,R), tau_min=(q(R-1)-R+g)/2: W >= p_q tau_min + rho - R + g. Hence e=2 => W=0; e>=3 => W>=1; W=1 iff S in {<4,5,11>,<4,7,13>}. For D=0: W=0 iff S=T_{m,q}, W=1 iff S=T'_{m,q}. For n<=2: W=0 iff two-generated or T_{m,q}; W=1 iff one of the two sporadics or T'_{m,q}. At q=2, W=1 iff T'_{m,2} or <4,5,11>. Verified 256 checks, 155,253+274,205 semigroups; coordinator 14,005 semigroups.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_band_tail_concentrated",
+   "kind": "theorem",
+   "name": "D-stratified concentrated band bound via lower convex envelope",
+   "lean": "research/structured-d-2/m1/verify.py:main",
+   "depends_on": [
+    "thm_structd_band_D_interpolation",
+    "thm_hom3_band_minimum"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For concentrated profiles (L_p=0), the normalized band array is tail-constant and F(S) >= L_q^tail(q,n,D) >= max(L_q(n), F_band(q,n,D)), where L_q^tail is the lower convex envelope of the knots (D_k,F_k(q,n)). Equality at a knot holds iff the knot lies on the lower hull (counterexample (q,n,k)=(8,2,2): L_8^tail(8,2,1)=52/5<F_2=16). Equality F=L_q(n) forces D in conv{D_k:k in K*}; for unique minimizer D=D_{k*}, lambda=lambda^{k*}. Scalar obstruction excludes lambda^k for floor(q/2)+2<=k<=q-2; for q>=8, 3<=n<=q-1 with L_q<Phi_q and unique minimizer (all n=3) F>=L_q+1. Also exact concentrated n=2 minimum F_conc(q,D)=q(R+1)-2R^2 if 2R<=q+1 else q-2R+1+gcd(q-R,R-1), R=D+1; min over D is 4-q; L_q(2) attainment exactly q=4:D=2,3; 5<=q<=8:D=q-2; q>=9:none. Verified 777 comparison cells, 63 families, 44,829 n=3 tie checks; erratum E3 in coordinate report.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_lean_closed_forms",
+   "kind": "theorem",
+   "name": "Lean 4 closed forms B_q(2), L_q(2) and all-q near-attainment",
+   "lean": "research/structured-d-2/m4/StructuredDArithmetic.lean:StructuredDAudit.near_attainment_min_form",
+   "depends_on": [
+    "thm_structd2_n2_near_attainment_all_q"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Lean 4 (Mathlib only, no sorry/admit/native_decide, axioms [propext,Classical.choice,Quot.sound]) proves Bq2_closed: min_{1<=k<=q}(q-k)(3-k)=-floor((q-3)^2/4), Lq2_closed: min_k F_k(q,2)=-floor((q-2)^2/8), near_attainment_all_q and near_attainment_min_form for all q>=4,1<=D<=q-1. The clean-room audit independently checks 180,985 semigroups and 5,081 distinct dual certificates; errata E1 (n=2 a_s/B_s=2s-4-q) and E2 (5081 distinct vs 5107 calls) recorded.",
+   "status": "proved"
+  },
+  {
+   "id": "check_structd2_coordinator",
+   "kind": "example",
+   "name": "Coordinator exact verifier package for structured-D continuation",
+   "lean": "research/structured-d-2/coordinator/verify_coordinator2.py:main",
+   "depends_on": [
+    "thm_structd2_gluing_bound",
+    "thm_structd2_pseudo_symmetric_n2",
+    "thm_structd2_symmetric_D1",
+    "thm_structd2_n2_near_attainment_all_q",
+    "thm_structd2_n2_W0_minima",
+    "thm_structd2_equality_defect_strata"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "verify_coordinator2.py independently checks m7 gluing box (65 components, 3,064 gluings), m2 families (37 pseudo, 296 symmetric D=1), m8 min lemma/tables/W0; verify_n3_witnesses.py checks 87 n=3 stratum Kunz witnesses (improving 6 box minima of research/structured-d/m4/certificate.json); verify_m6_coordinator.py checks 14,005 semigroups for the equality/defect-one strata.",
+   "status": "checked"
+  },
+  {
+   "id": "check_structd2_package",
+   "kind": "example",
+   "name": "Single-command structured-D continuation package",
+   "lean": "research/structured-d-2/run_all.sh:main",
+   "depends_on": [
+    "check_structd2_coordinator",
+    "thm_structd2_gluing_bound",
+    "thm_structd2_n2_near_attainment_all_q",
+    "thm_structd2_pseudo_symmetric_n2",
+    "thm_structd2_symmetric_D1",
+    "thm_structd2_equality_defect_strata",
+    "thm_structd2_band_tail_concentrated",
+    "thm_structd2_lean_closed_forms",
+    "thm_structd2_level_gap_sharpened",
+    "thm_structd2_n3_layers_D4_7"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "bash research/structured-d-2/run_all.sh runs coordinator verifiers and accepted member verifiers (m7 13,700 gluings; m2 5,373 families/4,479 box; m8 124,747 min-lemma pairs/432 W0 witnesses; m6 256 checks/429,458 semigroups; m1 777 comparisons/63 families/44,829 tie checks; m4 clean-room audit 180,985 semigroups + Lean compile), writing results/verification/structured-d-2-*.out.",
+   "status": "checked"
+  },
+  {
+   "id": "thm_structd2_level_gap_sharpened",
+   "kind": "theorem",
+   "name": "Equality structure of the level-gap bound and sharpened completion range",
+   "lean": "research/structured-d-2/m5/verify.py:main",
+   "depends_on": [
+    "thm_structd2_equality_defect_strata"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For q>=4, n>=2, D>=2, s=(q-2)(n-1)-L_p, E=qD-J: s+E>=q-3; if s+E=q-3 then E=0 and D<=max(3,n-1); if D>max(3,n-1) then s+E>=q-2 and W>=n(n+q-3)-qD+rho+p_q tau, so W>=0 whenever qD<=n(n+q-3)+rho+p_q tau. Proof by coordinator (m5 run ended before report); m5 verifier checks 59,119 box semigroups + 829 random samples (1,076 equality cases, 677 strictly new vs m8).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd2_n3_layers_D4_7",
+   "kind": "theorem",
+   "name": "Exact n=3 codimension-stratified minima for D=4,5,6,7, all q",
+   "lean": "research/structured-d-2/m3/verifier.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For n=|P cap L|=3, q>=4, D in {4,5,6,7}, E=qD-J >= E_D(q) with E_4(q)=3 floor(q/6)+[q mod 6 in {3,4,5}], E_5(q)=2,3,3,5,6,6,7,9 for q=4..11 and q-3 for q>=12, E_6(q)=q+f_6(q mod 12), f_6=(-1,-1,-2,-2,-1,-2,-1,-2,-2,-1,-1,-2), E_7(q)=3 floor(q/3); attained for all q>=4. Hence F_min(q,3,D)=6(q-1)-qD+3E_D(q) (q=4: 5,4,3,-1). Proof: downset W of minimal B-words, carry-cell relaxation R_D(q), exact 2,492,108-case residue/cone check in __int128 (0 bad, 0 unbounded, max(-F)=0), and explicit symbolic families. Closes all 16 universal-poset misses globally (equality only at (5,3,4)).",
+   "status": "proved"
+  },
+  {
+   "id": "lem_m6_cc4_m7_boundary_repair",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Repair of m7 dominance-holding boundary branch (t=8..17) and m1 k=1 +1 bound",
+   "statement": "For q>=41, t=|L|-3q in {8..17}, Delta=2q+t, k>=2 dominance-holding (A2>=2A1+3), top u=m/2, R={r!=u:d_r>=A2-1}, v second top, T=R\\{v}, R_s=A1+A2+t: if R_s<q-1 then distinct T-pairs have sum<q-1 and no self-pair occurs for |T|=3 (checked 15,796 tuples), so D<=m/2+3; |T|>=4 partitions handled by exact B3 (274 cases). If R_s>=q-1 then q<=4t+1 and |T|<=2 (645 boundary tuples), k=2 gives D<=m/2+3, k=3 gives D<=m/2+4; m>=22 gives W>=7t-q>=3t-1>0, while m=20 exact B3 over 1,194 boundary k=3 partitions gives min W_bound=1000 (max P_any=7,h=10). k=4 no-cross checked on 40,145 triples. Also k=1 dominance-failing bound D<=1+(q+t+A_min)/(A_min-1) checked on 19,590 (t,q) pairs plus q>=2000 tails; repairs m1 t=8 proof omission of source j=u. Script/out research/counterexample-construction-4/m6_audit/audit_m7_boundary.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth",
+    "thm_m7_sparse_q41_L_3q17"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction-4/m6_audit/audit_m7_boundary.py"
+  },
+  {
+   "id": "check_m6_cc4_baseline_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Assembly independent re-runs of smxxj5jxq baseline packages and d3/d7/d4 packages",
+   "statement": "SHA256 manifests verified for smxxj5jxq/m1..m7 and research/counterexample-construction-3. Independent re-runs exit 0: m3 verify_package (25,275 partitions/3,745 hits/57,431 calls/0 SAT; 404 sampled cadical calls 0 SAT), m1 verify_t8 (567,592,068 valid vectors), m4 run_all (9,463,625+3,150,792 stress), m5 scan_genus31 (23,663,126 semigroups), m6 kk_n5_scan2 genus32 (38,858,196; 312,171 n=5; 0 viol) and exhaust_level1 (214,140,430; 0 viol) byte-identical, m2 cisto_scan35 byte-identical (171,202,690 semigroups; 0 flips; min margin88), m7 sections 1,2,3,7 and fast_scan t17 identical, 11 DP rows sampled exact. d4 Lean run_all all standard axioms/no forbidden; d7 run_all + exhaustive12; d3 verify_partial, bicheck m<=8, walk22/34 byte-identical. Full details research/counterexample-construction-4/m6_audit/AUDIT.md.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q17",
+    "thm_m1_t8_exhaustive",
+    "thm_m3_q9_pq1_L_ge_46",
+    "check_m3_q9_delta31_36_sat",
+    "thm_m6_kk_n5_q23",
+    "check_m6_kk_n5_genus32_level1",
+    "thm_m2_cisto_h_lt_m",
+    "check_m2_cisto_genus35_split"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction-4/m6_audit/AUDIT.md"
+  },
+  {
+   "id": "lem_m5_d7_local_marginal",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Local marginal/divisor inequality for n=5 Apery diagram (d7)",
+   "statement": "For every nonzero x in N^4 with p_i=a_i m+r_i, 1<=r_i<m, w(y)=sum y_i p_i, kappa(y)=floor(sum [y_i r_i]_m/m): sum_{0!=z<=x} (floor((w(z)-1)/m)-kappa(x-z)) >= kappa(x)+1. Proof via floor((w(z)-1)/m)>=|z|, kappa(y)<=min(3,|y|-1), box sum identity giving LB(x)=B|x|/2-sum_{0!=y<x}min(3,|y|-1)>=B(|x|/2-3)+3>=4 for |x|>=7, and exact rank 1..6 minima 1,3,5,7,9,12 versus kappa<=0,1,3,3,3,3. Verified by research/counterexample-construction-4/m5/verify_package.py.",
+   "depends_on": [
+    "thm_m6_kk_n5_q23",
+    "def_W0",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction-4/m5/REPORT.md"
+  },
+  {
+   "id": "lem_m5_d7_level3_ballot",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Level-3 carry classification and ballot inequality (d7)",
+   "statement": "If x in I_H has k_x=3 and kappa(x)>=1, then kappa(x)=1, |x|=2, x=e_i+e_j (i!=j), a_i=a_j=1 and r_i+r_j>=m. Then Phi(w(x)-1)>=2. Proof: rank<=3 case split; K_B3<=C(alpha1,2)<=6 and Phi2=2+alpha1; ballot gives 4+alpha1-C(alpha1,2)>=2. Corollary: if all Apery levels <=3 (q<=3), Phi(M)>=1 for all M>=m hence K<=|L|-1. Verified verify_package.py 200 diagrams/28 carries.",
+   "depends_on": [
+    "lem_m5_d7_local_marginal",
+    "thm_m6_kk_n5_q23"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction-4/m5/REPORT.md"
+  },
+  {
+   "id": "thm_m5_d7_level4_ballot_n1_le3",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Level-4 ballot inequality and K<=|L|-1 for q<=4, n1<=3 (d7)",
+   "statement": "Level-4 carries are exactly (T1) e_i+e_j with {a_i,a_j}={1,2}, r_i+r_j>=m, or (T2) rank-3 words supported on S1 with R(x)=sum x_i r_i in [m,2m); both kappa=1. If n=|P cap L|=5, q<=4 and n1=#{i:a_i=1}<=3, then ballot inequality (dagger) holds at every arrival, so Phi(M)>=1 for all M>=m and K<=|L|-1. Proof: K_B4<=n1 n2+C(n1,3)+t(n1-1), alpha2>=n2, K_B3<=C(n1,2)-C(t,2); four cases n1=0,1,2,3 give slack>=0. Open: n1=4 and levels>=5. Verified 14,634 structural and 32,645 classification diagrams.",
+   "depends_on": [
+    "lem_m5_d7_level3_ballot"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction-4/m5/verify_level4.py"
+  },
+  {
+   "id": "refute_m5_d7_aggregate_delta4",
+   "kind": "theorem",
+   "status": "refuted",
+   "name": "Aggregate strengthening delta_k=Phi_{k-1}-K_{B_k}>=0 is false at k=4",
+   "statement": "The strengthening (star) delta_k=Phi_{k-1}-K_{B_k}>=0 (equivalently K_{<=k}<=sum_{j=0}^{k-2}(k-1-j)alpha_j) fails at k=4: m=113, p=(166,177,180,204) has Phi3=6, K_B4=7, delta4=-1 (walk still min Phi=1); also m=100, p=(146,158,164,165). Thus any proof must use residue distribution h_4(r), not only aggregate counts. Exact verified verification in verify_package.py test 6.",
+   "depends_on": [
+    "thm_m5_d7_level4_ballot_n1_le3"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction-4/m5/verify_package.py"
+  },
+  {
+   "id": "check_m5_d7_walk_exhaustive",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact n=5 walk checks: level-1 m<=45 and all levels<=4 m<=12 (d7)",
+   "statement": "Exact integer checks find min Phi=1 and zero walk/BI/KB/SI failures: 1,192,311 level-1 diagrams m<=45; 201,216 diagrams m<=12 all level patterns in {1,2,3,4}^4; 876 random/structured; 2,544 downset-level evaluations; 14,634 level-4 structural and 32,645 classification diagrams. Reproduction bash research/counterexample-construction-4/m5/run_all.sh and python3 exhaustive_all.py 12 4.",
+   "depends_on": [
+    "thm_m5_d7_level4_ballot_n1_le3",
+    "refute_m5_d7_aggregate_delta4",
+    "thm_m6_kk_n5_q23"
+   ],
+   "refs": [],
+   "lean": "research/counterexample-construction-4/m5/run_all.sh"
+  },
+  {
+   "id": "lem_m8_d3_local_inequality",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Strong local inequality LI for n=5 walk reduction (d3)",
+   "statement": "For x in N^4\\{0}, box B=prod(x_i+1), levels a_i>=1, p_i=a_i m+r_i, kappa(y)=floor(sum [y_i r_i]_m/m): sum_{0!=d<=x} floor((w(d)-1)/m) - sum_{y<x} kappa(y) >= t + |B|*sum_i x_i(x_i-1)/(2(x_i+1)) >= t >= kappa(x)+1 (t=|supp x|). Proof: floor((w(d)-1)/m)>=|d|, kappa(y)<=|supp y|, exact box identities. Verified identity on 10,000 boxes and direct LI checks m<=15 level1, m<=13 levels<=2, m<=11 levels<=3, m<=10 levels<=4, m<=9 levels<=5.",
+   "depends_on": [
+    "thm_m6_kk_n5_q23"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/certs/verify_partial.py"
+  },
+  {
+   "id": "prop_m8_d3_boundary_implies_K",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Boundary inequality BI implies divisor matching and K<=|L| at n=5 (d3)",
+   "statement": "For admissible downset K (injective residues mod m) and downset Y subset K with M=max_K w, boundary D={x in K\\Y: x-e_i in Y for all i in supp x}: sum_boundary max(0,|supp x|-1) <= sum_Y floor((M-w(y))/m) (BI). BI => kappa-boundary KB => Hall for full divisor matching (demand kappa(x), capacities D_y, y<x) => K<=|L| at n=5. Trivial sufficient range q>=3m-3p_q-19 proved. Open: general proof of BI/KB/walk.",
+   "depends_on": [
+    "lem_m8_d3_local_inequality"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/certs/verify_partial.py"
+  },
+  {
+   "id": "check_m8_d3_downset_exhaustive",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exhaustive down-set checks of W/LI/BI/KB/SI (d3)",
+   "statement": "Exact C++ checker bicheck_final.cpp: zero failures of W,LI,BI,KB,SI over admissible downsets: m<=15 level1 (1,135,365 configs; 159,766,045 (K,Y) pairs), m<=13 levels1-2 (3,813,792 configs; 360,107,664 pairs), m<=11 levels1-3 (2,761,695), m<=10 levels1-4 (2,384,896), m<=9 levels1-5 (1,923,125); without injectivity but |K|<=m, m<=8 levels1-2 8,912,512 configs. BI equality family m>=12 verified for m=12..80. Independent quick rerun m<=8 level1 PASS.",
+   "depends_on": [
+    "prop_m8_d3_boundary_implies_K"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/work/bicheck_final.cpp"
+  },
+  {
+   "id": "check_m8_d3_genus34_walk",
+   "kind": "example",
+   "status": "checked",
+   "name": "Genus<=34 n=5 K<=|L| and walk scan (d3)",
+   "statement": "Exact gap-tree scan through genus 34: 104,515,489 semigroups, 474,830 with n=5, 0 violations of K<=|L|, min slack 2 at genus33 P=[16,24,25,28,30,42,43,45,47,51] (K=5,L=7,W=30); 3,645,962 critical M checked for walk Phi>=1, 0 walk violations, min_phi=1. Saved outputs byte-identical on independent rerun (226s), extending m6 genus32 scan.",
+   "depends_on": [
+    "thm_m6_kk_n5_q23",
+    "check_m6_kk_n5_genus32_level1"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/certs/walk_scan.cpp"
   }
  ]
 }
