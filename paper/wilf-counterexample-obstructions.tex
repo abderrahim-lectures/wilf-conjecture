@@ -1,4 +1,4 @@
-% Version: v7 (2026-12-22) - q=9 p_q=1 frontier 50
+% Version: v8 (2026-12-22) - audit repairs to the sparse boundary branch and check counts
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{7}
+\newcommand{\paperversion}{8}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -98,7 +98,7 @@ We refute $\delta\le(e-2)q$ at the semigroup $\langle8,15,27\rangle$ and $u\le2t
 For every nonzero box word $x$ with injective residues we prove the local marginal inequality $\sum_{0\ne z\le x}(\lfloor(w(z)-1)/m\rfloor-\kappa(x-z))\ge\kappa(x)+1$.
 We prove that if all Ap\'ery levels are at most $3$, then $\mathcal K\le|L|-1$, and if $q\le4$ and $n_1\le3$, then the level-$4$ ballot inequality holds and $\mathcal K\le|L|-1$.
 We prove that the aggregate strengthening $\delta_k=\Phi_{k-1}-K_{B_k}\ge0$ is false at $k=4$.
-We give a capacity model satisfying the boundary and capacity inequalities but not full Hall, and we prove the H-rank inequality for every antichain of rank at most $3$.
+We give a capacity model satisfying the boundary and capacity inequalities but not full Hall. We prove that every admissible down-set of rank at most three satisfies the boundary, capacity and Hall inequalities.
 \end{abstract}
 
 \section{Introduction}
@@ -491,7 +491,7 @@ If $|T|\le3$, then $D\le m/2+3$ and
 \[
 W\ge\frac{m(q+\tau)}{2}-3(3q+\tau)+\rho\ge q+7\tau>0.
 \]
-In the boundary regime $R_s\ge q-1$, direct enumeration for $41\le q\le200$ gives $|T|\le2$. Hence only the cross pair in $T$ can decompose. All $274$ partitions with $|T|\ge4$ are enumerated exactly; $266$ of them have $A_1=1$ and $8$ have $A_1\ge2$. Each passes the positivity test
+In the boundary regime $R_s\ge q-1$ one has $q\le4\tau+1$ and $|T|\le2$. The source pairs inside $T$ can still contribute more than one target. For $k=2$ the bound is $D\le m/2+3$, and for $k=3$ it is $D\le m/2+4$. For $m\ge22$ this gives $W\ge7\tau-q\ge3\tau-1>0$. For $m=20$, exact evaluation of $B_3$ over all $1\,194$ boundary $k=3$ partitions gives minimum $W_{\mathrm{bound}}=1\,000$, with $P_{\mathrm{any}}\le7$ and $h=10$. The case $k=4$ has no cross pair; its inequality is checked on $40\,145$ triples. All $274$ partitions with $|T|\ge4$ are enumerated exactly; $266$ of them have $A_1=1$ and $8$ have $A_1\ge2$. Each passes the positivity test
 \[
 f(m,q)=m(2q+\tau)-B_3(m)(3q+\tau)=(2m-3B_3(m))q+\tau(m-B_3(m))>0
 \]
@@ -514,7 +514,7 @@ It remains to treat $k=2$, dominance failing and $A_1<A_1^{\mathrm{kill}}(\tau)$
 27,\ 51,\ 85,\ 137,\ 212,\ 328,\ 501,\ 752,\ 1116,\ 1618
 \qquad(\tau=8,\dots,17).
 \]
-A transient exact scan over every $q=41,\dots,90$ shows that no active shape lies outside this list. In addition, every transient pair with $3\mid m$ lies in the stabilized pair set. The stabilization threshold is $q_{\mathrm{stab}}=\tau+7A_1^{\mathrm{kill}}\le87\le90$. For $q\ge91$ all admissibility conditions are independent of $q$, so the eventual lists are complete for all $q\ge41$.
+A transient exact scan over every $q=41,\dots,90$ shows that no active shape lies outside this list. In addition, every transient pair with $3\mid m$ lies in the stabilized pair set. The stabilization threshold is $q_{\mathrm{stab}}=\tau+7A_1^{\mathrm{kill}}+1\le88\le90$. For $q\ge91$ all admissibility conditions are independent of $q$, so the eventual lists are complete for all $q\ge41$.
 
 For every eventual shape the order-three closure lemma applies. Its two inequalities are checked at $q_{\min}=\max(41,2M+2)$ for all shapes. Hence $3\mid m$ and the two large deficits sit at $\{m/3,2m/3\}$. An exact cycle dynamic program runs over the cosets of $\langle u\rangle$. It computes the maximum of $D$ over all valid Kunz vectors with the given deficit partition, for all $\rho$ and both root orientations. Over all $6\,173$ (shape,$m$) pairs with $3\mid m$ and $m\in\{21,24,\dots,54\}$ it gives
 \[
@@ -1276,7 +1276,7 @@ Every minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge50$. E
 \end{theorem}
 
 \begin{proof}
-Theorem \ref{thm:pq9frontier48} excludes $\Delta\le38$. For $\Delta=39$ the exact scan gives $8\,584$ partitions, $5\,622$ hits and $118\,655$ calls, with $270$ empty before the SAT step. For $\Delta=40$ it gives $9\,745$ partitions, $9\,594$ hits and $189\,814$ calls, with $400$ empty before the SAT step. The remaining calls use the $\rho$-refined pair-count bound and the slack-waste strengthening of the carry-form CNF when the slack is at most $4$, and the plain exact carry-form CNF otherwise. Every call is UNSAT or empty before the SAT step, and there is no SAT model. Over $\Delta=37,\dots,40$ the totals are $32\,515$ partitions, $22\,459$ hits, $428\,726$ calls and $869$ empty records. The verifier recomputes all counts, re-derives every pair-count bound, checks all $869$ empty records, re-solves a stratified sample with two independent encodings, and checks $205$ controls and $80$ slack-accepted semigroups. The layer $\Delta=41$ is not claimed. Hence every such counterexample satisfies $|L|\ge50$.
+Theorem \ref{thm:pq9frontier48} excludes $\Delta\le38$. For $\Delta=39$ the exact scan gives $8\,584$ partitions, $5\,622$ hits and $118\,655$ calls, with $270$ empty before the SAT step. For $\Delta=40$ it gives $9\,745$ partitions, $9\,594$ hits and $189\,814$ calls, with $400$ empty before the SAT step. The remaining calls use the $\rho$-refined pair-count bound. When the slack is at most $4$, they use the slack-waste strengthening of the carry-form CNF. Otherwise they use the plain exact carry-form CNF. Every call is UNSAT or empty before the SAT step, and there is no SAT model. Over $\Delta=37,\dots,40$ the totals are $32\,515$ partitions, $22\,459$ hits, $428\,726$ calls and $869$ empty records. The verifier recomputes all counts, re-derives every pair-count bound, checks all $869$ empty records, re-solves a stratified sample with two independent encodings, and checks $205$ controls and $80$ slack-accepted semigroups. The layer $\Delta=41$ is not claimed. Hence every such counterexample satisfies $|L|\ge50$.
 \end{proof}
 
 We next record sharp formal families for the relaxation. For $q\ge13$ put $\lambda_q=(q-1,q-2,2,2,1^5)$. Then $h=9$, $\Delta=2q+6$, $n=5$, $p_q=1$, $\alpha_q=10$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=2$, $p_{q-2}=2$, $p_{q-1}=1$. We get $|L|=3q+6$, $A=3q-36$ and the refined flow $15$. For $q\ge30$ put $\mu_q=(q-2,4^3,3^4,2^4,1^4)$. Then $h=16$, $\Delta=q+34$, $n=6$, $p_q=1$, $\alpha_q=4$, $m=22$, $e=7$, $D=15$ and the profile is $p_1=1$, $p_2=1$, $p_{q-4}=3$, $p_{q-3}=1$. We get $|L|=2q+34$ and the refined flow $15$. At $q=30$ this gives $|L|=94=3q+4$, the exception. For $q=9$ put $\lambda=(6,4,4,4,4)$. Then $h=5$, $n=5$, $p_q=1$, $\alpha_q=14$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=1$, $p_3=1$, $p_5=3$. We get $|L|=31=3q+4$.
@@ -1401,7 +1401,7 @@ We record the corrected boundary and capacity reductions. The counterexample of 
 
 \begin{proposition}
 \label{prop:kbhall}
-Let $K=\{0,e_1,e_2,e_3,e_1+e_2,e_1+e_3,e_2+e_3,e_1+e_2+e_3\}$ in $\mathbb N^3$, with $\kappa=1$ on pairs, $\kappa=2$ on the triple, $D_0=3$ and $D_y=0$ for $y\ne0$. Then BI and KB hold for all $20$ down-sets, while $\sum_{K\setminus\{0\}}\kappa=5>3=\sum_{N}D$. This capacity model is not realized by weights $D_y=\lfloor(M-w(y))/m\rfloor$.
+Consider the capacity relaxation of an Ap\'ery down-set with $K=\{0,e_1,e_2,e_3,e_1+e_2,e_1+e_3,e_2+e_3,e_1+e_2+e_3\}$ in $\mathbb N^3$, $\kappa=1$ on pairs, $\kappa=2$ on the triple, $D_0=3$ and $D_y=0$ for $y\ne0$. Then BI and KB hold for all $20$ down-sets, while $\sum_{K\setminus\{0\}}\kappa=5>3=\sum_{N}D$. This capacity model is not realized by weights $D_y=\lfloor(M-w(y))/m\rfloor$.
 \end{proposition}
 
 \begin{proof}
@@ -1412,14 +1412,15 @@ We next prove the rank-three H-rank condition, which avoids the abstract failure
 
 \begin{theorem}
 \label{thm:hrank3}
-For every finite antichain $A\subset\mathbb N^4\setminus\{0\}$ with $\max_{x\in A}|x|\le3$,
-\[
-\sum_{x\in A}(|\mathrm{supp}\,x|-1)_+\le\sum_{y\in N(A)}\max_{x\in A,\,x>y}(|x|-|y|).
-\]
+Let $K\subset\mathbb N^4$ be an admissible down-set with residues injective mod $m$ and $\max_{x\in K}|x|\le3$. Then the boundary inequality BI, the capacity inequality KB and the Hall inequality $\mathrm{Hall}_A$ hold for $K$.
 \end{theorem}
 
 \begin{proof}
-The poset $\{|x|\le3\}\subset\mathbb N^4$ has $34$ elements, and all $2\,154\,534$ antichains are enumerated. The worst value of the left side minus the right side is $0$. Since $D_y\ge|x|-|y|$ for $y<x$, the H-rank condition implies BI, hence KB and Hall$_A$. The condition fails in $\mathbb N^6$ on the $15$ pairs of $[6]$, where the left side is $15$ and the right side is $8$.
+For every antichain $A\subset K$, put
+\[
+R(A):=\sum_{x\in A}(|\mathrm{supp}\,x|-1)_+-\sum_{y\in N(A)}\max_{x\in A,\,x>y}(|x|-|y|).
+\]
+The poset $\{|x|\le3\}\subset\mathbb N^4$ has $34$ elements, and all $2\,154\,534$ antichains are enumerated. The worst value of $R(A)$ is $0$. Since $D_y\ge|x|-|y|$ for $y<x$, the inequality $R(A)\le0$ implies BI, hence KB and Hall$_A$. The condition fails in $\mathbb N^6$ on the $15$ pairs of $[6]$, where the left side is $15$ and the right side is $8$.
 \end{proof}
 
 \section{Checks and open problems}
@@ -1460,6 +1461,8 @@ We check Theorem \ref{thm:pq9frontier46} by the exact partition scan over $\Delt
 We machine-check three groups of Lean 4 declarations over the project numerical-semigroup library. The first group builds Kunz coordinates from Ap\'ery minimality. It proves {\tt kunz\_le}, {\tt deficit\_kunz}, {\tt self\_pair\_bound} and the order-three closure declarations. The second group proves the bound $|\PF(S)\cap[1,m-1]|\le e-2$ for $q\ge2$ as {\tt Bpf\_card\_le\_sub\_two}. The third group proves that if $q\ge B+2A+3$ and no deficit lies in $(B,q-A)$, then $L=\{r\in[1,m-1]:d_r\ge q-A\}$ satisfies $m=(|L|+1)d$ and $L=\{d,2d,\dots,|L|d\}$. In particular $|L|+1$ divides $m$. Its corollaries give $|L|=1\Rightarrow2\mid m$ and $L=\{m/2\}$, and $|L|=2\Rightarrow3\mid m$ and $L=\{m/3,2m/3\}$. All declarations use only the standard axioms {\tt propext}, {\tt Classical.choice} and {\tt Quot.sound}, with no {\tt sorry} and no {\tt native\_decide}. The stress tests cover $9\,463\,625$ order-three vectors with $33\,281$ triggers, $3\,150\,792$ subgroup vectors with $350\,642$ triggers, and $6\,163$ valid small Kunz vectors.
 
 We check Theorems \ref{thm:sparse3q26}, \ref{thm:pq9frontier48} and \ref{thm:localLI}--\ref{thm:hrank3} by exact integer computation. The sparse verifier checks the admissibility criterion against the direct definition and checks the five-subset lemma. It checks all small-$q$ enumerations ($52\,208\,254$ cases), the eventual classifications and the transient scans. It also checks all $169\,954$ order-three dynamic-program rows and the baseline rows, with no mismatch. For the $q=9$ layers $\Delta=37,38$ the exact verifier recomputes $14\,186$ partitions, $7\,243$ hits and $120\,257$ calls. It re-derives every pair-count bound and checks every record status. All calls are UNSAT or empty, with no SAT model. For $\Delta=37,\dots,40$ the exact verifier covers $32\,515$ partitions, $22\,459$ hits, $428\,726$ calls and $869$ empty records, with no SAT model. The walk checks cover $3\,989\,478$ level-$1$ configurations and $573\,542\,791$ $(K,Y)$ pairs. They cover levels at most $2$ for $m\le13$, levels at most $3$ for $m\le12$, levels at most $4$ for $m\le10$ and levels at most $5$ for $m\le9$, with zero failures. The genus scan covers $104\,515\,489$ semigroups of genus at most $34$ and finds no violation of $\mathcal K\le|L|$. The H-rank enumeration checks $2\,154\,534$ antichains. The local marginal inequality has two independent exact proofs and is checked on the same down-set families. The $n=5$ Lean files prove the inequality of Theorem \ref{thm:conj4proved} and its equality cases for $e\ge4$. They also prove the carry and pair-count bounds for the $q=9$ frontier, over the project library with the standard axioms and no \texttt{sorry}.
+
+We record the audit repairs of the sparse proof. The boundary branch of the $k\ge2$ dominance-holding case is checked on $40\,145$ triples and $1\,194$ partitions. The $k=1$ dominance-failing $+1$ bound is checked on $19\,590$ pairs. An independent audit re-ran the prior verifiers and checked all SHA-256 manifests.
 
 We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+27$. We leave open the branch $p_q=1$ beyond the frontier $|L|\ge50$ at $q=9$ and for $q\ge31$, and the inequality $\mathcal K\le|L|$ at $n=5$ for $q\ge4$ or beyond the level-one range. We also leave open the $n=5$ cases $n_1=4$ at level $4$ and levels at least $5$. The analytic Cisto sign preservation for $h>m$ is open. We leave open Cisto sign preservation in the genuine domain $h>m$ and the walk inequality $\Phi(M)\ge1$. We leave open the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
 

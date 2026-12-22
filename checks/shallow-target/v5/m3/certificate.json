@@ -1,0 +1,81 @@
+{
+ "T_mk_rows_checked": 72,
+ "conclusion": "ALL EXACT CHECKS PASSED",
+ "failures": [],
+ "kunz_box": {
+  "W_zero_rows": 68,
+  "W_zero_rows_in_e4n4pq0_class": 0,
+  "count_e5n4pq1_in_box": 2995,
+  "diagram_inequality_rows_checked": 9404,
+  "diagram_inequality_rows_pq1_n4": 2995,
+  "diagram_inequality_violations": 0,
+  "k_max": 8,
+  "m_range": [
+   2,
+   7
+  ],
+  "min_W_e4n4pq0_in_box": 6,
+  "min_W_e5n4pq1_in_box": 11,
+  "rows_by_m": {
+   "2": 8,
+   "3": 43,
+   "4": 289,
+   "5": 1380,
+   "6": 9350,
+   "7": 43438
+  },
+  "strict_theorem_rows_checked": 14565,
+  "strict_theorem_violations": 0,
+  "total_valid_rows": 54508,
+  "unexpected_W_zero_rows": 0
+ },
+ "two_generated_rows_checked": 86,
+ "witness_3_4": {
+  "W": 0,
+  "W0": 0,
+  "c": 6,
+  "e": 2,
+  "ell": 3,
+  "m": 3,
+  "n": 2,
+  "p_q": 0,
+  "q": 2,
+  "rho": 0
+ },
+ "witness_5_6_13_14": {
+  "W": 2,
+  "W0": 0,
+  "c": 10,
+  "e": 4,
+  "ell": 3,
+  "m": 5,
+  "n": 2,
+  "p_q": 2,
+  "q": 2,
+  "rho": 0
+ },
+ "witness_T_5_3": {
+  "W": 0,
+  "W0": 0,
+  "c": 15,
+  "e": 5,
+  "ell": 3,
+  "m": 5,
+  "n": 1,
+  "p_q": 4,
+  "q": 3,
+  "rho": 0
+ },
+ "witness_e4n4pq0": {
+  "W": 2,
+  "W0": 2,
+  "c": 18,
+  "e": 4,
+  "ell": 5,
+  "m": 9,
+  "n": 4,
+  "p_q": 0,
+  "q": 2,
+  "rho": 0
+ }
+}

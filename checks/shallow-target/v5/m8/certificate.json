@@ -1,0 +1,133 @@
+{
+  "all_checks_passed": true,
+  "bruteforce_min_F": 26,
+  "bruteforce_min_case": "(4, 4, 2, (0, 1, 2), 8, 26)",
+  "bruteforce_residual_rows": 933,
+  "identity_and_ratio_rows": 600,
+  "main_ratio_bound_rows": 23808,
+  "main_ratio_min_margin_checked_box": "633/7",
+  "main_ratio_range": "q=5..35, n=5..q, D=n-2..60",
+  "n4_inequality_rows": 4503,
+  "n4_min_margin_checked_box": 26,
+  "n4_primitive_sumset_formula_checks": 7226,
+  "q4_n_ge_5_min_margin_checked_box": "50",
+  "q4_n_ge_5_n_range": "5..200, D=1..80",
+  "q4_n_ge_5_rows": 15680,
+  "semigroup_examples": [
+    {
+      "B": [
+        0,
+        1,
+        2
+      ],
+      "K": 5,
+      "R": 8,
+      "W0": 20,
+      "W0_plus_pq": 26,
+      "c": 76,
+      "d_q": 16,
+      "ell": 18,
+      "generators_before_tail": [
+        22,
+        27,
+        28,
+        29
+      ],
+      "m": 22,
+      "n": 4,
+      "p_q": 6,
+      "q": 4,
+      "rho": 12,
+      "target_margin": 26
+    },
+    {
+      "B": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "K": 9,
+      "R": 10,
+      "W0": 39,
+      "W0_plus_pq": 52,
+      "c": 138,
+      "d_q": 27,
+      "ell": 25,
+      "generators_before_tail": [
+        40,
+        49,
+        50,
+        52,
+        53
+      ],
+      "m": 40,
+      "n": 5,
+      "p_q": 13,
+      "q": 4,
+      "rho": 22,
+      "target_margin": 52
+    },
+    {
+      "B": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "K": 13,
+      "R": -66,
+      "W0": 154,
+      "W0_plus_pq": 178,
+      "c": 302,
+      "d_q": 45,
+      "ell": 56,
+      "generators_before_tail": [
+        69,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "m": 69,
+      "n": 6,
+      "p_q": 24,
+      "q": 5,
+      "rho": 43,
+      "target_margin": 178
+    },
+    {
+      "B": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "K": 16,
+      "R": -54,
+      "W0": 158,
+      "W0_plus_pq": 192,
+      "c": 372,
+      "d_q": 51,
+      "ell": 60,
+      "generators_before_tail": [
+        85,
+        101,
+        102,
+        103,
+        104,
+        106
+      ],
+      "m": 85,
+      "n": 6,
+      "p_q": 34,
+      "q": 5,
+      "rho": 53,
+      "target_margin": 192
+    }
+  ],
+  "u_r_decreasing_rows": 134550
+}
