@@ -15775,7 +15775,7 @@
    "kind": "theorem",
    "status": "proved",
    "name": "Sparse Wilf theorem |L|<=3q+17 for q>=41 (swarm smxxj5jxq, m7; includes t=8..17)",
-   "statement": "Every numerical semigroup S with q(S)>=41 and |L(S)|<=3q+17 satisfies W(S)=e|L|-c>=0; equivalently every counterexample with q>=41 has |L|>=3q+18. For t=|L|-3q in {8..17} (Delta=2q+t): analytic branches k=0, k=1 dominance holds/fails (safe +1 bound), k>=2 dominance-holding (|T|<=3 gives D<=m/2+3; boundary R_s>=q-1 gives |T|<=2; all 274 partitions with |T|>=4 pass exact B3 positivity), k=2 dominance-failing A1>=A1kill(t) (P_any<=13), k=3 (P_any<=13, exact checks at t=15,16,17 of 3035/21918/68126 partitions), k=4 (P_any<=10), k>=5 impossible. Remaining k=2 dominance-failing A1<A1kill: exact classification gives 27,51,85,137,212,328,501,752,1116,1618 eventual shapes; exact C++ transient scans q=41..90 show no extra shapes with stabilization q_stab<=87<=90 (hence q>=91); order-3 closure forces 3|m and top deficits at {m/3,2m/3}; exact cycle DP over all 6173 (shape,m) pairs with 3|m gives maxD<=2m/3-1<2m/3+1 (worst maxD-Dcrit=-3 for t<=14, -2 for t=15..17), so W>=m*t/3+rho>0. Verifier .ultramath/smxxj5jxq/m7/verify.py (ALL SPARSE LAYER t=8..17 CHECKS PASSED).",
+   "statement": "Every numerical semigroup S with q(S)>=41 and |L(S)|<=3q+17 satisfies W(S)=e|L|-c>=0; equivalently every counterexample with q>=41 has |L|>=3q+18. For t=|L|-3q in {8..17} (Delta=2q+t): analytic branches k=0, k=1 dominance holds/fails (safe +1 bound), k>=2 dominance-holding (|T|<=3 gives D<=m/2+3; boundary R_s>=q-1 gives |T|<=2; all 274 partitions with |T|>=4 pass exact B3 positivity), k=2 dominance-failing A1>=A1kill(t) (P_any<=13), k=3 (P_any<=13, exact checks at t=15,16,17 of 3035/21918/68126 partitions), k=4 (P_any<=10), k>=5 impossible. Remaining k=2 dominance-failing A1<A1kill: exact classification gives 27,51,85,137,212,328,501,752,1116,1618 eventual shapes; exact C++ transient scans q=41..90 show no extra shapes with stabilization q_stab<=87<=90 (hence q>=91); order-3 closure forces 3|m and top deficits at {m/3,2m/3}; exact cycle DP over all 6173 (shape,m) pairs with 3|m gives maxD<=2m/3-1<2m/3+1 (worst maxD-Dcrit=-3 for t<=14, -2 for t=15..17), so W>=m*t/3+rho>0. Verifier .ultramath/smxxj5jxq/m7/verify.py (ALL SPARSE LAYER t=8..17 CHECKS PASSED). Erratum/repair: the boundary R_s>=q-1/|T|<=2 source-pair count is corrected in lem_m6_cc4_m7_boundary_repair (D<=m/2+3 for k=2, D<=m/2+4 for k=3, m=20 exact B3 min 1000); theorem unchanged.",
    "depends_on": [
     "def_W0",
     "def_apery",
@@ -18062,8 +18062,8 @@
    "id": "lem_m5_d7_level3_ballot",
    "kind": "lemma",
    "status": "proved",
-   "name": "Level-3 carry classification and ballot inequality (d7)",
-   "statement": "If x in I_H has k_x=3 and kappa(x)>=1, then kappa(x)=1, |x|=2, x=e_i+e_j (i!=j), a_i=a_j=1 and r_i+r_j>=m. Then Phi(w(x)-1)>=2. Proof: rank<=3 case split; K_B3<=C(alpha1,2)<=6 and Phi2=2+alpha1; ballot gives 4+alpha1-C(alpha1,2)>=2. Corollary: if all Apery levels <=3 (q<=3), Phi(M)>=1 for all M>=m hence K<=|L|-1. Verified verify_package.py 200 diagrams/28 carries.",
+   "name": "Level-3 carry classification and ballot inequality (m5 d7)",
+   "statement": "If x in I_H has k_x=3 and kappa(x)>=1, then kappa(x)=1, |x|=2, x=e_i+e_j (i!=j), a_i=a_j=1 and r_i+r_j>=m. Then Phi(w(x)-1)>=2. Proof: rank<=3 case split; K_B3<=C(alpha1,2)<=6 and Phi2=2+alpha1; ballot gives 4+alpha1-C(alpha1,2)>=2. Corollary: if all Apery levels <=3 then Phi(M)>=1 for all M>=m hence K<=|L|-1. Verified verify_package.py 200 diagrams/28 carries.",
    "depends_on": [
     "lem_m5_d7_local_marginal",
     "thm_m6_kk_n5_q23"
@@ -18075,8 +18075,8 @@
    "id": "thm_m5_d7_level4_ballot_n1_le3",
    "kind": "theorem",
    "status": "proved",
-   "name": "Level-4 ballot inequality and K<=|L|-1 for q<=4, n1<=3 (d7)",
-   "statement": "Level-4 carries are exactly (T1) e_i+e_j with {a_i,a_j}={1,2}, r_i+r_j>=m, or (T2) rank-3 words supported on S1 with R(x)=sum x_i r_i in [m,2m); both kappa=1. If n=|P cap L|=5, q<=4 and n1=#{i:a_i=1}<=3, then ballot inequality (dagger) holds at every arrival, so Phi(M)>=1 for all M>=m and K<=|L|-1. Proof: K_B4<=n1 n2+C(n1,3)+t(n1-1), alpha2>=n2, K_B3<=C(n1,2)-C(t,2); four cases n1=0,1,2,3 give slack>=0. Open: n1=4 and levels>=5. Verified 14,634 structural and 32,645 classification diagrams.",
+   "name": "Level-4 ballot inequality and K<=|L|-1 for q<=4, n1<=3 (m5 d7)",
+   "statement": "Level-4 carries have kappa=1 and are (T1) e_i+e_j with {a_i,a_j}={1,2}, r_i+r_j>=m, or (T2) rank-3 support in S1 with R(x)=sum x_i r_i in [m,2m) and kappa=1 (this excludes 3e_i, which has kappa=0). If n=|P cap L|=5, q<=4 and n1=#{i:a_i=1}<=3, then Phi(M)>=1 for all M>=m and K<=|L|-1. Proof: K_B4<=n1 n2+C(n1,3)+t(n1-1), alpha2>=n2, K_B3<=C(n1,2)-C(t,2); four cases n1=0,1,2,3 give slack>=0. Open: n1=4 and levels>=5. Verified 14,634 structural and 32,645 classification diagrams.",
    "depends_on": [
     "lem_m5_d7_level3_ballot"
    ],
@@ -18125,32 +18125,33 @@
    "id": "prop_m8_d3_boundary_implies_K",
    "kind": "proposition",
    "status": "proved",
-   "name": "Boundary inequality BI implies divisor matching and K<=|L| at n=5 (d3)",
-   "statement": "For admissible downset K (injective residues mod m) and downset Y subset K with M=max_K w, boundary D={x in K\\Y: x-e_i in Y for all i in supp x}: sum_boundary max(0,|supp x|-1) <= sum_Y floor((M-w(y))/m) (BI). BI => kappa-boundary KB => Hall for full divisor matching (demand kappa(x), capacities D_y, y<x) => K<=|L| at n=5. Trivial sufficient range q>=3m-3p_q-19 proved. Open: general proof of BI/KB/walk.",
+   "name": "Corrected BI/KB/Hall_A reductions and abstract Hall counterexample (m8 d3)",
+   "statement": "For an admissible down-set K and M>=max_K w, boundary B_K(Y) of a down-set Y: BI implies KB; KB is equivalent to Hall_A (only antichains A: sum_A kappa <= sum_{N(A)} D); full Hall for all A<=K is equivalent to an integral divisor matching and implies K<=|L|. In an arbitrary capacity model neither BI nor KB implies full Hall or sum_K kappa<=sum_K D: K={0,e1,e2,e3,12,13,23,123} in N^3, kappa(pairs)=1,kappa(triple)=2,D_0=3, others 0, satisfies BI/KB for all 20 down-sets but sum_{K\\0} kappa=5>3=N capacity. Strictly weighted Hall/full total remains proved only in checked ranges and open in general. (BI)=>KB; BI/KB do not imply full Hall abstractly.",
    "depends_on": [
     "lem_m8_d3_local_inequality"
    ],
    "refs": [],
-   "lean": ".ultramath/smxy17dm3/m8/certs/verify_partial.py"
+   "lean": ".ultramath/smxy17dm3/m8/REPORT.md"
   },
   {
    "id": "check_m8_d3_downset_exhaustive",
    "kind": "example",
    "status": "checked",
-   "name": "Exhaustive down-set checks of W/LI/BI/KB/SI (d3)",
-   "statement": "Exact C++ checker bicheck_final.cpp: zero failures of W,LI,BI,KB,SI over admissible downsets: m<=16 level1 (2,061,862 configs; 336,927,003 (K,Y) pairs), m<=13 levels1-2 (3,813,792 configs; 360,107,664 pairs), m<=12 levels1-3 (5,826,573 configs; 413,340,084 pairs), m<=10 levels1-4 (2,384,896), m<=9 levels1-5 (1,923,125); without injectivity but |K|<=m, m<=8 levels1-2 10,270,768 configs total (8,912,512 at m=8). BI equality family m>=12 verified for m=12..80. Independent reruns m<=8 level1 and noinj m<=8 level2 PASS.",
+   "name": "Exhaustive down-set checks of W/LI/BI/KB/SI and corrected counts (m8 d3)",
+   "statement": "bicheck_final.cpp: zero failures of W,LI,BI,KB,SI over admissible down-sets: m<=16 level1 (3,989,478 configs total; 573,542,791 (K,Y) pairs), m<=13 levels<=2 (5,722,112; 484,859,904 pairs), m<=12 levels<=3 (9,660,870; 631,558,215 pairs), m<=10 levels<=4 (3,389,952), m<=9 levels<=5 (2,453,750); no-injectivity |K|<=m m<=8 levels<=2 (10,270,768). LI identity on 10,000 boxes; trivial-range implication on 16,795,548 triples; BI equality family m=12..80; witnesses recomputed. Weighted Hall counts in check_m8_d3_weighted_hall.",
    "depends_on": [
-    "prop_m8_d3_boundary_implies_K"
+    "prop_m8_d3_boundary_implies_K",
+    "lem_m8_d3_local_inequality"
    ],
    "refs": [],
-   "lean": ".ultramath/smxy17dm3/m8/work/bicheck_final.cpp"
+   "lean": ".ultramath/smxy17dm3/m8/certs/bicheck_final.cpp"
   },
   {
    "id": "check_m8_d3_genus34_walk",
    "kind": "example",
    "status": "checked",
-   "name": "Genus<=34 n=5 K<=|L| and walk scan (d3)",
-   "statement": "Exact gap-tree scan through genus 34: 104,515,489 semigroups, 474,830 with n=5, 0 violations of K<=|L|, min slack 2 at genus33 P=[16,24,25,28,30,42,43,45,47,51] (K=5,L=7,W=30); 3,645,962 critical M checked for walk Phi>=1, 0 walk violations, min_phi=1. Saved outputs byte-identical on independent rerun (226s), extending m6 genus32 scan.",
+   "name": "Genus<=34 n=5 K<=|L| and walk scan (m8 d3)",
+   "statement": "Exact gap-tree scan through genus 34: 104,515,489 semigroups, 474,830 with n=5, 0 violations of K<=|L|, min slack 2 at genus33 P=[16,24,25,28,30,42,43,45,47,51] (K=5,L=7,W=30); 3,645,962 critical M checked for walk Phi>=1, 0 walk violations, min_phi=1. Saved outputs reproduced byte-identically (226s). Extends prior genus32 scan.",
    "depends_on": [
     "thm_m6_kk_n5_q23",
     "check_m6_kk_n5_genus32_level1"
@@ -18162,8 +18163,8 @@
    "id": "thm_m8_d3_hrank_rank3",
    "kind": "theorem",
    "status": "proved",
-   "name": "H-rank inequality for all N^4 antichains of max rank <=3 and K<=|L| for c<=3m+4 (d3)",
-   "statement": "For every antichain A in the 34-element poset {x in N^4\\{0}:|x|<=3}, sum_{x in A} (|supp x|-1)_+ <= sum_{y in N(A)} b_y(A), where b_y=max_{x>y}(|x|-|y|). Exhaustive exact C++ check hrank_enum3.cpp over 2,154,534 antichains gives worst lhs-rhs=0. Via Remark 4.1 (D_y>=|x|-|y|) this implies the boundary inequality BI and hence K<=|L| at n=5 whenever max_{I_small}|x|<=3, in particular whenever c<=3m+4 (new q=4 sliver rho in {m-4,m-3,m-2}). (H-rank) fails in B_6 (15 edges vs capacity 8).",
+   "name": "H-rank inequality for N^4 antichains of max rank <=3, giving BI/KB/Hall_A",
+   "statement": "For every antichain A in the 34-element poset {x in N^4\\{0}:|x|<=3}, sum_{x in A}(|supp x|-1)_+ <= sum_{y in N(A)} b_y(A), b_y=max_{x>y}(|x|-|y|). Exhaustive exact check hrank_enum3 over 2,154,534 antichains gives worst lhs-rhs=0. Remark 4.1 (D_y>=|x|-|y|) implies BI, then KB and Hall_A, for admissible down-sets with max_K|x|<=3 (in particular n=5 semigroups with c<=3m+4). It does NOT imply K<=|L| by the invalid abstract Hall implication; K<=|L| for c<=3m+4 remains open/checked only. (H-rank) fails in N^6 on 15 pairs of [6] (lhs15,rhs8).",
    "depends_on": [
     "prop_m8_d3_boundary_implies_K"
    ],
@@ -18173,15 +18174,17 @@
   {
    "id": "thm_m8_d3_c_le_3m4",
    "kind": "corollary",
-   "status": "proved",
-   "name": "K<=|L| at n=5 for c<=3m+4 (q<=3 or q=4 thin sliver) (d3)",
-   "statement": "Every numerical semigroup with n=|P cap L|=5 and c<=3m+4 satisfies K<=|L|. Proof: any word x in I_small with |x|>=4 has w(x)>=4(m+1)=4m+4>(3m+4)+m-1>=M, so max rank<=3; Remark 4.1 plus H-rank rank<=3 (2,154,534 antichains) gives BI and Hall, hence K<=|L|. Contains prior q<=3 theorem and adds q=4 c in {3m+2,3m+3,3m+4}.",
+   "status": "open",
+   "name": "OPEN/withdrawn: K<=|L| at n=5 for c<=3m+4 (BI/Hall route invalid)",
+   "statement": "The earlier claimed proof of K<=|L| for n=5 and c<=3m+4 via H-rank -> BI -> Hall -> K<=L is INVALID: abstract BI/KB do not imply full Hall (refute_m8_d3_abstract_bi_hall). What is proved is BI/KB/Hall_A for maxrank<=3 (c<=3m+4). K<=|L| itself is proved for q<=3 by the prior m6 theorem and checked exhaustively in finite ranges (m<=16 level1, m<=13 levels<=2, m<=12 levels<=3, m<=10 levels<=4, m<=9 levels<=5; genus<=34). General proof, including the q=4 sliver rho in {m-4,m-3,m-2}, remains open.",
    "depends_on": [
     "thm_m8_d3_hrank_rank3",
+    "refute_m8_d3_abstract_bi_hall",
     "thm_m6_kk_n5_q23"
    ],
    "refs": [],
-   "lean": ".ultramath/smxy17dm3/m8/certs/hrank_enum3.cpp"
+   "task": "Prove weighted full Hall / BI=>total for admissible down-sets, or a direct proof of K<=|L| at n=5 for c>3m and general level; first open rank 4 for H-rank.",
+   "lean": ".ultramath/smxy17dm3/m8/REPORT.md"
   },
   {
    "id": "check_tb5_reverification_beyond4",
@@ -18557,6 +18560,140 @@
    ],
    "refs": [],
    "lean": "research/easy-axiom-2/run_all.sh"
+  },
+  {
+   "id": "thm_m7_sparse_q41_L_3q26",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse Wilf theorem |L|<=3q+26 for q>=41 (swarm smxy17dm3, m7)",
+   "statement": "Every numerical semigroup S with q(S)>=41 and |L(S)|<=3q+26 satisfies W=e|L|-c>=0; equivalently every counterexample with q>=41 has |L|>=3q+27. Extends thm_m7_sparse_q41_L_3q17 through t=|L|-3q=18..26. Proof: source dichotomy k<=5; analytic branches k=0,1; k>=2 dominance-holding via top u=m/2, involution bound and exact B3/B4/order-3 DP jobs; k=2 dominance-failing A1>=A1kill(t)=(11,11,12,12,12,13,13,14,14) gives P_any<=13 and W>=q+7t; k=3,4 exact small-q enumerations killed by B4; k=5 leaves exactly four families (1,2,4,4,4,4,4,4,4 survivors for t=18..26) with P_any=15, bad m={21}, killed by no perfect-sum 5-subset in Z/21 (15504 checks), giving D<=14 and W>=7t+rho; eventual classification counts 2318,3244,4482,6118,8282,11095,14771,19516,25593; transient scans q=41..q_stab-1 with q_stab=t+7*A1kill+1; order-3 closure and exact cycle DP over 169954 (shape,m) rows gives maxD<=2m/3-1 and W>=mt/3+3q+t+rho>0. Verifier .ultramath/smxy17dm3/m7/verify.py; independent rerun exit 0 in 1009.4s. First open layer t=27.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q17",
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [
+    "KliemStump2022",
+    "Eliahou2020"
+   ],
+   "lean": ".ultramath/smxy17dm3/m7/verify.py"
+  },
+  {
+   "id": "check_m7_t18_26_verify",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verification of sparse layers t=18..26",
+   "statement": "verify.py exit 0 (1009.4s): 13160+61236 admissibility triples; 15504 five-subset checks; 52,208,254 small-q k=3/3dh/4/4dh/5 partition cases; 14,120 k=2 dominance-holding exceptions, 1,359 B3 failures and 635 3|m DP jobs; eventual counts t=18..26; transient scans q=41..125; 169,954 saved DP rows all maxD<=2m/3-1; C++ DP matches all 9,521 baseline Python-DP rows. SHA256SUMS OK.",
+   "depends_on": [
+    "thm_m7_sparse_q41_L_3q26"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m7/verify.out"
+  },
+  {
+   "id": "thm_m2_q9_pq1_L_ge_48",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "q=9 p_q=1 frontier |L|>=48 (Delta>=39) (swarm smxy17dm3, m2)",
+   "statement": "Every minimal-depth p_q=1 counterexample to Wilf's conjecture with q=9 has |L|>=48 (equiv. Delta=|L|-q>=39). Delta=37: 6626 partitions, 3057 hits, 44523 calls (B=27872,U=16577,E=74,S=0); Delta=38: 7560 partitions, 4186 hits, 75734 calls (B=47295,U=28314,E=125,S=0). B statuses certified by the arc-aware level-9 pair-count bound; U/E by carry-form CNF (cadical) with zero SAT models. Extends thm_m3_q9_pq1_L_ge_46. Verify_q9_layer.py 37 38 exit 0 (re-run by coordinator). Delta=39 partial records not claimed unless complete.",
+   "depends_on": [
+    "thm_m3_q9_pq1_L_ge_46",
+    "check_m3_q9_delta31_36_sat",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m2/verify_q9_layer.py"
+  },
+  {
+   "id": "check_m2_q9_delta37_38_verify",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verification of q=9 p_q=1 layers Delta=37,38",
+   "statement": "verify_q9_layer.py 37 38 exit 0: recomputes partition/hit/call totals; all 3057+4186 JSONL records complete/unique with B/U/E statuses; all 74+125 E records rebuilt empty; 56+56 stratified U calls re-solved UNSAT by independent encodings/solvers (kissat404 and slackk+cadical195); kappa case analysis for 5<=m<=60; bound holds on all 6938 actual q=9 Kunz vectors m<=6 (2911 p_q=1); 205 actual-semigroup controls.",
+   "depends_on": [
+    "thm_m2_q9_pq1_L_ge_48"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m2/verify_q9_layer.py"
+  },
+  {
+   "id": "thm_m1_middle_depth_q19_25_C51",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Middle-depth completion frontier 19<=q<=25, |L|<=2q+51 (swarm smxy17dm3, m1)",
+   "statement": "Every numerical semigroup with 19<=q<=25 and |L|<=2q+51 satisfies W>=0 (equivalently completion inequality); every counterexample with 19<=q<=25 has |L|>=2q+52, i.e. |L|>=90,92,94,96,98,100,102. Closes C=48,49,50,51 by exact partition scans, KDC/Svoray/K2 filters and full-Kunz CNF. Residual pairs: C48 37402 (CNF tasks 13786=13692U+94E), C49 61581 (29648=29455U+193E), C50 93000 (52544=52189U+355E), C51 143353 (91999=91407U+592E); zero SAT. Extends completion-pq-gapj-5/m6 frontier |L|<=2q+47. First unclosed layer C=52 (scan 217292 residual pairs; CNF not claimed). Verify_package.py 48 49 50 51 exit 0 (1792s).",
+   "depends_on": [
+    "thm_m6_next_layers_q5_18",
+    "check_m6_next_layers_verifier",
+    "def_completion_inequality",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m1/code/verify_package.py"
+  },
+  {
+   "id": "check_m1_C48_51_verify",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verification of middle-depth layers C=48..51",
+   "statement": "verify_package.py 48 49 50 51 exit 0 (1792s): for each C every residual satisfies L=2q+C=q+sum(lambda), T=floor(m Delta/L)+1, partition_stats, B_match>=T and no structural kill; KDC/Svoray/K2 classification reproduces the saved audits; all 13,786/29,648/52,544/91,999 CNF tasks are covered exactly once with statuses only unsat or empty (0 SAT); scan summaries and SHA256SUMS check.",
+   "depends_on": [
+    "thm_m1_middle_depth_q19_25_C51"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m1/logs/verify_package_C48_50.out"
+  },
+  {
+   "id": "refute_m8_d3_abstract_bi_hall",
+   "kind": "theorem",
+   "status": "refuted",
+   "name": "Abstract BI/KB do not imply full Hall or sum kappa<=sum D",
+   "statement": "Exact 8-word downset counterexample in N^3: K={0,e1,e2,e3,e1+e2,e1+e3,e2+e3,e1+e2+e3}, kappa=0 on 0/units, 1 on pairs, 2 on triple, D_0=3 and D_y=0 otherwise. BI and KB hold for all 20 down-sets (max lhs-rhs=0); antichain Hall holds; but full Hall fails for A=K\\{0} (demand 5 > neighbourhood capacity 3) and sum_K kappa=5>3=sum_K D. Not weight-realizable (monotonicity D_{e_i}=0 violates D_y>=|x|-|y|). Certificate certs/refute_kb_hall.py.",
+   "depends_on": [
+    "prop_m8_d3_boundary_implies_K"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/certs/refute_kb_hall.py"
+  },
+  {
+   "id": "check_m8_d3_weighted_hall",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact weighted full-Hall / divisor-matching checks (m8 d3)",
+   "statement": "hallcheck.cpp exact Dinic max-flow checks weighted full Hall D_y=floor((M-w(y))/m) for all admissible down-sets K: zero failures for m<=16 level1 (3,989,478 configs), m<=13 levels<=2 (5,722,112), m<=12 levels<=3 (9,660,870), m<=10 levels<=3 (1,072,602), m<=9 levels<=2 (62,816), m<=9 levels<=5 (2,453,750). Coordinator re-ran 9/2 and 9/5 byte-identically. Compare bicheck_final counts updated.",
+   "depends_on": [
+    "prop_m8_d3_boundary_implies_K"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/certs/hallcheck.cpp"
+  },
+  {
+   "id": "thm_m4_d10_small_depth_frontier_q6_18",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Small-depth completion frontier q=6..18 through Lmax=(25,27,33,34,44,47,51,53,56,59,62,65,68) (m4)",
+   "statement": "Every numerical semigroup with 6<=q<=18 and |L|<=(25,27,33,34,44,47,51,53,56,59,62,65,68) satisfies W=e|L|-c>=0 (equiv completion inequality); every counterexample has |L|>=(26,28,34,35,45,48,52,54,57,60,63,66,69). Advances prior frontier by 36 layers. Reduction: Kliem-Stump m>=20, D>=floor(m Delta/L)+1, B_match exact max-flow, structural L22/T2/T3. Counts: 1,268,117 partitions, 33,358 crude negative pairs, 19,904 B_match kills, 7,638 structurally killed pairs (15,016 kill reasons incl T2/T3 overlap), 5,816 residual pairs, 118,959 cadical tasks (117,459 UNSAT, 1,500 pre-SAT empty, 0 SAT). Verifier run_all.sh exit 0; independent coordinator rerun 50s. Open: layers (4,21),(5,22),(10,45),(11,48),(12,52).",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m4/REPORT.md"
+  },
+  {
+   "id": "check_m4_d10_run_all",
+   "kind": "example",
+   "status": "checked",
+   "name": "Verifier rerun for m4 small-depth completion package",
+   "statement": "run_all.sh exit 0 (50s): rescans 41 layers (1,306,071 partitions), all 118,959 claimed task records covered exactly once (117459 unsat+1500 empty), all 1500 empty re-derived, 140 cadical sample tasks UNSAT, 6163 small Kunz controls, 61950-task cross-check against independent m7 records zero conflicts, certificate claimed_layers=36.",
+   "depends_on": [
+    "thm_m4_d10_small_depth_frontier_q6_18"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m4/run_all.sh"
   }
  ]
 }
