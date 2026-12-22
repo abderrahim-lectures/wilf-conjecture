@@ -763,8 +763,9 @@ h3{font-size:16px;margin:0 0 8px}
 .tl-title{font-size:15.5px;font-weight:650;color:var(--ink)}
 .tl-text{font-size:14.6px;line-height:1.55}
 .tl-pdf{font-size:13px;margin-left:8px;white-space:nowrap}
-.conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:stretch}
-.conc-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.conc-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);display:grid;grid-template-rows:auto auto auto;grid-row:span 3;gap:10px}
+@supports (grid-template-rows: subgrid){.conc-card{grid-template-rows:subgrid}}
 .conc-card.proved{border-top-color:var(--ok)}
 .conc-card.refuted{border-top-color:var(--bad)}
 .conc-card.partial{border-top-color:var(--warn)}
@@ -772,7 +773,7 @@ h3{font-size:16px;margin:0 0 8px}
 .conc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .conc-who{font-size:13px;color:var(--muted)}
 .conc-stmt{font-size:15.2px;line-height:1.5;color:var(--ink)}
-.conc-ours{margin-top:auto;font-size:14px;line-height:1.5;background:var(--surface2);border-left:3px solid var(--line);border-radius:0 10px 10px 0;padding:9px 12px}
+.conc-ours{margin-top:0;align-self:start;font-size:14px;line-height:1.5;background:var(--surface2);border-left:3px solid var(--line);border-radius:0 10px 10px 0;padding:9px 12px}
 .conc-label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .paper-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px;scroll-margin-top:74px}
 .paper-top{display:flex;align-items:center;gap:10px;margin:0 0 9px;flex-wrap:wrap;font-size:15px}
