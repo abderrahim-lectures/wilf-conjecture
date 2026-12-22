@@ -1,0 +1,47 @@
+ENUM L=4 rows=0 sha_ok=1 indep_equal=1
+ENUM L=5 rows=0 sha_ok=1 indep_equal=1
+ENUM L=6 rows=0 sha_ok=1 indep_equal=1
+ENUM L=7 rows=0 sha_ok=1 indep_equal=1
+ENUM L=8 rows=0 sha_ok=1 indep_equal=1
+ENUM L=9 rows=0 sha_ok=1 indep_equal=1
+ENUM L=10 rows=0 sha_ok=1 indep_equal=1
+ENUM L=11 rows=0 sha_ok=1 indep_equal=1
+ENUM L=12 rows=0 sha_ok=1 indep_equal=1
+ENUM L=13 rows=55 sha_ok=1 indep_equal=1
+CERT L=13 rows=55 keys=7 farkas=7 lp_surv_rows=0 sharp_certs=0 sharp_feas=0
+ENUM L=14 rows=157 sha_ok=1 indep_equal=1
+CERT L=14 rows=157 keys=25 farkas=25 lp_surv_rows=0 sharp_certs=0 sharp_feas=0
+ENUM L=15 rows=453 sha_ok=1 indep_equal=1
+CERT L=15 rows=453 keys=60 farkas=57 lp_surv_rows=9 sharp_certs=9 sharp_feas=0
+ENUM L=16 rows=987 sha_ok=1 indep_equal=1
+CERT L=16 rows=987 keys=125 farkas=120 lp_surv_rows=18 sharp_certs=16 sharp_feas=2
+ENUM L=17 rows=2015 sha_ok=1 indep_equal=1
+CERT L=17 rows=2015 keys=215 farkas=207 lp_surv_rows=38 sharp_certs=30 sharp_feas=8
+ENUM L=18 rows=3774 sha_ok=1 indep_equal=1
+CERT L=18 rows=3774 keys=345 farkas=331 lp_surv_rows=57 sharp_certs=37 sharp_feas=20
+ENUM L=19 rows=6666 sha_ok=1 indep_equal=1
+CERT L=19 rows=6666 keys=539 farkas=517 lp_surv_rows=86 sharp_certs=61 sharp_feas=25
+ENUM L=20 rows=11166 sha_ok=1 indep_equal=1
+CERT L=20 rows=11166 keys=780 farkas=753 lp_surv_rows=126 sharp_certs=91 sharp_feas=35
+ENUM L=21 rows=18088 sha_ok=1 indep_equal=1
+CERT L=21 rows=18088 keys=1116 farkas=1079 lp_surv_rows=187 sharp_certs=117 sharp_feas=70
+ENUM L=22 rows=29245 sha_ok=1 indep_equal=1
+CERT L=22 rows=29245 keys=1566 farkas=1519 lp_surv_rows=257 sharp_certs=149 sharp_feas=108
+ENUM L=23 rows=46602 sha_ok=1 indep_equal=1
+CERT L=23 rows=46602 keys=2212 farkas=2148 lp_surv_rows=330 sharp_certs=223 sharp_feas=107
+ENUM L=24 rows=72384 sha_ok=1 indep_equal=1
+CERT L=24 rows=72384 keys=2930 farkas=2861 lp_surv_rows=412 sharp_certs=270 sharp_feas=142
+ENUM L=25 rows=111149 sha_ok=1 indep_equal=1
+CERT L=25 rows=111149 keys=3992 farkas=3906 lp_surv_rows=542 sharp_certs=343 sharp_feas=199
+ENUM L=26 rows=165409 sha_ok=1 indep_equal=1
+CERT L=26 rows=165409 keys=5207 farkas=5104 lp_surv_rows=729 sharp_certs=426 sharp_feas=303
+ENUM L=27 rows=242042 sha_ok=1 indep_equal=1
+CERT L=27 rows=242042 keys=6743 farkas=6619 lp_surv_rows=917 sharp_certs=507 sharp_feas=410
+ENUM L=28 rows=348935 sha_ok=1 indep_equal=1
+CERT L=28 rows=348935 keys=8632 farkas=8487 lp_surv_rows=1175 sharp_certs=649 sharp_feas=526
+ENUM L=29 rows=498009 sha_ok=1 indep_equal=1
+CERT L=29 rows=498009 keys=11048 farkas=10861 lp_surv_rows=1532 sharp_certs=833 sharp_feas=699 width_certs=465 width_feas=234
+PARTIAL L=30 rows=704049 lp_surv=1908 sharp_feas=870 width_feas=341 status=OPEN_NOT_SEARCHED
+POSITIVE_CONTROL rows=4 leaves=45 valid=10 found=0
+SHA256SUMS_OK
+Q4_FRONTIER_VERIFY_PASSED bad=0 time=153.2s

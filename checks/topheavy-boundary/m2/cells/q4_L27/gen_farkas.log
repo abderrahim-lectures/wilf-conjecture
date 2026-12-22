@@ -1,0 +1,16 @@
+distinct keys 6743
+progress 500/6743 feas=32 cert=468 fails=0 time=6.5s
+progress 1000/6743 feas=45 cert=955 fails=0 time=12.9s
+progress 1500/6743 feas=71 cert=1429 fails=0 time=20.4s
+progress 2000/6743 feas=79 cert=1921 fails=0 time=28.6s
+progress 2500/6743 feas=79 cert=2421 fails=0 time=35.1s
+progress 3000/6743 feas=92 cert=2908 fails=0 time=42.1s
+progress 3500/6743 feas=105 cert=3395 fails=0 time=49.5s
+progress 4000/6743 feas=108 cert=3892 fails=0 time=56.1s
+progress 4500/6743 feas=110 cert=4390 fails=0 time=62.0s
+progress 5000/6743 feas=121 cert=4879 fails=0 time=69.3s
+progress 5500/6743 feas=121 cert=5379 fails=0 time=76.0s
+progress 6000/6743 feas=121 cert=5879 fails=0 time=82.7s
+progress 6500/6743 feas=124 cert=6376 fails=0 time=88.4s
+DONE keys=6743 feasible=124 certified=6619 fails=0 time=90.7s
+fails []

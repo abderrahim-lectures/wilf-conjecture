@@ -171,7 +171,7 @@ for D in [4,5,6,7]:
 assert not direct_bad, direct_bad
 
 # ---------- 8. 16 exceptional cells of the universal poset bound ----------
-m4path='../../../research/structured-d/m4/certificate.json'
+m4path='../m4/certificate.json'
 miss_data=[]
 if os.path.exists(m4path):
     cert4=json.load(open(m4path))

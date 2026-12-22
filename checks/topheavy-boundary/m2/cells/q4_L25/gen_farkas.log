@@ -1,0 +1,10 @@
+distinct keys 3992
+progress 500/3992 feas=29 cert=471 fails=0 time=9.2s
+progress 1000/3992 feas=50 cert=950 fails=0 time=18.8s
+progress 1500/3992 feas=58 cert=1442 fails=0 time=29.5s
+progress 2000/3992 feas=68 cert=1932 fails=0 time=41.1s
+progress 2500/3992 feas=76 cert=2424 fails=0 time=51.2s
+progress 3000/3992 feas=80 cert=2920 fails=0 time=60.4s
+progress 3500/3992 feas=85 cert=3415 fails=0 time=69.2s
+DONE keys=3992 feasible=86 certified=3906 fails=0 time=77.6s
+fails []

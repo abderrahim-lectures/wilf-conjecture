@@ -1,0 +1,30 @@
+distinct keys 13945
+progress 500/13945 feas=24 cert=476 fails=0 time=6.0s
+progress 1000/13945 feas=44 cert=956 fails=0 time=12.0s
+progress 1500/13945 feas=57 cert=1443 fails=0 time=20.5s
+progress 2000/13945 feas=86 cert=1914 fails=0 time=28.1s
+progress 2500/13945 feas=105 cert=2395 fails=0 time=35.1s
+progress 3000/13945 feas=119 cert=2881 fails=0 time=42.6s
+progress 3500/13945 feas=122 cert=3378 fails=0 time=50.4s
+progress 4000/13945 feas=129 cert=3871 fails=0 time=57.8s
+progress 4500/13945 feas=136 cert=4364 fails=0 time=65.3s
+progress 5000/13945 feas=148 cert=4852 fails=0 time=73.4s
+progress 5500/13945 feas=166 cert=5334 fails=0 time=81.1s
+progress 6000/13945 feas=172 cert=5828 fails=0 time=89.9s
+progress 6500/13945 feas=175 cert=6325 fails=0 time=96.8s
+progress 7000/13945 feas=177 cert=6823 fails=0 time=103.8s
+progress 7500/13945 feas=177 cert=7323 fails=0 time=112.6s
+progress 8000/13945 feas=185 cert=7815 fails=0 time=120.4s
+progress 8500/13945 feas=195 cert=8305 fails=0 time=128.5s
+progress 9000/13945 feas=199 cert=8801 fails=0 time=136.1s
+progress 9500/13945 feas=202 cert=9298 fails=0 time=143.8s
+progress 10000/13945 feas=203 cert=9797 fails=0 time=153.1s
+progress 10500/13945 feas=203 cert=10297 fails=0 time=160.3s
+progress 11000/13945 feas=203 cert=10797 fails=0 time=168.0s
+progress 11500/13945 feas=203 cert=11297 fails=0 time=175.0s
+progress 12000/13945 feas=211 cert=11789 fails=0 time=182.5s
+progress 12500/13945 feas=211 cert=12289 fails=0 time=190.2s
+progress 13000/13945 feas=211 cert=12789 fails=0 time=197.6s
+progress 13500/13945 feas=211 cert=13289 fails=0 time=204.4s
+DONE keys=13945 feasible=211 certified=13734 fails=0 time=211.2s
+fails []

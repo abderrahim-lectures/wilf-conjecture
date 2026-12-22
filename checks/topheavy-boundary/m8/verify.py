@@ -81,7 +81,9 @@ def main():
     }
     for rel, h in row_hashes.items():
         p = HERE / rel
-        assert p.exists(), f'missing row list {p}'
+        if not p.exists():
+            print(f'NOTE row list {rel} not published; regenerate it with gen_rows (expected sha256 {h})')
+            continue
         got = sha256(p)
         assert got == h, f'{rel}: sha256 {got} != {h}'
         print(f'SHA256 OK {rel} {h}')

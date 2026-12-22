@@ -1,4 +1,4 @@
-% Version: v7 (2026-12-22) - middle-depth frontier through C = 47, Kneser divisor criterion, and small-depth next layers
+% Version: v8 (2026-12-22) - cite the depth-4 and depth-5 frontier in the smallq45 proof
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,8 +40,8 @@
 \allowdisplaybreaks
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
-\newcommand{\paperversion}{7}
-\newcommand{\releaseDate}{2026/12/21}
+\newcommand{\paperversion}{8}
+\newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
 \title{Completion, sparse ranges and the frontier for Wilf's conjecture}
@@ -797,7 +797,9 @@ Every numerical semigroup $S$ with $q(S)\in\{4,5\}$ and $|L(S)|\le19$ satisfies 
 \end{theorem}
 
 \begin{proof}
-Fix $q\in\{4,5\}$ and $L=|L|\le19$. Put $\Delta=L-q$ and $h=|\lambda|$. Enumerate all partitions $\lambda\vdash\Delta$ with parts at most $q-1$. For $L=18$ the enumeration gives $24$ and $39$ partitions at $q=4,5$. For $L=19$ it gives $27$ and $47$ partitions. The enumeration gives $256$ negative-margin pairs $(\lambda,m)$ for $L=18$ and $425$ for $L=19$, and $46$ kills by $B_{\mathrm{match}}$ for $L=18$ and $84$ for $L=19$. The remaining cases are $5\,746$ exact CNF tasks for $L=18$ and $9\,861$ for $L=19$.
+Suppose $S$ is a counterexample with $q(S)\in\{4,5\}$ and $|L(S)|\le19$. Its conductor truncation has depth $q(S)-1$. Iterating gives a minimal-depth counterexample $S'$ with $q(S')\le q(S)\le5$ and $|L(S')|\le|L(S)|\le19$. By \cite[Theorem 4.1]{WilfNearMissTruncation}, $q(S')\ge4$. By \cite[Theorem 11.32]{WilfTopheavyBoundary}, a minimal-depth counterexample with $q(S')=4$ has $|L(S')|\ge30$. By \cite[Theorem 1.1]{WilfTopheavyBoundary}, one with $q(S')=5$ has $|L(S')|\ge36$. Both contradict $|L(S')|\le19$. Hence no such counterexample exists.
+
+It remains to record the direct check for $L=18$ and $L=19$. Fix $q\in\{4,5\}$ and $L\in\{18,19\}$. Put $\Delta=L-q$ and $h=|\lambda|$. Enumerate all partitions $\lambda\vdash\Delta$ with parts at most $q-1$. For $L=18$ the enumeration gives $24$ and $39$ partitions at $q=4,5$. For $L=19$ it gives $27$ and $47$ partitions. The enumeration gives $256$ negative-margin pairs $(\lambda,m)$ for $L=18$ and $425$ for $L=19$, and $46$ kills by $B_{\mathrm{match}}$ for $L=18$ and $84$ for $L=19$. The remaining cases are $5\,746$ exact CNF tasks for $L=18$ and $9\,861$ for $L=19$.
 
 Each task is UNSAT or has empty domain: $5\,555$ UNSAT and $191$ empty for $L=18$, and $9\,532$ UNSAT and $329$ empty for $L=19$. No task has a solution. Hence every partition has a nonnegative margin or is killed by the exact check, and $W(S)\ge0$.
 \end{proof}

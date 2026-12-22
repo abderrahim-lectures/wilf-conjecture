@@ -1,4 +1,4 @@
-% Version: v6 (2026-12-21) - add equality classifications, the graph census, the K=7 and K=8 cases, the top-window lemma, the Lean extension and the fixed-genus theorem
+% Version: v7 (2026-12-22) - cite the depth-4 to depth-10 frontier in the |L| <= 19 proof
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,8 +44,8 @@
 \newcommand{\Max}{\operatorname{Max}}
 \newcommand{\Min}{\operatorname{Min}}
 \newcommand{\ord}{\operatorname{ord}}
-\newcommand{\paperversion}{6}
-\newcommand{\releaseDate}{2026/12/21}
+\newcommand{\paperversion}{7}
+\newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
 \title{Graph and type invariants in Wilf's conjecture}
@@ -2065,11 +2065,11 @@ Choose one witnessing unordered pair $\{i,j\}$ for each decomposable nonzero Ap\
 Let $s_+$ count the targets with $d_r>0$ and $s_0$ those with $d_r=0$. The $s_+$ chosen pairs have sum at least $q$, so $s_+\le N_q(\lambda)$. The $s_+$ targets lie in the $h$ positive-deficit residues, so $s_0\le m-1-h$. Hence $s=s_++s_0\le N_q(\lambda)+m-1-h(\lambda)$. Also every chosen pair has sum at least $q-1$, so $s\le N_{q-1}(\lambda)$. Taking the maximum over $\lambda$ gives the bound. Finally, \eqref{eq:deficitWL19} gives $W(S)\ge m\Delta-B(q,\Delta,m)(q+\Delta)$.
 \end{proof}
 
-We also recall the top-heavy exclusion at depth five.
+We also recall the top-heavy frontier at depths from four to ten.
 
-\begin{theorem}[{\cite[Theorem 1.1]{WilfTopheavyBoundary}}]
+\begin{theorem}[{\cite[Theorems 1.1, 10.4 and 11.32]{WilfTopheavyBoundary}}]
 \label{thm:topheavyq5}
-Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=5$, then $|L(S)|\ge31$. If $q(S)=6$, then $|L(S)|\ge33$.
+Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=4$, then $|L(S)|\ge30$. If $q(S)=5$, then $|L(S)|\ge36$. If $q(S)=6$, then $|L(S)|\ge38$. If $q(S)=7,8,9,10$, then $|L(S)|\ge37,42,45,49$ respectively.
 \end{theorem}
 
 We now prove the main theorem.
@@ -2084,22 +2084,15 @@ By Theorem \ref{prop:kliem}(5) and Theorem \ref{thm:efq3}, we may take $m\ge20$ 
 
 Let $T=(S\cap[0,c-m))\cup[c-m,\infty)$ be the conductor truncation of \cite[\S 5]{WilfNearMissTruncation}. Then $q(T)=q-1$ and $|L(T)|=|L(S)|-H$, where $H=\sum_{i=0}^{q-1}\alpha_i\ge1$. Hence $|L(T)|<|L(S)|\le19$. By the minimality of $q$, $W(T)\ge0$. So $S$ is a minimal-depth counterexample.
 
-By \eqref{eq:deficitWL19}, $W(S)<0$ gives $s>(m\Delta+\rho)/(q+\Delta)$. By Lemma \ref{lem:deficitpair}, $s\le B(q,\Delta,m)$. Hence $W(S)\ge0$ whenever $B(q,\Delta,m)(q+\Delta)\le m\Delta$. Since $q\ge4$ and $|L|\le19$, we have $\Delta=|L|-q\le15$.
+If $q\le10$, Theorem \ref{thm:topheavyq5} gives $|L(S)|\ge30$, a contradiction. Hence $q\ge11$. Since $|L|\le19$, we have $\Delta=|L|-q\le8$. By Lemma \ref{lem:deficitpair}, $s\le B(q,\Delta,m)$.
 
-An exact integer computation of the least $M(q,\Delta)$ with $B(q,\Delta,m)\le m\Delta/(q+\Delta)$ for all $m\ge M$ leaves only four residual families:
+We show $B(q,\Delta,m)\le1$. Let $\lambda$ be a partition of $\Delta\le8$ with parts at most $q-1$. Two distinct parts have sum at most $\Delta\le8<10\le q-1$. A pair that repeats one part has sum $2\lambda_i$. Since $\Delta\le8$, at most one part is at least $5$, and only such a part can give $2\lambda_i\ge q-1$. Hence $N_{q-1}(\lambda)\le1$ and $N_q(\lambda)\le1$.
+
+By \eqref{eq:deficitWL19}, $W(S)=m\Delta+\rho-s(q+\Delta)$. If $\Delta=0$, then $s=0$ and $W(S)=\rho\ge0$. If $\Delta\ge1$, then $s\le1$ and
 \[
-\begin{gathered}
-|L|=18:\quad (q,\Delta)=(4,14),\quad 20\le m\le44;\qquad (5,13),\quad 20\le m\le29;\\
-|L|=19:\quad (q,\Delta)=(4,15),\quad 20\le m\le50;\qquad (5,14),\quad 20\le m\le37.
-\end{gathered}
+W(S)\ge m\Delta+\rho-(q+\Delta)\ge20\Delta-19\ge1.
 \]
-Every other pair $(q,\Delta)$ has $M(q,\Delta)\le20$. So $m\ge20$ gives $W(S)\ge0$ there.
-
-For $q=5$, Theorem \ref{thm:topheavyq5} gives $|L|\ge31$, a contradiction.
-
-For $q=4$, every residual $m$ and every partition $\lambda\vdash\Delta$ with $B(4,\Delta,m)(4+\Delta)>m\Delta$ is listed. There are $250$ such pairs $(m,\lambda)$ for $|L|=18$ and $368$ for $|L|=19$. For each pair, an exact branch-and-bound search enumerates all placements of the deficits with multiset $\lambda$, with $d_{r^*}=0$, $0\le d_r\le b_r-1$ and all Kunz inequalities. The search computes $s$ exactly and removes a branch only when the largest possible number of target residues is below $s_{\min}:=\lfloor(m\Delta+\rho)/(q+\Delta)\rfloor+1$. All $618$ searches report no negative Wilf number and minimum $W\ge0$.
-
-This proves the theorem.
+So $W(S)\ge0$ in both cases, a contradiction.
 \end{proof}
 
 We record the boundary of the computation. For $|L|=20$ we next reduce the problem to one cell.
@@ -2124,7 +2117,7 @@ $|L|$ & $q$ & $\Delta$ & residual $m$ & $M(q,\Delta)$\\ \hline
 \caption{Residual cells of the deficit-pair bound. The last column is the least $M$ with $B(q,\Delta,m)(q+\Delta)\le m\Delta$ for all $m\ge M$.}\label{tab:L20cells}
 \end{table}
 
-For $|L|=20$ all other pairs $(q,\Delta)$ have $M(q,\Delta)\le20$. For $m\le19$ we use Proposition \ref{prop:kliem}. For $q\le3$ we use Theorem \ref{thm:efq3} and $W=W_0+p_q(|L|-q)\ge0$. For $q=5$ and $q=6$ we use \cite[Theorem 1.1]{WilfTopheavyBoundary}, which gives $|L|\ge32$ at $q=5$ and $|L|\ge35$ at $q=6$ for every minimal-depth counterexample. Thus only $q=4$, $\Delta=16$ and $20\le m\le56$ remains. We find exactly $526$ qualifying pairs $(m,\lambda)$.
+For $|L|=20$ all other pairs $(q,\Delta)$ have $M(q,\Delta)\le20$. For $m\le19$ we use Proposition \ref{prop:kliem}. For $q\le3$ we use Theorem \ref{thm:efq3} and $W=W_0+p_q(|L|-q)\ge0$. For $q=5$ and $q=6$ we use \cite[Theorem 1.1]{WilfTopheavyBoundary}, which gives $|L|\ge36$ at $q=5$ and $|L|\ge38$ at $q=6$ for every minimal-depth counterexample. For $q=4$, \cite[Theorem 11.32]{WilfTopheavyBoundary} gives $|L|\ge30$. So the frontier excludes $|L|=20$ at every depth. The residual cell $q=4$, $\Delta=16$ and $20\le m\le56$ has exactly $526$ qualifying pairs $(m,\lambda)$.
 
 We next define the counts used in the witness bounds. Let $a_3,a_2,a_1$ be the multiplicities of $3,2,1$ among the positive deficits $d_r$. Put $Z=\{m-\rho,\dots,m-1\}$, $h=a_3+a_2+a_1$ and $n_0=m-1-h$. Put $P_{22}=\binom{a_2+1}{2}$, $P_{33}=\binom{a_3+1}{2}$, $A_0=a_3a_1+a_3a_2$, $A_1=a_3a_2+P_{33}$ and $A_2=P_{33}$. For integers $z_2\le\min(a_2,\rho)$ and $z_1\le\min(a_1,\rho-z_2)$ put $c_5(\rho,z_2)=\#\{(u,v):1\le u\le v\le a_2-z_2,\ u+v>m-1-\rho\}$ and $g(\rho,z_2)=\#\{(u,v):0\le u\le v<z_2,\ (\rho-z_2+u)+(\rho-z_2+v)\ge\rho-1\}$. Let $f(\rho,z_2,z_1)$ be the maximum, over disjoint $U,V\subset\{0,\dots,\rho-1\}$ with $|U|=z_2$ and $|V|=z_1$, of $\#\{(u,v)\in U\times V:u+v\ge\rho-1\}$. For $c\le g(\rho,z_2)$ put $P_1=c+A_1$, $P_0=P_{22}-c-c_5(\rho,z_2)+f(\rho,z_2,z_1)+A_0$ and $P_2=A_2$.
 

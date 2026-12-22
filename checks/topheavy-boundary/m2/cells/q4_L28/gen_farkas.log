@@ -1,0 +1,20 @@
+distinct keys 8632
+progress 500/8632 feas=33 cert=467 fails=0 time=5.1s
+progress 1000/8632 feas=45 cert=955 fails=0 time=10.3s
+progress 1500/8632 feas=70 cert=1430 fails=0 time=16.8s
+progress 2000/8632 feas=94 cert=1906 fails=0 time=22.0s
+progress 2500/8632 feas=97 cert=2403 fails=0 time=28.4s
+progress 3000/8632 feas=104 cert=2896 fails=0 time=35.5s
+progress 3500/8632 feas=110 cert=3390 fails=0 time=40.3s
+progress 4000/8632 feas=124 cert=3876 fails=0 time=46.3s
+progress 4500/8632 feas=129 cert=4371 fails=0 time=51.8s
+progress 5000/8632 feas=130 cert=4870 fails=0 time=58.1s
+progress 5500/8632 feas=135 cert=5365 fails=0 time=64.3s
+progress 6000/8632 feas=141 cert=5859 fails=0 time=70.0s
+progress 6500/8632 feas=142 cert=6358 fails=0 time=76.6s
+progress 7000/8632 feas=142 cert=6858 fails=0 time=82.3s
+progress 7500/8632 feas=142 cert=7358 fails=0 time=88.9s
+progress 8000/8632 feas=145 cert=7855 fails=0 time=96.3s
+progress 8500/8632 feas=145 cert=8355 fails=0 time=101.8s
+DONE keys=8632 feasible=145 certified=8487 fails=0 time=103.0s
+fails []

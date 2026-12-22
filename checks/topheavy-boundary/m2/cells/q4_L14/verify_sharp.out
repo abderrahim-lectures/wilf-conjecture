@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxy17cya/m2/tools/verify_sharp_m1.py", line 270, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxy17cya/m2/tools/verify_sharp_m1.py", line 245, in main
+    orig = get(q, L)
+           ^^^^^^^^^
+  File "/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxy17cya/m2/tools/verify_sharp_m1.py", line 220, in get
+    for ln in open(path):
+              ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxy17cya/m2/cells/q4_L14/sigs_q4_L14_lp_surv.txt'

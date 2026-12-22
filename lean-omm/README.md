@@ -18,7 +18,7 @@ The default target `NumericalSemigroup` imports every module in `NumericalSemigr
 - `NumericalSemigroup/*.lean`: the library, 85 files (61 older files plus 23 files from the research workspace, including the `MacaulayReal/` directory, and `Kunz.lean`).
 - `NumericalSemigroup/Kunz.lean`: Kunz coordinates built on TauCeti's `aperySet` and `IsNumericalSemigroup`: `aperyElem_eq`, `mem_iff_kunz_le` (reconstruction), `kunz_zero`, `one_le_kunz`, the two Kunz inequalities `kunz_add_le` and `kunz_add_carry`, and `kunz_injective`.
 - `CheckAxioms.lean`, `CheckAxiomsFull.lean`, `CheckGeneralQ4.lean`: axiom checks for named theorems.
-- Lean certificate files cited in `axiom-path.json` under `research/` and `.ultramath/` are kept at the cited paths in the repository root.
+- Lean certificate files cited in `axiom-path.json` under `research/` and `.ultramath/` are kept at the cited paths in the repository root. These 89 standalone files are an archive, not part of the `lake build`: 57 compile on their own; 26 import sibling files with no project set up for them; 3 were not ported to Lean v4.36; 3 re-declare names already in the library. The Lean band-table files cited by Paper 11 are in this archive, not in the library.
 
 ## Reading the proofs
 

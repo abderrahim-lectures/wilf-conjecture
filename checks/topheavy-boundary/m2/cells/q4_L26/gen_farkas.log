@@ -1,0 +1,13 @@
+distinct keys 5207
+progress 500/5207 feas=29 cert=471 fails=0 time=4.7s
+progress 1000/5207 feas=48 cert=952 fails=0 time=12.1s
+progress 1500/5207 feas=67 cert=1433 fails=0 time=18.9s
+progress 2000/5207 feas=68 cert=1932 fails=0 time=25.8s
+progress 2500/5207 feas=81 cert=2419 fails=0 time=32.5s
+progress 3000/5207 feas=90 cert=2910 fails=0 time=39.4s
+progress 3500/5207 feas=92 cert=3408 fails=0 time=45.6s
+progress 4000/5207 feas=99 cert=3901 fails=0 time=52.2s
+progress 4500/5207 feas=100 cert=4400 fails=0 time=58.8s
+progress 5000/5207 feas=103 cert=4897 fails=0 time=65.7s
+DONE keys=5207 feasible=103 certified=5104 fails=0 time=68.2s
+fails []

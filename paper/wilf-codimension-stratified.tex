@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-22) - tail-constant band envelope, exact n=3 layers D=4..7, sharpened level-gap, Lean arithmetic certification
+% Version: v4 (2026-12-22) - abstract: state D >= 1 in the n=2 bound
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -45,7 +45,7 @@
 \newcommand{\Rq}{\mathcal R}
 \newcommand{\C}{\binom}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{3}
+\newcommand{\paperversion}{4}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -73,7 +73,7 @@ For concentrated profiles we prove $F\ge\max(L_q(n),F_{\mathrm{band}}(q,n,D))$, 
 We find the exact minimum of $F$ at codimensions $0,1,2,3$.
 At codimensions two and three the minimum is $n(n-1)(q-1)-qD$ for $n\ge3$, and explicit Kunz families attain it.
 For general $D$ the bound is sharp for even $q$ with $n\ge D+1$ and for odd $q$ with $n\ge2D+1$.
-For $n=2$ we prove $1\le D\le q-1$ and $F\ge f(q,D)=2\lceil q/(D+1)\rceil-D-3+\gcd(q,D+1)$.
+For $n=2$ and $D\ge1$ we prove $D\le q-1$ and $F\ge f(q,D)=2\lceil q/(D+1)\rceil-D-3+\gcd(q,D+1)$.
 For $n=2$ and $D\ge2$ we prove $J\le qD-D(D-1)/2<qD$, so equality in the codimension bound is impossible.
 The bound is attained for every $q\ge4$ and $1\le D\le q-1$, and it is strictly stronger than the band relaxation for $D\ge2$.
 We prove $f(q,D)\ge4-q$, with equality exactly at $D=q-2$ or $(q,D)=(4,3)$.

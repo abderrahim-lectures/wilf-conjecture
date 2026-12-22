@@ -1,4 +1,4 @@
-% Version: v10 (2026-12-21) - cap polytope, cap certificates and closure of depth seventeen
+% Version: v11 (2026-12-22) - fix the boundary-closing bound: C(1+alpha)/4 -> C(3-alpha)/4
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,8 +42,8 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{10}
-\newcommand{\releaseDate}{2026/12/21}
+\newcommand{\paperversion}{11}
+\newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
 \title{The corrected general-profile bound at depth ten and the strong-failure threshold}
@@ -985,7 +985,7 @@ Let $q\ge11$ and $n\in\{q-1,q\}$. Then the depth-$(q-1)$ bound at $n$ implies $F
 \end{lemma}
 
 \begin{proof}
-For $n=q-1$, put $C=\mathrm{Cat}_{q-2}$ and $\alpha=(q-7)(q-2)/(2(2q-5))$. Lemma \ref{lem:boundarymeasure} gives $\theta\le3/4$. By that lemma, $F_q(n;\lambda)\le C(1+\alpha)/4$. Also $\mathrm{Slack}_q(q-1)=C-(q-1)^2$. At $q=11$ we have $C=4\,862$ and $\alpha=18/17$, so $C(1+\alpha)=10\,010>400=4(q-1)^2$. Since $\mathrm{Cat}_{q-1}/\mathrm{Cat}_{q-2}=2(2q-3)/q\ge3$ for $q\ge6$ and $\alpha$ increases, the inequality $C(1+\alpha)\ge4(q-1)^2$ holds for every $q\ge11$. Hence $C(1+\alpha)/4\le C-(q-1)^2$, and $F_q(n;\lambda)\le\mathrm{Slack}_q(n)$.
+For $n=q-1$, put $C=\mathrm{Cat}_{q-2}$ and $\alpha=(q-7)(q-2)/(2(2q-5))$. Lemma \ref{lem:boundarymeasure} gives $\theta\le3/4$. By that lemma, $F_q(n;\lambda)\le C(\theta(1+\alpha)-\alpha)$. This bound increases in $\theta$ and $\theta\le3/4$, so $F_q(n;\lambda)\le C(3-\alpha)/4$. Also $\mathrm{Slack}_q(q-1)=C-(q-1)^2$. At $q=11$ we have $C=4\,862$ and $\alpha=18/17$, so $C(1+\alpha)=10\,010>400=4(q-1)^2$. Since $\mathrm{Cat}_{q-1}/\mathrm{Cat}_{q-2}=2(2q-3)/q\ge3$ for $q\ge6$ and $\alpha$ increases, the inequality $C(1+\alpha)\ge4(q-1)^2$ holds for every $q\ge11$. This inequality is equivalent to $C(3-\alpha)/4\le C-(q-1)^2$. Hence $F_q(n;\lambda)\le\mathrm{Slack}_q(n)$.
 
 For $n=q$, Lemma \ref{lem:boundarymeasure} gives $\theta\le(3q-7)/(2(2q-5))\le(q-3)/(q-1)$ for $q\ge10$. Since $M<0$, the bound $M(1-\theta)+F\theta$ decreases in $\theta$. At $\theta=(q-3)/(q-1)$ it equals $0$. Hence $F_q(n;\lambda)\le0=\mathrm{Slack}_q(q)$.
 \end{proof}

@@ -1,0 +1,7 @@
+distinct keys 2212
+progress 500/2212 feas=29 cert=471 fails=0 time=5.7s
+progress 1000/2212 feas=45 cert=955 fails=0 time=14.3s
+progress 1500/2212 feas=58 cert=1442 fails=0 time=24.2s
+progress 2000/2212 feas=64 cert=1936 fails=0 time=34.5s
+DONE keys=2212 feasible=64 certified=2148 fails=0 time=35.1s
+fails []

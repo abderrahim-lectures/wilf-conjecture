@@ -1,0 +1,8 @@
+distinct keys 2930
+progress 500/2930 feas=25 cert=475 fails=0 time=9.1s
+progress 1000/2930 feas=47 cert=953 fails=0 time=18.9s
+progress 1500/2930 feas=56 cert=1444 fails=0 time=27.5s
+progress 2000/2930 feas=64 cert=1936 fails=0 time=37.4s
+progress 2500/2930 feas=69 cert=2431 fails=0 time=48.2s
+DONE keys=2930 feasible=69 certified=2861 fails=0 time=57.7s
+fails []
