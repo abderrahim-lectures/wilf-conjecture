@@ -8969,7 +8969,7 @@
    "lean": "research/counterexample-construction/verify_identities.py",
    "name": "rho-free deficit inequality e*D_q >= s*q (checked, open)",
    "refs": [],
-   "statement": "For every numerical semigroup, e*D_q >= s*q with D_q=sum(q-k_i), s=#{decomposable nonzero Apéry elements}, e=m-s. It would imply W>=0 whenever rho=0 (since W=eD_q-sq-(e-1)rho). Checked with equality only at e=2 or s=0 on all 6,163 valid Kunz vectors with m<=7, max k_i<=5 (verify_identities.py); open in general. PARTIAL (Easy-axiom II, 2026-12-22): exact identity eD_q-sq=W+(e-1)rho; W>=0 implies it and rho=0 makes it equivalent to special Wilf; proved (s+1)D_q>=s q (m3), holds for s=0, s=1, e>=s, and in known Wilf ranges plus e>=m/4 with e*rho>=m (DELF Thm 4.2) and under Zhai's inequality threshold 2(e-1)rho>=(e-2)(m-1); open in general for e<m/3 and small rho. EASY-AXIOM III (2026-12-22): exact boundary theorem at D_q=q (s>=2 => support two residues, s in {2,3}, e>=s; equality e=s iff S=<4,4t+1>) and equality trichotomy eD_q=sq iff T_{m,q}, or e=2,rho=0, or residual e>2,s>0,e<s,W=-(e-1)rho; proved quadratic range e^2>=s(2q+3) => eD_q>=sq (m5); proved all almost symmetric semigroups with equality (m4) and all MED semigroups (m3); D_q>=q+s-e is false at m=41,q=3. Still OPEN in general for e<s outside these ranges (any counterexample refutes Wilf). Corrections: open range is e<s, not 2<=s<e.",
+   "statement": "For every numerical semigroup, e*D_q >= s*q with D_q=sum(q-k_i), s=#{decomposable nonzero Apéry elements}, e=m-s. It would imply W>=0 whenever rho=0 (since W=eD_q-sq-(e-1)rho). Checked with equality only at e=2 or s=0 on all 6,163 valid Kunz vectors with m<=7, max k_i<=5 (verify_identities.py); open in general. PARTIAL (Easy-axiom II, 2026-12-22): exact identity eD_q-sq=W+(e-1)rho; W>=0 implies it and rho=0 makes it equivalent to special Wilf; proved (s+1)D_q>=s q (m3), holds for s=0, s=1, e>=s, and in known Wilf ranges plus e>=m/4 with e*rho>=m (DELF Thm 4.2) and under Zhai's inequality threshold 2(e-1)rho>=(e-2)(m-1); open in general for e<m/3 and small rho. EASY-AXIOM III (2026-12-22): exact boundary theorem at D_q=q (s>=2 => support two residues, s in {2,3}, e>=s; equality e=s iff S=<4,4t+1>) and equality trichotomy eD_q=sq iff T_{m,q}, or e=2,rho=0, or residual e>2,s>0,e<s,W=-(e-1)rho; proved quadratic range e^2>=s(2q+3) => eD_q>=sq (m5); proved all almost symmetric semigroups with equality (m4) and all MED semigroups (m3); D_q>=q+s-e is false at m=41,q=3. Still OPEN in general for e<s outside these ranges (any counterexample refutes Wilf). Corrections: open range is e<s, not 2<=s<e. EASY-AXIOM IV (2026-12-22): improved witness-pair bound 8(q-1)s<=(2D_q+1)^2 for q>=2; range e^2>=s(q-1) => eD_q>=sq for q>=4,s>=2 (strictly contains e^2>=s(2q+3)); strict subrange e^2>=sq => eD_q>sq; hence equality eD_q=sq with q>=4,s>=2 forces e^2<sq (restriction on residual trichotomy case iii); self-contained q=2 {1,2} proof and equality classification (T_{m,2} and <3,4>). Verified 92,035,356 Kunz rows m<=13,k<=6. Still OPEN for e<s with e^2<s(q-1) (q>=4,s>=2) satisfying 8(q-1)se^2<=(2sq+e-2)^2; no counterexample.",
    "status": "open"
   },
   {
@@ -10945,7 +10945,7 @@
    "lean": ".ultramath/smxwys2zb/m1/work/verify_all_m1.py",
    "name": "Numerical-duplication downset inequality (blacklozenge blacklozenge)",
    "refs": [],
-   "statement": "For every numerical semigroup S and proper nonempty S-ideal E=B+S with r=|B| minimal, D=S\\E, delta=|D|, alpha=max(0,max D-F(S)): (e+r)delta <= 2r|L|+2(e+r-1)alpha+2W(S); equivalently slack=2r ell+2(e+r-1)alpha+2W-(e+r)delta=(e+r)(ell+eta)-2c+(e+r-2)alpha>=0 with eta=ell+alpha-delta. Proved for r=1 (unconditional via Zhai), r>=e under W>=0, all symmetric and pseudo-symmetric semigroups (all r, equality classified), and MED subranges (r=1, r=m, q=1, star lambda_0<=q) plus gluing e=3. OPEN for general 2<=r<=e-1. EASY-AXIOM III (2026-12-22) refutations: sharp form slack>=F(e,r) is FALSE for r<e (S=<m,...,m+k>, r=2, k>=4, (3k+5)/2<m<=2k+1; smallest <9,10,11,12,13> slack20<F=22) and for r>=e (q=1 lambda=(1,0,..,0)); unrestricted H:2c<=(e+1)(ell+eta) is false (m>=6 family H=5-m<0); restricted H (e<m,r<e) survives with sharp constant 2; no-W form false; G survives all tests. Auxiliary e(T)=e+r was already refuted; true c(T)=c+alpha, |L(T)|=ell+alpha-delta+1.",
+   "statement": "For every numerical semigroup S and proper nonempty S-ideal E=B+S with r=|B| minimal, D=S\\E, delta=|D|, alpha=max(0,max D-F(S)): (e+r)delta <= 2r|L|+2(e+r-1)alpha+2W(S); equivalently slack=2r ell+2(e+r-1)alpha+2W-(e+r)delta=(e+r)(ell+eta)-2c+(e+r-2)alpha>=0 with eta=ell+alpha-delta. Proved for r=1 (unconditional via Zhai), r>=e under W>=0, all symmetric and pseudo-symmetric semigroups (all r, equality classified), and MED subranges (r=1, r=m, q=1, star lambda_0<=q) plus gluing e=3. OPEN for general 2<=r<=e-1. EASY-AXIOM III (2026-12-22) refutations: sharp form slack>=F(e,r) is FALSE for r<e (S=<m,...,m+k>, r=2, k>=4, (3k+5)/2<m<=2k+1; smallest <9,10,11,12,13> slack20<F=22) and for r>=e (q=1 lambda=(1,0,..,0)); unrestricted H:2c<=(e+1)(ell+eta) is false (m>=6 family H=5-m<0); restricted H (e<m,r<e) survives with sharp constant 2; no-W form false; G survives all tests. Auxiliary e(T)=e+r was already refuted; true c(T)=c+alpha, |L(T)|=ell+alpha-delta+1. EASY-AXIOM IV (2026-12-22): ideal-Apéry injection m-r<=(e-1)eta; r=m reduction slack=C(S)+(m+e)eta+(m+e-2)alpha, C(S)=(m+e)ell-2c, with C(S)>=0 proved for q<=2, q=3, e=2, s<=1, s>=2 and 2eq>=(m+e-2)rho (incl. all rho=0), s>=2 and Delta>=q, and (2e-s+2)Delta>=2(s-2); node 3 and G proved for ALL almost symmetric S with equality | symmetric and pseudo-symmetric accepted; restricted H (sharp constant 2) proved for eta=1 all q unconditionally (Hmargin>=2; q>=3 Hmargin>=4; equality q=2,a=1,s=1,rho=1) and for q=2,u>s all eta; S4 slack>=4(e-1) proved for e<m,r=e-1,eta=1; eta=1 ideal classification r=m-A(L0); 20 new ideal boxes 36,971,477 pairs no violations of node3/G/H/S4. G survives all checks. Still OPEN for general 2<=r<=e-1 (and r>=e without W>=0), restricted H for eta>=2 general q>=3 or q=2,u<=s, and S4 beyond the proved range.",
    "status": "open"
   },
   {
@@ -19029,6 +19029,111 @@
    ],
    "refs": [],
    "lean": "research/topheavy-beyond-5/audit_m7_ext_isolated.py"
+  },
+  {
+   "id": "thm_node1_witness_pair_improved",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Node 1: improved threshold-pair bound and range e^2>=s(q-1)",
+   "statement": "For every proper numerical semigroup with q>=4 and s=m-e>=2: (Lemma 2) 8(q-1)s <= (2D_q+1)^2, where D_q=sum(q-k_r). Proof: choose s distinct witness pairs with delta_a+delta_b>=q (delta_x=q-k_x<=q-1); each valid pair meets H={delta>=q/2}; no pair can have a zero-weight partner; |L|<=sum_L delta<=D_q-hq/2; concave quadratic max (2D_q+1)^2/(8(q-1)). (Theorem 3) 8(q-1)s e^2 > (2sq+e-2)^2 implies eD_q>=sq. (Corollary A) e^2>=s(q-1) implies eD_q>=sq; this strictly contains the Easy-axiom III range e^2>=s(2q+3). (Corollary B) e^2>=sq implies eD_q>sq. Hence if q>=4,s>=2 and eD_q=sq then e^2<sq. Verified by exact C++ box: 92,035,356 Kunz rows (23,126,155 m<=12,k<=6 plus 68,909,201 m=13,k<=6), 0 failures, 5,064,248 new-not-old rows; witnesses m=11,k=(3,3,3,4,1,4,1,4,2,2) (e=5,s=6,q=4,D_q=13,slack 41) and m=13 (e=6,s=7,q=4,D_q=17,slack 74). Files research/easy-axiom-4/m4/verify.cpp, verify.py.",
+   "depends_on": [
+    "lem_deficit_identity",
+    "conj_deficit_rho_free_inequality"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/m4/verify.py"
+  },
+  {
+   "id": "thm_ideal_apery_injection",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Ideal-Apéry injection: m-r <= (e-1)*eta for every proper S-ideal",
+   "statement": "For every proper nonempty S-ideal E=B+S with r minimal ideal generators, eta=|E cap [0,c+alpha)|=ell+alpha-delta, one has m-r <= (e-1)*eta. Proof: every nonminimal element of Ap(E,m) is e_i-g for some g in P\\{m} (choose a minimal generator summand g of a witness x in S\\{0}; g!=m since e_i in Ap(E,m)); e_i<=max w+alpha=c_T+m-1, g>=m+1, so e_i-g in E cap [0,c_T), of size eta; (e_i-g,g) determines e_i. Thus s+(e-r)=m-r <= (e-1)eta. Verified on exact boxes in research/easy-axiom-4/m2/verify_m2_easy4.py and coordinator verifier.",
+   "depends_on": [
+    "conj_m6_downset_inequality"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/m2/verify_m2_easy4.py"
+  },
+  {
+   "id": "thm_restricted_H_eta1",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Restricted H (sharp constant 2) for eta=1, all q; S4 for r=e-1,eta=1",
+   "statement": "Let e<m, r<e and eta=1 (no W>=0 needed). Then H-margin=(e+1)(ell+eta)-2c >= 2. More precisely q>=3 gives H-margin>=4; q=2 gives H-margin>=2 with equality iff a=1,s=1,rho=1 (a=|{i<=h:k_i=1}|, h=max{i:k_i=2}); infinite sharp family for every m>=4 and p with 2p<=m-2: k_p=k_{m-1}=1, others 2, E={m} union [2m,inf), giving e=m-1,r=m-2,ell=3,eta=1,H-margin=2. Proof uses the eta=1 ideal structure E={x} union [c_T,inf), r=m-|A cap [1,D_0]|, and the D_q bound. Consequence: G-margin>=2 and node-3 slack>=2 on this range unconditionally. S4: if e<m, r=e-1, eta=1 then slack>=4(e-1); the boundary pair m=4,k=(0,1,1,2),lambda=(1,1,1,0) has e=3,r=2,ell=4,delta=3,alpha=0,eta=1,slack=9=4(e-1)+1. Verified by research/easy-axiom-4/m2/verify_m2_easy4.py (65,756 q=2 pairs etc.) and coordinator.",
+   "depends_on": [
+    "conj_m6_downset_inequality",
+    "thm_ideal_apery_injection"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/m2/verify_m2_easy4.py"
+  },
+  {
+   "id": "thm_node3_almost_symmetric",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Node 3 and G on all almost symmetric semigroups, with equality",
+   "statement": "For every proper almost symmetric numerical semigroup S (2g=F+t, c=2ell+t-1) and every proper nonempty S-ideal E: slack=(e+r-4)ell+(e+r-2)alpha+(e+r)eta-2(t-1)>=0; equality iff (i) m=2, S=<2,s> (s>=3 odd), E=[c,inf), or (ii) m>=3, S={0} union [m,inf), E=[c,inf). Moreover G=(e+r)(ell+eta)-2c=(e+r-4)ell+(e+r)eta-2(t-1)>=0, equality iff tails: S={0} union [m,inf) (any m) and E=[b,inf), b>=m; or m=2, S=<2,s> odd s>=5, E=[b,inf), b>=s-1. Proof: type bound t<=e-1+ell-q (Theorems 6.2/6.3), FGH t>=3=>e>=4, hence W=(e-2)ell-(t-1)>=t-1; cases q=1, t=1,2 (accepted m4) and t>=3,r=1 or r>=2. Verified on 155,253 semigroups m<=8,q<=7 and 2,332,797 ideal pairs in boxes (8,4,4) and (7,6,5); files research/easy-axiom-4/m1/verify_as_node3.py.",
+   "depends_on": [
+    "thm_node3_symmetric_pseudo",
+    "thm_m6_duplication_identity"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/m1/verify_as_node3.py"
+  },
+  {
+   "id": "thm_node3_r_eq_m_conductor",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Node 3 for r=m reduces to the conductor inequality C(S)=(m+e)ell-2c>=0",
+   "statement": "For every proper S-ideal E with the maximal number r=m of minimal ideal generators, slack=C(S)+(m+e)eta+(m+e-2)alpha with C(S)=(m+e)ell-2c; hence for fixed S node 3 holds for all r=m ideals iff C(S)>=0 (necessity by E=[c,inf), which has r=m, alpha=eta=0). When C(S) is proved, equality in node 3 at r=m iff S=T_{m,q} and E=[c,inf). C(S)>=0 with equality iff S=T_{m,q} holds in each of: q<=2 (self-contained); q=3 (Eliahou W>=0); e=2; s=0; s=1; s>=2 and 2eq>=(m+e-2)rho (covers all rho=0 incl. open e<s); s>=2 and Delta=ell-q>=q; s>=2, Delta>=1 and (2e-s+2)Delta>=2(s-2) (holds when 3s<=2e+6). Proof uses accepted D_q bounds, witness bound q<=2Delta+2 and the D_q=q boundary theorem. Verified: q=2 exhaustive m<=12 (4,083 rows, equality exactly 11 T_{m,2}) and 38,418 ideals in box m<=6,k<=3; files research/easy-axiom-4/m5/verify_m5.py.",
+   "depends_on": [
+    "thm_m6_duplication_identity",
+    "thm_node1_boundary_Dq_eq_q"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/m5/verify_m5.py"
+  },
+  {
+   "id": "thm_eta1_classification_and_q2_H",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Eta=1 ideal classification, delta bound, and restricted H for q=2,u>s",
+   "statement": "(a) delta>=e-r+1 for every proper S-ideal, with equality iff B subset P and D0={0} union (P\\B). (b) eta>=1 always; eta=0 iff E=[c+alpha,inf) and then r=m. (c) Every proper S-ideal with eta=1 is E_x=[c+alpha,inf) union (x+mN) for unique x in S cap [c+alpha-m,c+alpha-2]; its minimal generator number is r(E_x)=m-A(L0), L0=c+alpha-x in [2,m], A(L0)=#{1<=r<L0:k_r=1}. For e<m an eta=1 ideal with r<e exists iff u:=#{r:k_r=1}>s:=m-e. (d) For q=2 and u>s (hence e>m/2), restricted H holds with margin>=2 for all eta>=1; H-margin at eta=1 equals 2 iff v:=|A cap [1,maxB]|=1,u=2,s=1, i.e. A={a,m-1} with 1<=a<(m-1)/2, giving e=m-1,ell=3,W=m-2. (e) Node 1 holds for all q=2 {1,2} semigroups with self-contained proof eD_q-sq=(m-s)u-2s>=0, equality iff A=empty (T_{m,2}) or m=3,A={1} (S=<3,4>); note q=2 is also in the known c<=3m Wilf range. Exact scans audited: 20 new ideal boxes, 36,971,477 pairs, 0 violations; h_reduced 7 boxes incl m=12,Q=4 (594,238 semigroups, 29,687 rows with u>s,e<m); fam12 exhaustive m<=26. Files research/easy-axiom-4/m3/.",
+   "depends_on": [
+    "conj_m6_downset_inequality",
+    "conj_deficit_rho_free_inequality"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/m3/verify.py"
+  },
+  {
+   "id": "thm_node1_q2_12_family",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Node 1 for all q=2 {1,2}-Kunz semigroups and exact equality",
+   "statement": "If q=2, i.e. all nonzero Kunz coordinates k_r in {1,2}, then D_q=u=#{r:k_r=1}, s=|((A+A) cap [1,m-1])\\A|, and eD_q-sq=(m-s)u-2s>=0. Equality iff A=empty (S=T_{m,2}, s=0) or m=3,A={1} (k=(0,1,2), S=<3,4>, e=2,rho=0). Proof: m-s>=u+1 and s<=u(u+1)/2, so (m-s)u-2s>=u(u+1)-2s>=0; equality classifies complete restricted additive bases up to u=2 and rules out u>=3 via 1,3,5 in A and 6=1+5=3+3. Exhaustive scan all 2^{m-1}-1 {1,2} vectors m<=26: 0 violations, only the listed equality rows; m=25/26 witnesses have e=8,s=17/18,q=2,rho=0 and lie outside e>=m/3 and the old quadratic range. Note q=2 is contained in the known Wilf range c<=3m, so this is an elementary/equality refinement rather than a new Wilf range.",
+   "depends_on": [
+    "conj_deficit_rho_free_inequality",
+    "thm_node1_boundary_Dq_eq_q"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/m3/verify.py"
+  },
+  {
+   "id": "check_easy4_master_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Master exact verifier for Easy-axiom IV accepted and audited packages",
+   "statement": "bash research/easy-axiom-4/run_all.sh runs coordinator/verify_key_results.py plus m1/verify_as_node3.py, m2/verify_m2_easy4.py, m3/verify.py, m4/verify.py, m5/verify_m5.py (and optional heavy C++ scans m4/run_all.sh, m3/run_boxes.sh); all exact integer/rational arithmetic, no floating point. Accepted: m5 (r=m reduction/conductor inequality), m2 (eta=1 restricted H/S4), m1 (almost symmetric node3/G), m4 (node1 e^2>=s(q-1) range). Coordinator-audited: m3 (eta=1 classification, q=2 H, new boxes). Coordinator independent key checks in research/easy-axiom-4/coordinator/coordinator_certificate.json (all pass).",
+   "depends_on": [
+    "thm_node1_witness_pair_improved",
+    "thm_restricted_H_eta1",
+    "thm_node3_almost_symmetric",
+    "thm_node3_r_eq_m_conductor"
+   ],
+   "refs": [],
+   "lean": "research/easy-axiom-4/coordinator/verify_key_results.py"
   }
  ]
 }
