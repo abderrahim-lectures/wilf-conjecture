@@ -1,0 +1,9 @@
+# Inherited source audit: our source copies vs accepted prior packages
+BYTE_IDENTICAL enum_m7.cpp  prior=.ultramath/smxy17cya/m7/enum_m7.cpp  sha256=701758d8630aef7a4c585e29b44725fc3e1eb4aab1e5b64049bd2dcd1bdd80e0
+BYTE_IDENTICAL indep_enum_m7.cpp  prior=.ultramath/smxy17cya/m7/indep_enum_m7.cpp  sha256=b63c3d981f41f72714c4e9674f1838ec6f5f2e7ac57ca5608a77346528ff1892
+BYTE_IDENTICAL indep_enum_fast.cpp  prior=.ultramath/smxy17cya/m7/indep_enum_fast.cpp  sha256=ca3953f5ea1767005fcfe7b012ab8eec956b0636a7c2fa4ceced2572426268c2
+BYTE_IDENTICAL verify_rows.cpp  prior=.ultramath/smxy17cya/m7/verify_rows.cpp  sha256=28444c869e4faab6dddc575d424e4bbe48da8d138715500944300e18fc96853b
+BYTE_IDENTICAL indep_search_unpruned.cpp  prior=.ultramath/smxy17cya/m7/indep_search.cpp  sha256=fc2ec80b3267a50e2b59cafee96dc2ee77461fbbb15a3e90cf2e141b6cb93cb5
+BYTE_IDENTICAL search_v7_m1_original.cpp  prior=.ultramath/smxy17cya/m1/scripts/search_v7.cpp  sha256=6face1e528084f1cf3a7689f0187c4bf077db344d4bf138a70cb16831892269c
+# m7 package SHA256SUMS check in prior directory
+M7_SHA256SUMS_OK

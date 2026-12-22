@@ -1,0 +1,115 @@
+{
+  "canonical": "search_canonical.log",
+  "canonical_sha256": "8780a95e7fd4c2f46e54dd51ea60945ae8e576cc192a8aca003de4730bc9132f",
+  "mode": 1,
+  "q": 4,
+  "rows": 341,
+  "shard_size": 40,
+  "shards": [
+    {
+      "end": 40,
+      "file": "shard_00_0_40.log",
+      "found": 0,
+      "index": 0,
+      "leaves": 0,
+      "nodes": 81281,
+      "sha256": "2bc89da5744cc63ff675d89be040183a788d07f5216d2d43ae819622f1dc6e23",
+      "start": 0,
+      "valid": 0
+    },
+    {
+      "end": 80,
+      "file": "shard_01_40_80.log",
+      "found": 0,
+      "index": 1,
+      "leaves": 0,
+      "nodes": 88188,
+      "sha256": "10b0b8f19ddd57183c80553cf724ffe60ad82daf3d6c791d37eb4dd4563a1eda",
+      "start": 40,
+      "valid": 0
+    },
+    {
+      "end": 120,
+      "file": "shard_02_80_120.log",
+      "found": 0,
+      "index": 2,
+      "leaves": 0,
+      "nodes": 68801,
+      "sha256": "fef785430892ddd4e98503fd59925feb7a4d937585918ba9c41807c36da2fcb1",
+      "start": 80,
+      "valid": 0
+    },
+    {
+      "end": 160,
+      "file": "shard_03_120_160.log",
+      "found": 0,
+      "index": 3,
+      "leaves": 0,
+      "nodes": 226426,
+      "sha256": "9fd01a42ef310854f6f78967ac35b8b5bc52ac2aa7bf870eeddf3a9cd1fc7d56",
+      "start": 120,
+      "valid": 0
+    },
+    {
+      "end": 200,
+      "file": "shard_04_160_200.log",
+      "found": 0,
+      "index": 4,
+      "leaves": 0,
+      "nodes": 297403,
+      "sha256": "48beff237f17cf462fc6caf3c113394bba668afdb98ecb884661e939af7afbf1",
+      "start": 160,
+      "valid": 0
+    },
+    {
+      "end": 240,
+      "file": "shard_05_200_240.log",
+      "found": 0,
+      "index": 5,
+      "leaves": 0,
+      "nodes": 689394,
+      "sha256": "bd0a996447b26e247190e9d662ad98b8280557782e7f21186f71d95e419d4bb2",
+      "start": 200,
+      "valid": 0
+    },
+    {
+      "end": 280,
+      "file": "shard_06_240_280.log",
+      "found": 0,
+      "index": 6,
+      "leaves": 0,
+      "nodes": 935213,
+      "sha256": "2ca97f6008a97cc5b614095bd37ab356ed91dd16a3c6e7b6bdc51dfb2b67c7f4",
+      "start": 240,
+      "valid": 0
+    },
+    {
+      "end": 320,
+      "file": "shard_07_280_320.log",
+      "found": 0,
+      "index": 7,
+      "leaves": 0,
+      "nodes": 4228494,
+      "sha256": "7a216e0e516a7b27f55173f5d0d3a268b63b4232218e20e535559d3109d5decf",
+      "start": 280,
+      "valid": 0
+    },
+    {
+      "end": 341,
+      "file": "shard_08_320_341.log",
+      "found": 0,
+      "index": 8,
+      "leaves": 0,
+      "nodes": 3153060,
+      "sha256": "d8c15f1f9ccf363f27e720f2a7ed8192d73337478baf93659edecc341a155ddf",
+      "start": 320,
+      "valid": 0
+    }
+  ],
+  "totals": {
+    "found": 0,
+    "leaves": 0,
+    "nodes": 9768260,
+    "valid": 0
+  }
+}

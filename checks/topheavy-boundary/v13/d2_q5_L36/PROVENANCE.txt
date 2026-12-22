@@ -1,0 +1,77 @@
+Cell (q,|L|)=(5,36) exclusion package — provenance and inherited-code audit
+=====================================================================
+Repo: /workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo
+Root package: research/topheavy-beyond-6/d2_q5_L36/
+Swarm member: m3 (smxyij5i2), registered board direction id d5 = suggested D2.
+
+Inherited code copied into scripts/ (originals read-only, never modified):
+  scripts/enum_q5_fast.cpp      NEW C++ exact port of enum_signatures.py; validated below.
+  scripts/gen_farkas.py         copied verbatim from .ultramath/smxxp4gfx/m1/scripts/gen_farkas.py
+  scripts/filter_surv.py        copied verbatim from .ultramath/smxxp4gfx/m1/scripts/filter_surv.py
+  scripts/shard_by_key.py       copied verbatim from .ultramath/smxxp4gfx/m1/scripts/shard_by_key.py
+  scripts/verify_farkas.py      copied verbatim from .ultramath/smxxp4gfx/m1/scripts/verify_farkas.py
+  scripts/analytic_core.py      copied verbatim from .ultramath/smxxgjycj/m3/work/analytic_core.py
+  scripts/sharp_lp.py           copied verbatim from .ultramath/smxxgjycj/m3/work/sharp_lp.py
+  scripts/search_v7.cpp         copied verbatim from .ultramath/smxy17cya/m1/scripts/search_v7.cpp
+  scripts/unpruned_search.cpp   copied verbatim from .ultramath/smxxp4gfx/m1/scripts/indep_search.cpp
+  scripts/check_positive.py     copied verbatim from .ultramath/smxy17cya/m1/scripts/check_positive.py
+  scripts/verify_sharp.py       copied verbatim from .ultramath/smxy17cya/m1/scripts/verify_sharp_ours.py
+  scripts/sharp_filter_cell.py  copied from .ultramath/smxy17cya/m1/scripts/sharp_filter_ours.py;
+                                only changed M3 sys.path to HERE (frozen analytic_core/sharp_lp in scripts/).
+  scripts/width_lp.py           copied from .ultramath/smxy17cya/m1/scripts/width_lp_ours.py;
+                                only changed M3 sys.path to HERE (frozen analytic_core in scripts/).
+
+New code written here:
+  scripts/enum_q5_fast.cpp, scripts/run_search_sharded.sh, scripts/merge_search.py,
+  scripts/audit_q5_L36.py, scripts/verify_all.py, scripts/run_verify.sh,
+  scripts/gen_positive_large_m.py (adapted from m1 gen_positive_random.py, m range/seeds changed).
+
+Original source SHA-256 (before copying):
+39811fd9387b65149080f318d46c79e00f34fc5751d50fe6b0a2bd3b14d093ea  .ultramath/smxxp4gfx/m1/scripts/gen_farkas.py
+499932123b48c1c271961d50f7595aab0bacf1e2586578f6325b213c80c25240  .ultramath/smxxp4gfx/m1/scripts/filter_surv.py
+35cb4ce0e902b589ae247a1ebb0ec78e6dff20ff4324c98651d64341f4f0df30  .ultramath/smxxp4gfx/m1/scripts/shard_by_key.py
+77a546c95ac1dfb92a633c8713966893fd3c1d59d657082ec8574a4771a07346  .ultramath/smxxp4gfx/m1/scripts/verify_farkas.py
+4eece7741f7f962f3b1ecd46809c7c71ac3594aa8a48c6fceb1233f34524cbec  .ultramath/smxxgjycj/m3/work/analytic_core.py
+733432b8a8512bbe75fa5a3423016668f12fba219b71b180c3ac34c8f0b27a36  .ultramath/smxxgjycj/m3/work/sharp_lp.py
+6face1e528084f1cf3a7689f0187c4bf077db344d4bf138a70cb16831892269c  .ultramath/smxy17cya/m1/scripts/search_v7.cpp
+fc2ec80b3267a50e2b59cafee96dc2ee77461fbbb15a3e90cf2e141b6cb93cb5  .ultramath/smxxp4gfx/m1/scripts/indep_search.cpp
+a055d62fc2b2f4c3dbe15fcf453ec85c53c57d82014210aca2422081cb7c9396  .ultramath/smxy17cya/m1/scripts/check_positive.py
+e6b2350754cfcf1c5ce02ae1164d65d4bc9fe65dbd0c7aedd7f30727d0e8d92b  .ultramath/smxy17cya/m1/scripts/verify_sharp_ours.py
+d8777ea4d20c3a92e6d4e7731f0d0fdbf648722136b88f2baf64f5230fd02937  .ultramath/smxy17cya/m1/scripts/sharp_filter_ours.py
+3e544feae88ae1eb47bafb70dd962a8786e18537399a74e9c9b07e952420bab3  .ultramath/smxy17cya/m1/scripts/width_lp_ours.py
+96780bd432b400a6cd16920787338b999c76327f16de3941c136fcdaab659c55  .ultramath/smxxp4gfx/m1/scripts/enum_signatures.py
+
+Copied-copy SHA-256 (our scripts/):
+39811fd9387b65149080f318d46c79e00f34fc5751d50fe6b0a2bd3b14d093ea  research/topheavy-beyond-6/d2_q5_L36/scripts/gen_farkas.py
+499932123b48c1c271961d50f7595aab0bacf1e2586578f6325b213c80c25240  research/topheavy-beyond-6/d2_q5_L36/scripts/filter_surv.py
+35cb4ce0e902b589ae247a1ebb0ec78e6dff20ff4324c98651d64341f4f0df30  research/topheavy-beyond-6/d2_q5_L36/scripts/shard_by_key.py
+77a546c95ac1dfb92a633c8713966893fd3c1d59d657082ec8574a4771a07346  research/topheavy-beyond-6/d2_q5_L36/scripts/verify_farkas.py
+4eece7741f7f962f3b1ecd46809c7c71ac3594aa8a48c6fceb1233f34524cbec  research/topheavy-beyond-6/d2_q5_L36/scripts/analytic_core.py
+733432b8a8512bbe75fa5a3423016668f12fba219b71b180c3ac34c8f0b27a36  research/topheavy-beyond-6/d2_q5_L36/scripts/sharp_lp.py
+6face1e528084f1cf3a7689f0187c4bf077db344d4bf138a70cb16831892269c  research/topheavy-beyond-6/d2_q5_L36/scripts/search_v7.cpp
+fc2ec80b3267a50e2b59cafee96dc2ee77461fbbb15a3e90cf2e141b6cb93cb5  research/topheavy-beyond-6/d2_q5_L36/scripts/unpruned_search.cpp
+a055d62fc2b2f4c3dbe15fcf453ec85c53c57d82014210aca2422081cb7c9396  research/topheavy-beyond-6/d2_q5_L36/scripts/check_positive.py
+e6b2350754cfcf1c5ce02ae1164d65d4bc9fe65dbd0c7aedd7f30727d0e8d92b  research/topheavy-beyond-6/d2_q5_L36/scripts/verify_sharp.py
+afc005ab6307f3794acc4fab5f87c9ff12f032d7f23c87f2a82035ea24f3b4e5  research/topheavy-beyond-6/d2_q5_L36/scripts/sharp_filter_cell.py
+ff9ded4db1befd3a2acdef9bca4901c4ad721df1ff48268ca74c29947d9731d3  research/topheavy-beyond-6/d2_q5_L36/scripts/width_lp.py
+44cad0500871fea7654761c516509e9d183cd3b17c1647443f308f931c4d153e  research/topheavy-beyond-6/d2_q5_L36/scripts/enum_q5_fast.cpp
+
+Locally compiled binaries (from the sources in scripts/):
+9e64a5c1f54b7247697bdb5e321ab76004371228ee286cfafbcc8956f01182e4  research/topheavy-beyond-6/d2_q5_L36/scripts/search_v7
+cefe651e462538cbf74bdc8052f0a284ab83ec647b6a8c2a325e69eec03d1885  research/topheavy-beyond-6/d2_q5_L36/scripts/unpruned_search
+452bb1687f8fff48f18d88590f906f7b5644f2c4e8fd0fb6b36806bd13c2f518  research/topheavy-beyond-6/d2_q5_L36/scripts/enum_q5_fast
+
+Enumeration audit controls:
+  * enum_q5_fast.cpp 5 35 reproduces production .ultramath/smxy17cya/m1/cells/q5_L35/sigs_q5_L35.txt
+    byte-identically: rows=5,205,724 sha256=03fa5912704a248240c5a9aa29c6dcf253414f55affaf31d1e7accfbb3e63400.
+  * enum_q5_fast.cpp 5 25 vs .ultramath/smxxp4gfx/m1/scripts/enum_signatures.py 5 25:
+    rows=107,330 sha256=0c8644ef81348359e664f95a457877458d6c71713b515c58b5b303fbced79f7e, cmp byte-identical.
+  * Full L=36 output: rows=7,165,900 sha256=d7f143e7d51c64a4d3aef89eb220e0c92cce828b1cac4ba95fefdde082859d39.
+  * Full Python reference enum_signatures.py 5 36 independently reproduces the same
+    7,165,900 rows and sha256=d7f143e7d51c64a4d3aef89eb220e0c92cce828b1cac4ba95fefdde082859d39
+    (log: logs/enum_py_L36.out).
+
+Toolchain recorded at build:
+g++ (conda-forge gcc 16.2.0-7) 16.2.0
+Python 3.12.14
+numpy 2.5.3 scipy 1.18.1

@@ -1,0 +1,138 @@
+{
+  "m1_controls": {
+    "q5_pos_rand": {
+      "found": 0,
+      "leaves": 69648,
+      "orig_nodes": 6323910,
+      "q": 5,
+      "rows": 2000,
+      "v7_nodes": 6037327,
+      "valid": 17493,
+      "valid_rows": 2000
+    },
+    "q5_pos_rows": {
+      "found": 0,
+      "leaves": 11774,
+      "orig_nodes": 47360,
+      "q": 5,
+      "rows": 1109,
+      "v7_nodes": 44775,
+      "valid": 3771,
+      "valid_rows": 1109
+    },
+    "q5_small_kunz": {
+      "found": 0,
+      "leaves": 11851,
+      "orig_nodes": 47494,
+      "q": 5,
+      "rows": 1145,
+      "v7_nodes": 44909,
+      "valid": 3815,
+      "valid_rows": 1145
+    },
+    "q6_pos_rand": {
+      "found": 0,
+      "leaves": 104653,
+      "orig_nodes": 18039055,
+      "q": 6,
+      "rows": 2000,
+      "v7_nodes": 16953367,
+      "valid": 19610,
+      "valid_rows": 2000
+    },
+    "q6_small_kunz": {
+      "found": 0,
+      "leaves": 26489,
+      "orig_nodes": 105110,
+      "q": 6,
+      "rows": 1915,
+      "v7_nodes": 98990,
+      "valid": 7853,
+      "valid_rows": 1915
+    }
+  },
+  "m8_controls": {
+    "2": {
+      "found": 0,
+      "nodes_mode0": 76,
+      "nodes_mode1": 76,
+      "nodes_mode2": 76,
+      "rows": 26,
+      "valid": 30
+    },
+    "3": {
+      "found": 0,
+      "nodes_mode0": 334,
+      "nodes_mode1": 334,
+      "nodes_mode2": 334,
+      "rows": 64,
+      "valid": 96
+    },
+    "4": {
+      "found": 0,
+      "nodes_mode0": 948,
+      "nodes_mode1": 948,
+      "nodes_mode2": 951,
+      "rows": 118,
+      "valid": 228
+    },
+    "5": {
+      "found": 0,
+      "nodes_mode0": 1925,
+      "nodes_mode1": 1925,
+      "nodes_mode2": 2041,
+      "rows": 192,
+      "valid": 408
+    },
+    "6": {
+      "found": 0,
+      "nodes_mode0": 3640,
+      "nodes_mode1": 3636,
+      "nodes_mode2": 3805,
+      "rows": 295,
+      "valid": 719
+    },
+    "q5_pos_rows": {
+      "found": 0,
+      "q": 5,
+      "rows": 1109,
+      "valid": 3771
+    },
+    "q5_small_kunz": {
+      "found": 0,
+      "q": 5,
+      "rows": 1145,
+      "valid": 3815
+    },
+    "q6_small_kunz": {
+      "found": 0,
+      "q": 6,
+      "rows": 1915,
+      "valid": 7853
+    }
+  },
+  "m8_instr_samples": [
+    [
+      7,
+      {
+        "found": 0,
+        "leaves": 0,
+        "nodes": 330377,
+        "q": 7,
+        "rows": 2000,
+        "valid": 0
+      }
+    ],
+    [
+      10,
+      {
+        "found": 0,
+        "leaves": 0,
+        "nodes": 52902,
+        "q": 10,
+        "rows": 2000,
+        "valid": 0
+      }
+    ]
+  ]
+}

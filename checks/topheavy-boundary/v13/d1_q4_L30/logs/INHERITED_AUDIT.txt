@@ -1,0 +1,12 @@
+MATCH 96780bd432b400a6cd16920787338b999c76327f16de3941c136fcdaab659c55  .ultramath/smxy17cya/m2/tools/enum_signatures.py  ==  research/topheavy-beyond-6/d1_q4_L30/src/enum_signatures.py
+MATCH 5e65fecab769b0f65557444092299768cb3854b4690019b73b96fec386a8061d  .ultramath/smxy17cya/m2/tools/indep_enum.py  ==  research/topheavy-beyond-6/d1_q4_L30/src/indep_enum.py
+MATCH 77a546c95ac1dfb92a633c8713966893fd3c1d59d657082ec8574a4771a07346  .ultramath/smxy17cya/m2/tools/verify_farkas.py  ==  research/topheavy-beyond-6/d1_q4_L30/src/verify_farkas_ref.py
+MATCH e6b2350754cfcf1c5ce02ae1164d65d4bc9fe65dbd0c7aedd7f30727d0e8d92b  .ultramath/smxy17cya/m2/tools/verify_sharp_m1.py  ==  research/topheavy-beyond-6/d1_q4_L30/src/verify_sharp_ref.py
+ORIG  db57af5ce5b539ceb1f2d64fb7033bd41a4905f3dc5ea05d84476c90925d54d1  .ultramath/smxy17cya/m2/cells/q4_L30/sigs_q4_L30.txt
+MATCH d76648d2aa219b0147e16456b84a731fefe572e2f3a701fa8b5ac4596e9c706f  .ultramath/smxy17cya/m2/cells/q4_L30/farkas_q4_L30.jsonl.gz  ==  research/topheavy-beyond-6/d1_q4_L30/data/q4_L30_farkas.jsonl.gz
+MATCH cd9f271fc59d321ceb4d4c931ca9c262dab57fc4d0431181aa06e02140ed131c  .ultramath/smxy17cya/m2/cells/q4_L30/survkeys_q4_L30.jsonl  ==  research/topheavy-beyond-6/d1_q4_L30/data/q4_L30_survkeys.jsonl
+MATCH 8ee911696a7b5b6ef19d730fc6ed03fa4502357f620786bb93b067fe5f4f70d5  .ultramath/smxy17cya/m2/cells/q4_L30/sigs_q4_L30_lp_surv.txt  ==  research/topheavy-beyond-6/d1_q4_L30/data/q4_L30_lp_surv.txt
+MATCH beff3c0113e51ad34c9e15dae5fe66bb44b80205078543d8c320ade5a7fbf445  .ultramath/smxy17cya/m2/data/sharp_farkas_q4_L30.jsonl.gz  ==  research/topheavy-beyond-6/d1_q4_L30/data/q4_L30_sharp_farkas.jsonl.gz
+MATCH 2f8631169573013bc7b92eddc6664c21503485912982bd2903b4339cae8edbcf  .ultramath/smxy17cya/m2/data/q4_L30_sharp_feasible.txt  ==  research/topheavy-beyond-6/d1_q4_L30/data/q4_L30_sharp_feasible.txt
+MATCH 3c3edee8c435419ccf773a6b82953d41b0a492a2e57d5d81adac2eb9417e895b  .ultramath/smxy17cya/m2/data/width_farkas_q4_L30.jsonl.gz  ==  research/topheavy-beyond-6/d1_q4_L30/data/q4_L30_width_farkas.jsonl.gz
+MATCH 4509ae7b09eff16c98b2a887dc09cac31b7e5c3fa0ec4c31f6363e51e863efbc  .ultramath/smxy17cya/m2/data/q4_L30_width_feasible.txt  ==  research/topheavy-beyond-6/d1_q4_L30/data/q4_L30_width_feasible.txt

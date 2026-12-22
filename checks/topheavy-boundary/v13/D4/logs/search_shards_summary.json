@@ -1,0 +1,759 @@
+{
+ "chunk": 50000,
+ "list_rows": 4646097,
+ "list_sha256": "2362bd02d8c8d763c0776e3bee3b0161cad3b36c3a42564fb28b92e8f783b27a",
+ "per_shard": [
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 27638931,
+   "rows": 50000,
+   "shard": "s000",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 0,
+   "rows": 50000,
+   "shard": "s001",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1392,
+   "rows": 50000,
+   "shard": "s002",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 17213,
+   "rows": 50000,
+   "shard": "s003",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 150895280,
+   "rows": 50000,
+   "shard": "s004",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 29532,
+   "rows": 50000,
+   "shard": "s005",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 55524,
+   "rows": 50000,
+   "shard": "s006",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 62754,
+   "rows": 50000,
+   "shard": "s007",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 54518,
+   "rows": 50000,
+   "shard": "s008",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 108967,
+   "rows": 50000,
+   "shard": "s009",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 524283,
+   "rows": 50000,
+   "shard": "s010",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 10284831,
+   "rows": 50000,
+   "shard": "s011",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1807919,
+   "rows": 50000,
+   "shard": "s012",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 3168486,
+   "rows": 50000,
+   "shard": "s013",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 5252596,
+   "rows": 50000,
+   "shard": "s014",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 76003219,
+   "rows": 50000,
+   "shard": "s015",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 121933029,
+   "rows": 50000,
+   "shard": "s016",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 213301,
+   "rows": 50000,
+   "shard": "s017",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 320264,
+   "rows": 50000,
+   "shard": "s018",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 324164,
+   "rows": 50000,
+   "shard": "s019",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1709091,
+   "rows": 50000,
+   "shard": "s020",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 6119781,
+   "rows": 50000,
+   "shard": "s021",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 442399,
+   "rows": 50000,
+   "shard": "s022",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 757079,
+   "rows": 50000,
+   "shard": "s023",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 882175,
+   "rows": 50000,
+   "shard": "s024",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 858404,
+   "rows": 50000,
+   "shard": "s025",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1316921,
+   "rows": 50000,
+   "shard": "s026",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1308562,
+   "rows": 50000,
+   "shard": "s027",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 2501912,
+   "rows": 50000,
+   "shard": "s028",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 3118301,
+   "rows": 50000,
+   "shard": "s029",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 24434861,
+   "rows": 50000,
+   "shard": "s030",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 3387553,
+   "rows": 50000,
+   "shard": "s031",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 3630490,
+   "rows": 50000,
+   "shard": "s032",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 7973740,
+   "rows": 50000,
+   "shard": "s033",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 4819105,
+   "rows": 50000,
+   "shard": "s034",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 19713519,
+   "rows": 50000,
+   "shard": "s035",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 88235901,
+   "rows": 50000,
+   "shard": "s036",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 77918774,
+   "rows": 50000,
+   "shard": "s037",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 37501149,
+   "rows": 50000,
+   "shard": "s038",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 11778795,
+   "rows": 50000,
+   "shard": "s039",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 12148750,
+   "rows": 50000,
+   "shard": "s040",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 17516066,
+   "rows": 50000,
+   "shard": "s041",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 25903671,
+   "rows": 50000,
+   "shard": "s042",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 44343089,
+   "rows": 50000,
+   "shard": "s043",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 60437940,
+   "rows": 50000,
+   "shard": "s044",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 310021235,
+   "rows": 50000,
+   "shard": "s045",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 244483403,
+   "rows": 50000,
+   "shard": "s046",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 57900,
+   "rows": 50000,
+   "shard": "s047",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 184765,
+   "rows": 50000,
+   "shard": "s048",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 2963957,
+   "rows": 50000,
+   "shard": "s049",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 8060412,
+   "rows": 50000,
+   "shard": "s050",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 12504786,
+   "rows": 50000,
+   "shard": "s051",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 120624,
+   "rows": 50000,
+   "shard": "s052",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 220331,
+   "rows": 50000,
+   "shard": "s053",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 647301,
+   "rows": 50000,
+   "shard": "s054",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 430370,
+   "rows": 50000,
+   "shard": "s055",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 246902,
+   "rows": 50000,
+   "shard": "s056",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 222019,
+   "rows": 50000,
+   "shard": "s057",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 402453,
+   "rows": 50000,
+   "shard": "s058",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 461646,
+   "rows": 50000,
+   "shard": "s059",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 420537,
+   "rows": 50000,
+   "shard": "s060",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 653867,
+   "rows": 50000,
+   "shard": "s061",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 814690,
+   "rows": 50000,
+   "shard": "s062",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 713966,
+   "rows": 50000,
+   "shard": "s063",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 971812,
+   "rows": 50000,
+   "shard": "s064",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1261144,
+   "rows": 50000,
+   "shard": "s065",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 786570,
+   "rows": 50000,
+   "shard": "s066",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 941939,
+   "rows": 50000,
+   "shard": "s067",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 886918,
+   "rows": 50000,
+   "shard": "s068",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1390035,
+   "rows": 50000,
+   "shard": "s069",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 1531221,
+   "rows": 50000,
+   "shard": "s070",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 2649813,
+   "rows": 50000,
+   "shard": "s071",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 4443479,
+   "rows": 50000,
+   "shard": "s072",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 14762504,
+   "rows": 50000,
+   "shard": "s073",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 2184363,
+   "rows": 50000,
+   "shard": "s074",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 4313780,
+   "rows": 50000,
+   "shard": "s075",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 2850112,
+   "rows": 50000,
+   "shard": "s076",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 4905743,
+   "rows": 50000,
+   "shard": "s077",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 5793021,
+   "rows": 50000,
+   "shard": "s078",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 6804322,
+   "rows": 50000,
+   "shard": "s079",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 8698962,
+   "rows": 50000,
+   "shard": "s080",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 10548919,
+   "rows": 50000,
+   "shard": "s081",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 17496467,
+   "rows": 50000,
+   "shard": "s082",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 75734686,
+   "rows": 50000,
+   "shard": "s083",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 49070855,
+   "rows": 50000,
+   "shard": "s084",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 13550994,
+   "rows": 50000,
+   "shard": "s085",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 12555984,
+   "rows": 50000,
+   "shard": "s086",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 11610353,
+   "rows": 50000,
+   "shard": "s087",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 13907025,
+   "rows": 50000,
+   "shard": "s088",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 11132319,
+   "rows": 50000,
+   "shard": "s089",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 12798645,
+   "rows": 50000,
+   "shard": "s090",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 11596632,
+   "rows": 50000,
+   "shard": "s091",
+   "valid": 0
+  },
+  {
+   "found": 0,
+   "leaves": 0,
+   "nodes": 80479736,
+   "rows": 46097,
+   "shard": "s092",
+   "valid": 0
+  }
+ ],
+ "shards": 93,
+ "totals": {
+  "found": 0,
+  "leaves": 0,
+  "nodes": 1826743748,
+  "rows": 4646097,
+  "valid": 0
+ }
+}
