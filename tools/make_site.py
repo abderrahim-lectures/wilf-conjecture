@@ -629,18 +629,6 @@ def main():
     for (tex, disp), h in zip(formulas, rendered):
         cache[(tex, disp)] = h
 
-    cards = []
-    for i, p in enumerate(papers, 1):
-        cards.append(
-            f'<article class="paper-card" id="paper-{i}">'
-            f'<h3 class="paper-top"><span class="tag">{p["tag"]}</span><span class="kicker">{esc(p["kicker"])}</span></h3>'
-            f'<p class="simple"><strong>In simple terms.</strong> {render_mixed(p["simple"], cache)}</p>'
-            f'<p class="abstract">{render_mixed(p["abstract"], cache)}</p>'
-            '<div class="paper-actions">'
-            f'<a class="btn primary" href="pdf/{p["pdf"]}">Read PDF</a>'
-            f'<a class="btn" href="https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/paper/{p["slug"]}.tex" target="_blank" rel="noopener">LaTeX source</a>'
-            f'<a class="btn" href="#top">Back to top</a>'
-            '</div></article>')
 
     def lis(items):
         return "".join(f"<li>{render_mixed(t, cache)}</li>" for t in items)
@@ -649,7 +637,7 @@ def main():
     for pno, date, title, text in TIMELINE:
         pdf = papers[pno - 1]["pdf"]
         timeline_items.append(
-            f'<li><div class="tl-head"><span class="tl-date">{esc(date)}</span>'
+            f'<li id="paper-{pno}"><div class="tl-head"><span class="tl-date">{esc(date)}</span>'
             f'<span class="tl-title">{render_mixed(title, cache)}</span></div>'
             f'<div class="tl-text">{render_mixed(text, cache)}'
             f' <a class="tl-pdf" href="pdf/{pdf}">Read the paper (PDF)</a></div></li>')
@@ -723,7 +711,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="description" content="Fifteen self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
+<meta name="description" content="Twenty-seven self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="Eighteen papers, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
 <meta property="og:type" content="website">
@@ -767,7 +755,7 @@ h3{font-size:16px;margin:0 0 8px}
 .prose{max-width:940px;font-size:15.5px}.prose p{margin:0 0 13px}
 .math-display{margin:14px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;text-align:center}
 .timeline{list-style:none;counter-reset:tl;padding:0;margin:0}
-.timeline li{counter-increment:tl;position:relative;padding:0 0 18px 46px;border-left:2px solid var(--line);margin-left:14px}
+.timeline li{counter-increment:tl;position:relative;padding:0 0 18px 46px;border-left:2px solid var(--line);margin-left:14px;scroll-margin-top:74px}
 .timeline li:last-child{border-left-color:transparent;padding-bottom:4px}
 .timeline li::before{content:counter(tl);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin-bottom:3px}
@@ -855,7 +843,7 @@ footer .omm b{color:var(--ink)}
       <a href="#results">Results</a>
       <a href="#conjectures">Conjectures</a>
       <a href="#progress">Progress</a>
-      <a href="#papers">Papers</a>
+      <a href="#timeline">Timeline</a>
       <a href="#axiom-path">Axiom path</a>
       <a href="#references">References</a>
       <a class="gh" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">
@@ -870,11 +858,11 @@ footer .omm b{color:var(--ink)}
   <div class="wrap">
     <span class="eyebrow">Research series · 2026</span>
     <h1>__TITLE__</h1>
-    <p class="sub">Fifteen self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, exact refutations, near-miss structure, and sparse ranges up to depth forty — with an interactive axiom path, Lean checks and exact certificates.</p>
+    <p class="sub">Twenty-seven self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth ten, exact refutations, near-miss structure, and sparse ranges up to depth forty — with an interactive axiom path, Lean checks and exact certificates.</p>
     <div class="authors">Abderrahim Adrabi, Driss Bennis, Brahim Fahid <span>· Mohammed V University in Rabat</span></div>
     <div class="hero-actions">
       <a class="btn primary" href="#results">Results in simple terms</a>
-      <a class="btn" href="#papers">Read the papers</a>
+      <a class="btn" href="#timeline">Timeline of discoveries</a>
       <a class="btn" href="axiom-path.html">Open the interactive axiom path</a>
       <a class="btn" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
@@ -940,14 +928,6 @@ footer .omm b{color:var(--ink)}
       <div><h3>Verified ranges</h3>__RANGES_TABLE__</div>
     </div>
     <div class="box neutral" style="margin-top:6px"><h3>Latest gains</h3><ul>__MILESTONES__</ul></div>
-  </div>
-</section>
-
-<section id="papers">
-  <div class="wrap">
-    <h2>The papers</h2>
-    <p class="sec-sub">Each paper is self-contained, with its own abstract, notation, proofs and bibliography. Every card opens with a plain-language summary.</p>
-    __CARDS__
   </div>
 </section>
 
@@ -1017,7 +997,6 @@ footer .omm b{color:var(--ink)}
                 .replace("__CONJECTURES__", conc_html).replace("__STATUSBAR__", status_bar)
                 .replace("__PROGRESS_TABLE__", progress_table).replace("__RANGES_TABLE__", ranges_table)
                 .replace("__MILESTONES__", lis(MILESTONES))
-                .replace("__CARDS__", "".join(cards))
                 .replace("__REFERENCES__", references_html)
                 .replace("__BIB__", html.escape(BIBTEX))
                 .replace("__NPAPERS__", str(len(papers)))
