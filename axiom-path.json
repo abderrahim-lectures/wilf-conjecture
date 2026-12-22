@@ -17887,7 +17887,7 @@
    "kind": "example",
    "status": "checked",
    "name": "Exhaustive down-set checks of W/LI/BI/KB/SI (d3)",
-   "statement": "Exact C++ checker bicheck_final.cpp: zero failures of W,LI,BI,KB,SI over admissible downsets: m<=15 level1 (1,135,365 configs; 159,766,045 (K,Y) pairs), m<=13 levels1-2 (3,813,792 configs; 360,107,664 pairs), m<=11 levels1-3 (2,761,695), m<=10 levels1-4 (2,384,896), m<=9 levels1-5 (1,923,125); without injectivity but |K|<=m, m<=8 levels1-2 8,912,512 configs. BI equality family m>=12 verified for m=12..80. Independent quick rerun m<=8 level1 PASS.",
+   "statement": "Exact C++ checker bicheck_final.cpp: zero failures of W,LI,BI,KB,SI over admissible downsets: m<=16 level1 (2,061,862 configs; 336,927,003 (K,Y) pairs), m<=13 levels1-2 (3,813,792 configs; 360,107,664 pairs), m<=12 levels1-3 (5,826,573 configs; 413,340,084 pairs), m<=10 levels1-4 (2,384,896), m<=9 levels1-5 (1,923,125); without injectivity but |K|<=m, m<=8 levels1-2 10,270,768 configs total (8,912,512 at m=8). BI equality family m>=12 verified for m=12..80. Independent reruns m<=8 level1 and noinj m<=8 level2 PASS.",
    "depends_on": [
     "prop_m8_d3_boundary_implies_K"
    ],
@@ -17906,6 +17906,31 @@
    ],
    "refs": [],
    "lean": ".ultramath/smxy17dm3/m8/certs/walk_scan.cpp"
+  },
+  {
+   "id": "thm_m8_d3_hrank_rank3",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "H-rank inequality for all N^4 antichains of max rank <=3 and K<=|L| for c<=3m+4 (d3)",
+   "statement": "For every antichain A in the 34-element poset {x in N^4\\{0}:|x|<=3}, sum_{x in A} (|supp x|-1)_+ <= sum_{y in N(A)} b_y(A), where b_y=max_{x>y}(|x|-|y|). Exhaustive exact C++ check hrank_enum3.cpp over 2,154,534 antichains gives worst lhs-rhs=0. Via Remark 4.1 (D_y>=|x|-|y|) this implies the boundary inequality BI and hence K<=|L| at n=5 whenever max_{I_small}|x|<=3, in particular whenever c<=3m+4 (new q=4 sliver rho in {m-4,m-3,m-2}). (H-rank) fails in B_6 (15 edges vs capacity 8).",
+   "depends_on": [
+    "prop_m8_d3_boundary_implies_K"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/certs/hrank_enum3.cpp"
+  },
+  {
+   "id": "thm_m8_d3_c_le_3m4",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "K<=|L| at n=5 for c<=3m+4 (q<=3 or q=4 thin sliver) (d3)",
+   "statement": "Every numerical semigroup with n=|P cap L|=5 and c<=3m+4 satisfies K<=|L|. Proof: any word x in I_small with |x|>=4 has w(x)>=4(m+1)=4m+4>(3m+4)+m-1>=M, so max rank<=3; Remark 4.1 plus H-rank rank<=3 (2,154,534 antichains) gives BI and Hall, hence K<=|L|. Contains prior q<=3 theorem and adds q=4 c in {3m+2,3m+3,3m+4}.",
+   "depends_on": [
+    "thm_m8_d3_hrank_rank3",
+    "thm_m6_kk_n5_q23"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxy17dm3/m8/certs/hrank_enum3.cpp"
   }
  ]
 }
