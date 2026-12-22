@@ -1,0 +1,342 @@
+{
+  "all_checks_passed": true,
+  "arithmetic": "exact Python integers only; no floating point",
+  "box": {
+    "C1_violations": 0,
+    "C2_violations_q_ge_4": 0,
+    "H_sign_counts": {
+      "neg": 11552,
+      "pos": 10605,
+      "zero": 2940
+    },
+    "J_sign_counts": {
+      "neg": 23450,
+      "pos": 28,
+      "zero": 1619
+    },
+    "T_equality_witnesses": [
+      {
+        "e": 2,
+        "k": [
+          1,
+          2
+        ],
+        "m": 3,
+        "n": 2,
+        "p": 0,
+        "q": 2,
+        "rho": 0,
+        "|L|": 3
+      },
+      {
+        "e": 2,
+        "k": [
+          2,
+          4
+        ],
+        "m": 3,
+        "n": 2,
+        "p": 0,
+        "q": 4,
+        "rho": 0,
+        "|L|": 6
+      },
+      {
+        "e": 2,
+        "k": [
+          3,
+          1
+        ],
+        "m": 3,
+        "n": 2,
+        "p": 0,
+        "q": 3,
+        "rho": 1,
+        "|L|": 4
+      },
+      {
+        "e": 2,
+        "k": [
+          5,
+          2
+        ],
+        "m": 3,
+        "n": 2,
+        "p": 0,
+        "q": 5,
+        "rho": 1,
+        "|L|": 7
+      },
+      {
+        "e": 2,
+        "k": [
+          1,
+          2,
+          3
+        ],
+        "m": 4,
+        "n": 2,
+        "p": 0,
+        "q": 3,
+        "rho": 0,
+        "|L|": 6
+      },
+      {
+        "e": 2,
+        "k": [
+          5,
+          3,
+          1
+        ],
+        "m": 4,
+        "n": 2,
+        "p": 0,
+        "q": 5,
+        "rho": 2,
+        "|L|": 9
+      },
+      {
+        "e": 2,
+        "k": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "m": 5,
+        "n": 2,
+        "p": 0,
+        "q": 4,
+        "rho": 0,
+        "|L|": 10
+      },
+      {
+        "e": 2,
+        "k": [
+          4,
+          1,
+          5,
+          2
+        ],
+        "m": 5,
+        "n": 2,
+        "p": 0,
+        "q": 5,
+        "rho": 1,
+        "|L|": 12
+      },
+      {
+        "e": 2,
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "m": 6,
+        "n": 2,
+        "p": 0,
+        "q": 5,
+        "rho": 0,
+        "|L|": 15
+      }
+    ],
+    "T_violations": 0,
+    "implication_checks": 25097,
+    "m_max": 8,
+    "m_min": 2,
+    "max_k": 5,
+    "min_C1slack": 0,
+    "min_C2slack_all_q_ge_2": -2,
+    "min_C2slack_q_ge_4": 0,
+    "min_Tslack": 0,
+    "q_ge_2": 25097,
+    "q_ge_4": 23189,
+    "total_valid_kunz": 25104
+  },
+  "schema": "m8_d5_exact_certificate_v1",
+  "witnesses": {
+    "C3_scalar_excess_W2": {
+      "F": 19,
+      "Tslack": 25,
+      "W": 28,
+      "W0": 24,
+      "c": 20,
+      "e": 6,
+      "ideal": {
+        "B": [
+          6,
+          25
+        ],
+        "D": [
+          0,
+          14,
+          15,
+          16,
+          17
+        ],
+        "alpha": 0,
+        "beta2": 8,
+        "delta": 5,
+        "lhs": 40,
+        "r": 2,
+        "rhs": 88,
+        "slack": 48
+      },
+      "k": [
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "m": 6,
+      "n": 5,
+      "note": "2*beta=8 > 2*tau=6; C3(E) requires W>=4 while T gives only W>=3 as a scalar bound",
+      "p": 1,
+      "q": 4,
+      "rho": 4,
+      "source": "m=6, Kunz k=(4,2,2,2,2), B=[6,25]",
+      "tau": 3,
+      "w": [
+        0,
+        25,
+        14,
+        15,
+        16,
+        17
+      ],
+      "|L|": 8
+    },
+    "C3_scalar_insufficiency_W1": {
+      "Tslack": 9,
+      "W": 10,
+      "W0": 8,
+      "c": 14,
+      "e": 4,
+      "k": [
+        4,
+        2,
+        2
+      ],
+      "m": 4,
+      "max_beta2_all_in_S_ideals": 0,
+      "max_beta2_alpha0": 0,
+      "max_beta2_data": {
+        "B": [
+          16,
+          17,
+          14,
+          15
+        ],
+        "alpha": 0,
+        "beta2": 0,
+        "delta": 6,
+        "ks": [
+          4,
+          0,
+          1,
+          1
+        ],
+        "slack": 20
+      },
+      "n": 3,
+      "note": "for every proper E subset S one has 2*beta_E <= 0 (exhaustive k_r<=8 plus tail bound), while 2*tau=2; hence the C3 scalar bounds for E subset S do not imply W>=tau=1",
+      "number_of_L_downsets_checked": 16,
+      "number_of_in_S_ideals_checked": 723,
+      "p": 1,
+      "q": 4,
+      "rho": 2,
+      "s": 0,
+      "source": "m=4, Kunz k=(4,2,2)",
+      "tail_bound": {
+        "2beta_upper_bound": -39,
+        "alpha_lower_bound_if_k_ge_9": 19,
+        "min_w_all": 0
+      },
+      "tau": 1,
+      "threshold_K": 8,
+      "w": [
+        0,
+        17,
+        10,
+        11
+      ],
+      "|L|": 6
+    },
+    "known_near_misses": [
+      {
+        "C1slack": 35,
+        "C2slack": 20,
+        "H": -17,
+        "K": 32,
+        "Tslack": 3,
+        "W": 35,
+        "W0": -1,
+        "c": 56,
+        "e": 7,
+        "k": [
+          4,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          1,
+          1,
+          4,
+          4,
+          4,
+          4
+        ],
+        "m": 14,
+        "n": 3,
+        "name": "<14,22,23> U [56,inf)",
+        "p": 4,
+        "q": 4,
+        "rho": 0,
+        "|L|": 13
+      },
+      {
+        "C1slack": 101,
+        "C2slack": 53,
+        "H": -50,
+        "K": 98,
+        "Tslack": 3,
+        "W": 71,
+        "W0": -1,
+        "c": 90,
+        "e": 7,
+        "k": [
+          5,
+          4,
+          4,
+          4,
+          4,
+          5,
+          1,
+          1,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          2,
+          2,
+          4,
+          4
+        ],
+        "m": 19,
+        "n": 3,
+        "name": "<19,26,27> U [90,inf)",
+        "p": 4,
+        "q": 5,
+        "rho": 5,
+        "|L|": 23
+      }
+    ]
+  }
+}

@@ -1,0 +1,787 @@
+% Version: v1 (2026-12-22) - initial version
+% Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved project results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The shallow target W_0(S) >= -p_q(S) in Wilf's conjecture: structural reductions, logical relations and the gap to Wilf},pdfauthor={Abderrahim Adrabi, Driss Bennis, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/22}
+
+\begin{document}
+\title{The shallow target $W_0(S)\ge -p_q(S)$ in Wilf's conjecture: structural reductions, logical relations and the gap to Wilf}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Driss Bennis\textsuperscript{a}\thanks{CONTACT D. Bennis. Email: driss.bennis@um5r.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{6pt}
+\begin{abstract}
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q=\lceil c/m\rceil$, remainder $\rho=qm-c$, primitive set $P$ and $L=S\cap[0,c)$. Write $n=|P\cap L|$, $e=|P|$, $p_q=|P\cap[c,c+m)|$, $W_0(S)=n|L|-q\,d_q+\rho$ and $W(S)=e|L|-c$. The shallow target is the inequality $W_0(S)\ge -p_q(S)$ for every numerical semigroup. We study what this target reduces to and how it relates to three open inequalities. For every semigroup with $|L|=q$ we prove $W_0=W=\rho$, $n=1$, $p_q=m-1$, $d_q=1$ and positive target slack. We prove that every semigroup with $|L|\le q+1$ satisfies the target and $W(S)\ge0$. Along the tree edge from a parent $R$ to $S=R\setminus\{x\}$ we prove an exact formula for $\sigma_T(S)-\sigma_T(R)$. We bound its decrease by $1$ when $r=1$ and by $q+2$ when $r=0$. We deduce a dichotomy for a minimal-genus target counterexample. In type (I) one has $r=1$, $\sigma_T(R)=0$, $\sigma_T(S)=-1$ and zero nonnegative edge terms. In type (II) one has $r=0$, $0\le\sigma_T(R)\le q+1$ and an explicit bound on the edge terms. Along conductor truncation $T$ we prove an exact formula for $\sigma_T(T)-\sigma_T(S)$. We prove that a minimal-depth target counterexample satisfies $q\,p_{q-1}+(q+1)\alpha_q\ge1+(n-1)H+p_{q-1}|L(T)|$. If $p_{q-1}=0$, then $\alpha_q\ge1$ and $(n-1)H\le(q+1)\alpha_q-1$. We prove a multi-step truncation formula for $\sigma_T(U_Q)$ at every intermediate depth $Q$. A proper gluing $S=k_1S_1+k_2S_2$ preserves target failures downwards. If $\sigma_T(S)<0$, then $\sigma_T(S_i)<0$ for some $i$ and $|L(S_i)|<|L(S)|$. No target counterexample minimal in $|L|$ is a proper gluing. For the shifted family we prove the exact Ap\'ery profile $\alpha_0=1$, $\alpha_1=n-1$, $\alpha_2=0$, $\alpha_{r+1}=|rB|$ and $d_q=n+\sum_{r=2}^{q-1}|rB|$. We evaluate $\sigma_T(S)=2(m-K)-\mathcal R(B)$ on the shifted family. We prove that the target holds for every shifted semigroup with $|B|=2$ at depth at least four. We prove that it also holds when $n\ge q+1$ at depth at least five. We define three slacks that compare the target with the inequalities $eD_q\ge qs$, criterion (C), and a downset inequality for proper ideals. For $q\ge2$, we prove that $\sigma_T(S)\ge0$ implies $\sigma_1(S)\ge0$, that is, $eD_q\ge qs$. We prove that $eD_q\ge qs$ implies the target when $\kappa=p_q(D_q-1)+(n-1)\rho\le0$. For $q\ge4$ with $\eta\ge0$, we prove that $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ implies $W_0(S)+p_q(S)\ge0$. For $q\ge4$ with $\eta\le0$, we prove that $W_0(S)+p_q(S)\ge0$ implies $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $q\ge4$ with $\eta=0$, we prove that $W_0(S)+p_q(S)\ge0$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ are equivalent. For $q\ge4$, if $e\ge q$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$, then $eD_q\ge qs$. For $q\ge4$, if $(q-e)\Sigma\ge(e-1)\rho$ and $eD_q\ge qs$, then $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $S_1=\langle4,10,11,17\rangle$ we prove $\sigma_T=9$, $\tau=1$ and $\beta_E\le0$ for every proper $S_1$-ideal $E$. For $S_2=\langle6,14,15,16,17,25\rangle$ we prove $\sigma_T=25$, $\tau=3$, and $\beta_E=4$ for the ideal with minimal generator $C=\{6,25\}$. For a proper $S$-ideal $E$, if $2\tau\ge(e-r)\ell-(e+r-2)\alpha_E$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. If $r\ge e$ and $|L|\ge q+1$, then $\sigma_T(S)\ge0$ implies the downset inequality for $E$. For a proper $S$-ideal $E$, we prove that $\beta_E\ge\tau$ and (C3) for $E$ imply $\sigma_T(S)\ge0$. We state three sharpened inequalities that each imply the target. We prove that (C1), (C2) and a downset inequality for $E$ with $\max(-(e-1)\rho,(e-q)\Sigma,\beta_E)\ge\tau$ imply the target. We prove that $\sigma_T(S)\ge0$ implies $W(S)\ge0$ for every numerical semigroup. We prove that every target counterexample satisfies $q\ge4$, $n\ge3$, $|L|\ge q+2$, $W_0<0$ and $|W_0|>p_q$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity and let $c=\max(\mathbb N\setminus S)+1$ be its conductor. Let $P$ be its set of primitive elements and let $e=|P|$ be its embedding dimension. We write $L=S\cap[0,c)$ and $n=|P\cap L|$. The question of Wilf asks whether $e|L|\ge c$ always holds; see the survey \cite{Delgado2020Survey}. The number $W(S)=e|L|-c$ is the Wilf number.
+
+Following Eliahou \cite{Eliahou2018}, let $q=\lceil c/m\rceil$ be the depth and let $\rho=qm-c$. Let $p_q=|P\cap[c,c+m)|$ and let $d_q$ be the number of decomposable elements in the last level. The Eliahou number of Eliahou and Fromentin \cite{EliahouFromentin2019} is
+\[
+W_0(S)=n|L|-q\,d_q+\rho.
+\]
+By Proposition \ref{prop:22}, $W(S)=W_0(S)+p_q(|L|-q)$. This paper is part of a series of papers towards a solution of the conjecture of Wilf.
+
+We study the shallow target
+\begin{equation}
+\label{eq:target}
+W_0(S)+p_q(S)\ge0
+\end{equation}
+for every numerical semigroup $S$. We write $\sigma_T(S)=W_0(S)+p_q(S)$ for its slack. We state the target as Conjecture \ref{conj:target}. We prove that a proof of the target would prove the conjecture of Wilf for every numerical semigroup (Theorem \ref{thm:targetwilf}). We also prove that any counterexample to the target must satisfy $q\ge4$, $n\ge3$, $|L|\ge q+2$, $W_0<0$ and $|W_0|>p_q$ (Corollary \ref{cor:targetcpex}). In the range $|L|\ge q+2$ the target asks for the additional margin $W(S)\ge p_q(S)(|L|-q-1)$. For $|L|\le q+1$ we prove the target directly or from the sparse bound of \cite{WilfCompletionFrontier}.
+
+We also study three related open statements. Put $s=m-e$ and $D_q=|L|-q+\rho$. We call the first
+\begin{equation}
+\label{eq:C1}
+eD_q\ge q s.
+\end{equation}
+For $q\ge4$ let $D_\alpha=\sum_{i=1}^{q-2}(q-1-i)\alpha_i$ with the Ap\'ery counts $\alpha_i$ of Section \ref{sec:notation}. The second is the criterion
+\begin{equation}
+\label{eq:C2}
+q\alpha_q\le eD_\alpha+q(n-1)+\rho.
+\end{equation}
+For a proper $S$-ideal $E$ we call the third a downset inequality. We write $U=S\setminus E$, $\delta=|U|$, let $r$ be the minimal number of $S$-ideal generators of $E$, and put $\alpha_E=\max(0,\max U-(c-1))$. Then the third is
+\begin{equation}
+\label{eq:C3}
+(e+r)\delta\le 2r|L|+2(e+r-1)\alpha_E+2W(S).
+\end{equation}
+We call these statements (C1), (C2) and (C3). We leave all three open. We determine which logical implications hold between the target and each of them (Section \ref{sec:logical}). We also record the exact scalar corrections that make each implication valid (Proposition \ref{prop:sharpened}).
+
+Section \ref{sec:notation} fixes the notation and recalls the results of the series that later sections use. Section \ref{sec:boundary} proves the target for $|L|=q$ and $|L|\le q+1$, and proves the tree-edge and truncation formulas. Section \ref{sec:gluing} proves the gluing descent and treats the shifted family. Section \ref{sec:logical} proves the relations between the target and (C1), (C2), (C3), the two witnesses and the combined criterion. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and recalled results}
+\label{sec:notation}
+
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$ and embedding dimension $e=|P|$. Put $q=\lceil c/m\rceil$, $\rho=qm-c\in[0,m-1]$, $L=S\cap[0,c)$ and $\ell=|L|$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+We call $(p_1,\dots,p_{q-1})$ the profile of $S$. Then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$ and $e=n+p_q$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$. Put $X_j=X\cap I_j$, $\alpha_0=1$, $\alpha_j=|X_j|$ for $1\le j\le q-1$, and $\alpha_q=|X_q\setminus P|$. Let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$ and let $d_q=|D\cap I_q|$. Put
+\[
+\Sigma=\sum_{i=1}^{q-1}\alpha_i,\qquad
+D_\alpha=\sum_{i=1}^{q-2}(q-1-i)\alpha_i,\qquad
+\Delta=\ell-q,\qquad
+s=m-e.
+\]
+Let $D_q=\Delta+\rho$ and $\Lambda=c-n\ell$. We write $W(S)=e\ell-c$ for the Wilf number and $W_0(S)=n\ell-q\,d_q+\rho$ for the Eliahou number. Let $\sigma_T(S)=W_0(S)+p_q(S)$, and let $\tau=p_q(\ell-q-1)$; then $W(S)=\sigma_T(S)+\tau$.
+
+We recall the Ap\'ery identities of Eliahou.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup of depth $q$ and put $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+We recall the bound at depths at most three.
+
+\begin{theorem}[{\cite[Theorem 1.3]{EliahouFromentin2019}}]
+\label{thm:ef13}
+Let $S$ be a numerical semigroup with $q(S)\le3$. Then $W_0(S)\ge0$.
+\end{theorem}
+
+We next derive the profile identities used in the rest of the paper.
+
+\begin{lemma}
+\label{lem:profid}
+Let $S$ have depth $q\ge2$. Then $\ell=q+\Sigma+D_\alpha$ and $d_q=m-p_q$.
+\end{lemma}
+
+\begin{proof}
+By Proposition \ref{prop:45} we have $d_q=\sum_{i=0}^q\alpha_i$ and $\ell=\sum_{i=0}^{q-1}(q-i)\alpha_i$. Also $|X|=m$. The set $X$ is the disjoint union of $X_0,\dots,X_{q-1}$, the elements of $X_q\setminus P$, and the primitive elements of $X\cap I_q$. Every primitive element of $P_q$ lies in $X$, because $x-m\notin S$ for $x\in P$ and $x-m\in S$ would decompose $x$. Hence $m=\sum_{i=0}^q\alpha_i+p_q$, and therefore $d_q=m-p_q$. The formula $\ell=q+\Sigma+D_\alpha$ follows from $\alpha_0=1$ and $D_\alpha=\sum_{i=1}^{q-2}(q-1-i)\alpha_i$ by grouping $\ell=q+\sum_{i=1}^{q-1}((q-1-i)+1)\alpha_i$.
+\end{proof}
+
+We next express the remaining invariants and the Wilf number in these counts.
+
+\begin{lemma}
+\label{lem:profileW}
+Let $S$ have depth $q\ge2$. Then $m=1+\Sigma+\alpha_q+p_q$, $s=1+\Sigma+\alpha_q-n$, $n\le\Sigma+1$ and
+\[
+W(S)=(e-q)\Sigma+eD_\alpha+q(n-1-\alpha_q)+\rho.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $m=d_q+p_q$, Proposition \ref{prop:45} gives $m=1+\Sigma+\alpha_q+p_q$. Then $s=m-e=(1+\Sigma+\alpha_q+p_q)-(n+p_q)=1+\Sigma+\alpha_q-n$. For every element $x\in X\cap I_1$ we have $x<2m-\rho\le2m$ and $x\ne m$, so $x$ is primitive. Conversely every primitive in $I_1$ other than $m$ lies in $X$ by the argument of Lemma \ref{lem:profid}. Hence $\alpha_1=p_1-1$. For $2\le j\le q-1$, every primitive in $P_j$ lies in $X_j$, so $p_j\le\alpha_j$. Therefore $n=p_1+\sum_{j=2}^{q-1}p_j\le(\alpha_1+1)+\sum_{j=2}^{q-1}\alpha_j=\Sigma+1$. Finally, Proposition \ref{prop:22} and Lemma \ref{lem:profid} give
+\[
+\begin{aligned}
+W(S)&=n\ell-q(m-p_q)+\rho+p_q(\ell-q)\\
+&=n(q+\Sigma+D_\alpha)-q(1+\Sigma+\alpha_q+p_q)+q p_q+\rho+p_q(\Sigma+D_\alpha),
+\end{aligned}
+\]
+and grouping terms gives $W(S)=(e-q)\Sigma+eD_\alpha+q(n-1-\alpha_q)+\rho$.
+\end{proof}
+
+We recall the truncation invariants of the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 3.1]{WilfNearMissTruncation}}]
+\label{lem:truncation}
+Let $S$ have depth $q\ge4$, and let $T$ be its conductor truncation. Then $T$ is a numerical semigroup of depth $q-1$ with the same $m$ and $\rho$. For $0\le j\le q-2$ one has $P_j(T)=P_j(S)$ and $X_j(T)=X_j(S)$.
+\end{lemma}
+
+We next recall the remaining truncation invariants.
+
+\begin{lemma}[{\cite[Lemma 3.2]{WilfNearMissTruncation}}]
+\label{lem:truncinv}
+Under the hypotheses of Lemma \ref{lem:truncation},
+\[
+p_{q-1}(T)=p_{q-1}+p_q+\alpha_q,\qquad \alpha_{q-1}(T)=\alpha_{q-1}-p_{q-1},
+\]
+\[
+|L(T)|=|L|-H,\qquad e(T)=e+\alpha_q,\qquad n(T)=n-p_{q-1},
+\]
+where $H=\sum_{i=0}^{q-1}\alpha_i$.
+\end{lemma}
+
+We next recall the exact transfer formula for $W_0$ along a tree edge. We write $R$ for the parent semigroup of the source; the source calls it $P$.
+
+\begin{theorem}[{\cite[Theorem 3.5]{WilfGraphType}}]
+\label{thm:w0transfer}
+Let $R$ have $q(R)\ge2$, and let $S=R\setminus\{x\}$ with $x\in P_q(R)$ and $x\ne m$. Put $\delta=x-c(R)$, $\mu=|\{p\in P_q(R):p<x\}|$ and $\varepsilon=q(S)-q(R)$. Put $r=e(S)-e(R)+1$. Then
+\[
+W_0(S)-W_0(R)=\delta(n-1)+\mu(\ell+\delta-q)+q(r-1)-1+\varepsilon p_q(S).
+\]
+\end{theorem}
+
+We next recall the truncation chain at an intermediate depth.
+
+\begin{lemma}[{\cite[Lemma 2.5]{WilfTopheavyBoundary}}]
+\label{lem:truncchain}
+Let $S$ have depth $q\ge2$ and remainder $\rho$, and fix $2\le Q\le q-1$. Put $U_Q=(S\cap[0,Qm-\rho))\cup[Qm-\rho,\infty)$. Then $U_Q$ has multiplicity $m$, conductor $Qm-\rho$, depth $Q$ and remainder $\rho$. For $1\le j\le Q-1$ one has $X_j(U_Q)=X_j(S)$ and $P_j(U_Q)=P_j(S)$. Also
+\[
+\alpha_Q(U_Q)=\alpha_Q(S)-p_Q(S),\qquad
+p_Q(U_Q)=p_Q(S)+p_q(S)+\sum_{j=Q+1}^{q}\alpha_j(S).
+\]
+\end{lemma}
+
+We recall the gluing formulas of the series.
+
+\begin{theorem}[{\cite[Theorem 8.1]{WilfCodimensionStratified}}]
+\label{thm:gluingformulas}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing with $m=k_1m_1$. Then
+\[
+c(S)=k_1c_1+k_2c_2+(k_1-1)(k_2-1),
+\]
+\[
+|L(S)|=k_1|L(S_1)|+k_2|L(S_2)|+\frac{(k_1-1)(k_2-1)}{2}.
+\]
+\end{theorem}
+
+We next recall that every primitive of a proper gluing lies below the conductor.
+
+\begin{corollary}[{\cite[Corollary 8.2]{WilfCodimensionStratified}}]
+\label{cor:gluingeliahou}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing. Then every primitive element of $S$ lies below $c(S)$. Hence $n(S)=e(S)$, $p_q(S)=0$, $d_q(S)=m$ and $W_0(S)=W(S)$.
+\end{corollary}
+
+We next recall the embedding dimension of a proper gluing.
+
+\begin{lemma}[{\cite[Lemma 8.3]{WilfCodimensionStratified}}]
+\label{lem:gluinge}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing. Then $e(S)=e_1+e_2-\delta$ with $\delta\in\{0,1\}$. Also $\delta=1$ if and only if $k_2\in P(S_1)$ or $k_1\in P(S_2)$.
+\end{lemma}
+
+We next record the exact formula for the Wilf number of a proper gluing.
+
+\begin{lemma}[{\cite[Lemma 8.4]{WilfCodimensionStratified}}]
+\label{lem:gluingW}
+With the hypotheses of Theorem \ref{thm:gluingformulas}, one has
+\[
+\begin{aligned}
+W(S)&=k_1W(S_1)+k_2W(S_2)+k_1(e-e_1)|L(S_1)|\\
+&\quad+k_2(e-e_2)|L(S_2)|+\frac{(e-2)(k_1-1)(k_2-1)}{2}.
+\end{aligned}
+\]
+\end{lemma}
+
+We recall the all-depth sparse bound of the series.
+
+\begin{theorem}[{\cite[Theorem 4.2]{WilfCompletionFrontier}}]
+\label{thm:sparseall}
+Every numerical semigroup $S$ with $q(S)\ge2$ and $|L(S)|\le3q(S)-1$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+We recall the bound for two left primitives.
+
+\begin{theorem}[{\cite[Theorem 1.2]{WilfN2}}]
+\label{thm:n2}
+Let $S$ be a numerical semigroup with $q(S)\ge2$ and $|P\cap L|=2$. Then $W_0(S)\ge0$.
+\end{theorem}
+
+We also recall the standard Ap\'ery update along a tree edge: if $x\in P_q(R)$ and $x\ne m$, then $\Ap(S,m)=(\Ap(R,m)\setminus\{x\})\cup\{x+m\}$ and $p_q(S)=p_q(R)+r-1-\mu$ with the notation of Theorem \ref{thm:w0transfer}; see \cite[\S 3]{WilfGraphType}. We now define the three open inequalities.
+
+\begin{definition}
+\label{def:open}
+Let $S$ be a numerical semigroup with depth $q$, $s=m-e$ and $D_q=|L|-q+\rho$. The statement (C1) is $eD_q\ge qs$. For $q\ge4$ the statement (C2) is $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. Let $E$ be a proper $S$-ideal, let $C$ be its minimal $S$-ideal generating set, put $r=|C|$, $U=S\setminus E$, $\delta=|U|$ and $\alpha_E=\max(0,\max U-(c-1))$. The statement (C3) for $E$ is $(e+r)\delta\le2r\ell+2(e+r-1)\alpha_E+2W(S)$.
+\end{definition}
+
+We call a semigroup $S$ a target counterexample when $\sigma_T(S)<0$. We call it a target counterexample of minimal genus when no target counterexample has smaller genus, and of minimal depth when no target counterexample has smaller depth.
+
+We next state the central open statement of the paper.
+
+\begin{conjecture}
+\label{conj:target}
+Every numerical semigroup $S$ satisfies $W_0(S)\ge -p_q(S)$.
+\end{conjecture}
+
+\section{Boundary cases and structural reductions}
+\label{sec:boundary}
+
+We first treat the boundary value $|L|=q$.
+
+\begin{proposition}
+\label{prop:Lq}
+Let $S$ be a numerical semigroup with $q\ge2$ and $|L|=q$. Then $S$ is the ordinary semigroup $\langle m\rangle\cup[c,\infty)$. Its counts are $n=1$, $p_q=m-1$ and $d_q=1$. Also $W_0(S)=W(S)=\rho$ and $\sigma_T(S)=m+\rho-1>0$.
+\end{proposition}
+
+\begin{proof}
+The elements $0,m,2m,\dots,(q-1)m$ lie in $S$ and are smaller than $c$, because $(q-1)m<c\le qm$. Since $|L|=q$, these are all the elements of $L$. Hence all elements of $S$ below $c$ are multiples of $m$, while all integers at least $c$ belong to $S$ by definition of the conductor. Thus $S=\langle m\rangle\cup[c,\infty)$. For $1\le r<m$ let $w_r$ be the least element of $S$ in the residue class $r$ modulo $m$. Since all elements of $S$ below $c$ are multiples of $m$, we have $w_r\in[c,c+m)$. Suppose $w_r=u+v$ with $u,v\in S\setminus\{0\}$. If one summand is at least $c$, then the sum is at least $c+m>w_r$. If both summands are multiples of $m$, the sum is congruent to $0$ modulo $m$. Both cases are impossible. Hence every $w_r$ is primitive, and so is $m$. Every element at least $c+m$ is a sum of $m$ and an element of $S$, so it is not primitive. Thus $P=\{m\}\cup\{w_1,\dots,w_{m-1}\}$. It follows that $n=1$, $e=m$, $p_q=m-1$ and $d_q=m-p_q=1$. Substitution gives $W_0(S)=q-q+\rho=\rho$ and $W(S)=e\ell-c=mq-c=\rho$. The target slack is $m+\rho-1>0$ because $m\ge2$ and $\rho\ge0$.
+\end{proof}
+
+We next treat $|L|\le q+1$.
+
+\begin{proposition}
+\label{prop:Lq1}
+Let $S$ be a numerical semigroup with $q\ge2$ and $|L|\le q+1$. Then the target slack satisfies $\sigma_T(S)\ge0$. The Wilf number also satisfies $W(S)\ge0$.
+\end{proposition}
+
+\begin{proof}
+The elements $0,m,\dots,(q-1)m$ lie in $L$, so $|L|\ge q$. If $|L|=q$, Proposition \ref{prop:Lq} gives $W(S)=\rho\ge0$ and $\sigma_T(S)>0$. If $|L|=q+1$, then $W(S)=W_0(S)+p_q(S)=\sigma_T(S)$. Also $q+1\le3q-1$ for $q\ge2$, so $|L|\le3q-1$. Theorem \ref{thm:sparseall} gives $W(S)\ge0$, and therefore $\sigma_T(S)\ge0$.
+\end{proof}
+
+We next prove a useful implication between the Wilf number and the target slack.
+
+\begin{lemma}
+\label{lem:equiv}
+Let $S$ be a numerical semigroup. If $W(S)<0$, then $|L(S)|\ge q(S)+1$ and $\sigma_T(S)<0$.
+\end{lemma}
+
+\begin{proof}
+For $q=1$ we have $c=m$, $S=\{0\}\cup[m,\infty)$, $P=\{m,m+1,\dots,2m-1\}$ and $W(S)=m\cdot1-m=0$. Hence we may assume $q\ge2$. If $|L|=q$, Proposition \ref{prop:Lq} gives $W(S)=\rho\ge0$, a contradiction. Since $|L|\ge q$ always, we get $|L|\ge q+1$. Now $W(S)=W_0(S)+p_q(|L|-q)=\sigma_T(S)+p_q(|L|-q-1)$, with $p_q\ge0$ and $|L|-q-1\ge0$. Hence $W(S)<0$ forces $\sigma_T(S)\le W(S)<0$.
+\end{proof}
+
+We next prove the tree-edge target-slack formula.
+
+\begin{lemma}
+\label{lem:treeedge}
+Let $R$ have $q(R)\ge2$, and let $S=R\setminus\{x\}$ with $x\in P_q(R)$ and $x\ne m$. Put $\delta=x-c(R)$, $\mu=|\{p\in P_q(R):p<x\}|$, $r=e(S)-e(R)+1$ and $\varepsilon=q(S)-q(R)$. Then, with $q=q(R)$, $n=n(R)$ and $\ell=\ell(R)$,
+\[
+\sigma_T(S)-\sigma_T(R)=\delta(n-1)+\mu(\ell+\delta-q-1)+(q+1)(r-1)-1+\varepsilon p_q(S).
+\]
+\end{lemma}
+
+\begin{proof}
+By Theorem \ref{thm:w0transfer},
+\[
+W_0(S)-W_0(R)=\delta(n-1)+\mu(\ell+\delta-q)+q(r-1)-1+\varepsilon p_q(S).
+\]
+The Ap\'ery update quoted in \cite[\S 3]{WilfGraphType} gives $p_q(S)-p_q(R)=r-1-\mu$. Adding this to the previous identity gives
+\[
+\sigma_T(S)-\sigma_T(R)=\delta(n-1)+\mu(\ell+\delta-q-1)+(q+1)(r-1)-1+\varepsilon p_q(S).
+\]
+\end{proof}
+
+We next bound the decrease of the target slack.
+
+\begin{corollary}
+\label{cor:edgeinc}
+Under the hypotheses of Lemma \ref{lem:treeedge}, one has $\sigma_T(S)-\sigma_T(R)\ge-1$ when $r=1$ and $\sigma_T(S)-\sigma_T(R)\ge-(q+2)$ when $r=0$.
+\end{corollary}
+
+\begin{proof}
+In the formula of Lemma \ref{lem:treeedge} the terms $\delta(n-1)$, $\mu(\ell+\delta-q-1)$ and $\varepsilon p_q(S)$ are nonnegative as follows. We have $\delta\ge0$ and $n\ge1$. If $\mu>0$, then $x>c(R)$ and $\delta\ge1$; since $\ell\ge q$, we get $\ell+\delta-q-1\ge0$. Hence $\mu(\ell+\delta-q-1)\ge0$. Also $\varepsilon p_q(S)\ge0$. The remaining term is $(q+1)(r-1)-1$, which equals $-1$ when $r=1$ and $-(q+2)$ when $r=0$.
+\end{proof}
+
+We next apply this bound to a minimal-genus counterexample. For a numerical semigroup $S$ we write $f(S)=c(S)-1$ for its Frobenius number.
+
+\begin{corollary}
+\label{cor:minimalgenus}
+Let $S$ be a target counterexample of minimal genus and put $R=S\cup\{f(S)\}$ and $x=f(S)$. Then $q(S)\ge4$, and exactly one of the following holds. (I) $r=1$, $\sigma_T(R)=0$, $\sigma_T(S)=-1$ and $\delta(n-1)=\mu(\ell+\delta-q-1)=\varepsilon p_q(S)=0$. (II) $r=0$ and $0\le\sigma_T(R)\le q+1$, and $\delta(n-1)+\mu(\ell+\delta-q-1)+\varepsilon p_q(S)\le q+1-\sigma_T(R)$.
+\end{corollary}
+
+\begin{proof}
+If $q(S)\le3$, then Theorem \ref{thm:ef13} gives $W_0(S)\ge0$ and hence $\sigma_T(S)\ge0$, a contradiction. Thus $q(S)\ge4$. The set $R=S\cup\{f(S)\}$ is a numerical semigroup of genus one less than $S$, because $f(S)$ is the largest gap of $S$. We have $q(R)\ge3$. Indeed, if $q(R)\le2$, then $R$ contains $[2m,\infty)$ and hence $S$ contains $[2m,c-2]$. Since $c-1\ge3m$ and $m\in S$, we get $c-1-m\in[2m,c-2]\subset S$, so $c-1=m+(c-1-m)\in S$, a contradiction. Also $x=f(S)\ne m(R)$, because $m(S)\in S\subset R$ is a positive element smaller than $f(S)$. By minimality of the genus, $\sigma_T(R)\ge0$ and $\sigma_T(S)\le-1$. We apply Lemma \ref{lem:treeedge} with parent $R$. Here $r\in\{0,1\}$, because removing one primitive changes the embedding dimension by at most one. If $r=1$, then $\sigma_T(S)\ge\sigma_T(R)-1$ by Corollary \ref{cor:edgeinc}. Since $\sigma_T(S)\le-1\le\sigma_T(R)-1$, we get $\sigma_T(R)=0$, $\sigma_T(S)=-1$, and the three nonnegative terms vanish. If $r=0$, then $\sigma_T(S)\ge\sigma_T(R)-(q+2)$ gives $\sigma_T(R)\le q+1$, and rewriting the formula of Lemma \ref{lem:treeedge} gives the displayed inequality.
+\end{proof}
+
+We next prove the one-step truncation formula for the target slack.
+
+\begin{lemma}
+\label{lem:truncformula}
+Let $S$ have depth $q\ge4$ and let $T$ be its conductor truncation. Put $H=\sum_{i=0}^{q-1}\alpha_i$. Then
+\[
+\sigma_T(T)-\sigma_T(S)=q\,p_{q-1}+(q+1)\alpha_q+(1-n)H-p_{q-1}\ell(T).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a=p_{q-1}$, $b=p_q$ and $\alpha=\alpha_q$. By Lemma \ref{lem:truncinv} we have $H=m-b-\alpha$, $\ell(T)=\ell-H$, $n(T)=n-a$ and $c(T)=c-m$. Put $\Lambda_T=c(T)-n(T)\ell(T)$ and $\Lambda=c-n\ell$. Then $\Lambda_T=\Lambda-m+nH+a\ell-aH$. Also $\sigma_T(S)=(q+1)b-\Lambda$ and $\sigma_T(T)=q(a+b+\alpha)-\Lambda_T$. Subtraction gives
+\[
+\sigma_T(T)-\sigma_T(S)=q a+q\alpha-b+m-nH-a\ell+aH.
+\]
+Now $-b+m=H+\alpha$, so the right side equals $q a+(q+1)\alpha+(1-n+a)H-a\ell$. Since $a\ell=a(\ell(T)+H)$, this is $q a+(q+1)\alpha+(1-n)H-a\ell(T)$, as claimed.
+\end{proof}
+
+We next apply the truncation formula to a minimal-depth counterexample.
+
+\begin{corollary}
+\label{cor:minimaldepth}
+Let $S$ be a target counterexample of minimal depth and let $T$ be its conductor truncation. Then $q\ge4$, $\sigma_T(T)\ge0$ and
+\[
+q\,p_{q-1}+(q+1)\alpha_q\ge1+(n-1)H+p_{q-1}\ell(T).
+\]
+\end{corollary}
+
+\begin{proof}
+If $q\le3$, then $\sigma_T(S)\ge0$ by Theorem \ref{thm:ef13}. Thus $q\ge4$. Since $T$ has depth $q-1$, minimality gives $\sigma_T(T)\ge0$. Also $\sigma_T(S)\le-1$, so $\sigma_T(T)-\sigma_T(S)\ge1$. Substitution in Lemma \ref{lem:truncformula} gives the displayed inequality.
+\end{proof}
+
+We next record the boundary case $p_{q-1}=0$.
+
+\begin{corollary}
+\label{cor:minimaldepthp}
+Under the hypotheses of Corollary \ref{cor:minimaldepth}, if $p_{q-1}=0$, then $\alpha_q\ge1$ and $(n-1)H\le(q+1)\alpha_q-1$.
+\end{corollary}
+
+\begin{proof}
+Put $p_{q-1}=0$ in Corollary \ref{cor:minimaldepth}. We get $(q+1)\alpha_q\ge1+(n-1)H\ge1$. Hence $\alpha_q\ge1$. Also $(n-1)H\le(q+1)\alpha_q-1$.
+\end{proof}
+
+We next prove the multi-step truncation formula.
+
+\begin{lemma}
+\label{lem:multistep}
+Let $S$ have depth $q\ge2$ and remainder $\rho$, and let $2\le Q\le q-1$. Put $U_Q=(S\cap[0,Qm-\rho))\cup[Qm-\rho,\infty)$, $P_Q^*=p_Q(S)+p_q(S)+\sum_{j=Q+1}^q\alpha_j(S)$, $n_Q=\sum_{j=1}^{Q-1}p_j(S)$ and $B_Q=\sum_{i=1}^{Q-1}(Q-i)\alpha_i(S)$. Then
+\[
+\sigma_T(U_Q)=(Q+1)P_Q^*-(Qm-\rho)+n_Q(Q+B_Q).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:truncchain}, $U_Q$ has depth $Q$ and remainder $\rho$, and $p_Q(U_Q)=P_Q^*$. For $1\le j\le Q-1$ we have $X_j(U_Q)=X_j(S)$ and $P_j(U_Q)=P_j(S)$. Hence $n(U_Q)=n_Q$. Also $\alpha_i(U_Q)=\alpha_i(S)$ for $0\le i\le Q-1$, so Proposition \ref{prop:45} gives $\ell(U_Q)=Q+B_Q$. Since $U_Q$ has multiplicity $m$, Lemma \ref{lem:profid} gives $d_Q(U_Q)=m-p_Q(U_Q)=m-P_Q^*$. Substitution in $W_0(U_Q)=n_Q\ell(U_Q)-Qd_Q(U_Q)+\rho$ gives $\sigma_T(U_Q)=n_Q\ell(U_Q)-Q(m-P_Q^*)+\rho+P_Q^*=(Q+1)P_Q^*-(Qm-\rho)+n_Q(Q+B_Q)$.
+\end{proof}
+
+We end this section with two algebraic facts about the target.
+
+\begin{theorem}
+\label{thm:targetwilf}
+Let $S$ be a numerical semigroup. If $\sigma_T(S)\ge0$, then $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+If $q=1$, then $S=\{0\}\cup[m,\infty)$ and $W(S)=0$. Assume $q\ge2$. Since $|L|\ge q$, either $|L|=q$ or $|L|\ge q+1$. In the first case Proposition \ref{prop:Lq} gives $W(S)=\rho\ge0$. In the second case $W(S)=\sigma_T(S)+p_q(|L|-q-1)\ge0$ because $\sigma_T(S)\ge0$, $p_q\ge0$ and $|L|-q-1\ge0$.
+\end{proof}
+
+We next restrict any counterexample to the target.
+
+\begin{corollary}
+\label{cor:targetcpex}
+Every target counterexample $S$ satisfies $q\ge4$, $n\ge3$, $|L|\ge q+2$, $W_0<0$ and $|W_0|>p_q$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:ef13} rules out $q\le3$. If $|L|\le q+1$, Proposition \ref{prop:Lq1} gives $\sigma_T(S)\ge0$, so $|L|\ge q+2$. If $n=1$, the only primitive element in $L$ is $m$; every element of $L$ is a sum of primitives in $L$, hence a multiple of $m$, and $|L|=q$, a contradiction. If $n=2$, Theorem \ref{thm:n2} gives $W_0(S)\ge0$, so $\sigma_T(S)\ge0$. Thus $n\ge3$. Finally $\sigma_T(S)<0$ means $W_0(S)<-p_q$, which gives $W_0(S)<0$ and $|W_0(S)|>p_q$.
+\end{proof}
+
+\section{Gluing descent and the shifted family}
+\label{sec:gluing}
+
+We first prove that a proper gluing preserves target failures downwards.
+
+\begin{theorem}
+\label{thm:gluingdescent}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing. If $\sigma_T(S)<0$, then $\sigma_T(S_i)<0$ for some $i$ and $|L(S_i)|<|L(S)|$.
+\end{theorem}
+
+\begin{proof}
+By Corollary \ref{cor:gluingeliahou}, $p_q(S)=0$ and $W_0(S)=W(S)$, so $\sigma_T(S)=W(S)<0$. By Lemma \ref{lem:gluingW},
+\[
+W(S)=k_1W(S_1)+k_2W(S_2)+k_1(e-e_1)\ell_1+k_2(e-e_2)\ell_2+\frac{(e-2)(k_1-1)(k_2-1)}{2}.
+\]
+Here $e=e(S)$ and $e_i=e(S_i)$. Each $e_i\ge2$ because $S_i\ne\mathbb N$. By Lemma \ref{lem:gluinge}, $e=e_1+e_2-\delta$ with $\delta\in\{0,1\}$, so $e-e_i\ge2-1=1$. Also $k_i\ge2$, $\ell_i\ge1$ and $e\ge3$. Hence every term after $k_1W(S_1)+k_2W(S_2)$ is positive, and $W(S)<0$ forces $W(S_i)<0$ for some $i$. By Lemma \ref{lem:equiv}, $\sigma_T(S_i)<0$. Finally, by Theorem \ref{thm:gluingformulas}, $|L(S)|=k_1\ell_1+k_2\ell_2+(k_1-1)(k_2-1)/2>\ell_i$ for both $i$.
+\end{proof}
+
+We next exclude proper gluings from minimal counterexamples.
+
+\begin{corollary}
+\label{cor:gluingminimal}
+No target counterexample minimal in $|L|$ is a proper gluing.
+\end{corollary}
+
+\begin{proof}
+Combine Theorem \ref{thm:gluingdescent} with the definition of minimality in $|L|$.
+\end{proof}
+
+We next treat the shifted family. It is the family of \cite[Theorem 8.1]{WilfCounterexampleObstructions}; we prove the profile identities needed here from the definition.
+
+\begin{lemma}
+\label{lem:shiftprofile}
+Let $q\ge4$ and $n\ge2$. Let $B\subseteq\mathbb Z_{\ge0}$ be finite with $0\in B$ and $|B|=n-1$, and put $D_B=\max B$. Let $K$ and $m$ be integers with $K>\max((q-2)D_B,D_B+1)$ and $m>(q-1)(K+D_B)$. Put $\rho=m-2K$, $c=(q-1)m+2K$, $a=m+K$ and $S=\langle\{m\}\cup(a+B)\rangle\cup[c,\infty)$. Then $S$ is concentrated with $n=|P\cap L|$, $\alpha_0=1$, $\alpha_1=n-1$, $\alpha_2=0$, $\alpha_{r+1}=|rB|$ for $2\le r\le q-1$, and $d_q=n+\sum_{r=2}^{q-1}|rB|$.
+\end{lemma}
+
+\begin{proof}
+First $K>D_B+1\ge1$ and $m>(q-1)(K+D_B)\ge3(K+D_B)$. Hence $K+D_B<m$ and $K<m$. We show $P\cap L=\{m\}\cup(a+B)$. Each $a+b$ is in $S$ and lies below $c$, because $a+b\le m+K+D_B<(q-1)m+2K=c$. Also $a+b+\rho=2m+b-K$ and $0\le b<K$, so $a+b$ has level $1$. Suppose $a+b=u+v$ with $u,v\in S\setminus\{0\}$. If one summand is a multiple of $m$, the other lies between $1$ and $m-1$, which is impossible. If both summands are at least $a=m+K$, then $u+v\ge2a>a+b$. Hence every $a+b$ is primitive. Conversely, let $s\in S\cap[0,c)$ be primitive. Write $s=t m+r a+\sigma$ with $t\ge0$, $r\ge0$ and $\sigma\in rB$, where $0B=\{0\}$. If $r=0$, then $s$ is a multiple of $m$, and primitive forces $s=m$. If $r\ge1$ and $t\ge1$ or $r\ge2$, then $s$ is a sum of two positive elements of $S$. Hence primitive forces $t=0$ and $r=1$, so $s=a+b$ for some $b\in B$. This proves $P\cap L=\{m\}\cup(a+B)$ and the profile is concentrated with $p_1=n$ and $p_j=0$ for $j\ge2$.
+
+Next, for $1\le r\le q-1$ and $\sigma\in rB$, put $x_{r,\sigma}=r a+\sigma$. We show $x_{r,\sigma}\in X$. Suppose $x_{r,\sigma}-m\in S$, and write $x_{r,\sigma}-m=t m+s a+\tau$ with $t\ge0$, $s\ge0$ and $\tau\in sB$. Since $\sigma\le rD_B<m$, we have $x_{r,\sigma}-m<r a$, so $s\le r-1$. Put $r'=r-s\ge1$. Then $(r')K+\sigma-\tau=(t+1-r')m$. Since $\tau\le sD_B\le(q-2)D_B<K$, we get $0<(r')K+\sigma-\tau$. Since $(r')K+\sigma\le(q-1)K+(q-1)D_B<m$, this multiple of $m$ lies strictly between $0$ and $m$, a contradiction. Hence $x_{r,\sigma}\in X$.
+
+We compute the levels. For $r=1$, we have $x_{1,\sigma}+\rho=2m+\sigma-K$ with $0<\sigma-K+m<m$, so the level is $1$. For $r\ge2$, $x_{r,\sigma}+\rho=(r+1)m+(r-2)K+\sigma$ with $0\le(r-2)K+\sigma\le(q-3)K+(q-1)D_B<m$, so the level is $r+1$. The elements $x_{r,\sigma}$ are distinct: for fixed $r$ this is clear, and for $r<r'$ the equality $x_{r,\sigma}=x_{r',\sigma'}$ would give $(r'-r)a=\sigma-\sigma'$, whose left side is at least $a=m+K>(q-1)D_B\ge|\sigma-\sigma'|$, a contradiction.
+
+Every decomposable Ap\'ery element is a sum of at least two elements of $a+B$. Write a summand as $t m$ plus a sum of elements of $a+B$. A positive total multiple of $m$ would give a smaller element of $S$ in the same residue class, contradicting the definition of $X$. Such a sum is $x_{r,\sigma}$ with $r\ge2$. It lies below $\max X=c+m-1=qm+2K-1$, so $r a\le qm+2K-1$, which gives $r\le q-1$ because $q(m+K)>qm+2K-1$ for $q\ge4$. Hence the decomposable Ap\'ery elements are exactly the $x_{r,\sigma}$ with $2\le r\le q-1$. The remaining Ap\'ery elements are primitive. No primitive element lies in a level $2,\dots,q-1$ by the description of $P\cap L$, and the level $1$ Ap\'ery elements are the $x_{1,\sigma}$ with $\sigma\in B$, which are the primitives $a+B$. Therefore the remaining elements lie in level $q$, and $\alpha_0=1$, $\alpha_1=n-1$, $\alpha_2=0$, $\alpha_{r+1}=|rB|$ for $2\le r\le q-1$. Summing the $\alpha_i$ gives $d_q=n+\sum_{r=2}^{q-1}|rB|$.
+\end{proof}
+
+We next evaluate the target slack on the shifted family.
+
+\begin{lemma}
+\label{lem:shifttarget}
+Let $S$ be a shifted semigroup as in Lemma \ref{lem:shiftprofile}, and put $\mathcal R(B)=(q+1)d_q-n\ell$. Then $\sigma_T(S)=2(m-K)-\mathcal R(B)$ and
+\[
+\mathcal R(B)=\sum_{j=0}^q\bigl(q+1-n(q-j)\bigr)\alpha_j.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $p_q=m-d_q$ and $\rho=m-2K$, Lemma \ref{lem:profid} gives
+\[
+\sigma_T(S)=W_0(S)+p_q=n\ell-qd_q+(m-2K)+(m-d_q)=2(m-K)-\mathcal R(B).
+\]
+Also, by Proposition \ref{prop:45}, $d_q=\sum_{j=0}^q\alpha_j$ and $\ell=\sum_{j=0}^{q-1}(q-j)\alpha_j$. Substitution gives
+\[
+\begin{aligned}
+\mathcal R(B)&=(q+1)\sum_{j=0}^q\alpha_j-n\sum_{j=0}^{q-1}(q-j)\alpha_j\\
+&=\sum_{j=0}^q\bigl(q+1-n(q-j)\bigr)\alpha_j,
+\end{aligned}
+\]
+because the coefficient of $\alpha_q$ is $q+1$.
+\end{proof}
+
+We next treat three left primitives.
+
+\begin{theorem}
+\label{thm:shiftedn3}
+Let $q\ge4$ and let $S$ be a shifted semigroup as in Lemma \ref{lem:shiftprofile} with $|B|=2$. Then $\sigma_T(S)>0$.
+\end{theorem}
+
+\begin{proof}
+Write $B=\{0,D_B\}$ with $D_B\ge1$. Then $|rB|=r+1$ for every $r\ge1$, so $d_q=1+\sum_{r=1}^{q-1}(r+1)=q(q+1)/2$. Also
+\[
+\ell=q+2(q-1)+\sum_{r=2}^{q-2}(q-r-1)(r+1)=\frac{q^3-q+18}{6}.
+\]
+Hence $\mathcal R(B)=(q+1)q(q+1)/2-(q^3-q+18)/2=q^2+q-9$. Since $K\ge(q-2)D_B+1$ and $m\ge(q-1)(K+D_B)+1$, we get
+\[
+2(m-K)\ge2(q-2)K+2(q-1)D_B+2\ge2(q^2-3q+3)D_B+2(q-1).
+\]
+Since $D_B\ge1$, Lemma \ref{lem:shifttarget} gives $\sigma_T(S)\ge2(q^2-3q+3)+2(q-1)-(q^2+q-9)=q^2-5q+13>0$ for $q\ge4$.
+\end{proof}
+
+We next treat the range $n\ge q+1$.
+
+\begin{theorem}
+\label{thm:shiftedlarge}
+Let $q\ge5$ and let $S$ be a shifted semigroup as in Lemma \ref{lem:shiftprofile} with $n\ge q+1$. Then $\sigma_T(S)>0$.
+\end{theorem}
+
+\begin{proof}
+In the formula for $\mathcal R(B)$ in Lemma \ref{lem:shifttarget}, the coefficient of $\alpha_j$ is $q+1-n(q-j)$ for $0\le j\le q-1$. Since $n\ge q+1$, this coefficient is nonpositive for every $j$. Only the term $j=q$ is positive, with coefficient $q+1$. Hence $\mathcal R(B)\le(q+1)\alpha_q=(q+1)|(q-1)B|$. Since $B\subseteq[0,D_B]$, we have $|(q-1)B|\le(q-1)D_B+1$. Using the lower bound $2(m-K)\ge2(q^2-3q+3)D_B+2(q-1)$, we get
+\[
+\sigma_T(S)\ge\bigl(2(q^2-3q+3)-(q+1)(q-1)\bigr)D_B+2(q-1)-(q+1)=(q^2-6q+7)D_B+(q-3)>0
+\]
+for $q\ge5$ and $D_B\ge1$.
+\end{proof}
+
+\section{Logical relations with three open inequalities}
+\label{sec:logical}
+
+We define three slacks. Put
+\[
+\sigma_1=eD_q-qs,\qquad \sigma_2=eD_\alpha+q(n-1)+\rho-q\alpha_q,
+\]
+\[
+\kappa=p_q(D_q-1)+(n-1)\rho,\qquad \eta=(n-q)\Sigma+p_q(1-D_\alpha).
+\]
+Then (C1) is $\sigma_1\ge0$ and (C2) is $\sigma_2\ge0$.
+
+\begin{lemma}
+\label{lem:slack}
+Let $S$ be a numerical semigroup with $q\ge2$. Then
+\[
+\begin{aligned}
+\sigma_1-\sigma_T&=\kappa,\qquad \sigma_2-\sigma_T=-\eta,\\
+\sigma_1-\sigma_2&=(e-1)\rho+(e-q)\Sigma.
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+From $D_q=\Delta+\rho$ and $m=e+s$ we get $W=e\ell-c=e(q+\Delta)-(qm-\rho)=e\Delta+\rho-qs=eD_q-qs-(e-1)\rho=\sigma_1-(e-1)\rho$. Also $\sigma_T=W-p_q(\Delta-1)$, so $\sigma_1-\sigma_T=(e-1)\rho+p_q(\Delta-1)=p_q(\Delta+\rho-1)+(n-1)\rho=\kappa$. By Lemma \ref{lem:profileW}, $W=\sigma_2+(e-q)\Sigma$, so $\sigma_2=\sigma_T-\eta$ with $\eta=(n-q)\Sigma+p_q(1-D_\alpha)$ because $\Delta-1=\Sigma+D_\alpha-1$ and $e-q=(n-q)+p_q$. Finally, subtracting the definitions of $\sigma_1$ and $\sigma_2$ and using Lemma \ref{lem:profid} gives $\sigma_1-\sigma_2=(e-1)\rho+(e-q)\Sigma$.
+\end{proof}
+
+We first compare the target with (C1).
+
+\begin{theorem}
+\label{thm:TimpliesC1}
+Let $S$ be a numerical semigroup with $q\ge2$. If $\sigma_T(S)\ge0$, then $\sigma_1(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+If $D_q\ge1$, then both terms of $\kappa=p_q(D_q-1)+(n-1)\rho$ are nonnegative, so $\sigma_1=\sigma_T+\kappa\ge0$. If $D_q=0$, then $\Delta=0$ and $\rho=0$. Hence $|L|=q$ and $\rho=0$. Proposition \ref{prop:Lq} gives $W_0=W=\rho=0$ and $d_q=1$, so $s=m-e=0$ and $\sigma_1=eD_q-qs=0$.
+\end{proof}
+
+We next record the reverse implication.
+
+\begin{corollary}
+\label{cor:C1impliesT}
+Let $S$ be a numerical semigroup with $q\ge2$. If $\kappa\le0$ and $eD_q\ge qs$, then $W_0(S)+p_q(S)\ge0$.
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:slack}, $\sigma_T=\sigma_1-\kappa\ge0$.
+\end{proof}
+
+We next compare the target with (C2).
+
+\begin{theorem}
+\label{thm:C2toT}
+For a numerical semigroup $S$ of depth $q\ge4$ with $\eta\ge0$, the inequality $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ implies $W_0(S)+p_q(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:slack}, $\sigma_T=\sigma_2+\eta\ge0$.
+\end{proof}
+
+We next prove the reverse comparison at the opposite sign of $\eta$.
+
+\begin{theorem}
+\label{thm:TtoC2}
+For a numerical semigroup $S$ of depth $q\ge4$ with $\eta\le0$, the inequality $W_0(S)+p_q(S)\ge0$ implies $q\alpha_q\le eD_\alpha+q(n-1)+\rho$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:slack}, $\sigma_2=\sigma_T-\eta\ge0$.
+\end{proof}
+
+We next state the equivalence case.
+
+\begin{corollary}
+\label{cor:HC2equiv}
+For a numerical semigroup $S$ of depth $q\ge4$ with $\eta=0$, the two inequalities $W_0(S)+p_q(S)\ge0$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ are equivalent.
+\end{corollary}
+
+\begin{proof}
+When $\eta=0$, Lemma \ref{lem:slack} gives $\sigma_2=\sigma_T$.
+\end{proof}
+
+We next compare (C1) and (C2) directly.
+
+\begin{corollary}
+\label{cor:C1C2}
+Let $S$ be a numerical semigroup with $q\ge4$. If $e\ge q$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$, then $eD_q\ge qs$. If $(q-e)\Sigma\ge(e-1)\rho$ and $eD_q\ge qs$, then $q\alpha_q\le eD_\alpha+q(n-1)+\rho$.
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:slack}, $\sigma_1-\sigma_2=(e-1)\rho+(e-q)\Sigma$. If $e\ge q$, this difference is nonnegative, so $\sigma_2\ge0$ implies $\sigma_1\ge0$. If $(q-e)\Sigma\ge(e-1)\rho$, the difference is nonpositive, so $\sigma_1\ge0$ implies $\sigma_2\ge0$.
+\end{proof}
+
+We next compare the target with (C3). Let $E$ be a proper $S$-ideal with minimal generating set $C$, put $r=|C|$, $U=S\setminus E$, $\delta=|U|$ and $\alpha_E=\max(0,\max U-(c-1))$. Put
+\[
+\beta_E=\frac{(e+r)\delta-2r\ell-2(e+r-1)\alpha_E}{2}.
+\]
+Then (C3) for $E$ is equivalent to $W(S)\ge\beta_E$.
+
+\begin{lemma}
+\label{lem:sizebound}
+Under these hypotheses, $\delta\le\ell+\alpha_E$.
+\end{lemma}
+
+\begin{proof}
+The set $U$ is an $S$-downset: if $x\in U$ and $s\in S$ with $x\ge s$, then $x-s\in U$, because $x-s\in E$ would give $x=(x-s)+s\in E$. If $\alpha_E=0$, then $\max U\le c-1$, so $U\subseteq S\cap[0,c)=L$ and $\delta\le\ell$. If $\alpha_E>0$, then $\max U=c-1+\alpha_E$. The elements of $U$ above $c-1$ lie among the $\alpha_E$ integers $c,\dots,c-1+\alpha_E$, and the remaining elements lie in $L$. Hence $\delta\le\ell+\alpha_E$.
+\end{proof}
+
+We next use the size bound to compare the target with (C3).
+
+\begin{proposition}
+\label{prop:scalarbeta}
+Let $E$ be a proper $S$-ideal. If $2\tau\ge(e-r)\ell-(e+r-2)\alpha_E$, then $\sigma_T(S)\ge0$ implies that (C3) holds for $E$.
+\end{proposition}
+
+\begin{proof}
+By Lemma \ref{lem:sizebound},
+\[
+\begin{aligned}
+2\beta_E&=(e+r)\delta-2r\ell-2(e+r-1)\alpha_E\\
+&\le(e+r)(\ell+\alpha_E)-2r\ell-2(e+r-1)\alpha_E\\
+&=(e-r)\ell-(e+r-2)\alpha_E\le2\tau.
+\end{aligned}
+\]
+Thus $\beta_E\le\tau$. Since $\sigma_T(S)\ge0$ is equivalent to $W(S)\ge\tau$, we get $W(S)\ge\tau\ge\beta_E$, which is (C3) for $E$.
+\end{proof}
+
+We next record an automatic case of this criterion.
+
+\begin{corollary}
+\label{cor:scalarr}
+Let $E$ be a proper $S$-ideal with $r\ge e$ and $|L|\ge q+1$. If $\sigma_T(S)\ge0$, then (C3) holds for $E$.
+\end{corollary}
+
+\begin{proof}
+Here $\tau=p_q(\ell-q-1)\ge0$, so $2\tau\ge0$. Also $(e-r)\ell-(e+r-2)\alpha_E\le0$ because $r\ge e$ and $\alpha_E\ge0$. Hence the condition of Proposition \ref{prop:scalarbeta} holds.
+\end{proof}
+
+We next give the reverse scalar criterion of Proposition \ref{prop:betaToT}.
+
+\begin{proposition}
+\label{prop:betaToT}
+Let $E$ be a proper $S$-ideal. If $\beta_E\ge\tau$ and (C3) holds for $E$, then $\sigma_T(S)\ge0$.
+\end{proposition}
+
+\begin{proof}
+(C3) for $E$ gives $W(S)\ge\beta_E\ge\tau$, which is $\sigma_T(S)\ge0$.
+\end{proof}
+
+We next record two exact witnesses for (C3) and the scalar comparisons.
+
+\begin{proposition}
+\label{prop:witnesses}
+Let $S_1=\langle4,10,11,17\rangle$ and $S_2=\langle6,14,15,16,17,25\rangle$. Then $\sigma_T(S_1)=9$, $\tau(S_1)=1$ and $\beta_E\le0$ for every proper $S_1$-ideal $E$. Also $\sigma_T(S_2)=25$, $\tau(S_2)=3$, and for the proper $S_2$-ideal $E$ with minimal generator $C=\{6,25\}$ one has $\beta_E=4$.
+\end{proposition}
+
+\begin{proof}
+For $S_1$ the Ap\'ery set with respect to $4$ is $(0,17,10,11)$. The invariants are $c=14$, $q=4$, $\rho=2$, $n=3$, $p_q=1$, $e=4$, $\ell=6$, $W=10$, $W_0=8$ and $\sigma_T=9$. Thus $\tau=p_q(\ell-q-1)=1$. A proper $S_1$-ideal $E$ has thresholds $t_r=w_r+4k_r$ in each residue class $r$, with integer $k_r\ge0$, not all zero, and $E$ is an ideal exactly when $t_{r+j}\le t_r+w_j$ for all $r,j$. If every $k_r\le8$, the published verifier enumerates all such tuples and finds $723$ proper ideals; for each of them $\beta_E\le0$ and the maximum is $0$. If some $k_r\ge9$, then $U=S_1\setminus E$ contains at least $w_r+4\cdot8\ge32$, so $\max U\ge32$ and $\alpha_E\ge32-13=19$. Lemma \ref{lem:sizebound} gives $2\beta_E\le(e-r)\ell-(e+r-2)\alpha_E\le3\cdot6-3\cdot19=-39<0$. Hence $\beta_E\le0$ for every proper $S_1$-ideal $E$.
+
+For $S_2$ the Ap\'ery set with respect to $6$ is $(0,25,14,15,16,17)$. The invariants are $c=20$, $q=4$, $\rho=4$, $n=5$, $p_q=1$, $e=6$, $\ell=8$, $W=28$, $W_0=24$ and $\sigma_T=25$. Thus $\tau=3$. For $C=\{6,25\}$ the minimal $S_2$-ideal generators are $C$, and $U=\{0,14,15,16,17\}$ has $r=2$, $\delta=5$ and $\alpha_E=\max(0,17-19)=0$. Hence $2\beta_E=(6+2)\cdot5-2\cdot2\cdot8=8$ and $\beta_E=4$.
+\end{proof}
+
+We next state the sharpened forms that each imply the target. We use the slacks $\sigma_1,\sigma_2$ and the numbers $\kappa,\eta$ of this section.
+
+\begin{proposition}
+\label{prop:sharpened}
+Let $S$ be a numerical semigroup. Each of the following implies $\sigma_T(S)\ge0$: (i) $qs+\max(\kappa,0)\le eD_q$; (ii) for $q\ge4$, $q\alpha_q+\max(-\eta,0)\le eD_\alpha+q(n-1)+\rho$; (iii) (C3) holds for a proper $S$-ideal $E$ with $\beta_E\ge\tau$.
+\end{proposition}
+
+\begin{proof}
+For (i), if $\kappa\le0$, then $\sigma_1\ge0$ and $\sigma_T=\sigma_1-\kappa\ge0$. If $\kappa>0$, then $\sigma_1\ge\kappa$ and again $\sigma_T=\sigma_1-\kappa\ge0$. For (ii), if $\eta\ge0$, then $\sigma_2\ge0$ and $\sigma_T=\sigma_2+\eta\ge0$. If $\eta<0$, then $\sigma_2\ge-\eta$ and $\sigma_T=\sigma_2+\eta\ge0$. For (iii), (C3) gives $W\ge\beta_E\ge\tau$, so $\sigma_T\ge0$.
+\end{proof}
+
+We next combine the three open inequalities in Proposition \ref{prop:combined}.
+
+\begin{proposition}
+\label{prop:combined}
+Let $S$ be a numerical semigroup. Suppose (C1) and (C2) hold for $S$ and (C3) holds for a proper $S$-ideal $E$. If $\max(-(e-1)\rho,(e-q)\Sigma,\beta_E)\ge\tau$, then $\sigma_T(S)\ge0$.
+\end{proposition}
+
+\begin{proof}
+(C1) gives $W=\sigma_1-(e-1)\rho\ge-(e-1)\rho$. (C2) gives $W=\sigma_2+(e-q)\Sigma\ge(e-q)\Sigma$. (C3) for $E$ gives $W\ge\beta_E$. Hence $W\ge\max(-(e-1)\rho,(e-q)\Sigma,\beta_E)\ge\tau$, which is $\sigma_T\ge0$.
+\end{proof}
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+This section lists the exact checks behind the finite assertions and the open problems.
+
+\begin{remark}
+\label{rem:finitechecks}
+All finite assertions are checked with exact integer arithmetic. No floating point is used. The checkers and certificates are published with the paper.
+\end{remark}
+
+We checked the profile identities of Lemmas \ref{lem:profid} and \ref{lem:profileW} on all $25\,104$ valid Kunz vectors in the box $2\le m\le8$ and $1\le k_i\le5$. We find $25\,097$ vectors with $q\ge2$ and $23\,189$ with $q\ge4$ in this box. We checked the slack identities of Lemma \ref{lem:slack} on the same box. We found no violation of the target and no violation of (C1). We found no violation of (C2) for $q\ge4$. We count $11\,552$ negative, $2\,940$ zero and $10\,605$ positive signs of $\eta$. We count $23\,450$ negative, $1\,619$ zero and $28$ positive signs of $\kappa$. We find minimum $\sigma_T=0$, and the $9$ target-equality rows all have $n=2$ and $p_q=0$. We publish the exact checkers and certificates with the paper.
+
+The tree-edge formula of Lemma \ref{lem:treeedge} was checked on all $93\,142$ numerical semigroups of genus at most $20$, of which $93\,121$ have $q\ge2$. We test the formula on the $92\,931$ fixed-multiplicity edges with $q(R)\ge2$. We find no failure, all nonnegative-term assertions hold, and the minimum edge increment is $-12$. We find minimum $\sigma_T=0$, attained $23$ times, always with $p_q=0$ and $n=2$. We find no negative value. We check Lemma \ref{lem:truncformula} and Lemma \ref{lem:multistep} on $64\,486$ one-step and $86\,976$ multi-step truncations up to genus $20$, with no failure. We recompute the three known negative-$W_0$ witnesses $\langle14,22,23\rangle\cup[56,\infty)$, $\langle60,91,94,98\rangle\cup[240,\infty)$ and $\langle19,26,27\rangle\cup[90,\infty)$. We get $(W_0,p_q,\sigma_T)=(-1,4,3)$, $(-4,40,36)$ and $(-1,4,3)$.
+
+For Proposition \ref{prop:Lq} the check covers $1\,710$ ordinary $|L|=q$ cases with $2\le q\le10$, $2\le m\le20$ and $0\le\rho\le m-2$, checking $W_0=\rho$, $p_q=m-1$, $\sigma_T=m+\rho-1>0$ and $W=\rho$. For the shifted family the check constructs $20$ explicit semigroups with $4\le q\le8$ and $1\le|B|\le4$; the minimum of $\sigma_T$ is $6$. The symbolic identities of Theorems \ref{thm:shiftedn3} and \ref{thm:shiftedlarge} are checked exactly for $q\le200$. We check the gluing descent on $142$ small proper gluings, where $p_q=0$ and $W_0=W$ hold. The witnesses of Proposition \ref{prop:witnesses} are checked by the exact enumeration of $723$ proper $S_1$-ideals and by the explicit computation for $S_2$.
+
+We leave open the shallow target for every numerical semigroup. We also leave open the three inequalities (C1), (C2) and (C3). For the target, the remaining cases are $q\ge4$, $n\ge3$, $|L|\ge q+2$ with $W_0<0$ and $|W_0|>p_q$. We leave open the shifted family cases with $q\ge4$ and $4\le n\le q$. We leave open three further questions. We leave open the universal implication from (C1) to the target when $\kappa>0$. We also leave open the comparison of the target and (C2) outside the set $\eta=0$. We leave open both directions between the target and (C3). The witnesses of Proposition \ref{prop:witnesses} show that the scalar values of $W$ alone do not decide those directions. We leave open the general form of the conjecture of Wilf.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi, Bennis and Fahid(2026a)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026b)]{WilfNearMissTruncation}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Near-miss structure in the conjecture of Wilf: conductor truncation, top-heavy counterexamples and the Gap-J principle. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026c)]{WilfGraphType}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Graph and type invariants in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026d)]{WilfTopheavyBoundary}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfCompletionFrontier}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Completion, sparse ranges and the frontier for Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfCounterexampleObstructions}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Obstructions to counterexamples in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfCodimensionStratified}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Codimension-stratified bounds and interpolation in the codimension in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}
