@@ -2484,6 +2484,7 @@ theorem central_low_rho_nonneg
 
 /-! ## 8. High-`ρ` arithmetic assembly -/
 
+set_option maxHeartbeats 800000 in
 lemma high_rho_H_pos
     (p1 p2 a u r b2 b3 b4 ov3 o p4 m : ℚ)
     (hp1 : 2 ≤ p1) (hp2 : 1 ≤ p2)

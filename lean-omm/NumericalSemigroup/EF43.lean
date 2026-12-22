@@ -46,7 +46,7 @@ lemma ef43_below_closed {m : ℕ} (hm : 10 ≤ m) :
 
 /-- The numerical semigroup `S_m = ⟨m, m+2, m+3⟩ ∪ [3m+2, ∞)`. -/
 def EF43S (m : ℕ) (hm : 10 ≤ m) : NS where
-  carrier := fun n => EF43Below m n ∨ 3 * m + 2 ≤ n
+  carrier := {n | EF43Below m n ∨ 3 * m + 2 ≤ n}
   zero_mem := Or.inl (by simp [EF43Below])
   add_mem := by
     intro a b ha hb

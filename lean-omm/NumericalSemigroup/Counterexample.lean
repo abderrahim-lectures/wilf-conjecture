@@ -34,7 +34,7 @@ lemma counterMemBelow_closed :
 
 /-- The numerical semigroup `S = <14,22,23> ∪ [56,∞)`. -/
 def CounterS : NS where
-  carrier := fun n => CounterMemBelow n ∨ 56 ≤ n
+  carrier := {n | CounterMemBelow n ∨ 56 ≤ n}
   zero_mem := Or.inl (by norm_num [CounterMemBelow])
   add_mem := by
     intro a b ha hb

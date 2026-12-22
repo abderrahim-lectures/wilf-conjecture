@@ -1,0 +1,26 @@
+# Lean library for Wilf's conjecture
+
+This directory holds the Lean 4 library `NumericalSemigroup` that formalizes the definitions and the finite and algebraic steps of the series. It builds with Lean v4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0; the pins are in `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`.
+
+## Build
+
+```
+cd lean-omm
+lake exe cache get   # downloads the Mathlib oleans for v4.36.0
+lake build
+```
+
+The default target `NumericalSemigroup` imports every module in `NumericalSemigroup.lean`, including the `MacaulayReal/` files. The full build completes with exit status 0.
+
+## Files
+
+- `NumericalSemigroup.lean`: the root module; it imports all library files.
+- `NumericalSemigroup/*.lean`: the library, 84 files (61 older files plus 23 files from the research workspace, including the `MacaulayReal/` directory).
+- `CheckAxioms.lean`, `CheckAxiomsFull.lean`, `CheckGeneralQ4.lean`: axiom checks for named theorems.
+- Lean certificate files cited in `axiom-path.json` under `research/` and `.ultramath/` are kept at the cited paths in the repository root.
+
+## Reading the proofs
+
+The axiom checks report only `propext`, `Classical.choice` and `Quot.sound`; no declaration depends on `sorryAx`.
+
+The library was written for Lean v4.35.0. The port to v4.36.0 changes: carriers are written `{n | ...}` because `Set` is a structure from Mathlib v4.36.0; the case name of `Nat.strong_induction_on` is `ind`; `Finsupp.finset_sum_apply` becomes `Finset.sum_apply'`; `high_rho_H_pos` has a heartbeat budget; and one set argument in `MvPolynomialMacaulay.lean` is explicit.

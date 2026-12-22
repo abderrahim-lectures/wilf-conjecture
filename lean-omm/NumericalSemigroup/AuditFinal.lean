@@ -1,0 +1,9 @@
+import NumericalSemigroup.P4Elim
+#print axioms NumericalSemigroup.Depth5Gen.depth5_general_p1ge2
+#print axioms NumericalSemigroup.Depth5Gen.depth5_general_p1one_n2
+#print axioms NumericalSemigroup.Depth5Gen.depth5_p4zero_NS
+#print axioms NumericalSemigroup.Depth5Gen.W0_sub_W0_p4delete_ge
+#print axioms NumericalSemigroup.Depth5Gen.depth5_general_NS
+#print axioms NumericalSemigroup.Depth5Gen.depth5_general_tauCeti
+#print axioms NumericalSemigroup.Depth5Gen.depth5_general_p1one
+#print axioms NumericalSemigroup.Q5Bands.depth5_concentrated_NS

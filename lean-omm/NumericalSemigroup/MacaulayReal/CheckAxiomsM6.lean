@@ -1,0 +1,23 @@
+import NumericalSemigroup.MacaulayReal.Instantiate
+import NumericalSemigroup.MacaulayReal.ConsequencesBand
+#print axioms MacaulayReal.realChoose_strictMonoOn
+#print axioms MacaulayReal.realChoose_surjOn
+#print axioms MacaulayReal.realChoose_existsUnique
+#print axioms MacaulayReal.realChoose_pascal
+#print axioms MacaulayReal.lovasz_binomial_ineq
+#print axioms MacaulayReal.prop_5_8
+#print axioms MacaulayReal.theorem_5_9
+#print axioms MacaulayReal.binomialNormalForms_of_nonneg
+#print axioms MacaulayReal.condensedMacaulay_of_integerMacaulay
+#print axioms MacaulayReal.band_of_condensed
+#print axioms MacaulayReal.band_of_integerMacaulay
+#print axioms MacaulayReal.consequence_2_1_of_band
+#print axioms MacaulayReal.consequence_2_2_of_band
+#print axioms MacaulayReal.consequence_2_3_of_band
+#print axioms NumericalSemigroup.GeneralQ4.condensedMacaulay_H1Card
+#print axioms NumericalSemigroup.GeneralQ4.condensedMacaulay_H2Card
+#print axioms MacaulayReal.consequence_2_1
+#print axioms MacaulayReal.consequence_2_2
+#print axioms MacaulayReal.consequence_2_3
+#print axioms GeneralQ4Infrastructure.macaulayBoundsFor_of_integerMacaulay
+#print axioms GeneralQ4Infrastructure.theorem_C_of_integerMacaulay

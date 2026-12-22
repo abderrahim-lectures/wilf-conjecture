@@ -5,3 +5,6 @@ paper/build/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# Lean build artifacts
+.lake/

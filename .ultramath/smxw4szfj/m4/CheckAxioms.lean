@@ -1,0 +1,61 @@
+import NumericalSemigroup
+import TauCetiTransport
+import TauCetiQuotients
+import TauCetiDepth5
+
+open NumericalSemigroup
+
+-- Existing headline theorems on the TauCeti base
+#print axioms NumericalSemigroup.Q4Bands.theorem_C_W0_sub_rho_tauCeti
+#print axioms NumericalSemigroup.GeneralQ4Assembly.generalQ4_tauCeti
+#print axioms NumericalSemigroup.Q5Bands.depth5_concentrated_statement_tauCeti
+#print axioms NumericalSemigroup.N2Assembly.key_lemma_concentrated_n_two_tauCeti
+#print axioms NumericalSemigroup.FinalConditional.wilf_nonneg_of_completion_tauCeti_all
+#print axioms NumericalSemigroup.GeneralQ4P1.p1_eq_one_branch_tauCeti_unconditional'
+#print axioms NumericalSemigroup.Depth5TauCeti.concentrated_statement
+#print axioms LevelAdditivityTauCeti.beta_pairwise_level_capacity_tauCeti
+
+-- New transport layer
+#print axioms NumericalSemigroup.TauCetiTransport.equivNS
+#print axioms NumericalSemigroup.TauCetiTransport.mult_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.conductor_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.frob_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.genus_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.embeddingDim_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.Plevel_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.XqDec_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.primitives_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.isPrimitive_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.isApery_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.apery_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.Slevel_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.Dq_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.bandLamTC_eq
+#print axioms NumericalSemigroup.TauCetiTransport.concentrated_W0_sub_rho_band_tauCeti
+#print axioms NumericalSemigroup.TauCetiTransport.tableValue_bandLam_tauCeti
+#print axioms NumericalSemigroup.TauCetiTransport.concentrated_W0_sub_rho_ge_phi_tauCeti
+#print axioms NumericalSemigroup.TauCetiTransport.depth5_general_p1one_tauCeti
+#print axioms NumericalSemigroup.TauCetiTransport.zeroHigherProfile_toNS
+#print axioms NumericalSemigroup.TauCetiTransport.Phi_five_eq_phi5
+#print axioms NumericalSemigroup.TauCetiTransport.Phi_eq_PhiSimple
+#print axioms NumericalSemigroup.TauCetiTransport.Phi_twelve_five
+#print axioms NumericalSemigroup.TauCetiTransport.L_card_ge_q_tauCeti_all
+#print axioms NumericalSemigroup.TauCetiTransport.W_nonneg_of_W0_nonneg_tauCeti_all
+#print axioms NumericalSemigroup.TauCetiQuotients.H1Card_eq_H1Seq_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.H1'Card_eq_H1'Seq_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.H2Card_eq_H2Seq_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.generalJAp_survivor_card_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.generalJApHi_survivor_card_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.generalCumulative_survivor_card_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.generalJAp_generated_in_degree_one_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.generalJApHi_generated_in_degree_one_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.theorem_C_of_integerMacaulay_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.condensedMacaulay_H1Card_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.condensedMacaulay_H1'Card_tauCeti
+#print axioms NumericalSemigroup.TauCetiQuotients.condensedMacaulay_H2Card_tauCeti
+#print axioms NumericalSemigroup.TauCetiTransport.depth5_W0_transfer
+#print axioms NumericalSemigroup.TauCetiTransport.depth5_W0_sub_rho_transfer
+#print axioms NumericalSemigroup.TauCetiTransport.depth5_PhiInt_transfer
+#print axioms NumericalSemigroup.TauCetiTransport.depth5_PhiInt_sub_rho_transfer
+#print axioms NumericalSemigroup.TauCetiTransport.depth5_general_tauCeti_of_NS
+#print axioms NumericalSemigroup.TauCetiTransport.key_lemma_fails_at_twelve_five

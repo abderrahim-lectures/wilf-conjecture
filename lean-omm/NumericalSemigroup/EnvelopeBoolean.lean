@@ -645,7 +645,7 @@ lemma activation_ge_one {q : ℕ} {a : ℕ → ℕ} (ha : IsActivation q a)
   revert r
   intro r
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
       intro hr1 hrq
       rcases r with _ | _ | m
       · omega

@@ -1,0 +1,28 @@
+import GraphTypeBase
+import Sumset
+import Ordered
+import TypeBound
+
+open NumericalSemigroup
+
+#print axioms NumericalSemigroup.NS.card_graphVerts
+#print axioms NumericalSemigroup.NS.isGraphVertex_iff_not_isAperyMax
+#print axioms NumericalSemigroup.NS.type_eq_mult_sub_one_iff
+#print axioms NumericalSemigroup.NS.type_eq_p_add_alpha_add_sum_mu
+#print axioms NumericalSemigroup.NS.Theta_eq_top
+#print axioms NumericalSemigroup.NS.marashdeh_identity
+#print axioms NumericalSemigroup.NS.Ktop_le_p_add_alpha
+#print axioms NumericalSemigroup.NS.conj49_of_Ktop_le
+#print axioms NumericalSemigroup.NS.conj52_iff_wilf_of_Ktop_ge
+#print axioms NumericalSemigroup.NS.sumset_L_inter_lt_conductor
+#print axioms NumericalSemigroup.NS.sumset_L_inter_level_q
+#print axioms NumericalSemigroup.NS.Plevel_q_eq_levelFinset_sdiff_sumset
+#print axioms NumericalSemigroup.NS.card_Dq_eq_mult_sub_p
+#print axioms NumericalSemigroup.NS.sumset_A_inter_lt_conductor
+#print axioms NumericalSemigroup.NS.card_sumset_A_eq
+#print axioms NumericalSemigroup.NS.card_sumset_L_ge_two_mul_card_sub_one
+#print axioms NumericalSemigroup.NS.card_sumset_L_eq_of_tau_zero
+#print axioms NumericalSemigroup.NS.card_sumset_L_second_window_ge
+#print axioms NumericalSemigroup.NS.card_sumset_L_le_conductor_sub_max
+#print axioms NumericalSemigroup.NS.split_identity
+#print axioms NumericalSemigroup.NS.type_le_e_minus_two_mul_tau_add_one

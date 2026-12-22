@@ -1,0 +1,155 @@
+import NumericalSemigroup
+import FinalPackage
+import TrivialRange
+
+/-!
+# Axiom audit of the headline declarations of the Wilf formalization
+
+Run from the member directory with the project `LEAN_PATH`.
+Every line prints the axiom set of one headline declaration.  Universal
+theorems must print only `[propext, Classical.choice, Quot.sound]`.
+-/
+
+namespace AxiomAudit
+
+-- Basic identities
+#print axioms NumericalSemigroup.NS.wilf_eq_pq_add_W0
+#print axioms NumericalSemigroup.NS.conductor_eq_q_mul_sub_rho
+#print axioms NumericalSemigroup.NS.rho_lt_mult
+#print axioms NumericalSemigroup.TauCetiPath.W0
+#print axioms NumericalSemigroup.TauCetiPath.W
+
+-- Final conditional package
+#print axioms NumericalSemigroup.GeneralQ4Reductions.CompletionInequality
+#print axioms NumericalSemigroup.GeneralQ4Reductions.wilf_nonneg_of_completion
+#print axioms NumericalSemigroup.GeneralQ4Reductions.wilf_nonneg_conditional
+#print axioms NumericalSemigroup.FinalConditional.W_nonneg_of_W0_nonneg
+#print axioms NumericalSemigroup.FinalConditional.wilf_nonneg_of_completion
+#print axioms NumericalSemigroup.FinalConditional.wilf_nonneg_of_key_lemma_and_threshold
+#print axioms NumericalSemigroup.FinalConditional.wilf_nonneg_of_completion_tauCeti
+#print axioms NumericalSemigroup.FinalConditional.wilf_nonneg_of_completion_tauCeti_all
+#print axioms NumericalSemigroup.FinalConditional.wilf_nonneg_of_key_lemma_and_threshold_tauCeti
+#print axioms NumericalSemigroup.FinalConditional.wilf_nonneg_of_key_lemma_and_threshold_tauCeti_all
+#print axioms NumericalSemigroup.FinalConditional.W_top
+#print axioms NumericalSemigroup.FinalPackage.completionInequality_iff_wilf
+#print axioms NumericalSemigroup.FinalPackage.completionInequality_iff_NS
+#print axioms NumericalSemigroup.FinalPackage.completionInequality_iff_NS_deficit
+#print axioms NumericalSemigroup.FinalPackage.wilf_nonneg_iff_completion_NS
+#print axioms NumericalSemigroup.FinalPackage.wilf_nonneg_iff_deficit_NS
+#print axioms NumericalSemigroup.FinalPackage.wilf_nonneg_iff_ellW0_NS
+#print axioms NumericalSemigroup.FinalPackage.tauCeti_wilf_iff_deficit
+#print axioms NumericalSemigroup.FinalPackage.tauCeti_wilf_iff_ellW0
+#print axioms NumericalSemigroup.FinalPackage.completionInequalityDeficit_iff_wilf
+#print axioms NumericalSemigroup.FinalPackage.completionInequalityEllW0_iff_wilf
+#print axioms NumericalSemigroup.FinalPackage.final_wilf_conditional
+#print axioms NumericalSemigroup.FinalPackage.final_wilf_conditional_explicit
+#print axioms NumericalSemigroup.FinalPackage.completionInequality_of_key_lemma_and_threshold
+#print axioms NumericalSemigroup.FinalPackage.concentrated_n_two_L_card_ge
+#print axioms NumericalSemigroup.FinalPackage.concentrated_n_two_pq_pos_W_nonneg
+#print axioms NumericalSemigroup.FinalPackage.concentrated_n_two_pq_pos_completion_NS
+#print axioms NumericalSemigroup.FinalPackage.concentrated_n_two_pq_pos_W_nonneg_tauCeti
+
+-- Depth four: bands, Theorem C, all-profile assembly
+#print axioms NumericalSemigroup.Q4Bands.q4_bands
+#print axioms NumericalSemigroup.Q4Bands.macaulayBoundsFor_concentrated
+#print axioms NumericalSemigroup.Q4Bands.theorem_C_concentrated_unconditional
+#print axioms NumericalSemigroup.Q4Bands.theorem_C_W0_sub_rho_NSS
+#print axioms NumericalSemigroup.Q4Bands.theorem_C_W0_sub_rho_tauCeti
+#print axioms NumericalSemigroup.GeneralQ4Reductions.p2zero_reduction
+#print axioms NumericalSemigroup.GeneralQ4Reductions.p3_elimination_reduction
+#print axioms NumericalSemigroup.GeneralQ4Reductions.concentrated_W0_sub_rho_NS
+#print axioms NumericalSemigroup.GeneralQ4Reductions.concentrated_all_k
+#print axioms NumericalSemigroup.GeneralQ4Reductions.concentrated_all_k_tauCeti
+#print axioms NumericalSemigroup.GeneralQ4P1.p1_eq_one_branch_unconditional
+#print axioms NumericalSemigroup.GeneralQ4Central.central_case_bound_unconditional
+#print axioms NumericalSemigroup.GeneralQ4Assembly.generalQ4Statement_holds
+#print axioms NumericalSemigroup.GeneralQ4Assembly.generalQ4_W0_NS
+#print axioms NumericalSemigroup.GeneralQ4Assembly.generalQ4_tauCeti
+#print axioms NumericalSemigroup.GeneralQ4.finitebc_k_le_three
+
+-- General-profile quotient layer
+#print axioms NumericalSemigroup.GeneralQ4.H1Card_eq_H1Seq
+#print axioms NumericalSemigroup.GeneralQ4.H1'Card_eq_H1'Seq
+#print axioms NumericalSemigroup.GeneralQ4.H2Card_eq_H2Seq
+#print axioms NumericalSemigroup.GeneralQ4.generalJAp_survivor_card
+#print axioms NumericalSemigroup.GeneralQ4.generalJApHi_survivor_card
+#print axioms NumericalSemigroup.GeneralQ4.generalCumulative_survivor_card
+#print axioms NumericalSemigroup.GeneralQ4.H1'Card_p1_eq_one_seq
+#print axioms NumericalSemigroup.GeneralQ4.alpha_two_eq_p_two_add_aCount
+#print axioms NumericalSemigroup.GeneralQ4.alpha_three_eq_p_three_add_uCount_add_rCount
+#print axioms NumericalSemigroup.GeneralQ4.alpha_four_eq_b2_add_b3_add_b4
+
+-- Depth five concentrated and general
+#print axioms NumericalSemigroup.Q5Bands.bandMacaulayFor_all
+#print axioms NumericalSemigroup.Q5Bands.depth5_concentrated_NS
+#print axioms NumericalSemigroup.Q5Bands.depth5_concentrated_statement_tauCeti
+#print axioms NumericalSemigroup.Depth5Gen.depth5_general_p1one
+#print axioms NumericalSemigroup.Depth5Gen.bandMacaulay_gen
+#print axioms NumericalSemigroup.Depth5Gen.bandSurv_eq_biUnion_gStratum
+#print axioms NumericalSemigroup.Depth5Gen.card_bandSurv_eq_sum_gbeta
+#print axioms NumericalSemigroup.Depth5Gen.card_bandSurv_one
+#print axioms NumericalSemigroup.Depth5Gen.sum_gbeta_le_choose
+#print axioms NumericalSemigroup.Depth5Gen.p1ge2_band_ineqs
+#print axioms NumericalSemigroup.Depth5Gen.p1ge2_C4H_cap
+#print axioms NumericalSemigroup.Depth5Gen.p1ge2_C4_low_cap
+#print axioms NumericalSemigroup.Depth5Gen.W0_sub_phi_eq_KObj
+#print axioms NumericalSemigroup.Depth5Gen.MLq_t0_ge_min
+#print axioms NumericalSemigroup.Depth5Gen.MLq_t1_ge_min
+
+-- n = 2 Key Lemma
+#print axioms NumericalSemigroup.N2Assembly.key_lemma_concentrated_n_two
+#print axioms NumericalSemigroup.N2Assembly.key_lemma_concentrated_n_two_tauCeti
+#print axioms N2PathTheorem.concentrated_n_two_of_path
+#print axioms LevelAdditivity.pairwise_level_capacity
+#print axioms LevelAdditivityNS.beta_pairwise_level_capacity
+#print axioms LevelAdditivityTauCeti.beta_pairwise_level_capacity_tauCeti
+
+-- Band identity and envelope
+#print axioms NumericalSemigroup.BandIdentity.concentrated_W0_sub_rho_band
+#print axioms NumericalSemigroup.BandIdentity.sum_bandH_eq
+#print axioms EnvelopeBoolean.gap_nonneg
+#print axioms RealEnvelope.real_table_envelope
+#print axioms RealEnvelope.tableValue_bandLam
+#print axioms RealEnvelope.concentrated_W0_sub_rho_ge_phiReal
+#print axioms RealEnvelope.concentrated_W0_sub_rho_ge_phi
+
+-- MacaulayReal (real-binomial half of condensed Macaulay)
+#print axioms MacaulayReal.realChoose_strictMonoOn
+#print axioms MacaulayReal.realChoose_surjOn
+#print axioms MacaulayReal.realChoose_existsUnique
+#print axioms MacaulayReal.realChoose_pascal
+#print axioms MacaulayReal.lovasz_binomial_ineq
+#print axioms MacaulayReal.prop_5_8
+#print axioms MacaulayReal.theorem_5_9
+#print axioms MacaulayReal.binomialNormalForms_of_nonneg
+#print axioms MacaulayReal.condensedMacaulay_of_integerMacaulay
+#print axioms MacaulayReal.band_of_condensed
+#print axioms MacaulayReal.band_of_integerMacaulay
+#print axioms MacaulayReal.consequence_2_1_of_band
+#print axioms MacaulayReal.consequence_2_2_of_band
+#print axioms MacaulayReal.consequence_2_3_of_band
+#print axioms MacaulayReal.consequence_2_1
+#print axioms MacaulayReal.consequence_2_2
+#print axioms MacaulayReal.consequence_2_3
+#print axioms NumericalSemigroup.Macaulay.macaulayRaise
+#print axioms NumericalSemigroup.Macaulay.kmShadow_succ_eq
+#print axioms NumericalSemigroup.Macaulay.top_lt_of_lt_kmShadow
+#print axioms GeneralQ4Infrastructure.macaulayBoundsFor_of_integerMacaulay
+#print axioms GeneralQ4Infrastructure.theorem_C_of_integerMacaulay
+#print axioms NumericalSemigroup.GeneralQ4.condensedMacaulay_H1Card
+#print axioms NumericalSemigroup.GeneralQ4.condensedMacaulay_H1'Card
+#print axioms NumericalSemigroup.GeneralQ4.condensedMacaulay_H2Card
+
+#print axioms NumericalSemigroup.FinalPackage.W0_nonneg_of_L_card_eq_q
+#print axioms NumericalSemigroup.FinalPackage.W_nonneg_of_L_card_eq_q
+#print axioms NumericalSemigroup.FinalPackage.completion_of_L_card_eq_q
+#print axioms NumericalSemigroup.FinalPackage.W_nonneg_of_L_card_eq_q_tauCeti
+#print axioms NumericalSemigroup.FinalPackage.L_subset_multiples_of_L_card_eq_q
+#print axioms NumericalSemigroup.FinalPackage.dq_le_one_of_L_card_eq_q
+#print axioms NumericalSemigroup.FinalPackage.Pleft_card_eq_one_of_L_card_eq_q
+
+-- Refutations / witnesses
+#print axioms KeyLemmaRangeWitness.counterexample_check
+#print axioms KeyLemmaRangeWitness.truncation_check
+
+end AxiomAudit

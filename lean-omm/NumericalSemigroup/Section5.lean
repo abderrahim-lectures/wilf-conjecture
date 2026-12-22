@@ -426,7 +426,7 @@ lemma firstLevelPrims_ge_mult (S : NS) :
 lemma exists_list_primitives (S : NS) {x : ℕ} (hx : x ∈ S) :
     ∃ l : List ℕ, (∀ p ∈ l, S.IsPrimitive p) ∧ l.sum = x := by
   induction x using Nat.strong_induction_on with
-  | h x ih =>
+  | ind x ih =>
       by_cases hx0 : x = 0
       · subst hx0
         exact ⟨[], by simp, by simp⟩
