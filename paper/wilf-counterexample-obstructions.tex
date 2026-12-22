@@ -1,4 +1,4 @@
-% Version: v5 (2026-12-21) - sparse range 3q+17, sharpened PF bound and equality classifications, Cisto h<m, q=9 frontier 46, K<=|L| at n=5, Lean checks
+% Version: v6 (2026-12-22) - sparse range 3q+26, q=9 frontier 48, local marginal inequality and ballot bounds at n=5
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{5}
+\newcommand{\paperversion}{6}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -84,17 +84,21 @@ We prove the sharp Ap\'ery defect inequality $D\le(e-1)\Delta-(e-2)$ for $3\le e
 We prove $|\mathrm{PF}(S)\cap[1,m-1]|\le e-2$ for every numerical semigroup with $q\ge2$.
 We prove that an almost symmetric semigroup with $q\ge2$ satisfies $|X_q|\le e-1$ and $\alpha_q\le n-1$.
 We prove that an almost symmetric semigroup with $q\ge3$ satisfies $t\ge2|X_q|-1$, with equality only when it is symmetric. We deduce that a non-symmetric almost symmetric semigroup with $q\ge3$ has $t\ge3$.
-We prove that an almost symmetric semigroup with $q\ge3$ and $e\ge3$ satisfies $t\le(e-2)(\Delta+1)$ and $W\ge(e-2)(q-1)+1>0$.
-We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+17$ satisfies $W(S)\ge0$, and we give an independent exhaustive proof of the layer $|L|\le3q+8$ at $q\ge41$.
+We prove that an almost symmetric semigroup with $q\ge3$ and $e\ge3$ satisfies $t\le(e-2)(\Delta+1)$ and $W\ge(e-2)(q-1)+1>0$. It also satisfies $W_0\ge(e-2)(q-1)+1-p_q\Delta$.
+We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+17$ satisfies $W(S)\ge0$. We also prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+26$ satisfies $W(S)\ge0$, and we give an independent exhaustive proof of the layer $|L|\le3q+8$ at $q\ge41$.
 We prove that every numerical semigroup with $q\ge3$ and $e\ge3$ satisfies $|\mathrm{PF}(S)\cap[1,m-1]|\le e-3$.
 We show that equality in the almost-symmetric bound $t\le(e-2)(\Delta+1)$ holds only for $\langle3,7,11\rangle$ and $\langle3,8,13\rangle$.
 We show that the equality case $D=\Delta=1$ of the sharp Ap\'ery defect inequality consists of two explicit families of Ap\'ery sets.
-We prove that a numerical semigroup with $c>m$, genus $g>3$ and largest non-Frobenius special gap $h<m$ is almost-ordinary, and we compute the embedding dimension and Wilf number of its Cisto transform.
+We prove that a numerical semigroup with $c>m$, genus $g>3$ and largest non-Frobenius special gap $h<m$ is almost-ordinary. We compute the embedding dimension and Wilf number of its Cisto transform.
 We prove that this Cisto transform has $W\ge0$, with equality only for $\langle4,6,7,9\rangle$, and that no case with $h<m$ occurs in genus at most three. Its embedding dimension is $g-1$ when $n\in\{2,3\}$ and $g-2$ when $n\ge4$. Its Wilf number is $g-4$ for $n=2$, $2(g-3)$ for $n=3$, and $g(n-1)-3n$ for $n\ge4$.
-We prove that a minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge46$.
+We prove that a minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge48$.
 We prove that every numerical semigroup with $n=5$ and $q=2$ has $\mathcal K=0$ and $|L|=6$, and that every one with $q=3$ has $\mathcal K\le6<7\le|L|$.
 We give two dilation families with $n=5$ and $\mathcal K=|L|-1$.
 We refute $\delta\le(e-2)q$ at the semigroup $\langle8,15,27\rangle$ and $u\le2t$ at the semigroup $\langle17,29,53\rangle$.
+For every nonzero box word $x$ with injective residues we prove the local marginal inequality $\sum_{0\ne z\le x}(\lfloor(w(z)-1)/m\rfloor-\kappa(x-z))\ge\kappa(x)+1$.
+We prove that if all Ap\'ery levels are at most $3$, then $\mathcal K\le|L|-1$, and if $q\le4$ and $n_1\le3$, then the level-$4$ ballot inequality holds and $\mathcal K\le|L|-1$.
+We prove that the aggregate strengthening $\delta_k=\Phi_{k-1}-K_{B_k}\ge0$ is false at $k=4$.
+We give a capacity model satisfying the boundary and capacity inequalities but not full Hall, and we prove the H-rank inequality for every antichain of rank at most $3$.
 \end{abstract}
 
 \section{Introduction}
@@ -512,7 +516,7 @@ It remains to treat $k=2$, dominance failing and $A_1<A_1^{\mathrm{kill}}(\tau)$
 \]
 A transient exact scan over every $q=41,\dots,90$ shows that no active shape lies outside this list. In addition, every transient pair with $3\mid m$ lies in the stabilized pair set. The stabilization threshold is $q_{\mathrm{stab}}=\tau+7A_1^{\mathrm{kill}}\le87\le90$. For $q\ge91$ all admissibility conditions are independent of $q$, so the eventual lists are complete for all $q\ge41$.
 
-For every eventual shape the order-three closure lemma applies. Its two inequalities are checked at $q_{\min}=\max(41,2M+2)$ for all shapes. Hence $3\mid m$ and the two large deficits sit at $\{m/3,2m/3\}$. An exact cycle dynamic program over the cosets of $\langle u\rangle$ computes the maximum of $D$ over all valid Kunz vectors with the given deficit partition, for all $\rho$ and both root orientations. Over all $6\,173$ (shape,$m$) pairs with $3\mid m$ and $m\in\{21,24,\dots,54\}$ it gives
+For every eventual shape the order-three closure lemma applies. Its two inequalities are checked at $q_{\min}=\max(41,2M+2)$ for all shapes. Hence $3\mid m$ and the two large deficits sit at $\{m/3,2m/3\}$. An exact cycle dynamic program runs over the cosets of $\langle u\rangle$. It computes the maximum of $D$ over all valid Kunz vectors with the given deficit partition, for all $\rho$ and both root orientations. Over all $6\,173$ (shape,$m$) pairs with $3\mid m$ and $m\in\{21,24,\dots,54\}$ it gives
 \[
 \max D\le\frac{2m}{3}-1<D_{\mathrm{crit}}:=\frac{2m}{3}+1,
 \]
@@ -520,7 +524,26 @@ with $\max D\le2m/3-2$ for $\tau\le14$. Hence $D\le2m/3$, and
 \[
 W=m(2q+\tau)+\rho-D(3q+\tau)\ge\frac{m\tau}{3}+\rho>0.
 \]
-The dynamic program is checked against the five $\tau=7$ exhaustive maxima, against direct Kunz enumeration on $12$ small-$m$ cases, and against exhaustive enumeration without the order-three assumption on $6$ cases with $\tau=8$. This proves the theorem.
+The dynamic program is checked against the five $\tau=7$ exhaustive maxima and against direct Kunz enumeration on $12$ small-$m$ cases. It is also checked against exhaustive enumeration without the order-three assumption on $6$ cases with $\tau=8$. This proves the theorem.
+\end{proof}
+
+We next extend the sparse range through nine further layers.
+
+\begin{theorem}
+\label{thm:sparse3q26}
+Every numerical semigroup $S$ with $q(S)\ge41$ and $|L(S)|\le3q(S)+26$ satisfies $W(S)\ge0$. Equivalently every counterexample with $q\ge41$ has $|L|\ge3q+27$.
+\end{theorem}
+
+\begin{proof}
+Let $\tau=|L|-3q\in\{18,\dots,26\}$ and $\Delta=2q+\tau$. Put $\mathcal L=\{r:2d_r\ge q-1\}$ and $k=|\mathcal L|$. Write the large deficits as $q-A_i$. The source-pair bound gives $D\le B_4:=\min(P_{\mathrm{any}},P_{\mathrm{pos}}+m-1-h,(m-1-h)+Z_{\mathrm{pos}})$. We treat the cases for $k$.
+
+For $k=0$ we have $D=0$. For $k=1$ dominance-holding gives $D\le m/2-1$, and dominance-failing gives $D\le20\Delta/(q+\Delta)$. For $k\ge2$ dominance-holding, the involution bound and the excess-set argument reduce to exact checks for $k=2$ and exact enumerations for $k=3,4,5$; all survivors are zero. For $k=2$ dominance-failing, $P_{\mathrm{any}}\le13$ for $A_1\ge A_1^{\mathrm{kill}}(\tau)=(11,11,12,12,12,13,13,14,14)$ at $\tau=18,\dots,26$, which gives $W\ge q+7\tau>0$. For $k=3,4$ dominance-failing all small-$q$ cases are enumerated and killed by $B_4$. For $k=5$ the remaining families $F_1,\dots,F_4$ have $P_{\mathrm{any}}=15$ and the only bad multiplicity is $m=21$. The $15$ source-pair sums would have to be distinct, nonzero and outside a $5$-subset of $\mathbb Z/21\mathbb Z$. Checking all $\binom{20}{5}=15\,504$ subsets shows that no such set exists. Thus $D\le14$ and $W\ge7\tau+\rho>0$.
+
+In the remaining $k=2$ dominance-failing range the exact classification of eventual shapes gives survivor counts $2\,318,3\,244,4\,482,6\,118,8\,282,11\,095,14\,771,19\,516,25\,593$ for $\tau=18,\dots,26$. The pruned transient scans over $q=41,\dots,q_{\mathrm{stab}}-1$ with $q_{\mathrm{stab}}=\tau+7A_1^{\mathrm{kill}}+1$ find active shapes only inside the eventual list. Every eventual survivor satisfies the order-three closure inequalities, so $3\mid m$ and the top deficits lie at $\{m/3,2m/3\}$. The exact cycle dynamic program over the cosets of $\langle m/3\rangle$ gives $\max D\le2m/3-1$ over all $169\,954$ stabilized $(\mathrm{shape},m)$ rows. Hence
+\[
+W=m(2q+\tau)+\rho-D(3q+\tau)\ge\frac{m\tau}{3}+3q+\tau+\rho>0.
+\]
+The exact verifier checks the admissibility predicate, the five-subset lemma, the small-$q$ enumerations, the eventual classifications, the transient scans, the dynamic program and its baseline rows. The next layer $\tau=27$ is left open.
 \end{proof}
 
 We next record an independent exhaustive proof of the layer $|L|\le3q+8$ at $q\ge41$.
@@ -767,7 +790,7 @@ We summarize the sign behavior in words. Truncation preserves a nonnegative sign
 \section{The Cisto class with $h<m$}
 \label{sec:cistoh}
 
-We next study the transform of Cisto when the largest non-Frobenius special gap lies below the multiplicity. This completes the sign analysis of the transform.
+We next study the transform of Cisto when the largest non-Frobenius special gap lies below the multiplicity. This completes the sign analysis of the transform. The results below show that this class gives no counterexample to the conjecture of Wilf: the transform has nonnegative Wilf number, with equality only for $\langle4,6,7,9\rangle$.
 
 \begin{theorem}
 \label{thm:cistoHltm}
@@ -942,7 +965,7 @@ We refute two further inequalities.
 
 \begin{remark}
 \label{rem:refutations}
-The witnesses below were found by an exact search, and the exact checker published in the public repository of the series verifies the values of $e$, $q$, $\delta$, $t$, $u$, $c$, $|L|$ and $W$ at the three semigroups. We have $\delta\le(e-2)q$ failing at $S=\langle8,15,27\rangle$, where $e=3$, $q=7$, $\delta=8$ and $(e-2)q=7$. We have $c=53$, $|L|=22$, $t=2$ and $W=13$ there. We have $u\le2t$ failing at $S=\langle17,29,53\rangle$, where $t=2$ and $u=5$; there $c=278$, $|L|=134$ and $W=124$. We find $u\ge t-1$ sharp at $S=\langle3,11,13\rangle$, where $t=2$ and $u=1$.
+The witnesses below were found by an exact search. The exact checker published in the public repository of the series verifies the values of $e$, $q$, $\delta$, $t$, $u$, $c$, $|L|$ and $W$ at the three semigroups. We have $\delta\le(e-2)q$ failing at $S=\langle8,15,27\rangle$, where $e=3$, $q=7$, $\delta=8$ and $(e-2)q=7$. We have $c=53$, $|L|=22$, $t=2$ and $W=13$ there. We have $u\le2t$ failing at $S=\langle17,29,53\rangle$, where $t=2$ and $u=5$; there $c=278$, $|L|=134$ and $W=124$. We find $u\ge t-1$ sharp at $S=\langle3,11,13\rangle$, where $t=2$ and $u=1$.
 \end{remark}
 
 We next prove the sharp Ap\'ery defect inequality.
@@ -1226,6 +1249,25 @@ P_9=\sum_{u\le v,\ 8\le u+v\le10}\mathrm{mult}(u,v).
 A hit with $P_9<\alpha_q$ is impossible for every $\rho$. The SAT sweep still covers all hits, so the two obstructions are independent. The first layer not covered is $\Delta=37$, with $|L|=46$, $6\,626$ partitions, $3\,057$ hits and $44\,523$ calls. No counterexample was found.
 \end{proof}
 
+We next extend the frontier at $q=9$ to $|L|\ge48$.
+
+\begin{theorem}
+\label{thm:pq9frontier48}
+Every minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge48$. Equivalently, $\Delta=|L|-q\ge39$.
+\end{theorem}
+
+\begin{proof}
+The layers $\Delta=31,\dots,36$ are excluded by Theorem \ref{thm:pq9frontier46}. For $\Delta=37,38$ the exact partition scan and carry-form SAT sweep give the counts in the table.
+\[
+\begin{array}{rrrrrrr}
+\Delta & |L| & \text{partitions} & \text{hits} & \text{calls} & \text{pre-SAT empty} & \text{SAT}\\ \hline
+37 & 46 & 6\,626 & 3\,057 & 44\,523 & 74 & 0\\
+38 & 47 & 7\,560 & 4\,186 & 75\,734 & 125 & 0
+\end{array}
+\]
+For each formal hit, an arc-aware level-$9$ pair-count bound certifies the $B$ calls, and the remaining calls are encoded in the carry-form CNF. All calls are UNSAT or empty before the SAT step, and there is no SAT model. The verifier recomputes the partitions and calls, checks all records and statuses, re-derives every $B$ bound, checks the pre-SAT empty cases and re-solves a stratified sample with two independent encodings. The layer $\Delta=39$ has $8\,584$ partitions, $5\,622$ hits and $118\,655$ calls; its partial records are not claimed as a theorem. Hence every minimal-depth $p_q=1$ counterexample at $q=9$ satisfies $|L|\ge48$.
+\end{proof}
+
 We next record sharp formal families for the relaxation. For $q\ge13$ put $\lambda_q=(q-1,q-2,2,2,1^5)$. Then $h=9$, $\Delta=2q+6$, $n=5$, $p_q=1$, $\alpha_q=10$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=2$, $p_{q-2}=2$, $p_{q-1}=1$. We get $|L|=3q+6$, $A=3q-36$ and the refined flow $15$. For $q\ge30$ put $\mu_q=(q-2,4^3,3^4,2^4,1^4)$. Then $h=16$, $\Delta=q+34$, $n=6$, $p_q=1$, $\alpha_q=4$, $m=22$, $e=7$, $D=15$ and the profile is $p_1=1$, $p_2=1$, $p_{q-4}=3$, $p_{q-3}=1$. We get $|L|=2q+34$ and the refined flow $15$. At $q=30$ this gives $|L|=94=3q+4$, the exception. For $q=9$ put $\lambda=(6,4,4,4,4)$. Then $h=5$, $n=5$, $p_q=1$, $\alpha_q=14$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=1$, $p_3=1$, $p_5=3$. We get $|L|=31=3q+4$.
 
 We next prove that the two families $\lambda_q$ and $\mu_q$ are not realisable as exact primitive profiles.
@@ -1302,6 +1344,73 @@ A walk reduction defines
 \]
 with $\Phi(c+m-1)=|L|-\mathcal K$ and $\Phi(M)\ge1$ for $m\le M<2m$. The inequality follows from $\Phi(M)\ge1$ for all down-sets $H$ and all $M\ge m$. This last statement is verified for all down-sets with $m\le10$, and for all prefixes $M\ge m$ with $m\le8$. Its general proof remains open.
 
+We next prove the local marginal inequality and the ballot bounds at $n=5$.
+
+\begin{theorem}
+\label{thm:localLI}
+Let $H=\langle m,p_1,\dots,p_4\rangle$ with $p_i=a_im+r_i$, $a_i\ge1$ and $1\le r_i<m$. For a word $x$ put $w(x)=\sum_i x_ip_i$ and $\kappa(x)=\lfloor\sum_i[x_ir_i]_m/m\rfloor$. For every nonzero box word $x$ with injective residues,
+\[
+\sum_{\varnothing\ne z\le x}\Bigl(\Bigl\lfloor\frac{w(z)-1}{m}\Bigr\rfloor-\kappa(x-z)\Bigr)\ge\kappa(x)+1.
+\]
+\end{theorem}
+
+\begin{proof}
+Every nonzero $d$ has $w(d)\ge(m+1)|d|$, and $\kappa(y)\le|\mathrm{supp}\,y|-1$. Put $t=|\mathrm{supp}\,x|$ and $B=\prod_i(x_i+1)$. The box identities $\sum_{0\ne d\le x}|d|=B|x|/2$ and $\sum_{y<x}|\mathrm{supp}\,y|=B\sum_i x_i/(x_i+1)-t$ give
+\[
+\sum_{\varnothing\ne d\le x}\Bigl\lfloor\frac{w(d)-1}{m}\Bigr\rfloor-\sum_{y<x}\kappa(y)\ge t+B\sum_i\frac{x_i(x_i-1)}{2(x_i+1)}\ge t\ge\kappa(x)+1.
+\]
+This sharper bound implies the claimed inequality.
+\end{proof}
+
+We next record the ballot bounds.
+
+\begin{proposition}
+\label{prop:ballot34}
+If all Ap\'ery levels of $S$ are at most $3$, then $\mathcal K\le|L|-1$. If $q\le4$ and $n_1=|\{i:a_i=1\}|\le3$, then the level-$4$ ballot inequality holds and $\mathcal K\le|L|-1$.
+\end{proposition}
+
+\begin{proof}
+For level $3$, if $\kappa(x)\ge1$ and $k_x=3$, then $\kappa(x)=1$, $|x|=2$, $x=e_i+e_j$ with $a_i=a_j=1$ and $r_i+r_j\ge m$. Hence $\Phi(w(x)-1)\ge2$, and $\Phi(M)\ge1$ for every $M\ge m$, which gives $\mathcal K\le|L|-1$.
+
+For level $4$, every carry has $\kappa=1$ and is either $e_i+e_j$ with $\{a_i,a_j\}=\{1,2\}$ and $r_i+r_j\ge m$, or has rank $3$ supported in $S_1=\{i:a_i=1\}$ with $R(x)\in[m,2m)$ and $\kappa(x)=1$. The support-size-one word $3e_i$ is excluded because it has $\kappa=0$. With $n_1\le3$, the four cases $n_1=0,1,2,3$ give the bounds $K_{B_4}\le n_1n_2+\binom{n_1}{3}+t(n_1-1)$ and $K_{B_3}\le\binom{n_1}{2}-\binom t2$. The level-$4$ ballot inequality follows, and then $\mathcal K\le|L|-1$.
+\end{proof}
+
+The aggregate strengthening used after Proposition \ref{prop:ballot34} is false at $k=4$.
+
+\begin{proposition}
+\label{prop:aggrefute}
+The inequality $\delta_k:=\Phi_{k-1}-K_{B_k}\ge0$ fails at $k=4$. For $m=113$ and $p=(166,177,180,204)$ one has $\Phi_3=6$, $K_{B_4}=7$ and $\delta_4=-1$.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation of the level sets and of the box word counts at the stated semigroup gives $\Phi_3=6$ and $K_{B_4}=7$. The multiset $m=100$, $p=(146,158,164,165)$ gives the same failure. The walk inequality still holds at both examples, so the within-level residue refinement is needed.
+\end{proof}
+
+We record the corrected boundary and capacity reductions. The counterexample of Proposition \ref{prop:aggrefute} shows that within-level refinement is needed. For an admissible down-set $K$, a down-set $Y\subseteq K$ and $M\ge\max_K w$, put $D_y=\lfloor(M-w(y))/m\rfloor$ and let $B_K(Y)$ be the minimal elements of $K\setminus Y$. Consider the boundary inequality BI, the capacity inequality KB and the Hall inequality for antichains $A\subseteq K$. The implication BI $\Rightarrow$ KB and the equivalence KB $\Leftrightarrow$ Hall$_A$ (Theorem 2.2) hold, and full Hall is equivalent to an integral divisor matching and implies $\mathcal K\le|L|$. In an arbitrary capacity model, however, BI and KB do not imply full Hall.
+
+\begin{proposition}
+\label{prop:kbhall}
+Let $K=\{0,e_1,e_2,e_3,e_1+e_2,e_1+e_3,e_2+e_3,e_1+e_2+e_3\}$ in $\mathbb N^3$, with $\kappa=1$ on pairs, $\kappa=2$ on the triple, $D_0=3$ and $D_y=0$ for $y\ne0$. Then BI and KB hold for all $20$ down-sets, while $\sum_{K\setminus\{0\}}\kappa=5>3=\sum_{N}D$. This capacity model is not realized by weights $D_y=\lfloor(M-w(y))/m\rfloor$.
+\end{proposition}
+
+\begin{proof}
+All $20$ down-sets of the Boolean cube $K$ are checked directly. For each down-set $Y$ the boundary sum is at most $\sum_{y\in Y}D_y$. The only nonzero capacity is at $0$. The condition is therefore checked on the down-sets not containing $0$, where both sides vanish or the boundary has capacity at most $3$. The sum over $K\setminus\{0\}$ is $3\cdot1+2=5>3$. The necessary relation $D_y=\lfloor(M-w(y))/m\rfloor$ fails, so the model is not weight-realizable.
+\end{proof}
+
+We next prove the rank-three H-rank condition, which avoids the abstract failure of Proposition \ref{prop:kbhall}.
+
+\begin{theorem}
+\label{thm:hrank3}
+For every finite antichain $A\subset\mathbb N^4\setminus\{0\}$ with $\max_{x\in A}|x|\le3$,
+\[
+\sum_{x\in A}(|\mathrm{supp}\,x|-1)_+\le\sum_{y\in N(A)}\max_{x\in A,\,x>y}(|x|-|y|).
+\]
+\end{theorem}
+
+\begin{proof}
+The poset $\{|x|\le3\}\subset\mathbb N^4$ has $34$ elements, and all $2\,154\,534$ antichains are enumerated. The worst value of the left side minus the right side is $0$. Since $D_y\ge|x|-|y|$ for $y<x$, the H-rank condition implies BI, hence KB and Hall$_A$. The condition fails in $\mathbb N^6$ on the $15$ pairs of $[6]$, where the left side is $15$ and the right side is $8$.
+\end{proof}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1337,9 +1446,11 @@ We check Theorem \ref{thm:cistoHltm} through Proposition \ref{prop:cistoSmallGen
 
 We check Theorem \ref{thm:pq9frontier46} by the exact partition scan over $\Delta=31,\dots,36$. It examines $25\,275$ partitions and finds $3\,745$ hits. The carry-form checks make $57\,431$ calls, with $0$ SAT models, and $87$ calls are empty before the SAT step. The additive pair bound kills $398$ hits. The first layer not covered is $\Delta=37$. We check Theorem \ref{thm:kSlashLq2}, Theorem \ref{thm:kSlashLq3} and Theorem \ref{thm:kSlashLsharp} by the scan of $38\,858\,196$ semigroups of genus at most $32$; $312\,171$ of them have $n=5$, with $0$ violations and minimum slack $3$. An exhaustive level-one scan with $m\le50$ and $q=2,\dots,8$ checks $214\,140\,430$ semigroups with $0$ violations.
 
-We machine-check three groups of Lean 4 declarations over the project numerical-semigroup library. The first group builds Kunz coordinates from Ap\'ery minimality and proves {\tt kunz\_le}, the coarse deficit inequality {\tt deficit\_kunz}, {\tt self\_pair\_bound}, {\tt order3\_closure\_arith}, {\tt order3\_closure}, {\tt order3\_closure\_B4} and {\tt order3\_closure\_B5}. The second group proves the bound $|\PF(S)\cap[1,m-1]|\le e-2$ for $q\ge2$ as {\tt Bpf\_card\_le\_sub\_two}. The third group proves that if $q\ge B+2A+3$ and no deficit lies in $(B,q-A)$, then $L=\{r\in[1,m-1]:d_r\ge q-A\}$ satisfies $m=(|L|+1)d$ and $L=\{d,2d,\dots,|L|d\}$. In particular $|L|+1$ divides $m$. Its corollaries give $|L|=1\Rightarrow2\mid m$ and $L=\{m/2\}$, and $|L|=2\Rightarrow3\mid m$ and $L=\{m/3,2m/3\}$. All declarations use only the standard axioms {\tt propext}, {\tt Classical.choice} and {\tt Quot.sound}, with no {\tt sorry} and no {\tt native\_decide}. The stress tests cover $9\,463\,625$ order-three vectors with $33\,281$ triggers, $3\,150\,792$ subgroup vectors with $350\,642$ triggers, and $6\,163$ valid small Kunz vectors.
+We machine-check three groups of Lean 4 declarations over the project numerical-semigroup library. The first group builds Kunz coordinates from Ap\'ery minimality. It proves {\tt kunz\_le}, {\tt deficit\_kunz}, {\tt self\_pair\_bound} and the order-three closure declarations. The second group proves the bound $|\PF(S)\cap[1,m-1]|\le e-2$ for $q\ge2$ as {\tt Bpf\_card\_le\_sub\_two}. The third group proves that if $q\ge B+2A+3$ and no deficit lies in $(B,q-A)$, then $L=\{r\in[1,m-1]:d_r\ge q-A\}$ satisfies $m=(|L|+1)d$ and $L=\{d,2d,\dots,|L|d\}$. In particular $|L|+1$ divides $m$. Its corollaries give $|L|=1\Rightarrow2\mid m$ and $L=\{m/2\}$, and $|L|=2\Rightarrow3\mid m$ and $L=\{m/3,2m/3\}$. All declarations use only the standard axioms {\tt propext}, {\tt Classical.choice} and {\tt Quot.sound}, with no {\tt sorry} and no {\tt native\_decide}. The stress tests cover $9\,463\,625$ order-three vectors with $33\,281$ triggers, $3\,150\,792$ subgroup vectors with $350\,642$ triggers, and $6\,163$ valid small Kunz vectors.
 
-We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+18$, the branch $p_q=1$ beyond the frontier $|L|\ge46$ at $q=9$ and for $q\ge31$, and the inequality $\mathcal K\le|L|$ at $n=5$ for $q\ge4$ or beyond the level-one range. We leave open Cisto sign preservation in the genuine domain $h>m$ and the walk inequality $\Phi(M)\ge1$. We leave open the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
+We check Theorems \ref{thm:sparse3q26}, \ref{thm:pq9frontier48} and \ref{thm:localLI}--\ref{thm:hrank3} by exact integer computation. The sparse verifier checks the admissibility criterion against the direct definition and checks the five-subset lemma. It checks all small-$q$ enumerations ($52\,208\,254$ cases), the eventual classifications and the transient scans. It also checks all $169\,954$ order-three dynamic-program rows and the baseline rows, with no mismatch. For the $q=9$ layers $\Delta=37,38$ the exact verifier recomputes $14\,186$ partitions, $7\,243$ hits and $120\,257$ calls. It re-derives every pair-count bound and checks every record status. All calls are UNSAT or empty, with no SAT model. The walk checks cover $3\,989\,478$ level-$1$ configurations and $573\,542\,791$ $(K,Y)$ pairs. They cover levels at most $2$ for $m\le13$, levels at most $3$ for $m\le12$, levels at most $4$ for $m\le10$ and levels at most $5$ for $m\le9$, with zero failures. The genus scan covers $104\,515\,489$ semigroups of genus at most $34$ and finds no violation of $\mathcal K\le|L|$. The H-rank enumeration checks $2\,154\,534$ antichains. The local marginal inequality has two independent exact proofs and is checked on the same down-set families. The $n=5$ Lean files prove the inequality of Theorem \ref{thm:conj4proved} and its equality cases for $e\ge4$. They also prove the carry and pair-count bounds for the $q=9$ frontier, over the project library with the standard axioms and no \texttt{sorry}.
+
+We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+27$. We leave open the branch $p_q=1$ beyond the frontier $|L|\ge48$ at $q=9$ and for $q\ge31$, and the inequality $\mathcal K\le|L|$ at $n=5$ for $q\ge4$ or beyond the level-one range. We also leave open the $n=5$ cases $n_1=4$ at level $4$ and levels at least $5$. The analytic Cisto sign preservation for $h>m$ is open. We leave open Cisto sign preservation in the genuine domain $h>m$ and the walk inequality $\Phi(M)\ge1$. We leave open the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

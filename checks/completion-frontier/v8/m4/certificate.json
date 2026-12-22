@@ -1,0 +1,896 @@
+{
+ "arithmetic": "exact Python ints + exact CNF cadical; no floating point in any assertion",
+ "claimed_layers": [
+  {
+   "L": 23,
+   "bmatch_kills": 16,
+   "crude_negative_pairs": 71,
+   "empty": 10,
+   "partitions": 119,
+   "q": 6,
+   "records": 1127,
+   "residual_pairs": 55,
+   "rho_tasks": 1127,
+   "sat": 0,
+   "structural_counts": {},
+   "structural_kills": 0,
+   "unsat": 1117
+  },
+  {
+   "L": 24,
+   "bmatch_kills": 40,
+   "crude_negative_pairs": 164,
+   "empty": 47,
+   "partitions": 141,
+   "q": 6,
+   "records": 2626,
+   "residual_pairs": 124,
+   "rho_tasks": 2626,
+   "sat": 0,
+   "structural_counts": {},
+   "structural_kills": 0,
+   "unsat": 2579
+  },
+  {
+   "L": 25,
+   "bmatch_kills": 104,
+   "crude_negative_pairs": 345,
+   "empty": 72,
+   "partitions": 164,
+   "q": 6,
+   "records": 5318,
+   "residual_pairs": 241,
+   "rho_tasks": 5318,
+   "sat": 0,
+   "structural_counts": {},
+   "structural_kills": 0,
+   "unsat": 5246
+  },
+  {
+   "L": 25,
+   "bmatch_kills": 10,
+   "crude_negative_pairs": 20,
+   "empty": 85,
+   "partitions": 199,
+   "q": 7,
+   "records": 225,
+   "residual_pairs": 10,
+   "rho_tasks": 225,
+   "sat": 0,
+   "structural_counts": {},
+   "structural_kills": 0,
+   "unsat": 140
+  },
+  {
+   "L": 26,
+   "bmatch_kills": 26,
+   "crude_negative_pairs": 49,
+   "empty": 1,
+   "partitions": 235,
+   "q": 7,
+   "records": 465,
+   "residual_pairs": 23,
+   "rho_tasks": 465,
+   "sat": 0,
+   "structural_counts": {},
+   "structural_kills": 0,
+   "unsat": 464
+  },
+  {
+   "L": 27,
+   "bmatch_kills": 62,
+   "crude_negative_pairs": 145,
+   "empty": 7,
+   "partitions": 282,
+   "q": 7,
+   "records": 1700,
+   "residual_pairs": 83,
+   "rho_tasks": 1700,
+   "sat": 0,
+   "structural_counts": {},
+   "structural_kills": 0,
+   "unsat": 1693
+  },
+  {
+   "L": 31,
+   "bmatch_kills": 71,
+   "crude_negative_pairs": 99,
+   "empty": 3,
+   "partitions": 618,
+   "q": 8,
+   "records": 523,
+   "residual_pairs": 27,
+   "rho_tasks": 523,
+   "sat": 0,
+   "structural_counts": {
+    "T3_nodiv3": 1
+   },
+   "structural_kills": 1,
+   "unsat": 520
+  },
+  {
+   "L": 32,
+   "bmatch_kills": 127,
+   "crude_negative_pairs": 211,
+   "empty": 12,
+   "partitions": 733,
+   "q": 8,
+   "records": 1644,
+   "residual_pairs": 82,
+   "rho_tasks": 1644,
+   "sat": 0,
+   "structural_counts": {
+    "T3_bound": 1,
+    "T3_nodiv3": 1
+   },
+   "structural_kills": 2,
+   "unsat": 1632
+  },
+  {
+   "L": 33,
+   "bmatch_kills": 293,
+   "crude_negative_pairs": 554,
+   "empty": 39,
+   "partitions": 860,
+   "q": 8,
+   "records": 5225,
+   "residual_pairs": 256,
+   "rho_tasks": 5225,
+   "sat": 0,
+   "structural_counts": {
+    "T3_bound": 2,
+    "T3_nodiv3": 3
+   },
+   "structural_kills": 5,
+   "unsat": 5186
+  },
+  {
+   "L": 32,
+   "bmatch_kills": 5,
+   "crude_negative_pairs": 6,
+   "empty": 0,
+   "partitions": 764,
+   "q": 9,
+   "records": 19,
+   "residual_pairs": 1,
+   "rho_tasks": 19,
+   "sat": 0,
+   "structural_counts": {},
+   "structural_kills": 0,
+   "unsat": 19
+  },
+  {
+   "L": 33,
+   "bmatch_kills": 15,
+   "crude_negative_pairs": 24,
+   "empty": 63,
+   "partitions": 919,
+   "q": 9,
+   "records": 174,
+   "residual_pairs": 8,
+   "rho_tasks": 174,
+   "sat": 0,
+   "structural_counts": {
+    "T2_nodiv_3": 1,
+    "T3_nodiv3": 1
+   },
+   "structural_kills": 2,
+   "unsat": 111
+  },
+  {
+   "L": 34,
+   "bmatch_kills": 39,
+   "crude_negative_pairs": 58,
+   "empty": 1,
+   "partitions": 1090,
+   "q": 9,
+   "records": 322,
+   "residual_pairs": 16,
+   "rho_tasks": 322,
+   "sat": 0,
+   "structural_counts": {
+    "T2_nodiv_3": 2,
+    "T3_nodiv3": 3
+   },
+   "structural_kills": 5,
+   "unsat": 321
+  },
+  {
+   "L": 43,
+   "bmatch_kills": 1774,
+   "crude_negative_pairs": 2735,
+   "empty": 251,
+   "partitions": 4904,
+   "q": 10,
+   "records": 17383,
+   "residual_pairs": 848,
+   "rho_tasks": 17383,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 18,
+    "T2_bound_4": 2,
+    "T2_nodiv_3": 50,
+    "T2_nodiv_4": 6,
+    "T3_bound": 30,
+    "T3_nodiv3": 75
+   },
+   "structural_kills": 181,
+   "unsat": 17132
+  },
+  {
+   "L": 44,
+   "bmatch_kills": 2908,
+   "crude_negative_pairs": 4592,
+   "empty": 272,
+   "partitions": 5708,
+   "q": 10,
+   "records": 31513,
+   "residual_pairs": 1526,
+   "rho_tasks": 31513,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 26,
+    "T2_bound_4": 9,
+    "T2_nodiv_3": 54,
+    "T2_nodiv_4": 17,
+    "T3_bound": 47,
+    "T3_nodiv3": 85
+   },
+   "structural_kills": 238,
+   "unsat": 31241
+  },
+  {
+   "L": 46,
+   "bmatch_kills": 1456,
+   "crude_negative_pairs": 2168,
+   "empty": 142,
+   "partitions": 8070,
+   "q": 11,
+   "records": 10988,
+   "residual_pairs": 548,
+   "rho_tasks": 10988,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 60,
+    "T2_bound_4": 1,
+    "T2_nodiv_3": 86,
+    "T2_nodiv_4": 4,
+    "T3_bound": 69,
+    "T3_nodiv3": 90
+   },
+   "structural_kills": 310,
+   "unsat": 10846
+  },
+  {
+   "L": 47,
+   "bmatch_kills": 2470,
+   "crude_negative_pairs": 3685,
+   "empty": 167,
+   "partitions": 9418,
+   "q": 11,
+   "records": 19959,
+   "residual_pairs": 983,
+   "rho_tasks": 19959,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 62,
+    "T2_bound_4": 2,
+    "T2_nodiv_3": 141,
+    "T2_nodiv_4": 9,
+    "T3_bound": 64,
+    "T3_nodiv3": 157
+   },
+   "structural_kills": 435,
+   "unsat": 19792
+  },
+  {
+   "L": 50,
+   "bmatch_kills": 1292,
+   "crude_negative_pairs": 1892,
+   "empty": 46,
+   "partitions": 15021,
+   "q": 12,
+   "records": 5530,
+   "residual_pairs": 278,
+   "rho_tasks": 5530,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 117,
+    "T2_bound_4": 1,
+    "T2_nodiv_3": 180,
+    "T2_nodiv_4": 4,
+    "T3_bound": 131,
+    "T3_nodiv3": 186
+   },
+   "structural_kills": 619,
+   "unsat": 5484
+  },
+  {
+   "L": 51,
+   "bmatch_kills": 2264,
+   "crude_negative_pairs": 3250,
+   "empty": 134,
+   "partitions": 17475,
+   "q": 12,
+   "records": 10795,
+   "residual_pairs": 537,
+   "rho_tasks": 10795,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 123,
+    "T2_bound_4": 4,
+    "T2_nodiv_3": 280,
+    "T2_nodiv_4": 10,
+    "T3_bound": 127,
+    "T3_nodiv3": 308
+   },
+   "structural_kills": 852,
+   "unsat": 10661
+  },
+  {
+   "L": 51,
+   "bmatch_kills": 303,
+   "crude_negative_pairs": 505,
+   "empty": 2,
+   "partitions": 17084,
+   "q": 13,
+   "records": 434,
+   "residual_pairs": 22,
+   "rho_tasks": 434,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 66,
+    "T2_nodiv_3": 112,
+    "T3_bound": 66,
+    "T3_nodiv3": 114
+   },
+   "structural_kills": 358,
+   "unsat": 432
+  },
+  {
+   "L": 52,
+   "bmatch_kills": 427,
+   "crude_negative_pairs": 656,
+   "empty": 3,
+   "partitions": 19978,
+   "q": 13,
+   "records": 417,
+   "residual_pairs": 21,
+   "rho_tasks": 417,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 81,
+    "T2_nodiv_3": 127,
+    "T3_bound": 81,
+    "T3_nodiv3": 127
+   },
+   "structural_kills": 416,
+   "unsat": 414
+  },
+  {
+   "L": 53,
+   "bmatch_kills": 954,
+   "crude_negative_pairs": 1411,
+   "empty": 48,
+   "partitions": 23334,
+   "q": 13,
+   "records": 1958,
+   "residual_pairs": 98,
+   "rho_tasks": 1958,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 132,
+    "T2_nodiv_3": 221,
+    "T2_nodiv_4": 1,
+    "T3_bound": 137,
+    "T3_nodiv3": 221
+   },
+   "structural_kills": 712,
+   "unsat": 1910
+  },
+  {
+   "L": 54,
+   "bmatch_kills": 163,
+   "crude_negative_pairs": 345,
+   "empty": 0,
+   "partitions": 25971,
+   "q": 14,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 66,
+    "T2_nodiv_3": 116,
+    "T3_bound": 66,
+    "T3_nodiv3": 116
+   },
+   "structural_kills": 364,
+   "unsat": 0
+  },
+  {
+   "L": 55,
+   "bmatch_kills": 330,
+   "crude_negative_pairs": 644,
+   "empty": 2,
+   "partitions": 30366,
+   "q": 14,
+   "records": 96,
+   "residual_pairs": 5,
+   "rho_tasks": 96,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 110,
+    "T2_nodiv_3": 198,
+    "T3_bound": 110,
+    "T3_nodiv3": 199
+   },
+   "structural_kills": 617,
+   "unsat": 94
+  },
+  {
+   "L": 56,
+   "bmatch_kills": 475,
+   "crude_negative_pairs": 845,
+   "empty": 2,
+   "partitions": 35452,
+   "q": 14,
+   "records": 119,
+   "residual_pairs": 6,
+   "rho_tasks": 119,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 140,
+    "T2_nodiv_3": 224,
+    "T3_bound": 140,
+    "T3_nodiv3": 224
+   },
+   "structural_kills": 728,
+   "unsat": 117
+  },
+  {
+   "L": 57,
+   "bmatch_kills": 180,
+   "crude_negative_pairs": 395,
+   "empty": 43,
+   "partitions": 38797,
+   "q": 15,
+   "records": 53,
+   "residual_pairs": 2,
+   "rho_tasks": 53,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 77,
+    "T2_nodiv_3": 136,
+    "T3_bound": 77,
+    "T3_nodiv3": 136
+   },
+   "structural_kills": 426,
+   "unsat": 10
+  },
+  {
+   "L": 58,
+   "bmatch_kills": 333,
+   "crude_negative_pairs": 652,
+   "empty": 0,
+   "partitions": 45326,
+   "q": 15,
+   "records": 46,
+   "residual_pairs": 2,
+   "rho_tasks": 46,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 110,
+    "T2_nodiv_3": 207,
+    "T3_bound": 110,
+    "T3_nodiv3": 207
+   },
+   "structural_kills": 634,
+   "unsat": 46
+  },
+  {
+   "L": 59,
+   "bmatch_kills": 603,
+   "crude_negative_pairs": 1131,
+   "empty": 3,
+   "partitions": 52888,
+   "q": 15,
+   "records": 208,
+   "residual_pairs": 10,
+   "rho_tasks": 208,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 182,
+    "T2_nodiv_3": 335,
+    "T3_bound": 182,
+    "T3_nodiv3": 336
+   },
+   "structural_kills": 1035,
+   "unsat": 205
+  },
+  {
+   "L": 60,
+   "bmatch_kills": 159,
+   "crude_negative_pairs": 373,
+   "empty": 0,
+   "partitions": 57080,
+   "q": 16,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 77,
+    "T2_nodiv_3": 137,
+    "T3_bound": 77,
+    "T3_nodiv3": 137
+   },
+   "structural_kills": 428,
+   "unsat": 0
+  },
+  {
+   "L": 61,
+   "bmatch_kills": 293,
+   "crude_negative_pairs": 658,
+   "empty": 0,
+   "partitions": 66634,
+   "q": 16,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 128,
+    "T2_nodiv_3": 237,
+    "T3_bound": 128,
+    "T3_nodiv3": 237
+   },
+   "structural_kills": 730,
+   "unsat": 0
+  },
+  {
+   "L": 62,
+   "bmatch_kills": 496,
+   "crude_negative_pairs": 1020,
+   "empty": 2,
+   "partitions": 77667,
+   "q": 16,
+   "records": 39,
+   "residual_pairs": 2,
+   "rho_tasks": 39,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 183,
+    "T2_nodiv_3": 339,
+    "T3_bound": 183,
+    "T3_nodiv3": 339
+   },
+   "structural_kills": 1044,
+   "unsat": 37
+  },
+  {
+   "L": 63,
+   "bmatch_kills": 187,
+   "crude_negative_pairs": 420,
+   "empty": 0,
+   "partitions": 82898,
+   "q": 17,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 83,
+    "T2_nodiv_3": 150,
+    "T3_bound": 83,
+    "T3_nodiv3": 150
+   },
+   "structural_kills": 466,
+   "unsat": 0
+  },
+  {
+   "L": 64,
+   "bmatch_kills": 337,
+   "crude_negative_pairs": 705,
+   "empty": 0,
+   "partitions": 96650,
+   "q": 17,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 128,
+    "T2_nodiv_3": 240,
+    "T3_bound": 128,
+    "T3_nodiv3": 240
+   },
+   "structural_kills": 736,
+   "unsat": 0
+  },
+  {
+   "L": 65,
+   "bmatch_kills": 568,
+   "crude_negative_pairs": 1181,
+   "empty": 43,
+   "partitions": 112540,
+   "q": 17,
+   "records": 53,
+   "residual_pairs": 2,
+   "rho_tasks": 53,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 210,
+    "T2_nodiv_3": 401,
+    "T3_bound": 210,
+    "T3_nodiv3": 401
+   },
+   "structural_kills": 1222,
+   "unsat": 10
+  },
+  {
+   "L": 66,
+   "bmatch_kills": 197,
+   "crude_negative_pairs": 430,
+   "empty": 0,
+   "partitions": 119009,
+   "q": 18,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 83,
+    "T2_nodiv_3": 150,
+    "T3_bound": 83,
+    "T3_nodiv3": 150
+   },
+   "structural_kills": 466,
+   "unsat": 0
+  },
+  {
+   "L": 67,
+   "bmatch_kills": 347,
+   "crude_negative_pairs": 726,
+   "empty": 0,
+   "partitions": 138579,
+   "q": 18,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 139,
+    "T2_nodiv_3": 240,
+    "T3_bound": 139,
+    "T3_nodiv3": 240
+   },
+   "structural_kills": 758,
+   "unsat": 0
+  },
+  {
+   "L": 68,
+   "bmatch_kills": 580,
+   "crude_negative_pairs": 1193,
+   "empty": 0,
+   "partitions": 161144,
+   "q": 18,
+   "records": 0,
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "sat": 0,
+   "structural_counts": {
+    "T2_bound_3": 210,
+    "T2_nodiv_3": 403,
+    "T3_bound": 210,
+    "T3_nodiv3": 403
+   },
+   "structural_kills": 1226,
+   "unsat": 0
+  }
+ ],
+ "claimed_layers_count": 36,
+ "claimed_totals": {
+  "bmatch_kills": 19904,
+  "crude_negative_pairs": 33358,
+  "empty": 1500,
+  "partitions": 1268117,
+  "records": 118959,
+  "residual_pairs": 5816,
+  "rho_tasks": 118959,
+  "sat": 0,
+  "structural_kills": 15016,
+  "unsat": 117459
+ },
+ "direction": "d10",
+ "frontier": {
+  "10": {
+   "claimed_layers": [
+    43,
+    44
+   ],
+   "counterexample_min_L": 45,
+   "new_Lmax_proved": 44,
+   "prev_Lmax_completion5": 42
+  },
+  "11": {
+   "claimed_layers": [
+    46,
+    47
+   ],
+   "counterexample_min_L": 48,
+   "new_Lmax_proved": 47,
+   "prev_Lmax_completion5": 45
+  },
+  "12": {
+   "claimed_layers": [
+    50,
+    51
+   ],
+   "counterexample_min_L": 52,
+   "new_Lmax_proved": 51,
+   "prev_Lmax_completion5": 49
+  },
+  "13": {
+   "claimed_layers": [
+    51,
+    52,
+    53
+   ],
+   "counterexample_min_L": 54,
+   "new_Lmax_proved": 53,
+   "prev_Lmax_completion5": 50
+  },
+  "14": {
+   "claimed_layers": [
+    54,
+    55,
+    56
+   ],
+   "counterexample_min_L": 57,
+   "new_Lmax_proved": 56,
+   "prev_Lmax_completion5": 53
+  },
+  "15": {
+   "claimed_layers": [
+    57,
+    58,
+    59
+   ],
+   "counterexample_min_L": 60,
+   "new_Lmax_proved": 59,
+   "prev_Lmax_completion5": 56
+  },
+  "16": {
+   "claimed_layers": [
+    60,
+    61,
+    62
+   ],
+   "counterexample_min_L": 63,
+   "new_Lmax_proved": 62,
+   "prev_Lmax_completion5": 59
+  },
+  "17": {
+   "claimed_layers": [
+    63,
+    64,
+    65
+   ],
+   "counterexample_min_L": 66,
+   "new_Lmax_proved": 65,
+   "prev_Lmax_completion5": 62
+  },
+  "18": {
+   "claimed_layers": [
+    66,
+    67,
+    68
+   ],
+   "counterexample_min_L": 69,
+   "new_Lmax_proved": 68,
+   "prev_Lmax_completion5": 65
+  },
+  "6": {
+   "claimed_layers": [
+    23,
+    24,
+    25
+   ],
+   "counterexample_min_L": 26,
+   "new_Lmax_proved": 25,
+   "prev_Lmax_completion5": 22
+  },
+  "7": {
+   "claimed_layers": [
+    25,
+    26,
+    27
+   ],
+   "counterexample_min_L": 28,
+   "new_Lmax_proved": 27,
+   "prev_Lmax_completion5": 24
+  },
+  "8": {
+   "claimed_layers": [
+    31,
+    32,
+    33
+   ],
+   "counterexample_min_L": 34,
+   "new_Lmax_proved": 33,
+   "prev_Lmax_completion5": 30
+  },
+  "9": {
+   "claimed_layers": [
+    32,
+    33,
+    34
+   ],
+   "counterexample_min_L": 35,
+   "new_Lmax_proved": 34,
+   "prev_Lmax_completion5": 31
+  }
+ },
+ "hashes": {
+  "certs/kunz_records.jsonl": "581fb55fc1c6b68aee9ccf8640315c2823d6645db57a1f05965b2d589012d9ce",
+  "certs/residuals_all.jsonl": "32c2dc9b81304a533797ffda059d3b21cbb13a432146a6d1c6672eb933abdbc8",
+  "certs/scan_summary.json": "8072da5cf7897e76caba3d4c7033663327d0c5627aad5ee00f9a96c143756c08"
+ },
+ "member": "m4",
+ "open_layers": [
+  {
+   "L": 21,
+   "bmatch_kills": 203,
+   "crude_negative_pairs": 606,
+   "partitions": 33,
+   "q": 4,
+   "residual_pairs": 403,
+   "rho_tasks": 15234,
+   "structural_kills": 0
+  },
+  {
+   "L": 22,
+   "bmatch_kills": 101,
+   "crude_negative_pairs": 493,
+   "partitions": 72,
+   "q": 5,
+   "residual_pairs": 392,
+   "rho_tasks": 10440,
+   "structural_kills": 0
+  },
+  {
+   "L": 45,
+   "bmatch_kills": 4601,
+   "crude_negative_pairs": 7743,
+   "partitions": 6615,
+   "q": 10,
+   "residual_pairs": 2909,
+   "rho_tasks": 61075,
+   "structural_kills": 329
+  },
+  {
+   "L": 48,
+   "bmatch_kills": 4224,
+   "crude_negative_pairs": 6678,
+   "partitions": 10936,
+   "q": 11,
+   "residual_pairs": 2105,
+   "rho_tasks": 43127,
+   "structural_kills": 620
+  },
+  {
+   "L": 52,
+   "bmatch_kills": 4200,
+   "crude_negative_pairs": 6182,
+   "partitions": 20298,
+   "q": 12,
+   "residual_pairs": 1308,
+   "rho_tasks": 26438,
+   "structural_kills": 1222
+  }
+ ],
+ "record_total": 118959,
+ "swarm": "smxy17dm3",
+ "title": "Small-depth completion/Wilf frontier extended for q=6..18"
+}
