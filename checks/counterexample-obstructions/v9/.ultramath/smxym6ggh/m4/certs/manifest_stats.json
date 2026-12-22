@@ -1,0 +1,42 @@
+{
+  "delta_status": {
+    "37/EMPTY_PRESAT": 10,
+    "37/VERIFIED_UNSAT": 54,
+    "38/EMPTY_PRESAT": 9,
+    "38/VERIFIED_UNSAT": 69,
+    "39/EMPTY_PRESAT": 22,
+    "39/VERIFIED_UNSAT": 74,
+    "40/EMPTY_PRESAT": 30,
+    "40/VERIFIED_UNSAT": 95,
+    "41/EMPTY_PRESAT": 38,
+    "41/VERIFIED_UNSAT": 99
+  },
+  "distinct_cnf_sha_nonempty": 391,
+  "distinct_proof_sha": 391,
+  "encoding_counts": {
+    "exist": 307,
+    "slackk": 193
+  },
+  "entries": 500,
+  "m_distinct": 29,
+  "m_max": 67,
+  "m_min": 31,
+  "manifest": "certs/manifest.jsonl",
+  "proof_additions_total": 1507398,
+  "proof_bytes_max": 16523701,
+  "proof_bytes_min": 3655,
+  "proof_bytes_total": 215417420,
+  "proof_deletions_total": 164888,
+  "proof_rup_total": 1507398,
+  "rat_step_counts": {
+    "0": 391
+  },
+  "slack_distinct": 22,
+  "slack_max": 21,
+  "slack_min": 0,
+  "status_counts": {
+    "EMPTY_PRESAT": 109,
+    "VERIFIED_UNSAT": 391
+  },
+  "unsat_proofs": 391
+}

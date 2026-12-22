@@ -1,0 +1,7 @@
+CERTIFICATE EXACTLY RE-VERIFIED
+q range 17..200, exact cells=19886
+interval ceil((q+2)/2)<=n<=q-2 holds for all q: True
+large n in q+1..q+5 holds for all q: True
+n=q-1 and n=q fail for all q: True
+small-n sporadic hold sets recorded for q=61..200
+ALL BOOLEAN TRUNCATION-DEFECT CHECKS PASSED

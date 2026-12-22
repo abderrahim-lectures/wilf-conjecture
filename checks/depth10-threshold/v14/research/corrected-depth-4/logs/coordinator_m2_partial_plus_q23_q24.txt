@@ -1,0 +1,79 @@
+CAP CERTS EXACTLY VERIFIED: 175
+ q=17 cap_certs=13 min(Slack-bound)=0
+ q=18 cap_certs=14 min(Slack-bound)=0
+ q=19 cap_certs=15 min(Slack-bound)=0
+ q=20 cap_certs=16 min(Slack-bound)=0
+ q=21 cap_certs=17 min(Slack-bound)=0
+ q=22 cap_certs=18 min(Slack-bound)=0
+ q=23 cap_certs=19 min(Slack-bound)=0
+ q=24 cap_certs=20 min(Slack-bound)=0
+ q=25 cap_certs=21 min(Slack-bound)=0
+ q=26 cap_certs=22 min(Slack-bound)=0
+B_q(n)=Phi_q(n) for q=23, n=23..62: OK
+B_q(n)=Phi_q(n) for q=24, n=24..63: OK
+B_q(n)=Phi_q(n) for q=25, n=25..64: OK
+B_q(n)=Phi_q(n) for q=26, n=26..65: OK
+truncation-defect interval ceil((q+2)/2)..q-2 holds for 17<=q<=60: OK
+INPUT CHECKS PASSED
+loaded 12413 records from 1 file(s); elapsed 9.6
+ checked 1008 / 12413 elapsed 17.3
+ checked 2000 / 12413 elapsed 42.3
+ checked 3008 / 12413 elapsed 75.9
+ checked 4000 / 12413 elapsed 134.7
+ checked 5008 / 12413 elapsed 194.0
+ checked 6000 / 12413 elapsed 236.0
+ checked 7008 / 12413 elapsed 297.0
+ checked 8000 / 12413 elapsed 354.6
+ checked 9008 / 12413 elapsed 410.8
+ checked 10000 / 12413 elapsed 469.7
+ checked 11008 / 12413 elapsed 525.8
+ checked 12000 / 12413 elapsed 586.5
+profiles expected=2247 seen=2247 missing=0 extra=0 badcov=0 dup=0 modes={'free': 2213, 'cell': 34}
+  n= 3 profiles=  152 free=  152 cell=    0 minLB=62 (62.000000)
+  n= 4 profiles=  285 free=  285 cell=    0 minLB=100 (100.000000)
+  n= 5 profiles=  329 free=  329 cell=    0 minLB=80 (80.000000)
+  n= 6 profiles=  461 free=  461 cell=    0 minLB=60 (60.000000)
+  n= 8 profiles=  329 free=  328 cell=  300 minLB=24 (24.000000)
+  n=11 profiles=  285 free=  284 cell=  300 minLB=33 (33.000000)
+  n=12 profiles=  363 free=  359 cell= 1200 minLB=36 (36.000000)
+  n=22 profiles=   21 free=   15 cell= 1800 minLB=132 (132.000000)
+  n=23 profiles=   22 free=    0 cell= 6600 minLB=646153778807568259112758197168077455615120511945211832878213649813234546062842243302031590298001455290339774034469122203538831876710191509/14275931648779885865288197038803104282775347850322580388226885324528458079590752438424030628692470443870600504514964466150559680 (45261759071.450356)
+global minLB 24
+SHA256 1ce843741855af1b3dc54c0e2e8382f8722d8a2d0fe40fb6b3f6aef873254ef4 certs/q23_all.jsonl.gz
+EXACT VERIFICATION PASSED q=23; elapsed 594.0
+loaded 14349 records from 1 file(s); elapsed 10.5
+ checked 1008 / 14349 elapsed 19.6
+ checked 2000 / 14349 elapsed 37.2
+ checked 3008 / 14349 elapsed 74.5
+ checked 4000 / 14349 elapsed 143.7
+ checked 5008 / 14349 elapsed 210.2
+ checked 6000 / 14349 elapsed 276.2
+ checked 7008 / 14349 elapsed 326.4
+ checked 8000 / 14349 elapsed 393.1
+ checked 9008 / 14349 elapsed 461.4
+ checked 10000 / 14349 elapsed 529.6
+ checked 11008 / 14349 elapsed 597.2
+ checked 12000 / 14349 elapsed 662.8
+ checked 13008 / 14349 elapsed 726.7
+ checked 14000 / 14349 elapsed 787.7
+profiles expected=2687 seen=2687 missing=0 extra=0 badcov=0 dup=0 modes={'free': 2653, 'cell': 34}
+  n= 3 profiles=  170 free=  170 cell=    0 minLB=72 (72.000000)
+  n= 4 profiles=  363 free=  363 cell=    0 minLB=100 (100.000000)
+  n= 5 profiles=  494 free=  494 cell=    0 minLB=80 (80.000000)
+  n= 6 profiles=  461 free=  461 cell=    0 minLB=60 (60.000000)
+  n= 8 profiles=  791 free=  790 cell=  344 minLB=24 (24.000000)
+  n=12 profiles=  363 free=  359 cell= 1376 minLB=36 (36.000000)
+  n=23 profiles=   22 free=   16 cell= 2064 minLB=115 (115.000000)
+  n=24 profiles=   23 free=    0 cell= 7912 minLB=2733544625397266507881447/15247973580035 (179272649644.175995)
+global minLB 24
+SHA256 aaf092158562e7a81bff87460edca39659ffb16bb5c1f0f53e70ab019a0ef9b3 certs/q24_all.jsonl.gz
+EXACT VERIFICATION PASSED q=24; elapsed 791.1
+loaded 16579 records from 1 file(s); elapsed 16.4
+ checked 1008 / 16579 elapsed 23.8
+ checked 2000 / 16579 elapsed 62.8
+ checked 3008 / 16579 elapsed 114.3
+ checked 4000 / 16579 elapsed 152.4
+ checked 5008 / 16579 elapsed 190.2
+ checked 6000 / 16579 elapsed 254.1
+ checked 7008 / 16579 elapsed 339.4
+ checked 8000 / 16579 elapsed 392.6

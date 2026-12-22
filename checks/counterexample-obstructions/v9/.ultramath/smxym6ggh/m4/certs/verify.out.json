@@ -1,0 +1,23 @@
+{
+  "by_delta": {
+    "37": 64,
+    "38": 78,
+    "39": 96,
+    "40": 125,
+    "41": 137
+  },
+  "counts": {
+    "EMPTY_PRESAT": 109,
+    "VERIFIED_UNSAT": 391
+  },
+  "distinct_m": 29,
+  "elapsed_seconds": 256.675,
+  "entries": 500,
+  "failures": 0,
+  "manifest": "/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxym6ggh/m4/certs/manifest.jsonl",
+  "max_m": 67,
+  "min_m": 31,
+  "result": "ALL MANIFEST CERTIFICATES VERIFIED",
+  "source_records": 24458,
+  "total_proof_bytes": 215417420
+}

@@ -1,0 +1,14 @@
+Direction d2 (Boolean truncation-defect q>60): complete analytic proof package plus exact extended certificate.
+
+PROVED (all q; details in proof.md):
+1. M_noB_q(n)<F_q^(q)(n), F_q^(q-1)(n)=0: M_noB always dominated.
+2. Lemma 1: q>=4, ceil((q+2)/2)<=n<=q+1 => max_k F_q^(k)(n)=F_q^(q-2)(n). Lemma 2: Q>=10, max(9,ceil(Q/2))<=n<=Q-1 => B_Q(n)=B_Q^(Q-2)(n).
+3. Interval all q>=17: ceil((q+2)/2)<=n<=q-2 gives max_k F=Slack=F_q^(q-2)(n) exactly, so inequality holds.
+4. Large n all q>=5, n>=q+1: max_k F=Slack=0 at k=q-1; q=4 fails all n>=5 (Slack=-n(n-1)/2).
+5. Boundaries fail: n=q (Slack=0, maxF=Catalan(q-2)); n=q-1 (maxF=2C(2q-5,q-3)/(q-1), gap (q-1)^2 for q>=7); n=2 fails all q>=4 with closed forms.
+6. Fixed n>=3 (m=n-1): Delta_q=C_m q^(m+1)+D_m q^m+O(q^(m-1)), Slack=C_m(m+1)q^m+O(q^(m-1)), maxF=E_m q^m+O(q^(m-1)); Slack/maxF -> R_n=(n-1)^(2n-3)/(n^(n-1)(n-2)^(n-2))<1, so every fixed n>=3 fails eventually (finitely many exceptions).
+
+VERIFIED exactly (int only): q<=60 table reproduced; full table q=61..200, n=2..q+5, 18830 cells, SHA-256 cb478fa5fd11185c38a2dad5be1f118d467884f9a1d8c7f893ef6981ca4a3d00; sporadic small-n holds recorded; n=5..20 holds at q=(n-1)(n-2), fails T+1..T+3.
+
+Files: .ultramath/smxyigmus/m3/{proof.md,verify.py,certificate.json,table_q61_200_small_n.json,SHA256SUMS}. Reproduce: cd .ultramath/smxyigmus/m3 && python3 verify.py.
+Open: proof of sharp threshold q>(n-1)(n-2) all n>=5; explicit q0(n); characterisation beyond q=200.

@@ -104,3 +104,7 @@ import NumericalSemigroup.P1Ge2Final
 import NumericalSemigroup.Depth5N2
 import NumericalSemigroup.Depth5Assembly
 import NumericalSemigroup.P4Elim
+
+import NumericalSemigroup.SparseAudit
+import NumericalSemigroup.FiveSubset
+import NumericalSemigroup.BoolTruncationArchive

@@ -1,0 +1,61 @@
+Cell (q,|L|)=(5,37) exclusion package — provenance and inherited-code audit
+=====================================================================
+Repo: /workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo
+Root package: research/topheavy-beyond-7/D3_q5_L37/
+Swarm member: m3 (smxyxt2so), board direction id d4 = suggested D3.
+
+All sources were copied from research/topheavy-beyond-6/d2_q5_L36/scripts/
+(itself the accepted (5,36) package; prior packages are read-only and were
+never modified).  Files copied verbatim (identical SHA-256 to the source):
+
+  44cad0500871fea7654761c516509e9d183cd3b17c1647443f308f931c4d153e  scripts/enum_q5_fast.cpp
+  6face1e528084f1cf3a7689f0187c4bf077db344d4bf138a70cb16831892269c  scripts/search_v7.cpp
+  fc2ec80b3267a50e2b59cafee96dc2ee77461fbbb15a3e90cf2e141b6cb93cb5  scripts/unpruned_search.cpp
+  39811fd9387b65149080f318d46c79e00f34fc5751d50fe6b0a2bd3b14d093ea  scripts/gen_farkas.py
+  499932123b48c1c271961d50f7595aab0bacf1e2586578f6325b213c80c25240  scripts/filter_surv.py
+  35cb4ce0e902b589ae247a1ebb0ec78e6dff20ff4324c98651d64341f4f0df30  scripts/shard_by_key.py
+  77a546c95ac1dfb92a633c8713966893fd3c1d59d657082ec8574a4771a07346  scripts/verify_farkas.py
+  4eece7741f7f962f3b1ecd46809c7c71ac3594aa8a48c6fceb1233f34524cbec  scripts/analytic_core.py
+  733432b8a8512bbe75fa5a3423016668f12fba219b71b180c3ac34c8f0b27a36  scripts/sharp_lp.py
+  afc005ab6307f3794acc4fab5f87c9ff12f032d7f23c87f2a82035ea24f3b4e5  scripts/sharp_filter_cell.py
+  ff9ded4db1befd3a2acdef9bca4901c4ad721df1ff48268ca74c29947d9731d3  scripts/width_lp.py
+  e6b2350754cfcf1c5ce02ae1164d65d4bc9fe65dbd0c7aedd7f30727d0e8d92b  scripts/verify_sharp.py
+  a055d62fc2b2f4c3dbe15fcf453ec85c53c57d82014210aca2422081cb7c9396  scripts/check_positive.py
+  940415bc2b9fff0ff9dd6a143886d36f854354d5872fbda51b87eb29d56de259  scripts/make_manifest.py
+
+Adapted copies (derived from the same d2_q5_L36 scripts, edited for cell
+q5_L37 and the 94-chunk sharded search):
+  scripts/merge_search.py        (CELL q5_L37, NCH=94, expected rows=23367)
+  scripts/audit_q5_L37.py        (from audit_q5_L36.py; L=37 counts/hashes, NCH=94)
+  scripts/verify_all.py          (from verify_all.py; L=37 expected counts, checks,
+                                  positive controls and actual L=37 sample control)
+  scripts/run_search_sharded.sh  (from run_search_sharded.sh; 94 chunks via
+                                  chunks_manifest.txt, atomic .tmp+mv outputs,
+                                  MAX_SECONDS graceful stop, resumable SKIP)
+New code:
+  scripts/run_gen_farkas_123.sh  (runs the four LP key shards, 2 workers at once)
+
+Binaries were freshly compiled locally from the copied sources:
+  g++ -O2 -std=c++17 -o enum_q5_fast enum_q5_fast.cpp
+  g++ -O2 -std=c++17 -fopenmp -o search_v7 search_v7.cpp
+  g++ -O2 -std=c++17 -fopenmp -o unpruned_search unpruned_search.cpp
+
+Enumeration audit controls (all exact SHA-256):
+  * enum_q5_fast 5 37 -> 9,799,395 rows, sha256
+    6137969dc6912c3242bef9f3c6434403714b24ebb8a8e63b2b497885da823a50
+  * independent Python reference enum_signatures.py 5 37 -> same 9,799,395 rows
+    and same sha256 (log: logs/enum_py_L37.out).
+  * enum_q5_fast 5 36 reproduces the accepted L=36 file byte-identically:
+    7,165,900 rows, sha256
+    d7f143e7d51c64a4d3aef89eb220e0c92cce828b1cac4ba95fefdde082859d39.
+  * enum_q5_fast 5 35 reproduces the accepted production L=35 file
+    byte-identically: 5,205,724 rows, sha256
+    03fa5912704a248240c5a9aa29c6dcf253414f55affaf31d1e7accfbb3e63400.
+  * enum_q5_fast 5 25 vs enum_signatures.py 5 25 byte-identical:
+    107,330 rows, sha256
+    0c8644ef81348359e664f95a457877458d6c71713b515c58b5b303fbced79f7e.
+
+Prior unsound tools (indep_search4.cpp, all-divisor Kneser screens, carry-free
+depth-4 formulas, W_fake) are not used anywhere in this package.  Every exact
+certificate was re-verified in exact Fraction arithmetic by independent
+verifiers verify_farkas.py and verify_sharp.py (bad=0).

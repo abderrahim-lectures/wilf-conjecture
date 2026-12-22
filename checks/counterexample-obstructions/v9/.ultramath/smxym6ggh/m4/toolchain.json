@@ -1,0 +1,23 @@
+{
+  "cadical_version": "2.1.2",
+  "gpp_version": "g++ (conda-forge gcc 16.2.0-7) 16.2.0",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.12.14",
+  "source_sha256": {
+    "certlib.py": "6a19a20f9a01ba57dde726f189b51b090a8e7e641aad5323957cdc741c5618bc",
+    "crosscheck_kissat.py": "7857e971bc35d39a42a19f7b2017ac9e56df8f3c64f5784da012ba4e3acdea08",
+    "lrat_check.cpp": "7f20384864798e95b88d362c0022dfe9547ae147c27400896a5fe79a344e51be",
+    "lrat_check_ref.py": "a94be37b7d75706213f6fc0e7bd44931d926a8f0084daf8ad36f464a3793c537",
+    "make_index.py": "7d2f54611f14263b987991d125623e8b06714bf12923b41d10f5cd36bb32b5c8",
+    "pairbound.py": "3dec84a0f15c62281640a94f4b08532059d187c5f399133525c4bce86dc0179b",
+    "prove_batch.py": "0291907a8cb3cf387a1c29c333064d21cb61466ca5dce3e1c5b8b033ad4c0fdf",
+    "ref_check_manifest.py": "a799dd5ad09fb5603c167d0be958901448efa3f24ec6b0a4c864a5ca45113a87",
+    "run_all.sh": "c230254aa9c173530010a496a26b4c87a2e41ff760036c0d01fcf6513b660649",
+    "sat_exist.py": "89169922fd4499e0f019f5e634d4ca5df99c04263e142c4a0b137ed3cbb8dc10",
+    "sat_realise.py": "576458e302bba432fad834d2a96c0747f7c936baf92d8b2ecb7c64f3f34fd9b8",
+    "sat_slackk.py": "1ce822b91b962df81de936a56c90013f5228646e285a8ee467c4e7f7258aed75",
+    "scan_pq1_hits.py": "4d69cf9486eec024307636710422aebc20fbc20b27e6203130c807f2504b379a",
+    "test_suite.py": "c950b947bce8cacd9171b89f9de4b787754a0d1d990ec87271790b16df23ea0f",
+    "verify_manifest.py": "a6c0fe17fd8e239b621637a70a70d8329932a0c69496b5cb46693e50ec08d1a5"
+  }
+}

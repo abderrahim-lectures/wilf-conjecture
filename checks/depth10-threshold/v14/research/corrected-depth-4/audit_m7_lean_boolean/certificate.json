@@ -1,0 +1,55 @@
+{
+  "member": "m7",
+  "swarm": "smxyigmus",
+  "direction": "d8",
+  "problem": "Boolean truncation defect (Front 4)",
+  "status": "main analytic regimes proved; Lean 4 kernel-checked archive; finite table exact",
+  "claims": [
+    {
+      "id": "large_n",
+      "statement": "q>=5, n>=q+1: max(max_k F_q^(k)(n), M_noB_q(n)) = 0 = Slack_q(n)",
+      "proved": "paper Theorem A; Lean large_n_equality/large_n_holds (standard axioms only)"
+    },
+    {
+      "id": "q4_refutation",
+      "statement": "q=4, n>=2: Slack_4(n)=-n(n-1)/2<0 and max_k F_4^(k)(n)>=0, so inequality fails",
+      "proved": "paper Section 3; Lean q4_fails_2_65 and Python T3 (n=2..65)"
+    },
+    {
+      "id": "middle_interval",
+      "statement": "q>=17, ceil((q+2)/2)<=n<=q-2: max(max_k F_q^(k)(n), M_noB_q(n)) = F_q^(q-2)(n) = Slack_q(n) > 0",
+      "proved": "paper Theorem B; Lean middle_interval_equality/middle_interval_holds (standard axioms only); finite 8<=q<=16 native_decide interval_8_16; exceptions q<8: (6,4),(7,5)"
+    },
+    {
+      "id": "boundary",
+      "statement": "q>=17 fails at n=q-1 and n=q (gap formulas in paper Section 5); 5<=q<=60 checked in Lean boundary_5_60; q=4 fails for all n>=2",
+      "proved": "paper Section 5 + exact finite table"
+    },
+    {
+      "id": "table_4_60",
+      "statement": "complete exact hold set for 4<=q<=60, 2<=n<=q+5",
+      "proved": "Python verify_truncation_theory.py and Lean full_table_4_60 (native_decide trust primitive)"
+    },
+    {
+      "id": "witnesses",
+      "statement": "(17,3): 64>52; (18,4): 375>354",
+      "proved": "exact integers, Python T6 and Lean sanity examples"
+    }
+  ],
+  "open": "For q>60 the small-n range 2<=n<ceil((q+2)/2) is not covered by the analytic theorems; only exact q<=60 table and asymptotic/interval/large-n/boundary ranges are proved.",
+  "python_verifier": "python3 verify_truncation_theory.py 80",
+  "reproduction": "bash run_all.sh",
+  "lean_axioms_analytic": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sha256": {
+    "README.md": "af5526ad2c90ef985387db7a9f3de4a56e0749efd023c9a2b7541c5e4b90d293",
+    "proof_truncation_theorem.md": "a4ac891c008759b416b6c0cc270a35820d86258241d420cf013921278df08bce",
+    "verify_truncation_theory.py": "8927b9404af8a25431ee6b3af91c3f2aaae2a72f5412a25a4a428a3a6b4819b1",
+    "run_all.sh": "fcec62d85a0c5e538ad0d2a8bbf4b01556c7792b54ce10f6ad390810736365ec",
+    "lean/BoolTruncationArchive.lean": "b417385bcd37f73019ab9a93b853e72795764ad27c44697ac910ff213d8f9a64",
+    "lean/CheckAxioms.lean": "3e2c59bd564e5ec1cd9260a55d30221de83aa739b8519ca4d6d2442ffbaedb91"
+  }
+}

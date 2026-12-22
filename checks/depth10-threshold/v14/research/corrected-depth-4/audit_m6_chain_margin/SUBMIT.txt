@@ -1,0 +1,7 @@
+Member m6 (smxyigmus). Two exact results (int/Fraction only); one command: bash .ultramath/smxyigmus/m6/run.sh (~5 min; log out/verification.log).
+
+1) Diagonal-chain reduction of the cap LP + exact cap table to depth 200 (CHAIN_LEMMA.md). For lambda in C(q,n,J) the diagonal b_r=lambda(r,Wr), a_r=lambda(r,Wr-1) is a monotone chain b_2>=a_2>=...>=b_q>=0 with two-valued caps 1 (r<=q+1-J) and (n-2)/(n+r-2), and F_q(n;.) depends only on it; layer cake yields an explicit closed form CH(q,n,J) with max_C F <= CH. Checks: reproduces the audited q<=26 cap table AND all 175 stored exact rational LP dual bounds. Exact table q=17..200, 3<=n<=q-2: 19,228 records in out/cap_table_ext_17_200.jsonl (SHA256 e134bcc80a43dac1..., full SHA in REPORT.md), each with exact CH(q,n,J)<=Slack_q(n) and CH(q,n,J-1)>Slack_q(n); residual totals q=23..26 = 2204,2642,3608,2916 match the task file.
+
+2) Margin propagation along the conductor-truncation chain (MARGIN.md): for a profile with Jmax=J'<=q-2, W0(S)-B_q(n) >= sum_{i=J'+2}^{q}[Slack_i(n)-CH(i,n,J')] (base: depth J'+1 or top-layer theorem); if the sum is >=0 then W0(S)>=B_q(n). Cuts residual lists 46%: q=23..26 2204/2642/3608/2916 -> 1224/1451/1969/1658 (1099/1450/1942/1647 with profile caps), 11,370 -> 6,138 profiles; explicit lists out/residual_after_margin_q23_26.jsonl; effective cutoffs J_eff up to q=60.
+
+Not claimed: all-q cap proof; the remaining 6,138 profiles still need LP duals. Files: REPORT.md, CHAIN_LEMMA.md, MARGIN.md, scripts/, out/.

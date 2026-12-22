@@ -1,0 +1,33 @@
+loaded 16579 records from 1 file(s); elapsed 17.7
+ checked 1008 / 16579 elapsed 25.8
+ checked 2000 / 16579 elapsed 67.7
+ checked 3008 / 16579 elapsed 121.3
+ checked 4000 / 16579 elapsed 166.7
+ checked 5008 / 16579 elapsed 232.3
+ checked 6000 / 16579 elapsed 312.4
+ checked 7008 / 16579 elapsed 395.1
+ checked 8000 / 16579 elapsed 448.4
+ checked 9008 / 16579 elapsed 534.9
+ checked 10000 / 16579 elapsed 617.8
+ checked 11008 / 16579 elapsed 706.4
+ checked 12000 / 16579 elapsed 803.6
+ checked 13008 / 16579 elapsed 892.9
+ checked 14000 / 16579 elapsed 974.9
+ checked 15008 / 16579 elapsed 1057.9
+ checked 16000 / 16579 elapsed 1137.5
+profiles expected=3655 seen=3655 missing=0 extra=0 badcov=0 dup=0 modes={'free': 3619, 'cell': 36}
+  n= 3 profiles=  189 free=  189 cell=    0 minLB=83 (83.000000)
+  n= 4 profiles=  363 free=  363 cell=    0 minLB=154 (154.000000)
+  n= 5 profiles=  494 free=  494 cell=    0 minLB=80 (80.000000)
+  n= 6 profiles=  461 free=  461 cell=    0 minLB=150 (150.000000)
+  n= 7 profiles=  461 free=  461 cell=    0 minLB=105 (105.000000)
+  n= 8 profiles=  329 free=  329 cell=    0 minLB=168 (168.000000)
+  n= 9 profiles=  494 free=  493 cell=  360 minLB=27 (27.000000)
+  n=12 profiles=  363 free=  362 cell=  360 minLB=36 (36.000000)
+  n=13 profiles=  454 free=  450 cell= 1440 minLB=26 (26.000000)
+  n=24 profiles=   23 free=   17 cell= 2160 minLB=96 (96.000000)
+  n=25 profiles=   24 free=    0 cell= 8640 minLB=23748972427083474880632181702250817625817558410416846808245184581803044974186208561038727070805535192326628450213146296789/33453724102625485547835483929353139920985817619993919968604004918465852726472256690742358128179413897445699646 (709905191847.374268)
+global minLB 26
+SHA256 1ac878b06fb6f27e14d9d7694e45b9027ff7b4c7496b23cbd36ab9ea88a7f51d certs/q25_all.jsonl.gz
+EXACT VERIFICATION PASSED q=25; elapsed 1158.1
+Q25_ONLY_OK

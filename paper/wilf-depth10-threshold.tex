@@ -1,4 +1,4 @@
-% Version: v13 (2026-12-22) - Boolean truncation-defect settled for all q>=17 and fixed-n asymptotics
+% Version: v14 (2026-12-22) - depths 23-25, diagonal-chain cap bound, support minima, Boolean q=4 correction
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{13}
+\newcommand{\paperversion}{14}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -53,7 +53,7 @@
 }
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
-\enlargethispage{20pt}
+\enlargethispage{20pt}\vspace{-6pt}
 \begin{abstract}
 Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
 Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ counts the decomposable elements in the last interval $I_q=[c,c+m)$.
@@ -76,8 +76,9 @@ We prove that for depth $q\ge11$ with $p_{q-1}=0$ and $n\in\{q-1,q\}$, outside t
 We prove $W_0(S)\ge\Bq_{17}(n)$ for every numerical semigroup of depth $17$ and every $n\ge1$.
 The proof uses a cap polytope for the normalized band array, exact rational cap certificates for the truncation defect, and exact dual records for $195$ remaining profiles.
 We prove that for every $q\in\{17,\dots,26\}$ and $3\le n\le q-2$ there is a cap certificate for $(q,n,J_{\min}(q,n))$ with bound at most $\mathrm{Slack}_q(n)$.
+We prove a diagonal-chain cap bound $\max_{\lambda\in\mathcal C(q,n,J)}F_q(n;\lambda)\le\mathrm{CH}(q,n,J)$ and an exact cap table to $q=200$. We prove a margin bound $W_0(S)-\Bq_q(n)\ge M(q,n,J')$ for non-concentrated profiles with $p_{q-1}=0$, where $J'=\max\{j:p_j>0\}$.
 We deduce the boundary cases $W_0(S)\ge\Bq_{18}(n)$ at depth $18$ for $n=17,18$ outside the support-$\{1,2\}$ profiles with $p_2\ge1$.
-We also prove $W_0(S)\ge\Bq_q(n)$ for every profile at every depth $q\in\{18,19,20,21,22\}$ and every $n\ge1$. For support-$\{1,2\}$ semigroups with $n=3$ and profile $(a+1,b,0^{q-3})$, $a+b=2$, the exact minima of $W_0$ at $q=4,5,6,7$ for $a=2,1,0$ are $(-1,2,0)$, $(-1,3,0)$, $(-3,2,-1)$, $(-3,5,-1)$. We prove $W_0-\rho\ge H(q,n)$ for every non-concentrated profile at $q=4,5,6$ and $2\le n\le q-1$. At $q=7,\dots,12$ the bound holds on $11\,501$ profiles and fails on $157$ explicit candidate profiles. For $q=4$ and $n=2$ the equality $W_0=B_q(2)$ in the strict range holds for $\langle5,12\rangle\cup[20,\infty)$. We prove that $\max(\max_k F_q^{(k)}(n),M^{\mathrm{noB}}_q(n))\le\operatorname{Slack}_q(n)$ holds for all $n\ge q+1$ and fails at $n=q-1,q$. We prove that the Boolean truncation-defect inequality $\max(\max_k F_q^{(k)}(n),M^{\mathrm{noB}}_q(n))\le\operatorname{Slack}_q(n)$ holds for all $q\ge5$ and $n\ge q+1$, and for all $q\ge17$ on $\lceil(q+2)/2\rceil\le n\le q-2$. It fails at $n=q$ and at $n=q-1$ for $q\ge5$, and at $n=2$ for $q\ge4$. At $n=q$ the maximum is the Catalan number $\mathrm{Cat}_{q-2}$ while the slack vanishes. At $n=q-1$ the maximum exceeds the slack, by $(q-1)^2$ for $q\ge7$. For every fixed $n\ge3$ it fails for all large $q$, with an explicit asymptotic ratio. An exact certificate extends the table through $q=200$, with $18\,830$ cells for $61\le q\le200$.
+We also prove $W_0(S)\ge\Bq_q(n)$ for every profile at every depth $q\in\{18,19,20,21,22\}$ and every $n\ge1$, and the same bound at depths $23$, $24$ and $25$. For support-$\{1,2\}$ semigroups with $n=3$ and profile $(a+1,b,0^{q-3})$, $a+b=2$, the exact minima of $W_0$ at $q=4,5,6,7$ for $a=2,1,0$ are $(-1,2,0)$, $(-1,3,0)$, $(-3,2,-1)$, $(-3,5,-1)$. The exact minima at $q=8$ are $(-6,1,-3)$ and are attained. At $q=9$ the exact minima are $0$ and $-1$ for two profiles, and one profile is open. We prove $W_0-\rho\ge H(q,n)$ for every non-concentrated profile at $q=4,5,6$ and $2\le n\le q-1$. At $q=7,\dots,12$ the grid proves the bound on $11\,501$ profiles and leaves $157$ explicit candidate profiles. For $q=4$ and $n=2$ the equality $W_0=B_q(2)$ in the strict range holds for $\langle5,12\rangle\cup[20,\infty)$. Of the $148$ non-concentrated exception profiles, $35$ satisfy $W_0-\rho\ge H(q,n)$, leaving $113$ open, and no counterexample was found. We prove that $\max(\max_k F_q^{(k)}(n),M^{\mathrm{noB}}_q(n))\le\operatorname{Slack}_q(n)$ holds for all $q\ge5$ and $n\ge q+1$, and fails at $n=q-1,q$. We prove that the Boolean truncation-defect inequality $\max(\max_k F_q^{(k)}(n),M^{\mathrm{noB}}_q(n))\le\operatorname{Slack}_q(n)$ holds for all $q\ge5$ and $n\ge q+1$, and for all $q\ge17$ on $\lceil(q+2)/2\rceil\le n\le q-2$. It fails at $n=q$ and at $n=q-1$ for $q\ge5$, and at $n=2$ for $q\ge4$. For $q=4$ it fails for every $n\ge2$, with $\operatorname{Slack}_4(n)=-n(n-1)/2$ and $\max_k F_4^{(k)}(n)\ge F_4^{(3)}(n)=0$. At $n=q$ the maximum is the Catalan number $\mathrm{Cat}_{q-2}$ while the slack vanishes. At $n=q-1$ the maximum exceeds the slack, by $(q-1)^2$ for $q\ge7$. For every fixed $n\ge3$ it fails for all large $q$, with an explicit asymptotic ratio. An exact certificate extends the table through $q=200$, with $18\,830$ cells for $61\le q\le200$.
 \end{abstract}
 
 \section{Introduction}
@@ -97,7 +98,9 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 The earlier papers of the series prove the depth-four and depth-five concentrated bounds \cite{WilfDepth4Concentrated,WilfDepth5} and the case $n=2$ \cite{WilfN2}. They prove the general-profile bounds at depths five, six and seven \cite{WilfGeneralProfiles} and the corrected concentrated bound \cite{WilfCorrectedConcentratedBound}. They also give the band bound $W_0-\rho+nL_p\ge\Bq_q(n)$ with its strict form and the extended sparse range \cite{WilfCorrectedGeneralProfiles,WilfStrictBandSparse}.
 
-We settle depth ten, the strong-failure threshold and the next three depths in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:q1112} proves the base bound at depths eleven and twelve for $n\le6$ and then the bound for every profile and every $n$. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:profile} proves the profile-dependent constants and the top-layer bound at every depth at least ten. Section \ref{sec:q131415} proves the corrected bound at depths thirteen, fourteen and fifteen. Section \ref{sec:q1617} proves the boundary theorem, the corrected bound at depths sixteen and seventeen, and the cap polytope that closes depth seventeen. Section \ref{sec:checks} lists the exact checks and the open problems.
+We settle depth ten, the strong-failure threshold and the next three depths in this paper. Section \ref{sec:notation} fixes the notation and recalls the identities. Section \ref{sec:toplayer} proves the top-layer theorem for $q\in\{10,11,12\}$. Section \ref{sec:depth10} proves $W_0(S)\ge\Bq_{10}(n)$ for every depth-ten semigroup and every $n\ge1$. Section \ref{sec:q1112} proves the base bound at depths eleven and twelve for $n\le6$ and then the bound for every profile and every $n$. Section \ref{sec:threshold} determines the global strong-failure threshold $\rho_{\min}=1$. Section \ref{sec:profile} proves the profile-dependent constants and the top-layer bound at every depth at least ten. Section \ref{sec:q131415} proves the corrected bound at depths thirteen, fourteen and fifteen. Section \ref{sec:q1617} proves the boundary theorem, the corrected bound at depths sixteen and seventeen, and the cap polytope that closes depth seventeen. Section \ref{sec:q2325} proves the corrected bound at depths twenty-three, twenty-four and twenty-five. Section \ref{sec:chainmargin} proves the diagonal-chain cap bound and the margin reduction. Section \ref{sec:supportfarey} records the support minima and the Farey bounds. Section \ref{sec:booltable} proves the Boolean truncation-defect results. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+We extend the corrected general-profile bound to depths $23$, $24$ and $25$ with exact dual certificates for all residual and boundary profiles. Depth $26$ is incomplete: $25$ of its $2\,965$ profiles are not certified. We prove a diagonal-chain layer-cake bound for the cap polytope and extend the exact cap table to $17\le q\le200$ with $19\,228$ records. We prove a margin bound that reduces the residual profiles at depths $23$ to $26$ from $11\,370$ to $6\,138$. We determine the exact support-$\{1,2\}$ minima at $q=8$ for $n=3$ and prove two partial minima at $q=9$. We prove the Farey bound $W_0-\rho\ge H(q,n)$ for $35$ of the $148$ exception profiles, leaving $113$ open. We correct the $q=4$ Boolean truncation-defect statement for every $n\ge2$, and we record an observed sharp-threshold pattern for $n=5,\dots,20$.
 
 \section{Notation and recalled identities}
 \label{sec:notation}
@@ -944,7 +947,7 @@ Together with Theorem \ref{thm:depth10} and Theorem \ref{thm:q1112all}, this pro
 \section{Depths sixteen and seventeen}
 \label{sec:q1617}
 
-We next extend the corrected bound to depths sixteen and seventeen. Put $\mathrm{Cat}_k:=\frac{1}{k+1}\binom{2k}{k}$.
+We next extend the corrected bound to depths sixteen and seventeen. This section serves the main question of the paper because it continues the corrected general-profile bound past depth fifteen and introduces the cap polytope used at the later depths. Put $\mathrm{Cat}_k:=\frac{1}{k+1}\binom{2k}{k}$.
 
 We first record the boundary theorem for every depth $q\ge11$.
 
@@ -1212,6 +1215,151 @@ For every numerical semigroup $S$ of depth $q\in\{18,19,20,21,22\}$ and every $n
 The proof combines the $175$ audited cap certificates, Theorem \ref{thm:q17all}, the all-$q$ top-layer theorem (Theorem \ref{thm:toplayerallq}), the large-$n$ bound, the concentrated all-depth bound and the $q\ge11$ boundary theorem (Theorem \ref{thm:qboundary}). For the residual profiles the exact rational dual records cover $6\,989$ profiles: $6\,804$ residual cap-table profiles and $185$ boundary support-$\{1,2\}$ profiles with $p_2\ge1$. The $40\,885$ records consist of $6\,845$ free and $34\,040$ cell-wise records, and every record passes the exact rational check. Hence every profile at depths $18,\dots,22$ satisfies the bound.
 \end{proof}
 
+\section{Depths twenty-three, twenty-four and twenty-five}
+\label{sec:q2325}
+
+This section extends the corrected general-profile bound from depth $22$ to depths $23$, $24$ and $25$. It serves the main question of the paper because it continues the depth-by-depth proof of the bound $W_0(S)\ge\Bq_q(n)$. We first record the exact dual records for the residual and the boundary profiles.
+
+\begin{lemma}
+\label{lem:q2325certs}
+For each $q\in\{23,24,25\}$ the exact rational dual records cover every residual profile and every boundary profile with $p_2\ge1$. At $q=23,24,25$ the minimum exact lower bound on $W_0(S)-\Bq_q(n)$ is $24$, $24$ and $26$.
+\end{lemma}
+
+\begin{proof}
+We check every record in exact rational arithmetic. The check confirms that every expected profile has either one free record or the complete Farey cell list of order $q$. It reports no missing profile, no extra profile, no bad coverage and no duplicate. Table \ref{tab:q2325certs} lists the counts. The residual profiles are the non-concentrated profiles supported in levels $1,\dots,J_{\min}(q,n)-1$, and the boundary profiles are the $2q-3$ support-$\{1,2\}$ profiles with $p_2\ge1$ at $n\in\{q-1,q\}$. The cell-wise profiles number $34$ at $q=23$, $34$ at $q=24$ and $36$ at $q=25$, with $300$, $344$ and $360$ cells each. The minimum exact lower bounds are larger than $-1$. Weak duality and integrality therefore give $W_0(S)\ge\Bq_q(n)$ for every covered profile.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c c c c c c c c}
+\hline
+$q$ & residual & boundary & total & records & free / cell & min $L_B$ & SHA-256 \\
+\hline
+23 & $2\,204$ & $43$ & $2\,247$ & $12\,413$ & $2\,213 / 10\,200$ & $24$ & $\mathtt{1ce84374\ldots54ef4}$ \\
+24 & $2\,642$ & $45$ & $2\,687$ & $14\,349$ & $2\,653 / 11\,696$ & $24$ & $\mathtt{aaf09215\ldots9b3}$ \\
+25 & $3\,608$ & $47$ & $3\,655$ & $16\,579$ & $3\,619 / 12\,960$ & $26$ & $\mathtt{1ac878b0\ldots{}f51d}$ \\
+\hline
+\end{tabular}
+\caption{Exact certificate counts for the residual and boundary profiles at depths $23$, $24$ and $25$. The row ``free / cell'' gives the free records and the cell-wise records, and $L_B$ is the minimum exact lower bound on $W_0(S)-\Bq_q(n)$.}
+\label{tab:q2325certs}
+\end{table}
+
+We next prove the bound at the three depths.
+
+\begin{theorem}
+\label{thm:q2325}
+Let $q\in\{23,24,25\}$ and let $S$ be a numerical semigroup of depth $q$. For every $n=|P\cap L|\ge1$,
+\[
+W_0(S)\ \ge\ \Bq_q(n).
+\]
+\end{theorem}
+
+\begin{proof}
+We use induction on $q$, starting from the depth-$22$ bound of Theorem \ref{thm:q18to22}. Assume that the depth-$(q-1)$ bound at $n$ is known. We treat five cases.
+
+If $n=1$, then $P\cap L=\{m\}$, $d_q=1$ and $|L|=q$ by Proposition \ref{prop:45}. Hence $W_0=\rho\ge0=\Bq_q(1)$. If $n=2$, then $W_0(S)\ge0$ by Theorem \ref{thm:n2}, and $\Bq_q(2)\le0$ because the index $k=3$ gives the value $0$.
+
+If $p_{q-1}>0$, then Theorem \ref{thm:toplayerallq} with $q\ge10$ gives $W_0(S)-\rho(S)\ge\Bq_q(n)$ for $n\ge2$. Hence $W_0(S)\ge\Bq_q(n)$.
+
+Assume now that $p_{q-1}=0$. If $n\ge q+1$, then Corollary \ref{cor:largen} gives $W_0(S)\ge\Phi_q(n)$, and Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$ because $n\ge q$. Hence $W_0(S)\ge\Bq_q(n)$.
+
+Suppose next that $3\le n\le q-2$. Put $J_{\max}:=\max\{j:p_j>0\}$. If $J_{\max}\ge J_{\min}(q,n)$, then $P_w\le n-1$ for every $w<J_{\min}(q,n)$. Lemma \ref{lem:capsound} puts the normalized band array in $\mathcal C(q,n,J_{\min}(q,n))$. Lemma \ref{lem:captable} gives a cap certificate for $(q,n,J_{\min}(q,n))$ with bound at most $\mathrm{Slack}_q(n)$. Lemma \ref{lem:capcert} and Lemma \ref{lem:capdefect}, applied with the depth-$(q-1)$ bound at $n$, give $W_0(S)\ge\Bq_q(n)$. If $J_{\max}<J_{\min}(q,n)$, then the profile is a residual composition supported in levels $1,\dots,J_{\min}(q,n)-1$. If $S$ is concentrated, then Theorem \ref{thm:concband} gives $W_0(S)\ge\Bq_q(n)+\rho\ge\Bq_q(n)$. Otherwise Lemma \ref{lem:q2325certs} gives $W_0(S)-\Bq_q(n)>-1$, and integrality gives $W_0(S)\ge\Bq_q(n)$.
+
+Suppose finally that $n\in\{q-1,q\}$. If the profile is support-$\{1,2\}$ with $p_2\ge1$, then Lemma \ref{lem:q2325certs} gives $W_0(S)-\Bq_q(n)>-1$, and integrality gives $W_0(S)\ge\Bq_q(n)$. If the profile is support-$\{1,2\}$ with $p_2=0$, then $S$ is concentrated, and Theorem \ref{thm:concband} gives the bound. Every other profile satisfies Theorem \ref{thm:qboundary} with the depth-$(q-1)$ bound at $n$, because $q\ge11$. These cases are exhaustive. This proves the theorem.
+\end{proof}
+
+Depth $26$ is incomplete. The computation generated $2\,916$ residual profiles and $24$ of the $49$ boundary profiles, with $3$ missing at $n=25$ and $22$ missing at $n=26$. Hence $25$ of the $2\,965$ profiles are not certified, and we make no claim at depth $26$.
+
+\section{The diagonal-chain cap bound and margin propagation}
+\label{sec:chainmargin}
+
+This section gives an explicit bound for the cap linear program and a margin argument that reduces the residual profile lists. Both serve the main question because they bound the cap defect explicitly and shrink the finite cases left by the cap table.
+
+Let $q\ge4$, $n\ge2$ and $2\le J\le q-1$, and let $\lambda\in\mathcal C(q,n,J)$. Put $W_r:=q+1-r$, $b_r:=\lambda_{r,W_r}$ for $2\le r\le q$, and $a_r:=\lambda_{r,W_r-1}$ for $2\le r\le q-1$. The objective depends only on this chain. It is
+\begin{equation}
+\label{eq:chainobj}
+F_q(n;\lambda)=-(n-1)n-\binom{n+q-3}{q-1}
++q\sum_{r=2}^q B_r b_r-\sum_{r=2}^{q-1}(q+n-1)B_r a_r .
+\end{equation}
+
+We first record the chain order and the caps.
+
+\begin{lemma}
+\label{lem:chain}
+Let $q\ge4$, $n\ge2$, $2\le J\le q-1$ and $\lambda\in\mathcal C(q,n,J)$. Then
+\[
+b_2\ge a_2\ge b_3\ge\cdots\ge b_{q-1}\ge a_{q-1}\ge b_q\ge0.
+\]
+The entry $b_r$ is at most $1$ when $r\le q+1-J$ and at most $(n-2)/(n+r-2)$ when $r>q+1-J$. The entry $a_r$ is at most $1$ when $r\le q-J$ and at most $(n-2)/(n+r-2)$ when $r>q-J$. Also $F_q(n;\lambda)$ equals the right side of \eqref{eq:chainobj}.
+\end{lemma}
+
+\begin{proof}
+The monotone rows give $b_r\ge a_r$, and the vertical inequality gives $a_r\ge b_{r+1}$. The bounds follow from $\lambda\in\mathcal C(q,n,J)$ and the definition of $\widehat\eta$. The identity follows from the expansion in the proof of Lemma \ref{lem:capdefect} after substituting $b_r$ and $a_r$.
+\end{proof}
+
+We next apply the layer-cake formula to this chain. Put $r_0:=q+1-J$. For $r\ge2$ put
+\[
+H_r:=q\binom{n+r-2}{r}-(n-1)\binom{n+r-2}{r-1}+n(n-1),
+\]
+and put $\theta_r:=1$ for $r\le r_0$, $\theta_r:=(n-2)/(n+r-2)$ for $r>r_0$, and $\theta_{q+1}:=0$. Put $M_r:=\max(0,H_2,\dots,H_r)$ and
+\[
+\mathrm{CH}(q,n,J):=-(n-1)n-\binom{n+q-3}{q-1}
++M_{r_0}(1-\theta_{r_0+1})+\sum_{r=r_0+1}^{q}M_r(\theta_r-\theta_{r+1}).
+\]
+We next bound the maximum of the defect function on the cap polytope.
+
+\begin{theorem}
+\label{thm:chainbound}
+Let $q\ge4$, $n\ge2$ and $2\le J\le q-1$. Then
+\[
+\max_{\lambda\in\mathcal C(q,n,J)}F_q(n;\lambda)\ \le\ \mathrm{CH}(q,n,J).
+\]
+If $\mathrm{CH}(q,n,J)\le\mathrm{Slack}_q(n)$, then the cap inequality holds.
+\end{theorem}
+
+\begin{proof}
+For a chain polytope $\{y_1\ge\cdots\ge y_L\ge0,\ y_i\le c_i\}$ and a linear objective $\sum\gamma_i y_i$, write $y_i=\int_0^\infty\mathbf 1_{\{y_i\ge\theta\}}\,d\theta$. At each $\theta$ the set of indices with $y_i\ge\theta$ is a prefix $\{1,\dots,k\}$ with $k\le K(\theta)$, where $K(\theta):=\max\{k:\min_{i\le k}c_i\ge\theta\}$. Hence
+\[
+\max\sum_{i=1}^L\gamma_i y_i=\int_0^\infty\max_{0\le k\le K(\theta)}S_k\,d\theta,\qquad S_k:=\sum_{i=1}^k\gamma_i.
+\]
+Apply this identity to the chain of Lemma \ref{lem:chain} with the coefficients of \eqref{eq:chainobj}. The caps are $1$ up to $r_0$ and $\theta_r$ for $r>r_0$, with one exception: at $r=r_0$ the entry $b_{r_0}$ has cap $1$ while $a_{r_0}$ has the smaller cap $(n-2)/(n+r_0-2)$. The prefix sums at the end of the pairs are $H_r$, and the maximum prefix sum up to $r$ is $M_r$. The exceptional interval at $r_0$ still has maximum $M_{r_0}$, and it contributes the term $M_{r_0}(1-\theta_{r_0+1})$. The remaining intervals contribute $\sum_{r=r_0+1}^{q}M_r(\theta_r-\theta_{r+1})$. This gives the displayed bound. If $\mathrm{CH}(q,n,J)\le\mathrm{Slack}_q(n)$, then $\max_{\mathcal C}F_q\le\mathrm{Slack}_q(n)$, so the cap inequality holds and Lemma \ref{lem:capdefect} gives the bound when the depth-$(q-1)$ bound holds.
+\end{proof}
+
+The bound $\mathrm{CH}$ is a relaxation of the linear-programming maximum. Equality was observed on the audited cap-table cells, but it is not claimed in general.
+
+Lemma \ref{lem:capchaintable} records the exact cap table and its relation to the earlier dual bounds.
+
+\begin{lemma}
+\label{lem:capchaintable}
+For every $17\le q\le200$ and $3\le n\le q-2$ there is a least integer $J_{\min}(q,n)\in\{2,\dots,q-1\}$ with $\mathrm{CH}(q,n,J_{\min})\le\mathrm{Slack}_q(n)$. When $J_{\min}\ge3$, one also has $\mathrm{Slack}_q(n)<\mathrm{CH}(q,n,J_{\min}-1)$. The exact table has $19\,228$ records.
+\end{lemma}
+
+\begin{proof}
+An exact verifier computes every record again with an independent layer-cake implementation and checks the inequalities. The table covers all $17\le q\le200$ and $3\le n\le q-2$ with $19\,228$ records. It recovers the audited $175$-entry table for $q\le26$ and all $175$ stored rational linear-programming dual bounds. The residual totals at $q=23,24,25,26$ are $2\,204$, $2\,642$, $3\,608$ and $2\,916$, and the boundary counts are $2q-3=43,45,47,49$. The SHA-256 of the table is $\mathtt{e134bcc80a43dac1dcc05ee236d83a9a994bdb5c55d0f128aed05a66de42c798}$.
+\end{proof}
+
+We next propagate the cap bound along the truncation chain.
+
+\begin{theorem}
+\label{thm:margin}
+Let $S$ be a non-concentrated numerical semigroup of depth $q$ with $p_{q-1}=0$, and put $J':=\max\{j:p_j>0\}$. Then $J'\ge2$ and
+\[
+W_0(S)-\Bq_q(n)\ \ge\ M(q,n,J'):=\sum_{i=J'+2}^{q}\bigl(\mathrm{Slack}_i(n)-\mathrm{CH}(i,n,J')\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $T$ be the truncation of Lemma \ref{lem:trunc}. Lemma \ref{lem:trunc} and Lemma \ref{lem:gaprec} give the surplus recursion
+\[
+W_0(S)-\Bq_i(n)=\bigl[W_0(T)-\Bq_{i-1}(n)\bigr]+\mathrm{Slack}_i(n)-F_i(n;\lambda)
+\]
+for every depth $i$ with $p_{i-1}=0$, where $\lambda$ is the normalized band array at depth $i$. Iterate from $i=q$ down to $i=J'+2$. At each step $p_{i-1}=0$ because $i-1\ge J'+1>J'$, and $P_w\le n-1$ for every $w<J'$ because $p_{J'}>0$. Hence Theorem \ref{thm:chainbound} gives $F_i(n;\lambda)\le\mathrm{CH}(i,n,J')$. The base depth-$(J'+1)$ bound holds at $n$. If $J'+1\le22$, it is an accepted depth bound. If $J'\ge9$, then the top layer $p_{J'}>0$ at depth $J'+1\ge10$ gives the bound by Theorem \ref{thm:toplayerallq}. Therefore $W_0(S)-\Bq_q(n)\ge\sum_{i=J'+2}^{q}[\mathrm{Slack}_i(n)-\mathrm{CH}(i,n,J')]$.
+\end{proof}
+
+Exact computation covers $7\,640$ margin cells with $q\le34$. It shrinks the cap-table residual lists in two steps, first by $M(q,n,J')$ and then by the tighter profile-cap version. The counts are $q=23$: $2\,204\to1\,224\to1\,099$; $q=24$: $2\,642\to1\,451\to1\,450$; $q=25$: $3\,608\to1\,969\to1\,942$; $q=26$: $2\,916\to1\,658\to1\,647$. The combined count falls from $11\,370$ to $6\,138$. The extended rows $q=35,\dots,60$ ($299$ rows) were also computed again exactly, for example $q=60$: $172\,803\to76\,441$. The telescoping identity was checked exactly on $699$ small semigroups. The diagonal-chain bound is a relaxation and does not finish the residual profiles by itself. The remaining $6\,138$ profiles still need profile-level certificates, and the exact records of Lemma \ref{lem:q2325certs} supply them at $q=23,24,25$.
+
 \section{Support minima and non-concentrated Farey bounds}
 \label{sec:supportfarey}
 
@@ -1230,18 +1378,48 @@ The global minima over support-$\{1,2\}$ with $n=3$ are $-1,-1,-3,-3$ at $q=4,5,
 For a support-$\{1,2\}$ profile the Kunz coordinates are fixed outside levels $1$ and $2$. The exact enumeration over all $m\ge2$ and all admissible conductors reduces to a finite rational dual certificate for each profile. The three values for $a=2,1,0$ give the displayed triples, whose minima are $-1,-1,-3,-3$. The bound $\Bq_q(3)$ is attained only at $q=4$. The $n=2$ case follows from the exact minimum $0$ of each profile.
 \end{proof}
 
+We next determine the exact support-$\{1,2\}$ minima at depths $8$ and $9$ for $n=3$.
+
+\begin{theorem}
+\label{thm:supportmin89}
+Let $q=8$. For support-$\{1,2\}$ semigroups with $n=3$ and profiles $(3,0^6)$, $(2,1,0^5)$ and $(1,2,0^5)$, the exact minima of $W_0$ are $(-6,1,-3)$, attained by $\langle34,60,61\rangle\cup[272,\infty)$, $\langle39,66,68\rangle\cup[302,\infty)$ and $\langle30,51,52\rangle\cup[231,\infty)$. At $q=9$ the exact minima are $W_0=0$ for $(2,1,0^6)$ and $W_0=-1$ for $(1,2,0^6)$; the profile $(3,0^6)$ remains open.
+\end{theorem}
+
+\begin{proof}
+For a support-$\{1,2\}$ profile with $n=3$ the Kunz coordinates are fixed outside levels $1$ and $2$. Cell-free linear-programming duals give $C=W_0-\rho\ge(-29,-38,-44)$ for the three profiles at $q=8$. An exact three-dimensional cylindrical algebraic decomposition gives the $\alpha\le1/3$ query bounds with $M=120$ and $R_{\max}=(22,38,40)$ satisfying $c_{q,p}(\rho/121)+\rho\ge M_p$. The exact finite enumeration for $m\le120$ gives the minima $(-6,1,-3)$ at $q=8$, and the attaining semigroups are as displayed. Equality holds in the lower bounds. The same method at $q=9$ proves the exact minima $W_0=0$ for $(2,1,0^6)$ and $W_0=-1$ for $(1,2,0^6)$. For $(3,0^6)$ the $M=182$ decomposition query fails assembly at $\rho=5$, because $-15+5<-9$, so that profile is left open; the finite enumeration gives $-9$.
+
+For the finite enumeration we use $S=(\langle m,b_0,b_1\rangle\cap[0,c))\cup[c,\infty)$. The condition $\gcd(m,b_0,b_1)=1$ is not necessary, because missing residue classes are filled at levels at least $c$. Hence non-coprime triples also define valid numerical semigroups with conductor $c$. The valid counts without the gcd filter at $q=8$ with $M=120$ are $6\,342\,410$, $20\,688\,842$ and $21\,901\,143$ for the three profiles. At $q=9$ with $M=182$ the counts are $35\,778\,893$, $115\,053\,605$ and $120\,292\,030$. The coprime-filtered runs form subsets with the same minima. Their counts are $5\,251\,502$, $17\,249\,197$, $18\,266\,319$ at $q=8$ and $29\,738\,026$, $96\,053\,473$, $100\,446\,533$ at $q=9$.
+\end{proof}
+
 For a non-concentrated profile put $H(q,n)=\Phi_q(n)-n(n-1)$.
 
 \begin{theorem}
 \label{thm:farey}
-For every non-concentrated profile at $q=4,5,6$ and $2\le n\le q-1$, one has $W_0-\rho\ge H(q,n)$. At $q=7,\dots,12$ the bound holds on $11\,501$ profiles and fails on $157$ explicit candidate profiles, of which $9$ at $n=2$ are covered by the $n=2$ theorem and $148$ remain open. For $q=4$ and $n=2$ the equality $W_0=B_q(2)$ in the strict range holds for $\langle5,12\rangle\cup[20,\infty)$.
+For every non-concentrated profile at $q=4,5,6$ and $2\le n\le q-1$, one has $W_0-\rho\ge H(q,n)$. At $q=7,\dots,12$ the exact grid proves the bound on $11\,501$ profiles and leaves $157$ explicit candidate profiles, of which $9$ at $n=2$ are covered by the $n=2$ theorem and $148$ are non-concentrated exception profiles. For $q=4$ and $n=2$ the equality $W_0=B_q(2)$ in the strict range holds for $\langle5,12\rangle\cup[20,\infty)$.
 \end{theorem}
 
 \begin{proof}
 The $159$ exact duals at $q=4,5,6$ establish the bound with exact minimum $\Phi_q(n)-n(n-1)$, attained by Family A. For $q=7,\dots,12$ the exact grids cover $q=7,8,9$ for all $n<q$ and $q=10,11,12$ for $n\le5$; $11\,658$ duals prove $11\,501$ profiles and leave $157$ explicit exceptions. The exceptional profiles are listed in the certificate. The equality condition is corrected to $\rho\le nL_p-1$ in the strict range, with equality in the strict band gap forcing $\rho=nL_p-1$; the displayed semigroup gives the non-concentrated equality example.
 \end{proof}
 
-Theorems \ref{thm:supportmin} and \ref{thm:farey} give the exact support minima and the non-concentrated Farey bounds.
+We next record the progress on the non-concentrated exception profiles.
+
+\begin{theorem}
+\label{thm:fareyprogress}
+Of the $148$ non-concentrated exception profiles at $q=7,\dots,12$, $35$ satisfy $W_0-\rho\ge H(q,n)$, leaving $113$ open. No counterexample to $W_0-\rho\ge H(q,n)$ was found.
+\end{theorem}
+
+\begin{proof}
+The $157$ exceptions split into $9$ at $n=2$, covered by Theorem \ref{thm:n2}, and $148$ at $n\ge3$: $80$ supported in $\{1,2\}$, $57$ in $\{1,2,3\}$ and $11$ in $\{1,2,3,4\}$. The $148$-profile list and the exact $H(q,n)$ values are reproduced from the $11\,658$ partial records.
+
+There are two proofs. First, $14$ profiles are proved by exact cell-wise type-window linear-programming duals over every Farey cell of order $q$. The package has $780$ exact rational dual records, one per cell. Every dual is feasible on every variable and has exact lower bound strictly larger than $H(q,n)-1$. Since $W_0-\rho$ is an integer, this gives $W_0-\rho\ge H(q,n)$. These profiles lie at $q=8,9,11,12$, including $(2,1,1,0^4)$ and $(2,2,1,0^4)$ at $q=8,n=4$, and $(2,0,1,0^5)$ at $q=9,n=3$.
+
+Second, $22$ profiles are proved by full-$\alpha$ exact three-dimensional cylindrical algebraic decomposition lower bounds. These are all $n=3$ exceptions at $q=7,8,9,10,11$ and four of the six at $q=12$. Each cell decomposition satisfies the planar graph Euler check and has minimum $C\ge H(q,3)$. Equality occurs for the Family A profiles up to $q=11$; for $(2,1,0^7)$ the exact minimum is $-39$.
+
+The two lists overlap in one profile, namely $(2,0,1,0^5)$ at $q=9,n=3$. Hence $14+22-1=35$ profiles are resolved and $113$ remain open. They are listed explicitly in the certificate. No counterexample to $W_0-\rho\ge H(q,n)$ was found. A floating-point oracle refinement to Farey order $2q$ closed no further profile; this is a negative exploration and not a proof.
+\end{proof}
+
+Theorems \ref{thm:supportmin}, \ref{thm:supportmin89}, \ref{thm:farey} and \ref{thm:fareyprogress} give the exact support minima and the non-concentrated Farey bounds.
 
 \section{The Boolean truncation-defect for the corrected bound}
 \label{sec:booltable}
@@ -1324,7 +1502,7 @@ We next treat the large-$n$ range.
 
 \begin{theorem}
 \label{thm:boollarge}
-Let $q\ge5$ and $n\ge q+1$. Then $\max_{2\le k\le q}F_q^{(k)}(n)=\mathrm{Slack}_q(n)=0$, and \eqref{eq:BT} holds with equality. If $q=4$ and $n\ge5$, then $\mathrm{Slack}_4(n)=-n(n-1)/2$ and \eqref{eq:BT} fails.
+Let $q\ge5$ and $n\ge q+1$. Then $\max_{2\le k\le q}F_q^{(k)}(n)=\mathrm{Slack}_q(n)=0$, and \eqref{eq:BT} holds with equality. For $q=4$ and every $n\ge2$, one has $\mathrm{Slack}_4(n)=-n(n-1)/2$ and $\max_k F_4^{(k)}(n)\ge F_4^{(3)}(n)=0$, so \eqref{eq:BT} fails.
 \end{theorem}
 \begin{proof}
 For $q\ge5$ and $n\ge q+1$, Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$ and $\Bq_{q-1}(n)=\Phi_{q-1}(n)$. Hence $\Delta_q(n)=\Delta_{q-1}(n)=0$ and $\mathrm{Slack}_q(n)=0$. For $2\le k\le q-1$, put $U_k=\binom{n+k-2}{k}$ and $V=\binom{n+q-3}{q-1}$. By Lemma \ref{lem:boolident}, $F_q^{(k)}(n)\le0$ is equivalent to $(q-k)U_k\le V$. Since $U_k=\binom{n+k-2}{n-2}$ and $V=\binom{n+q-3}{n-2}$,
@@ -1333,8 +1511,15 @@ For $q\ge5$ and $n\ge q+1$, Lemma \ref{lem:criterion} gives $\Bq_q(n)=\Phi_q(n)$
 \]
 Here $j\le q-1\le n-2$, so $(n+j-2)/j\ge2$. The bound $2^{r-1}\ge r$ for $r\ge1$ gives $V/U_k\ge q-k$. Hence $F_q^{(k)}(n)\le0$. At $k=q-1$, Lemma \ref{lem:boolident} gives $F_q^{(q-1)}(n)=0$. Thus $\max_k F_q^{(k)}(n)=0$. Also $M_{\mathrm{neg}}^{\mathrm{noB}}(q,n)<F_q^{(q)}(n)<0$, so \eqref{eq:BT} holds with equality.
 
-For $q=4$ and $n\ge5$, Lemma \ref{lem:criterion} gives $\Bq_4(n)=\Phi_4(n)$, so $\Delta_4(n)=0$. Also $\Bq_3(n)=0$ and $\Phi_3(n)=n(n-1)/2$, so $\Delta_3(n)=n(n-1)/2$ and $\mathrm{Slack}_4(n)=-n(n-1)/2$. Lemma \ref{lem:boolident} gives $F_4^{(3)}(n)=0$. Hence the left side of \eqref{eq:BT} is nonnegative and exceeds $\mathrm{Slack}_4(n)$. Thus \eqref{eq:BT} fails.
+For $q=4$ and every $n\ge2$, Lemma \ref{lem:criterion} gives $\Bq_4(n)=\Phi_4(n)$, so $\Delta_4(n)=0$. Also $\Bq_3(n)=0$ and $\Phi_3(n)=n(n-1)/2$, so $\Delta_3(n)=n(n-1)/2$ and $\mathrm{Slack}_4(n)=-n(n-1)/2<0$. Lemma \ref{lem:boolident} gives $F_4^{(3)}(n)=0$. Hence the left side of \eqref{eq:BT} is at least $0$ and exceeds $\mathrm{Slack}_4(n)$. Thus \eqref{eq:BT} fails for every $n\ge2$, including $n=2,3,4$ and $n\ge5$.
 \end{proof}
+
+We record the observed threshold pattern for small $n$.
+
+\begin{remark}
+\label{rem:boolthreshold}
+For $n=5,\dots,20$ the exact table shows a sharp threshold in $q$: \eqref{eq:BT} holds at $q=(n-1)(n-2)$ and fails at $q=T+1,T+2,T+3$, where $T=(n-1)(n-2)$. This pattern is observed, and no proof for all $n$ is claimed. The exact table through $q=200$ has $18\,830$ cells for $61\le q\le200$.
+\end{remark}
 
 We next treat the boundary cases $n=q$, $n=q-1$ and $n=2$.
 
@@ -1444,7 +1629,15 @@ The Boolean propagation checks for $n=7,9,10,11,12,13,14$ at depth $16$ and for 
 We check Theorems \ref{thm:q18to22}, \ref{thm:supportmin}, \ref{thm:farey} and \ref{thm:boolinterval}--\ref{prop:booltable} by exact integer and rational computation. The depth $18$--$22$ records are $40\,885$ exact rational duals on $6\,989$ profiles ($6\,804$ cap-table and $185$ boundary support-$\{1,2\}$), with $6\,845$ free and $34\,040$ cell-wise records. The support-$\{1,2\}$ minima use the exact dual certificates for the three profiles at each depth. The Farey checks use $159$ duals at $q=4,5,6$ and $11\,658$ duals at $q=7,\dots,12$, leaving $157$ explicit exceptions; the Farey table is extended to $q\le150$ and $n\le12$ with $1\,551$ cells. The Boolean truncation-defect table is exact for $q\le200$: the scan for $61\le q\le200$ and $2\le n\le q+5$ has $18\,830$ cells, with two independent exact checkers and verified SHA-256 sums.
 
 
-We leave open the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. The cap table reduces the remaining cases of the corrected general-profile bound at depths $18$ to $26$ to finite profile lists. At depth $18$ these are the $892$ residual profiles and the $33$ support-$\{1,2\}$ boundary profiles with $p_2\ge1$. At depths $19$ to $26$ they are the residual lists of Table \ref{tab:captable}. We leave open these lists and all depths $q\ge27$. We leave open the nonattainment of $\Bq_q(n)$ for $q>150$ and the support-$\{1,2\}$ conjecture with $p_2\ge1$. We leave open the sharp threshold for fixed $n\ge3$ in the Boolean truncation-defect condition. We also leave open the small-$n$ strip for $q>200$, the completion inequality outside the proved sparse ranges, and the conjecture of Wilf itself. % claim-ok: open problems
+We record the exact checks for depths $23$, $24$ and $25$. Exact rational dual records cover $2\,247$ profiles at $q=23$, with $2\,204$ residual and $43$ boundary, in $12\,413$ records. They cover $2\,687$ profiles at $q=24$, with $2\,642$ residual and $45$ boundary, in $14\,349$ records. They cover $3\,655$ profiles at $q=25$, with $3\,608$ residual and $47$ boundary, in $16\,579$ records. The records are $2\,213$ free and $10\,200$ cell-wise at $q=23$, $2\,653$ free and $11\,696$ cell-wise at $q=24$, and $3\,619$ free and $12\,960$ cell-wise at $q=25$. The cell-wise profiles number $34$, $34$ and $36$, with $300$, $344$ and $360$ cells each. The exact check reports no missing profile, no extra profile, no bad coverage and no duplicate, and the minimum exact lower bounds are $24$, $24$ and $26$. The SHA-256 initial parts are $\mathtt{1ce84374\ldots54ef4}$, $\mathtt{aaf09215\ldots9b3}$ and $\mathtt{1ac878b0\ldots{}f51d}$. At depth $26$ the computation generated $2\,916$ residual profiles and $24$ of the $49$ boundary profiles, leaving $25$ of the $2\,965$ profiles not certified and no depth-$26$ claim. The exact checkers are published in the public repository of the series.
+
+For the diagonal-chain bound and the margin computation, the exact check builds the layer-cake formula again and verifies the cap table for $17\le q\le200$ with $19\,228$ records. It gives all $175$ earlier exact dual bounds and the residual totals at $q=23,\dots,26$. The SHA-256 of the table is $\mathtt{e134bcc80a43dac1dcc05ee236d83a9a994bdb5c55d0f128aed05a66de42c798}$. The margin computation computes $7\,640$ cells for $q\le34$, checks the telescoping identity on $699$ small real semigroups, and shrinks the residual lists from $11\,370$ to $6\,138$ profiles. The extended rows for $q=35,\dots,60$ ($299$ rows) were recomputed exactly; at $q=60$ the count falls from $172\,803$ to $76\,441$. The recomputed list of $6\,138$ profiles has SHA-256 $\mathtt{7f8ccac66a7197c2e75d19da6d84268aaf2263ee8833e270df38fd9b94682d14}$. The exact checkers are published in the public repository of the series.
+
+For the support minima and the Farey progress, the exact check recovers the $148$-profile list and the exact $H(q,n)$ values from $11\,658$ partial records. The $157$ exceptions split into $9$ at $n=2$ and $148$ at $n\ge3$, with $80$ supported in $\{1,2\}$, $57$ in $\{1,2,3\}$ and $11$ in $\{1,2,3,4\}$. The cell-wise duals give $780$ exact rational records for $14$ profiles. The full-$\alpha$ decomposition gives $22$ profiles, with one overlap, so $35$ profiles are proved and $113$ remain open. The finite enumeration at $q=8$ with $M=120$ has $6\,342\,410$, $20\,688\,842$ and $21\,901\,143$ cases without the gcd filter; at $q=9$ with $M=182$ it has $35\,778\,893$, $115\,053\,605$ and $120\,292\,030$ cases. The coprime subsets have counts $5\,251\,502$, $17\,249\,197$, $18\,266\,319$ at $q=8$ and $29\,738\,026$, $96\,053\,473$, $100\,446\,533$ at $q=9$, with the same minima. The exact checkers are published in the public repository of the series.
+
+For the Boolean truncation-defect table, the exact certificate for $61\le q\le200$ and $2\le n\le q+5$ has $18\,830$ cells. Its SHA-256 is $\mathtt{cb478fa5fd11185c38a2dad5be1f118d467884f9a1d8c7f893ef6981ca4a3d00}$. An independent exact check covers $19\,886$ cells for $17\le q\le200$ with SHA-256 initial part $\mathtt{eace6f39}$. The analytic core and the finite table for $q\le60$ are kernel-checked in a Lean~4 archive of $1\,368$ lines with no unfinished proof. The analytic part uses only the standard axioms, and the finite part is checked by reflection. The sharp-threshold pattern for $n=5,\dots,20$ is an observation from this table and is not proved. The exact checkers are published in the public repository of the series.
+
+We leave open the global minimum of $W_0-\rho$ over non-concentrated profiles at $q\ge10$ and the sharp profile-dependent constant. Depth $26$ remains incomplete: $25$ of the $2\,965$ profiles are missing, namely $25$ boundary profiles ($3$ at $n=25$ and $22$ at $n=26$). We leave open depth $26$ and all depths $q\ge27$. We also leave open an all-$q$ analytic proof of the cap and truncation-defect bounds beyond the finite table $q\le200$. This includes the small-$n$ strip $2\le n<\lceil(q+2)/2\rceil$ for $q>60$. We leave open the exact eventual-failure threshold in $q$ for fixed $n\ge3$. We leave open the support-$\{1,2\}$ minimum for the profile $(3,0^6)$ at $q=9$, the support-$\{1,2\}$ minima for $n\ge4$, and the $n=3$ minima at $q\ge10$. We leave open the remaining $113$ non-concentrated Farey exception profiles at $q=7,\dots,12$, the inequality $W_0-\rho\ge H(q,n)$ for $q\ge13$, the equality and attainment questions, and the minimal strict-range cases $n\ge q$ at $q=4,5,6$. We leave open the nonattainment of $\Bq_q(n)$ for $q>150$ and the support-$\{1,2\}$ conjecture with $p_2\ge1$. We also leave open the completion inequality outside the proved sparse ranges and the conjecture of Wilf itself. % claim-ok: open problems
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

@@ -1,0 +1,14 @@
+Exact Boolean truncation-defect verifier (Python int only); QMAX = 200
+[0] Slack table built for q=4..200, n=2..q+5
+[1] identities F(q,q-1)=0, F(q,q)=-C, M_noB < F(q,q), Delta(Q,Q)=Delta(Q,Q+1)=0: checked
+[2] Lemma 1 (F-max at k=q-2 for ceil((q+2)/2)<=n<=q+1): checked q=4..200
+[3] Lemma 2 (B-min at k=Q-2 for max(9,ceil(Q/2))<=n<=Q-1): checked Q=10..200
+[4] Large-n theorem q>=5, n>=q+1: maxF=Slack=0 at k=q-1; q=4 fails with Slack=-n(n-1)/2
+[5] Interval theorem q>=17, ceil((q+2)/2)<=n<=q-2: maxF = Slack = F(q,q-2)
+[6] Boundary n=q, n=q-1 (q>=5) and n=2 (q>=4) fail with exact formulas
+[7] q=4..60 table reproduced exactly; theorem categories match
+[8] Extended exact full table q=61..200, 18830 (q,n) cells; SHA-256=cb478fa5fd11185c38a2dad5be1f118d467884f9a1d8c7f893ef6981ca4a3d00
+[9] Sharp threshold checks: n=5..20 hold at q=(n-1)(n-2), fail at q=T+1..T+3
+[10] Fixed-n hold sets for n=2..15 recorded over q<=200
+ALL CHECKS PASSED. certificate.json written.
+extended_table_sha256 = cb478fa5fd11185c38a2dad5be1f118d467884f9a1d8c7f893ef6981ca4a3d00

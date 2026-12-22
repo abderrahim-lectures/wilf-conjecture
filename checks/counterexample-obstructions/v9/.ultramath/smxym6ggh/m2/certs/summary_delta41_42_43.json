@@ -1,0 +1,37 @@
+{
+ "delta41": {
+  "A": 3482,
+  "B": 172686,
+  "K": 44810,
+  "S": 0,
+  "U": 65897,
+  "calls": 286875,
+  "hits": 13572,
+  "new_preSAT_kills": 48292,
+  "old_survivors": 114189,
+  "partitions": 11014
+ },
+ "delta42": {
+  "A": 5516,
+  "B": 254956,
+  "K": 66672,
+  "S": 0,
+  "U": 101266,
+  "calls": 428410,
+  "hits": 17779,
+  "new_preSAT_kills": 72188,
+  "old_survivors": 173454,
+  "partitions": 12446
+ },
+ "delta43_open": {
+  "A": 8016,
+  "B": 368680,
+  "K": 96519,
+  "calls": 625495,
+  "hits": 26460,
+  "new_preSAT_kills": 104535,
+  "old_survivors": 256815,
+  "partitions": 14008,
+  "residual": 152280
+ }
+}

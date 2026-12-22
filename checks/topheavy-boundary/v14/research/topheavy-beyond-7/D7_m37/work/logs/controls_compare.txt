@@ -1,0 +1,36 @@
+positive2 q=2 mode1 vs mode0:
+DONE (57, 331, 120, 89, 0) (57, 331, 120, 89, 0) equal_valid_found True perrow_bad 0
+positive2 q=2 mode1 vs noblev(mode2):
+DONE (57, 331, 120, 89, 0) (57, 331, 211, 89, 0) equal_valid_found True perrow_bad 0
+positive2 q=3 mode1 vs mode0:
+DONE (202, 2283, 733, 410, 0) (202, 2283, 733, 410, 0) equal_valid_found True perrow_bad 0
+positive2 q=3 mode1 vs noblev(mode2):
+DONE (202, 2283, 733, 410, 0) (202, 2283, 1194, 410, 0) equal_valid_found True perrow_bad 0
+positive2 q=4 mode1 vs mode0:
+DONE (488, 9724, 3176, 1502, 0) (488, 9730, 3176, 1502, 0) equal_valid_found True perrow_bad 0
+positive2 q=4 mode1 vs noblev(mode2):
+DONE (488, 9724, 3176, 1502, 0) (488, 9816, 4900, 1502, 0) equal_valid_found True perrow_bad 0
+positive2 q=5 mode1 vs mode0:
+DONE (977, 25552, 9293, 3715, 0) (977, 25640, 9293, 3715, 0) equal_valid_found True perrow_bad 0
+positive2 q=5 mode1 vs noblev(mode2):
+DONE (977, 25552, 9293, 3715, 0) (977, 27216, 12974, 3715, 0) equal_valid_found True perrow_bad 0
+positive2 q=6 mode1 vs mode0:
+DONE (1766, 60465, 23432, 8534, 0) (1766, 60763, 23432, 8534, 0) equal_valid_found True perrow_bad 0
+positive2 q=6 mode1 vs noblev(mode2):
+DONE (1766, 60465, 23432, 8534, 0) (1766, 64739, 31139, 8534, 0) equal_valid_found True perrow_bad 0
+positive_highq q=7 mode1 vs mode0:
+DONE (25, 3944, 169, 58, 0) (25, 5110, 169, 58, 0) equal_valid_found True perrow_bad 0
+positive_highq q=7 mode1 vs noblev(mode2):
+DONE (25, 3944, 169, 58, 0) (25, 3970, 278, 58, 0) equal_valid_found True perrow_bad 0
+positive_highq q=8 mode1 vs mode0:
+DONE (25, 4969, 234, 83, 0) (25, 5856, 234, 83, 0) equal_valid_found True perrow_bad 0
+positive_highq q=8 mode1 vs noblev(mode2):
+DONE (25, 4969, 234, 83, 0) (25, 5047, 536, 83, 0) equal_valid_found True perrow_bad 0
+positive_highq q=9 mode1 vs mode0:
+DONE (25, 16573, 311, 82, 0) (25, 25088, 311, 82, 0) equal_valid_found True perrow_bad 0
+positive_highq q=9 mode1 vs noblev(mode2):
+DONE (25, 16573, 311, 82, 0) (25, 16879, 832, 82, 0) equal_valid_found True perrow_bad 0
+positive_highq q=10 mode1 vs mode0:
+DONE (25, 8236, 140, 61, 0) (25, 9833, 140, 61, 0) equal_valid_found True perrow_bad 0
+positive_highq q=10 mode1 vs noblev(mode2):
+DONE (25, 8236, 140, 61, 0) (25, 8712, 453, 61, 0) equal_valid_found True perrow_bad 0

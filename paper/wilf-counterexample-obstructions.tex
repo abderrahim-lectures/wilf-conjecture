@@ -1,4 +1,4 @@
-% Version: v8 (2026-12-22) - audit repairs to the sparse boundary branch and check counts
+% Version: v9 (2026-12-22) - sparse frontier to |L|<=3q+34 and q=9 frontier to |L|>=52
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,8 +41,8 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{8}
-\newcommand{\releaseDate}{2026/12/21}
+\newcommand{\paperversion}{9}
+\newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
 \title{Obstructions to counterexamples in Wilf's conjecture}
@@ -86,12 +86,16 @@ We prove that an almost symmetric semigroup with $q\ge2$ satisfies $|X_q|\le e-1
 We prove that an almost symmetric semigroup with $q\ge3$ satisfies $t\ge2|X_q|-1$, with equality only when it is symmetric. We deduce that a non-symmetric almost symmetric semigroup with $q\ge3$ has $t\ge3$.
 We prove that an almost symmetric semigroup with $q\ge3$ and $e\ge3$ satisfies $t\le(e-2)(\Delta+1)$ and $W\ge(e-2)(q-1)+1>0$. It also satisfies $W_0\ge(e-2)(q-1)+1-p_q\Delta$.
 We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+17$ satisfies $W(S)\ge0$. We also prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+26$ satisfies $W(S)\ge0$, and we give an independent exhaustive proof of the layer $|L|\le3q+8$ at $q\ge41$.
+We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+34$ satisfies $W(S)\ge0$. Every counterexample with $q\ge41$ satisfies $|L|\ge3q+35$, and $t=35$ is the first open layer of $|L|=3q+t$.
+We prove the uniform order-three cycle bound $D\le2m/3-1$ for all $k=2$ order-three-closed shapes. For $t\ge0$ we put $K(t)=\lfloor2(t+5)/5\rfloor+2$ and $Q(t)=\max(41,4t+2,t+6K(t))$, and prove that $q\ge Q(t)$ gives $W(S)\ge0$ when $|L|=3q+t$.
 We prove that every numerical semigroup with $q\ge3$ and $e\ge3$ satisfies $|\mathrm{PF}(S)\cap[1,m-1]|\le e-3$.
 We show that equality in the almost-symmetric bound $t\le(e-2)(\Delta+1)$ holds only for $\langle3,7,11\rangle$ and $\langle3,8,13\rangle$.
 We show that the equality case $D=\Delta=1$ of the sharp Ap\'ery defect inequality consists of two explicit families of Ap\'ery sets.
 We prove that a numerical semigroup with $c>m$, genus $g>3$ and largest non-Frobenius special gap $h<m$ is almost-ordinary. We compute the embedding dimension and Wilf number of its Cisto transform.
 We prove that this Cisto transform has $W\ge0$, with equality only for $\langle4,6,7,9\rangle$, and that no case with $h<m$ occurs in genus at most three. Its embedding dimension is $g-1$ when $n\in\{2,3\}$ and $g-2$ when $n\ge4$. Its Wilf number is $g-4$ for $n=2$, $2(g-3)$ for $n=3$, and $g(n-1)-3n$ for $n\ge4$.
 We prove that a minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge48$. We prove that a minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge50$.
+We prove that a minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge52$. For this branch we prove a Kneser divisor closure criterion, an allocation-additive region bound and a single-selector refinement of the carry-form CNF.
+We give two explicit infinite families of formal profiles that satisfy global and regional closure. These families show that formal, global and regional closure alone cannot bound $\Delta$.
 We prove that every numerical semigroup with $n=5$ and $q=2$ has $\mathcal K=0$ and $|L|=6$, and that every one with $q=3$ has $\mathcal K\le6<7\le|L|$.
 We give two dilation families with $n=5$ and $\mathcal K=|L|-1$.
 We refute $\delta\le(e-2)q$ at the semigroup $\langle8,15,27\rangle$ and $u\le2t$ at the semigroup $\langle17,29,53\rangle$.
@@ -122,7 +126,9 @@ m\ge20,\qquad e<m/3,\qquad n\ge5,\qquad |L|\ge3q.
 \]
 The first is the bound of Kliem and Stump \cite[Theorem 1.1(5)]{DelgadoEliahouFromentin2025}. The second is the theorem of Eliahou \cite[Theorem 1]{Eliahou2020}. The third is the bound of Svoray \cite[Theorem A(3)]{Svoray2026} on the number of left primitives, stated in Theorem \ref{thm:svorayn4}. The fourth is the all-depth sparse theorem of the companion paper \cite[Theorem 4.1]{WilfCompletionFrontier}.
 
-Section \ref{sec:notation} fixes the notation. Section \ref{sec:carry} proves the carry-charging obstruction. Section \ref{sec:partner} proves the sparse partner bound and its extension. Section \ref{sec:sparse17} extends the sparse range to $|L|\le3q+17$ at $q\ge41$. Section \ref{sec:concentrated} treats the concentrated profile with three left primitives. Section \ref{sec:reduction} reduces the $a_1=q-1$ family to finite cases. Section \ref{sec:families} records six parametric families. Section \ref{sec:transforms} gives the transform laws and the unbounded drop of the transform of Cisto. Section \ref{sec:cistoh} treats the Cisto transform in the class $h<m$. Section \ref{sec:multiplicity} proves the Ap\'ery multiplicity bound, the duality identities and the defect criterion. Section \ref{sec:pq1} proves the refined matching bound and the frontier for $p_q=1$. Section \ref{sec:kle} proves the inequality $\mathcal K\le|L|$ at $n=5$ for $q=2,3$. Section \ref{sec:checks} lists the exact checks and the open problems.
+Section \ref{sec:notation} fixes the notation. Section \ref{sec:carry} proves the carry-charging obstruction. Section \ref{sec:partner} proves the sparse partner bound and its extension. Section \ref{sec:sparse17} extends the sparse range to $|L|\le3q+34$ at $q\ge41$. Section \ref{sec:concentrated} treats the concentrated profile with three left primitives. Section \ref{sec:reduction} reduces the $a_1=q-1$ family to finite cases. Section \ref{sec:families} records six parametric families. Section \ref{sec:transforms} gives the transform laws and the unbounded drop of the transform of Cisto. Section \ref{sec:cistoh} treats the Cisto transform in the class $h<m$. Section \ref{sec:multiplicity} proves the Ap\'ery multiplicity bound, the duality identities and the defect criterion. Section \ref{sec:pq1} proves the refined matching bound and the frontier for $p_q=1$, including $|L|\ge52$ at $q=9$. Section \ref{sec:kle} proves the inequality $\mathcal K\le|L|$ at $n=5$ for $q=2,3$. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+34$ satisfies $W(S)\ge0$, so every counterexample with $q\ge41$ has $|L|\ge3q+35$. The proof uses the uniform order-three cycle bound $D\le2m/3-1$ and the uniform threshold $Q(t)$. We also prove that every minimal-depth counterexample with $p_q=1$ at $q=9$ has $|L|\ge52$, which closes the layers $\Delta=41$ and $\Delta=42$. We give exact filter criteria and barrier families for the $q=9$ branch, and we record a proof-producing certificate layer.
 
 \section{Notation and identities}
 \label{sec:notation}
@@ -460,7 +466,7 @@ For each of the five cases, an exact Kunz search places the two top deficits at 
 For $m=21$ and $D\le12$ we get $W=21(2q+7)+\rho-D(3q+7)\ge6q+63+\rho>0$. For case B with $D\le10$ we get $W\ge12q+77+\rho>0$. For $m=24$ and $D\le14$ we get $W\ge6q+70+\rho>0$. Thus every case satisfies $W>0$, and the theorem follows.
 \end{proof}
 
-\section{The sparse range $|L|\le3q+17$ at $q\ge41$}
+\section{The sparse range $|L|\le3q+34$ at $q\ge41$}
 \label{sec:sparse17}
 
 We next extend Theorem \ref{thm:sparse3q7} to the range $|L|\le3q+17$ at $q\ge41$.
@@ -556,6 +562,126 @@ Every numerical semigroup $S$ with $q(S)\ge41$ and $|L(S)|\le3q(S)+8$ satisfies 
 \begin{proof}
 The analytic reduction for $\tau=8$ leaves the $27$ eventual shapes of the $k=2$ dominance-failing case. Order-three closure removes $17$ shapes, because they allow no multiple of $3$ for $m$. This leaves $10$ shapes and $14$ (shape,$m$) pairs, with $9$ pairs at $m=21$, $4$ at $m=24$ and $1$ at $m=27$. An exhaustive exact Kunz enumeration at $q=41$ counts $567\,592\,068$ valid vectors. It gives $\max D=12$ for $m=21$, $14$ for $m=24$ and $16$ for $m=27$. Each value is at most $2m/3$, and the thresholds for $W<0$ are $15$, $17$ and $19$. The margins are $6q+72+\rho$, $6q+80+\rho$ and $6q+88+\rho$, all positive. A symbolic $q$-invariance check covers all $q\ge41$, and saved reruns at $q=42,43,50$ are identical.
 \end{proof}
+
+We next record the involution parity obstruction and the uniform order-three cycle bound.
+
+\begin{lemma}
+\label{lem:parity}
+Let $d_u=q-A_1$ be the unique largest deficit. If all other deficits are at most $M$ and $q-2A_1-1>M$, then $m$ is even and $u=m/2$. If the set $P$ of other deficit values at least $\theta$ has odd size and $v-A_1-1\ge\theta$ for each $v\in P$, then no valid Kunz vector has this shape.
+\end{lemma}
+
+\begin{proof}
+If the large residue $u$ is unique and $q-2A_1-1$ exceeds all other deficits, the self-pair bound of Lemma \ref{lem:selfpair} forces $2u\equiv0\pmod m$. Since $u\ne0$, $m$ is even and $u=m/2$. For the second claim, the translation $+u$ maps the residues with deficit values in $P$ into themselves. It has no fixed point and is an involution on this set. Hence $|P|$ is even, a contradiction.
+\end{proof}
+
+We next prove the uniform order-three cycle bound.
+
+\begin{theorem}
+\label{thm:cyclebound}
+Let $m=3u$, $v=2u$, and let $d$ be a Kunz deficit vector with $d_u=q-A_u$, $d_v=q-A_v$ and $A_u,A_v\ge1$. Let all other deficits be at most $M$ with $2M<q-1$. Then $D\le2m/3-1$.
+\end{theorem}
+
+\begin{proof}
+The source dichotomy forces every decomposition to use source $u$ or source $v$. Target $u$ has only the decomposition $v+v$, and target $v$ only $u+u$. On each $3$-cycle $C_x=\{x,x+u,x+2u\}$ with $1\le x<u$, the exact wrap tables give three bounds. They are $3A_u\le2$ for the all-$u$ case, $3A_v\le1$ for the all-$v$ case and $A_u+A_v\le1$ for the mixed case. All three are impossible for $A_u,A_v\ge1$. So at most two targets in each $3$-cycle decompose. If both $u$ and $v$ were decomposable, the two self-pair equalities add to $A_u+A_v=\delta_u+\delta_v-1\le1$, which is impossible. Hence $D\le2(u-1)+1=2m/3-1$.
+\end{proof}
+
+Under order-three closure, we have $3\mid m$ and the two top deficits at $\{m/3,2m/3\}$. Theorem \ref{thm:cyclebound} then gives, for $|L|=3q+t$,
+\[
+W\ge m(2q+t)+\rho-(2m/3-1)(3q+t)=\frac{mt}{3}+3q+t+\rho>0.
+\]
+
+We next record the complete kill of the $k=2$ dominance-holding branch.
+
+\begin{lemma}
+\label{lem:k2dhkill}
+Let $t\ge0$, $q\ge3t+2$ and $|L|=3q+t$. In the $k=2$ dominance-holding case every such semigroup satisfies $W(S)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Order-three closure contradicts the self-pair bound. If closure fails, the excess set $T$ of the proof of Theorem \ref{thm:sparse3q17} has $|T|\le3$. Lemma \ref{lem:involution} then gives $D\le m/2+3$, and
+\[
+W\ge\frac{m(q+t)}{2}-3(3q+t)+\rho\ge q+7t>0.
+\]
+\end{proof}
+
+We next prove the uniform large-$q$ sparse theorem. For $t=27,\dots,35$ the values of $Q(t)$ are $111,118,119,126,127,130,135,138,143$.
+
+\begin{theorem}
+\label{thm:unifsparse}
+For $t\ge0$ put $K(t)=\lfloor2(t+5)/5\rfloor+2$ and $Q(t)=\max(41,4t+2,t+6K(t))$. Every numerical semigroup with $q\ge Q(t)$ and $|L|=3q+t$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+We kill each branch analytically. For $k=0$ we have $D=0$. For $k=1$ the dominance-holding case gives $D\le7$ when $q\ge4t+2$, hence $W\ge19q+13t>0$. The dominance-failing case follows the sparse bound. For $k=2$ dominance-holding, Lemma \ref{lem:k2dhkill} applies because $Q(t)\ge4t+2\ge3t+2$. For $k=2$ dominance-failing, $A_1\ge K(t)$ gives $P_{\mathrm{any}}\le13$ and $W\ge q+7t>0$. If $A_1<K(t)$, order-three closure holds, and Theorem \ref{thm:cyclebound} gives $W\ge mt/3+3q+t+\rho>0$. For $k\ge3$ the branch thresholds lie below $Q(t)$, and $k\ge6$ is impossible.
+\end{proof}
+
+We next close the sparse layers $t=27,\dots,34$.
+
+\begin{theorem}
+\label{thm:sparse3q34}
+Every numerical semigroup $S$ with $q(S)\ge41$ and $|L(S)|\le3q(S)+34$ satisfies $W(S)\ge0$. Equivalently every counterexample with $q\ge41$ has $|L|\ge3q+35$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:sparse3q26} it is enough to take $t=|L|-3q\in\{27,\dots,34\}$ and $q\ge41$. Then $\Delta=2q+t$. We use the cases for $k$ as in the sparse proof. For $k=0,1$ the bounds are analytic. For $k\ge2$ dominance-holding, the involution bound and $D\le m/2+|T|$ give the positivity bound when $|T|\le3$; the remaining cases are exact closure scans. For $k=2$ dominance-failing, $A_1\ge A_1^{\mathrm{kill}}(t)$ gives $P_{\mathrm{any}}\le13$ and $W\ge q+7t>0$. If $A_1<A_1^{\mathrm{kill}}(t)$ and $q\ge q_{\mathrm{closure}}(t)$, order-three closure holds and Theorem \ref{thm:cyclebound} kills the case. The remaining finite band is an exact $B_4$ check. For $k\ge3$ and the small-$q$ survivors we use closure, the $B_{\mathrm{match}}$ bound, parity and saved Kunz CNFs.
+
+For $t=27,28,29$ the exact counts are the following. Here $A^{\mathrm{kill}}=A_1^{\mathrm{kill}}(t)$, and $S_{\mathrm{df}}$ counts the $k=2$ dominance-failing shapes. Also $C_{B_4}$ counts the closure-failing shapes checked, and $E_{\mathrm{df}}$ counts eventual survivors. The number $P_3$ counts stabilized pairs with $3\mid m$.
+\[
+\small
+\begin{array}{r|r|r|r|r|r}
+t & A^{\mathrm{kill}} & S_{\mathrm{df}} & C_{B_4} & E_{\mathrm{df}} & P_3\\ \hline
+27 & 14 & 3\,507\,107\,060 & 112\,937 & 33\,307 & 65\,067\\
+28 & 15 & 6\,972\,505\,344 & 147\,344 & 43\,124 & 86\,475\\
+29 & 15 & 8\,183\,073\,770 & 178\,784 & 55\,516 & 113\,875
+\end{array}
+\]
+At $t=27$ the non-$k_2$ survivors are K3 1, K4DH 1 and K5 4. At $t=28$ they are K3 7, K4DH 7 and K5 4. At $t=29$ they are K3 24, K3DH 4, K4DH 22 and K5 4. All closure-failing checked shapes are $B_4$-killed. All small-$q$ survivors are killed by closure, the matching bound, parity or saved Kunz CNFs. At $t=29$ four residual jobs use $83$ saved Kunz CNFs, which two independent solvers both prove unsatisfiable.
+
+For $t=30,\dots,34$ the exact counts are in the next two tables. Here $R_{B_4}$ counts $B_4$-negative small-$q$ survivors, $J_{\mathrm{SAT}}$ is the number of SAT jobs and $T_{\mathrm{CNF}}$ is the number of CNF tasks. Also $D_{\mathrm{df}}$ counts $k=2$ dominance-failing partitions and gives the minimum $B_4$ in parentheses. The number $H_{\mathrm{dh}}$ counts $k=2$ dominance-holding partitions with $|T|\ge4$.
+\[
+\small
+\begin{array}{r|r|r|r|r|r}
+t & Q(t) & R_{B_4} & A_1=1\text{ cases} & J_{\mathrm{SAT}} & T_{\mathrm{CNF}}\\ \hline
+30 & 126 & 129 & 10\,921\ (10\,833/82/6/0) & 20 & 432\\
+31 & 127 & 295 & 15\,238\ (15\,060/158/17/3) & 68 & 1\,479\\
+32 & 130 & 623 & 21\,037\ (20\,700/277/45/15) & 190 & 4\,173\\
+33 & 135 & 1\,217 & 28\,763\ (28\,151/464/100/50) & 467 & 10\,281\\
+34 & 138 & 2\,246 & 38\,980\ (37\,913/754/194/132) & 1\,065 & 23\,571\\
+\text{total} & - & 4\,510 & 114\,939\ (112\,657/1\,735/362/200) & 1\,810 & 39\,936
+\end{array}
+\]
+The next table records the remaining counts for these layers.
+\[
+\small
+\begin{array}{r|r|r}
+t & D_{\mathrm{df}}\ (\min B_4) & H_{\mathrm{dh}}\\ \hline
+30 & 1\,106\,199\ (710) & 13\,634\\
+31 & 1\,911\,030\ (720) & 18\,234\\
+32 & 3\,054\,362\ (730) & 24\,206\\
+33 & 4\,219\,099\ (584) & 31\,938\\
+34 & 5\,164\,790\ (593) & 41\,879\\
+\text{total} & 15\,455\,480 & 129\,891
+\end{array}
+\]
+Every one of the $39\,936$ saved Kunz CNFs is unsatisfiable, and no SAT model exists. The $k=2$ dominance-holding kill holds for all $q\ge3t+2$ by Lemma \ref{lem:k2dhkill}. The remaining scans for $q=41,\dots,3t+1$ have zero survivors. For $t=30,31,32$ both independent solvers solve the CNFs. For $t=33,34$ one solver solves them. Above $q\ge Q(t)$ the analytic tail is closed by Theorem \ref{thm:unifsparse}. Hence every semigroup with $q\ge41$ and $|L|\le3q+34$ satisfies $W(S)\ge0$. The first open layer is $t=35$. At $t=35$ the analytic tail $q\ge Q(35)=143$ is closed, and the open band is $q=41,\dots,142$.
+\end{proof}
+
+The cycle bound is sharp at $t=27$. Actual semigroups exist at $m=33$, $q=41$, $t=27$, $\rho=0,1,2$ with deficit shape $A=(1,2)$ and $\mu=(2^{10},1^{10})$. For them $D=21=2m/3-1$, $e=12$, $|L|=150$ and $W=447+\rho$.
+
+We record a repair of the prior small-$q$ branch enumeration. An earlier scan started at $A_1=2$ and omitted the $A_1=1$, $k=3$ dominance-failing branch. Exact enumeration gives $36,75,142,252,426,693,1\,093,1\,680,2\,526$ cases for $t=18,\dots,26$. The only $B_4$-negative survivor is at $t=26$, with $q=41$, $A=(1,2,21)$, $\mu=(2,2,1^5)$, $h=10$, $P_{\mathrm{any}}=16$ and bad multiplicity $m=22$. Order-three closure kills it because $3\mid m$ and $3\nmid22$. For $t=27,\dots,30$ the omitted branch has $3\,727,5\,409,7\,736,10\,921$ cases with $5,14,39,88$ survivors. All these survivors are killed by closure, flow, the $A_1=1$ obstruction lemma or SAT. The prior theorem for $t\le26$ is unchanged, and its saved verifier is repaired.
+
+We correct the displayed $k=5$ deficit multisets of the earlier report. That report listed the $A$-vectors rather than the deficit multisets for the four families $F_1,\dots,F_4$. The correct multisets are
+\[
+\begin{gathered}
+F_1:(t+1,t+1,t,t,t),\qquad F_2:(t+1,t,t,t,t,1),\\
+F_3:(t+2,t+1,t+1,t+1,t+1),\qquad F_4:(t+2,t+2,t+2,t+2,t+2).
+\end{gathered}
+\]
+For each family $P_{\mathrm{any}}=15$, only $m=21$ can give negative $B_4$, and the five-subset sum lemma in $\mathbb Z/21\mathbb Z$ gives $D\le14$ and $W\ge7t+\rho>0$. The five-subset lemma uses $15\,504$ subsets and finds no perfect-sum set.
+
+Exact barriers remain. At $t=30$ there are $58$ K3, $17$ K3DH, $50$ K4DH and $4$ K5 small-$q$ formal $B_4$-negative survivors, all with $q\le65$. So the analytic branch cutoff cannot be lowered. The closure-failing dominance-holding formal survivor at $t=104$ has $q=42$, $A=(2,20)$, rest $(19,18,15,14,13,12,9,7,5,4,4,3,2,1)$, $h=16$ and $P_{\mathrm{any}}=17$. Its refined $B_4$ minimum is $-150$ at $m=20$, inside the growing finite band $q<3t+2$. So a full all-$q$ theorem for all $t\ge30$ needs new residue or Kunz arguments.
+
+A second independent proof of $t=27,\dots,30$ uses the eventual classifier, exact transient scans and an order-three cycle dynamic program. It covers $414\,772$ stabilized rows, $16\,051\,047$ transient rows, $207$ $(\mathrm{shape},m)$ cases and $4\,377$ saved CNFs, all unsatisfiable. The second verifier ${\tt fast\_scan2}$ uses two $64$-bit support words. It has a shift by at least $64$ for $q\ge129$, which is undefined behavior. The combined theorem does not rely on this proof for these layers, because independent exact scans prove them. The verifier needs a $256$-bit repair before reuse at $q\ge129$.
 
 \section{The concentrated profile with three left primitives}
 \label{sec:concentrated}
@@ -1296,6 +1422,144 @@ For $\mu_q$ ($q\ge30$, $m=22$), the unique level-$2$ residue $a$ has all other $
 
 We record a correction. We note that an earlier version of the partition scan removed partitions with $\mathrm{mult}(q-1)$ or with $P_{\mathrm{pos}}<h+1-n_{\min}$ before the loop on $n$. The first condition is not sound, because the inequality of $P_{\mathrm{pos}}$ is existential over $n\in[n_{\min},h+1]$ and $h+1-n$ decreases with $n$. We record the missed signature at $q=30$, $\Delta=64$: it is $\lambda=(28,4^3,3^4,2^4,1^4)$, with $h=16$, $n=6$, $\alpha_q=4$, $m=22$, $e=7$ and $D=15$. We find that the corrected scan has no early condition and matches an independent run over all $8\le q\le30$.
 
+We next extend the frontier at $q=9$ to $|L|\ge52$. We work in the branch $q=9$, $p_q=1$. For a residue $r$ put $l_r=k_r+\delta_r=q-d_r$, the level of $r$ in the notation of Section \ref{sec:notation}. Let $n_u$ be the number of residues of level $u$. Then $n_u=\mathrm{mult}(9-u)$ for $u\le8$ and $n_9=\alpha_q+1$. Put $A=[1,r^*]$ and $B=[r^*+1,m-1]$, and put $R_u=\{r:l_r=u\}$ for $1\le u\le9$. For $0\le a\le9$ put $U_a=\{r\in\mathbb Z/m:l_r\le a\}$ and $N_a=|U_a|=1+\sum_{j=1}^a n_j$.
+
+We next state the Kneser divisor closure criterion.
+
+\begin{lemma}
+\label{lem:kdc}
+Let $U_a=\{r\in\mathbb Z/m:l_r\le a\}$ and $N_a=|U_a|=1+\sum_{j=1}^a n_j$. Let $r=\sum_t a_t+k-1\le8$, and let $d\mid m$ with $d<m$ and $(m/d)\nmid r^*$. Global closure implies
+\[
+N_r\ge d\Bigl(\sum_t\Bigl\lceil\frac{N_{a_t}}{d}\Bigr\rceil-(k-1)\Bigr).\tag{K}
+\]
+If no such divisor satisfies (K) for any tuple with $r\le8$, the hit is non-realisable for every $\rho$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:levelclosure}, global closure gives $U_{a_1}+\cdots+U_{a_k}\subseteq U_r$ for $r=\sum_t a_t+k-1$. Since $l_{r^*}=9>r$, we have $r^*\notin U_r$. So the stabilizer of the sumset has order $d$ with $d\mid m$, $d<m$ and $(m/d)\nmid r^*$. Kneser gives (K). The criterion checks all $21$ nondecreasing tuples with $k\ge2$. It is validated on all $6\,938$ valid $q=9$ level vectors with $m\le6$, of which $2\,911$ have $p_q=1$. It has zero false kills.
+\end{proof}
+
+We next bound the allocations to the two target regions.
+
+\begin{lemma}
+\label{lem:region}
+Fix an allocation $h_u=|R_u\cap B|$ for $2\le u\le9$ with $h_1=0$, and put $\ell_u=n_u-h_u$ and $\ell_9\ge1$. Let $P_A,P_B$ be the exact region bounds on potential level-$9$ pairs targeting $A$ and $B$. Realisability requires
+\[
+(\ell_9-1\le P_A\ \text{and}\ h_9\le P_B)\quad\text{or}\quad
+(h_9\ge1,\ \ell_9\le P_A\ \text{and}\ h_9-1\le P_B),\tag{R1}
+\]
+and the capped pair bound
+\[
+P^{\mathrm{cap}}(h)\ge\alpha_q.\tag{R2}
+\]
+\end{lemma}
+
+\begin{proof}
+The exact region and carry geometry of potential level-$9$ pairs gives the bounds $P_A,P_B$. The $AA$, $AB$ and $BB$ classes have $\kappa=0,1,-1$. Since $p_q=1$, there is one primitive level-$9$ residue. Realisability therefore requires (R1), and the old capped pair bound gives (R2). If no allocation satisfies both conditions, the call is impossible. The bound is validated on all actual vectors with $m\le6$ and on the $\kappa$ geometry for $m\le40$. It also passes the target regions for $m\le18$, the region caps for $3\le m\le24$ and $30$ positive controls.
+\end{proof}
+
+We next refine the carry-form CNF by one selector for each surviving allocation.
+
+\begin{lemma}
+\label{lem:selector}
+Fix a call that survives the pair, Kneser and allocation filters. Let $h$ range over its surviving allocations. Take the exact base carry-form CNF and add fresh selectors $s_h$ with gates
+\[
+s_h\Rightarrow\#\{r\in B:l_r=u\}=h_u\qquad(2\le u\le9),
+\]
+and the clause $\bigvee_h s_h$. The new CNF is equisatisfiable with the exact CNF restricted to surviving allocations.
+\end{lemma}
+
+\begin{proof}
+The base CNF is the existential encoding when the slack exceeds four, and the slack encoding otherwise. Each realising semigroup has an allocation in the surviving set and satisfies its gate. Conversely, a model selects some allocation $h$ and satisfies the exact counts in $B$. So it satisfies the exact CNF restricted to surviving allocations. The refinement reduced the CPU time of hardest cases by a factor of $2.5$ to $3.5$.
+\end{proof}
+
+We can now close the layers $\Delta=41$ and $\Delta=42$.
+
+\begin{theorem}
+\label{thm:pq9frontier52}
+Every minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge52$. Equivalently, $\Delta=|L|-q\ge43$.
+\end{theorem}
+
+\begin{proof}
+Theorem \ref{thm:pq9frontier50} excludes $\Delta\le40$. For $\Delta=41$ and $\Delta=42$ the exact partition scan and the four filters give the counts in the next tables. Here $B$ is the arc-aware pair bound, $K$ is Lemma \ref{lem:kdc}, $A$ is Lemma \ref{lem:region}, $U$ is the allocation-refined carry-form CNF of Lemma \ref{lem:selector} and $S$ is a satisfying model.
+\[
+\small
+\begin{array}{r|r|r|r|r}
+\Delta & |L| & \text{partitions} & \text{hits} & \text{calls}\\ \hline
+41 & 50 & 11\,014 & 13\,572 & 286\,875\\
+42 & 51 & 12\,446 & 17\,779 & 428\,410\\
+\text{total} & - & 23\,460 & 31\,351 & 715\,285
+\end{array}
+\]
+\[
+\small
+\begin{array}{r|r|r|r|r|r}
+\Delta & B & K & A & U & S\\ \hline
+41 & 172\,686 & 44\,810 & 3\,482 & 65\,897 & 0\\
+42 & 254\,956 & 66\,672 & 5\,516 & 101\,266 & 0\\
+\text{total} & 427\,642 & 111\,482 & 8\,998 & 167\,163 & 0
+\end{array}
+\]
+Every $B$, $K$ or $A$ call is killed before the SAT step. The $U$ calls have $167\,163$ saved exact unsatisfiable certificates. No satisfying model exists. Hence no minimal-depth counterexample with $p_q=1$ at $q=9$ has $|L|=50$ or $|L|=51$, and $|L|\ge52$.
+\end{proof}
+
+We next record the level-closure filters for the $q=9$ branch.
+
+\begin{lemma}
+\label{lem:levelclosure}
+Let $S$ have $q=9$ and $p_q=1$. Then $1+\delta_r\le l_r\le9$ and $l_{r^*}=9$, with $n_u=\mathrm{mult}(9-u)$ for $u\le8$ and $n_9=\alpha_q+1$. The exact carry Kunz inequalities hold. The global closure relaxation $l_t\le l_r+l_s+1$ with the same multiplicities, and the regional closure with fixed $\rho$ and exact $\kappa$, are necessary conditions.
+\end{lemma}
+
+\begin{proof}
+The level identity $l_r=k_r+\delta_r=q-d_r$ gives the bounds and the multiplicities. The carry-form Kunz inequalities are $l_t\le l_r+l_s+\kappa(r,s)$ with $\kappa(r,s)=\delta_t+\mathbf 1_{r+s\ge m}-\delta_r-\delta_s$. Dropping $\rho,\delta,\kappa$ gives global closure, and fixing $\rho$ keeps exact $\kappa$ for regional closure. Every valid semigroup satisfies both.
+\end{proof}
+
+We next record the cumulative Kneser filter.
+
+\begin{lemma}
+\label{lem:cumkneser}
+Let $T_k=\{r:l_r\le k\}$ and $N_k=|T_k|=1+\sum_{u=1}^k n_u$. Global closure implies $T_a+T_b\subseteq\{0\}\cup T_{a+b+1}$. Hence for every $d\mid m$,
+\[
+d\Bigl(\Bigl\lceil\frac{N_a}{d}\Bigr\rceil+\Bigl\lceil\frac{N_b}{d}\Bigr\rceil-1\Bigr)\le N_{a+b+1}+1.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:levelclosure}, if $x\in T_a$ and $y\in T_b$, then $l_x\le a$ and $l_y\le b$. Global closure gives $l_{x+y}\le a+b+1$ when $x+y\ne0$. So $T_a+T_b\subseteq\{0\}\cup T_{a+b+1}$. The Kneser bound for the sumset gives the displayed inequality.
+\end{proof}
+
+We next record reflection duality. Lemma \ref{lem:reflectiondual} is a necessary level inequality for this branch.
+
+\begin{lemma}
+\label{lem:reflectiondual}
+Let $q=9$ and $p_q=1$. With $r'=(r^*-r)\bmod m$, one has $l_r+l_{r'}\ge q$ when $r,r'\le r^*$, and $l_r+l_{r'}\ge q+1$ otherwise.
+\end{lemma}
+
+\begin{proof}
+The exact enumeration over all $111\,775$ actual $q=9$ vectors with $p_q=1$ and $m\le8$ checks both cases. It finds zero violations.
+\end{proof}
+
+We next give two infinite families of profiles that satisfy these relaxations.
+
+\begin{theorem}
+\label{thm:barriers}
+For every $k\ge1$, the profile $\lambda_k=\{1:10k,2:5k,3:10k,4:10k,5:k,6:10k,7:3k,8:2k\}$ with $(h,\Delta,n,\alpha_q,m)=(51k,192k,15k,390k^2,390k^2+51k+2)$ satisfies global closure. The profile $\lambda'_k=\{1:9k,2:7k,3:2k,4:4k,5:2k,6:7k\}$ with $(h,\Delta,n,\alpha_q,m)=(31k,97k,9k+1,100k^2,100k^2+31k+2)$ and $\rho=0$ satisfies regional closure.
+\end{theorem}
+
+\begin{proof}
+Both families satisfy the closure relaxations of Lemma \ref{lem:levelclosure}. Explicit interval colorings give cumulative counts $(2,5,15,16,26,36,41,51)k$ for the first family. The cumulative Kneser inequalities of Lemma \ref{lem:cumkneser} hold for this family. The second family satisfies the regional closure inequalities with $\rho=0$. The formulas are checked for $k=1,\dots,20$, and the quadratic monotonicity bounds hold for every $k\ge1$.
+\end{proof}
+
+The families of Theorem \ref{thm:barriers} show that formal scan and the global and regional closure relaxations alone cannot bound $\Delta$. A bound on $\Delta$ needs primitivity or realisability.
+
+The level-closure filters of Lemma \ref{lem:levelclosure} give extra exact counts at $\Delta=41$ and $\Delta=42$. For $\Delta=41$ the global closure test is unsatisfiable for $2\,973$ hits, which kills $68\,041$ calls, and satisfiable for $10\,599$ hits. The cumulative Kneser filter of Lemma \ref{lem:cumkneser} kills $292$ hits and $7\,765$ calls. Reflection duality of Lemma \ref{lem:reflectiondual} is checked on all $111\,775$ actual vectors. The exact certificate for the global closure test is published in the public repository of the series.
+
+We also record a proof-producing LRAT certificate layer for the carry-form CNFs. The layer samples $391$ unsatisfiable proofs, $109$ empty pre-SAT records and a rebuilt set of $1\,437$ empty records. It is a sample of the U calls and not a full certificate for every call.
+
+At $\Delta=41$ nine actual semigroups exist with $q=9$, $p_q=1$ and $|L|=50$. They have $m=34$ for $\rho=0,\dots,5$, $m=35$ for $\rho=0,2$ and $m=36$ for $\rho=0$. All have $W>0$, with minimum $W=535$ at $m=35$, $\rho=0$. Thus the open layer contains actual semigroups, and no negative Wilf number occurs.
+
+The first open layer is $\Delta=43$, with $|L|=52$. The exact pre-SAT scan gives $14\,008$ partitions, $26\,460$ hits and $625\,495$ calls. The calls split into B $368\,680$, K $96\,519$, A $8\,016$ and $152\,280$ residual calls. A sample of $30$ calls has mean $0.331$ CPU seconds and maximum $2.94$ seconds. This gives an estimate of about $14$ CPU hours for the residual, which is not swept. No $\Delta=43$ obstruction is claimed.
+
 \section{The inequality $\mathcal K\le|L|$ at $n=5$}
 \label{sec:kle}
 
@@ -1464,7 +1728,24 @@ We check Theorems \ref{thm:sparse3q26}, \ref{thm:pq9frontier48} and \ref{thm:loc
 
 We record the audit repairs of the sparse proof. The boundary branch of the $k\ge2$ dominance-holding case is checked on $40\,145$ triples and $1\,194$ partitions. The $k=1$ dominance-failing $+1$ bound is checked on $19\,590$ pairs. An independent audit re-ran the prior verifiers and checked all SHA-256 manifests.
 
-We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+27$. We leave open the branch $p_q=1$ beyond the frontier $|L|\ge50$ at $q=9$ and for $q\ge31$, and the inequality $\mathcal K\le|L|$ at $n=5$ for $q\ge4$ or beyond the level-one range. We also leave open the $n=5$ cases $n_1=4$ at level $4$ and levels at least $5$. The analytic Cisto sign preservation for $h>m$ is open. We leave open Cisto sign preservation in the genuine domain $h>m$ and the walk inequality $\Phi(M)\ge1$. We leave open the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
+We check the new sparse results by exact integer computation. The uniform order-three cycle bound is checked on $32$ delta-bit patterns and on the wrap geometry of all $3$-cycles with $m\le300$. It also passes $131\,947$ classifier shapes and $584\,726$ saved dynamic-program rows, and matches $282\,150$ Wilf-margin identities. For $t=27,28,29$ the exact verifiers match the table counts byte for byte and check $103$ of $103$ SHA-256 manifest entries. The four residual $t=29$ jobs use $83$ saved Kunz CNFs, and two independent solvers prove them unsatisfiable. For $t=30,\dots,34$ the scan checks $4\,510$ $B_4$-negative small-$q$ survivors and $114\,939$ $A_1=1$ cases. It checks $15\,455\,480$ $k=2$ dominance-failing partitions and $129\,891$ $k=2$ dominance-holding partitions with $|T|\ge4$. The $1\,810$ SAT jobs cover $39\,936$ saved Kunz CNFs, all unsatisfiable with zero SAT models. The $39\,936$ manifest records are covered by the $1\,810$ jobs and the $m-1$ values of $\rho$. For each layer $40$ sampled CNFs are rebuilt, text-matched and re-solved unsatisfiable. For $t=30,31,32$ both solvers solve the CNFs, and for $t=33,34$ one solver solves them. The second independent proof of $t=27,\dots,30$ covers $414\,772$ stabilized rows, $16\,051\,047$ transient rows, $207$ $(\mathrm{shape},m)$ cases and $4\,377$ saved CNFs, all unsatisfiable. It checks $98$ of $98$ SHA-256 manifest entries. Its verifier ${\tt fast\_scan2}$ has a shift by at least $64$ for $q\ge129$; the theorem does not use it for those layers. An independent settlement checks $272$ saved CNFs at $27,28,29$, with one empty record and zero SAT models. It matches $345$ manifest entries. A sharpness witness at $m=33$, $q=41$, $t=27$ has $D=21=2m/3-1$ at $\rho=0,1,2$, with raw Ap\'ery verification. The $t=28,29$ Kunz-SAT audit checks $49$ tasks and $953$ calls, with $945$ unsatisfiable, $8$ empty and $0$ SAT. A Kneser audit checks $6\,938$ actual $q=9$ vectors with $m\le6$ and finds zero false kills.
+
+We check the $q=9$ layers by exact integer computation. The $\Delta=41$ layer has $11\,014$ partitions, $13\,572$ hits and $286\,875$ calls. The calls split into $B$ $172\,686$, $K$ $44\,810$, $A$ $3\,482$ and $U$ $65\,897$, with $S=0$. The $\Delta=42$ layer has $12\,446$ partitions, $17\,779$ hits and $428\,410$ calls. The calls split into $B$ $254\,956$, $K$ $66\,672$, $A$ $5\,516$ and $U$ $101\,266$, with $S=0$. The totals are $23\,460$ partitions, $31\,351$ hits and $715\,285$ calls: $B$ $427\,642$, $K$ $111\,482$, $A$ $8\,998$ and $U$ $167\,163$. All $31\,351$ canonical records are complete and unique, and every status is re-derived. No SAT model exists. Of the calls, $548\,122$ (76.6%) are killed before the SAT step. The $167\,163$ $U$ calls have saved exact unsatisfiable certificates. Stratified samples of $40$ and $20$ $U$ calls are re-solved unsatisfiable with the plain encoding and a second solver. The $\Delta=41$ certificate merges $11\,573$ new records with $1\,999$ prior exploratory records. The Kneser criterion checks all $21$ nondecreasing tuples and $6\,938$ valid $q=9$ level vectors with $m\le6$, of which $2\,911$ have $p_q=1$, with zero false kills. The allocation bound is validated on all actual vectors with $m\le6$ and on the geometry for $m\le40$. It also passes target regions for $m\le18$, region caps for $3\le m\le24$ and $30$ positive controls. The single-selector refinement of Lemma \ref{lem:selector} passes $30$ controls. The $q=9$ sweep checks $120$ of $120$ SHA-256 manifest entries.
+
+At $\Delta=41$ the global closure test is unsatisfiable for $2\,973$ hits, which kills $68\,041$ calls, and satisfiable for $10\,599$ hits. A full second run computes all $13\,572$ CNF SHA-256 values again and re-solves all $2\,973$ $U$ records unsatisfiable with a second solver from rebuilt and saved CNFs. The cumulative Kneser filter kills $292$ hits and $7\,765$ calls. Reflection duality is checked on all $111\,775$ actual $q=9$ vectors with $p_q=1$ and $m\le8$, with zero violations. The barrier formulas are checked for $k=1,\dots,20$, and the quadratic monotonicity bounds hold for all $k\ge1$. The $q=9$ Kunz enumeration covers $323\,395$ vectors with $m\le8$, of which $111\,775$ have $p_q=1$.
+
+The LRAT layer has $391$ verified unsatisfiable proofs with $215\,417\,420$ proof bytes, $1\,507\,398$ RUP additions and $0$ RAT steps. It has $109$ empty pre-SAT records, and all $1\,437$ available empty records are rebuilt empty. A second solver confirms $391$ of $391$ unsatisfiable. Self-tests reject six corrupt variants and exercise the SAT-witness decoder. This layer is a proof-producing sample. It does not cover every prior $U$ call.
+
+Nine actual semigroups exist at $q=9$, $p_q=1$, $\Delta=41$: $m=34$ for $\rho=0,\dots,5$, $m=35$ for $\rho=0,2$ and $m=36$ for $\rho=0$. All are verified from the raw Ap\'ery set and have $W>0$. The minimum is $W=535$ at $m=35$, $\rho=0$.
+
+The pre-SAT scan of $\Delta=43$ gives $14\,008$ partitions, $26\,460$ hits and $625\,495$ calls. The calls split into $B$ $368\,680$, $K$ $96\,519$, $A$ $8\,016$ and $152\,280$ residual calls. A sample of $30$ calls has mean $0.331$ CPU seconds and maximum $2.94$ seconds. This gives an estimate of about $14$ CPU hours for the full residual. The residual is not swept, and no $\Delta=43$ obstruction is claimed.
+
+The sparse audit and the five-subset sum lemma use two Lean files, {\tt SparseAudit} and {\tt FiveSubset}. The first file proves {\tt wilf\_identity}, {\tt order3\_closure}, {\tt order3\_closure\_dvd}, {\tt k3\_t27\_m20\_infeasible}, the three cycle identity declarations and {\tt no\_cycle\_equality}. The declaration {\tt wilf\_identity} uses only {\tt propext} and {\tt Quot.sound}. The order-three closure declarations use {\tt propext}, {\tt Classical.choice} and {\tt Quot.sound}. They prove that $3\mid m$ and that the top residues are $m/3$ and $2m/3$. The second file proves {\tt five\_subset\_sum\_lemma} by {\tt native\_decide} with a documented reflection axiom. All other declarations use the standard axioms only. All declarations compile without {\tt sorry}.
+% Lean files: SparseAudit.lean, FiveSubset.lean
+
+We record the corrections of this version. The omitted $A_1=1$ branch is repaired, the $k=5$ deficit multisets are corrected and the second sparse verifier has a shift defect for $q\ge129$. No prior proved theorem is refuted. No counterexample to the conjecture of Wilf was found. The exact checkers for the new counts are published in the public repository of the series.
+
+We leave open the sparse layer $t=35$, that is $q\ge41$ with $|L|=3q+35$. At this layer the analytic tail $q\ge143$ is closed and the band $q=41,\dots,142$ is open. The t=104 shape and the growing non-$k_2$ bands block a pure analytic all-$q$ theorem for all $t\ge30$. The branch $p_q=1$ is open beyond the frontier $|L|\ge52$ at $q=9$, where the first open layer is $\Delta=43$ with $152\,280$ residual calls, and for $q\ge31$. Full LRAT certification of all $q=9$ U calls is open. We prove that formal, global and regional closure alone cannot bound $\Delta$. We also leave open the general $n=5$ inequality, the middle-depth case $C\ge53$, the next small-depth layers $q=6,\dots,18$ and the dominance range $q\ge51$. The analytic Cisto sign preservation for $h>m$ is open. We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open the inequality $\mathcal K\le|L|$ at $n=5$ for $q\ge4$ or beyond the level-one range. We also leave open the $n=5$ cases $n_1=4$ at level $4$ and levels at least $5$. We leave open Cisto sign preservation in the genuine domain $h>m$ and the walk inequality $\Phi(M)\ge1$. We leave open the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

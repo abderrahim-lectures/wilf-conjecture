@@ -1,0 +1,17 @@
+MATCH 96780bd432b400a6cd16920787338b999c76327f16de3941c136fcdaab659c55  research/topheavy-beyond-6/d1_q4_L30/src/enum_signatures.py  ==  src/enum_signatures.py
+MATCH 5e65fecab769b0f65557444092299768cb3854b4690019b73b96fec386a8061d  research/topheavy-beyond-6/d1_q4_L30/src/indep_enum.py  ==  src/indep_enum.py
+MATCH 77a546c95ac1dfb92a633c8713966893fd3c1d59d657082ec8574a4771a07346  research/topheavy-beyond-6/d1_q4_L30/src/verify_farkas_ref.py  ==  src/verify_farkas_ref.py
+MATCH e6b2350754cfcf1c5ce02ae1164d65d4bc9fe65dbd0c7aedd7f30727d0e8d92b  research/topheavy-beyond-6/d1_q4_L30/src/verify_sharp_ref.py  ==  src/verify_sharp_ref.py
+MATCH 105dba4832987840a6551e36c878187063dbf6a7f6875bb6411a1d98b37ba200  research/topheavy-beyond-6/d1_q4_L30/src/search_q4.cpp  ==  src/search_q4.cpp
+MATCH b9e985b07bfcadbfc46d9b8a2e86c70ee9bb18d51e74fb2b02119c6f62827252  research/topheavy-beyond-6/d1_q4_L30/src/run_search.py  ==  src/run_search.py
+MATCH 36fbfccaac6778543185416bd92d9cbfee568c2c53d71076ae2d506f4926f6c9  research/topheavy-beyond-6/d1_q4_L30/src/gen_q4_controls.py  ==  src/gen_q4_controls.py
+MATCH 3eccd8f3e2786d237df9c3d6b2f2928acea83a52b6b91597c48ab3109326b9fa  research/topheavy-beyond-6/d1_q4_L30/src/gen_q4_random_controls.py  ==  src/gen_q4_random_controls.py
+MATCH 39811fd9387b65149080f318d46c79e00f34fc5751d50fe6b0a2bd3b14d093ea  .ultramath/smxy17cya/m2/tools/gen_farkas.py  ==  src/gen_farkas.py
+MATCH 499932123b48c1c271961d50f7595aab0bacf1e2586578f6325b213c80c25240  .ultramath/smxy17cya/m2/tools/filter_surv.py  ==  src/filter_surv.py
+MATCH 4eece7741f7f962f3b1ecd46809c7c71ac3594aa8a48c6fceb1233f34524cbec  .ultramath/smxxgjycj/m3/work/analytic_core.py  ==  src/analytic_core.py
+MATCH 733432b8a8512bbe75fa5a3423016668f12fba219b71b180c3ac34c8f0b27a36  .ultramath/smxxgjycj/m3/work/sharp_lp.py  ==  src/sharp_lp.py
+MATCH 37a830c82988b2bb0b9e7a143391ae87b9fdd856a6a2d40f4d8a70d9b9e7874e  .ultramath/smxxgjycj/m3/work/verify_sharp.py  ==  src/verify_sharp.py
+PATCHED_LOCAL_IMPORT e26b8b8132392cc112bf749e925494e8c08c31230eebfdce396e947963cfa75a  (original 2164b7e03313ad2d8cfcfa4c1699f40909aca5ab2a0da67edc5b6d4eccb499c1 .ultramath/smxy17cya/m2/tools/sharp_filter_cell.py)  ->  src/sharp_filter_cell.py
+PATCHED_LOCAL_IMPORT b50c674f6e7ea031c33524f4a07413552cea11495840028c6e6e0e83b053ccd2  (original bfa87862f2faa85b2f81cf1865246dfcdf7b810b277af6b97d4f088837f4f4ae .ultramath/smxy17cya/m2/tools/width_lp_q4.py)  ->  src/width_lp_q4.py
+ADAPTED ed435b01c4a3f8cd7b06281cc1fd00ad73dcbce3590e27b3fb1625b0af395b31  from research/topheavy-beyond-6/d1_q4_L30/src/verify_all.py
+NEW 1fd61034775cf80da4201d4df5e85cec3d08e9df22d85009436469c5e63d4b25  src/run_indep_enum.py (sorted independent-enumerator wrapper)

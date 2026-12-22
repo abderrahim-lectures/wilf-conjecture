@@ -1,0 +1,60 @@
+== exact Python verifier ==
+T1 F identity checked for 4<=q<=60, 2<=n<=q+5: PASS
+T2 large-n theorem checked 5<=q<=80, q+1<=n<=q+25: PASS
+T3 q=4 fails for 2<=n<=65 with Slack=-n(n-1)/2 and maxF>=0: PASS
+T4 middle interval checked 8<=q<=80, ceil((q+2)/2)<=n<=q-2: PASS
+T4' interval exceptions at (6,4),(7,5) only for q<8: PASS
+T5/T6 exact q<=60 table, interval, boundary and witnesses: PASS
+  sporadic small-n holds (q<=30):
+    q= 4 small_hold=[]
+    q= 5 small_hold=[]
+    q= 6 small_hold=[]
+    q= 7 small_hold=[]
+    q= 8 small_hold=[]
+    q= 9 small_hold=[]
+    q=10 small_hold=[]
+    q=11 small_hold=[]
+    q=12 small_hold=[5]
+    q=13 small_hold=[]
+    q=14 small_hold=[6]
+    q=15 small_hold=[6]
+    q=16 small_hold=[7]
+    q=17 small_hold=[7]
+    q=18 small_hold=[7, 8]
+    q=19 small_hold=[8]
+    q=20 small_hold=[6, 8, 9]
+    q=21 small_hold=[8, 9]
+    q=22 small_hold=[9, 10]
+    q=23 small_hold=[7, 9, 10]
+    q=24 small_hold=[7, 9, 10, 11]
+    q=25 small_hold=[10, 11]
+    q=26 small_hold=[8, 10, 11, 12]
+    q=27 small_hold=[8, 10, 11, 12]
+    q=28 small_hold=[8, 11, 12, 13]
+    q=29 small_hold=[9, 11, 12, 13]
+    q=30 small_hold=[7, 9, 11, 12, 13, 14]
+T7 boundary n=q-1 fails with maxF=F_{q-2}>Slack=Delta_q: PASS
+T8 boundary n=q fails for 5<=q<=80 (Slack=0<maxF=F_{q-2}): PASS
+ALL TRUNCATION THEORY FINITE CHECKS PASSED
+== Lean build ==
+Lean build exit: 0
+warnings:
+3
+== Lean axiom check ==
+'BoolTruncationArchive.large_n_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.large_n_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.middle_interval_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.middle_interval_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.Bq_eq_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.Bq_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.Slack_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.maxF_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolTruncationArchive.full_table_4_60' depends on axioms: [propext, full_table_4_60._native.native_decide.ax_1_1]
+== SHA-256 ==
+README.md: OK
+proof_truncation_theorem.md: OK
+verify_truncation_theory.py: OK
+run_all.sh: OK
+lean/BoolTruncationArchive.lean: OK
+lean/CheckAxioms.lean: OK
+ALL M7 D8 CHECKS PASSED
