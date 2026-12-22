@@ -1,0 +1,4 @@
+SCAN1 m<=16,q<=10: cases=6665 wneg=0 weq=5 minW=0
+SCAN2 tau<=8,rho<=120,q<=8: cases=16086 wneg=0 weq=7 minW=0
+SCAN3 A=1,m<=50,q<=12: cases=152005 wneg=0 weq=18 minW=0
+EXHAUSTIVE SCAN OK

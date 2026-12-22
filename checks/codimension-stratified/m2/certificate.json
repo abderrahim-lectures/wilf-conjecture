@@ -1,0 +1,431 @@
+{
+  "arithmetic": "Python int only",
+  "families_EO": {
+    "count": 5373,
+    "grids": [
+      "q=4..120,n=2..30",
+      "q=121..300,n=2..12"
+    ],
+    "samples": [
+      [
+        4,
+        2,
+        3,
+        [
+          0,
+          2,
+          4
+        ],
+        12,
+        0,
+        6,
+        0,
+        2
+      ],
+      [
+        4,
+        3,
+        4,
+        [
+          0,
+          2,
+          2,
+          4
+        ],
+        16,
+        0,
+        8,
+        8,
+        14
+      ],
+      [
+        4,
+        4,
+        5,
+        [
+          0,
+          2,
+          2,
+          2,
+          4
+        ],
+        20,
+        0,
+        10,
+        20,
+        32
+      ],
+      [
+        4,
+        5,
+        6,
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        24,
+        0,
+        12,
+        36,
+        56
+      ],
+      [
+        4,
+        6,
+        7,
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        28,
+        0,
+        14,
+        56,
+        86
+      ],
+      [
+        4,
+        7,
+        8,
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        32,
+        0,
+        16,
+        80,
+        122
+      ]
+    ]
+  },
+  "identities_box": {
+    "m": "3..6",
+    "qmax": 6,
+    "semigroups_q_ge_4": 3228
+  },
+  "program": "verify.py",
+  "pseudo_n2": {
+    "box_m_ge_4": {
+      "m=4,q<=8": {
+        "pseudo_symmetric": 5,
+        "pseudo_symmetric_n2": 0,
+        "semigroups_q_ge_4": 266
+      },
+      "m=5,q<=8": {
+        "pseudo_symmetric": 29,
+        "pseudo_symmetric_n2": 0,
+        "semigroups_q_ge_4": 1320
+      },
+      "m=6,q<=8": {
+        "pseudo_symmetric": 40,
+        "pseudo_symmetric_n2": 0,
+        "semigroups_q_ge_4": 9180
+      },
+      "m=7,q<=7": {
+        "pseudo_symmetric": 106,
+        "pseudo_symmetric_n2": 0,
+        "semigroups_q_ge_4": 21855
+      }
+    },
+    "m3_formula_count": 198,
+    "m3_formula_q_range": [
+      3,
+      200
+    ],
+    "m3_formula_samples": [
+      [
+        3,
+        [
+          0,
+          2,
+          3
+        ],
+        9,
+        0,
+        4,
+        2,
+        3,
+        4
+      ],
+      [
+        4,
+        [
+          0,
+          4,
+          2
+        ],
+        11,
+        1,
+        5,
+        3,
+        4,
+        6
+      ],
+      [
+        5,
+        [
+          0,
+          3,
+          5
+        ],
+        15,
+        0,
+        7,
+        4,
+        6,
+        8
+      ],
+      [
+        6,
+        [
+          0,
+          6,
+          3
+        ],
+        17,
+        1,
+        8,
+        5,
+        7,
+        10
+      ],
+      [
+        7,
+        [
+          0,
+          4,
+          7
+        ],
+        21,
+        0,
+        10,
+        6,
+        9,
+        12
+      ],
+      [
+        8,
+        [
+          0,
+          8,
+          4
+        ],
+        23,
+        1,
+        11,
+        7,
+        10,
+        14
+      ]
+    ],
+    "m3_unique_checked": 38,
+    "m3_unique_depth_q_range": [
+      3,
+      40
+    ],
+    "m3_unique_examples": [
+      [
+        3,
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      [
+        4,
+        [
+          0,
+          4,
+          2
+        ]
+      ],
+      [
+        5,
+        [
+          0,
+          3,
+          5
+        ]
+      ],
+      [
+        6,
+        [
+          0,
+          6,
+          3
+        ]
+      ],
+      [
+        7,
+        [
+          0,
+          4,
+          7
+        ]
+      ]
+    ],
+    "q2_box": {
+      "m=10": {
+        "pseudo_n2": [],
+        "q2_semigroups": 511
+      },
+      "m=4": {
+        "pseudo_n2": [
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "q2_semigroups": 7
+      },
+      "m=5": {
+        "pseudo_n2": [],
+        "q2_semigroups": 15
+      },
+      "m=6": {
+        "pseudo_n2": [],
+        "q2_semigroups": 31
+      },
+      "m=7": {
+        "pseudo_n2": [],
+        "q2_semigroups": 63
+      },
+      "m=8": {
+        "pseudo_n2": [],
+        "q2_semigroups": 127
+      },
+      "m=9": {
+        "pseudo_n2": [],
+        "q2_semigroups": 255
+      }
+    },
+    "q3_box": {
+      "m=10": {
+        "pseudo_n2": 0,
+        "q3_semigroups": 7931
+      },
+      "m=4": {
+        "pseudo_n2": 0,
+        "q3_semigroups": 15
+      },
+      "m=5": {
+        "pseudo_n2": 0,
+        "q3_semigroups": 44
+      },
+      "m=6": {
+        "pseudo_n2": 0,
+        "q3_semigroups": 138
+      },
+      "m=7": {
+        "pseudo_n2": 0,
+        "q3_semigroups": 372
+      },
+      "m=8": {
+        "pseudo_n2": 0,
+        "q3_semigroups": 1087
+      },
+      "m=9": {
+        "pseudo_n2": 0,
+        "q3_semigroups": 2841
+      }
+    }
+  },
+  "summary": {
+    "family_cases": 5373,
+    "identity_box_semigroups": 3228,
+    "pseudo_formula_cases": 198,
+    "runtime_seconds_exact": "0.935",
+    "symmetric_box_semigroups": 4479
+  },
+  "symmetric_D1_box": {
+    "boxes": {
+      "m=3,q<=40": {
+        "semigroups_q_ge_4": 851,
+        "symmetric_D1": 37
+      },
+      "m=4,q<=7": {
+        "semigroups_q_ge_4": 180,
+        "symmetric_D1": 23
+      },
+      "m=5,q<=7": {
+        "semigroups_q_ge_4": 822,
+        "symmetric_D1": 17
+      },
+      "m=6,q<=6": {
+        "semigroups_q_ge_4": 2626,
+        "symmetric_D1": 50
+      }
+    },
+    "cells_realized": {
+      "10,2": 1,
+      "11,2": 1,
+      "12,2": 1,
+      "13,2": 1,
+      "14,2": 1,
+      "15,2": 1,
+      "16,2": 1,
+      "17,2": 1,
+      "18,2": 1,
+      "19,2": 1,
+      "20,2": 1,
+      "21,2": 1,
+      "22,2": 1,
+      "23,2": 1,
+      "24,2": 1,
+      "25,2": 1,
+      "26,2": 1,
+      "27,2": 1,
+      "28,2": 1,
+      "29,2": 1,
+      "30,2": 1,
+      "31,2": 1,
+      "32,2": 1,
+      "33,2": 1,
+      "34,2": 1,
+      "35,2": 1,
+      "36,2": 1,
+      "37,2": 1,
+      "38,2": 1,
+      "39,2": 1,
+      "4,2": 1,
+      "4,3": 4,
+      "4,4": 3,
+      "4,5": 10,
+      "40,2": 1,
+      "5,2": 1,
+      "5,3": 5,
+      "5,4": 4,
+      "5,5": 16,
+      "6,2": 1,
+      "6,3": 6,
+      "6,4": 5,
+      "6,5": 24,
+      "7,2": 1,
+      "7,3": 8,
+      "7,4": 5,
+      "8,2": 1,
+      "9,2": 1
+    },
+    "note": "Every symmetric D=1 semigroup in the box satisfies m=n+1, p_q=0, J=q, F=n(n-1)(q-1)-q, W0=W=(n-2)c/2.",
+    "total_semigroups": 4479
+  }
+}

@@ -1,4 +1,4 @@
-% Version: v7 (2026-12-21) - frontier at q=6 advances to |L| >= 36, q=7..10 frontiers, type-I n <= 14, K = 7 all-m Wilf, constant 3, non-realisability of the LP family
+% Version: v8 (2026-12-22) - the constant 3 is optimal under the weaker condition W_fake < 0; level-one concentrated family S(q,A,rho)
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these boundaries)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,8 +41,8 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{7}
-\newcommand{\releaseDate}{2026/12/21}
+\newcommand{\paperversion}{8}
+\newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
 \title{Top-heavy exclusion at depths five and six in Wilf's conjecture}
@@ -90,7 +90,7 @@ We prove that this family is never realized by a numerical semigroup, for every 
 We prove a perfect-basis obstruction for saturated concentrated profiles at every depth $q\ge3$ and every $A\ge2$. We prove a lower bound $p_q\ge(q-2)\binom{A+q-3}{q-1}$ on the top-layer primitive count.
 For a minimal-depth counterexample $S$ and every $2\le Q\le q-1$, the iterated conductor truncation $U_Q=(S\cap[0,Qm-\rho))\cup[Qm-\rho,\infty)$ has depth $Q$ and satisfies $W(U_Q)\ge0$; at $Q=q-1$ one has $e(U_{q-1})=e+\alpha_q$.
 For a finite $K$-element set $X$ of a torsion-free abelian group with $K\ge4$, we prove $|3X|\le\binom{K+2}3-2K$ when $|2X|\le\binom{K+1}2-2$, and $|3X|-|(X+\delta)\cap3X|\le\binom{K+2}3-2K$ when $|2X|\le\binom{K+1}2-1$ and $\delta\in2X$.
-The family $S_{q,a}=\langle qa+1,\dots,(q+1)a+1\rangle$ shows that the constant $3$ is optimal.
+The family $S_{q,a}=\langle qa+1,\dots,(q+1)a+1\rangle$ shows that the constant $3$ is optimal. We prove that the constant $3$ is already optimal under the weaker condition $W_{\rm fake}<0$, where $W_{\rm fake}=(A+1)|L|-c$ for a level-one concentrated semigroup, by an explicit family with $W_{\rm fake}<0$ and $W>0$. The exact optimal constant under actual $W<0$ remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -250,7 +250,7 @@ The next result is the exact criterion for the top-layer primitive count $p_q$ o
 
 \begin{theorem}[{\cite[Theorem 3.1]{WilfTopheavySparse}}]
 \label{thm:criterion}
-Let $n\ge2$. There exist integers $p_q\ge0$ and $\rho\in[0,m-1]$ with $W(S)<0\le W(T)$ and the identities above if and only if the interval $[p_{\min},p_{\max}]$ is nonempty, where, with $A_0:=(q-n)D_0+q\alpha_q-n(n-1+\delta)$ and $B_0:=(q-1)D_0-(n+\alpha_q)\delta$,
+Let $n\ge2$. There exist integers $p_q\ge0$ and $\rho\in[0,m-1]$ with $W(S)<0\le W(T)$ and the identities above if and only if the interval $[p_{\min},p_{\max}]$ is not empty, where, with $A_0:=(q-n)D_0+q\alpha_q-n(n-1+\delta)$ and $B_0:=(q-1)D_0-(n+\alpha_q)\delta$,
 \[
 p_{\min}:=\max\!\left(0,\left\lceil\frac{B_0-m_0+1}{\delta+1}\right\rceil\right),
 \qquad
@@ -326,6 +326,20 @@ We also recall the depth-six bound.
 \begin{theorem}[{\cite[Theorem 4.4]{WilfGeneralProfiles}}]
 \label{thm:depth6}
 Every numerical semigroup of depth $6$ satisfies $W_0(S)\ge\Phi_6(n)$.
+\end{theorem}
+
+We next recall two results of the series used below.
+
+\begin{lemma}[{\cite[Lemma 2.4]{WilfTopheavySparse}}]
+\label{lem:recapersum}
+Let $x\in X$ be decomposable, so $x=a+b$ with $a,b\in S^*$. Then $a,b\in X$.
+\end{lemma}
+
+We next recall the sparse range of the series.
+
+\begin{theorem}[{\cite[Theorem 6.3]{WilfTopheavySparse}}]
+\label{thm:recsparse}
+Let $S$ be a numerical semigroup with $4\le q(S)\le25$ and $|L(S)|\le3q(S)-1$. Then $W(S)\ge0$.
 \end{theorem}
 
 \section{Necessary conditions and signatures}
@@ -404,7 +418,7 @@ d_s=\alpha_s-p_s\le\operatorname{cap}_s\quad(2\le s\le q-1),
 \end{lemma}
 
 \begin{proof}
-By \cite[Lemma 2.4]{WilfTopheavySparse}, every decomposable nonzero Ap\'ery element is a sum of two nonzero Ap\'ery elements. Fix $2\le s\le q$. An element counted by $d_s$ (or by $\alpha_q$ when $s=q$) is a sum $x+y$ with $x\in X_j$ and $y\in X_k$, where $1\le j\le k\le q-1$. Write $x=jm+t$ and $y=km+u$ with $t,u\in[-\rho,m-\rho)$. If $j=1$ or $k=1$, then $t,u$ are positive. Lemma \ref{lem:carry} gives a carry $\kappa\in\{-1,0,1\}$ with $j+k+\kappa=s$, and $\kappa\ge0$ when $j=1$ or $k=1$. For fixed $\kappa$, the offset $t+u$ lies in an interval of $I_\kappa$ integers. Also the number of unordered pairs is at most $\Pi(j,k)$. So the sums with this $\kappa$ number at most $\min(I_\kappa,\sum\Pi(j,k))$. Summing over $\kappa$ gives the bound.
+By Lemma \ref{lem:recapersum}, every decomposable nonzero Ap\'ery element is a sum of two nonzero Ap\'ery elements. Fix $2\le s\le q$. An element counted by $d_s$ (or by $\alpha_q$ when $s=q$) is a sum $x+y$ with $x\in X_j$ and $y\in X_k$, where $1\le j\le k\le q-1$. Write $x=jm+t$ and $y=km+u$ with $t,u\in[-\rho,m-\rho)$. If $j=1$ or $k=1$, then $t,u$ are positive. Lemma \ref{lem:carry} gives a carry $\kappa\in\{-1,0,1\}$ with $j+k+\kappa=s$, and $\kappa\ge0$ when $j=1$ or $k=1$. For fixed $\kappa$, the offset $t+u$ lies in an interval of $I_\kappa$ integers. Also the number of unordered pairs is at most $\Pi(j,k)$. So the sums with this $\kappa$ number at most $\min(I_\kappa,\sum\Pi(j,k))$. Summing over $\kappa$ gives the bound.
 \end{proof}
 
 We now define the finite objects.
@@ -567,9 +581,9 @@ We can now prove Theorem \ref{thm:boundary}.
 \begin{proof}[Proof of Theorem \ref{thm:boundary}]
 Let $S$ be a minimal-depth counterexample. By Theorem \ref{thm:topheavy}, $q\ge4$ and $\alpha_q\ge1$. By Lemmas \ref{prop:N1N3} and \ref{prop:N4}, conditions (N1)--(N4) hold.
 
-If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $21\le|L|\le26$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=31$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). Hence $|L|\ge32$.
+If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by Theorem \ref{thm:recsparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $21\le|L|\le26$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=31$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). Hence $|L|\ge32$.
 
-If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by \cite[Theorem 6.3]{WilfTopheavySparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $31\le|L|\le32$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=33$ or $34$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). If $|L|=35$, then Theorem \ref{thm:cell635} contradicts (N1)--(N5). Hence $|L|\ge36$. This proves the theorem.
+If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by Theorem \ref{thm:recsparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $31\le|L|\le32$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=33$ or $34$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). If $|L|=35$, then Theorem \ref{thm:cell635} contradicts (N1)--(N5). Hence $|L|\ge36$. This proves the theorem.
 \end{proof}
 
 
@@ -1189,7 +1203,7 @@ Hence $W<0$ requires
 \[
 \rho\le55-\mathrm{defect}-p(21+2\alpha_2+\alpha_3). \tag{4.3}
 \]
-For each of the $90$ remaining signatures, $82$ non-forced and $8$ boundary, the exact search enumerates every $7$-subset $\Delta\subset[1,m-\rho)$ for every $p\in[0,p_{\max}]$ with $p_{\max}=\lfloor(55-\mathrm{defect})/(21+2\alpha_2+\alpha_3)\rfloor$. It tests every $\rho$ satisfying (4.3). At a leaf it checks the exact conductor condition, the exact signature and $p_4=p$. The pruning rules are: (P1) unavoidable distinct level-two pair sums below $\tau$; (P2) auxiliary $W,V$ upper bounds with $\alpha_4\le W_{\mathrm{ub}}+\#\{4\text{-multisets}<\tau\}$ and $\alpha_3\le28-\alpha_2+V_{\mathrm{ub}}$; (P3) the necessary bound $\#\{3\text{-multisets}<T\}\ge\alpha_4-\max\#\{4\text{-multisets}<\tau\}$. The pruning agrees with unpruned brute force on $78$ small cases with $K=3,4,5$. The exact totals are
+For each of the $90$ remaining signatures, $82$ non-forced and $8$ boundary, the exact search enumerates every $7$-subset $\Delta\subset[1,m-\rho)$ for every $p\in[0,p_{\max}]$ with $p_{\max}=\lfloor(55-\mathrm{defect})/(21+2\alpha_2+\alpha_3)\rfloor$. It tests every $\rho$ satisfying (4.3). At a leaf it checks the exact conductor condition, the exact signature and $p_4=p$. The pruning rules are: (P1) unavoidable distinct level-two pair sums below $\tau$; (P2) auxiliary $W,V$ upper bounds with $\alpha_4\le W_{\mathrm{ub}}+\#\{4\text{-multisets}<\tau\}$ and $\alpha_3\le28-\alpha_2+V_{\mathrm{ub}}$; (P3) the necessary bound $\#\{3\text{-multisets}<T\}\ge\alpha_4-\max\#\{4\text{-multisets}<\tau\}$. The pruning agrees with brute force without pruning on $78$ small cases with $K=3,4,5$. The exact totals are
 \[
 \begin{gathered}
 90\text{ signatures},\quad 1\,658\ (p,\rho)\text{ cases},\\
@@ -1223,7 +1237,7 @@ Every concentrated depth-four numerical semigroup with $K=7$ satisfies $W(S)\ge0
 If $W_0\ge0$, then $W=W_0+p_4(|L|-4)\ge0$. Assume that $W_0<0$. Of the $156$ signatures of Theorem \ref{thm:k7partial}, $66$ forced-both signatures are excluded unconditionally by (4.1) and (4.2). The remaining $90$ signatures are covered for every possible $(p_4,\rho)$ by the exact search, which reports found $=0$. Hence $W_0<0$ is impossible, and $W(S)\ge0$.
 \end{proof}
 
-We next record the translation-family theory. We first prove two additive bounds for finite sets.
+We next record the translation-family theory of concentrated signatures. We first prove two additive bounds for the finite offset sets that control their triple sums.
 
 \begin{proposition}
 \label{prop:addbounds}
@@ -1329,7 +1343,7 @@ total & 45\,989\,666 & 12\,065\,311\,548
 \caption{Direct Kunz search at depths seven to ten and multiplicities $28\le m\le31$.}\label{tab:direct31}
 \end{table}
 
-The row generator agrees with an independent implementation on five sample cells. A complete Kunz enumeration for $m\le7$ and $k_i\le10$ agrees with the search counts: $14\,704$ semigroups and $3\,152$ signatures at $q=7$, $25\,788$ and $4\,797$ at $q=8$, $42\,597$ and $7\,204$ at $q=9$, and $67\,396$ and $10\,141$ at $q=10$. A direct Kunz search on the $22$ rows of $(q,m,L)=(7,20,24)$ reports $32\,415\,835$ nodes, $293\,039$ leaves and valid $=0$. The audit checks every row file hash and every search log and recomputes the totals.
+The row generator agrees with an independent implementation on five sample cells. A complete Kunz enumeration for $m\le7$ and $k_i\le10$ agrees with the search counts: $14\,704$ semigroups and $3\,152$ signatures at $q=7$, $25\,788$ and $4\,797$ at $q=8$, $42\,597$ and $7\,204$ at $q=9$, and $67\,396$ and $10\,141$ at $q=10$. A direct Kunz search on the $22$ rows of $(q,m,L)=(7,20,24)$ reports $32\,415\,835$ nodes, $293\,039$ leaves and valid $=0$. The audit checks every row file hash and every search log, and computes the totals again.
 
 Let $S$ be a minimal-depth counterexample with $q\le10$ and $m\le31$. The cases $m\le19$ and $q\le3$ are excluded by Proposition \ref{prop:kliem}. The case $q=4$ is excluded by the accepted type dichotomy at depth four. For $q=5$, $W(S)<0$ gives $e|L|<5m\le155$, and $e\ge n\ge5$ gives $|L|\le30$, contradicting Theorem \ref{thm:boundary}. For $q=6$, $W(S)<0$ gives $e|L|<6m\le186$. Theorem \ref{thm:boundary} gives $|L|\ge36$, so $e=5$ and $n=5$. The accepted sparse bounds of the series exclude these remaining depth-six rows. For $q\in\{7,8,9,10\}$ and $20\le m\le31$, $S$ gives a row of the signature lists above, and the search would realize it. This is a contradiction and proves the theorem.
 \end{proof}
@@ -1370,7 +1384,7 @@ Every minimal-depth counterexample $S$ to the conjecture of Wilf satisfies $|L(S
 \end{theorem}
 
 \begin{proof}
-By the necessary conditions (N1)--(N5), the exact criterion of Theorem \ref{thm:criterion}, the profile bounds of the series at depths up to ten, and the truncation bounds, every minimal-depth counterexample has a signature in the exact finite row list produced for its $(q,|L|)$. The enumerator imposes $n\ge5$, $m=H+\alpha_q+p_q\ge20$, $3e<m$, $0\le\rho\le m-2$, $\alpha_q\ge1$, $\delta\ge\lfloor q/2\rfloor-1$, $n(T)=n-p_{q-1}\ge2$, the level and profile identities, the criterion $B\le\rho\le A-1$, the depth bounds, the carry caps of (N5), and $\alpha_1\le m-1-\rho$. The exact level-freezing search on every row reports leaves $=0$, valid $=0$ and found $=0$. Table \ref{tab:frontier710} lists the cell counts.
+By the necessary conditions (N1)--(N5), every minimal-depth counterexample has a signature in the exact finite row list produced for its $(q,|L|)$. The list uses the exact criterion of Theorem \ref{thm:criterion}, the profile bounds of the series at depths up to ten, and the truncation bounds. The enumeration imposes $n\ge5$, $m=H+\alpha_q+p_q\ge20$, $3e<m$, $0\le\rho\le m-2$, $\alpha_q\ge1$, $\delta\ge\lfloor q/2\rfloor-1$, $n(T)=n-p_{q-1}\ge2$, the level and profile identities, the criterion $B\le\rho\le A-1$, the depth bounds, the carry caps of (N5), and $\alpha_1\le m-1-\rho$. The exact level-freezing search on every row reports leaves $=0$, valid $=0$ and found $=0$. Table \ref{tab:frontier710} lists the cell counts.
 
 A second independent enumeration is written directly from the defining identities $W_0$, $W$, $W(T)$ and the capacity caps. It matches the row lists by multiset equality in all $65$ cells, with no duplicates. The zero-row boundary cells are $(7,22)$, $(7,23)$, $(8,26)$, $(8,27)$, $(9,29)$, $(9,30)$ and $(10,31)$. The accepted sparse Wilf bounds of the series exclude the cells below the frontier, including the boundary cells. Hence all cells below the stated frontiers are excluded, which proves the claim.
 \end{proof}
@@ -1601,7 +1615,7 @@ R_q(a)=\frac{(N_2-\alpha_2)A}{N_3-\alpha_3+N_2}
 Sums of $k$ generators cover $[km,k(m+a)]$. Consecutive intervals overlap from $k=q$ on, since $q(m+a)=(q+1)m-1$. Hence $c=qm$ and $\rho=0$. The generators $m,\dots,m+a$ are all below $2m$ and generate, so $P=[m,m+a]$. Writing $x=jm+s$ gives $X_j=\{jm+s:(j-1)a<s\le ja\}$ for $j<q$ and $X_q=\{qm+s:(q-1)a<s<m\}$. Hence all $\alpha_j=a$. The formulas for $|L|$, $W$ and the ratio follow by direct algebra. For the ratio, $N_2-a=a(a-1)/2$ and $N_3-a+N_2=a(a^2+6a-1)/6$.
 \end{proof}
 
-We next record the optimality statement.
+We next record the sharpness statement.
 
 \begin{corollary}
 \label{cor:const3optimal}
@@ -1611,6 +1625,86 @@ No constant $C<3$ can replace $3$ in Proposition \ref{prop:additive}.
 \begin{proof}
 By Theorem \ref{thm:const3family}, $3-R_q(a)<21/a$ for every $a\ge1$. Hence $R_q(a)\to3$ and $R_q(a)<3$. Thus no constant $C<3$ works. This improves the constant $12$ of an earlier version of Proposition \ref{prop:additive}.
 \end{proof}
+
+We next weaken the sign condition and show that the constant $3$ remains optimal already under $W_{\rm fake}<0$.
+
+\begin{definition}
+\label{def:level1conc}
+A numerical semigroup $S$ is level-one concentrated if $P\cap L=\{m\}\cup(m+\Delta)$ for a set $\Delta\subseteq\{1,\dots,m-\rho-1\}$. Put $A:=|\Delta|\ge1$ and $W_{\rm fake}(S):=(A+1)|L|-c$.
+\end{definition}
+
+We next relate $W_{\rm fake}$ to $W$ and $W_0$.
+
+\begin{lemma}
+\label{lem:Wfakeid}
+Let $S$ be level-one concentrated. Then $W_{\rm fake}(S)=W(S)-p_q|L(S)|=W_0(S)-q\,p_q$.
+\end{lemma}
+
+\begin{proof}
+Here $n=|\Delta|+1=A+1$. By Proposition \ref{prop:22}, $W=W_0+p_q(|L|-q)$. Also $d_q=m-p_q$, so $W_0=n|L|-q(m-p_q)+\rho=n|L|-c+q p_q$ because $c=qm-\rho$. Therefore $W_0-q p_q=n|L|-c=W_{\rm fake}$, and $W-p_q|L|=W_0-q p_q$.
+\end{proof}
+
+We next define the family.
+
+\begin{theorem}
+\label{thm:const3weak}
+Let $q\ge4$ and $A\ge1$, put $\tau:=(q-1)A+2$ and
+\[
+E(A,q):=\Bigl\lfloor\frac{(A+1)\bigl(q+Aq(q-1)/2\bigr)-q\tau}{q-1}\Bigr\rfloor+1.
+\]
+For every integer $\rho\ge\max(0,E(A,q))$, the set $S(q,A,\rho):=\langle m,m+1,\dots,m+A\rangle\cup[c,\infty)$ with $m=\tau+\rho$ and $c=qm-\rho$ is level-one concentrated with $|L|=q+Aq(q-1)/2$, $p_q=\rho$, $e=A+1+\rho$, $W_{\rm fake}<0$ and $W>0$.
+\end{theorem}
+
+\begin{proof}
+Write $P_1=\{m,m+1,\dots,m+A\}$. The elements of $\langle P_1\rangle$ have the form $km+s$ with $0\le s\le kA$. Consider $c-1=(q-1)m+\tau-1=(q-1)m+(q-1)A+1$. A representation needs $k\le q-1$ because $km\ge qm>c-1$. If $k\le q-2$, then $km+s\le k(m+A)\le(q-2)(m+A)<(q-1)m+\tau-1$, since the difference is $qA+\rho+3>0$. If $k=q-1$, then $s=\tau-1=(q-1)A+1>(q-1)A$, which is impossible. Hence $c-1\notin S(q,A,\rho)$, and the conductor is $c$.
+
+Elements of $S(q,A,\rho)\cap[0,c)$ are sums $km+s$ with $k\le q-1$ and $0\le s\le kA\le(q-1)A<\tau=m-\rho$. Hence $(km+s)+\rho\in[km,(k+1)m)$, so these elements lie in $I_k$. The primitive elements below $c$ are exactly $m,m+1,\dots,m+A$, since each is below $2m$ and any other element below $c$ is a sum of at least two of them. Thus $P\cap L=\{m\}\cup(m+\Delta)$ with $\Delta=\{1,\dots,A\}$, so the semigroup is level-one concentrated with $A=|\Delta|=\alpha_1$ and $n=A+1$.
+
+For $1\le j\le q-1$, an element $x=jm+s$ with $0\le s\le jA$ is in the Ap\'ery set if and only if $x-m=(j-1)m+s\notin S$. If $s\le(j-1)A$, then $x-m$ is a sum of $j-1$ generators and lies below $c$, so it is in $S$. If $s>(j-1)A$, no representation $x-m=km+s'$ with $k\le j-1$ and $0\le s'\le kA$ exists: for $k=j-1$ one needs $s'=s>(j-1)A$, and for $k\le j-2$ one has $s'=s+(j-1-k)m\ge m>kA$; also $k\ge j$ gives $km+s'\ge jm>x-m$. Hence
+\[
+X_j=\{\,jm+s:(j-1)A<s\le jA\,\}\quad(1\le j\le q-1),
+\]
+so $\alpha_j=A$ for $1\le j\le q-1$ and $\alpha_0=1$. Therefore $|L|=\sum_{j=0}^{q-1}(q-j)\alpha_j=q+Aq(q-1)/2$.
+
+The remaining $m-\sum_{j=0}^{q-1}\alpha_j=\rho+1$ Ap\'ery elements lie in $I_q$. A sum of $q$ generators is $qm+s$ with $0\le s\le qA$; it lies in $I_q$ if and only if $s<\tau$, and it is Ap\'ery if and only if $(q-1)m+s\notin S$, that is, $s>(q-1)A$. Hence the only $q$-generator Ap\'ery sum is $x^*=qm+\tau-1=c+m-1$, and it is decomposable: $x^*=(m+1)+((q-1)m+(q-1)A)$. Let $x\in X_q\setminus\{x^*\}$. Then $x\ge c$ and $x\in[c,c+m)$. If $x=y+z$ with $y,z\in S^*$, then $y,z<c$; write $y=k_1m+s_1$ and $z=k_2m+s_2$ with $k_i\le q-1$ and $0\le s_i\le k_iA$. Since $x\ge c$ and $(q-2)(m+A)<c$, we get $k_1+k_2\ge q-1$. If $k_1+k_2=q-1$, then $x\ge(q-1)m+\tau$ forces $s_1+s_2\ge\tau>(q-1)A$, which is impossible. If $k_1+k_2\ge q+1$, then $x\ge(q+1)m>c+m$, which is impossible. Thus $k_1+k_2=q$ and $x=qm+t'$ with $0\le t'<\tau$. Since $x\in X_q$ means $x-m=(q-1)m+t'\notin S$, we need $t'>(q-1)A$, so $t'=\tau-1$ and $x=x^*$, a contradiction. Hence every element of $X_q\setminus\{x^*\}$ is primitive, so $\alpha_q=1$, $p_q=\rho$ and $e=A+1+\rho$.
+
+Finally, $W_{\rm fake}=(A+1)|L|-q\tau-(q-1)\rho$, which is negative exactly for $\rho>\bigl[(A+1)|L|-q\tau\bigr]/(q-1)$, that is, for $\rho\ge E(A,q)$. Since $W=W_{\rm fake}+\rho|L|$ and $\rho\ge1$, we get $W\ge\rho(|L|-(q-1))>0$.
+\end{proof}
+
+We next compute the ratio of Proposition \ref{prop:additive} on this family.
+
+\begin{theorem}
+\label{thm:const3ratio}
+For the family of Theorem \ref{thm:const3weak} one has
+\[
+\frac{(N_2-\alpha_2)A}{N_3-\alpha_3+N_2}
+=\frac{3A(A-1)}{A^2+6A-1}
+=3-\frac{3(7A-1)}{A^2+6A-1}<3,
+\]
+and this ratio tends to $3$ as $A\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Here $\alpha_2=\alpha_3=A$, so $N_2=\binom{A+1}{2}=A(A+1)/2$ and $N_3=\binom{A+2}{3}=A(A+1)(A+2)/6$. Hence $(N_2-\alpha_2)A=A^2(A-1)/2$ and $N_3-\alpha_3+N_2=A(A^2+6A-1)/6$. Dividing gives the displayed formula. Finally $3-\frac{3A(A-1)}{A^2+6A-1}=\frac{3(7A-1)}{A^2+6A-1}>0$, and this tends to $0$ as $A\to\infty$.
+\end{proof}
+
+We next state the consequence for the optimal constant under the weaker condition.
+
+\begin{corollary}
+\label{cor:const3weakoptimal}
+The supremum of the ratio of Proposition \ref{prop:additive} over level-one concentrated semigroups with $W_{\rm fake}<0$ is $3$. The same supremum over the class with $W<0$ is at most $3$.
+\end{corollary}
+
+\begin{proof}
+Proposition \ref{prop:additive} gives the upper bound $3$ for every level-one concentrated semigroup. Theorem \ref{thm:const3ratio} gives ratios tending to $3$ on the family of Theorem \ref{thm:const3weak}, which has $W_{\rm fake}<0$. If $W<0$, then $W_{\rm fake}=W-p_q|L|<0$ by Lemma \ref{lem:Wfakeid}, so the second class lies inside the first.
+\end{proof}
+
+We next note that the constant over actual $W<0$ remains open.
+
+\begin{remark}
+\label{rem:Wnegopen}
+No level-one concentrated semigroup with $W<0$ is known. If such a semigroup has $p_q=0$, it is a counterexample to the inequality of Wilf with maximum primitive below $2m$. Hence the exact optimal constant under actual $W<0$ remains open.
+\end{remark}
 
 We next give a family that satisfies the full relaxation.
 
@@ -1704,7 +1798,7 @@ From $d_q=m=\sum_{i=0}^q\alpha_i$ and the hockey-stick identity, $m=\sum_{r=0}^{
 For the step, $a=\min\Delta\ge\tau/2$ gives $s\ge r\tau/2>\tau$. A multiset of size $r'\ge r+1$ has $s'\ge(r+1)a\ge(r+1)\tau/2>\tau$. Hence its level is $r'+\lfloor(s'+\rho)/m\rfloor\ge r'+1>r+1$. Sizes $2\le r'\le r-1$ hit levels at most $r$ by induction. Thus level-$(r+1)$ residues come only from $r$-multisets with $s\in[\tau,\tau+m)$, and there are at most $C_r$ of them. Since $\alpha_{r+1}=C_r$, equality forces all of them. At $r=q-1$ the multisets of sizes $1,\dots,q-1$ give $\sum_{r=1}^{q-1}C_r=m-1$ distinct nonzero residues.
 \end{proof}
 
-We next recall the bound of Bajnok, Berson and Just.
+We next recall the bound of Bajnok, Berson and Just, which rules out the saturated perfect-basis configurations that arise in the concentrated level-one profiles.
 
 \begin{lemma}
 \label{lem:bbj}
@@ -1712,7 +1806,7 @@ Let $G$ be a finite abelian group and $A\subseteq G$ with $|A|=k\ge2$, and let $
 \end{lemma}
 
 \begin{proof}
-Suppose such a pair exists. Put $hA$ for the sums of exactly $h$ elements of $A$. Then $|hA|=\binom{k+h-1}{h}=a_h$. The sets $0A,A,\dots,sA$ are pairwise disjoint, and $|G|=\sum_{h=0}^sa_h=\binom{k+s}{s}$. The $s+1$ sets $S_0=-A$, $S_h=hA-A$ for $1\le h\le s-1$, and $T=(s-1)A$ are pairwise disjoint. An equality gives two representations of one element as sums of at most $s$ elements, or of $0$ as a nonempty sum. For $1\le h\le s-1$ one has $(h-1)A\subseteq hA-A$. Every $x\in(hA-A)\setminus(h-1)A$ has exactly one representation $x=y-a$ with $y\in hA$ and $a\in A$. If $y-a=y'-a'$ with $a\ne a'$, uniqueness forces $M_y=\{a\}\uplus U$ and $M_{y'}=\{a'\}\uplus U$, so $x=\sum U\in(h-1)A$. Counting pairs gives $|hA-A|=k|hA|-(k-1)|(h-1)A|$. Telescoping gives
+Suppose such a pair exists. Put $hA$ for the sums of exactly $h$ elements of $A$. Then $|hA|=\binom{k+h-1}{h}=a_h$. The sets $0A,A,\dots,sA$ are pairwise disjoint, and $|G|=\sum_{h=0}^sa_h=\binom{k+s}{s}$. The $s+1$ sets $S_0=-A$, $S_h=hA-A$ for $1\le h\le s-1$, and $T=(s-1)A$ are pairwise disjoint. An equality gives two representations of one element as sums of at most $s$ elements, or of $0$ as a sum of at least one element. For $1\le h\le s-1$ one has $(h-1)A\subseteq hA-A$. Every $x\in(hA-A)\setminus(h-1)A$ has exactly one representation $x=y-a$ with $y\in hA$ and $a\in A$. If $y-a=y'-a'$ with $a\ne a'$, uniqueness forces $M_y=\{a\}\uplus U$ and $M_{y'}=\{a'\}\uplus U$, so $x=\sum U\in(h-1)A$. Counting pairs gives $|hA-A|=k|hA|-(k-1)|(h-1)A|$. Telescoping gives
 \[
 \begin{aligned}
 |U|&=k+\sum_{h=1}^{s-1}\bigl(k a_h-(k-1)a_{h-1}\bigr)+a_{s-1}\\
@@ -1792,9 +1886,9 @@ We record the checks for the new frontier cells. For $(6,33)$, $(5,31)$ and $(6,
 
 The sharpened level window of Lemmas \ref{lem:sharpwindow}--\ref{lem:offsetwidth} is checked by exact rational certificates. So the first sharpening excludes $18\,569$ rows with zero bad rows. Then the offset-width step excludes $4\,071$ further rows. So the closed-form inequalities exclude $16\,707$ rows without a linear program. We also check the offset lemmas on all $14\,010$ semigroups with $m\le7$ and $q\le6$.
 
-We check the $n=9,10,11,12,13,14$ type-I screen by exact integer enumeration. For $n=12$ the list has $24$ rows; for $n=13$ it has $203$; for $n=14$ it has $988$. The triple-window bound of Lemma \ref{lem:assemble} excludes all $1\,215$ rows and all $5\,687$ auxiliary solutions, with minimum margins $51$, $24$ and $12$. Two independent implementations reproduce the check. The positive controls cover $20\,066$ depth-four Kunz semigroups with $m\le9$; on the $589$ with $p_3=0$, $p_1\ge2$ and $S_*\le6$ all identities hold; every actual invariant tuple among $693$ semigroups with $p_3=0$ occurs in the enumerated solutions; and the combinatorial bound $N_{\Delta^3}$ agrees with complete subset enumeration in $384$ small cases. For $n=15$ the corrected screen has $215\,939\,547$ original rows, $215\,397\,725$ strict rows, $4\,706\,867$ profile rows, $2\,156\,994$ pre-rows and $3\,762$ survivors. The triple-window bound kills $3\,574$ of the $3\,578$ rows with $p_3=0$. Four rows of profile $(13,2,0)$, rows $1137$ to $1140$, remain, and $184$ rows have $p_3=1$. Hence $188$ rows remain open.
+We check the $n=9,10,11,12,13,14$ type-I screen by exact integer enumeration. For $n=12$ the list has $24$ rows; for $n=13$ it has $203$; for $n=14$ it has $988$. The triple-window bound of Lemma \ref{lem:assemble} excludes all $1\,215$ rows and all $5\,687$ auxiliary solutions, with minimum margins $51$, $24$ and $12$. Two independent implementations reproduce the check. The positive controls cover $20\,066$ depth-four Kunz semigroups with $m\le9$, and all identities hold on the $589$ with $p_3=0$, $p_1\ge2$ and $S_*\le6$. Every actual invariant tuple among $693$ semigroups with $p_3=0$ occurs in the enumerated solutions. The combinatorial bound $N_{\Delta^3}$ agrees with complete subset enumeration in $384$ small cases. For $n=15$ the corrected screen has $215\,939\,547$ original rows, $215\,397\,725$ strict rows, $4\,706\,867$ profile rows, $2\,156\,994$ pre-rows and $3\,762$ survivors. The triple-window bound kills $3\,574$ of the $3\,578$ rows with $p_3=0$. Four rows of profile $(13,2,0)$, rows $1137$ to $1140$, remain, and $184$ rows have $p_3=1$. Hence $188$ rows remain open.
 
-We record the $K=7$ checks. The enumeration gives $75\,169$ auxiliary solutions and $156$ signatures. The forced-both bounds exclude $46$ signatures by (4.2) and $20$ more by (4.1) with the exact table $D_3$; eight boundary signatures remain. The exact search over the $90$ signatures covers $1\,658$ $(p,\rho)$ cases, $469\,955\,127$ nodes, $4\,351$ leaves and found $=0$. Two independent single-thread processes give the same totals. The $p_4=1$ search over the four formerly unresolved signatures gives $28$ cases, $10\,886\,489$ nodes, $0$ leaves and found $=0$. The pruning is checked against unpruned brute force on $78$ small cases with $K=3,4,5$. The $78$ translation witnesses pass the definition-level verifier, including the witness for $(2,26,84)$ with $X=(0,70,72,133,165,182,187)$, $\zeta=72$, $\delta=73$, $\rho=1$ and $A=716$. The earlier witness list violated the conductor condition on $54$ of $78$ hits. For the additive bounds, the base cases are checked by exact linear algebra with maxima $12,25,44,70,104$ and $12,25,44$; the $K=8$ bounds exclude $33$ of $145$ non-forced signatures. For $K=8$ the enumeration gives $505\,407$ auxiliary solutions and $415$ signatures. For $K=9$ it gives $2\,655\,082$ auxiliary solutions and $941$ signatures.
+We record the $K=7$ checks. The enumeration gives $75\,169$ auxiliary solutions and $156$ signatures. The forced-both bounds exclude $46$ signatures by (4.2) and $20$ more by (4.1) with the exact table $D_3$; eight boundary signatures remain. The exact search over the $90$ signatures covers $1\,658$ $(p,\rho)$ cases, $469\,955\,127$ nodes, $4\,351$ leaves and found $=0$. Two independent single-thread processes give the same totals. The $p_4=1$ search over the four formerly unresolved signatures gives $28$ cases, $10\,886\,489$ nodes, $0$ leaves and found $=0$. The pruning is checked against brute force without pruning on $78$ small cases with $K=3,4,5$. The $78$ translation witnesses pass the definition-level verifier, including the witness for $(2,26,84)$ with $X=(0,70,72,133,165,182,187)$, $\zeta=72$, $\delta=73$, $\rho=1$ and $A=716$. The earlier witness list violated the conductor condition on $54$ of $78$ hits. For the additive bounds, the base cases are checked by exact linear algebra with maxima $12,25,44,70,104$ and $12,25,44$; the $K=8$ bounds exclude $33$ of $145$ non-forced signatures. For $K=8$ the enumeration gives $505\,407$ auxiliary solutions and $415$ signatures. For $K=9$ it gives $2\,655\,082$ auxiliary solutions and $941$ signatures.
 
 We check the direct Kunz search at depths seven to ten: for $m\le27$ it covers $5\,615\,485$ rows and $553\,532\,319$ nodes, and for $28\le m\le31$ it covers $45\,989\,666$ rows and $12\,065\,311\,548$ nodes. For $m=32$ and $q=7,8,9$ it covers $10\,331\,135$ rows and $4\,377\,192\,021$ nodes. The audit checks every row-file hash and every search log and computes the totals again. The cases $q=10$, $m=32$ ($20\,795\,375$ rows) were still running at report time. We find that five sample cells agree with an independent enumeration, and the complete Kunz enumeration for $m\le7$ and $k_i\le10$ agrees with the search counts. We find that the direct search on $22$ rows of $(7,20,24)$ visits $32\,415\,835$ nodes with valid $=0$.
 
@@ -1802,11 +1896,13 @@ We check the multi-step truncation identities of Lemma \ref{lem:truncchain} and 
 
 We record the checks for the cell $(6,35)$ and the reduction of $(5,32)$. For $(6,35)$ the enumeration gives $1\,898\,368$ rows, and an independent re-enumeration matches by SHA-256. The linear program checks $49\,159$ exact rational certificates with zero bad rows. The sharpened-window and width linear programs leave $11\,802$ rows. The search visits $64\,090\,197$ nodes with leaves $=0$, valid $=0$ and found $=0$. For $(5,32)$ the enumeration gives $1\,883\,477$ rows and $38\,190$ Farkas certificates. The sharpened-window and width linear programs remove $4\,530$ and $1\,351$ rows and leave $5\,586$ rows. The search completed $667$ rows with $13\,477\,057\,366$ nodes and found $=0$.
 
-We record the checks for the $q=7,8,9,10$ frontiers. All $65$ cells total $13\,049\,230$ rows and $2\,258\,105\,872$ nodes, and every search log reports leaves $=0$, valid $=0$ and found $=0$. All $137$ SHA-256 sums verify. A second independent enumeration from the defining identities matches in all $65$ cells. The zero-row boundary cells are the seven listed in Theorem \ref{thm:frontier710}. The profile bounds at depths seven to ten and the sparse bounds used in Theorem \ref{thm:frontier710} are recalled inputs of the series; the check recorded here is the exact row enumeration and search.
+We record the checks for the $q=7,8,9,10$ frontiers. All $65$ cells total $13\,049\,230$ rows and $2\,258\,105\,872$ nodes, and every search log reports leaves $=0$, valid $=0$ and found $=0$. All $137$ SHA-256 sums verify. A second independent enumeration from the defining identities matches in all $65$ cells. The zero-row boundary cells are the seven listed in Theorem \ref{thm:frontier710}. The profile bounds at depths seven to ten and the sparse bounds used in Theorem \ref{thm:frontier710} are recalled inputs of the series. The check recorded here is the exact row enumeration and search.
 
-The polynomial checks for Propositions \ref{prop:sigmalp}--\ref{prop:lpfamily} use exact rational and integer arithmetic. So the additive inequality passes $4\,875$ exact validation cases. The checks for the constant $3$ use exact integer and symbolic arithmetic. The combinatorics for $\tau\le20$ covers $1\,048\,555$ cases, the semigroup checks cover $2\,441$ cases, the family checks cover $q=4,5,6$ and $a\le12$, and the polynomials are checked symbolically. The non-realisability verifier checks the closed forms, the polynomial inequality and the integer inequalities. It also checks the $q=4$, $A=4$ member over all $\binom{34}{4}=46\,376$ offset sets, with $324$ level-count matches and none with $p=(5,0,0,0)$. The saturation checks confirm the union-size identity for $2\le m\le12$ and $2\le s\le8$. They confirm non-existence for $(q,A)$ in $\{(3,2),(3,3),(4,2),(4,3),(5,2),(5,3),(6,2),(6,3),(7,2)\}$, including $341\,055$ subsets at $(6,3)$. The saturation hypothesis is sharp: $S=\langle13,19,21,22\rangle$ has $q=4$, $A=3$ and $\alpha=(1,3,0,6,3)$. We find that the $A=4$ members of the family of Definition \ref{def:lpfamily} are excluded by exact searches that visit $52\,359$, $916\,894$ and $10\,009\,124$ nodes.
+The polynomial checks for Propositions \ref{prop:sigmalp}--\ref{prop:lpfamily} use exact rational and integer arithmetic. So the additive inequality passes $4\,875$ exact validation cases. The checks for the constant $3$ use exact integer and symbolic arithmetic. The combinatorics for $\tau\le20$ covers $1\,048\,555$ cases, the semigroup checks cover $2\,441$ cases, the family checks cover $q=4,5,6$ and $a\le12$, and the polynomial identities are checked by exact algebra. The non-realisability verifier checks the closed forms, the polynomial inequality and the integer inequalities. It also checks the $q=4$, $A=4$ member over all $\binom{34}{4}=46\,376$ offset sets, with $324$ level-count matches and none with $p=(5,0,0,0)$. The saturation checks confirm the union-size identity for $2\le m\le12$ and $2\le s\le8$. They confirm non-existence for $(q,A)$ in $\{(3,2),(3,3),(4,2),(4,3),(5,2),(5,3),(6,2),(6,3),(7,2)\}$, including $341\,055$ subsets at $(6,3)$. The saturation hypothesis is sharp: $S=\langle13,19,21,22\rangle$ has $q=4$, $A=3$ and $\alpha=(1,3,0,6,3)$. We find that the $A=4$ members of the family of Definition \ref{def:lpfamily} are excluded by exact searches that visit $52\,359$, $916\,894$ and $10\,009\,124$ nodes.
 
-We collect the open frontier as follows. We leave next the cases $|L|=32$ at $q=5$ and $|L|=36$ at $q=6$. The cell $(5,32)$ is reduced to $5\,586$ rows, with $667$ searched and found $=0$. We leave open general top-heavy exclusion at $q=5,6$ for all $|L|$. We leave open type-I exclusion at $q=4$ for $n\ge15$, where $188$ rows remain open at $n=15$. We leave open critical-edge types I and II in general. We leave open the concentrated classification for $K=6$ and $K\ge8$. For $K=8$ there are $80$ forced boundary and $35$ non-forced open signatures, and for $K=9$ there are $330$ forced-both signatures remaining after bound (4.2). We leave open near-miss realizability with $p_4\ge2$ for the four $K=7$ signatures. We leave open the direct Kunz search beyond $m=31$ at $q=7,\dots,10$, and the cell $q=10$, $m=32$. We leave open the completion inequality and the conjecture of Wilf itself.
+We record the checks for the constant $3$ under the weaker condition. The family of Theorem \ref{thm:const3weak} was recomputed exactly in $93$ cases with $4\le q\le6$, $1\le A\le8$ and several values of $\rho$. The ratio identity was checked for $A\le5000$. One larger member, $q=4$, $A=30$ and $\rho=1879$, has $m=1971$, $c=6005$, $|L|=184$, $p_q=1879$, $e=1910$, $W_{\rm fake}=-301$, $W=345435$ and ratio $2610/1079$. The exact integer scans of level-one concentrated semigroups find no case with $W<0$ in $6\,665$ cases ($m\le16$, $q\le10$; $5$ with $W=0$), $16\,086$ cases ($\tau\le8$, $\rho\le120$, $q\le8$; $7$ with $W=0$) and $152\,005$ cases ($A=1$, $m\le50$, $q\le12$; $18$ with $W=0$). An earlier random sample of $87$ valid level-one concentrated cases reported ratios up to $40/21$ under $W<0$. Recomputing those cases from the definitions gives $0$ cases with $W<0$ and $0$ with $W_0<0$. The largest case has $q=4$, $m=48$, $\rho=17$, $\Delta=(22,23,27,28)$, $|L|=25$, $n=5$, $p_4=25$, $e=30$, $c=175$, $W=575$ and $W_0=50$. In all $87$ cases the quantity computed earlier equals $W-p_q|L|=W_0-q\,p_q$.
+
+We collect the open frontier as follows. We leave next the cases $|L|=32$ at $q=5$ and $|L|=36$ at $q=6$. The cell $(5,32)$ is reduced to $5\,586$ rows, with $667$ searched and found $=0$. We leave open general top-heavy exclusion at $q=5,6$ for all $|L|$. We leave open type-I exclusion at $q=4$ for $n\ge15$, where $188$ rows remain open at $n=15$. We leave open critical-edge types I and II in general. We leave open the concentrated classification for $K=6$ and $K\ge8$. For $K=8$ there are $80$ forced boundary and $35$ non-forced open signatures, and for $K=9$ there are $330$ forced-both signatures remaining after bound (4.2). We leave open near-miss realizability with $p_4\ge2$ for the four $K=7$ signatures. We leave open the direct Kunz search beyond $m=31$ at $q=7,\dots,10$, and the cell $q=10$, $m=32$. We leave open the exact optimal constant under actual $W<0$, and the existence of a level-one concentrated semigroup with $W<0$. We leave open the completion inequality and the conjecture of Wilf itself.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

@@ -1,0 +1,1364 @@
+{
+  "W1_candidates": [
+    [
+      2,
+      2,
+      1,
+      0,
+      1
+    ],
+    [
+      2,
+      3,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      3,
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      5,
+      1,
+      0,
+      1
+    ],
+    [
+      3,
+      4,
+      1,
+      0,
+      1
+    ]
+  ],
+  "arithmetic": "Python int only (no floats)",
+  "box_stats": {
+    "m<=8,q<=7": {
+      "W0_all": 59,
+      "W0_n_le_2": 59,
+      "W1_all": 38,
+      "W1_n_le_2": 38,
+      "W1_q_eq_2": 7,
+      "bound_cases_n2_Dge1": 655,
+      "bound_equalities": 330,
+      "bound_equality_examples": [
+        {
+          "D": 1,
+          "P": [
+            3,
+            4
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 2,
+          "rho": 0
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            7
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 4,
+          "rho": 0
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            5
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 3,
+          "rho": 1
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            10
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 6,
+          "rho": 0
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            8
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 5,
+          "rho": 1
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            11
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 7,
+          "rho": 1
+        },
+        {
+          "D": 1,
+          "P": [
+            4,
+            5,
+            7
+          ],
+          "W": 2,
+          "m": 4,
+          "pq": 1,
+          "q": 2,
+          "rho": 1
+        },
+        {
+          "D": 1,
+          "P": [
+            4,
+            5,
+            11
+          ],
+          "W": 1,
+          "m": 4,
+          "pq": 1,
+          "q": 2,
+          "rho": 0
+        }
+      ],
+      "bound_min_slack": 0,
+      "depth1_skipped": 7,
+      "m_max": 8,
+      "q_max": 7,
+      "seconds": 1.0,
+      "semigroups_depth_ge2": 155246,
+      "unexpected": 0
+    },
+    "m<=9,q<=6": {
+      "W0_all": 53,
+      "W0_n_le_2": 53,
+      "W1_all": 37,
+      "W1_n_le_2": 37,
+      "W1_q_eq_2": 8,
+      "bound_cases_n2_Dge1": 785,
+      "bound_equalities": 444,
+      "bound_equality_examples": [
+        {
+          "D": 1,
+          "P": [
+            3,
+            4
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 2,
+          "rho": 0
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            7
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 4,
+          "rho": 0
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            5
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 3,
+          "rho": 1
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            10
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 6,
+          "rho": 0
+        },
+        {
+          "D": 1,
+          "P": [
+            3,
+            8
+          ],
+          "W": 0,
+          "m": 3,
+          "pq": 0,
+          "q": 5,
+          "rho": 1
+        },
+        {
+          "D": 1,
+          "P": [
+            4,
+            5,
+            7
+          ],
+          "W": 2,
+          "m": 4,
+          "pq": 1,
+          "q": 2,
+          "rho": 1
+        },
+        {
+          "D": 1,
+          "P": [
+            4,
+            5,
+            11
+          ],
+          "W": 1,
+          "m": 4,
+          "pq": 1,
+          "q": 2,
+          "rho": 0
+        },
+        {
+          "D": 2,
+          "P": [
+            4,
+            5
+          ],
+          "W": 0,
+          "m": 4,
+          "pq": 0,
+          "q": 3,
+          "rho": 0
+        }
+      ],
+      "bound_min_slack": 0,
+      "depth1_skipped": 8,
+      "m_max": 9,
+      "q_max": 6,
+      "seconds": 1.97,
+      "semigroups_depth_ge2": 274197,
+      "unexpected": 0
+    }
+  },
+  "checks": {
+    "T_10_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_10_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_11_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_12_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_2_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_3_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_4_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_5_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_6_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_7_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_8_9": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_1": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_10": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_11": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_12": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_2": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_3": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_4": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_5": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_6": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_7": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_8": {
+      "detail": "",
+      "pass": true
+    },
+    "T_9_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_10_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_11_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_12_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_3_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_4_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_5_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_6_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_7_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_8_9": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_10": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_11": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_12": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_2": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_3": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_4": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_5": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_6": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_7": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_8": {
+      "detail": "",
+      "pass": true
+    },
+    "Tp_9_9": {
+      "detail": "",
+      "pass": true
+    },
+    "W1_candidate_list": {
+      "detail": "got [(2, 2, 1, 0, 1), (2, 3, 1, 0, 0), (2, 3, 1, 1, 1), (2, 3, 2, 0, 1), (2, 5, 1, 0, 1), (3, 4, 1, 0, 1)]",
+      "pass": true
+    },
+    "box_m8_q7_no_unexpected": {
+      "detail": "",
+      "pass": true
+    },
+    "box_m9_q6_no_unexpected": {
+      "detail": "",
+      "pass": true
+    },
+    "ceiling_identity_cases": {
+      "detail": "5310",
+      "pass": true
+    },
+    "forced_u_realised": {
+      "detail": "5,7",
+      "pass": true
+    },
+    "nonrealised_(2, 3, 1, 0)": {
+      "detail": "u=None",
+      "pass": true
+    },
+    "nonrealised_(2, 3, 2, 0)": {
+      "detail": "u=None",
+      "pass": true
+    },
+    "nonrealised_(2, 5, 1, 0)": {
+      "detail": "u=None",
+      "pass": true
+    },
+    "nonrealised_(3, 4, 1, 0)": {
+      "detail": "u=None",
+      "pass": true
+    },
+    "sidon_max_element": {
+      "detail": "cases=7650",
+      "pass": true
+    },
+    "sporadic_4_5_11": {
+      "detail": "",
+      "pass": true
+    },
+    "sporadic_4_7_13": {
+      "detail": "",
+      "pass": true
+    },
+    "sporadic_<4,5,11>": {
+      "detail": "",
+      "pass": true
+    },
+    "sporadic_<4,7,13>": {
+      "detail": "",
+      "pass": true
+    }
+  },
+  "description": "Exact certificate: n<=2 equality/defect classification and sharp n=2 W-bound",
+  "elapsed_seconds": 3.02,
+  "failures": [],
+  "families_checked": {
+    "T": 132,
+    "Tprime": 110
+  },
+  "forced_u": {
+    "nonrealised": {
+      "(2, 3, 1, 0)": null,
+      "(2, 3, 2, 0)": null,
+      "(2, 5, 1, 0)": null,
+      "(3, 4, 1, 0)": null
+    },
+    "realised_2_2_1_0": 5,
+    "realised_2_3_1_1": 7
+  },
+  "pass": true,
+  "sidon_cases": 7650,
+  "sporadics": {
+    "<4,5,11>": {
+      "D": 1,
+      "Lsize": 3,
+      "P": [
+        4,
+        5,
+        11
+      ],
+      "W": 1,
+      "c": 8,
+      "e": 3,
+      "m": 4,
+      "n": 2,
+      "pq": 1,
+      "q": 2,
+      "rho": 0,
+      "tau": 1
+    },
+    "<4,7,13>": {
+      "D": 1,
+      "Lsize": 4,
+      "P": [
+        4,
+        7,
+        13
+      ],
+      "W": 1,
+      "c": 11,
+      "e": 3,
+      "m": 4,
+      "n": 2,
+      "pq": 1,
+      "q": 3,
+      "rho": 1,
+      "tau": 1
+    }
+  }
+}

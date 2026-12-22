@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - initial paper: codimension identity, band interpolation, exact minima, n=2 stratum and structured classes
+% Version: v2 (2026-12-22) - gluing bound, all-depth n=2 near-attainment, W_0 minima, equality and defect-one strata, completed structured classes
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -45,8 +45,8 @@
 \newcommand{\Rq}{\mathcal R}
 \newcommand{\C}{\binom}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/21}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
 \title{Codimension-stratified bounds for Wilf's conjecture: exact minima at small codimension, the two-left-primitive stratum and structured classes}
@@ -61,7 +61,7 @@
 Let $S$ be a numerical semigroup of depth $q$, multiplicity $m$, conductor $c$ and embedding dimension $e$.
 Write $\rho=qm-c$, $L=S\cap[0,c)$, $n=|P\cap L|$, $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $F=W_0-\rho+nL_p$.
 Let $D=m-e$ be the codimension.
-We study how lower bounds on $F$ depend on the pair $(q,D)$.
+We study how lower bounds on $F$ and on the Wilf number $W=e|L|-c$ depend on the codimension $D$ and on the structural class.
 We prove $F=n(n-1)(q-1)+q(n-1)D-nJ\ge n(n-1)(q-1)-qD$, where $J$ is a level sum over the decomposable Ap\'ery elements.
 Equality holds exactly when every decomposable Ap\'ery element lies in the top level.
 We prove a piecewise-linear bound $F_{\mathrm{band}}(q,n,D)$ that interpolates the band numbers between the knot codimensions $D_k$.
@@ -76,7 +76,10 @@ For general $D$ the bound is sharp for even $q$ with $n\ge D+1$ and for odd $q$ 
 For $n=2$ we prove $1\le D\le q-1$ and $F\ge f(q,D)=2\lceil q/(D+1)\rceil-D-3+\gcd(q,D+1)$.
 For $n=2$ and $D\ge2$ we prove $J\le qD-D(D-1)/2<qD$, so equality in the codimension bound is impossible.
 The bound is attained for every $q\ge4$ and $1\le D\le q-1$, and it is strictly stronger than the band relaxation for $D\ge2$.
-We classify near-attainment of the band and band-polytope bounds for $n=2$ and $4\le q\le120$.
+We prove $f(q,D)\ge4-q$, with equality exactly at $D=q-2$ or $(q,D)=(4,3)$.
+We classify near-attainment of the band and band-polytope bounds at $n=2$ for every depth $q\ge4$, and we bound the exceptional set for any fixed excess above the sharp line.
+We prove that no $n=2$ semigroup of depth $q\ge8$ attains $\Bq_q(2)$ or $\Bq_q(2)+1$, and none of depth $q\ge10$ attains $L_q(2)$ or $L_q(2)+1$.
+We determine the exact $W_0$ minima at $n=2$: the minimum is $2$ at $D=0$, and $0$ at every $1\le D\le q-1$, attained by explicit families.
 For $n\ge3$ and $D\le3$ no near-attainment occurs.
 We treat three structured classes.
 We prove that $D=0$ holds if and only if $e=m$, if and only if every nonzero Ap\'ery element is primitive, if and only if every Kunz inequality is strict.
@@ -90,8 +93,15 @@ For symmetric semigroups of multiplicity $m\ge3$, depth $q\ge4$ and $n\ge3$ we p
 They are extremal only at $n=1$ or at the two-generated cases $\langle5,6\rangle$ and $\langle5,7\rangle$ of codimension three.
 Two-generated semigroups are classified explicitly by their depth and codimension.
 For $q\ge4$, $1\le D\le q-1$, $t=\lfloor q/(D+1)\rfloor$ and $r=q-t(D+1)$, the stratum with $n=2$ and codimension $D$ contains at most one two-generated semigroup, and it contains $\langle D+2,t(D+2)+r+1\rangle$ exactly when $\gcd(D+2,r+1)=1$.
-Pseudo-symmetric semigroups have $p_q\le1$, $e\le n+1$, and $F>0$ when $n\ge3$.
+We prove that pseudo-symmetric semigroups satisfy $p_q\le1$ and $e\le n+1$. For $n\ge3$ we prove $F>0$, so they never reach the extremal bounds.
 For $n=2$ they have $p_q=1$, $e=3$ and $D=m-3$.
+We prove that a pseudo-symmetric semigroup of depth $q\ge4$ with $n=2$ has multiplicity $3$, and it is one of two explicit families.
+Every symmetric semigroup of depth $q\ge4$ with $D=1$ has $m=n+1$ and $F=n(n-1)(q-1)-q$, and such a semigroup exists for every $q\ge4$ and $n\ge2$.
+We prove the sharp lower bound $W(S)\ge p_q\tau_{\min}(q,D+1)+\rho-(D+1)+\gcd(q,D+1)$ for $n=2$ and $D\ge1$.
+For $n=2$ and $D\ge1$ the bound gives $e=2\Rightarrow W=0$ and $e\ge3\Rightarrow W\ge1$.
+We prove that $W=1$ holds exactly for the two semigroups $\langle4,5,11\rangle$ and $\langle4,7,13\rangle$.
+We prove that in codimension zero $W=0$ holds exactly for the semigroups $T_{m,q}$, and $W=1$ holds exactly for the semigroups $T'_{m,q}$. In the strata with $n\le2$, $W=0$ holds exactly for the two-generated semigroups and the semigroups $T_{m,q}$, and $W=1$ holds exactly for $\langle4,5,11\rangle$, $\langle4,7,13\rangle$ and the semigroups $T'_{m,q}$. At depth two, $W=1$ holds exactly for the semigroups $T'_{m,2}$ and for $\langle4,5,11\rangle$.
+For a proper gluing of Wilf semigroups we prove $W(S)\ge m(S)+2$. We prove that every proper gluing of Wilf semigroups has $F\ge3$, and we show that no proper gluing attains $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ or $L_q(n)+1$. If a proper gluing has $W<0$, then at least one component has $W<0$.
 Among the structured classes, the two-generated semigroups $\langle4,7\rangle$ and $\langle6,7\rangle$ satisfy $F=0=\Bq_5(2)+1=L_5(2)+1$.
 The two-generated semigroups $\langle5,6\rangle$ and $\langle5,7\rangle$ attain $\Bq_q(2)=L_q(2)$.
 \end{abstract}
@@ -107,11 +117,15 @@ We study one quantity, the codimension $D(S)=m-e$. The number $D(S)$ counts the 
 
 We next prove a piecewise-linear bound $F_{\rm band}(q,n,D)$ in the codimension (Theorem \ref{thm:bandinterp}). It interpolates the band numbers between the knot codimensions $D_k$, coincides with $n(n-1)(q-1)-qD$ for small $D$, and lies above $\Bq_q(n)$. For concentrated profiles it combines with the band-polytope bound $L_q(n)$ into a maximum of two bounds (Corollary \ref{cor:bandmax}).
 
-We then determine the exact minimum of $F$ at codimensions zero, one, two and three (Theorems \ref{thm:D2}, \ref{thm:D3} and the corollaries of Theorem \ref{thm:codimbound}). For general $D$ we prove sharpness of the relaxation by explicit Kunz families in two regimes (Theorems \ref{thm:sharpeven} and \ref{thm:sharpodd}). At $n=2$ the relaxation is never sharp for $D\ge2$ (Proposition \ref{prop:n2obstruction}). We prove the sharp $n=2$ bound $F\ge f(q,D)$ and its attainment for every $q\ge4$ and $1\le D\le q-1$ (Theorems \ref{thm:n2bound} and \ref{thm:n2attain}). We also classify near-attainment of the band and band-polytope bounds at $n=2$ for $4\le q\le120$ (Theorem \ref{thm:n2near}). For $n\ge3$ and $D\le3$ no near-attainment occurs (Theorem \ref{thm:n3noattain}).
+We then determine the exact minimum of $F$ at codimensions zero, one, two and three (Theorems \ref{thm:D2}, \ref{thm:D3} and the corollaries of Theorem \ref{thm:codimbound}). For general $D$ we prove sharpness of the relaxation by explicit Kunz families in two regimes (Theorems \ref{thm:sharpeven} and \ref{thm:sharpodd}). At $n=2$ the relaxation is never sharp for $D\ge2$ (Proposition \ref{prop:n2obstruction}). We prove the sharp $n=2$ bound $F\ge f(q,D)$ and its attainment for every $q\ge4$ and $1\le D\le q-1$ (Theorems \ref{thm:n2bound} and \ref{thm:n2attain}). We prove $f(q,D)\ge4-q$ and classify near-attainment of the band and band-polytope bounds at $n=2$ for every depth (Lemma \ref{lem:n2sharpall}, Lemma \ref{lem:gapmono} and Theorem \ref{thm:n2near}). We also bound the exceptional set for any fixed excess above the sharp line (Theorem \ref{thm:n2excess} and Corollary \ref{cor:n2nearbeyond}). We determine the exact $W_0$ minima in the $n=2$ strata (Theorems \ref{thm:n2W0zero} and \ref{thm:n2W0min}). For $n\ge3$ and $D\le3$ no near-attainment occurs (Theorem \ref{thm:n3noattain}).
 
-Finally we locate three classical classes in the stratification. Semigroups of maximal embedding dimension and Arf semigroups form the stratum $D=0$ (Theorems \ref{thm:MEDchar} and \ref{thm:ArfMED}). Symmetric semigroups of depth at least four have a rigid top level and satisfy $p_q=0$, $W_0=W=(n-2)c/2$ (Theorems \ref{thm:symtop} and \ref{thm:symW}). Two-generated semigroups are classified by their depth and codimension (Theorems \ref{thm:twogen} and \ref{thm:twogenstratum}). Pseudo-symmetric semigroups satisfy $p_q\le1$ and $e\le n+1$ (Theorem \ref{thm:psym}). For $n\ge3$ both classes have $F>0$, and they never reach the extremal bounds (Theorems \ref{thm:symbound} and \ref{thm:psymbound}).
+We next locate the classical classes in the stratification. Semigroups of maximal embedding dimension and Arf semigroups form the stratum $D=0$ (Theorems \ref{thm:MEDchar} and \ref{thm:ArfMED}). Symmetric semigroups of depth at least four have a rigid top level and satisfy $p_q=0$, $W_0=W=(n-2)c/2$ (Theorems \ref{thm:symtop} and \ref{thm:symW}). We prove that symmetric semigroups with $D=1$ exist for every pair $(q,n)$ and have a fixed value (Theorems \ref{thm:symD1real} and \ref{thm:symD1exist}). Two-generated semigroups are classified by their depth and codimension (Theorems \ref{thm:twogen} and \ref{thm:twogenstratum}). Pseudo-symmetric semigroups satisfy $p_q\le1$ and $e\le n+1$ (Theorem \ref{thm:psym}). We prove that a pseudo-symmetric semigroup with $n=2$ has multiplicity three and belongs to one of two families (Theorem \ref{thm:psymn2class}). For $n\ge3$ both classes have $F>0$, and they never reach the extremal bounds (Theorems \ref{thm:symbound} and \ref{thm:psymbound}).
 
-Section \ref{sec:recall} fixes the notation and recalls the series bounds. Section \ref{sec:codim} proves the codimension identity and the band interpolation. Section \ref{sec:minima} proves the exact minima and the sharp families. Section \ref{sec:n2} proves the $n=2$ theorem and the near-attainment classification. Section \ref{sec:classes} treats the structured classes. Section \ref{sec:checks} records the exact checks and the open problems.
+We next study equality and defect one in the strata. We prove the sharp lower bound on the Wilf number at $n=2$ (Theorem \ref{thm:n2Wbound}). It implies $W\ge1$ when $e\ge3$ (Corollary \ref{cor:n2We3}), and it identifies the only two semigroups with $W=1$ at $n=2$ (Theorem \ref{thm:n2Wone}). We classify $W=0$ and $W=1$ in the stratum $D=0$ (Theorems \ref{thm:weqD0zero} and \ref{thm:weqD0one}), in the strata $n\le2$ (Theorems \ref{thm:weqn2zero} and \ref{thm:weqn2one}) and at depth two (Theorem \ref{thm:weqq2one}).
+
+We next treat proper gluings. We recall the gluing formulas of the series (Theorem \ref{thm:gluingformulas}, Corollary \ref{cor:gluingeliahou} and Lemma \ref{lem:gluinge}) and prove the sharp bound $W\ge m+2$ for a proper gluing of Wilf semigroups (Theorem \ref{thm:gluingbound}). We deduce that every such gluing has $F\ge3$ (Corollary \ref{cor:gluingF}) and that no proper gluing attains the four extremal values (Corollary \ref{cor:gluingnoattain}).
+
+Section \ref{sec:recall} fixes the notation and recalls the series bounds. Section \ref{sec:codim} proves the codimension identity and the band interpolation. Section \ref{sec:minima} proves the exact minima and the sharp families. Section \ref{sec:n2} proves the $n=2$ theorem, the all-depth near-attainment classification and the $W_0$ minima. Section \ref{sec:classes} treats the structured classes. Section \ref{sec:equality} proves the bounds on $W$ and the equality and defect-one classifications. Section \ref{sec:gluing} treats proper gluings. Section \ref{sec:checks} records the exact checks and the open problems.
 
 \section{Notation and recalled results}
 \label{sec:recall}
@@ -160,6 +174,16 @@ For integers $q\ge4$ and $1\le D\le q-1$ put
 \[
 f(q,D):=2\Bigl\lceil\frac{q}{D+1}\Bigr\rceil-D-3+\gcd(q,D+1).
 \]
+For integers $q\ge4$ and $1\le D\le q-1$ we also put $R:=D+1$,
+\[
+\tau_{\min}(q,R):=\frac{q(R-1)-R+\gcd(q,R)}{2},\qquad g_B(q):=4-q-\Bq_q(2),
+\]
+\[
+g_L(q):=4-q-L_q(2).
+\]
+For integers $k\ge0$ put $Q_B(k):=\min\{q\ge4:g_B(q)>k\}$ and $Q_L(k):=\min\{q\ge4:g_L(q)>k\}$.
+For integers $m\ge2$ and $q\ge1$ put $T_{m,q}:=\{0,m,\dots,(q-1)m\}\cup[qm,\infty)$.
+For integers $m\ge3$ and $q\ge2$ put $T'_{m,q}:=\{0,m,\dots,(q-1)m\}\cup[qm-1,\infty)$.
 
 We recall the Eliahou--Fromentin identities for the Ap\'ery numbers.
 
@@ -180,6 +204,20 @@ Let $S$ be a numerical semigroup of depth $q$ and put $p_q=|P\cap[c,c+m)|$. Then
 \[
 W(S)=W_0(S)+p_q(|L|-q).
 \]
+\end{proposition}
+
+We next recall two standard characterizations used in Section \ref{sec:classes}.
+
+\begin{proposition}[{\cite[Proposition 15]{AssiGarciaSanchez2016}}]
+\label{prop:recsymapery}
+Let $S$ be symmetric with multiplicity $m$ and Ap\'ery set $X$ with maximum $W_{\max}$. If $i+j$ is the residue of $W_{\max}$ modulo $m$, then $w_i+w_j=W_{\max}$.
+\end{proposition}
+
+We next recall the symmetry of two-generated semigroups.
+
+\begin{proposition}[{\cite[Corollary 8]{AssiGarciaSanchez2016}}]
+\label{prop:rectwogensym}
+Every two-generated numerical semigroup is symmetric.
 \end{proposition}
 
 We next recall the band expansion of $F$.
@@ -349,15 +387,14 @@ The value $k=q-1$ in Theorem \ref{thm:bandmin} gives $F_{q-1}(q,n)=\Phi_q(n)$, s
 because $(n+1)(n+2)-6n=(n-1)(n-2)>0$. Hence $\Phi_q(n)<0$.
 \end{proof}
 
-We next record the floor-sum identity used at $n=2$.
+We next compute the ceiling sum that controls the level sum in the proof of Theorem \ref{thm:n2bound}.
 
 \begin{lemma}
 \label{lem:floorsum}
-For integers $q\ge1$ and $R\ge1$ one has
+For integers $q\ge1$ and $R\ge1$, the ceiling sum that bounds the level sum $J$ in the two-left-primitive stratum is
 \[
 \sum_{r=1}^{R}\Bigl\lceil\frac{rq}{R}\Bigr\rceil=\frac{q(R+1)+R-\gcd(q,R)}{2}.
 \]
-The sum is used in the proof of Theorem \ref{thm:n2bound}.
 \end{lemma}
 
 \begin{proof}
@@ -444,7 +481,7 @@ F(S)\ \ge\ F_{\rm band}(q,n,D):=(1-\theta)\Bq_q^{(k)}(n)+\theta\Bq_q^{(k+1)}(n).
 \end{theorem}
 
 \begin{proof}
-If $n=1$, then $B_r=0$, $D_q=0$ and $D=0$. Theorem \ref{thm:band} gives $F\ge\Bq_q(1)=0=F_{\rm band}(q,1,0)$. Assume now that $n\ge2$. Put $W_r=q+1-r$, $T_r=h_r^{(W_r)}=B_r\lambda_{r,W_r}$ and $\rho_r=T_r/B_r\in[0,1]$. For $r<s$ and any $w\le W_s$, Lemma \ref{lem:lambda} gives $\lambda_{r,w}\ge\lambda_{s,w}$; at $w=W_s$ this yields $\lambda_{r,W_s}\ge\rho_s$. For each $s>r$ the index $W_s$ lies in $\{1,\dots,W_r-1\}$. Lemma \ref{lem:lambda} gives $\lambda_{r,w}\ge0$, so summing over $s$ yields
+If $n=1$, then $B_r=0$, $D_q=0$ and $D=0$. Theorem \ref{thm:band} gives $F\ge\Bq_q(1)=0=F_{\rm band}(q,1,0)$. Assume now that $n\ge2$. Put $W_r=q+1-r$, $T_r=h_r^{(W_r)}=B_r\lambda_{r,W_r}$ and $\rho_r=T_r/B_r\in[0,1]$. For $r<s$ and any $w\le W_s$, Lemma \ref{lem:lambda} gives $\lambda_{r,w}\ge\lambda_{s,w}$; at $w=W_s$ this yields $\lambda_{r,W_s}\ge\rho_s$. For each $s>r$ the index $W_s$ lies in $\{1,\dots,W_r-1\}$. Lemma \ref{lem:lambda} gives $\lambda_{r,w}\ge0$, so the sum over $s$ yields
 \[
 \sum_{w=1}^{W_r-1}\lambda_{r,w}\ \ge\ \sum_{s=r+1}^{q}\rho_s.
 \]
@@ -581,7 +618,7 @@ Suppose $n=2$ and $D\ge2$. Then $J\le qD-D(D-1)/2<qD$. So equality in Theorem \r
 \end{proposition}
 
 \begin{proof}
-Here $B=P\cap L\setminus\{m\}$ has one element $u$ with $u>m$. Every decomposable Ap\'ery element is a sum of at least two copies of $u$. If $ru\in X$ and $1\le r'<r$, then $r'u\in X$: otherwise $r'u-m\in S$, whence $ru-m=(r-r')u+(r'u-m)\in S$, contradicting $ru\in X$. Hence the decomposable Ap\'ery elements are $2u,\dots,Ru$ for some $R$, and $D=R-1$. Let $j_r$ be the level of $ru$. Since $u\ge m+1$, we have $j_{r+1}\ge j_r+1$. Also $j_R\le q$. Thus
+Here $B=P\cap L\setminus\{m\}$ has one element $u$ with $u>m$. Every decomposable Ap\'ery element is a sum of at least two copies of $u$. If $ru\in X$ and $1\le r'<r$, then $r'u\in X$: otherwise $r'u-m\in S$, so $ru-m=(r-r')u+(r'u-m)\in S$, contradicting $ru\in X$. Hence the decomposable Ap\'ery elements are $2u,\dots,Ru$ for some $R$, and $D=R-1$. Let $j_r$ be the level of $ru$. Since $u\ge m+1$, we have $j_{r+1}\ge j_r+1$. Also $j_R\le q$. Thus
 \[
 J=\sum_{r=2}^R j_r\le\sum_{r=2}^R\bigl(q-R+r\bigr)=qD-\frac{D(D-1)}{2}.
 \]
@@ -610,7 +647,7 @@ Hence $j_r\le r+\lceil r(q-R)/R\rceil=\lceil rq/R\rceil$. Therefore
 \[
 J=\sum_{r=2}^R j_r\le\sum_{r=2}^R\Bigl\lceil\frac{rq}{R}\Bigr\rceil.
 \]
-By Lemma \ref{lem:floorsum}, subtracting the term $r=1$,
+By Lemma \ref{lem:floorsum}, after we subtract the term $r=1$, we get
 \[
 J\le\frac{q(R+1)+R-\gcd(q,R)}{2}-\Bigl\lceil\frac qR\Bigr\rceil.
 \]
@@ -647,11 +684,51 @@ We next compare the sharp bound with the band relaxation.
 At $n=2$ the band relaxation of Theorem \ref{thm:bandinterp} is not sharp for $D\ge2$. For example, $q=7$ and $D=2$ give $F_{\rm band}=0$, while $f(7,2)=2$. The obstruction is the strict growth of the levels of the powers $ru$.
 \end{remark}
 
-We next classify near-attainment at $n=2$.
+We next prove the sharp lower bound on $f$ and the monotonicity of the gaps above it.
+
+\begin{lemma}
+\label{lem:n2sharpall}
+For integers $q\ge4$ and $1\le D\le q-1$ one has $f(q,D)\ge4-q$. Equality holds exactly when $D=q-2$ or $(q,D)=(4,3)$.
+\end{lemma}
+
+\begin{proof}
+Put $d=D+1\in[2,q]$. Then
+\[
+f(q,D)-(4-q)=2\Bigl\lceil\frac qd\Bigr\rceil+(q-d)-6+\gcd(q,d).
+\]
+If $d\le q-2$, then $q-d\ge2$, $\lceil q/d\rceil\ge2$ and $\gcd(q,d)\ge1$, so the right side is at least $1$. If $d=q-1$, then $\lceil q/(q-1)\rceil=2$ and $\gcd(q,q-1)=1$, so the right side is $0$. If $d=q$, then $\lceil q/q\rceil=1$ and $\gcd(q,q)=q$, so $f(q,D)=0$, which equals $4-q$ exactly when $q=4$. This proves the claim.
+\end{proof}
+
+We next record the monotonicity of the gaps above the sharp line.
+
+\begin{lemma}
+\label{lem:gapmono}
+Let $g_B(q)=4-q-\Bq_q(2)$ and $g_L(q)=4-q-L_q(2)$. Then $g_L$ is strictly increasing for $q\ge10$, with $g_L(9)=1$ and $g_L(10)=2$. Also $g_B$ is strictly increasing for $q\ge7$, with $g_B(7)=1$ and $g_B(8)=2$.
+\end{lemma}
+
+\begin{proof}
+For $q\ge10$, writing $m=q-2\ge8$ and using Theorem \ref{thm:n2forms},
+\[
+\begin{aligned}
+g_L(q+1)-g_L(q)&=-1+\Bigl\lfloor\frac{(m+1)^2}{8}\Bigr\rfloor\\
+&\quad-\Bigl\lfloor\frac{m^2}{8}\Bigr\rfloor\ge -1+\Bigl\lfloor\frac{2m+1}{8}\Bigr\rfloor\ge1.
+\end{aligned}
+\]
+The proof for $g_B$ is the same modulo $4$. With $m=q-3\ge4$,
+\[
+\begin{aligned}
+g_B(q+1)-g_B(q)&=-1+\Bigl\lfloor\frac{(m+1)^2}{4}\Bigr\rfloor\\
+&\quad-\Bigl\lfloor\frac{m^2}{4}\Bigr\rfloor\ge -1+\Bigl\lfloor\frac{2m+1}{4}\Bigr\rfloor\ge1.
+\end{aligned}
+\]
+The initial values $g_L(9)=1$, $g_L(10)=2$, $g_B(7)=1$ and $g_B(8)=2$ are direct.
+\end{proof}
+
+We next prove the complete near-attainment tables for all depths.
 
 \begin{theorem}
 \label{thm:n2near}
-Let $q\ge4$, $n=2$ and $1\le D\le q-1$, and put $f=f(q,D)$. For $4\le q\le120$ one has:
+Let $q\ge4$, $n=2$ and $1\le D\le q-1$, and put $f=f(q,D)$. Then
 \[
 \begin{aligned}
 f=\Bq_q(2)&\iff (q,D)\in\{(4,2),(4,3),(5,3),(6,4)\},\\
@@ -663,7 +740,97 @@ f=L_q(2)+1&\iff (q,D)\in\{(5,2),(5,4),(7,4),(9,7)\}.
 \end{theorem}
 
 \begin{proof}
-The lower bound $F\ge f$ is Theorem \ref{thm:n2bound}. The formulas $\Bq_q(2)=-\lfloor(q-3)^2/4\rfloor$ and $L_q(2)=-\lfloor(q-2)^2/8\rfloor$ are Theorem \ref{thm:n2forms}. The four equality tables are exact finite checks of the closed-form function $f$ against these two formulas. The checks cover all $4\le q\le120$ and $1\le D\le q-1$, and they verify the two closed forms against the definitions of $\Bq_q(2)$ and $L_q(2)$ for the same range. Section \ref{sec:checks} records the counts.
+The formulas $\Bq_q(2)=-\lfloor(q-3)^2/4\rfloor$ and $L_q(2)=-\lfloor(q-2)^2/8\rfloor$ are Theorem \ref{thm:n2forms}. By Lemma \ref{lem:n2sharpall}, $f(q,D)\ge4-q$. For $q\ge8$, Lemma \ref{lem:gapmono} gives $4-q\ge\Bq_q(2)+2$, so $f$ is not $\Bq_q(2)$ or $\Bq_q(2)+1$. For $q\ge10$, Lemma \ref{lem:gapmono} gives $4-q\ge L_q(2)+2$, so $f$ is not $L_q(2)$ or $L_q(2)+1$. The remaining pairs have $4\le q\le7$ for $\Bq_q(2)$ and $4\le q\le9$ for $L_q(2)$. They are checked by exact integer evaluation of $f$ against the two closed forms. Section \ref{sec:checks} records the counts.
+\end{proof}
+
+We next record the finite thresholds for a fixed excess above the sharp line.
+
+\begin{theorem}
+\label{thm:n2excess}
+Fix an integer $k\ge0$ and put $Q_B(k)=\min\{q\ge4:g_B(q)>k\}$ and $Q_L(k)=\min\{q\ge4:g_L(q)>k\}$. For every $q\ge Q_B(k)$ one has $f(q,D)>\Bq_q(2)+k$, and for every $q\ge Q_L(k)$ one has $f(q,D)>L_q(2)+k$. The solution set of either equality $f(q,D)=\Bq_q(2)+k$ or $f(q,D)=L_q(2)+k$ is finite.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:n2sharpall}, $f(q,D)\ge4-q$. The condition $q\ge Q_B(k)$ means $g_B(q)>k$, that is, $4-q>\Bq_q(2)+k$. Hence $f(q,D)>\Bq_q(2)+k$. The proof for $L_q(2)$ is the same. Both gaps tend to infinity by Lemma \ref{lem:gapmono}, so the two thresholds exist. The solution set of either equality lies in $4\le q<Q_B(k)$ or $4\le q<Q_L(k)$, hence is finite.
+\end{proof}
+
+We next show that no $n=2$ semigroup at large depth attains the four values.
+
+\begin{corollary}
+\label{cor:n2nearbeyond}
+Let $S$ have depth $q\ge4$ and $n=|P\cap L|=2$. If $q\ge8$, then $F(S)>\Bq_q(2)+1$. If $q\ge10$, then $F(S)>L_q(2)+1$.
+\end{corollary}
+
+\begin{proof}
+If $D=0$, then Corollary \ref{cor:D0} gives $F=2(q-1)$. Since $q\ge8$, this is positive, while $\Bq_q(2)+1\le1$ by Lemma \ref{lem:phineg} and Theorem \ref{thm:chain}. If $D\ge1$, Theorem \ref{thm:n2bound} gives $F\ge f(q,D)$. Lemma \ref{lem:n2sharpall} and Lemma \ref{lem:gapmono} give $f(q,D)\ge4-q\ge\Bq_q(2)+2$ for $q\ge8$. The proof for $L_q(2)$ is the same with $q\ge10$.
+\end{proof}
+
+We next determine the exact minima of $W_0$ in the $n=2$ strata. We first treat $D=0$.
+
+\begin{theorem}
+\label{thm:n2W0zero}
+Let $S$ have depth $q\ge4$, $n=|P\cap L|=2$ and $D=0$. Then $W_0(S)\ge2$. For every $q\ge4$ the value $W_0=2$ is attained by the Ap\'ery set $X=\{0,3q-2,3q+2\}$ with $m=3$ and $\rho=0$.
+\end{theorem}
+
+\begin{proof}
+If $D=0$, then $e=m$, so all $m-1$ nonzero Ap\'ery elements are primitive by Theorem \ref{thm:MEDchar}. Since $n=2$, exactly one nonzero Ap\'ery element $u$ lies below $c$. Write its level as $j=\lfloor(u+\rho)/m\rfloor\in[1,q-1]$. The other $m-2$ nonzero Ap\'ery elements lie in $I_q$. Hence $p_q=m-2$, $d_q=m-p_q=2$ and $|L|=q+(q-j)=2q-j$. Therefore
+\[
+W_0=2|L|-q d_q+\rho=2(2q-j)-2q+\rho=2q-2j+\rho\ge2,
+\]
+because $j\le q-1$ and $\rho\ge0$. For the family $X=\{0,3q-2,3q+2\}$ with $m=3$, the residues are $0,1,2$, and $\max X=3q+2$ gives $c=3q$ and $\rho=0$. Any sum of two nonzero Ap\'ery elements is at least $2(3q-2)>3q+2$ for $q\ge3$, so $X$ is closed and all its nonzero elements are primitive. Thus $D=0$, $n=2$, and $j=q-1$ gives $W_0=2$.
+\end{proof}
+
+We next recall the sign of $W_0$ at $n=2$.
+
+\begin{theorem}[{\cite[Theorem 1.1]{WilfN2}}]
+\label{thm:recW0n2}
+Let $S$ be a numerical semigroup with depth $q\ge2$ and $|P\cap L|=2$. Then $W_0(S)\ge0$.
+\end{theorem}
+
+We next record the recalled pairing lemma used in Case B.
+
+\begin{lemma}[{\cite[Lemma 3.2]{WilfN2}}]
+\label{lem:recpairing}
+Let $m\ge2$, $0\le\rho<m$, $1\le a<m$, $d=m/\gcd(m,a)$ and $2\le u\le d-1$. Put $b_r=\lfloor(ra+\rho)/m\rfloor$. Then
+\[
+\sum_{r=1}^{u-1}(b_r+b_{u-r})\le(u-1)b_u+\rho.
+\]
+\end{lemma}
+
+We next construct the families that attain $W_0=0$ in every stratum $D\ge1$.
+
+\begin{theorem}
+\label{thm:n2W0min}
+For every $q\ge4$ and every $1\le D\le q-1$ there is a numerical semigroup of depth $q$ with $|P\cap L|=2$, codimension $D$ and $W_0=0$.
+\end{theorem}
+
+\begin{proof}
+Write $u:=D+1\in\{2,\dots,q\}$ and $B:=q-u+1\ge1$. We build integers $m,a>0$, $\rho\in[0,m-1]$ and $x:=m+a$ such that, with $c=qm-\rho$, the Ap\'ery set is
+\[
+X=\{rx:0\le r\le u\}\cup\{\,c+((s-c)\bmod m):s\notin\{rx\bmod m:0\le r\le u\}\,\}.
+\]
+Put $R_r:=(ra+\rho)\bmod m$ and $b_r:=\lfloor(ra+\rho)/m\rfloor$. The level of $rx$ is $j_r=r+b_r$, because $rx+\rho=rm+ra+\rho$.
+
+*Case A: $g:=\gcd(q+1,u)=1$.* Take $\rho=0$ and $b:=q-u$. Let $s_r:=rb\bmod u\in\{0,\dots,u-1\}$. Since $\gcd(b+1,u)=\gcd(q+1,u)=1$, we have $s_r\ne u-r$ for $1\le r\le u-1$. For $s_r\ne0$ put $c_r:=\min\{(u-s_r)/r,s_r/(u-r)\}$ and $M:=\max\{c_r:s_r\ne0\}<1$. Choose a rational $\theta\in(M,1)$ with a prime denominator $q_0>u$ and put $\alpha=(b+\theta)/u=a/m$ in lowest terms. Then $q_0\mid m$, so $m/\gcd(m,a)>u$. For $s_r\ne0$ one computes $b_r=k_r+\mathbf 1_{\{\theta\ge(u-s_r)/r\}}$ and $b_{u-r}=b-k_r-1+\mathbf 1_{\{\theta\ge s_r/(u-r)\}}$, where $k_r=\lfloor rb/u\rfloor$. At least one indicator is $1$ because $\theta\ge M$, and both are not $1$ because $\theta<1$. Hence $b_r+b_{u-r}=b$ for $1\le r\le u-1$, and $b_u=\lfloor u\alpha\rfloor=b$.
+
+*Case B: $g:=\gcd(q+1,u)\ge2$.* Note that $g=\gcd(B,u)$. Choose an integer $m>ug$ with $mB\equiv g\pmod u$ and $\gcd(m,g)=1$. Such $m$ exist by the Chinese remainder theorem and by taking $m$ large. Then $\gcd(m,u)=1$. Put $\rho:=g-1$ and $a:=(mB-g)/u\in\mathbb Z_{>0}$. Then $ua+\rho=mB-1$, so $b_u=B-1=q-u$ and $R_u=m-1$. Also $\gcd(m,a)=1$: if $p\mid m$ and $p\mid a$, then $p\mid ua$ and $p\mid mB$, so $p\mid g$, a contradiction. Thus $m/\gcd(m,a)=m>ug\ge u+1>u$. For $t=0,\dots,g-2$ put $r_t:=(u/g)(g-1-t)\in\{1,\dots,u-1\}$. Then $r_tg=u(g-1-t)$, and $ua=mB-g$ gives $u(r_ta+\rho)\equiv-r_tg+u(g-1)=ut\pmod m$. Since $\gcd(u,m)=1$, we get $R_{r_t}=t$. Hence $\{0,\dots,\rho-1\}\subseteq\{R_1,\dots,R_{u-1}\}$.
+
+In both cases the residues $rx\bmod m$ for $0\le r\le u$ are distinct: if $ra\equiv r'a\pmod m$ with $0\le r<r'\le u$, then $m/\gcd(m,a)$ divides $r'-r<u$, which is impossible. Also $ux\in I_q$: in Case A we have $ux=m(u+b+\theta)=m(q+\theta)\in[qm,qm+m)$; in Case B we have $ux=c+m-1$. The set $X$ has one element per residue class modulo $m$, so it has $m$ elements. Every element of $X$ is at most $c+m-1$. The residue $m-1$ is either not among the chain residues or equals the residue of $ux$. In both cases $c+m-1\in X$, so $\max X=c+m-1$. Every sum of two nonzero elements of $X$ either stays in the chain or is at least $c+m$. Hence $X$ is the Ap\'ery set of a numerical semigroup with conductor $c$. The only primitive elements below $c$ are $m$ and $x$, so $n=2$. The decomposable nonzero Ap\'ery elements are $2x,\dots,ux$, so $D=u-1$ and $d_q=u+1$. Thus $|L|=q+\sum_{r=1}^u(q-j_r)$, and
+\[
+W_0=2|L|-q(u+1)+\rho=(u+1)(q-u)-2\sum_{r=1}^u b_r+\rho.
+\]
+In Case A, the identity $b_r+b_{u-r}=b_u$ for $1\le r\le u-1$ gives $2\sum_{r=1}^u b_r=(u+1)b_u$, so $W_0=0$. In Case B, put $s_0:=\rho+R_u-m=\rho-1$. The residues $R_r$ with $R_r\le s_0$ are exactly $0,\dots,\rho-1$, so exactly $\rho$ indices $r\in\{1,\dots,u-1\}$ satisfy $R_r\le s_0$. The argument of Lemma \ref{lem:recpairing} shows that each remaining index contributes $1$ to the count of $r$ with $R_r>s_0$, so the inequality in Lemma \ref{lem:recpairing} is an equality. Hence $2\sum_{r=1}^u b_r=(u+1)b_u+\rho$, and again $W_0=0$.
+\end{proof}
+
+We next deduce the exact minimum of $W_0$ in every $n=2$ stratum.
+
+\begin{corollary}
+\label{cor:n2W0min}
+For every $q\ge4$ and $1\le D\le q-1$ the minimum of $W_0(S)$ over semigroups of depth $q$ with $|P\cap L|=2$ and codimension $D$ is $0$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:recW0n2} gives $W_0\ge0$, and Theorem \ref{thm:n2W0min} gives a semigroup with $W_0=0$.
 \end{proof}
 
 We next show that no near-attainment occurs for $n\ge3$ and $D\le3$.
@@ -684,7 +851,7 @@ For $D=0$ Corollary \ref{cor:D0} gives $F=n(n-1)(q-1)$. For $D=1,2,3$ Theorem \r
 \section{Structured classes in the codimension stratification}
 \label{sec:classes}
 
-This section locates three classical classes of numerical semigroups in the stratification by the codimension $D$. We first treat semigroups of maximal embedding dimension and Arf semigroups.
+This section places three classical classes of numerical semigroups in the stratification by the codimension $D$. We first treat semigroups of maximal embedding dimension and Arf semigroups.
 
 \begin{theorem}
 \label{thm:MEDchar}
@@ -765,7 +932,7 @@ Let $S$ be symmetric of multiplicity $m\ge3$ and depth $q\ge4$. Then $|L|=c/2$, 
 \end{theorem}
 
 \begin{proof}
-Theorem \ref{thm:recsym} gives $|L|=c/2$ and $|X_q|=1$. Since the largest Ap\'ery element lies in $I_q$, this gives $X\cap I_q=\{\max X\}$. Put $W_{\max}:=\max X$. The Ap\'ery set of a symmetric semigroup satisfies $w_i+w_j=W_{\max}$ whenever $i+j$ is the residue of $W_{\max}$ modulo $m$ \cite[Proposition 15]{AssiGarciaSanchez2016}. Since $m\ge3$, we can choose a nonzero residue $i$ whose partner $j$ is also nonzero. Then $W_{\max}=w_i+w_j$ is a sum of two positive elements of $S$, so it is decomposable. Any primitive element in $I_q$ lies in $X_q$ by Lemma \ref{lem:kunz}, so it equals $W_{\max}$; this is impossible because $W_{\max}$ is decomposable. Hence $p_q=0$. Every primitive element lies in $[0,c+m)$, so $P$ is the disjoint union of $P\cap L$ and $P_q$, and $e=n$. Since $S\ne\mathbb N$ and $m\ge3$, we have $e\ge2$. The decomposable element $W_{\max}$ shows $D\ge1$.
+Theorem \ref{thm:recsym} gives $|L|=c/2$ and $|X_q|=1$. Since the largest Ap\'ery element lies in $I_q$, this gives $X\cap I_q=\{\max X\}$. Put $W_{\max}:=\max X$. By Proposition \ref{prop:recsymapery}, $w_i+w_j=W_{\max}$ whenever $i+j$ is the residue of $W_{\max}$ modulo $m$. Since $m\ge3$, we can choose a nonzero residue $i$ whose partner $j$ is also nonzero. Then $W_{\max}=w_i+w_j$ is a sum of two positive elements of $S$, so it is decomposable. Any primitive element in $I_q$ lies in $X_q$ by Lemma \ref{lem:kunz}, so it equals $W_{\max}$; this is impossible because $W_{\max}$ is decomposable. Hence $p_q=0$. Every primitive element lies in $[0,c+m)$, so $P$ is the disjoint union of $P\cap L$ and $P_q$, and $e=n$. Since $S\ne\mathbb N$ and $m\ge3$, we have $e\ge2$. The decomposable element $W_{\max}$ shows $D\ge1$.
 \end{proof}
 
 We next compute the invariants of a symmetric semigroup in the stratification.
@@ -799,6 +966,34 @@ F(S)=n(n-1)(q-1)-q.
 
 \begin{proof}
 Theorem \ref{thm:symtop} gives $X\cap I_q=\{\max X\}$. Since $D=1$ counts the decomposable Ap\'ery elements, $\max X$ is the unique one, and its level is $q$. Hence $J=qD=q$ and Theorem \ref{thm:codimbound} gives $F=n(n-1)(q-1)+q(n-1)-nq=n(n-1)(q-1)-q$.
+\end{proof}
+
+We next determine the form of a symmetric semigroup with codimension one.
+
+\begin{theorem}
+\label{thm:symD1real}
+Let $S$ be symmetric of depth $q\ge4$ with $D=1$. Then $m=n+1$, $e=n$, $p_q=0$, $J=q$ and $W_0=W=(n-2)c/2$.
+\end{theorem}
+
+\begin{proof}
+If $m=2$, then $S=\langle2,2q+1\rangle$ has $e=2=m$, so $D=0$, a contradiction. Thus $m\ge3$. Theorem \ref{thm:symtop} gives $X\cap I_q=\{\max X\}$, $p_q=0$ and $e=n\ge2$. Since $D=m-e=m-n=1$, we get $m=n+1$. The number $D=1$ counts the decomposable nonzero Ap\'ery elements, and Theorem \ref{thm:symtop} shows that the unique one is $\max X\in I_q$. Hence $b_q=1$, $b_j=0$ for $j<q$ and $J=q$. Corollary \ref{cor:symD1} gives $F=n(n-1)(q-1)-q$, and Theorem \ref{thm:symW} gives $W_0=W=(n-2)c/2$.
+\end{proof}
+
+We next show that this stratum is not empty for every pair $(q,n)$.
+
+\begin{theorem}
+\label{thm:symD1exist}
+For every $q\ge4$ and $n\ge2$ there is a symmetric semigroup of depth $q$ with $D=1$ and $|P\cap L|=n$. It is given with $m=n+1$ by the Kunz vector $k=(0,a,\dots,a,2a)$ for $q=2a\ge4$, and by $k=(0,2a+1,a,\dots,a)$ for $q=2a+1\ge5$.
+\end{theorem}
+
+\begin{proof}
+We first treat $q=2a\ge4$. Let $m\ge3$, $n=m-1$ and $a\ge2$, and put $k_0=0$, $k_i=a$ for $1\le i\le m-2$ and $k_{m-1}=2a$. Let $1\le i,j\le m-1$, $s=(i+j)\bmod m$ and $\varepsilon=\mathbf 1_{i+j\ge m}$. We check $k_i+k_j+\varepsilon\ge k_s$. If $s=0$, the right side is $0$. If $1\le s\le m-2$, then $k_s=a$; since every $k_i\ge a$, the left side is at least $2a>a$. If $s=m-1$, then $k_s=2a$. Since $2\le i+j\le2m-2$ and $i+j\equiv m-1\pmod m$, we must have $i+j=m-1$. Then $i,j\le m-2$, so $k_i=k_j=a$ and the left side is $2a$, equality. Thus the only tight index is $m-1$. Hence $D=1$, the unique decomposable Ap\'ery element is $w_{m-1}=m-1+2am$, $c=2am=qm$, $\rho=0$ and $J=q$.
+
+The primitive set is $P=\{m\}\cup\{w_i:1\le i\le m-2\}$, because those $w_i$ are not tight and are all below $c$. Hence $e=m-1=n$ and $p_q=0$. Their levels are $\operatorname{lev}(m)=1$ and $\operatorname{lev}(w_i)=a$, so $L_p=(a-1)(m-2)$. The Ap\'ery levels are $\alpha_0=1$, $\alpha_a=m-2$ and $\alpha_q=1$, so Proposition \ref{prop:45} gives $|L|=q+(q-a)(m-2)=am=c/2$. For $1\le i\le m-2$ put $j=m-1-i\in\{1,\dots,m-2\}$; then $w_i+w_j=i+j+m(a+a)=m-1+2am=w_{m-1}$, so the Ap\'ery set is symmetric about its maximum. Hence $S$ is symmetric. Theorem \ref{thm:symD1real} then gives $F=n(n-1)(q-1)-q$ and $W_0=W=(n-2)c/2$.
+
+We next treat $q=2a+1\ge5$. Let $m\ge3$, $n=m-1$ and $a\ge2$, and put $k_0=0$, $k_1=2a+1$ and $k_i=a$ for $2\le i\le m-1$. Let $1\le i,j\le m-1$, $s=(i+j)\bmod m$ and $\varepsilon=\mathbf 1_{i+j\ge m}$. If $i+j<m$, then $s=i+j\ge2$ and $k_s=a$. If $i,j\ge2$, the left side is $2a>a$; if one of $i,j$ equals $1$, then the left side is at least $(2a+1)+a>a$. If $i+j\ge m$, then $s=i+j-m$. For $s=0$ the right side is $0$. For $s\ge2$ the left side is at least $a+a+1>a$. For $s=1$ we have $i+j=m+1$, and neither $i$ nor $j$ equals $1$, so $i,j\in\{2,\dots,m-1\}$ and the left side is $a+a+1=2a+1=k_1$, equality. Thus the only tight index is $1$. Hence $D=1$, the unique decomposable Ap\'ery element is $w_1=1+m(2a+1)$, $c=2am+2=qm-(m-2)$, $\rho=m-2$ and $J=q$.
+
+The primitive set is $P=\{m\}\cup\{w_i:2\le i\le m-1\}$, so $e=m-1=n$ and $p_q=0$. Since $\rho=m-2$, the level of $m$ is $1$ and the level of $w_i$ is $a+1$ for $2\le i\le m-1$. Hence $L_p=a(m-2)$. The Ap\'ery levels are $\alpha_0=1$ and $\alpha_{a+1}=m-2$, so Proposition \ref{prop:45} gives $|L|=q+(q-a-1)(m-2)=am+1=c/2$. For $2\le i\le m-1$ put $j=m+1-i\in\{2,\dots,m-1\}$; then $w_i+w_j=i+j+m(a+a)=m+1+2am=w_1$, so the Ap\'ery set is symmetric about its maximum. Hence $S$ is symmetric, and Theorem \ref{thm:symD1real} gives the stated invariants.
 \end{proof}
 
 We next compute the invariants of two-generated semigroups.
@@ -886,7 +1081,7 @@ X\cap I_q=\{\max X\},\qquad p_q\le1,\qquad e\le n+1.
 \end{theorem}
 
 \begin{proof}
-Theorem \ref{thm:recpsym} gives $|L|=(c-1)/2$, $W=(e-2)|L|-1$ and $|X_q|=1$ for $q\ge3$. The equality for $W$ rewrites as $W=((e-2)c-e)/2$. Since the largest Ap\'ery element lies in $I_q$, we get $X\cap I_q=\{\max X\}$ and $p_q=|P_q|\le|X_q|=1$. Every primitive lies in $[0,c+m)$, so $P=(P\cap L)\sqcup P_q$ and $e=n+p_q\le n+1$.
+Theorem \ref{thm:recpsym} gives $|L|=(c-1)/2$, $W=(e-2)|L|-1$ and $|X_q|=1$ for $q\ge3$. The equality for $W$ becomes $W=((e-2)c-e)/2$. Since the largest Ap\'ery element lies in $I_q$, we get $X\cap I_q=\{\max X\}$ and $p_q=|P_q|\le|X_q|=1$. Every primitive lies in $[0,c+m)$, so $P=(P\cap L)\sqcup P_q$ and $e=n+p_q\le n+1$.
 \end{proof}
 
 We next bound $F$ for pseudo-symmetric semigroups with $n\ge3$.
@@ -920,7 +1115,64 @@ Let $S$ be pseudo-symmetric of depth $q\ge4$ with $n=|P\cap L|=2$. Then $p_q=1$,
 \end{theorem}
 
 \begin{proof}
-By Theorem \ref{thm:psym}, $p_q\le1$ and $e=2+p_q$. If $p_q=0$, then $e=2$, so $S$ is two-generated. A two-generated numerical semigroup is symmetric \cite[Corollary 8]{AssiGarciaSanchez2016}, which contradicts $t(S)=2$ from Theorem \ref{thm:recpsym}. Hence $p_q=1$, $e=3$ and $D=m-e=m-3$. If $m=3$, then $D=0$ and Corollary \ref{cor:D0} gives $F=2(q-1)>0$.
+By Theorem \ref{thm:psym}, $p_q\le1$ and $e=2+p_q$. If $p_q=0$, then $e=2$, so $S$ is two-generated. By Proposition \ref{prop:rectwogensym}, $S$ is symmetric, which contradicts $t(S)=2$ from Theorem \ref{thm:recpsym}. Hence $p_q=1$, $e=3$ and $D=m-e=m-3$. If $m=3$, then $D=0$ and Corollary \ref{cor:D0} gives $F=2(q-1)>0$.
+\end{proof}
+
+We next show that the multiplicity three case is the only case.
+
+\begin{lemma}
+\label{lem:psymn2apery}
+Assume $S$ is pseudo-symmetric of depth $q\ge4$ with $n=2$. Put $R:=\max\{r\ge1:ru\in X\}$. Then $R=m-2$, $X=\{0,u,2u,\dots,(m-2)u\}\cup\{v\}$, and $ku<c$ for every $1\le k\le m-2$.
+\end{lemma}
+
+\begin{proof}
+By Theorem \ref{thm:psymn2}, $p_q=1$, $e=3$ and $D=m-3$. Write $P=\{m,u,v\}$ with $m<u<c\le v<c+m$ and $v=W_{\max}=c+m-1$. Every decomposable nonzero Ap\'ery element is a sum of at least two copies of $B=\{u\}$. The element $m$ cannot be a summand, because $x-m\in S$ contradicts $x\in X$. A sum involving $v$ and another positive element is at least $v+u\ge c+m+1>W_{\max}$, so it is not in $X$. Thus the decomposable nonzero Ap\'ery elements are exactly $2u,3u,\dots,Ru$. They are distinct because $u>0$. If $r'<r\le R$ and $r'u\notin X$, then $r'u-m\in S$ and $ru-m=(r-r')u+(r'u-m)\in S$, contradicting $ru\in X$. Hence $D=R-1$. Since $D=m-3$, we get $R=m-2$.
+
+The elements $0,u,\dots,(m-2)u$ are $m-1$ distinct Ap\'ery elements. The element $v$ is a further one. If $v=ku$ with $k\ge2$, then $v$ would be a sum of copies of $u$, contradicting $v\in P$. Also $u\ne v$ because $u<c\le v$. Since $|X|=m$, the displayed formula for $X$ follows. If $ku\ge c$ for some $1\le k\le m-2$ and $ku\ne v$, then $ku\in I_q$ because $ku\le W_{\max}=c+m-1$. But $X\cap I_q=\{W_{\max}\}$ by Theorem \ref{thm:psym}, forcing $ku=v$, a contradiction. Hence $ku<c$.
+\end{proof}
+
+We next record the residues of the Ap\'ery chain.
+
+\begin{lemma}
+\label{lem:psymn2res}
+In the situation of Lemma \ref{lem:psymn2apery}, let $b:=u\bmod m$. If $m\ge4$, then $b$ is invertible modulo $m$ and $v\equiv-b\pmod m$.
+\end{lemma}
+
+\begin{proof}
+The residues $kb\bmod m$ for $1\le k\le m-2$ are pairwise distinct and nonzero. If $kb\equiv0\pmod m$, then $ku-m$ is a nonnegative multiple of $m$ because $ku\ge m$, hence lies in $S$, contradicting $ku\in X$. If $1\le k<k'\le m-2$ and $k'b\equiv kb\pmod m$, then $k'u-ku$ is a positive multiple of $m$, so $k'u-m=ku+(k'u-ku-m)\in S$, contradicting $k'u\in X$.
+
+Let $d=\gcd(b,m)$. The residues $b,2b,\dots$ form one orbit of size $m/d$ containing $m/d-1$ nonzero residues. Hence $m-2\le m/d-1$. If $d\ge2$, then $m/d-1\le m/2-1<m-2$ for $m\ge4$, a contradiction. Hence $d=1$. Then $\{b,2b,\dots,(m-1)b\}$ is the set of all nonzero residues, so $\{b,2b,\dots,(m-2)b\}$ misses exactly $(m-1)b\equiv-b\pmod m$. Since $X$ is a complete residue system modulo $m$ with residues $\{0\}\cup\{kb:1\le k\le m-2\}\cup\{v\bmod m\}$, we get $v\equiv-b\pmod m$.
+\end{proof}
+
+We next record the pairing of Ap\'ery elements in a pseudo-symmetric semigroup.
+
+\begin{lemma}
+\label{lem:psymn2pair}
+In the situation of Theorem \ref{thm:psymn2}, let $x=w_i\in X\setminus\{0\}$, put $r_0:=v\bmod m$ and $G:=c-1$. Then $x-m$ is a positive gap. If $x-m\ne G/2$, then $v-x=w_j\in X$ for the index $j\equiv r_0-i\pmod m$.
+\end{lemma}
+
+\begin{proof}
+We have $x\ge m+1$, because no positive integer below $m$ lies in $S$, and $x-m\notin S$ by Ap\'ery minimality. If $x-m\ne G/2$, pseudo-symmetry gives $G-(x-m)=c-1-x+m=c+m-1-x=v-x\in S$. Let $j\equiv r_0-i\pmod m$. Since $v-x\in S$ has residue $j$, Ap\'ery minimality gives $v-x\ge w_j$. On the other hand, $x+w_j\in S$ has residue $r_0$, so $x+w_j\ge w_{r_0}=v$. Hence $v-x=w_j\in X$.
+\end{proof}
+
+We next prove the classification.
+
+\begin{theorem}
+\label{thm:psymn2class}
+Let $S$ be pseudo-symmetric of depth $q\ge4$ with $n=|P\cap L|=2$. Then $m=3$, and $S$ is one of the two Kunz vectors $k=(0,(q+1)/2,q)$ for $q$ odd and $k=(0,q,q/2)$ for $q$ even. Both have $e=3$, $D=0$, $p_q=1$, $W_0=q-1$ and $F=2(q-1)>0$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:psymn2}, $p_q=1$, $e=3$ and $D=m-3$. Write $P=\{m,u,v\}$ as in the proof of Lemma \ref{lem:psymn2apery}. Suppose that $m\ge4$. Then $m-2\ge2$. Apply Lemma \ref{lem:psymn2pair} to $x=ku$ for $1\le k\le m-2$. If $ku\ne G/2+m$, then $0<v-ku<v$, so by Lemma \ref{lem:psymn2apery} the element $v-ku$ equals $k'u$ for some $1\le k'\le m-2$. Reducing modulo $m$ and using Lemma \ref{lem:psymn2res} gives $k'b\equiv-b-kb\equiv(m-k-1)b\pmod m$. Both $k'$ and $m-k-1$ lie in $\{1,\dots,m-2\}$, where the residues are pairwise distinct. Hence $k'=m-k-1$ and $v=(m-1)u$. At most one index $k\in\{1,\dots,m-2\}$ satisfies $ku=G/2+m$, because $u>0$. Since $m-2\ge2$, we can choose $k$ with $ku\ne G/2+m$. Then $v=(m-1)u$ is a sum of $m-1\ge3$ copies of $u\in S$, contradicting $v\in P$. Therefore $m\le3$. Since $e=3$ and $D=m-3\ge0$, we get $m=3$.
+
+Now $m=3$, $q\ge4$, $e=3$ and $D=0$. Thus every nonzero Ap\'ery element is primitive, and $X=\{0,w_1,w_2\}$ with $w_i=i+3k_i$. Put $v=W_{\max}=c+2$ and let $u$ be the other nonzero Ap\'ery element, which lies in $P\cap L$. The number $u-3$ is a positive gap. If $u-3\ne G/2$, then Lemma \ref{lem:psymn2pair} applied to $x=u$ gives $v-u=c+2-u=w_j\in X$. Since $0<v-u<v$ and $X=\{0,u,v\}$, this forces $v-u=u$, that is, $v=2u$, contradicting $v\in P$. Hence $u-3=G/2=(c-1)/2$, so $u=(c-1)/2+3$.
+
+If $u=w_1=1+3k_1$, then $c=2u-5=6k_1-3$ and $v=c+2=6k_1-1$. Since $v=w_2=2+3k_2$, we get $k_2=2k_1-1$. For $k_1\ge2$ we have $q=\max(k_1,k_2)=k_2=2k_1-1$ odd and $k_1=(q+1)/2$. If $u=w_2=2+3k_2$, then $c=2u-5=6k_2-1$ and $v=c+2=6k_2+1$. Since $v=w_1=1+3k_1$, we get $k_1=2k_2$, so $q=\max(k_1,k_2)=k_1=2k_2$ even and $k_2=q/2$. The case $k_2=1$ gives $q=2$, which is excluded.
+
+Conversely, take $m=3$ and either vector. The Kunz inequalities of Lemma \ref{lem:kunz} reduce to $2k_1>k_2$ and $2k_2+1>k_1$. Both vectors satisfy them. Hence all three inequalities are strict, so $D=0$ and every nonzero Ap\'ery element is primitive. Direct computation gives:
+For $q=2a+1$ we have $X=\{0,3a+4,6a+5\}$, $c=3q$, $\rho=0$, $|L|=3a+1$, $W_0=q-1$ and $F=2(q-1)$.
+For $q=2a$ we have $X=\{0,6a+1,3a+2\}$, $c=3q-1$, $\rho=1$, $|L|=3a-1$, $W_0=q-1$ and $F=2(q-1)$.
+In both rows $|L|=(c-1)/2$ and $G=c-1$ is even, so the semigroup is pseudo-symmetric as in Theorem \ref{thm:recpsym}. The unique primitive above $c$ is the larger nonzero Ap\'ery element, so $p_q=1$ and $|P\cap L|=2$. This proves the classification.
 \end{proof}
 
 We next collect the near-attainments provided by the structured classes.
@@ -934,20 +1186,332 @@ The structured classes provide the following near-attainments at depth $q\ge4$. 
 The first assertion is Corollary \ref{cor:MEDattain}. The second is Theorem \ref{thm:twogeneq}. For $\langle4,7\rangle$ we have $m=4$, $h=7$, so $D=2$, $q=3+2=5$ and $\ell=\lfloor9/4\rfloor=2$ by Theorem \ref{thm:twogen}. Hence $F=2\ell-2-\rho=4-2-2=0$. For $\langle6,7\rangle$ we have $m=6$, $h=7$, so $D=4$, $q=5+0=5$ and $\ell=1$. Hence $F=2-2-0=0$. Theorem \ref{thm:n2forms} gives $\Bq_5(2)=-1$ and $L_5(2)=-1$, so both semigroups satisfy $F=\Bq_5(2)+1=L_5(2)+1$.
 \end{proof}
 
+\section{Equality and defect one in the strata}
+\label{sec:equality}
+
+This section proves the sharp lower bound on the Wilf number at $n=2$ and classifies the equalities $W=0$ and $W=1$ in the strata $n\le2$, $D=0$ and $q=2$. We first record a criterion for decomposable Ap\'ery elements.
+
+\begin{lemma}
+\label{lem:aperydecomp}
+Let $X=\operatorname{Ap}(S,m)$ and let $x\in X\setminus\{0\}$. Then $x$ is decomposable if and only if $x=y+z$ for some nonzero $y,z\in X$.
+\end{lemma}
+
+\begin{proof}
+If $x=y+z$ with $y,z\in X\setminus\{0\}$, then $x$ is a sum of two positive elements of $S$, so $x\notin P$. Conversely, let $x\in X\setminus(\{0\}\cup P)$ and write $x=a+b$ with $a,b\in S$ positive. Write $a=w_a+k_am$ and $b=w_b+k_bm$ with $w_a,w_b\in X$ and $k_a,k_b\ge0$. Then $w_a+w_b\in S$ is congruent to $x\bmod m$, so Ap\'ery minimality gives $x\le w_a+w_b$. But $x=w_a+w_b+(k_a+k_b)m$, so $k_a=k_b=0$ and $x=w_a+w_b$. Neither $w_a$ nor $w_b$ is $0$: if $w_a=0$, then $a=k_am$ and $x=w_b+k_bm$, and minimality gives $k_b=0$, so $a=0$, a contradiction.
+\end{proof}
+
+We next record the stratum with $n=1$.
+
+\begin{lemma}
+\label{lem:n1}
+Let $S\ne\mathbb N$ be a numerical semigroup with $n=|P\cap L|=1$. Then $D=0$.
+\end{lemma}
+
+\begin{proof}
+Here $P\cap L=\{m\}$ and $B=P\cap L\setminus\{m\}=\emptyset$. Suppose that $x\in X\setminus(\{0\}\cup P)$. By Lemma \ref{lem:aperydecomp}, $x$ is a sum of positive elements of $S$, hence a sum of elements of $P$. Since $x\in X\subset[0,c+m)$, no summand $p\in P\cap[c,\infty)$ can occur: the other summand is at least $m$, so the sum would be at least $c+m>x$. Thus all summands lie in $P\cap L=\{m\}$, making $x$ a multiple of $m$, which is impossible for a nonzero Ap\'ery element. Hence every nonzero Ap\'ery element is primitive and $D=0$.
+\end{proof}
+
+We next prove the sharp lower bound on $W$ at two left primitives.
+
+\begin{theorem}
+\label{thm:n2Wbound}
+Let $S$ be a numerical semigroup with $n=|P\cap L|=2$ and $D\ge1$. Put $R:=D+1$, $g:=\gcd(q,R)$ and $\tau_{\min}(q,R):=(q(R-1)-R+g)/2$. Then
+\[
+W(S)\ \ge\ p_q\,\tau_{\min}(q,R)+\rho-R+g.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $P\cap L=\{m,u\}$ with $u>m$, so $B=\{u\}$ and $u\in X$. Let $R_0:=\max\{r\ge1:ru\in X\}$. If $ru\in X$ and $1\le r'<r$, then $r'u\in X$: otherwise $r'u-m\in S$ and $ru-m=(r-r')u+(r'u-m)\in S$, a contradiction. Hence the decomposable nonzero Ap\'ery elements are precisely $2u,3u,\dots,R_0u$, so $D=R_0-1$ and $R_0=R$.
+
+Write $u=m+a$ with $a\ge1$ and put $b_r:=\lfloor(ra+\rho)/m\rfloor$. The level of $ru$ is $j_r=r+b_r$. We have $1\le j_1<\dots<j_R\le q$, so $R\le q$. Also $\tau=|L|-q=Rq-\sum_{r=1}^R j_r$ and $e=2+p_q$. Since $|L|=q+\tau$, $c=qm-\rho$ and $D=m-e=R-1$, we have $W=e|L|-c=e\tau-qD+\rho$, that is,
+\[
+W=(2+p_q)\tau-q(R-1)+\rho.
+\]
+Put $\beta:=(u-m)/m>0$ and $t:=\rho/m$. From $j_R\le q$ we get $R\beta+t<q-R+1$. For $1\le r\le R$ this gives
+\[
+r\beta+t=\frac rR(R\beta+t)+\Bigl(1-\frac rR\Bigr)t<\frac{rq}{R}+1-r,
+\]
+so $j_r=r+\lfloor r\beta+t\rfloor\le\lceil rq/R\rceil$. By Lemma \ref{lem:floorsum},
+\[
+\tau\ \ge\ Rq-\sum_{r=1}^R\Bigl\lceil\frac{rq}{R}\Bigr\rceil
+=Rq-\frac{q(R+1)+R-g}{2}
+=\frac{q(R-1)-R+g}{2}=\tau_{\min}(q,R).
+\]
+Substitution into $W=(2+p_q)\tau-q(R-1)+\rho$ gives the claim.
+\end{proof}
+
+We next record the two consequences at $e=2$ and at $e\ge3$.
+
+\begin{corollary}
+\label{cor:n2We2}
+Let $S$ have $n=2$ and $D\ge1$. If $e=2$, then $S$ is two-generated and $W(S)=0$.
+\end{corollary}
+
+\begin{proof}
+If $e=2$, then $P=P\cap L=\{m,u\}$, so $S$ is two-generated. If $m\ge3$, Theorem \ref{thm:twogen} gives $W=0$. If $m=2$, then $S=\langle2,2s+1\rangle$ is symmetric, so $|L|=c/2$ and $W=2|L|-c=0$.
+\end{proof}
+
+We next show that $e\ge3$ forces $W\ge1$.
+
+\begin{corollary}
+\label{cor:n2We3}
+Let $S$ have $n=2$ and $D\ge1$. If $e\ge3$, then $W(S)\ge1$.
+\end{corollary}
+
+\begin{proof}
+Put $g=\gcd(q,R)$. If $R\ge4$, then $\tau_{\min}\ge(R-1)^2/2$ and
+\[
+W\ge\tau_{\min}+\rho-R+g\ge\frac{(R-1)^2}{2}-R+1=\frac{(R-1)(R-3)}{2}\ge\frac32,
+\]
+so $W\ge2$. If $R=3$, then $q\ge3$ and $\tau_{\min}=(2q-3+\gcd(q,3))/2\ge3$, so $W\ge3+\rho-3+1=1+\rho\ge1$. If $R=2$, then $\tau_{\min}=(q-2+\gcd(q,2))/2$. For $q=2$ we have $\tau_{\min}=1$ and $g=2$, so $W\ge1+\rho\ge1$. For $q=3$ we have $\tau_{\min}=1$ and $g=1$, so $W\ge\rho$; if $\rho\ge1$ this is at least $1$. If $q=3$ and $\rho=0$, then $\tau=1$ would force $j_1+j_2=2q-\tau=5$ with $j_1<j_2\le3$ and $j_1\le2$, hence $(j_1,j_2)=(2,3)$. But $j_1=\lfloor u/m\rfloor=2$ gives $u\ge2m$, while $j_2=\lfloor2u/m\rfloor=3$ gives $u<2m$, a contradiction. Thus $\tau\ge2$ and $W=e\tau-3\ge3\cdot2-3=3$. For $q\ge4$ we have $\tau_{\min}\ge2$ and $g\ge1$, so $W\ge2+\rho-2+1=1+\rho\ge1$.
+\end{proof}
+
+We next identify the only two semigroups with $W=1$ at two left primitives.
+
+\begin{theorem}
+\label{thm:n2Wone}
+Let $S$ have $n=2$ and $D\ge1$. Then $W(S)=1$ if and only if $S\in\{\langle4,5,11\rangle,\langle4,7,13\rangle\}$.
+\end{theorem}
+
+\begin{proof}
+By Corollary \ref{cor:n2We2}, $W=1$ forces $e\ge3$, so $p_q=e-2\ge1$. From Theorem \ref{thm:n2Wbound},
+\[
+1\ge p_q\tau_{\min}+\rho-R+g\ge\tau_{\min}+\rho-R+g.
+\]
+Put $\Delta(R,q):=\tau_{\min}-R+g$. Using $q\ge R\ge2$, one checks that $\Delta(R,q)\le1$ only for $(R,q)\in\{(2,2),(2,3),(2,5),(3,4)\}$. For $R\ge4$ we have $\Delta\ge(R-1)(R-3)/2\ge2$. For $R=3$ we have $\Delta=(2q-9+3\gcd(q,3))/2$, which is at most $1$ only at $q=4$. For $R=2$ we have $\Delta=(q-6+3\gcd(q,2))/2$, which is at most $1$ only at $q=2,3,5$.
+
+Each of the four cases gives one semigroup. Since $m=e+D=R+p_q+1$ and $e=2+p_q\ge3$:
+(i) $(R,q)=(2,2)$ forces $p_q=1$, $\rho=0$, $e=3$, $m=4$, $c=8$ and $\tau=1$, so $(j_1,j_2)=(1,2)$ and $u=5$; the Ap\'ery set is $\{0,5,10,11\}$, so $S=\langle4,5,11\rangle$.
+(ii) $(R,q)=(2,3)$ gives $p_q+\rho\le2$. If $\rho=0$, then $\tau=1$ would force $(j_1,j_2)=(2,3)$, impossible as above, so $\tau\ge2$ and $W\ge3$. Hence $(p_q,\rho)=(1,1)$, $e=3$, $m=4$, $c=11$, $\tau=1$, $(j_1,j_2)=(2,3)$ and $u=7$; the Ap\'ery set is $\{0,7,13,14\}$, so $S=\langle4,7,13\rangle$.
+(iii) $(R,q)=(2,5)$ forces $p_q=1$, $\rho=0$, $e=3$, $m=4$, $\tau=2$ and $(j_1,j_2)=(3,5)$, which is impossible: $j_1=\lfloor u/4\rfloor=3$ gives $u\ge12$, while $j_2=\lfloor2u/4\rfloor=5$ gives $u<12$.
+(iv) $(R,q)=(3,4)$ forces $p_q=1$, $\rho=0$, $e=3$, $m=5$, $\tau=3$ and $(j_1,j_2,j_3)=(2,3,4)$, which is impossible: $j_1=\lfloor u/5\rfloor=2$ gives $u\ge10$, while $j_2=\lfloor2u/5\rfloor=3$ gives $u<10$.
+
+The two semigroups $\langle4,5,11\rangle$ and $\langle4,7,13\rangle$ have invariants as stated in Section \ref{sec:checks}, so both satisfy $W=1$.
+\end{proof}
+
+We next classify $W=0$ in the stratum $D=0$.
+
+\begin{theorem}
+\label{thm:weqD0zero}
+Let $S\ne\mathbb N$ be a numerical semigroup with $D=0$. Then $W(S)=0$ if and only if $S=T_{m,q}$ for some $m\ge2$ and $q\ge1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:MEDformula}, $W=m\tau+\rho$ with $\tau\ge0$ and $0\le\rho<m$. Since $m\ge2$, $W=0$ is equivalent to $\tau=0$ and $\rho=0$. Then $c=qm$ and $|L|=q$. The elements $0,m,\dots,(q-1)m$ are $q$ distinct elements of $L$, so $L=\{0,m,\dots,(q-1)m\}$ and $S=L\cup[c,\infty)=T_{m,q}$. Conversely, $T_{m,q}$ has conductor $qm$, $|L|=q$, $e=m$, $\tau=\rho=0$ and $W=0$.
+\end{proof}
+
+We next classify $W=1$ in the stratum $D=0$.
+
+\begin{theorem}
+\label{thm:weqD0one}
+Let $S\ne\mathbb N$ be a numerical semigroup with $D=0$. Then $W(S)=1$ if and only if $S=T'_{m,q}$ for some $m\ge3$ and $q\ge2$.
+\end{theorem}
+
+\begin{proof}
+Again $W=m\tau+\rho$ with $0\le\rho<m$ and $m\ge2$. If $\tau\ge1$, then $W\ge m\ge2$, so $W=1$ forces $\tau=0$ and $\rho=1$. Then $c=qm-1$ and $|L|=q$. Since $c\ge m$ and $c=qm-1$, we have $q\ge2$. The elements $0,m,\dots,(q-1)m$ lie in $S$ and are below $c$, so $L=\{0,m,\dots,(q-1)m\}$. If $m=2$, then $(q-1)m=qm-2=c-1\in L\subset S$, contradicting the definition of the conductor; hence $m\ge3$. Thus $S=L\cup[c,\infty)=T'_{m,q}$. Conversely, for $m\ge3$ and $q\ge2$ the set $T'_{m,q}$ is closed under addition, has conductor $qm-1$, $|L|=q$, $e=m$, $\tau=0$ and $\rho=1$, so $W=1$.
+\end{proof}
+
+We next combine the strata $n\le2$.
+
+\begin{theorem}
+\label{thm:weqn2zero}
+Let $S\ne\mathbb N$ be a numerical semigroup with $n=|P\cap L|\le2$. Then $W(S)=0$ if and only if $S$ is two-generated or $S=T_{m,q}$ for some $m\ge2$ and $q\ge1$.
+\end{theorem}
+
+\begin{proof}
+If $S$ is two-generated, then $S$ is symmetric and $W=0$. If $S=T_{m,q}$, then $W=0$ by Theorem \ref{thm:weqD0zero}. Conversely, suppose that $W=0$. If $D=0$, then Theorem \ref{thm:weqD0zero} gives $S=T_{m,q}$. If $D\ge1$, then $n=0$ is impossible: if $P\cap L=\emptyset$, then $m\in P$ forces $m\ge c$, hence $c=m$, $q=1$ and $D=0$. Lemma \ref{lem:n1} gives $n\ne1$, so $n=2$. Since $W=0$, Corollary \ref{cor:n2We3} rules out $e\ge3$, so $e=2$. Corollary \ref{cor:n2We2} then shows that $S$ is two-generated.
+\end{proof}
+
+We next classify $W=1$ in the strata $n\le2$.
+
+\begin{theorem}
+\label{thm:weqn2one}
+Let $S\ne\mathbb N$ be a numerical semigroup with $n=|P\cap L|\le2$. Then $W(S)=1$ if and only if $S\in\{\langle4,5,11\rangle,\langle4,7,13\rangle\}$ or $S=T'_{m,q}$ for some $m\ge3$ and $q\ge2$.
+\end{theorem}
+
+\begin{proof}
+If $D=0$, then Theorem \ref{thm:weqD0one} gives the claim. If $D\ge1$, then $n=0$ is impossible because it gives $c=m$, $q=1$ and $W=0$. Lemma \ref{lem:n1} gives $n\ne1$, so $n=2$, and Theorem \ref{thm:n2Wone} gives the two semigroups.
+\end{proof}
+
+We next treat depth two. We first record a parametrization.
+
+\begin{lemma}
+\label{lem:depth2param}
+Let $S\ne\mathbb N$ have depth $q=2$. Then $S=\{0\}\cup(m+C)\cup[m+u,\infty)$ with $m\ge2$, $2\le u\le m$ and $C\subseteq\{0,\dots,u-2\}$ containing $0$. Also $c=m+u$, $\rho=m-u$ and $n=|C|$.
+\end{lemma}
+
+\begin{proof}
+The condition $q=2$ means $m<c\le2m$. Write $c=m+u$ with $1\le u\le m$. If $u=1$, then $c-1=m\in S$, a contradiction, so $u\ge2$. Every element of $S\cap[0,c)$ is $0$ or $m+c'$ with $c'\in\{0,\dots,u-1\}$. The value $c'=u-1$ gives $c-1\notin S$, so $c'\in\{0,\dots,u-2\}$; we call this set $C$. Since $m\in S$ and $m<c$, we have $0\in C$. The remaining elements of $S$ are those at least $c=m+u$, so $S=\{0\}\cup(m+C)\cup[m+u,\infty)$. Also $\rho=2m-c=m-u$. The positive elements below $c$ are $m+c'$ for $c'\in C$; each is primitive and distinct from $m$, so $P\cap L=\{m+c':c'\in C\}$ has size $|C|$.
+\end{proof}
+
+We next prove the depth-two classification.
+
+\begin{theorem}
+\label{thm:weqq2one}
+Let $S\ne\mathbb N$ be a numerical semigroup with $q=2$. Then $W(S)=1$ if and only if $S=T'_{m,2}$ for some $m\ge3$ or $S=\langle4,5,11\rangle$.
+\end{theorem}
+
+\begin{proof}
+Use Lemma \ref{lem:depth2param}. Put $\delta:=|(C+C)\cap[0,u)|$. The decomposable elements of $S$ in $I_2$ are the sums $2m+s$ with $s\in(C+C)\cap[0,u)$, so $d_2=\delta$. By Lemma \ref{lem:aperycount}, $\delta=d_2=n+D$. Hence $D=\delta-n$. Also $|L|=n+1$ and $L_p=0$, so
+\[
+F=W_0-\rho=n|L|-2d_2=n(n+1)-2\delta=n(n-1)-2D.
+\]
+By Proposition \ref{prop:22}, $W=F+\rho+p_2(|L|-2)=F+\rho+(m-\delta)(n-1)$.
+
+All three summands $\rho=m-u$, $F=n(n-1)-2D$ and $(m-\delta)(n-1)$ are nonnegative. Thus $W=1$ means exactly one of them equals $1$ and the other two vanish.
+
+(i) If $(m-\delta)(n-1)=1$, then $n=2$, $m-\delta=1$, $\rho=0$ and $F=0$. Hence $u=m$, $D=1$ and $\delta=n+D=3$. Write $C=\{0,a\}$ with $1\le a\le u-2=m-2$. Then $C+C=\{0,a,2a\}$, and $\delta=3$ means $2a<m$. Since $m=\delta+1=4$, we get $a=1$, so $C=\{0,1\}$ and $S=\langle4,5,11\rangle$.
+
+(ii) If $\rho=1$, $F=0$ and $(m-\delta)(n-1)=0$, then $u=m-1$ and $\delta=n+n(n-1)/2$. If $n=1$, then $C=\{0\}$ and $S=T'_{m,2}$ with $m\ge3$. If $n\ge2$, then $m=\delta=n(n+1)/2$. The set $C$ is a Sidon set, so the positive differences $c_j-c_i$ are pairwise distinct; hence $\binom n2\le\max C=:a$. All pair sums are less than $u=m-1$, so $2a\le m-2=n(n+1)/2-2$. Combining gives $n(n-1)\le2a\le n(n+1)/2-2$, that is, $n^2-3n+4\le0$, which is impossible.
+
+(iii) If $\rho=0$, $F=1$ and $(m-\delta)(n-1)=0$, then $F=n(n-1)-2D$ is even, a contradiction.
+
+Thus only $T'_{m,2}$ with $m\ge3$ and $\langle4,5,11\rangle$ occur.
+\end{proof}
+
+\section{Gluing strata and non-attainment}
+\label{sec:gluing}
+
+This section proves the sharp bound on the Wilf number of a proper gluing of Wilf semigroups and records its consequences for the extremal values. We first recall the gluing formulas of the series.
+
+\begin{theorem}[{\cite[Theorem 18.1]{WilfGraphType}}]
+\label{thm:gluingformulas}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing with $m=k_1m_1$. Then
+\[
+c(S)=k_1c_1+k_2c_2+(k_1-1)(k_2-1),
+\]
+\[
+|L(S)|=k_1|L(S_1)|+k_2|L(S_2)|+\frac{(k_1-1)(k_2-1)}{2}.
+\]
+\end{theorem}
+
+We next recall that every primitive of a proper gluing lies below the conductor.
+
+\begin{corollary}[{\cite[Corollary 18.4]{WilfGraphType}}]
+\label{cor:gluingeliahou}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing. Then every primitive element of $S$ lies below $c(S)$. Hence $n(S)=e(S)$, $p_q(S)=0$, $d_q(S)=m$ and $W_0(S)=W(S)$.
+\end{corollary}
+
+We next recall the embedding dimension of a proper gluing.
+
+\begin{lemma}[{\cite[\S 9]{WilfCounterexampleObstructions}}]
+\label{lem:gluinge}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing. Then $e(S)=e_1+e_2-\delta$ with $\delta\in\{0,1\}$. Also $\delta=1$ if and only if $k_2\in P(S_1)$ or $k_1\in P(S_2)$.
+\end{lemma}
+
+We next record the exact formula for the Wilf number of a proper gluing.
+
+\begin{lemma}
+\label{lem:gluingW}
+With the hypotheses of Theorem \ref{thm:gluingformulas}, one has
+\[
+\begin{aligned}
+W(S)&=k_1W(S_1)+k_2W(S_2)+k_1(e-e_1)|L(S_1)|\\
+&\quad+k_2(e-e_2)|L(S_2)|+\frac{(e-2)(k_1-1)(k_2-1)}{2}.
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $e=e(S)$, $e_i=e(S_i)$ and $\ell_i=|L(S_i)|$. By definition and Theorem \ref{thm:gluingformulas},
+\[
+e|L(S)|=k_1e\ell_1+k_2e\ell_2+e\,\frac{(k_1-1)(k_2-1)}{2},
+\]
+while
+\[
+c(S)=k_1c_1+k_2c_2+(k_1-1)(k_2-1).
+\]
+Subtracting gives
+\[
+W(S)=k_1(e\ell_1-c_1)+k_2(e\ell_2-c_2)+(e-2)\frac{(k_1-1)(k_2-1)}{2}.
+\]
+Since $e\ell_i-c_i=W(S_i)+(e-e_i)\ell_i$, the claim follows.
+\end{proof}
+
+We next prove the sharp bound for a proper gluing of Wilf semigroups.
+
+\begin{theorem}
+\label{thm:gluingbound}
+Let $S=k_1S_1+k_2S_2$ be a proper gluing with $W(S_i)\ge0$ for $i=1,2$. Then $W(S)\ge m(S)+2$.
+\end{theorem}
+
+\begin{proof}
+Put $A:=(k_1-1)(k_2-1)/2$, an integer because $\gcd(k_1,k_2)=1$. Put $e=e(S)$ and $e_i=e(S_i)$. Since $e-e_i=e_{3-i}-\delta\ge2-1=1$ and $\ell_i=|L(S_i)|\ge1$, Lemma \ref{lem:gluingW} gives
+\begin{equation}
+\label{eq:gluing1}
+W(S)\ \ge\ k_1+k_2+(e-2)A.
+\end{equation}
+
+*Case $e\ge4$.* Here $(e-2)A\ge2A=(k_1-1)(k_2-1)$, so \eqref{eq:gluing1} yields $W(S)\ge k_1+k_2+(k_1-1)(k_2-1)=k_1k_2+1$. If $m(S)<k_1k_2$, then $W(S)\ge k_1k_2+1\ge m(S)+2$. Suppose now that $m(S)=k_1k_2$. Since $k_2\in S_1^*$ and $k_1\in S_2^*$, we have $m_1\le k_2$ and $m_2\le k_1$, so equality $m(S)=k_1k_2$ forces $m_1=k_2$ and $m_2=k_1$. The multiplicity is always a primitive element, so $k_2\in P(S_1)$ and $k_1\in P(S_2)$; hence $\delta=1$ and $e=e_1+e_2-1$ by Lemma \ref{lem:gluinge}. Set $r:=e_1-1\ge1$ and $s:=e_2-1\ge1$; then $r+s=e-1\ge3$. Lemma \ref{lem:gluingW} and $\ell_i\ge1$ give $W(S)\ge k_1s+k_2r+(r+s-1)A$. We may assume that $k_1\le k_2$. For $t:=r+s\ge3$,
+\[
+k_1s+k_2r+(r+s-1)A=(k_1+A)t+(k_2-k_1)r-A\ge3(k_1+A)+(k_2-k_1)-A=2k_1+k_2+2A.
+\]
+Finally $2k_1+k_2+2A=2k_1+k_2+(k_1-1)(k_2-1)=k_1k_2+k_1+1\ge k_1k_2+3=m(S)+3$, because $k_1\ge2$.
+
+*Case $e=3$.* Since $e_i\ge2$ and $e=e_1+e_2-\delta$ with $\delta\le1$, we get $e_1=e_2=2$ and $\delta=1$. A numerical semigroup of embedding dimension two is two-generated: $S_i=\langle m_i,b_i\rangle$ with $\gcd(m_i,b_i)=1$ and $b_i>m_i\ge2$. Then $\ell_i=c_i/2=(m_i-1)(b_i-1)/2$ and $W(S_i)=2\ell_i-c_i=0$. Since $b_i\ge m_i+1$, we have $\ell_i\ge m_i(m_i-1)/2\ge m_i/2$. Here $e-e_1=e-e_2=1$, so Lemma \ref{lem:gluingW} gives $W(S)=k_1\ell_1+k_2\ell_2+A\ge(k_1m_1+k_2m_2)/2+A$. Put $a:=k_1m_1$ and $b:=k_2m_2$, so $m(S)=\min(a,b)$; assume $a\le b$. If $A\ge2$, then $W(S)\ge(a+b)/2+2\ge a+2=m(S)+2$. If $A=1$, then $\{k_1,k_2\}=\{2,3\}$. For $(k_1,k_2)=(2,3)$ we have $2\le m_1\le3$ and $m_2=2$, so $a=2m_1\in\{4,6\}$ and $b=6$. When $m_1=2$, we get $W(S)\ge(4+6)/2+1=6=a+2$. When $m_1=3$, the sharper bound $\ell_1\ge3$ and $\ell_2\ge1$ gives $W(S)\ge2\cdot3+3\cdot1+1=10\ge8=a+2$. For $(k_1,k_2)=(3,2)$, the normalization $a\le b$ reads $3m_1\le2m_2$; with $2\le m_1$ and $m_2\le3$ it forces $m_1=2$ and $m_2=3$, so $a=b=6$. Now $\ell_1\ge1$ and $\ell_2\ge3$, so $W(S)\ge3\cdot1+2\cdot3+1=10\ge8=a+2$. This proves the theorem in all cases.
+\end{proof}
+
+We next record the sharpness example.
+
+\begin{example}
+\label{ex:gluingsharp}
+Take $S_1=S_2=\langle2,3\rangle$ and $(k_1,k_2)=(2,3)$. The gluing $S=2\langle2,3\rangle+3\langle2,3\rangle=\langle4,6,9\rangle$ has multiplicity $m=4$, conductor $c=12$, $|L|=6$, $e=n=3$, $\rho=0$ and $L_p=1$. Hence $W(S)=3\cdot6-12=6=m+2$ and $F(S)=6+3=9$. Thus the bound of Theorem \ref{thm:gluingbound} is sharp.
+\end{example}
+
+We next record the consequences for the codimension stratification.
+
+\begin{corollary}
+\label{cor:gluingF}
+Let $S$ be a proper gluing of Wilf semigroups with depth $q$ and $n=|P\cap L|$. Then $F(S)=W(S)-\rho(S)+e(S)L_p(S)\ge3$.
+\end{corollary}
+
+\begin{proof}
+By Corollary \ref{cor:gluingeliahou}, $W_0(S)=W(S)$ and $n=e$. Hence $F(S)=W(S)-\rho(S)+eL_p(S)$. Since $\rho\le m-1$ and $L_p\ge0$, Theorem \ref{thm:gluingbound} gives $F(S)\ge(m+2)-(m-1)=3$.
+\end{proof}
+
+We next show that no proper gluing attains the four extremal values.
+
+\begin{corollary}
+\label{cor:gluingnoattain}
+No proper gluing of Wilf semigroups attains $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ or $L_q(n)+1$.
+\end{corollary}
+
+\begin{proof}
+By Corollary \ref{cor:gluingF}, $F(S)\ge3$. The term $k=q$ in the definition of $\Bq_q(n)$ is $0$, so $\Bq_q(n)\le0$; the term $k=q$ in $L_q(n)$ is $0$, so $L_q(n)\le0$. Hence $F(S)\ge3>1\ge\Bq_q(n)+1\ge\Bq_q(n)$ and similarly $F(S)>L_q(n)+1\ge L_q(n)$.
+\end{proof}
+
+We next record the contrapositive for counterexamples.
+
+\begin{corollary}
+\label{cor:gluingcontra}
+If a proper gluing $S$ has $W(S)<0$, then at least one component $S_i$ has $W(S_i)<0$.
+\end{corollary}
+
+\begin{proof}
+If both components satisfy $W(S_i)\ge0$, then Theorem \ref{thm:gluingbound} gives $W(S)\ge m(S)+2>0$.
+\end{proof}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
 This section records the exact checks that support the statements above and lists the open problems. All checks use exact integer or rational arithmetic; no floating point occurs in any certificate assertion.
 
-We first record the exact checks of the identities and bounds. The codimension identity, the bound of Theorem \ref{thm:codimbound} and the band interpolation of Theorem \ref{thm:bandinterp} were checked on $53\,502$ Kunz semigroups with $m\le7$, $4\le q\le8$. The family of Theorem \ref{thm:n2attain} was checked for its full invariants in $63$ cases with $q\le12$ and for its defining conditions in $3\,157$ cases with $q\le80$. The families of Theorems \ref{thm:D2} and \ref{thm:D3} were checked in $814$ cases with $q\le40$ and $n\le9$. The near-attainment table of Theorem \ref{thm:n2near} was checked for all $4\le q\le120$ and $1\le D\le q-1$, and the two closed forms were checked against the definitions of $\Bq_q(2)$ and $L_q(2)$ for the same range. The case $D=0$ with $n=1$ was also checked.
+We first record the exact checks of the identities and bounds. The codimension identity, the bound of Theorem \ref{thm:codimbound} and the band interpolation of Theorem \ref{thm:bandinterp} were checked on $53\,502$ Kunz semigroups with $m\le7$, $4\le q\le8$. The family of Theorem \ref{thm:n2attain} was checked for its full invariants in $63$ cases with $q\le12$ and for its defining conditions in $3\,157$ cases with $q\le80$. The families of Theorems \ref{thm:D2} and \ref{thm:D3} were checked in $814$ cases with $q\le40$ and $n\le9$. The near-attainment table of Theorem \ref{thm:n2near} was checked for all $4\le q\le120$ and $1\le D\le q-1$, and the two closed forms for $4\le q\le500$. Lemma \ref{lem:n2sharpall} was checked on all $124\,747$ pairs with $4\le q\le500$ and $1\le D\le q-1$. Lemma \ref{lem:gapmono} and the thresholds of Theorem \ref{thm:n2excess} were checked for $0\le k\le30$; the largest depth of a solution is $21$. The families of Theorems \ref{thm:n2W0zero} and \ref{thm:n2W0min} were checked for $4\le q\le120$, and the general construction of Theorem \ref{thm:n2W0min} was checked for all $4\le q\le30$ and $2\le u\le q$, which gives $432$ cases. The case $D=0$ with $n=1$ was also checked.
 
-We next record the exact Kunz checks. The package behind Section \ref{sec:minima} performs $56\,095$ exact checks. These include symbolic fixed-$m$ families, $890$ direct family reconstructions with $q\le30$, and $690$ further cases up to $q=41$ and $D\le6$. They also include a box of $54\,508$ semigroups with $m\le7$ and $q\le8$. Each check evaluates the Kunz inequalities, the tight indices, the levels, $\rho$ and $p_q$ exactly. The finite small cases of Theorems \ref{thm:D2} and \ref{thm:D3} are covered by these symbolic checks.
+We next record the exact Kunz checks. The package behind Section \ref{sec:minima} performs $56\,095$ exact checks. These include symbolic fixed-$m$ families, $890$ direct checks of families with $q\le30$, and $690$ further cases up to $q=41$ and $D\le6$. They also include a box of $54\,508$ semigroups with $m\le7$ and $q\le8$. Each check computes the Kunz inequalities, the tight indices, the levels, $\rho$ and $p_q$ exactly. The finite small cases of Theorems \ref{thm:D2} and \ref{thm:D3} are covered by these symbolic checks.
 
-The structured-class assertions of Section \ref{sec:classes} were checked on $153\,338$ semigroups of depth $q\ge4$ in the box $m\le8$, $q\le7$. The same package checks $168$ constructed maximal-embedding-dimension vectors, $15\,207$ two-generated pairs with $m\le100$ and $h\le6m$, $10\,176$ generated symmetric vectors with $m\le11$, and $3\,236$ Arf sequences with $c\le36$. An independent recheck in the same box confirms that the only symmetric equalities with $\Bq_q(2)=L_q(2)$ are $\langle5,6\rangle$ and $\langle5,7\rangle$, and that no pseudo-symmetric semigroup attains either value.
+The structured-class assertions of Section \ref{sec:classes} were checked on $153\,338$ semigroups of depth $q\ge4$ in the box $m\le8$, $q\le7$. The same package checks $168$ constructed maximal-embedding-dimension vectors, $15\,207$ two-generated pairs with $m\le100$ and $h\le6m$, $10\,176$ generated symmetric vectors with $m\le11$, and $3\,236$ Arf sequences with $c\le36$. An independent check in the same box confirms that the only symmetric equalities with $\Bq_q(2)=L_q(2)$ are $\langle5,6\rangle$ and $\langle5,7\rangle$, and that no pseudo-symmetric semigroup attains either value.
 
-We next record the Lean certification of the codimension identity. A Lean 4 file over the existing numerical semigroup library defines the quantities $L_p$, $b$, the codimension $D=m-e$, the level sum $J$ and the number $F$. It proves the identities $D=\sum_{j=2}^q b_j=m-e$ and $F=n(n-1)(q-1)+q(n-1)D-nJ$, the inequality $J\le qD$, the bound $F\ge n(n-1)(q-1)-qD$, and the equality criterion. It also proves the specializations at $D=1,2,3$. The file compiles, and the axiom report lists only $\mathrm{propext}$, $\mathrm{Classical.choice}$ and $\mathrm{Quot.sound}$. It contains no unfinished proof and no native decision procedure. The proof uses the recalled identities $|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i$, $d_q=\sum_{i=0}^q\alpha_i$, $\alpha_0=1$, $\alpha_1=p_1-1$, $\sum_{j=1}^{q-1}p_j=n$ and $p_j\le\alpha_j$ for $j\ge2$.
+We next record the checks for the new structured-class results. Theorem \ref{thm:psymn2class} was checked on $198$ instances of its two families with $3\le q\le200$, including a direct check of pseudo-symmetry on all gaps. Its uniqueness was checked among all multiplicity-three Kunz vectors with $q\le40$. No pseudo-symmetric semigroup with $n=2$ and $m\ge4$ was found in the boxes $m\le6$, $q\le8$ and $m=7$, $q\le7$, nor at $q=3$ for $m\le10$. The depth-two exception $k=(0,1,2,1)$ was checked directly. The families of Theorem \ref{thm:symD1exist} were checked in $5\,373$ instances, and $4\,479$ small-box symmetric semigroups with $D=1$ satisfy $m=n+1$, $p_q=0$, $J=q$, $F=n(n-1)(q-1)-q$ and $W_0=W=(n-2)c/2$. The identities of Section \ref{sec:classes} were checked on $3\,228$ semigroups in $m\le6$, $q\le6$.
 
-We next list the open problems. For $n\ge3$ the exact minimum at codimension $D=4$ is open. The first open stratum is $D=4$, $n=3$; the finite checks over $m\le8$ give $F=5,10,15,17,19$ for $q=4,5,6,7,8$. The all-$m$ formula and the range $D\ge4$ with $D+1\le n\le2D$ and odd $q$ remain open. The question of which bound controls the range between the linear AMED bound and $L_q(n)$ is open; Conjecture \ref{conj:L} is open in general, and the first codimension at which $L_q(n)$ is attained is unknown. The near-equality classification at $n=2$ is complete for $4\le q\le120$, and the cases $q>120$ remain open. For $n\ge3$ and $D\ge4$ the attainment of $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ and $L_q(n)+1$ is open. For pseudo-symmetric semigroups with $n=2$, the case $m\ge4$ is open. The realization classification of symmetric semigroups with $D=1$ against the AMED families is open. The proportionally modular and compound-sequence classes were not analyzed. The conjecture of Wilf itself remains open.
+We next record the checks for the equality and defect-one results of Section \ref{sec:equality}. All numerical semigroups in the boxes $m\le8$, $q\le7$ ($155\,246$ semigroups of depth at least two) and $m\le9$, $q\le6$ ($274\,197$ semigroups) were checked. Every semigroup with $n\le2$ and $W=0$ is two-generated or $T_{m,q}$, and every one with $n\le2$ and $W=1$ is $T'_{m,q}$, $\langle4,5,11\rangle$ or $\langle4,7,13\rangle$. The same boxes satisfy Theorem \ref{thm:n2Wbound}, with minimum slack $0$ and $330$ and $444$ exact equalities for $n=2$, $D\ge1$. The families $T_{m,q}$ ($2\le m\le12$, $1\le q\le12$) and $T'_{m,q}$ ($3\le m\le12$, $2\le q\le12$) were built from explicit generators and checked, as were the two sporadic semigroups. The floor-sum identity of Lemma \ref{lem:floorsum} was checked in $5\,310$ cases. The candidate list for $W=1$ gives the six tuples $(2,2,1,0)$, $(2,3,1,0)$, $(2,3,1,1)$, $(2,3,2,0)$, $(2,5,1,0)$ and $(3,4,1,0)$; only the first and the third yield a semigroup. The Sidon bound used at depth two was checked in $7\,650$ cases. The package records $256$ individual checks with no failure.
+
+We next record the checks for the gluing results of Section \ref{sec:gluing}. All numerical semigroups of multiplicity $2,3,4$ and Kunz depth at most $5$, together with the depth-one ordinary semigroups for $m=2,3,4$, give $109$ components. All ordered pairs of components and all coprime pairs $2\le k_1,k_2\le7$ give $13\,700$ proper gluings. For each gluing, the verifier checks the formulas of Theorem \ref{thm:gluingformulas}, Lemma \ref{lem:gluingW}, Theorem \ref{thm:gluingbound} and Corollaries \ref{cor:gluingF} and \ref{cor:gluingnoattain}. The minimum of $W-m$ is $2$, attained exactly by the two ordered presentations of $2\langle2,3\rangle+3\langle2,3\rangle$; the minimum of $F$ is $9$. Auxiliary checks verify $\Bq_q(n)\le0$ and $L_q(n)\le0$ in $800$ pairs and the integrality identity in $482$ coprime pairs. The verifiers and certificates of all these checks are published with the paper.
+
+We next record the Lean certification of the codimension identity. A Lean 4 file over the existing numerical semigroup library defines the quantities $L_p$, $b$, the codimension $D=m-e$, the level sum $J$ and the number $F$. It proves the identities $D=\sum_{j=2}^q b_j=m-e$ and $F=n(n-1)(q-1)+q(n-1)D-nJ$, the inequality $J\le qD$, the bound $F\ge n(n-1)(q-1)-qD$, and the equality criterion. It also proves the specializations at $D=1,2,3$. The file builds without error, and the axiom report lists only $\mathrm{propext}$, $\mathrm{Classical.choice}$ and $\mathrm{Quot.sound}$. It contains no unfinished proof and no native decision procedure. The proof uses the recalled identities $|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i$, $d_q=\sum_{i=0}^q\alpha_i$, $\alpha_0=1$, $\alpha_1=p_1-1$, $\sum_{j=1}^{q-1}p_j=n$ and $p_j\le\alpha_j$ for $j\ge2$.
+
+We next list the open problems. For $n\ge3$ the exact minimum at codimension $D=4$ is open. The first open stratum is $D=4$, $n=3$; the finite checks over $m\le8$ give $F=5,10,15,17,19$ for $q=4,5,6,7,8$. The all-$m$ formula and the range $D\ge4$ with $D+1\le n\le2D$ and odd $q$ remain open. The question of which bound controls the range between the linear AMED bound and $L_q(n)$ is open; Conjecture \ref{conj:L} is open in general, and the first codimension at which $L_q(n)$ is attained is unknown. The near-attainment tables at $n=2$ are complete for $k=0,1$ and every $q$. The thresholds of Theorem \ref{thm:n2excess} are finite for every $k$. The full tables for $k\ge31$ and the semigroup-level classification inside the small cells remain open. For $n\ge3$ and $D\ge4$ the attainment of $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ and $L_q(n)+1$ is open. The equality case $W=0$ for $n\ge3$ and $D\ge1$ remains open, and the classifications of $W\ge2$ are not claimed. The exact $W_0$ minima for $n\ge3$ are open. The realizability gap and the $D$-stratified concentrated band bound remain open. The proportionally modular and compound-sequence classes were not analyzed. The conjecture of Wilf itself remains open.
 
 \begin{thebibliography}{99}
 
@@ -970,6 +1534,18 @@ Adrabi, A., Bennis, D., Fahid, B.: The calculus of the band-polytope bound for W
 \bibitem[Adrabi, Bennis and Fahid(2026e)]{WilfHomologyResolutions}
 % ours: earlier paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: Homology resolutions and extremal families in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026f)]{WilfN2}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026g)]{WilfGraphType}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Graph and type invariants in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi, Bennis and Fahid(2026h)]{WilfCounterexampleObstructions}
+% ours: earlier paper of the series
+Adrabi, A., Bennis, D., Fahid, B.: Obstructions to counterexamples in Wilf's conjecture. Preprint (2026).
 
 \bibitem[Assi and Garc\'ia-S\'anchez(2016)]{AssiGarciaSanchez2016}
 Assi, A., Garc\'ia-S\'anchez, P. A.: Numerical Semigroups and Applications. RSME Springer Series 1. Springer (2016).

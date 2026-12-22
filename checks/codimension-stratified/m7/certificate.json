@@ -1,0 +1,112 @@
+{
+  "algebra_checks": 482,
+  "band_sign_checks": 800,
+  "component_box": "multiplicity 2..4, Kunz entries in [1,5], plus depth-1 ordinary semigroups (deduplicated by P)",
+  "counts": {
+    "bound_checks": 54800,
+    "components": 109,
+    "e_distribution": {
+      "3": 600,
+      "4": 2798,
+      "5": 5094,
+      "6": 4520,
+      "7": 688
+    },
+    "equal_W_m_plus_2": 2,
+    "equal_witnesses": [
+      {
+        "D": 1,
+        "E": 0,
+        "F": 9,
+        "J": 3,
+        "Lp": 1,
+        "Lsize": 6,
+        "P": [
+          4,
+          6,
+          9
+        ],
+        "P1": [
+          2,
+          3
+        ],
+        "P2": [
+          2,
+          3
+        ],
+        "W": 6,
+        "W0": 6,
+        "c": 12,
+        "e": 3,
+        "k1": 2,
+        "k2": 3,
+        "m": 4,
+        "n": 3,
+        "q": 3,
+        "rho": 0
+      },
+      {
+        "D": 1,
+        "E": 0,
+        "F": 9,
+        "J": 3,
+        "Lp": 1,
+        "Lsize": 6,
+        "P": [
+          4,
+          6,
+          9
+        ],
+        "P1": [
+          2,
+          3
+        ],
+        "P2": [
+          2,
+          3
+        ],
+        "W": 6,
+        "W0": 6,
+        "c": 12,
+        "e": 3,
+        "k1": 3,
+        "k2": 2,
+        "m": 4,
+        "n": 3,
+        "q": 3,
+        "rho": 0
+      }
+    ],
+    "formula_checks": 164400,
+    "gluings_checked": 13700,
+    "min_F": 9,
+    "min_W_minus_m": 2,
+    "near_attainment_exclusions": 13700
+  },
+  "exact_arithmetic": "Python int and math.comb only; no floating point",
+  "gluing_coefficients": "2 <= k1,k2 <= 7, gcd(k1,k2)=1, k1 in S2, k2 in S1",
+  "result": "ALL EXACT CHECKS PASSED",
+  "sharp_witness": {
+    "D": 1,
+    "E": 0,
+    "F": 9,
+    "J": 3,
+    "Lp": 1,
+    "Lsize": 6,
+    "P": [
+      4,
+      6,
+      9
+    ],
+    "W": 6,
+    "W0": 6,
+    "c": 12,
+    "e": 3,
+    "m": 4,
+    "n": 3,
+    "q": 3,
+    "rho": 0,
+    "semigroup": "<4,6,9> = 2<2,3> + 3<2,3>"
+  },
+  "theorem": "Every proper gluing S=k1S1+k2S2 of numerical semigroups S1,S2 != N with gcd(k1,k2)=1, k1 in S2\\{0}, k2 in S1\\{0} and W(S_i)>=0 satisfies W(S) >= m(S)+2. Consequently F(S) >= 3, and F(S) > B_q(n)+1 and F(S) > L_q(n)+1."
+}
