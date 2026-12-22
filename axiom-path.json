@@ -19281,6 +19281,248 @@
    ],
    "refs": [],
    "lean": "research/easy-axiom-5/coordinator/verify_key_results.py"
+  },
+  {
+   "id": "thm_tb6_q4_L_ge_31",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=4 satisfies |L|>=31 (m1/D1)",
+   "statement": "Cell (q,|L|)=(4,30) excluded. The accepted (N1)-(N5)+p_q-criterion+depth-bound enumeration has 704,049 rows (SHA db57af5ce5b539ceb1f2d64fb7033bd41a4905f3dc5ea05d84476c90925d54d1, two independent enumerators byte-identical); 13,945 LP keys = 13,734 exact Fraction LP Farkas certificates + 211 survivor keys; filter gives 1,908 LP-survivor rows = 1,038 sharpened-window certificates + 870 sharp-feasible rows = 529 width certificates + 341 width-feasible rows. All 15,301 certificates re-check bad=0; all 341 final rows have p_q=0 and W in [-16,-1]. Exact level-freezing search with only proved future-multiset coverage pruning over all 341 rows in 9 deterministic shards gives nodes=9,768,260, leaves=0, valid=0, found=0, canonical SHA 8780a95e7fd4c2f46e54dd51ea60945ae8e576cc192a8aca003de4730bc9132f. Pruned/unpruned mode agrees row-by-row on 6,948 exhaustive q=4 m=5..10 signatures (valid=69,649) and 500 random m=11..40 signatures (valid=7,981). Combined with accepted L<=29 cells, every minimal-depth counterexample at q=4 has |L|>=31.",
+   "depends_on": [
+    "thm_tb5_q4_frontier_L_ge_30",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d1_q4_L30/src/verify_all.py"
+  },
+  {
+   "id": "check_tb6_d1_q4_L30",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D1 (4,30) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/d1_q4_L30/run_all.sh --saved-only (21.5s) and full run_all.sh (193.7s, exit 0): D1_Q4_L30_VERIFY_PASSED, MANIFEST_OK files=39. Verified 704,049-row canonical and independent enumerations; 13,734+1,038+529 certs bad=0; exact partitions 13,945/1,908/870/341; search 341 rows 9,768,260 nodes leaves=valid=found=0 canonical SHA 8780a95e...; positive controls mode0/mode1 row-equal; inherited files equal accepted m2 originals. Audited coverageRepBound injection proof/implementation.",
+   "depends_on": [
+    "thm_tb6_q4_L_ge_31"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d1_q4_L30/run_all.sh"
+  },
+  {
+   "id": "thm_tb6_q5_L_ge_37",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=5 satisfies |L|>=37 (m3/D2)",
+   "statement": "Cell (q,|L|)=(5,36) excluded. 7,165,900 rows (SHA d7f143e7d51c64a4d3aef89eb220e0c92cce828b1cac4ba95fefdde082859d39; C++ enumerator matches accepted m1 L=35 production file byte-identically and Python reference on L=25); 106,178 keys = 103,861 exact LP certificates + 2,317 survivor keys -> 33,937 LP-survivor rows = 11,766 sharp certificates + 22,171 sharp-feasible rows = 4,172 width certificates + 17,999 width-feasible rows. All 119,799 certificates bad=0, partitions exact. Exact search_v7 over all 17,999 rows in 12 deterministic chunks gives nodes=974,960,608, leaves=0, valid=0, found=0, canonical per-row SHA 51709989bc46db86e334493da9bf24189500c102969ad73b3c41e0ffd3df27ae. Positive controls 1,109+2,000+2,000 row-equal; deep 50-row L=36 unpruned control gives 141,413,234 nodes and zero result matching v7. Combined with accepted q=5 L<=35, every minimal-depth counterexample at q=5 has |L|>=37.",
+   "depends_on": [
+    "thm_tb5_q5_L_ge_36_q6_L_ge_38",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search",
+    "lem_tb5_search_v7_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d2_q5_L36/scripts/verify_all.py"
+  },
+  {
+   "id": "check_tb6_d2_q5_L36",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D2 (5,36) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/d2_q5_L36/run_all.sh (exit 0): D2_Q5_L36_VERIFY_PASSED, D2_Q5_L36_ALL_CHECKS_PASSED, 112-entry SHA256SUMS OK. Verified enumerator hashes L=36/35/25; all 103,861 LP + 11,766 sharp + 4,172 width certs bad=0; exact partitions; search chunk audit 17,999 rows/974,960,608 nodes zero leaves/valid/found canonical SHA 51709989...; positive controls and saved deep 50-row L=36 unpruned control (nodes=141,413,234) zero result; SHA manifest OK.",
+   "depends_on": [
+    "thm_tb6_q5_L_ge_37"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d2_q5_L36/run_all.sh"
+  },
+  {
+   "id": "thm_tb6_q6_L_ge_40",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=6 satisfies |L|>=40 (m2/D3)",
+   "statement": "Cells (q,|L|)=(6,38) and (6,39) excluded. (6,38): 5,526,153 rows (SHA 362bc539...), 122,939 keys = 118,917 LP certs + 4,022 keys, 58,425 LP-survivor rows -> 26,162 sharp certs / 32,263 sharp-feasible -> 4,901 width certs / 27,362 width-feasible; search nodes 73,255,878, leaves/valid/found=0, canonical SHA bc58178d.... (6,39): 7,666,385 rows (SHA 068a938c...), 159,900 keys = 154,838 LP certs + 5,062 keys, 78,037 LP-survivor rows -> 34,604 sharp certs / 43,433 sharp-feasible -> 6,471 width certs / 36,962 width-feasible; search nodes 133,483,454, leaves/valid/found=0, canonical SHA 7ceac203.... Total 13,192,538 rows, 273,755 LP + 72,138 sharp/width exact certificates all bad=0, 64,324 searched rows, 206,739,332 nodes, all zero. Enumerator reproduces accepted L=36,37 lists byte-identically and row verifier checks all new rows. Combined with accepted q=6 L<=37, every minimal-depth counterexample at q=6 has |L|>=40.",
+   "depends_on": [
+    "thm_tb5_q5_L_ge_36_q6_L_ge_38",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search",
+    "lem_tb5_search_v7_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d3_q6_L38/scripts/audit_q6_L38.py"
+  },
+  {
+   "id": "check_tb6_d3_q6_L38_L39",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D3 (6,38),(6,39) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/d3_q6_L38/run_all.sh to completion (exit 0): D3_Q6_L38_L39_ALL_CHECKS_PASSED, SHA256SUMS verified. Rechecked all four enumerations (L=36,37,38,39), verify_rows_q6 bad=0 on 13,192,538 new rows, 118,917+154,838 LP and 26,162+4,901+34,604+6,471 sharp/width certs bad=0, exact partitions, reran both searches from source reproducing exact 73,255,878/133,483,454 nodes and canonical SHAs bc58178d.../7ceac203..., strict positive controls passed.",
+   "depends_on": [
+    "thm_tb6_q6_L_ge_40"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d3_q6_L38/run_all.sh"
+  },
+  {
+   "id": "thm_tb6_q7_L_ge_41",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=7 satisfies |L|>=41 (m4/D4)",
+   "statement": "Cell (q,|L|)=(7,40) excluded. 4,646,097 rows (SHA 2362bd02d8c8d763c0776e3bee3b0161cad3b36c3a42564fb28b92e8f783b27a) enumerated byte-identically by three independent enumerators and checked row-by-row by verify_rows. Row stats m in [29,67], e in [5,10], p_q<=5. Exact search_v7 (same DFS as accepted m1 source with only OpenMP/output driver patch; exact patch audit) over 93 deterministic shards of 50,000 rows (last 46,097) gives nodes=1,826,743,748, leaves=0, valid=0, found=0. Positive controls 2,171 m<=15 q=7 rows (leaves 14,264,671, valid 3,276,991) + 1,350 m>15,e<=8 rows (leaves 426,856, valid 35,952) agree pruned/unpruned row-by-row; baseline (7,24) reproduces accepted list SHA and nodes 2,156/742. Combined with accepted q=7 L<=39, every minimal-depth counterexample at q=7 has |L|>=41.",
+   "depends_on": [
+    "thm_tb5_q7_q10_frontiers_Lge40_46_49_53",
+    "lem_level_freezing_exact_search",
+    "lem_tb5_search_v7_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/D4/src/verify_all.py"
+  },
+  {
+   "id": "check_tb6_d4_q7_L40",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D4 (7,40) exclusion package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/D4/run_all.sh (exit 0, 146s): VERIFY_ALL_PASSED rows=4646097 nodes=1826743748 shards=93 leaves=0 valid=0 found=0 list_sha256=2362bd02..., ALL D4 CHECKS PASSED, 127-entry manifest OK. Verified source patch equality with m1 search_v7, two independent enumerators byte-identical, verify_rows all rows, shard aggregate, shards s000/s011 rerun exact, controls row-equal, stats confirming coverage table overflow bound.",
+   "depends_on": [
+    "thm_tb6_q7_L_ge_41"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/D4/run_all.sh"
+  },
+  {
+   "id": "lem_tb6_k9_search_prunings",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Sound forced-both K=9 concentrated search prunings (m5/D5)",
+   "statement": "For concentrated depth-4 forced-both signatures (all 45 pair multisets distinct, disjoint from Delta, no high pair sum in Bad_U), the exact sequential search search_k9_fast uses only necessary conditions: defect-0 pair collision/Delta/Bad_U propagation; low-pair count min/max dominance bounds on smallest/largest completions; conductor condition tau-1 notin D1 U D2 U D3; exact carry-corrected V (triple sums in (0,tau) minus Delta U D2_low) and W (triple sums in [tau,T) minus D2 and m({0} U Delta U D2_low U D3_low)) incremental counts and safe lower/upper bounds against the allowed (V,W) rectangle; a low-pair-budget elementwise completion lower bound g<=f giving tighter V,W upper bounds; and max_last_value threshold bound equivalent to inherited count3_lt bound. Positive controls: 13 actual concentrated depth-4 p4=0 forced-both semigroups K=4,5,6 found by both fast and inherited search; 70 deterministic K=9 cases agree with inherited search_k; incremental V,W invariant debug checks pass.",
+   "depends_on": [
+    "thm_tb5_K8_open115_no_Wneg",
+    "lem_tb5_carry_corrected_set_formulas"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d5/scripts/search_k9_fast.cpp"
+  },
+  {
+   "id": "thm_tb6_K9_forced403_no_Wneg",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "All 403 forced-both K=9 concentrated depth-4 signatures admit no W<0 realization (m5/D5)",
+   "statement": "K=9 auxiliary enumeration audited: 2,655,082 solutions, 941 signatures, 403 forced-both (all g=alpha2+U=45,V>=1). Bound A kills 73; sharp D3 kills 31; remaining 299 signatures / 4,163 p4=0 rho-cases searched by search_k9_fast with 278,648,214 nodes, leaves=0, found=0, no cap, canonical SHA acd0a0039958ba47ec24f5e5978ff2f63569f769302dbf045f7637ec9fd0e608 (max case (9,37,160,rho=2) 1,280,854 nodes). All p4>=1 cases (9 signatures with p_max=1) eliminated by D3 (min slack 51). Hence every one of the 403 forced-both K=9 signatures admits no W<0 realization regardless of p4. K=9 nonforced 538 signatures remain open.",
+   "depends_on": [
+    "prop_tb5_K9_partial",
+    "lem_tb6_k9_search_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d5/scripts/verify_k9_final.py"
+  },
+  {
+   "id": "prop_tb6_K10_partial",
+   "kind": "proposition",
+   "status": "checked",
+   "name": "K=10 concentrated depth-4 partial reduction and 11-case search (m5/D5)",
+   "statement": "K=10 auxiliary stream independently validated: 13,144,005 solutions, 2,043 signatures, 775 forced-both. Bound A kills 102 leaving 673; sharp D3 (exact m<=6,L<=60 tables, trivial bound otherwise) kills 16 more leaving 657 signatures / 15,680 p4=0 rho-cases; all 52 signatures with p_max>=1 have all p4>=1 cases D3-killed. Deterministic 11-signature slice (single-case surviving signatures with alpha2 in {2,3,6,7,8,9,13}) searched: 11 cases, 98,740 nodes, leaves=0, found=0. Remaining 648 signatures / 15,669 cases and K>=11 open; not a K=10 exclusion.",
+   "depends_on": [
+    "thm_tb6_K9_forced403_no_Wneg"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d5/scripts/verify_k10_partial.py"
+  },
+  {
+   "id": "check_tb6_d5_k9_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D5 K=9/K=10 package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/d5/run_all.sh --rebuild (exit 0): rebuilt binaries match manifest SHAs; VERIFY K9 FINAL PASSED (4,163/4,163 cases, 278,648,214 nodes, leaves=0 found=0, no cap, max case (9,37,160,rho=2) 1,280,854); CROSSCHECK K9 PASSED (13 semigroup positive controls + 70 inherited search cases); VERIFY K10 PARTIAL PASSED (13,144,005 solutions/2,043 signatures; forced 775; boundA kills 102; D3 kills 16; 657 sigs/15,680 cases; 11-case search 98,740 nodes zero). Fresh code audit of all new prunings performed.",
+   "depends_on": [
+    "thm_tb6_K9_forced403_no_Wneg",
+    "prop_tb6_K10_partial"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d5/run_all.sh"
+  },
+  {
+   "id": "thm_tb6_direct_kunz_m_le_35_m36_q789",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Direct Kunz search covers q=7..10, m<=35 completely and m=36 at q=7,8,9 (m8/D6)",
+   "statement": "Exact fixed-(q,m) (N1)-(N5)+p_q-criterion+depth-bound enumeration plus exact level-freezing search certifies 11 cells: m=34 q=7..10 (1,183,624 / 4,315,187 / 15,715,614 / 47,104,464 rows; 344,084,545 / 865,152,142 / 2,335,145,729 / 5,390,738,758 nodes; m=34 total 68,318,889 rows / 8,935,121,174 nodes), m=35 q=7..10 (1,564,718 / 5,936,687 / 22,274,116 / 68,680,221 rows; 518,810,901 / 1,328,106,207 / 3,714,903,497 / 8,826,495,100 nodes; m=35 total 98,455,742 rows / 14,388,315,705 nodes), m=36 partial q=7,8,9 (2,058,131 / 8,059,102 / 31,016,209 rows; 713,338,409 / 1,940,297,772 / 5,489,495,338 nodes; total 41,133,442 rows / 8,143,131,519 nodes). Grand total 207,908,073 rows, 31,466,568,398 nodes, all 423 shard logs leaves=valid=found=0. Third exact row verifier verify_rows passes all rows; gen_rows vs gen_rows_stream multiset equality on four cells, gen_rows reproduces accepted (7,33) SHA 899b56ce...; positive controls inherited 695 + 3,490 genuine m<=6 + 100 genuine q=7..10 agree mode0/mode1/Blev-disabled per row. Hence every semigroup with 7<=q<=10 and m<=35 satisfies W>=0, and cells (7,36),(8,36),(9,36) are also excluded; (10,36), m>=37 at q=7,8,9 and m>=36 at q=10 remain open.",
+   "depends_on": [
+    "thm_tb5_direct_kunz_m_le_33",
+    "lem_tb5_fast_search_prunings",
+    "lem_tb6_maxdec_proof_scope",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/D6/verify.py"
+  },
+  {
+   "id": "check_tb6_d6_direct_kunz",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D6 direct Kunz package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/D6/run_all.sh to completion (exit 0): recompiled binaries match recorded and prior m8 SHA-256; verify.py --deep printed VERIFY_D6_ALL_PASSED with all 11 cells matching row-list SHA-256/line counts, verify_rows logs, shard log SHA manifests, deep shard-input rehash, exact totals, enumerator cross-checks and positive controls. Top-level 125-entry SHA256SUMS passes. Verified grand total 207,908,073 rows / 31,466,568,398 nodes all zero leaves/valid/found; m34 68,318,889/8,935,121,174; m35 98,455,742/14,388,315,705; m36 q7..9 partial 41,133,442/8,143,131,519.",
+   "depends_on": [
+    "thm_tb6_direct_kunz_m_le_35_m36_q789"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/D6/run_all.sh"
+  },
+  {
+   "id": "thm_tb6_Wneg_forced_bounds",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Actual-W<0 conditional inequalities and q=4 high-support exclusion for level-1-concentrated semigroups (m6/D7)",
+   "statement": "For level-1-concentrated S of depth q>=4, with n=A+1, B=sum_{j=2}^{q-1} alpha_j, C=sum_{j=2}^{q-1}(q-j)alpha_j>=B: q alpha_q-(q-1)n(n-1)=nC-qB+rho-W0. Since L>=2q-1>q, W<0 implies W0<0; for n>=q, nC-qB>=0 so alpha_q>((q-1)/q)n(n-1) and m>n+((q-1)/q)n(n-1). Universally p_q>=m-q(tau-1)-1; under W<0, m(L-q)<L(q tau-q+1-n), in particular q tau>n+q-1. At q=4, if 2d>=tau for every d in Delta and n>=8 then W>=0 (high-support exclusion): alpha2=0, alpha3>=max(0,D-n), L>=2n+1+D, p4>=T-n-D with T=ceil(tau/2), e>=max(n,T-D), and P(D)=max(n,T-D)(2n+1+D)>=8T>=4tau on [0,n(n-1)/2], so eL>=c=4tau+3rho. Using accepted Theorem C/Corollary cor:allk, W<0 at q=4 implies rho<C(n,3) and 4 alpha4>3n(n-1)+(2n-4)alpha2+(n-4)alpha3+rho. True-W exact scans found 0 actual W<0 cases: box 52,196, a1 2,378,554, high 125,009, random 20,627, plus prior 6,665/16,086/152,005. Exact optimal constant under actual W<0 and non-emptiness remain open; R<=3 unchanged.",
+   "depends_on": [
+    "thm_tb5_Wfake_constant3",
+    "def_apery",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d7_constant_wneg/verify_wneg.py"
+  },
+  {
+   "id": "check_tb6_d7_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D7 actual-W<0 package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/d7_constant_wneg/run.sh (exit 0): scanner outputs byte-identical, ALL D7 EXACT CHECKS PASSED, SHA256SUMS OK. Read and checked proofs D7.1-D7.6; verified D7.7 via accepted Theorem C/Corollary cor:allk (k<=3 from k<=12 enumeration) and additionally checked all valid A<=2 (n=2,3) q=4 cases with m<=80 (1,517,964 cases, min(W0-rho+C(n,3))=0, 0 bad).",
+   "depends_on": [
+    "thm_tb6_Wneg_forced_bounds"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d7_constant_wneg/run.sh"
+  },
+  {
+   "id": "lem_tb6_maxdec_proof_scope",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Scope correction for Lemma 2.3(4) maxDecBound pruning (m7/D8 audit)",
+   "statement": "The literal per-primitive countTop decrease bound inside the proof of Lemma 2.3(4) is false on arbitrary partial states not extending to a valid leaf (witness q=4,m=5,rho=3,alpha=(0,1,0),p=(0,1,0),p_q=2, state d=inf add level-2 primitive b=7 gives d=(21,7,inf,14), tails (21,17,18,19), countTop drop 4->1 > B_2=2; branch dead). Along any branch reaching a valid leaf the bound holds: each newly top-leaving residue c has minimal new representation w_c=b+x with x>0; d=res(x) gives w_c=b+w_d with w_d<=x; writing b=l m+u_b, w_d=j m+u_d yields final level of d <= j <= q-l+1; injective map c->d lands in at most sum_{j<=q-l+1} T_alpha(j) final residue classes plus c=b, proving maxDecBound sound on valid completions. All differential controls confirm no valid leaf lost; D1 search_q4 does not use maxDecBound.",
+   "depends_on": [
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d8_audit/REPORT.md"
+  },
+  {
+   "id": "check_tb6_d8_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D8 independent audit package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-6/d8_audit/run_all.sh to completion (exit 0, D8_ALL_AUDITS_PASSED). Independent Fraction LP checker verified 48,827 m2 + 15,301 L=30 certificates bad=0, 120 positive semigroups, tamper negative controls; independent 704,049-row re-enumeration symdiff 0; D1/D4 fresh reruns match canonical searches; K=9 reduction and six D5 data files byte-reproduced, D3 tables brute-forced, search_k K=9 format/capped/brute checks; m8/m1 pruning differential controls match mode0/1/2 and baseline 20,279,518 nodes; source/binary inventory and 11 fresh compiles match. Coordinator refreshed six timing-bearing log hashes in d8 SHA256SUMS after rerun (mathematical content unchanged).",
+   "depends_on": [
+    "lem_tb6_maxdec_proof_scope",
+    "thm_tb6_q4_L_ge_31",
+    "thm_tb6_q7_L_ge_41"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-6/d8_audit/run_all.sh"
   }
  ]
 }
