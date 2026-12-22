@@ -1,0 +1,433 @@
+{
+ "node": "W0(S) >= -p_q(S)  <=>  (q+1)*p_q(S) - Delta(S) = W0 + p_q >= 0, Delta = c - n|L|",
+ "definitions": {
+  "Kunz vector": "m>=2, k_1..k_{m-1} >= 1 integers with k_{(i+j) mod m} <= k_i + k_j + [i+j>=m]",
+  "Apery": "w_0=0, w_r = r + m*k_r",
+  "conductor": "c = max(w_r) - m + 1",
+  "q": "ceil(c/m)",
+  "rho": "q*m - c",
+  "L": "S cap [0,c)",
+  "p_q": "|P cap [c,c+m)|",
+  "d_q": "m - p_q",
+  "W0": "n|L| - q*d_q + rho",
+  "W": "e|L| - c",
+  "Delta": "c - n|L|",
+  "slack": "W0 + p_q = (q+1)p_q - Delta"
+ },
+ "box_search": {
+  "description": "exhaustive valid Kunz vectors with k_r <= K, all r, exact integer arithmetic; identity checks inside the enumerator",
+  "boxes": [
+   {
+    "file": "out_10_8.json",
+    "m": 10,
+    "K": 8,
+    "rows": 8092307,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 1,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=10 q=8 rho=0 |L|=36 n=2 e=3 pq=1 W0=0 W=28 Delta=8 slack=1 k=[1,2,3,4,5,6,7,8,8]"
+   },
+   {
+    "file": "out_11_6.json",
+    "m": 11,
+    "K": 6,
+    "rows": 3766251,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 4,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=11 q=3 rho=5 |L|=6 n=4 e=6 pq=2 W0=2 W=8 Delta=4 slack=4 k=[3,3,3,3,3,1,1,1,2,2]"
+   },
+   {
+    "file": "out_11_7.json",
+    "m": 11,
+    "K": 7,
+    "rows": 13053909,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 3,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=11 q=7 rho=0 |L|=28 n=2 e=5 pq=3 W0=0 W=63 Delta=21 slack=3 k=[1,2,3,4,5,6,7,7,7,7]"
+   },
+   {
+    "file": "out_12_6.json",
+    "m": 12,
+    "K": 6,
+    "rows": 18117352,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 5,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=12 q=2 rho=0 |L|=5 n=4 e=7 pq=3 W0=2 W=11 Delta=4 slack=5 k=[1,1,2,2,1,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_12_7.json",
+    "m": 12,
+    "K": 7,
+    "rows": 71134825,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 4,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=12 q=7 rho=0 |L|=28 n=2 e=6 pq=4 W0=0 W=84 Delta=28 slack=4 k=[1,2,3,4,5,6,7,7,7,7,7]"
+   },
+   {
+    "file": "out_13_6.json",
+    "m": 13,
+    "K": 6,
+    "rows": 68909201,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 3,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=13 q=2 rho=0 |L|=5 n=4 e=7 pq=3 W0=0 W=9 Delta=6 slack=3 k=[1,2,2,1,2,1,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_14_3.json",
+    "m": 14,
+    "K": 3,
+    "rows": 390807,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 4,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=14 q=2 rho=0 |L|=5 n=4 e=8 pq=4 W0=0 W=12 Delta=8 slack=4 k=[2,1,2,2,1,1,2,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_14_4.json",
+    "m": 14,
+    "K": 4,
+    "rows": 5752518,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 3,
+    "minW0": -1,
+    "minW": 0,
+    "min_witness": "m=14 q=4 rho=0 |L|=13 n=3 e=7 pq=4 W0=-1 W=35 Delta=17 slack=3 k=[4,3,3,3,4,4,4,1,1,4,4,4,4]"
+   },
+   {
+    "file": "out_15_3.json",
+    "m": 15,
+    "K": 3,
+    "rows": 978882,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 5,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=15 q=3 rho=0 |L|=10 n=3 e=8 pq=5 W0=0 W=35 Delta=15 slack=5 k=[3,3,1,1,3,2,2,2,3,3,3,3,3,3]"
+   },
+   {
+    "file": "out_15_4.json",
+    "m": 15,
+    "K": 4,
+    "rows": 17130931,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 5,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=15 q=2 rho=0 |L|=5 n=4 e=9 pq=5 W0=0 W=15 Delta=10 slack=5 k=[1,2,1,2,2,2,1,2,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_16_3.json",
+    "m": 16,
+    "K": 3,
+    "rows": 2594752,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 6,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=16 q=2 rho=0 |L|=5 n=4 e=10 pq=6 W0=0 W=18 Delta=12 slack=6 k=[1,2,1,2,2,2,1,2,2,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_18_3.json",
+    "m": 18,
+    "K": 3,
+    "rows": 17122656,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 6,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=18 q=2 rho=0 |L|=6 n=5 e=9 pq=4 W0=2 W=18 Delta=6 slack=6 k=[1,2,1,2,2,2,1,1,2,2,2,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_20_2.json",
+    "m": 20,
+    "K": 2,
+    "rows": 524288,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 8,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=20 q=2 rho=0 |L|=6 n=5 e=11 pq=6 W0=2 W=26 Delta=10 slack=8 k=[1,1,2,2,2,1,2,2,1,2,2,2,2,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_22_2.json",
+    "m": 22,
+    "K": 2,
+    "rows": 2097152,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 7,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=22 q=2 rho=0 |L|=7 n=6 e=9 pq=3 W0=4 W=19 Delta=2 slack=7 k=[1,2,1,2,2,2,1,2,1,1,2,2,2,2,2,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_24_2.json",
+    "m": 24,
+    "K": 2,
+    "rows": 8388608,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 9,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=24 q=2 rho=0 |L|=7 n=6 e=11 pq=5 W0=4 W=29 Delta=6 slack=9 k=[1,2,1,1,2,2,2,2,1,2,1,2,2,2,2,2,2,2,2,2,2,2,2]"
+   },
+   {
+    "file": "out_2_6.json",
+    "m": 2,
+    "K": 6,
+    "rows": 6,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 1,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=2 q=2 rho=0 |L|=2 n=1 e=2 pq=1 W0=0 W=0 Delta=2 slack=1 k=[2]"
+   },
+   {
+    "file": "out_3_6.json",
+    "m": 3,
+    "K": 6,
+    "rows": 26,
+    "violations": 0,
+    "equality_rows": 5,
+    "min_slack": 0,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=3 q=2 rho=0 |L|=3 n=2 e=2 pq=0 W0=0 W=0 Delta=0 slack=0 k=[1,2]"
+   },
+   {
+    "file": "out_4_6.json",
+    "m": 4,
+    "K": 6,
+    "rows": 136,
+    "violations": 0,
+    "equality_rows": 3,
+    "min_slack": 0,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=4 q=3 rho=0 |L|=6 n=2 e=2 pq=0 W0=0 W=0 Delta=0 slack=0 k=[1,2,3]"
+   },
+   {
+    "file": "out_5_6.json",
+    "m": 5,
+    "K": 6,
+    "rows": 531,
+    "violations": 0,
+    "equality_rows": 3,
+    "min_slack": 0,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=5 q=4 rho=0 |L|=10 n=2 e=2 pq=0 W0=0 W=0 Delta=0 slack=0 k=[1,2,3,4]"
+   },
+   {
+    "file": "out_6_6.json",
+    "m": 6,
+    "K": 6,
+    "rows": 2796,
+    "violations": 0,
+    "equality_rows": 1,
+    "min_slack": 0,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=6 q=5 rho=0 |L|=15 n=2 e=2 pq=0 W0=0 W=0 Delta=0 slack=0 k=[1,2,3,4,5]"
+   },
+   {
+    "file": "out_7_6.json",
+    "m": 7,
+    "K": 6,
+    "rows": 10521,
+    "violations": 0,
+    "equality_rows": 1,
+    "min_slack": 0,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=7 q=6 rho=0 |L|=21 n=2 e=2 pq=0 W0=0 W=0 Delta=0 slack=0 k=[1,2,3,4,5,6]"
+   },
+   {
+    "file": "out_8_10.json",
+    "m": 8,
+    "K": 10,
+    "rows": 1054622,
+    "violations": 0,
+    "equality_rows": 2,
+    "min_slack": 0,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=8 q=7 rho=0 |L|=28 n=2 e=2 pq=0 W0=0 W=0 Delta=0 slack=0 k=[1,2,3,4,5,6,7]"
+   },
+   {
+    "file": "out_8_6.json",
+    "m": 8,
+    "K": 6,
+    "rows": 52477,
+    "violations": 0,
+    "equality_rows": 0,
+    "min_slack": 1,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=8 q=6 rho=0 |L|=21 n=2 e=3 pq=1 W0=0 W=15 Delta=6 slack=1 k=[1,2,3,4,5,6,6]"
+   },
+   {
+    "file": "out_9_9.json",
+    "m": 9,
+    "K": 9,
+    "rows": 3039074,
+    "violations": 0,
+    "equality_rows": 2,
+    "min_slack": 0,
+    "minW0": 0,
+    "minW": 0,
+    "min_witness": "m=9 q=8 rho=0 |L|=36 n=2 e=2 pq=0 W0=0 W=0 Delta=0 slack=0 k=[1,2,3,4,5,6,7,8]"
+   }
+  ],
+  "total_rows": 242214628,
+  "total_violations": 0
+ },
+ "n3_search": {
+  "CMAX=200": {
+   "total": 41780723,
+   "negative": 0,
+   "equality": 0,
+   "minSlack": 1,
+   "minW0": -3,
+   "minW": 2,
+   "minwit": "m=7 a=8 b=10 c=14 q=2 rho=0 |L|=4 pq=1 W0=0 W=2 Delta=2 slack=1"
+  },
+  "CMAX=120": {
+   "total": 4462610,
+   "negative": 0,
+   "equality": 0,
+   "minSlack": 1,
+   "minW0": -1,
+   "minW": 2
+  },
+  "note": "all n=3 semigroups S=<m,a,b> u [c,inf) with m<a<b<c<=CMAX, a,b minimal generators, c-1 not in <m,a,b>",
+  "pq_statistics_CMAX=200": {
+   "pq=0": {
+    "count": 18269,
+    "minW0": 2
+   },
+   "pq=1": {
+    "count": 115945,
+    "minW0": 0,
+    "max(Delta-q*pq)": 0
+   },
+   "pq=2": {
+    "count": 192302,
+    "minW0": 0
+   },
+   "pq=3": {
+    "count": 275244,
+    "minW0": 0
+   },
+   "pq>=4": {
+    "minW0": -3,
+    "note": "W0=-3 first occurs at pq=8"
+   }
+  },
+  "n2_comparison_refuted": {
+   "statement": "(R_corr): q*delta <= 3*DeltaL + |L'| + p_q with delta = p_q'-p_q (false)",
+   "CMAX=100": {
+    "total": 1967438,
+    "fail_exact": 90,
+    "fail_window": 1736,
+    "maxDelta": 12
+   },
+   "CMAX=120": {
+    "total": 4462610,
+    "fail_exact": 112,
+    "fail_window": 3394,
+    "maxDelta": 13
+   },
+   "CMAX=200": {
+    "total": 41780723,
+    "fail_exact": 321,
+    "fail_window": 25355,
+    "maxDelta": 19
+   },
+   "smallest_counterexample": "S=<6,9,10> u [15,inf): q=3, L=5, L'=4, pq=1, pq'=4, delta=3, 3*DeltaL+L'+pq=8 < 9=q*delta; slack of S is 4"
+  }
+ },
+ "known_examples": {
+  "<14,22,23>_56": {
+   "W0": -1,
+   "pq": 4,
+   "W": 35,
+   "slack": 3
+  },
+  "<16,25,26>_64": {
+   "W0": -1,
+   "pq": 6,
+   "W": 53,
+   "slack": 5
+  },
+  "<17,26,28>_68": {
+   "W0": -1,
+   "pq": 7,
+   "W": 62,
+   "slack": 6
+  },
+  "<17,27,28>_68": {
+   "W0": -1,
+   "pq": 7,
+   "W": 62,
+   "slack": 6
+  },
+  "<19,26,27>_90": {
+   "W0": -1,
+   "pq": 4,
+   "W": 71,
+   "slack": 3
+  },
+  "<60,91,94,98>_240": {
+   "W0": -4,
+   "pq": 40,
+   "W": 596,
+   "slack": 36
+  },
+  "Bacher(18,10)": {
+   "W0": -3142150,
+   "pq": 105044657340,
+   "slack": 105041515190,
+   "source": "results/closest-wall.md (not recomputed here, m=105046700315)"
+  },
+  "Bacher(78,5)": {
+   "W0": -1667445,
+   "pq": 27828463,
+   "slack": 26161018,
+   "source": "results/closest-wall.md (not recomputed here, m=29181738)"
+  }
+ },
+ "families": {
+  "A": "<7,7t+1,7t+3> u [14t,inf): n=3, q=2t, rho=0, |L|=2q, pq=1, W0=0, Delta=q, slack=1 for all t>=1",
+  "B": "<7,7t+4,7t+5> u [14t+4,inf): n=3, q=2t+1, rho=3, |L|=2q-1, pq=1, W0=0, Delta=q, slack=1 for all t>=1",
+  "C": "<8,8t+1,8t+3> u [16t,inf): n=3, q=2t, rho=0, |L|=2q, pq=2, W0=0, Delta=2q, slack=2 for all t>=1",
+  "D": "<5,6,7> u [10,inf): n=3, pq=0, W0=W=2, Delta=-2, slack=2"
+ }
+}

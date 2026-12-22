@@ -1,0 +1,26 @@
+{
+  "member": "m1", "swarm": "smxy8m0vs", "direction": "d4/equality_and_|L|=q",
+  "exact_arithmetic": true, "all_checks_passed": true,
+  "total_kunz_rows": 86291966,
+  "boxes": [
+    {"name":"m=2..12, max_k<=6","mmax":12,"K":6,"valid_rows":23126155,"target_violations":0,"identity_or_other_failures":0,"equality_rows":13,"equality_not_e2_pq0":0,"equality_pq_pos":0,"min_slack":0,"min_slack_pq_pos":1,"min_slack_W0_neg":null,"strict_pq_pos_violations":0,"q_le3_W0_neg": 0,"n_le2_W0_neg": 0,"target_implies_deficit_violations":0,"L_eq_q_rows":341,"L_eq_q_violations":0,"L_eq_q1_rows":1980,"L_eq_q1_W0_rows":2,"L_eq_q1_W0_pq_pos_rows":0,"min_slack_example":{"m":3,"c":6,"q":2,"n":2,"e":2,"pq":0,"L":3,"W0":0,"W":0,"slack":0,"k":[1,2]},"min_slack_pq_pos_example":{"m":2,"c":4,"q":2,"n":1,"e":2,"pq":1,"L":2,"W0":0,"W":0,"slack":1,"k":[2]},"equality_example":{"m":3,"c":6,"q":2,"n":2,"e":2,"pq":0,"L":3,"W0":0,"W":0,"k":[1,2]}},
+    {"name":"m=13..13, max_k<=5","mmax":13,"K":5,"valid_rows":12516767,"target_violations":0,"identity_or_other_failures":0,"equality_rows":0,"equality_not_e2_pq0":0,"equality_pq_pos":0,"min_slack":3,"min_slack_pq_pos":3,"min_slack_W0_neg":null,"strict_pq_pos_violations":0,"q_le3_W0_neg": 0,"n_le2_W0_neg": 0,"target_implies_deficit_violations":0,"L_eq_q_rows":49,"L_eq_q_violations":0,"L_eq_q1_rows":462,"L_eq_q1_W0_rows":0,"L_eq_q1_W0_pq_pos_rows":0,"min_slack_example":{"m":13,"c":26,"q":2,"n":4,"e":7,"pq":3,"L":5,"W0":0,"W":9,"slack":3,"k":[1,2,2,1,2,1,2,2,2,2,2,2]},"min_slack_pq_pos_example":{"m":13,"c":26,"q":2,"n":4,"e":7,"pq":3,"L":5,"W0":0,"W":9,"slack":3,"k":[1,2,2,1,2,1,2,2,2,2,2,2]},"equality_example":null},
+    {"name":"m=14..14, max_k<=5","mmax":14,"K":5,"valid_rows":49637394,"target_violations":0,"identity_or_other_failures":0,"equality_rows":0,"equality_not_e2_pq0":0,"equality_pq_pos":0,"min_slack":3,"min_slack_pq_pos":3,"min_slack_W0_neg":3,"strict_pq_pos_violations":0,"q_le3_W0_neg": 0,"n_le2_W0_neg": 0,"target_implies_deficit_violations":0,"L_eq_q_rows":53,"L_eq_q_violations":0,"L_eq_q1_rows":546,"L_eq_q1_W0_rows":0,"L_eq_q1_W0_pq_pos_rows":0,"min_slack_example":{"m":14,"c":56,"q":4,"n":3,"e":7,"pq":4,"L":13,"W0":-1,"W":35,"slack":3,"k":[4,3,3,3,4,4,4,1,1,4,4,4,4]},"min_slack_pq_pos_example":{"m":14,"c":56,"q":4,"n":3,"e":7,"pq":4,"L":13,"W0":-1,"W":35,"slack":3,"k":[4,3,3,3,4,4,4,1,1,4,4,4,4]},"equality_example":null},
+    {"name":"m=15..15, max_k<=3","mmax":15,"K":3,"valid_rows":978882,"target_violations":0,"identity_or_other_failures":0,"equality_rows":0,"equality_not_e2_pq0":0,"equality_pq_pos":0,"min_slack":5,"min_slack_pq_pos":5,"min_slack_W0_neg":null,"strict_pq_pos_violations":0,"q_le3_W0_neg": 0,"n_le2_W0_neg": 0,"target_implies_deficit_violations":0,"L_eq_q_rows":29,"L_eq_q_violations":0,"L_eq_q1_rows":273,"L_eq_q1_W0_rows":0,"L_eq_q1_W0_pq_pos_rows":0,"min_slack_example":{"m":15,"c":30,"q":2,"n":4,"e":9,"pq":5,"L":5,"W0":0,"W":15,"slack":5,"k":[1,2,1,2,2,2,1,2,2,2,2,2,2,2]},"min_slack_pq_pos_example":{"m":15,"c":30,"q":2,"n":4,"e":9,"pq":5,"L":5,"W0":0,"W":15,"slack":5,"k":[1,2,1,2,2,2,1,2,2,2,2,2,2,2]},"equality_example":null},
+    {"name":"m=16..16, max_k<=2","mmax":16,"K":2,"valid_rows":32768,"target_violations":0,"identity_or_other_failures":0,"equality_rows":0,"equality_not_e2_pq0":0,"equality_pq_pos":0,"min_slack":6,"min_slack_pq_pos":6,"min_slack_W0_neg":null,"strict_pq_pos_violations":0,"q_le3_W0_neg": 0,"n_le2_W0_neg": 0,"target_implies_deficit_violations":0,"L_eq_q_rows":16,"L_eq_q_violations":0,"L_eq_q1_rows":105,"L_eq_q1_W0_rows":0,"L_eq_q1_W0_pq_pos_rows":0,"min_slack_example":{"m":16,"c":32,"q":2,"n":4,"e":10,"pq":6,"L":5,"W0":0,"W":18,"slack":6,"k":[1,2,1,2,2,2,1,2,2,2,2,2,2,2,2]},"min_slack_pq_pos_example":{"m":16,"c":32,"q":2,"n":4,"e":10,"pq":6,"L":5,"W0":0,"W":18,"slack":6,"k":[1,2,1,2,2,2,1,2,2,2,2,2,2,2,2]},"equality_example":null}
+  ],
+  "deep_identity_box_m_le_8_K_le_5": {"rows":25104,"violations":0},
+  "rho_range_lemma": "for S != N, q=1 has rho=0; q>=2 has 0<=rho<=m-2 (rho=m-1 is impossible since c-1=(q-1)m in S)",
+  "param_L_eq_q_family": {"rows":1729,"violations":0},
+  "two_generated_m_ge_3": {"rows":361,"violations":0},
+  "two_generated_m_eq_2": {"rows":20,"violations":0},
+  "known_negative_W0_witnesses": {"rows":23,"min_slack":3,"all_have_slack_ge_3":true},
+  "delgado_family_p_4_to_20_violations": 0,
+  "bacher_huge_invariants_violations": 0,
+  "conjectures": {
+    "target": "W0(S) >= -p_q(S) for all numerical semigroups S != N",
+    "strict_form": "p_q(S)>0 implies W0(S)+p_q(S)>=1 (equivalently W0(S)>-p_q(S))",
+    "negative_W0_form": "W0(S)<0 implies W0(S)+p_q(S)>=3",
+    "equality_classification_tested": "in all exact boxes equality W0=-p_q occurs exactly for two-generated S=<m,b>, 3<=m<b, gcd(m,b)=1 (p_q=0,W0=W=0); over |L|<=q+1 the complete proof gives exactly S=<3,4>,<3,5> in addition to |L|=q (none)"
+  }
+}
