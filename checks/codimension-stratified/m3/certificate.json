@@ -1,0 +1,936 @@
+{
+ "cell_counts": {
+  "4": 383,
+  "5": 1042,
+  "6": 2418,
+  "7": 5438
+ },
+ "cells_sha256": {
+  "cells_D4.txt": "deb5e81bb13f061ee4436f51a160742f58ff6ecb265636503def0e6629b8e3f8",
+  "cells_D5.txt": "48339a933d01d356430996e2919d0e8d6cd7934c869a770b3c95d847a450d644",
+  "cells_D6.txt": "09034e26de6080b3000d01590ce82385e3486a786f98f9737978dc577024f1e7",
+  "cells_D7.txt": "5cfb3db0696e2d72c59ffb2421d81cbd13bdfae08640107372869e4234819be0"
+ },
+ "crude_Q_le_3": {
+  "4": {
+   "E_D(4)": 1,
+   "q4_lower_bound_Dq_minus_3D": 4,
+   "slope_check": "D>=slope(E_D) hence holds for all q>=4"
+  },
+  "5": {
+   "E_D(4)": 2,
+   "q4_lower_bound_Dq_minus_3D": 5,
+   "slope_check": "D>=slope(E_D) hence holds for all q>=4"
+  },
+  "6": {
+   "E_D(4)": 3,
+   "q4_lower_bound_Dq_minus_3D": 6,
+   "slope_check": "D>=slope(E_D) hence holds for all q>=4"
+  },
+  "7": {
+   "E_D(4)": 3,
+   "q4_lower_bound_Dq_minus_3D": 7,
+   "slope_check": "D>=slope(E_D) hence holds for all q>=4"
+  }
+ },
+ "direct_family_check_q_4_100": {
+  "bad": 0
+ },
+ "formulas": {
+  "E_4": "3*floor(q/6) + [q mod 6 in {3,4,5}]",
+  "E_5": "q-3 for q>=12; E_5(4..11)=[2,3,3,5,6,6,7,9]",
+  "E_6": "q + f6[q mod 12], f6=[-1,-1,-2,-2,-1,-2,-1,-2,-2,-1,-1,-2]",
+  "E_7": "3*floor(q/3)",
+  "F": "F = n(n-1)(q-1) - qD + nE = 6(q-1)-qD+3E at n=3"
+ },
+ "parametrization_box": {
+  "bad": 0,
+  "checked": 8903
+ },
+ "residue_check": {
+  "4": {
+   "bad": 0,
+   "cases": 55152,
+   "max_minus_F": "0",
+   "unbounded": 0
+  },
+  "5": {
+   "bad": 0,
+   "cases": 5210,
+   "max_minus_F": "0",
+   "unbounded": 0
+  },
+  "6": {
+   "bad": 0,
+   "cases": 2089152,
+   "max_minus_F": "0",
+   "unbounded": 0
+  },
+  "7": {
+   "bad": 0,
+   "cases": 342594,
+   "max_minus_F": "0",
+   "unbounded": 0
+  }
+ },
+ "residue_total_cases": 2492108,
+ "sixteen_poset_bound_misses": [
+  {
+   "D": 5,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 2,
+   "global_min_E": 2,
+   "n": 3,
+   "q": 4
+  },
+  {
+   "D": 6,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 5,
+   "global_min_E": 3,
+   "n": 3,
+   "q": 4
+  },
+  {
+   "D": 4,
+   "bound": 1,
+   "bound_attained_globally": true,
+   "box_min_E": 2,
+   "global_min_E": 1,
+   "n": 3,
+   "q": 5
+  },
+  {
+   "D": 5,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 3,
+   "global_min_E": 3,
+   "n": 3,
+   "q": 5
+  },
+  {
+   "D": 6,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 6,
+   "global_min_E": 3,
+   "n": 3,
+   "q": 5
+  },
+  {
+   "D": 2,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 2,
+   "global_min_E": 2,
+   "n": 2,
+   "q": 6
+  },
+  {
+   "D": 3,
+   "bound": 3,
+   "bound_attained_globally": false,
+   "box_min_E": 4,
+   "global_min_E": 4,
+   "n": 2,
+   "q": 6
+  },
+  {
+   "D": 4,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 3,
+   "global_min_E": 3,
+   "n": 3,
+   "q": 6
+  },
+  {
+   "D": 5,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 4,
+   "global_min_E": 3,
+   "n": 3,
+   "q": 6
+  },
+  {
+   "D": 6,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 7,
+   "global_min_E": 5,
+   "n": 3,
+   "q": 6
+  },
+  {
+   "D": 2,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 2,
+   "global_min_E": 2,
+   "n": 2,
+   "q": 7
+  },
+  {
+   "D": 3,
+   "bound": 3,
+   "bound_attained_globally": false,
+   "box_min_E": 4,
+   "global_min_E": 4,
+   "n": 2,
+   "q": 7
+  },
+  {
+   "D": 4,
+   "bound": 6,
+   "bound_attained_globally": false,
+   "box_min_E": 7,
+   "global_min_E": 7,
+   "n": 2,
+   "q": 7
+  },
+  {
+   "D": 4,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 3,
+   "global_min_E": 3,
+   "n": 3,
+   "q": 7
+  },
+  {
+   "D": 5,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 5,
+   "global_min_E": 5,
+   "n": 3,
+   "q": 7
+  },
+  {
+   "D": 6,
+   "bound": 1,
+   "bound_attained_globally": false,
+   "box_min_E": 8,
+   "global_min_E": 5,
+   "n": 3,
+   "q": 7
+  }
+ ],
+ "small_q_relaxation": {
+  "4": [
+   [
+    4,
+    1,
+    1
+   ],
+   [
+    5,
+    1,
+    1
+   ],
+   [
+    6,
+    3,
+    3
+   ],
+   [
+    7,
+    3,
+    3
+   ],
+   [
+    8,
+    3,
+    3
+   ],
+   [
+    9,
+    4,
+    4
+   ],
+   [
+    10,
+    4,
+    4
+   ],
+   [
+    11,
+    4,
+    4
+   ],
+   [
+    12,
+    6,
+    6
+   ]
+  ],
+  "5": [
+   [
+    4,
+    2,
+    2
+   ],
+   [
+    5,
+    3,
+    3
+   ],
+   [
+    6,
+    3,
+    3
+   ],
+   [
+    7,
+    5,
+    5
+   ],
+   [
+    8,
+    6,
+    6
+   ],
+   [
+    9,
+    6,
+    6
+   ],
+   [
+    10,
+    7,
+    7
+   ],
+   [
+    11,
+    9,
+    9
+   ],
+   [
+    12,
+    9,
+    9
+   ]
+  ],
+  "6": [
+   [
+    4,
+    3,
+    3
+   ],
+   [
+    5,
+    3,
+    3
+   ],
+   [
+    6,
+    5,
+    5
+   ],
+   [
+    7,
+    5,
+    5
+   ],
+   [
+    8,
+    6,
+    6
+   ],
+   [
+    9,
+    8,
+    8
+   ],
+   [
+    10,
+    9,
+    9
+   ],
+   [
+    11,
+    9,
+    9
+   ],
+   [
+    12,
+    11,
+    11
+   ]
+  ],
+  "7": [
+   [
+    4,
+    3,
+    3
+   ],
+   [
+    5,
+    3,
+    3
+   ],
+   [
+    6,
+    6,
+    6
+   ],
+   [
+    7,
+    6,
+    6
+   ],
+   [
+    8,
+    6,
+    6
+   ],
+   [
+    9,
+    9,
+    9
+   ],
+   [
+    10,
+    9,
+    9
+   ],
+   [
+    11,
+    9,
+    9
+   ],
+   [
+    12,
+    12,
+    12
+   ]
+  ]
+ },
+ "symbolic_families": {
+  "4": [
+   {
+    "Dec": [
+     1,
+     4,
+     5,
+     6
+    ],
+    "a_coeffs": [
+     16,
+     -1
+    ],
+    "b_coeffs": [
+     24,
+     2
+    ],
+    "h": 8,
+    "residue": 0,
+    "tau": 3
+   },
+   {
+    "Dec": [
+     2,
+     3,
+     4,
+     7
+    ],
+    "a_coeffs": [
+     16,
+     5
+    ],
+    "b_coeffs": [
+     24,
+     6
+    ],
+    "h": 8,
+    "residue": 1,
+    "tau": 0
+   },
+   {
+    "Dec": [
+     1,
+     4,
+     5,
+     6
+    ],
+    "a_coeffs": [
+     16,
+     7
+    ],
+    "b_coeffs": [
+     24,
+     10
+    ],
+    "h": 8,
+    "residue": 2,
+    "tau": 2
+   },
+   {
+    "Dec": [
+     2,
+     3,
+     4,
+     7
+    ],
+    "a_coeffs": [
+     16,
+     9
+    ],
+    "b_coeffs": [
+     24,
+     14
+    ],
+    "h": 8,
+    "residue": 3,
+    "tau": 1
+   },
+   {
+    "Dec": [
+     1,
+     4,
+     5,
+     6
+    ],
+    "a_coeffs": [
+     16,
+     11
+    ],
+    "b_coeffs": [
+     24,
+     18
+    ],
+    "h": 8,
+    "residue": 4,
+    "tau": 3
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "a_coeffs": [
+     20,
+     17
+    ],
+    "b_coeffs": [
+     30,
+     26
+    ],
+    "h": 10,
+    "residue": 5,
+    "tau": 7
+   }
+  ],
+  "5": [
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "a_coeffs": [
+     11,
+     8
+    ],
+    "b_coeffs": [
+     22,
+     -15
+    ],
+    "h": 11,
+    "residue": 0,
+    "tau": 9
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "a_coeffs": [
+     11,
+     8
+    ],
+    "b_coeffs": [
+     22,
+     -4
+    ],
+    "h": 11,
+    "residue": 1,
+    "tau": 9
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "a_coeffs": [
+     11,
+     8
+    ],
+    "b_coeffs": [
+     22,
+     7
+    ],
+    "h": 11,
+    "residue": 2,
+    "tau": 9
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "a_coeffs": [
+     11,
+     19
+    ],
+    "b_coeffs": [
+     22,
+     -4
+    ],
+    "h": 11,
+    "residue": 3,
+    "tau": 9
+   }
+  ],
+  "6": [
+   {
+    "Dec": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8
+    ],
+    "a_coeffs": [
+     40,
+     -1
+    ],
+    "b_coeffs": [
+     40,
+     3
+    ],
+    "h": 10,
+    "residue": 0,
+    "tau": 4
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     6,
+     7,
+     8,
+     9
+    ],
+    "a_coeffs": [
+     40,
+     3
+    ],
+    "b_coeffs": [
+     40,
+     4
+    ],
+    "h": 10,
+    "residue": 1,
+    "tau": 4
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "a_coeffs": [
+     40,
+     7
+    ],
+    "b_coeffs": [
+     40,
+     8
+    ],
+    "h": 10,
+    "residue": 2,
+    "tau": 6
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "a_coeffs": [
+     33,
+     9
+    ],
+    "b_coeffs": [
+     66,
+     17
+    ],
+    "h": 11,
+    "residue": 3,
+    "tau": 7
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     6,
+     7,
+     8,
+     9
+    ],
+    "a_coeffs": [
+     40,
+     13
+    ],
+    "b_coeffs": [
+     40,
+     14
+    ],
+    "h": 10,
+    "residue": 4,
+    "tau": 4
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "a_coeffs": [
+     40,
+     17
+    ],
+    "b_coeffs": [
+     40,
+     18
+    ],
+    "h": 10,
+    "residue": 5,
+    "tau": 6
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8
+    ],
+    "a_coeffs": [
+     40,
+     19
+    ],
+    "b_coeffs": [
+     40,
+     23
+    ],
+    "h": 10,
+    "residue": 6,
+    "tau": 4
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "a_coeffs": [
+     33,
+     20
+    ],
+    "b_coeffs": [
+     66,
+     39
+    ],
+    "h": 11,
+    "residue": 7,
+    "tau": 7
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "a_coeffs": [
+     40,
+     27
+    ],
+    "b_coeffs": [
+     40,
+     28
+    ],
+    "h": 10,
+    "residue": 8,
+    "tau": 6
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8
+    ],
+    "a_coeffs": [
+     40,
+     29
+    ],
+    "b_coeffs": [
+     40,
+     33
+    ],
+    "h": 10,
+    "residue": 9,
+    "tau": 4
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     6,
+     7,
+     8,
+     9
+    ],
+    "a_coeffs": [
+     40,
+     33
+    ],
+    "b_coeffs": [
+     40,
+     34
+    ],
+    "h": 10,
+    "residue": 10,
+    "tau": 4
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "a_coeffs": [
+     40,
+     37
+    ],
+    "b_coeffs": [
+     40,
+     38
+    ],
+    "h": 10,
+    "residue": 11,
+    "tau": 6
+   }
+  ],
+  "7": [
+   {
+    "Dec": [
+     2,
+     3,
+     5,
+     6,
+     8,
+     9,
+     12
+    ],
+    "a_coeffs": [
+     13,
+     1
+    ],
+    "b_coeffs": [
+     13,
+     4
+    ],
+    "h": 13,
+    "residue": 0,
+    "tau": 0
+   },
+   {
+    "Dec": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     12
+    ],
+    "a_coeffs": [
+     13,
+     6
+    ],
+    "b_coeffs": [
+     13,
+     8
+    ],
+    "h": 13,
+    "residue": 1,
+    "tau": 1
+   },
+   {
+    "Dec": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "a_coeffs": [
+     13,
+     9
+    ],
+    "b_coeffs": [
+     13,
+     10
+    ],
+    "h": 13,
+    "residue": 2,
+    "tau": 8
+   }
+  ]
+ },
+ "theorem": "n=3 exact codimension-stratified minima E_D(q) for D=4,5,6,7 all q>=4"
+}

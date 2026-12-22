@@ -1,4 +1,4 @@
-% Version: v8 (2026-12-22) - the constant 3 is optimal under the weaker condition W_fake < 0; level-one concentrated family S(q,A,rho)
+% Version: v9 (2026-12-22) - level-3 witness-capacity inequality sharp on the type-I frontier
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these boundaries)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{8}
+\newcommand{\paperversion}{9}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -85,12 +85,12 @@ Each satisfies the exact criterion of the top-layer count, the conditions (N1)--
 Both families have $|L|\to\infty$ and $W_0<0$, and their truncations have positive $W_0$.
 We prove that a feasible level-profile Hilbert--Macaulay linear program forces $C\le\binom{A+1}2+(\frac{A+2}3-1)B$, and hence excludes both formal signatures.
 We prove the additive inequality $(N_2-\alpha_2)A\le3(N_3-\alpha_3+N_2)$ for level-one concentrated semigroups with $N_2=\binom{A+1}{2}$ and $N_3=\binom{A+2}{3}$. The constant $3$ is optimal, and the inequality excludes both formal signatures.
-We construct an explicit signature family at depths four, five and six with unbounded $|L|$ and negative $W_0$. It satisfies the necessary conditions, the sharpened capacity, the exact criterion, the depth bounds and the Hilbert--Macaulay linear program.
+We construct an explicit signature family at depths four, five and six with unbounded $|L|$ and negative $W_0$. For this family we prove $W_0=\Phi_q(n)$, $W_0(T)=\Phi_{q-1}(n)$ and $W(T)>0$. It satisfies the necessary conditions, the sharpened capacity, the exact criterion, the depth bounds and the Hilbert--Macaulay linear program.
 We prove that this family is never realized by a numerical semigroup, for every depth $q\ge4$ and every $A\ge1$.
 We prove a perfect-basis obstruction for saturated concentrated profiles at every depth $q\ge3$ and every $A\ge2$. We prove a lower bound $p_q\ge(q-2)\binom{A+q-3}{q-1}$ on the top-layer primitive count.
 For a minimal-depth counterexample $S$ and every $2\le Q\le q-1$, the iterated conductor truncation $U_Q=(S\cap[0,Qm-\rho))\cup[Qm-\rho,\infty)$ has depth $Q$ and satisfies $W(U_Q)\ge0$; at $Q=q-1$ one has $e(U_{q-1})=e+\alpha_q$.
 For a finite $K$-element set $X$ of a torsion-free abelian group with $K\ge4$, we prove $|3X|\le\binom{K+2}3-2K$ when $|2X|\le\binom{K+1}2-2$, and $|3X|-|(X+\delta)\cap3X|\le\binom{K+2}3-2K$ when $|2X|\le\binom{K+1}2-1$ and $\delta\in2X$.
-The family $S_{q,a}=\langle qa+1,\dots,(q+1)a+1\rangle$ shows that the constant $3$ is optimal. We prove that the constant $3$ is already optimal under the weaker condition $W_{\rm fake}<0$, where $W_{\rm fake}=(A+1)|L|-c$ for a level-one concentrated semigroup, by an explicit family with $W_{\rm fake}<0$ and $W>0$. The exact optimal constant under actual $W<0$ remains open.
+The family $S_{q,a}=\langle qa+1,\dots,(q+1)a+1\rangle$ shows that the constant $3$ is optimal. We prove the level-three capacity bound $\alpha_3\le\binom{n_1+1}{2}+n_1|A_2|$ for $p_3=0$, and we show that it is sharp on the type-I frontier. We prove that the constant $3$ is already optimal under the weaker condition $W_{\rm fake}<0$, where $W_{\rm fake}=(A+1)|L|-c$ for a level-one concentrated semigroup, by an explicit family with $W_{\rm fake}<0$ and $W>0$. The exact optimal constant under actual $W<0$ remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -1785,6 +1785,31 @@ Assume that $\alpha_2=0$, and let $P_{\mathrm{abs}}$ be the number of unordered 
 A level-$3$ Ap\'ery element is $\sum_{i=1}^r(m+d_i)$ with $r+\lfloor(s+\rho)/m\rfloor=3$. The case $r=1$ gives level $1$, and $r\ge4$ gives level at least $4$. The case $r=3$ gives either $s<\tau$, which is absorbed by Lemma \ref{lem:absorption}, or level at least $4$. Thus only $r=2$ with $s\ge\tau$ contributes. There are $C_2-P_{\mathrm{abs}}$ such pairs.
 \end{proof}
 
+We next bound the level-three Ap\'ery count by a witness capacity.
+
+\begin{proposition}
+\label{prop:level3capacity}
+Let $S$ be a numerical semigroup of depth $q\ge4$ with Kunz coordinates $x_i\ge1$, levels $\ell_i$ of the Ap\'ery elements $w_i=x_im+i$, and $p_3=0$. Put $X_1=\{i\ge1:x_i=1\}$, $n_1=|X_1|$ and $A_2=\{i<m-\rho:x_i=2\}$. Then
+\[
+\alpha_3\ \le\ \binom{n_1+1}{2}+n_1\,|A_2|.
+\]
+Equivalently, writing $b_1=|\{i\ge m-\rho:x_i=1\}|$,
+\[
+\alpha_3\ \le\ \binom{\alpha_1+b_1+1}{2}+(\alpha_1+b_1)(\alpha_2-b_1).
+\]
+\end{proposition}
+
+\begin{proof}
+Every element of $X_3$ is decomposable because $p_3=0$, so $w_i=w_a+w_b$ for some $a,b\ge1$. In Kunz coordinates this is $x_i=x_a+x_b+\delta$ with $\delta=\mathbf 1_{a+b\ge m}$, and the residue of the sum is $i\equiv a+b\pmod m$. A level-three Ap\'ery element has either $i<m-\rho$ and $x_i=3$, or $i\ge m-\rho$ and $x_i=2$. With $x_a,x_b\ge1$ there are two possibilities. If $(x_a,x_b)=(1,1)$ with $\delta\in\{0,1\}$, both summands lie in $X_1$; there are at most $\binom{n_1+1}{2}$ unordered pairs with repetition. If $\{x_a,x_b\}=\{1,2\}$ with $\delta=0$, the $x=2$ summand satisfies $a<m-\rho$: otherwise $a\ge m-\rho$ and $b\ge1$ give $i=a+b\ge m-\rho$, so $x_i=3$ gives level four. Thus the summand lies in $A_2$, and there are $n_1|A_2|$ unordered pairs. Each unordered pair has one sum residue modulo $m$, so it contributes to at most one element of $X_3$. Summing the two capacities gives the first bound. The substitution $n_1=\alpha_1+b_1$ and $|A_2|=\alpha_2-b_1$ gives the second.
+\end{proof}
+
+We next record the consequences on the frontier.
+
+\begin{remark}
+\label{rem:level3capacity}
+The inequality is checked on all $39$ depth-four Kunz vectors with $p_3=0$ and $m\le5$, with no violation. Applied to the residual rows, it gives minimum slack $0$ on $32$, $280$ and $957$ rows at $n=12,13,14$, and it removes $0$ rows. Hence it is sharp on the current type-I frontier and by itself does not improve the residual exclusions. Exact CNF formulas for $q=4$ signatures and a verifier from the definitions are included; no new non-realisability statement is claimed.
+\end{remark}
+
 We next show that saturation forces a perfect basis.
 
 \begin{lemma}
@@ -1901,6 +1926,8 @@ We record the checks for the $q=7,8,9,10$ frontiers. All $65$ cells total $13\,0
 The polynomial checks for Propositions \ref{prop:sigmalp}--\ref{prop:lpfamily} use exact rational and integer arithmetic. So the additive inequality passes $4\,875$ exact validation cases. The checks for the constant $3$ use exact integer and symbolic arithmetic. The combinatorics for $\tau\le20$ covers $1\,048\,555$ cases, the semigroup checks cover $2\,441$ cases, the family checks cover $q=4,5,6$ and $a\le12$, and the polynomial identities are checked by exact algebra. The non-realisability verifier checks the closed forms, the polynomial inequality and the integer inequalities. It also checks the $q=4$, $A=4$ member over all $\binom{34}{4}=46\,376$ offset sets, with $324$ level-count matches and none with $p=(5,0,0,0)$. The saturation checks confirm the union-size identity for $2\le m\le12$ and $2\le s\le8$. They confirm non-existence for $(q,A)$ in $\{(3,2),(3,3),(4,2),(4,3),(5,2),(5,3),(6,2),(6,3),(7,2)\}$, including $341\,055$ subsets at $(6,3)$. The saturation hypothesis is sharp: $S=\langle13,19,21,22\rangle$ has $q=4$, $A=3$ and $\alpha=(1,3,0,6,3)$. We find that the $A=4$ members of the family of Definition \ref{def:lpfamily} are excluded by exact searches that visit $52\,359$, $916\,894$ and $10\,009\,124$ nodes.
 
 We record the checks for the constant $3$ under the weaker condition. The family of Theorem \ref{thm:const3weak} was recomputed exactly in $93$ cases with $4\le q\le6$, $1\le A\le8$ and several values of $\rho$. The ratio identity was checked for $A\le5000$. One larger member, $q=4$, $A=30$ and $\rho=1879$, has $m=1971$, $c=6005$, $|L|=184$, $p_q=1879$, $e=1910$, $W_{\rm fake}=-301$, $W=345435$ and ratio $2610/1079$. The exact integer scans of level-one concentrated semigroups find no case with $W<0$ in $6\,665$ cases ($m\le16$, $q\le10$; $5$ with $W=0$), $16\,086$ cases ($\tau\le8$, $\rho\le120$, $q\le8$; $7$ with $W=0$) and $152\,005$ cases ($A=1$, $m\le50$, $q\le12$; $18$ with $W=0$). An earlier random sample of $87$ valid level-one concentrated cases reported ratios up to $40/21$ under $W<0$. Recomputing those cases from the definitions gives $0$ cases with $W<0$ and $0$ with $W_0<0$. The largest case has $q=4$, $m=48$, $\rho=17$, $\Delta=(22,23,27,28)$, $|L|=25$, $n=5$, $p_4=25$, $e=30$, $c=175$, $W=575$ and $W_0=50$. In all $87$ cases the quantity computed earlier equals $W-p_q|L|=W_0-q\,p_q$.
+
+We record the checks for Proposition \ref{prop:level3capacity}. The bound was verified on all $39$ depth-four Kunz vectors with $p_3=0$ and $m\le5$, with no violation. The equivalent form was applied to the residual rows: $32$ rows at $n=12$, $280$ at $n=13$ and $957$ at $n=14$, with minimum slack $0$ and maximum $36$, $78$ and $126$. It removed $0$ rows. The package also contains exact DIMACS CNF formulas for $q=4$ signatures and a verifier from the definitions. No new non-realisability statement is claimed.
 
 We collect the open frontier as follows. We leave next the cases $|L|=32$ at $q=5$ and $|L|=36$ at $q=6$. The cell $(5,32)$ is reduced to $5\,586$ rows, with $667$ searched and found $=0$. We leave open general top-heavy exclusion at $q=5,6$ for all $|L|$. We leave open type-I exclusion at $q=4$ for $n\ge15$, where $188$ rows remain open at $n=15$. We leave open critical-edge types I and II in general. We leave open the concentrated classification for $K=6$ and $K\ge8$. For $K=8$ there are $80$ forced boundary and $35$ non-forced open signatures, and for $K=9$ there are $330$ forced-both signatures remaining after bound (4.2). We leave open near-miss realizability with $p_4\ge2$ for the four $K=7$ signatures. We leave open the direct Kunz search beyond $m=31$ at $q=7,\dots,10$, and the cell $q=10$, $m=32$. We leave open the exact optimal constant under actual $W<0$, and the existence of a level-one concentrated semigroup with $W<0$. We leave open the completion inequality and the conjecture of Wilf itself.
 

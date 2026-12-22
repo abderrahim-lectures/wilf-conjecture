@@ -1,0 +1,115 @@
+{
+  "box_q_2_3": 1899,
+  "box_q_ge_4": 179086,
+  "box_total": 180985,
+  "boxes": {
+    "m<=4,q<=8": 288,
+    "m<=5,q<=8": 1379,
+    "m<=6,q<=8": 9349,
+    "m<=7,q<=8": 43437,
+    "m<=8,q<=7": 126532
+  },
+  "dual_certificates": 5081,
+  "elapsed_s": 43.7,
+  "errata": {
+    "a_s_actual_n2": "2s-4-q",
+    "a_s_printed_n2": "2s-2-q",
+    "dual_distinct_triples": 5081,
+    "dual_printed_count": 5107,
+    "dual_repeated_boundary": 26
+  },
+  "explicit_witnesses": 30,
+  "m4_chain_table": 12,
+  "m4_small_table": 10,
+  "m4_witnesses": 6,
+  "m8_band_witnesses": 25,
+  "n2_family_full": 63,
+  "n2_family_wide": 1767,
+  "near_attainment": {
+    "B": [
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "B+1": [
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "L": [
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    "L+1": [
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        9,
+        7
+      ]
+    ]
+  },
+  "small_D_families": 814,
+  "status": "PASS",
+  "structured_counts": {
+    "med": 82646,
+    "psym": 348,
+    "psym_n2_mge4": 0,
+    "sym": 999,
+    "sym_n2": 13
+  }
+}

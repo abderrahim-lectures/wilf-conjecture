@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-22) - gluing bound, all-depth n=2 near-attainment, W_0 minima, equality and defect-one strata, completed structured classes
+% Version: v3 (2026-12-22) - tail-constant band envelope, exact n=3 layers D=4..7, sharpened level-gap, Lean arithmetic certification
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -45,7 +45,7 @@
 \newcommand{\Rq}{\mathcal R}
 \newcommand{\C}{\binom}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -102,7 +102,7 @@ For $n=2$ and $D\ge1$ the bound gives $e=2\Rightarrow W=0$ and $e\ge3\Rightarrow
 We prove that $W=1$ holds exactly for the two semigroups $\langle4,5,11\rangle$ and $\langle4,7,13\rangle$.
 We prove that in codimension zero $W=0$ holds exactly for the semigroups $T_{m,q}$, and $W=1$ holds exactly for the semigroups $T'_{m,q}$. In the strata with $n\le2$, $W=0$ holds exactly for the two-generated semigroups and the semigroups $T_{m,q}$, and $W=1$ holds exactly for $\langle4,5,11\rangle$, $\langle4,7,13\rangle$ and the semigroups $T'_{m,q}$. At depth two, $W=1$ holds exactly for the semigroups $T'_{m,2}$ and for $\langle4,5,11\rangle$.
 For a proper gluing of Wilf semigroups we prove $W(S)\ge m(S)+2$. We prove that every proper gluing of Wilf semigroups has $F\ge3$, and we show that no proper gluing attains $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ or $L_q(n)+1$. If a proper gluing has $W<0$, then at least one component has $W<0$.
-Among the structured classes, the two-generated semigroups $\langle4,7\rangle$ and $\langle6,7\rangle$ satisfy $F=0=\Bq_5(2)+1=L_5(2)+1$.
+For concentrated profiles we prove $F\ge L_q^{\rm tail}(q,n,D)\ge\max(L_q(n),F_{\rm band}(q,n,D))$, where $L_q^{\rm tail}$ is the lower convex envelope of the points $(D_k,F_k(q,n))$, and we describe the equality cases. We prove that concentrating on a strict unique minimizer forces $D\in\mathrm{conv}\{D_k:k\in K^*\}$, and we exclude the Boolean arrays $\lambda^k$ in a middle range of $k$. We prove that for $n=3$, $q\ge4$ and codimension $D\in\{4,5,6,7\}$ the exact minimum of $F$ is $6(q-1)-qD+3E_D(q)$ for explicit $E_D(q)$, and the bound is attained for every such pair. We prove that for $s=(q-2)(n-1)-L_p$ and $E=qD-J$ one has $s+E\ge q-3$, with equality only for $E=0$ and $D\le\max(3,n-1)$, and for $D>\max(3,n-1)$ we prove $W\ge n(n+q-3)-qD+\rho+p_q\tau$. The tail envelope equals the band value at a knot exactly when the point of that knot lies on the lower convex hull of the points. If $F(S)=L_q(n)$, then the codimension lies in the convex hull of the minimizer knots, and it equals the knot when the minimizer is unique. We prove that a strict unique minimizer excludes the attainment of $L_q(n)$, in particular for all $n=3$ and all $q\ge8$. We describe the exact $D$-stratified minimum for concentrated $n=2$. We classify the codimensions where $L_q(2)$ is attained.Among the structured classes, the two-generated semigroups $\langle4,7\rangle$ and $\langle6,7\rangle$ satisfy $F=0=\Bq_5(2)+1=L_5(2)+1$.
 The two-generated semigroups $\langle5,6\rangle$ and $\langle5,7\rangle$ attain $\Bq_q(2)=L_q(2)$.
 \end{abstract}
 
@@ -117,7 +117,7 @@ We study one quantity, the codimension $D(S)=m-e$. The number $D(S)$ counts the 
 
 We next prove a piecewise-linear bound $F_{\rm band}(q,n,D)$ in the codimension (Theorem \ref{thm:bandinterp}). It interpolates the band numbers between the knot codimensions $D_k$, coincides with $n(n-1)(q-1)-qD$ for small $D$, and lies above $\Bq_q(n)$. For concentrated profiles it combines with the band-polytope bound $L_q(n)$ into a maximum of two bounds (Corollary \ref{cor:bandmax}).
 
-We then determine the exact minimum of $F$ at codimensions zero, one, two and three (Theorems \ref{thm:D2}, \ref{thm:D3} and the corollaries of Theorem \ref{thm:codimbound}). For general $D$ we prove sharpness of the relaxation by explicit Kunz families in two regimes (Theorems \ref{thm:sharpeven} and \ref{thm:sharpodd}). At $n=2$ the relaxation is never sharp for $D\ge2$ (Proposition \ref{prop:n2obstruction}). We prove the sharp $n=2$ bound $F\ge f(q,D)$ and its attainment for every $q\ge4$ and $1\le D\le q-1$ (Theorems \ref{thm:n2bound} and \ref{thm:n2attain}). We prove $f(q,D)\ge4-q$ and classify near-attainment of the band and band-polytope bounds at $n=2$ for every depth (Lemma \ref{lem:n2sharpall}, Lemma \ref{lem:gapmono} and Theorem \ref{thm:n2near}). We also bound the exceptional set for any fixed excess above the sharp line (Theorem \ref{thm:n2excess} and Corollary \ref{cor:n2nearbeyond}). We determine the exact $W_0$ minima in the $n=2$ strata (Theorems \ref{thm:n2W0zero} and \ref{thm:n2W0min}). For $n\ge3$ and $D\le3$ no near-attainment occurs (Theorem \ref{thm:n3noattain}).
+We then determine the exact minimum of $F$ at codimensions zero, one, two and three (Theorems \ref{thm:D2}, \ref{thm:D3} and the corollaries of Theorem \ref{thm:codimbound}). For general $D$ we prove sharpness of the relaxation by explicit Kunz families in two regimes (Theorems \ref{thm:sharpeven} and \ref{thm:sharpodd}). At $n=2$ the relaxation is never sharp for $D\ge2$ (Proposition \ref{prop:n2obstruction}). We prove the sharp $n=2$ bound $F\ge f(q,D)$ and its attainment for every $q\ge4$ and $1\le D\le q-1$ (Theorems \ref{thm:n2bound} and \ref{thm:n2attain}). We prove $f(q,D)\ge4-q$ and classify near-attainment of the band and band-polytope bounds at $n=2$ for every depth (Lemma \ref{lem:n2sharpall}, Lemma \ref{lem:gapmono} and Theorem \ref{thm:n2near}). We also bound the exceptional set for any fixed excess above the sharp line (Theorem \ref{thm:n2excess} and Corollary \ref{cor:n2nearbeyond}). We determine the exact $W_0$ minima in the $n=2$ strata (Theorems \ref{thm:n2W0zero} and \ref{thm:n2W0min}). For $n\ge3$ and $D\le3$ no near-attainment occurs (Theorem \ref{thm:n3noattain}). For concentrated profiles we prove a tail-constant band envelope (Theorem \ref{thm:tailbound}), the convex-hull constraint at equality (Theorem \ref{thm:equalityhull}), a scalar obstruction (Theorem \ref{thm:scalarobstruction}) and non-attainment of $L_q(n)$ for strict unique minimizers (Corollary \ref{cor:n3strict}). We determine the exact $D$-stratified minimum for concentrated $n=2$ (Theorem \ref{thm:concformula}). For $n=3$ we determine the exact minimum at codimensions $D=4,5,6,7$ for every depth (Theorem \ref{thm:n3layers}). We also prove a sharpened level-gap bound on $W$ (Theorem \ref{thm:levelgapbound}).
 
 We next locate the classical classes in the stratification. Semigroups of maximal embedding dimension and Arf semigroups form the stratum $D=0$ (Theorems \ref{thm:MEDchar} and \ref{thm:ArfMED}). Symmetric semigroups of depth at least four have a rigid top level and satisfy $p_q=0$, $W_0=W=(n-2)c/2$ (Theorems \ref{thm:symtop} and \ref{thm:symW}). We prove that symmetric semigroups with $D=1$ exist for every pair $(q,n)$ and have a fixed value (Theorems \ref{thm:symD1real} and \ref{thm:symD1exist}). Two-generated semigroups are classified by their depth and codimension (Theorems \ref{thm:twogen} and \ref{thm:twogenstratum}). Pseudo-symmetric semigroups satisfy $p_q\le1$ and $e\le n+1$ (Theorem \ref{thm:psym}). We prove that a pseudo-symmetric semigroup with $n=2$ has multiplicity three and belongs to one of two families (Theorem \ref{thm:psymn2class}). For $n\ge3$ both classes have $F>0$, and they never reach the extremal bounds (Theorems \ref{thm:symbound} and \ref{thm:psymbound}).
 
@@ -125,7 +125,7 @@ We next study equality and defect one in the strata. We prove the sharp lower bo
 
 We next treat proper gluings. We recall the gluing formulas of the series (Theorem \ref{thm:gluingformulas}, Corollary \ref{cor:gluingeliahou} and Lemma \ref{lem:gluinge}) and prove the sharp bound $W\ge m+2$ for a proper gluing of Wilf semigroups (Theorem \ref{thm:gluingbound}). We deduce that every such gluing has $F\ge3$ (Corollary \ref{cor:gluingF}) and that no proper gluing attains the four extremal values (Corollary \ref{cor:gluingnoattain}).
 
-Section \ref{sec:recall} fixes the notation and recalls the series bounds. Section \ref{sec:codim} proves the codimension identity and the band interpolation. Section \ref{sec:minima} proves the exact minima and the sharp families. Section \ref{sec:n2} proves the $n=2$ theorem, the all-depth near-attainment classification and the $W_0$ minima. Section \ref{sec:classes} treats the structured classes. Section \ref{sec:equality} proves the bounds on $W$ and the equality and defect-one classifications. Section \ref{sec:gluing} treats proper gluings. Section \ref{sec:checks} records the exact checks and the open problems.
+Section \ref{sec:recall} fixes the notation and recalls the series bounds. Section \ref{sec:codim} proves the codimension identity and the band interpolation. Section \ref{sec:minima} proves the exact minima and the sharp families. Section \ref{sec:n2} proves the $n=2$ theorem, the all-depth near-attainment classification and the $W_0$ minima. Section \ref{sec:classes} treats the structured classes. Section \ref{sec:equality} proves the bounds on $W$ and the equality and defect-one classifications. Section \ref{sec:gluing} treats proper gluings. Section \ref{sec:layers} treats the tail-constant band envelope, the next codimension layers for $n=3$ and the sharpened level-gap bound. Section \ref{sec:checks} records the exact checks and the open problems.
 
 \section{Notation and recalled results}
 \label{sec:recall}
@@ -184,6 +184,17 @@ g_L(q):=4-q-L_q(2).
 For integers $k\ge0$ put $Q_B(k):=\min\{q\ge4:g_B(q)>k\}$ and $Q_L(k):=\min\{q\ge4:g_L(q)>k\}$.
 For integers $m\ge2$ and $q\ge1$ put $T_{m,q}:=\{0,m,\dots,(q-1)m\}\cup[qm,\infty)$.
 For integers $m\ge3$ and $q\ge2$ put $T'_{m,q}:=\{0,m,\dots,(q-1)m\}\cup[qm-1,\infty)$.
+Let $F_k(q,n)$ be the closed form of Theorem \ref{thm:bandmin}. For integers $q\ge4$, $n\ge2$ and $0\le D\le D_q$ let $L_q^{\rm tail}(q,n,D)$ be the lower convex envelope of the points $(D_k,F_k(q,n))$ with $1\le k\le q$. Let $K^*$ be the set of minimizers of $F_k(q,n)$ over $1\le k\le q$.
+For integers $q\ge4$ and $D\in\{4,5,6,7\}$ put
+\[
+\begin{aligned}
+E_4(q)&=3\Bigl\lfloor\frac q6\Bigr\rfloor+\mathbf 1_{q\bmod6\in\{3,4,5\}},\\
+E_5(q)&=\begin{cases}2,3,3,5,6,6,7,9,&q=4,\dots,11,\\ q-3,&q\ge12,\end{cases}\\
+E_6(q)&=q+f_6(q\bmod12),\quad f_6=(-1,-1,-2,-2,-1,-2,-1,-2,-2,-1,-1,-2),\\
+E_7(q)&=3\Bigl\lfloor\frac q3\Bigr\rfloor.
+\end{aligned}
+\]
+For a numerical semigroup of depth $q$ and codimension $D$ put $s:=(q-2)(n-1)-L_p$, $E:=qD-J$ and $\tau:=|L|-q$.
 
 We recall the Eliahou--Fromentin identities for the Ap\'ery numbers.
 
@@ -1492,6 +1503,232 @@ If a proper gluing $S$ has $W(S)<0$, then at least one component $S_i$ has $W(S_
 If both components satisfy $W(S_i)\ge0$, then Theorem \ref{thm:gluingbound} gives $W(S)\ge m(S)+2>0$.
 \end{proof}
 
+\section{Band tail envelope, next codimension layers and level-gap}
+\label{sec:layers}
+
+This section proves three extensions of the stratification. We first prove the tail-constant band envelope for concentrated profiles, then the exact minima for $n=3$ at codimensions four to seven, and finally the sharpened level-gap bound. We start with a tail-constancy lemma.
+
+\begin{lemma}
+\label{lem:tailconstant}
+Let $S$ have depth $q\ge4$ and a concentrated profile. Then the normalized bands satisfy $\lambda_{r,w}=\lambda_{r,w+1}$ for every $r\ge2$ and every $w\ge r$.
+\end{lemma}
+
+\begin{proof}
+Every element $b\in B=P\cap L\setminus\{m\}$ lies in $I_1$, because the profile is concentrated. A sum of $r\ge2$ elements of $B$ has level in $[r,2r-1]$. Indeed its value plus $\rho$ lies in $[rm,(2m-1)r+\rho)$, which is contained in $[rm,(r+r)m)$ because $r\ge2$. By definition $\beta_{j,r}$ counts the Ap\'ery elements in $rB$ at level $j$, so $\beta_{j,r}=0$ for $j\ge2r$. Hence $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$ is constant for $w\ge r$, and so is $\lambda_{r,w}$.
+\end{proof}
+
+We next prove the envelope bound.
+
+\begin{theorem}
+\label{thm:tailbound}
+Let $S$ be concentrated of depth $q\ge4$ with $n=|P\cap L|\ge2$ and codimension $D$. Then
+\[
+F(S)\ \ge\ L_q^{\rm tail}(q,n,D)\ \ge\ \max\bigl(L_q(n),F_{\rm band}(q,n,D)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\lambda_{r,w}$ for the normalized bands and let $\lambda^\theta_{r,w}:=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$ for $\theta\in[0,1]$. By the layer-cake identity, $\lambda=\int_0^1\lambda^\theta\,d\theta$, $F(S)=\int_0^1F(\lambda^\theta)\,d\theta$ and $D=\int_0^1D(\lambda^\theta)\,d\theta$, using the band expansion and the linearity of $D$ in the bands. By Lemma \ref{lem:tailconstant}, $\lambda^\theta$ is a monotone $0/1$ array with tail-constant rows. Let $t_r$ be the number of entries $1$ in row $r$, so $t_r\ge t_{r+1}+1$ and $t_r\ge W_r-r+1$ on its positive range. If $k$ is the largest row with $t_k\ge1$, then $t_r\ge\max(1,q+2-2r,k+1-r)$ for $2\le r\le k$. Therefore $D(\lambda^\theta)=D_k$ and $F(\lambda^\theta)\ge F_k(q,n)$.
+
+Let $g:=L_q^{\rm tail}$ be the lower convex envelope of the points $(D_k,F_k)$. Since $g$ is convex, the convexity inequality of Jensen and the bound above give
+\[
+F(S)=\int_0^1F(\lambda^\theta)\,d\theta\ \ge\ \int_0^1g(D(\lambda^\theta))\,d\theta\ \ge\ g(D).
+\]
+Because $F_k\ge L_q(n)$ and $F_k\ge\Bq_q^{(k)}(n)$, the convex function $\max(L_q(n),F_{\rm band}(q,n,D))$ lies below $F_k$ at every $D_k$. Hence it lies below $g$. The equality knots are identified in Corollary \ref{cor:tailknot}.
+\end{proof}
+
+We next record when equality holds at a knot.
+
+\begin{corollary}
+\label{cor:tailknot}
+Equality $L_q^{\rm tail}(q,n,D_k)=F_k(q,n)$ at a knot $D_k$ holds exactly when $(D_k,F_k(q,n))$ lies on the lower convex hull of the points $(D_j,F_j(q,n))$. In general the envelope interpolates between consecutive hull vertices. Interpolation between consecutive knots holds only at hull vertices.
+\end{corollary}
+
+\begin{proof}
+This is the definition of the lower convex envelope.
+\end{proof}
+
+We next restrict the equality case $F(S)=L_q(n)$.
+
+\begin{theorem}
+\label{thm:equalityhull}
+Let $S$ be concentrated of depth $q\ge4$ with $n\ge2$ and $F(S)=L_q(n)$. Then for almost every $\theta\in[0,1]$ the array $\lambda^\theta$ equals $\lambda^{k(\theta)}$ for some $k(\theta)\in K^*$. Hence $D\in\mathrm{conv}\{D_k:k\in K^*\}$.
+\end{theorem}
+
+\begin{proof}
+Equality $F(S)=L_q(n)=g(D)$ forces equality throughout the Jensen chain of Theorem \ref{thm:tailbound}. Hence $F(\lambda^\theta)=F_{k(\theta)}(q,n)$ for almost every $\theta$, and $k(\theta)\in K^*$ by the definition of the lower convex envelope. Strict increase in each $t_r$ forces $t_r=t_r^{\min}(k(\theta))$, that is, $\lambda^\theta=\lambda^{k(\theta)}$. Integrating gives $D=\int D(\lambda^\theta)\,d\theta\in\mathrm{conv}\{D_k:k\in K^*\}$.
+\end{proof}
+
+We next record the unique-minimizer case.
+
+\begin{corollary}
+\label{cor:uniqueattain}
+If in Theorem \ref{thm:equalityhull} the minimizer $k^*$ is unique, then $D=D_{k^*}$ and $\lambda=\lambda^{k^*}$.
+\end{corollary}
+
+\begin{proof}
+The convex hull of the singleton $\{k^*\}$ is $\{D_{k^*}\}$.
+\end{proof}
+
+We next prove the scalar obstruction.
+
+\begin{theorem}
+\label{thm:scalarobstruction}
+Let $2\le k\le q-1$ and put $m_r(k):=\max(1,2r-q,r-q+k)$. Realizing $\lambda=\lambda^k$ forces
+\[
+\lceil r\delta+(r-1)\alpha\rceil=m_r(k)\quad(2\le r\le k)
+\]
+for some $\delta\in(0,1]$ and $\alpha\in[0,1)$. For $\lfloor q/2\rfloor+2\le k\le q-2$ this system is infeasible.
+\end{theorem}
+
+\begin{proof}
+If $\lambda=\lambda^k$, row $r\le k$ is saturated, so all size-$r$ multisets from $B$ occur as minimal-length-$r$ Ap\'ery elements. The maximum level over them is $2r-\lceil r\delta+(r-1)\alpha\rceil$, where $\delta:=1-z/m$ and $\alpha:=\rho/m$. The band array gives the level $q+1-t_r^{\min}(k)$, and equality yields the displayed system.
+
+For the forbidden range put $r_0:=q-k+1\ge3$ and $J:=k-r_0=2k-q-1\ge2$. For $2\le r\le r_0$ we have $m_r(k)=1$, so $\gamma_r:=r\delta+(r-1)\alpha\in(0,1]$; for $r=k$ we have $\gamma_k\in(J,J+1]$. Then $s_0:=\delta+\alpha>1-1/J$ and $\gamma_{r_0}=(r_0-1)s_0+\delta>(r_0-1)(1-1/J)\ge1$, a contradiction.
+\end{proof}
+
+We next exclude attainment for strict unique minimizers.
+
+\begin{corollary}
+\label{cor:n3strict}
+Let $q\ge8$, $3\le n\le q-1$ and $L_q(n)<\Phi_q(n)$, and assume the minimizer $k^*$ is unique. Then every concentrated semigroup of depth $q$ with $|P\cap L|=n$ satisfies $F(S)\ge L_q(n)+1$.
+\end{corollary}
+
+\begin{proof}
+Write $s:=q-k$ and $G(s):=F_{q-s}(q,n)$. One computes $\Delta G(s)=A_s(1-\rho_s)$ with $A_s>0$, and $\rho_s$ is strictly decreasing on its positive range. Also $\rho_S<1$ for $S=\lfloor(q-2)/3\rfloor$. Hence every minimizer satisfies $k^*\ge q-S$ and $3k^*\ge2q+2$. If $L_q(n)<\Phi_q(n)$, then $2\le s\le S$, so $\lfloor q/2\rfloor+2\le k^*\le q-2$. Uniqueness and Theorem \ref{thm:scalarobstruction} exclude realization of $\lambda^{k^*}$. Since $F$ is an integer and Theorem \ref{thm:tailbound} gives $F\ge L_q(n)$, we get $F\ge L_q(n)+1$.
+
+For $n=3$ the tie equation $\rho_s=1$ becomes $(q-s+1)(q-3s)=3(s+3)(s+2)$. Its discriminant $16(s+2)^2+9$ factors as $(M-4(s+2))(M+4(s+2))=9$, which gives only negative $s$. Hence there are no ties for $n=3$, so the bound holds for all $n=3$ and all $q\ge8$.
+\end{proof}
+
+We next determine the exact minimum for concentrated $n=2$.
+
+\begin{theorem}
+\label{thm:concformula}
+Let $S$ be concentrated of depth $q\ge4$ with $n=2$ and $1\le D\le q-1$, and put $R:=D+1$. Then $F(S)\ge F_{\rm conc}(q,D)$, where
+\[
+F_{\rm conc}(q,D):=\begin{cases}q(R+1)-2R^2,&2R\le q+1,\\ q-2R+1+\gcd(q-R,R-1),&2R>q+1.\end{cases}
+\]
+The bound is attained for every $q\ge4$ and every $1\le D\le q-1$.
+\end{theorem}
+
+\begin{proof}
+Here $B=\{u\}$ with $u=m+z$, $1\le z\le m-\rho-1$. As in Proposition \ref{prop:n2obstruction}, the decomposable nonzero Ap\'ery elements are $2u,\dots,Ru$ and $D=R-1$. Put $t:=z/m$ and $\alpha:=\rho/m$, so $t+\alpha<1$. The level of $ru$ is $j_r=r+\lfloor rt+\alpha\rfloor$. Exact $r$-sums lie in levels $[r,2r-1]$, so $j_r\le\min(q,2r-1)$ and $F=2(q-1)+\sum_{r=2}^R(q-2j_r)$. To minimize $F$ for fixed $R$ we maximize $J=\sum_{r=2}^Rj_r$. If $2R\le q+1$, then $j_r\le2r-1$ gives $F\ge q(R+1)-2R^2$, attained by $t=R/(R+1)$ and $\alpha=1/(R+2)$. If $2R>q+1$, put $L:=q-R$. Then $j_r\le r+\lceil(r-1)L/(R-1)\rceil$ for $r<R$ and $j_R\le q$. The floor sum of Lemma \ref{lem:floorsum} gives $F\ge q-2R+1+\gcd(q-R,R-1)$.
+
+For attainment, define $m_0,z_0,\rho_0$ as follows. If $2R\le q+1$, put $m_0=(R+1)(R+2)$, $z_0=R(R+2)$ and $\rho_0=R+1$. If $R=q$, put $m_0=2q$, $z_0=1$ and $\rho_0=0$. If $2R>q+1$ and $R<q$, put $L=q-R$, $M=R(R-1)+1$, $m_0=(R-1)M$, $z_0=LM-(R-1)$ and $\rho_0=(R-1-L)M$. Set $m=2m_0$, $z=2z_0$, $\rho=2\rho_0$, $u=m+z$, $c=qm-\rho$ and
+\[
+X:=\{0,u,2u,\dots,Ru\}\cup\{c+((s-c)\bmod m):s\not\equiv ru\pmod m,\ 1\le r\le R\}.
+\]
+A direct check of the Ap\'ery closure criterion shows that $X=\operatorname{Ap}(S,m)$ for $S=X+m\mathbb N$, with conductor $c$, depth $q$, $n=2$, $P\cap L=\{m,u\}$, $D=R-1$ and $F=F_{\rm conc}(q,D)$. The exact checkers verify these identities for all $4\le q\le12$ and $2\le R\le q$.
+\end{proof}
+
+We next deduce the minimum over $D$ and the attainment of $L_q(2)$.
+
+\begin{corollary}
+\label{cor:concmin}
+For every $q\ge4$ the minimum of $F_{\rm conc}(q,D)$ over $1\le D\le q-1$ is $4-q=\Phi_q(2)$, and it is attained at $D=q-2$ and additionally at $D=q-1$ when $q=4$.
+\end{corollary}
+
+\begin{proof}
+The formula of Theorem \ref{thm:concformula} is evaluated at $D=q-2$ (so $R=q-1$ and $2R>q+1$) and inserted into the two cases. The value increases with $D$ away from these points.
+\end{proof}
+
+We next record the concentrated attainment of $L_q(2)$.
+
+\begin{corollary}
+\label{cor:L2attain}
+The value $L_q(2)$ is attained by concentrated semigroups with $n=2$ exactly at $D\in\{2,3\}$ for $q=4$, at $D=q-2$ for $5\le q\le8$, and at no $D$ for $q\ge9$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:n2forms}, $L_q(2)=-\lfloor(q-2)^2/8\rfloor$ and $L_q(2)=\Phi_q(2)$ if and only if $q\le8$ by Theorem \ref{thm:chaineq}. Comparison with Corollary \ref{cor:concmin} gives the list.
+\end{proof}
+
+We next pass to the exact minima for $n=3$ at codimensions four to seven.
+
+\begin{theorem}
+\label{thm:n3layers}
+Let $S$ have $n=|P\cap L|=3$, depth $q\ge4$, codimension $D\in\{4,5,6,7\}$ and $E=qD-J$. Then $E\ge E_D(q)$. The bound is attained for every $q\ge4$ and every $D\in\{4,5,6,7\}$.
+\end{theorem}
+
+\begin{proof}
+Write $B=\{u,v\}$ with $u<v$. Every decomposable Ap\'ery element is a sum of elements of $B$. Its minimal $B$-word $(\alpha,\beta)$ with $\alpha+\beta\ge2$ is unique: a same-length coincidence forces $u=v$, and a longer word contradicts minimality. The set $W$ of minimal words has size $D$ and is a downset in $\{(a,b)\in\mathbb Z_{\ge0}^2:a+b\ge2\}$: if $x=\alpha u+\beta v\in X$ and $\alpha+\beta\ge3$, then $x-u\in X$ and has minimal length $\alpha+\beta-1$.
+
+Put $j=\operatorname{lev}(u)$, $k=\operatorname{lev}(v)$, $u+\rho=jm+\theta m$, $v+\rho=km+\varphi m$ and $\rho=rm$ with $\theta,\varphi,r\in[0,1)$. Then
+\[
+\begin{aligned}
+\operatorname{lev}(\alpha u+\beta v)
+&=\alpha j+\beta k\\
+&\quad+\lfloor\alpha\theta+\beta\varphi-(\alpha+\beta-1)r\rfloor\in[2,q],
+\end{aligned}
+\]
+so $E=\sum_{(\alpha,\beta)\in W}(q-\operatorname{lev}(\alpha u+\beta v))$ is bounded below by the minimum $R_D(q)$ over all downsets $W$ of size $D$ and integers $j,k\ge1$. The minimum also ranges over carry vectors $e$ feasible for the strict system $e_w\le\alpha\theta+\beta\varphi-(\alpha+\beta-1)r<e_w+1$ with $0\le\theta,\varphi,r<1$. Exact Fourier--Motzkin elimination enumerates all $e$: for $D=4,5,6,7$ there are $13,20,28,40$ ideals and $383,1\,042,2\,418,5\,438$ carry cells, that is $9\,281$ in total.
+
+Let $Q=\max_wL_w$ with $L_w=\alpha_wj+\beta_wk+e_w$, and choose $w_0$ attaining it. Then $E=D(q-Q)+(DQ-\sum_wL_w)$. With $A=\sum_W\alpha_w$, $B_0=\sum_W\beta_w$ and $\Sigma e=\sum_We_w$, the finite inequality $Aj+B_0k+\Sigma e\le DQ-E_D(Q)$ is checked for all integer solutions of $Q\ge L_w$, $L_w\ge2$ and $Q\ge4$. The check splits $j=Px+j_0$ and $k=Py+k_0$ by the period $P=6,12,3$ of $E_4,E_6,E_7$, and for $E_5$ it uses the linear minorant $E_5(Q)\ge Q-3$ with $P=1$. It rounds each inequality $(a/g)x+(b/g)y\le\lfloor c/g\rfloor$ and tests $F=DQ-E_D(Q)-(Aj+B_0k+\Sigma e)\ge0$ at every rational vertex in exact integer arithmetic. The run covers $55\,152+5\,210+2\,089\,152+342\,594=2\,492\,108$ cases, with $0$ bad and $0$ unbounded. For $D=5$ and $Q\le11$, exact integer enumeration gives $E_5(4),\dots,E_5(11)=2,3,3,5,6,6,7,9$. Passing from $Q$ to $q$ gives the stated bound.
+
+For attainment, let $T=\langle h,a,b\rangle$ be two-generator Ap\'ery data and put $S=\langle2h,2a,2b\rangle\cup[c,\infty)$ with $c=2(qh-\tau_0)$. Then $n=3$, $D=|\{r:z_r<(q+1)h-\tau_0\}|$ and $E=\sum\lfloor(z_r+\tau_0)/h\rfloor$. The explicit affine families, one for each residue class of $q$ modulo $6,4,12,3$ for $D=4,5,6,7$, attain $E=E_D(q)$ for all $q\ge4$. Minimality of every residue word is checked by affine inequalities, and direct checks cover $q=4,\dots,100$ and $8\,903$ $n=3$ semigroups in the box $m\le8$, $q\le7$. The exact checkers and certificates are published with the paper.
+\end{proof}
+
+We next translate the layer bound into the exact minimum of $F$.
+
+\begin{corollary}
+\label{cor:n3Fmin}
+For $n=3$, $q\ge4$ and $D\in\{4,5,6,7\}$ the exact minimum of $F$ is $6(q-1)-qD+3E_D(q)$. At $q=4$ the values for $D=4,5,6,7$ are $5,4,3,-1$; at $n=3$ and $D=4$ the values for $q=4,\dots,8$ are $5,7,15,17,19$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:codimidentity} gives $F=6(q-1)+2qD-3J=6(q-1)-qD+3E$ because $E=qD-J$. Substituting Theorem \ref{thm:n3layers} gives the formula and the values.
+\end{proof}
+
+We next prove the sharpened level-gap bound.
+
+\begin{lemma}
+\label{lem:sgap}
+Let $S$ have depth $q\ge4$ and $n=|P\cap L|\ge2$, and put $s:=(q-2)(n-1)-L_p$. Then $s+E\ge q-3$.
+\end{lemma}
+
+\begin{proof}
+Write $B=P\cap L\setminus\{m\}$, so $|B|=n-1$, and put $\delta_b:=q-1-\operatorname{lev}(b)\ge0$ for $b\in B$, so $s=\sum_{b\in B}\delta_b$. For a decomposable Ap\'ery element $z$ with a minimal $B$-representation $z=b_1+\dots+b_r$ ($r\ge2$) put $\Delta_z:=\sum\delta_{b_i}$ and $k_z:=q-\operatorname{lev}(z)\ge0$. Writing $b_i+\rho=j_im+u_i$ gives the level identity $\operatorname{lev}(z)=r(q-1)-\Delta_z+f_z$ with $-(r-1)\le f_z\le r-1$, hence
+\[
+\Delta_z=(r-1)q-r+k_z+f_z\ge(r-1)q-2r+1+k_z.
+\]
+Also $E=\sum_{z\in X\setminus P,\ \operatorname{lev}(z)<q}(q-\operatorname{lev}(z))\ge k_z$ for every decomposable $z$. Put $d:=\max_{b\in B}\delta_b$ and take a decomposable $z$ with a shortest representation. If some summand has $\delta<d$, let $d'<d$ be the largest $\delta$ occurring in that representation. Then $\Delta_z\le(r-1)d+d'$, and the inequality above gives $d'\ge(r-1)(q-d)-2r+1+k_z$. Since $s\ge d+d'$ and $d\le s\le q-3$,
+\[
+s\ge d+(r-1)(q-d)-2r+1+k_z=q-3+k_z+(r-2)(q-d-2)\ge q-3+k_z.
+\]
+For $k_z\ge1$ this gives $s+E\ge q-3+k_z+k_z>q-3$, and for $k_z=0$ it gives $s\ge q-3$, hence $s+E>q-3$ when $E>0$. If every summand of every shortest representation has $\delta=d$, then $z$ has a representation of length $r$ using $r$ elements of $B_d$. The same inequality with $d'=d$ gives the weaker bound $s+E\ge q-3$. Thus $s+E\ge q-3$ in all cases.
+\end{proof}
+
+We next characterize the equality case.
+
+\begin{theorem}
+\label{thm:levelgapeq}
+Let $S$ have depth $q\ge4$, $n=|P\cap L|\ge2$ and $D\ge2$, and put $s=(q-2)(n-1)-L_p$ and $E=qD-J$. If $s+E=q-3$, then $E=0$ and $D\le\max(3,n-1)$.
+\end{theorem}
+
+\begin{proof}
+Suppose $s+E=q-3$ and $E>0$. Pick a decomposable $z$ with $k_z\ge1$, which exists because $E=\sum k_z>0$. By the proof of Lemma \ref{lem:sgap}, every shortest representation of every decomposable element uses only elements with $\delta=d$. If $m_d:=|\{b\in B:\delta_b=d\}|\ge2$, then $s\ge2d$, so $d\le(q-3-E)/2$. From $\Delta_z=rd$ and the lower bound on $\Delta_z$ we get $2(r-1)q-4r+2+2k_z\le2rd\le r(q-3-E)$, that is, $0\le-(r-2)(q-1)-rE-2k_z$, which is impossible for $r\ge2$ and $k_z\ge1$.
+
+If $m_d=1$, let $b_*$ be the unique element with $\delta=d$. Then every decomposable element is a power $b_*^r$. Since $D\ge2$, downward closure gives $b_*^2,\dots,b_*^R\in X$ with $R\ge3$, and their levels strictly increase with increments $\operatorname{lev}(b_*^{r+1})-\operatorname{lev}(b_*^r)\ge\lfloor b_*/m\rfloor\ge\operatorname{lev}(b_*)-1=q-2-d$. Hence $j_2\le d+2$ and $E\ge k_{b_*^2}=q-j_2\ge q-d-2=\operatorname{lev}(b_*)-1$. Since also $s\ge d$, we get $s+E\ge d+(q-1-d)-1=q-2>q-3$, a contradiction. Thus $E=0$.
+
+Now $E=0$ means every decomposable Ap\'ery element has level $q$. A decomposable $z$ cannot have a minimal representation of length $r\ge3$: then $z'=b_1+b_2$ is a decomposable Ap\'ery element at level $q$, and $z=z'+(b_3+\dots+b_r)$ would have level at least $q+1$. Thus every decomposable Ap\'ery element is a sum $b_i+b_j$ of two elements of $B$ at level $q$. Put $j_i=\operatorname{lev}(b_i)=q-1-\delta_i$. The level formula gives $q=2(q-1)-(\delta_i+\delta_j)+\varepsilon$ with $\varepsilon\in\{-1,0,1\}$, hence $\delta_i+\delta_j\in\{q-3,q-2,q-1\}$. Since $s=q-3$ and $\delta\ge0$, for $i\ne j$ we have $\delta_i+\delta_j\le q-3$, so equality forces $\delta_i+\delta_j=s$ and every other $\delta$ vanishes.
+
+Count the pairs satisfying this condition. If two distinct elements have positive $\delta$, then either their sum is $s$ and at most three pairs qualify, or no cross pair qualifies. In the second case at most one diagonal pair has $2\delta_i\ge q-3$. In both cases there are at most $3$ pairs. If the support is a single element $b_*$ with $\delta_{b_*}=s=q-3$, then the valid pairs are $\{b_*,b\}$ for the $n-2$ elements $b\ne b_*$. The diagonal pair $\{b_*,b_*\}$ also qualifies when $2(q-3)\in\{q-3,q-2,q-1\}$, that is, $q=4$ or $5$. Thus there are at most $3$ pairs in the first case and at most $n-1$ in the second. Since distinct decomposable elements are distinct sums, $D\le\max(3,n-1)$.
+\end{proof}
+
+We next state the sharpened bound on $W$.
+
+\begin{theorem}
+\label{thm:levelgapbound}
+Let $S$ have depth $q\ge4$, $n=|P\cap L|\ge2$ and $D>\max(3,n-1)$, and put $s=(q-2)(n-1)-L_p$, $E=qD-J$ and $\tau=|L|-q$. Then
+\[
+W(S)\ \ge\ n(n+q-3)-qD+\rho+p_q\tau.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:sgap} and Theorem \ref{thm:levelgapeq}, the hypothesis $D>\max(3,n-1)$ gives $s+E\ge q-2$. The identity $W=n(n-1)+n(s+E)+\rho+p_q\tau-qD$ follows from the definitions of $W_0$, $W$ and $F$. Substitution gives $W\ge n(n-1)+n(q-2)+\rho+p_q\tau-qD=n(n+q-3)-qD+\rho+p_q\tau$.
+\end{proof}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1509,9 +1746,17 @@ We next record the checks for the equality and defect-one results of Section \re
 
 We next record the checks for the gluing results of Section \ref{sec:gluing}. All numerical semigroups of multiplicity $2,3,4$ and Kunz depth at most $5$, together with the depth-one ordinary semigroups for $m=2,3,4$, give $109$ components. All ordered pairs of components and all coprime pairs $2\le k_1,k_2\le7$ give $13\,700$ proper gluings. For each gluing, the verifier checks the formulas of Theorem \ref{thm:gluingformulas}, Lemma \ref{lem:gluingW}, Theorem \ref{thm:gluingbound} and Corollaries \ref{cor:gluingF} and \ref{cor:gluingnoattain}. The minimum of $W-m$ is $2$, attained exactly by the two ordered presentations of $2\langle2,3\rangle+3\langle2,3\rangle$; the minimum of $F$ is $9$. Auxiliary checks verify $\Bq_q(n)\le0$ and $L_q(n)\le0$ in $800$ pairs and the integrality identity in $482$ coprime pairs. The verifiers and certificates of all these checks are published with the paper.
 
+We next record the checks for the tail-constant envelope and the next layers. The closed forms $F_k(q,n)$ were checked in $693$ cases, and the boundary inequality in $1\,517$ cases with $m\le40$ and $3\le n\le2m-1$. The dominance $L_q^{\rm tail}\ge\max(L_q,F_{\rm band})$ was checked in $3\,127$ cases, the hull interpolation in $100\,235$ cases, and the equality and strict knot tests in $308$ and $317$ cases with $5\le q\le16$ and $2\le n\le\min(q,6)$. The non-hull knot example $(q,n,k)=(8,2,2)$ with $L_8^{\rm tail}(8,2,1)=52/5<16=F_2(8,2)$ and the strict chain $(q,D)=(7,1)$ with $5<17/2<13$ are recorded. The minimizer inequality $3k^*\ge2q+2$ was checked in $11\,045$ values over $8\le q\le150$. The tie equation $\rho_s=1$ was checked in $44\,829$ cases for $n=3$, and in the ranges $n=4$ to $q=3000$ and $n=5,6,7$ to $q=1200$. Only $(q,n,s)=(16,4,3)$ occurs. The concentrated $n=2$ families were checked in $63$ family checks with $4\le q\le12$. Also $200$ small concentrated semigroups with $4\le q\le7$, $m\le7$ confirm the lower bound. The scalar obstruction was checked in $155$ Fourier--Motzkin cases and $9\,505$ analytic rows.
+
+The checks for the $n=3$ layers of Theorem \ref{thm:n3layers} cover $9\,281$ carry cells over $101$ ideals and $2\,492\,108$ residue and cone cases in exact integer arithmetic. They report $0$ bad cases, $0$ unbounded cases and exact maximum $0$ of $-F$. The small-$q$ relaxation gives $E_5(4),\dots,E_5(11)=2,3,3,5,6,6,7,9$. The symbolic families are checked for all parameters, and $8\,903$ $n=3$ semigroups in the box $m\le8$, $q\le7$ are checked against the parametrization. The $87$ explicit $n=3$ witnesses for $4\le q\le10$ and $1\le D\le13$ confirm the formulas. They give the concentrated attainments of $\Bq_4(3)=L_4(3)=-1$ at $(q,D)=(4,7)$, $\Bq_5(3)=L_5(3)=-6$ at $(5,12)$, $\Bq_6(3)=L_6(3)=-12$ at $(6,18)$ and $L_7(3)=-19$ at $(7,25)$.
+
+The level-gap results of Section \ref{sec:layers} were checked on $59\,119$ semigroups in the boxes $m\le8$, $q\le7$ and $m\le9$, $q\le5$, together with $829$ fixed random samples and $1\,076$ equality cases. The check confirms $s+E\ge q-3$, the equality case $E=0$, $D\le\max(3,n-1)$, the strict rung $s+E\ge q-2$ and the bound of Theorem \ref{thm:levelgapbound}. In the checked boxes $1\,897$ cases lie in the unconditional region $qD\le n(n+q-3)$, $2\,550$ in the $\rho$-region and $677$ are strictly new against the earlier bound. The verifiers and certificates of all these checks are published with the paper.
+
 We next record the Lean certification of the codimension identity. A Lean 4 file over the existing numerical semigroup library defines the quantities $L_p$, $b$, the codimension $D=m-e$, the level sum $J$ and the number $F$. It proves the identities $D=\sum_{j=2}^q b_j=m-e$ and $F=n(n-1)(q-1)+q(n-1)D-nJ$, the inequality $J\le qD$, the bound $F\ge n(n-1)(q-1)-qD$, and the equality criterion. It also proves the specializations at $D=1,2,3$. The file builds without error, and the axiom report lists only $\mathrm{propext}$, $\mathrm{Classical.choice}$ and $\mathrm{Quot.sound}$. It contains no unfinished proof and no native decision procedure. The proof uses the recalled identities $|L|=\sum_{i=0}^{q-1}(q-i)\alpha_i$, $d_q=\sum_{i=0}^q\alpha_i$, $\alpha_0=1$, $\alpha_1=p_1-1$, $\sum_{j=1}^{q-1}p_j=n$ and $p_j\le\alpha_j$ for $j\ge2$.
 
-We next list the open problems. For $n\ge3$ the exact minimum at codimension $D=4$ is open. The first open stratum is $D=4$, $n=3$; the finite checks over $m\le8$ give $F=5,10,15,17,19$ for $q=4,5,6,7,8$. The all-$m$ formula and the range $D\ge4$ with $D+1\le n\le2D$ and odd $q$ remain open. The question of which bound controls the range between the linear AMED bound and $L_q(n)$ is open; Conjecture \ref{conj:L} is open in general, and the first codimension at which $L_q(n)$ is attained is unknown. The near-attainment tables at $n=2$ are complete for $k=0,1$ and every $q$. The thresholds of Theorem \ref{thm:n2excess} are finite for every $k$. The full tables for $k\ge31$ and the semigroup-level classification inside the small cells remain open. For $n\ge3$ and $D\ge4$ the attainment of $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ and $L_q(n)+1$ is open. The equality case $W=0$ for $n\ge3$ and $D\ge1$ remains open, and the classifications of $W\ge2$ are not claimed. The exact $W_0$ minima for $n\ge3$ are open. The realizability gap and the $D$-stratified concentrated band bound remain open. The proportionally modular and compound-sequence classes were not analyzed. The conjecture of Wilf itself remains open.
+We next record the arithmetic Lean certification and the clean-room audit. A second Lean 4 file proves the closed forms $\Bq_q(2)=-\lfloor(q-3)^2/4\rfloor$ and $L_q(2)=-\lfloor(q-2)^2/8\rfloor$ and the all-$q$ near-attainment equivalences of Theorem \ref{thm:n2near}, with no unfinished proof and with standard axioms only. The clean-room audit checks again $180\,985$ Kunz semigroups in the boxes $m=4,\dots,7$, $q\le8$ and $m=8$, $q\le7$. It checks all identities, the band and tail bounds, the structured classes, $5\,081$ distinct dual certificates, and the witnesses of the earlier strata. It reports no failure. It records two documentation errata: the slope $a_s/B_s$ at $n=2$ equals $2s-4-q$, and $26$ boundary triples are checked twice in the dual package. A third erratum concerns the small-$k$ lemma used in Corollary \ref{cor:n3strict}. The correct identity is $R(4)=R(3)(2m+2)/(m+3)$, and the correct values at $m=4,5,6$ are $24/7$, $55/14$ and $13/3$. The inequality $R(4)>3$ holds in every case, so the lemma stands.
+
+We next list the open problems. The exact minima for $n=3$ at codimensions $D\ge8$ are open, and for $n\ge4$ the codimensions $D\ge n$ are open. The first open stratum is $D=8$ for $n=3$; the lower bound is a machine-verified exact finite computation, and a human-readable closed-form dual proof for arbitrary $D$ is open. The question of which bound controls the range between the linear AMED bound and $L_q(n)$ is open; Conjecture \ref{conj:L} is open in general, and the first codimension at which $L_q(n)$ is attained is unknown. The tie cells of the minimizers of $F_k(q,n)$ are not classified beyond the known cell $(16,4)$. The convex combinations at ties remain open. The near-attainment tables at $n=2$ are complete for $k=0,1$ and every $q$. The thresholds of Theorem \ref{thm:n2excess} are finite for every $k$. The full tables for $k\ge31$ and the semigroup-level classification inside the small cells remain open. For $n\ge3$ and $D\ge4$ the attainment of $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ and $L_q(n)+1$ is open apart from the layers proved here. The equality case $W=0$ for $n\ge3$ and $D\ge1$ remains open, and the classifications of $W\ge2$ are not claimed. The exact $W_0$ minima for $n\ge3$ are open; the level-gap bound does not exclude new top-heavy frontier cells. The proportionally modular and compound-sequence classes were not analyzed. The conjecture of Wilf itself remains open.
 
 \begin{thebibliography}{99}
 
