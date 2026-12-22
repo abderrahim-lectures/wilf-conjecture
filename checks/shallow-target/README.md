@@ -10,3 +10,14 @@ The directory keeps the relative layout of the research workspace so the command
 - The Easy-axiom II directories (`smxy9deys/m1`, `m3`, `m5`, `m6`, `m7`, `m8`) hold the v2 follow-up checks: the Bacher conductor route (`m5/verify_q45_L18_bacher.py`), the implication verifiers (`m7/verify_implications.py`, `m8/verify_implications.py` with `certificate.json`), the 24-box scanner (`m8/box_scan.cpp` and `run_all.sh`), the two-p_2 count (`m1/verify_m6.py`), the sequence checks (`m3/verify_m3.py`), and the depth-four and (C3) sources (`m6/`).
 
 SHA256 sums of all files are in `SHA256SUMS`.
+
+## Version 7 exact checkers
+
+The directories under `v7/` hold the accepted packages of 2026-12-22.
+
+- `easy-axiom-5/m4/run_all.sh` builds and runs the deterministic C++ scan of 23,126,149 Kunz vectors (3 <= m <= 12, k_r <= 6) and the Python verifier `verify_m4.py` (66,487-row box, sharpness witnesses, the equality family T_{m,q} and 2,463 interval ideals with r=m). It checks the conductor inequality C(S) >= 0 and the slack formula at r=m.
+- `easy-axiom-5/m3/run_all.sh` builds and runs the C++ scan of 5,016,876 Kunz vectors (2 <= m <= 12, q <= 5) and `verify.py` (68,563 ideal pairs in m <= 6, q <= 4, alpha <= 3). It checks the tail-deficit bound, u <= e - 1, G_margin >= 4 at E_0 = 1 and r >= e, and the conditional G lower bounds.
+- `shallow-target-4/m6/verify.py` checks 61,525 Kunz vectors, the dominant-part arithmetic (62,992 pairs) and the partition consequence (8,084 partitions) behind the diagonal target theorem.
+- `shallow-target-4/m4/verify.py` checks 149,078 Kunz vectors, 278,046 witness pairs, the weighted witness-degree inequality, the boundary D = q - 3 and the slice T = 0, rho = 0.
+- `shallow-target-4/m5/verify.py` rebuilds 135 semigroups of the Delgado family, 12 of the B_3 family, 40 T_{m,k} and the depth-four target illustrations; it checks the all-profile threshold values Phi_q(3), Phi_q(4).
+- `shallow-target-4/m2/verify.py` is the independent audit: 33,281 semigroups of genus at most 18, 153,835 witness-pair checks, 21,778 partitions, the profile table for xi = 4..9, and all 31 finite equality layers through 80,353,381 assignments.

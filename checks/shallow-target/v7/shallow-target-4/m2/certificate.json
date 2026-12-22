@@ -1,0 +1,1026 @@
+{
+  "axis": {
+    "E0_rows": 0,
+    "all_failures": [],
+    "deficit_bound_rows": 26044,
+    "equality_E_all_two_generated_pq0": true,
+    "equality_E_rows": 21,
+    "genus_bound": 18,
+    "genus_counts": [
+      1,
+      2,
+      4,
+      7,
+      12,
+      23,
+      39,
+      67,
+      118,
+      204,
+      343,
+      592,
+      1001,
+      1693,
+      2857,
+      4806,
+      8045,
+      13467
+    ],
+    "identity_rows": 33263,
+    "m1_nge_s_rows": 25622,
+    "m1_s0_rows": 2265,
+    "m1_s1_rows": 4954,
+    "m3_W0_rows": 0,
+    "m3_strict_rows": 18964,
+    "m4_high_rows": 2969,
+    "min_target_slack": 0,
+    "open_T_range_rows": 105,
+    "pair_bound_rows": 22337,
+    "q1_list": [
+      {
+        "k": [
+          1
+        ],
+        "m": 2,
+        "target": 2
+      },
+      {
+        "k": [
+          1,
+          1
+        ],
+        "m": 3,
+        "target": 3
+      },
+      {
+        "k": [
+          1,
+          1,
+          1
+        ],
+        "m": 4,
+        "target": 4
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 5,
+        "target": 5
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 6,
+        "target": 6
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 7,
+        "target": 7
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 8,
+        "target": 8
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 9,
+        "target": 9
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 10,
+        "target": 10
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 11,
+        "target": 11
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 12,
+        "target": 12
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 13,
+        "target": 13
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 14,
+        "target": 14
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 15,
+        "target": 15
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 16,
+        "target": 16
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 17,
+        "target": 17
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 18,
+        "target": 18
+      },
+      {
+        "k": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 19,
+        "target": 19
+      }
+    ],
+    "q1_rows": 18,
+    "q1_verified_ordinary": true,
+    "qge2_rows": 33263,
+    "runtime_seconds": 3.349,
+    "strict_parent_pair_checks": 153835,
+    "svoray_e3_rows": 215,
+    "target_equalities_sample": [
+      {
+        "e": 2,
+        "k": [
+          1,
+          2
+        ],
+        "m": 3,
+        "n": 2,
+        "pq": 0,
+        "q": 2,
+        "s": 1
+      },
+      {
+        "e": 2,
+        "k": [
+          3,
+          1
+        ],
+        "m": 3,
+        "n": 2,
+        "pq": 0,
+        "q": 3,
+        "s": 1
+      },
+      {
+        "e": 2,
+        "k": [
+          2,
+          4
+        ],
+        "m": 3,
+        "n": 2,
+        "pq": 0,
+        "q": 4,
+        "s": 1
+      },
+      {
+        "e": 2,
+        "k": [
+          1,
+          2,
+          3
+        ],
+        "m": 4,
+        "n": 2,
+        "pq": 0,
+        "q": 3,
+        "s": 2
+      },
+      {
+        "e": 2,
+        "k": [
+          5,
+          2
+        ],
+        "m": 3,
+        "n": 2,
+        "pq": 0,
+        "q": 5,
+        "s": 1
+      }
+    ],
+    "target_equality_all_two_generated_pq0": true,
+    "target_equality_rows": 21,
+    "target_violations": 0,
+    "total_semigroups": 33281
+  },
+  "checks_passed": true,
+  "direction": "d4",
+  "exact_arithmetic": true,
+  "m4_boundary": {
+    "D_q": 6,
+    "example_x": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "m": 11,
+    "max_s": 5,
+    "num_max_s_examples": 10,
+    "q": 4,
+    "valid_kunz_vectors": 3067
+  },
+  "m6_finite_layers_independent": {
+    "all_layers_zero_equality": true,
+    "all_match_m6_certificate": false,
+    "available": true,
+    "layer_count": 31,
+    "layers": [
+      {
+        "Delta": 7,
+        "assignments": 3515229,
+        "candidates": 82,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 2108371,
+        "max_m": 26,
+        "q": 4
+      },
+      {
+        "Delta": 8,
+        "assignments": 391463,
+        "candidates": 71,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 128588,
+        "max_m": 24,
+        "q": 5
+      },
+      {
+        "Delta": 9,
+        "assignments": 7728,
+        "candidates": 13,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 536,
+        "max_m": 10,
+        "q": 6
+      },
+      {
+        "Delta": 10,
+        "assignments": 11244,
+        "candidates": 12,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 752,
+        "max_m": 12,
+        "q": 7
+      },
+      {
+        "Delta": 11,
+        "assignments": 0,
+        "candidates": 0,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 0,
+        "max_m": 0,
+        "q": 8
+      },
+      {
+        "Delta": 12,
+        "assignments": 1239,
+        "candidates": 6,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 931,
+        "max_m": 15,
+        "q": 9
+      },
+      {
+        "Delta": 8,
+        "assignments": 29679858,
+        "candidates": 168,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 14789685,
+        "max_m": 31,
+        "q": 4
+      },
+      {
+        "Delta": 9,
+        "assignments": 11196316,
+        "candidates": 165,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 2630391,
+        "max_m": 29,
+        "q": 5
+      },
+      {
+        "Delta": 10,
+        "assignments": 274001,
+        "candidates": 43,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 18305,
+        "max_m": 14,
+        "q": 6
+      },
+      {
+        "Delta": 11,
+        "assignments": 19425,
+        "candidates": 22,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 1009,
+        "max_m": 17,
+        "q": 7
+      },
+      {
+        "Delta": 12,
+        "assignments": 7146,
+        "candidates": 9,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 233,
+        "max_m": 11,
+        "q": 8
+      },
+      {
+        "Delta": 13,
+        "assignments": 15804,
+        "candidates": 8,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 298,
+        "max_m": 13,
+        "q": 9
+      },
+      {
+        "Delta": 14,
+        "assignments": 0,
+        "candidates": 0,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 0,
+        "max_m": 0,
+        "q": 10
+      },
+      {
+        "Delta": 15,
+        "assignments": 1239,
+        "candidates": 6,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 931,
+        "max_m": 15,
+        "q": 11
+      },
+      {
+        "Delta": 11,
+        "assignments": 14659054,
+        "candidates": 123,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 270724,
+        "max_m": 32,
+        "q": 6
+      },
+      {
+        "Delta": 12,
+        "assignments": 1279779,
+        "candidates": 90,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 92017,
+        "max_m": 24,
+        "q": 7
+      },
+      {
+        "Delta": 13,
+        "assignments": 251720,
+        "candidates": 15,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 2047,
+        "max_m": 17,
+        "q": 8
+      },
+      {
+        "Delta": 14,
+        "assignments": 30702,
+        "candidates": 24,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 832,
+        "max_m": 20,
+        "q": 9
+      },
+      {
+        "Delta": 15,
+        "assignments": 84,
+        "candidates": 1,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 56,
+        "max_m": 10,
+        "q": 10
+      },
+      {
+        "Delta": 16,
+        "assignments": 612,
+        "candidates": 2,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 226,
+        "max_m": 11,
+        "q": 11
+      },
+      {
+        "Delta": 17,
+        "assignments": 0,
+        "candidates": 0,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 0,
+        "max_m": 0,
+        "q": 12
+      },
+      {
+        "Delta": 18,
+        "assignments": 1239,
+        "candidates": 6,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 931,
+        "max_m": 15,
+        "q": 13
+      },
+      {
+        "Delta": 13,
+        "assignments": 16895216,
+        "candidates": 167,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 400498,
+        "max_m": 27,
+        "q": 7
+      },
+      {
+        "Delta": 14,
+        "assignments": 555492,
+        "candidates": 42,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 9312,
+        "max_m": 14,
+        "q": 8
+      },
+      {
+        "Delta": 15,
+        "assignments": 1547784,
+        "candidates": 24,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 11982,
+        "max_m": 17,
+        "q": 9
+      },
+      {
+        "Delta": 16,
+        "assignments": 3780,
+        "candidates": 4,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 80,
+        "max_m": 9,
+        "q": 10
+      },
+      {
+        "Delta": 17,
+        "assignments": 5292,
+        "candidates": 4,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 135,
+        "max_m": 11,
+        "q": 11
+      },
+      {
+        "Delta": 18,
+        "assignments": 84,
+        "candidates": 1,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 56,
+        "max_m": 10,
+        "q": 12
+      },
+      {
+        "Delta": 19,
+        "assignments": 612,
+        "candidates": 2,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 226,
+        "max_m": 11,
+        "q": 13
+      },
+      {
+        "Delta": 20,
+        "assignments": 0,
+        "candidates": 0,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 0,
+        "max_m": 0,
+        "q": 14
+      },
+      {
+        "Delta": 21,
+        "assignments": 1239,
+        "candidates": 6,
+        "eq_all": 0,
+        "eq_nonstd": 0,
+        "eq_std": 0,
+        "kunz_valid": 931,
+        "max_m": 15,
+        "q": 15
+      }
+    ],
+    "total_assignments": 80353381,
+    "total_candidates": 1116,
+    "total_kunz_valid": 20470083
+  },
+  "m6_lemmas": {
+    "lemma1_lemma2_pass": true,
+    "per_u": {
+      "2": {
+        "all_match": true,
+        "n_t": 4,
+        "t_checked": [
+          5,
+          8
+        ]
+      },
+      "3": {
+        "all_match": true,
+        "n_t": 4,
+        "t_checked": [
+          7,
+          10
+        ]
+      },
+      "4": {
+        "all_match": true,
+        "n_t": 4,
+        "t_checked": [
+          9,
+          12
+        ]
+      },
+      "5": {
+        "all_match": true,
+        "n_t": 4,
+        "t_checked": [
+          11,
+          14
+        ]
+      },
+      "6": {
+        "all_match": true,
+        "n_t": 4,
+        "t_checked": [
+          13,
+          16
+        ]
+      },
+      "7": {
+        "all_match": true,
+        "n_t": 4,
+        "t_checked": [
+          15,
+          18
+        ]
+      },
+      "8": {
+        "all_match": true,
+        "n_t": 4,
+        "t_checked": [
+          17,
+          20
+        ]
+      }
+    },
+    "qualifying_profiles_scanned": 604,
+    "total_partitions_scanned": 21778,
+    "u_range": [
+      2,
+      8
+    ]
+  },
+  "m6_profile_table": {
+    "table": {
+      "4": {
+        "failures": 0,
+        "maxA": 5,
+        "maxTmax": 1,
+        "min_n_minus_A": 1,
+        "profiles": 14,
+        "shapes": 7
+      },
+      "5": {
+        "failures": 0,
+        "maxA": 6,
+        "maxTmax": 2,
+        "min_n_minus_A": 0,
+        "profiles": 26,
+        "shapes": 13
+      },
+      "6": {
+        "failures": 0,
+        "maxA": 7,
+        "maxTmax": 2,
+        "min_n_minus_A": 0,
+        "profiles": 48,
+        "shapes": 24
+      },
+      "7": {
+        "failures": 0,
+        "maxA": 8,
+        "maxTmax": 2,
+        "min_n_minus_A": 0,
+        "profiles": 78,
+        "shapes": 39
+      },
+      "8": {
+        "failures": 2,
+        "maxA": 9,
+        "maxTmax": 3,
+        "min_n_minus_A": -1,
+        "profiles": 128,
+        "shapes": 64
+      },
+      "9": {
+        "failures": 9,
+        "maxA": 10,
+        "maxTmax": 3,
+        "min_n_minus_A": -1,
+        "profiles": 196,
+        "shapes": 98
+      }
+    },
+    "u4_to_u7_table_matches_m6": true,
+    "u8_exception_profiles": [
+      [
+        1,
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "rhopos"
+      ],
+      [
+        1,
+        [
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "rhopos"
+      ]
+    ],
+    "u8_exceptions_exact": true,
+    "u9_failure_profiles": [
+      [
+        0,
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "rho0"
+      ],
+      [
+        0,
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "rhopos"
+      ],
+      [
+        0,
+        [
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "rho0"
+      ],
+      [
+        0,
+        [
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "rhopos"
+      ],
+      [
+        1,
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "rhopos"
+      ],
+      [
+        1,
+        [
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "rhopos"
+      ],
+      [
+        1,
+        [
+          3,
+          3,
+          2,
+          1,
+          1
+        ],
+        "rhopos"
+      ],
+      [
+        1,
+        [
+          4,
+          2,
+          2,
+          1,
+          1
+        ],
+        "rhopos"
+      ],
+      [
+        1,
+        [
+          4,
+          3,
+          2,
+          1
+        ],
+        "rhopos"
+      ]
+    ],
+    "u9_unreported_failures": 9
+  },
+  "member": "m2",
+  "python_integers_only": true,
+  "runtime_seconds": 30.429,
+  "scope": "independent exact audit of shallow-target identities, strict-parent/deficit-bound lemmas, m6 structural lemmas and profile table, m4 boundary enumeration, and all 31 m6 finite layers (independent C++ assignment/Kunz enumeration)",
+  "swarm": "smxyo5fti"
+}

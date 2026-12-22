@@ -1,0 +1,53 @@
+{
+  "arithmetic": "exact Python integers only",
+  "box1": {
+    "k_max": 5,
+    "m_max": 9,
+    "m_min": 2,
+    "stats": {
+      "e0_theorem_failures": 0,
+      "e0_theorem_rows": 1730,
+      "identity_failures": 0,
+      "lemmaA_failures": 0,
+      "min_slack": 0,
+      "pair_injectivity_failures": 0,
+      "parameter_ineq_failures": 0,
+      "rho0_T0_failures": 0,
+      "rho0_T0_rows": 15060,
+      "rows": 91021,
+      "strict_parent_failures": 0,
+      "strict_parent_pair_checks": 143146,
+      "target_equalities": 9,
+      "target_violations": 0
+    }
+  },
+  "box2": {
+    "k_max": 4,
+    "m_max": 10,
+    "m_min": 10,
+    "stats": {
+      "e0_theorem_failures": 0,
+      "e0_theorem_rows": 1400,
+      "identity_failures": 0,
+      "lemmaA_failures": 0,
+      "min_slack": 3,
+      "pair_injectivity_failures": 0,
+      "parameter_ineq_failures": 0,
+      "rho0_T0_failures": 0,
+      "rho0_T0_rows": 10098,
+      "rows": 58057,
+      "strict_parent_failures": 0,
+      "strict_parent_pair_checks": 134900,
+      "target_equalities": 0,
+      "target_violations": 0
+    }
+  },
+  "checked_theorems": [
+    "strict-parent lemma on every witness pair",
+    "Lemma A: s*(q-3+delta)+V_T <= sum deg_i*y_i <= (h+1)*D",
+    "parameter inequality: (n-alpha_q)*D+s*(D-(q-3)) >= T+delta*s",
+    "Theorem: q>=4,s>=2,n>=3,D=q-3 implies W0+p_q>0",
+    "Theorem: T=0,rho=0 implies W0+p_q>=p_q>=0"
+  ],
+  "status": "PASS"
+}

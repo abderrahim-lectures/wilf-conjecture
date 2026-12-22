@@ -1,0 +1,232 @@
+{
+  "all_checks": true,
+  "cpp_scan": {
+    "compile": "g++ -O2 -std=c++17 -o scan scan.cpp",
+    "eta1_minG": 4,
+    "eta1_rows": 53170149,
+    "expected_status": "SCAN_OK",
+    "lemma_rows": 3003690,
+    "m_max": 12,
+    "output": "research/easy-axiom-5/m3/scan.out",
+    "q_max": 5,
+    "run": "./scan 12 5 > scan.out",
+    "semigroups": 5016876,
+    "sha256": "5fdf121f053a0a9e86af6fec6255637f9be133536b704102e7997897a13ac3dc",
+    "source": "research/easy-axiom-5/m3/scan.cpp"
+  },
+  "direction": "D7",
+  "finite_assertions_checked": {
+    "cpp_scan_eta1_rows": 53170149,
+    "cpp_scan_lemma_rows": 3003690,
+    "cpp_scan_semigroups": 5016876,
+    "ideal_box_pairs": 68563,
+    "kunz_small_semigroups": 2348,
+    "lb_grid_rows": 14602
+  },
+  "ideal_box": {
+    "alpha_max": 3,
+    "b1_checks": 14524,
+    "e2_rge_checks": 190,
+    "e2_rge_min": 0,
+    "eta1_all_count": 8833,
+    "eta1_all_min": 2,
+    "eta1_rge_count": 8125,
+    "eta1_rge_min": 4,
+    "ideal_pairs": 68563,
+    "m_range": "2..6",
+    "min_G_all": 0,
+    "min_G_rge_r_lt_m": 4,
+    "min_H_e_lt_m_r_lt_e": 2,
+    "min_slack": 0,
+    "q_max": 4,
+    "r_ge_max_e_s_eta_pos_checks": 11702,
+    "semigroups": 752
+  },
+  "kunz_small": {
+    "eta1_eq4_count": 6,
+    "eta1_eq4_witnesses": [
+      [
+        2,
+        [
+          0,
+          2
+        ],
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        [
+          0,
+          3
+        ],
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        [
+          0,
+          4
+        ],
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        [
+          0,
+          1,
+          2
+        ],
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        [
+          0,
+          1,
+          2
+        ],
+        3,
+        2,
+        2
+      ]
+    ],
+    "eta1_min": 4,
+    "eta1_rows": 12354,
+    "lemma_min": 0,
+    "lemma_rows": 735,
+    "m_range": "2..7",
+    "q_max": 4,
+    "s1_rows": 757,
+    "semigroups": 2348,
+    "u_checked": 2348
+  },
+  "lb_grid_min": 4,
+  "lb_grid_rows": 14602,
+  "member": "m3",
+  "reasoning_command": "bash research/easy-axiom-5/m3/run_all.sh",
+  "reproduce_commands": [
+    "cd research/easy-axiom-5/m3",
+    "g++ -O2 -std=c++17 -o scan scan.cpp",
+    "./scan 12 5 > scan.out",
+    "python3 verify.py"
+  ],
+  "swarm": "smxyoavkc",
+  "verdict": "ALL CHECKS PASSED",
+  "witnesses": {
+    "eta1_G4_s0": {
+      "Gm": 4,
+      "Hm": 1,
+      "S4diff": 0,
+      "W": 0,
+      "alpha": 0,
+      "c": 4,
+      "delta": 1,
+      "e": 2,
+      "ell": 2,
+      "eta": 1,
+      "g": 2,
+      "k": [
+        0,
+        2
+      ],
+      "lam": [
+        1,
+        0
+      ],
+      "m": 2,
+      "q": 2,
+      "r": 2,
+      "rho": 0,
+      "s": 0,
+      "slack": 4
+    },
+    "eta1_G4_s1": {
+      "Gm": 4,
+      "Hm": 0,
+      "S4diff": 0,
+      "W": 0,
+      "alpha": 0,
+      "c": 6,
+      "delta": 2,
+      "e": 2,
+      "ell": 3,
+      "eta": 1,
+      "g": 3,
+      "k": [
+        0,
+        1,
+        2
+      ],
+      "lam": [
+        1,
+        1,
+        0
+      ],
+      "m": 3,
+      "q": 2,
+      "r": 2,
+      "rho": 0,
+      "s": 1,
+      "slack": 4
+    },
+    "eta1_H_negative_G_17": {
+      "Gm": 17,
+      "Hm": -3,
+      "S4diff": 5,
+      "W": 2,
+      "alpha": 0,
+      "c": 14,
+      "delta": 3,
+      "e": 4,
+      "ell": 4,
+      "eta": 1,
+      "g": 10,
+      "k": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "lam": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "m": 7,
+      "q": 2,
+      "r": 5,
+      "rho": 0,
+      "s": 3,
+      "slack": 17
+    },
+    "lemma1_equality": {
+      "Dq": 5,
+      "k": [
+        0,
+        3,
+        1,
+        1,
+        2
+      ],
+      "m": 5,
+      "q": 3,
+      "rho": 3,
+      "s": 2
+    }
+  }
+}

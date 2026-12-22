@@ -1,0 +1,62 @@
+{
+  "all_checks_passed": true,
+  "arithmetic": "exact Python integers only; no floating point",
+  "direction": "d5",
+  "dominant_part_arithmetic": {
+    "counting_algebra": {
+      "checked": 45100,
+      "failures": 0
+    },
+    "dominance": {
+      "all_strict": true,
+      "cnt": 62992,
+      "min_u_d_minus_2": 1,
+      "u_max": 500
+    }
+  },
+  "kunz_box_audit": {
+    "K": 12,
+    "covered_s_gt_n": 0,
+    "identity_failures": 0,
+    "nonstandard_equality_rows_q_ge_2": 0,
+    "rows": {
+      "2": 12,
+      "3": 89,
+      "4": 859,
+      "5": 5652,
+      "6": 54913
+    },
+    "strict_parent_failures": 0,
+    "target_equality_rows_q_ge_2": 30,
+    "target_negative_all_rows_q_ge_2": 0,
+    "theorem_covered": 1382,
+    "theorem_violations": 0,
+    "total_rows": 61525
+  },
+  "member": "m6",
+  "partition_consequence": {
+    "N_ge_4": 280,
+    "failures": 0,
+    "lambda1_gt_u_plus_3": 280,
+    "partitions": 8084,
+    "u_checked": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "swarm": "smxyo5fti",
+  "u8_exceptional_profiles": [
+    {
+      "2T+alpha": 8,
+      "mu_len": 5,
+      "violates_2T_plus_alpha_le_mu": true
+    },
+    {
+      "2T+alpha": 9,
+      "mu_len": 6,
+      "violates_2T_plus_alpha_le_mu": true
+    }
+  ]
+}
