@@ -1,0 +1,15 @@
+PASS (1) perfect-basis union-size identity for 2<=m<=12, 2<=s<=8
+PASS (2) q=3 A=2 m=6: tried 10, found 0
+PASS (2) q=3 A=3 m=10: tried 126, found 0
+PASS (2) q=4 A=2 m=10: tried 84, found 0
+PASS (2) q=4 A=3 m=20: tried 3876, found 0
+PASS (2) q=5 A=2 m=15: tried 364, found 0
+PASS (2) q=5 A=3 m=35: tried 46376, found 0
+PASS (2) q=6 A=2 m=21: tried 1140, found 0
+PASS (2) q=6 A=3 m=56: tried 341055, found 0
+PASS (2) q=7 A=2 m=28: tried 2925, found 0
+PASS (3) witness q=4 A=3 m=13 Delta=(6,8,9) rho=1: alpha=(1,3,0,6,3), c=51, |L|=19, W=25
+PASS (4) Prop. 6.2 family hypotheses for q=4,5,6, A=4..8
+PASS (5) exceptional (q,A)=(3,2) p_q=1 saturation: tried 84, found 0
+ALL CHECKS PASSED; wrote cert.json
+EXIT=0

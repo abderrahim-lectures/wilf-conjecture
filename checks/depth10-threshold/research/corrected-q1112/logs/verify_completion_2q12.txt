@@ -1,0 +1,9 @@
+q=12: partitions(Delta=24, maxpart=11)=1303, survivors=0
+q=26: partitions(Delta=38, maxpart=25)=25743, survivors=0
+q=27: partitions(Delta=39, maxpart=26)=30913, survivors=0
+q>=28: extremal shapes with P_t>=11: 19
+non-positive-margin (shape,m) entries for q>=28: 1
+  BADMARGIN (1, (2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1), 12, 12, 3, 11, 21, 11, -1, 120)
+single residual shape: (q-2,2^3,1^8), m=21, q>=121; D=11 -> e=10 >= 21/3
+Eliahou 2020 Theorem 1 (|P|>=m/3 => Wilf) excludes it; q<=120 margin >=0.
+EXACT VERIFICATION PASSED: |L|<=2q+12, q>=12 => W>=0

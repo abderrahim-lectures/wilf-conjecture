@@ -1,0 +1,175 @@
+"""Self-contained exact invariants for numerical semigroups (integers only).
+No imports from project verifiers.  Conventions as in results/corrected-q1112.md.
+"""
+from math import comb
+from heapq import heappush, heappop
+
+INF = 10**60
+
+def apery_from_gens(m, gens, c=None):
+    """Apéry set mod m of <gens> (optionally capped by tail [c,inf))."""
+    dist = [INF]*m
+    dist[0] = 0
+    pq = [(0,0)]
+    coins = sorted(set(g for g in gens if g % m != 0))
+    while pq:
+        d,u = heappop(pq)
+        if d != dist[u]:
+            continue
+        for g in coins:
+            v = (u+g) % m
+            nd = d+g
+            if nd < dist[v]:
+                dist[v] = nd
+                heappush(pq,(nd,v))
+    if c is not None:
+        tail = [c + ((r-c) % m) for r in range(m)]
+        dist = [min(dist[r], tail[r]) for r in range(m)]
+    return dist
+
+def is_primitive(x, w, m):
+    """x in S^+ primitive iff not sum of two positive elements of S."""
+    def inS(y):
+        return y >= 0 and y >= w[y % m]
+    # u=0: a=m (smallest positive multiple of m), b=x-m
+    if x >= 2*m and inS(x-m):
+        return False
+    for u in range(1,m):
+        a = w[u]
+        if a < x and inS(x-a):
+            return False
+    return True
+
+def level_of(x, m, rho):
+    return (x + rho)//m
+
+def invariants_from_apery(m, c, w, check_identities=True):
+    """Compute all invariants from an Apéry set w (w[r] == r mod m)."""
+    assert len(w) == m
+    assert w[0] == 0
+    for r in range(m):
+        assert w[r] % m == r, (r, w[r])
+    q = (c + m - 1)//m
+    rho = q*m - c
+    assert 0 <= rho < m
+    # conductor checks
+    maxw = max(w)
+    rstar = m - 1 - rho
+    assert maxw == c + m - 1, (maxw, c+m-1)
+    assert w[rstar] == c + m - 1
+    # membership below c+m
+    def inS(x):
+        return x >= 0 and x >= w[x % m]
+    assert inS(c) and not inS(c-1)
+    # L = S cap [0,c)
+    Lset = [x for x in range(c) if inS(x)]
+    L = len(Lset)
+    # primitives below c
+    P_below = [x for x in Lset if x > 0 and is_primitive(x, w, m)]
+    n = len(P_below)
+    p = [0]*(q+1)
+    for x in P_below:
+        j = level_of(x,m,rho)
+        assert 1 <= j <= q-1, ('primitive level', x, j, q)
+        p[j] += 1
+    # primitives in top interval [c,c+m)
+    p_q = sum(1 for x in range(c, c+m) if is_primitive(x, w, m))
+    # alpha_j from Apéry levels
+    lv = [0]*m
+    for r in range(m):
+        lv[r] = level_of(w[r], m, rho)
+        assert 0 <= lv[r] <= q
+    alpha = [0]*(q+1)
+    alpha[0] = 1  # w_0=0 in I_0
+    for r in range(1,m):
+        j = lv[r]
+        if j <= q-1:
+            alpha[j] += 1
+    alpha[q] = sum(1 for r in range(1,m) if lv[r] == q and not is_primitive(w[r], w, m))
+    d_q = sum(alpha)
+    assert d_q == m - p_q, (d_q, m-p_q)
+    e = n + p_q
+    W0 = n*L - q*d_q + rho
+    W = e*L - c
+    assert W == W0 + p_q*(L-q), (W, W0, p_q, L, q)
+    assert q*W == L*W0 - (L-q)*(n*L-c)
+    assert L == sum((q-i)*alpha[i] for i in range(q)), (L, alpha, q)
+    # Lp
+    Lp = sum((j-1)*p[j] for j in range(1,q))
+    # decomposition lengths of Apéry elements via coin-change with B = P_below\{m}
+    B = [x for x in P_below if x != m]
+    maxX = max(w)
+    minlen = [INF]*(maxX+1)
+    minlen[0] = 0
+    for s in range(1, maxX+1):
+        best = INF
+        for b in B:
+            if b > s: break
+            v = minlen[s-b] + 1
+            if v < best:
+                best = v
+        minlen[s] = best
+    beta = {}
+    bj = [0]*(q+1)
+    J = 0
+    # X_j for j=1..q-1 from residues; X_q decomposables = Apéry in level q not primitive
+    for r in range(1,m):
+        x = w[r]
+        j = lv[r]
+        if j <= q-1:
+            # decomposable Apéry elements at levels 2..q-1 count beta_{j,r}
+            if not is_primitive(x, w, m):
+                rlen = minlen[x]
+                assert 2 <= rlen <= j, ('decomp length', x, j, rlen)
+                beta[(j,rlen)] = beta.get((j,rlen),0)+1
+        else:  # j == q
+            if not is_primitive(x, w, m):
+                rlen = minlen[x]
+                assert 2 <= rlen <= q, ('decomp length top', x, q, rlen)
+                beta[(q,rlen)] = beta.get((q,rlen),0)+1
+    for (j,r),cnt in beta.items():
+        bj[j] += cnt
+        J += j*cnt
+    Dsum = sum(bj)
+    if check_identities:
+        for j in range(2,q):
+            assert bj[j] == alpha[j]-p[j], ('b_j', j, bj[j], alpha[j], p[j])
+        assert bj[q] == alpha[q], ('b_q', bj[q], alpha[q])
+        lhs = W0 - rho
+        rhs = n*(n-1)*(q-1) - n*Lp + (n-1)*q*Dsum - n*J
+        assert lhs == rhs, ('expansion', lhs, rhs, n, Lp, Dsum, J)
+        # G_q identity
+        Phi = n*n - comb(n+q-2, q-1)
+        K = n*(n-1)*(q-1) + comb(n+q-2, q-1) - n*n
+        G = W0 - Phi
+        assert G == K + rho - n*Lp + (n-1)*q*Dsum - n*J
+    return dict(m=m,c=c,q=q,rho=rho,rstar=rstar,L=L,n=n,p=p,p_q=p_q,alpha=alpha,
+                d_q=d_q,e=e,W0=W0,W=W,Lp=Lp,bj=bj,D=Dsum,J=J,beta=beta,
+                P=P_below,w=w,lv=lv,inS=inS)
+
+def invariants_from_gens(m, gens, c):
+    """Semigroup generated by gens together with [c,inf) (all >=c included)."""
+    w = apery_from_gens(m, gens, c=c)
+    # multiplicity m: no positive element < m in S and m in S
+    for x in range(1, m):
+        assert x < w[x % m], ('small element', x)
+    assert m in gens or w[0] == 0
+    return invariants_from_apery(m, c, w)
+
+def invariants_concentrated(m, rho, Delta, q_expected=4):
+    """S = <m> U {m+delta} U [c,inf), c=4m-rho (depth 4 concentrated)."""
+    c = 4*m - rho
+    gens = [m] + [m+d for d in Delta]
+    w = apery_from_gens(m, gens, c=c)
+    return invariants_from_apery(m, c, w)
+
+def B_q(q, n):
+    return min((q-k)*(n*n - comb(n+k-1,k)) for k in range(1,q+1))
+
+def Phi_q(q, n):
+    return n*n - comb(n+q-2, q-1)
+
+def B_q_argmin(q,n):
+    vals = [(q-k)*(n*n-comb(n+k-1,k)) for k in range(1,q+1)]
+    mn = min(vals)
+    return mn, [k+1 for k,v in enumerate(vals) if v==mn]

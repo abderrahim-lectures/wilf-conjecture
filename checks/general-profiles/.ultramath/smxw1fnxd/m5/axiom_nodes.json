@@ -1,0 +1,62 @@
+[
+  {
+    "id": "lem_m5_exact_identities",
+    "kind": "lemma",
+    "name": "Exact depth-q profile identities",
+    "statement": "For a numerical semigroup S with q(S)=q>=2, d_q=m-p_q, |L|=sum_{i=0}^{q-1}(q-i)alpha_i, W0=n|L|-q d_q+rho=(n-1)c-ng+q p_q, and with D=sum_{r>=2}T_r, J=sum_{r,j} j beta_{j,r}, L_p=sum_{j=1}^{q-1}(j-1)p_j, K_q(n)=n(n-1)(q-1)+C(n+q-2,q-1)-n^2, one has W0-Phi_q(n)=K_q(n)-n L_p+rho+(n-1)q D-n J; equivalently W0=Phi_q(n)+Delta+rho-n L_p with Delta=K_q(n)+sum_{r,j}[n(q-j)-q]beta_{j,r}.",
+    "status": "proved",
+    "depends_on": ["def_apery_levels", "def_beta_profile"],
+    "lean": "exact integer check in .ultramath/smxw1fnxd/m5/verify_all.py (35093 semigroups m<=8, q>=2, 0 failures)",
+    "refs": ["Eliahou 2018", "Eliahou-Fromentin 2019", "m4 d2 f1", "m1 d5 f6"]
+  },
+  {
+    "id": "thm_m5_general_strong_counterexample",
+    "kind": "theorem",
+    "name": "Strong general-profile form W0-rho>=Phi_q(n) fails for every q>=4, n>=3",
+    "statement": "For q>=4 and n>=3 let D=q^(n-3), E={0} u {q^i:0<=i<=n-3}, e0=(q-1)D+1, m=q e0, rho=(q-1)e0, c=(q-1)m+e0, a=m+e0, B=a+E, S=<{m} u B> u [c,inf). Then q(S)=q, profile (1,n-1,0,...,0), beta_{r+1,r}=C(n+r-2,r) for 2<=r<=q-1, L_p=n-1, and W0(S)-rho-Phi_q(n)=-n(n-1). Hence W0(S)-Phi_q(n)=rho-n(n-1)>0, so the strong form is refuted while the ordinary bound holds in this family.",
+    "status": "proved",
+    "depends_on": ["lem_m5_exact_identities", "lem_m5_q_family_geometry"],
+    "lean": ".ultramath/smxw1fnxd/m5/family_general/family.py (direct membership/check q=4..8,n=3,4); family_general/proof.md",
+    "refs": ["Eliahou-Fromentin 2019", "d7 f2", "d7 f9"]
+  },
+  {
+    "id": "lem_m5_q_family_geometry",
+    "kind": "lemma",
+    "name": "Geometry of the shifted level-2 family",
+    "statement": "With D=q^(n-3), e0=(q-1)D+1, m=q e0, B=m+e0+E, for 1<=r<=q-1 every r-fold sum of B has residue T_r=r e0+rE in [r e0, r(e0+D)] subset [0,m) (disjoint intervals, base-q injective), level exactly r+1, and is Apery; c-1 has residue e0-1 not among T_s, so conductor c; P cap L={m} u B.",
+    "status": "proved",
+    "depends_on": [],
+    "lean": "analytic proof in .ultramath/smxw1fnxd/m5/family_general/proof.md; exact check family.py",
+    "refs": ["d7 f2", "d7 f9"]
+  },
+  {
+    "id": "obs_m5_band_lp_fails_q7",
+    "kind": "example",
+    "name": "Band LP alone allows Delta<0 at q=7 general profile",
+    "statement": "At q=7, profile (p_1,...,p_6)=(1,0,4,0,0,0) (n=5), the table beta_{4,2}=10, beta_{5,3}=20, beta_{6,4}=35, beta_{7,5}=56 satisfies all sumset caps T_r<=C(n+r-2,r) and all condensed Macaulay band inequalities, with Delta=-17. Level geometry excludes it: 2B of level-3 generators has level >=5.",
+    "status": "checked",
+    "depends_on": ["def_beta_profile"],
+    "lean": ".ultramath/smxw1fnxd/m5/code/lp_delta.py",
+    "refs": ["Eliahou 2018 Thm 5.10"]
+  },
+  {
+    "id": "obs_m5_exhaustive_q7_m8",
+    "kind": "example",
+    "name": "Exhaustive q=7 general-profile check m<=8",
+    "statement": "For all 2176 numerical semigroups with q=7 and m<=8, W0>=Phi_7(n) and Delta>=0; minimum slack W0-Phi_7(n)=3 at m=8, x=(1,2,3,4,5,6,7), n=2, profile (2,0,0,0,0,0), rho=0; minimum Delta=3 at the same semigroup.",
+    "status": "checked",
+    "depends_on": ["lem_m5_exact_identities"],
+    "lean": ".ultramath/smxw1fnxd/m5/verify_all.py, verification.out",
+    "refs": ["m1 d5 f7 (m<=12)"]
+  },
+  {
+    "id": "conj_m5_delta_nonneg_q7",
+    "kind": "conjecture",
+    "name": "Delta>=0 at q=7 all profiles",
+    "statement": "For every numerical semigroup with q=7, Delta:=W0-rho+n L_p-Phi_7(n)>=0 (equivalently W0-rho>=-n L_p+Phi_7(n)). Verified exhaustively m<=12 (m1) and m<=8 here; false at q=12 (concentrated witness has Delta=-7).",
+    "status": "open",
+    "depends_on": ["lem_m5_exact_identities"],
+    "lean": ".ultramath/smxw1fnxd/m5/verification.out",
+    "refs": ["key-lemma-range.md"]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "lem_m8_defect_catalan_formula",
+    "kind": "lemma",
+    "status": "proved",
+    "name": "Boolean truncation defect at n=q equals Catalan(q-2)",
+    "statement": "For the Boolean truncation defect F_q^{(k)}(n) = q*C(n+k-2,k) - (n-1)*C(n+k-2,k-1) - C(n+q-3,q-1) of Proposition 4.3 of results/general-profiles.md, one has F_{m+2}^{(m)}(m+2) = Catalan(m) for every m>=1. In particular F_11^{(9)}(11)=4862 and F_12^{(10)}(12)=16796. Proved in Lean 4 as Q1112.Fdef_at_n_eq_q, Q1112.defect_q11, Q1112.defect_q12.",
+    "depends_on": ["def_depth"],
+    "refs": [],
+    "lean": ".ultramath/smxwy35aq/m8/Defect.lean:Q1112.Fdef_at_n_eq_q"
+  },
+  {
+    "id": "thm_m8_lean_q1112_top_layer_arithmetic",
+    "kind": "theorem",
+    "status": "proved",
+    "name": "Lean 4 q=11/12 top-layer margin arithmetic and assembly lemmas",
+    "statement": "Lean 4 formalization (kernel checked, finite parts by native_decide) of the q=11 and q=12 B_q/Phi_q tables, the exact nonnegative top-layer margin tables marginBound11 (target n<=12) and marginBound12 (target n<=13), the conditional top-layer propagation steps top_layer_B11_step/top_layer_B12_step, the generic assembly theorem assembly_of_base_margins, and instantiations for all profiles n<=6 (zero margin) and conditional all-profile bounds up to n<=12/13 given base margins. Also formalizes the linear profile minimization LB(p)>=min(LB2,LBtop) for all q>=5 and finite endpoint checks at q=11,12.",
+    "depends_on": ["def_W0", "def_depth"],
+    "refs": [],
+    "lean": ".ultramath/smxwy35aq/m8/Q1112Assembly.lean:Q1112.assembly_to_12_q11"
+  },
+  {
+    "id": "check_m8_q1112_lean_base_certificates",
+    "kind": "example",
+    "status": "checked",
+    "name": "Kernel-checked minimum-margin q=11/12 base LP dual certificates",
+    "statement": "The eight minimum-margin records of research/corrected-general-q10/m6_ext/out/base_q11_n3..6.jsonl.gz and base_q12_n3..6.jsonl.gz (exact L_B margins 46/3, 500/9, 2127/22, 120994/715 and 157/7, 7471/99, 45803/264, 14077/65, all > -1) are encoded as strings and verified through DualCertificateString.checkString by Lean 4 native_decide (CertQ1112.batch_ok, cert0_ok..cert7_ok); exact model reconstruction in model_indep.py reproduces all stored bounds. The input files were also independently audited record-by-record (378,224 records, coverage and margins) by audit_fast.py/audit_indep.py.",
+    "depends_on": ["def_W0", "def_depth"],
+    "refs": [],
+    "lean": ".ultramath/smxwy35aq/m8/Q1112Certs.lean:CertQ1112.batch_ok"
+  }
+]

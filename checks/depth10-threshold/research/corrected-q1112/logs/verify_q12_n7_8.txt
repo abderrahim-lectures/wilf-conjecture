@@ -1,0 +1,8 @@
+q=12 n=7..8 records=16943 profiles_expected=16445 profiles_seen=16445 free_records=16439 cell_records=504
+missing_profiles=0 bad_coverage=0 extra_profiles=0 dup=0 max_dual_support=456 elapsed=58.6s
+per-n table (cells=84):
+  n= 7 profiles=  5005 free=  5002 cell=  252 profile_cells=  420420/  420420 minLB=21 (21.000000) at [4, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+  n= 8 profiles= 11440 free= 11437 cell=  252 profile_cells=  960960/  960960 minLB=16 (16.000000) at [4, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+total profile-cell cases covered (free counted over all 84 cells): 1381380
+EXACT VERIFICATION PASSED
+ALL BOUNDS > -1 => W_0 >= B_q(n) by integrality

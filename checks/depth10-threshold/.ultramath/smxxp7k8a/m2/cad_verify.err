@@ -1,0 +1,24 @@
+graph V 3423 E 8824 F 5402 euler 1 time 5.92
+new minC 18 eta [0, 0, 2, 2, 3, 4, 3] dim 2 x,y,a 2852/20349 17245/20349 0
+new minC 15 eta [0, 0, 1, 3, 3, 4, 3] dim 2 x,y,a 2852/20349 17245/20349 4/323
+new minC 12 eta [0, 0, 1, 3, 3, 3, 4] dim 2 x,y,a 2852/20349 17245/20349 8/323
+new minC 9 eta [0, 0, 3, 4, 5, 5, 6] dim 2 x,y,a 13969/347760 2539/11592 0
+new minC 6 eta [0, 0, 2, 2, 3, 4, 5] dim 2 x,y,a 106/945 3851/5670 547/5670
+new minC 3 eta [0, 0, 1, 3, 3, 4, 5] dim 2 x,y,a 106/945 3851/5670 169/810
+new minC 0 eta [0, 0, 3, 4, 5, 6, 7] dim 2 x,y,a 889/8550 116/855 0
+new minC -3 eta [0, 0, 0, 3, 0, 4, 5] dim 2 x,y,a 1215/2128 2021/3192 611/2128
+graph V 1895 E 4866 F 2972 euler 1 time 3.01
+new minC 15 eta [0, 0, 1, 1, 2, 3, 2] dim 2 x,y,a 17/90 38/45 0
+new minC 12 eta [0, 0, 1, 1, 2, 2, 3] dim 2 x,y,a 17/90 38/45 1/18
+new minC 9 eta [0, 0, 0, 1, 2, 1, 3] dim 2 x,y,a 5679/6160 881/4620 0
+new minC 6 eta [0, 0, 1, 1, 3, 2, 4] dim 2 x,y,a 16729/57120 667/9520 2311/19040
+new minC 3 eta [0, 0, 1, 2, 3, 4, 4] dim 2 x,y,a 20/189 -76/567 152/567
+new minC 0 eta [0, 0, 0, 3, 0, 4, 4] dim 2 x,y,a 2839/4680 -433/1404 433/1404
+graph V 446 E 1127 F 682 euler 1 time 0.77
+new minC 9 eta [0, 0, 0, 1, 2, 2, 2] dim 2 x,y,a -205/756 179/756 205/756
+new minC 6 eta [0, 0, 0, 1, 2, 1, 3] dim 2 x,y,a -85/324 25/108 95/324
+new minC 0 eta [0, 0, 0, 0, 3, 0, 4] dim 2 x,y,a 8/189 67/252 0
+graph V 2530 E 5846 F 3317 euler 1 time 4.64
+new minC 9 eta [0, 0, 0, 1, 2, 1, 3] dim 2 x,y,a 3209/3360 5969/20160 0
+new minC 6 eta [0, 0, 1, 0, 2, 3, 3] dim 2 x,y,a 85/216 97/144 0
+new minC 3 eta [0, 0, 1, 2, 3, 4, 4] dim 2 x,y,a 89/23040 -71/7680 71/3840

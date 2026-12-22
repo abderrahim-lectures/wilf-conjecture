@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ex_m5_strong_concentrated_counterexample_q12_n5",
+    "kind": "example",
+    "name": "m5_strong_concentrated_counterexample_q12_n5",
+    "statement": "S = <15000,18350,18351,18361,18471> U [170000,inf) has m=15000, c=170000, q=12, rho=10000, n=5, concentrated profile, |L|=2133, d_12=1001, alpha=(1,4,0,10,20,35,56,0,84,120,165,220,286), W_0=8653, W_0-rho=-1347 < Phi_12(5)=-1340.",
+    "status": "checked",
+    "depends_on": ["def_wilf", "def_depth", "def_apery"],
+    "lean": "exact Python/C++ checks only: .ultramath/smxw0gphs/m5/verify_counterexample.py, candidate.cpp",
+    "refs": ["key-lemma", "key-lemma-range"]
+  },
+  {
+    "id": "ex_m5_w0_below_cubic_q8_n4",
+    "kind": "example",
+    "name": "m5_w0_below_cubic_q8_n4",
+    "statement": "S = <10000,17726,17632,17831> U [79974,inf) has q=8, rho=26, n=4, concentrated profile, alpha=(1,3,0,6,0,10,0,15,21), d_8=56, |L|=104, W_0=-6 < -C(4,3)=-4 and W_0<0, while W_0-Phi_8(4)=98>0.",
+    "status": "checked",
+    "depends_on": ["def_wilf", "def_depth", "def_apery"],
+    "lean": "exact Python check only: .ultramath/smxw0gphs/m5/verify_w0_examples.py",
+    "refs": ["general-q4-complete"]
+  },
+  {
+    "id": "lem_m5_level_carry_constraints",
+    "kind": "lemma",
+    "name": "m5_level_carry_constraints",
+    "statement": "For a concentrated S with X_1={m+b_1<...<m+b_{n-1}}, d=m-rho (so 1<=b_i<=d-1, d>=n), if an exact r-fold sum x=rm+B (B=sum b_i) lies in I_{r+t}, then td+(t-1)rho <= B < (t+1)d+t rho. Hence t=0 requires d>=r+1, t>=2 requires (r-t)d >= r+(t-1)rho, and a saturated Boolean stratum beta_{j,r}=B_r requires B_r<=m and r b_1 >= td+(t-1)rho, r b_{n-1} < (t+1)d+t rho.",
+    "status": "proved",
+    "depends_on": ["def_depth", "def_apery"],
+    "lean": "elementary; not formalized",
+    "refs": ["key-lemma"]
+  }
+]

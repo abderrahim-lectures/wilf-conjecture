@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    {
+      "id": "thm_completion_sparse_2q11",
+      "kind": "theorem",
+      "name": "Extended sparse Wilf range: q>=12 implies |L|<=2q+11 is Wilf",
+      "statement": "Every numerical semigroup S with q(S)>=12 and |L(S)|<=2q(S)+11 satisfies W(S)=|P||L|-c>=0. Equivalently, any counterexample satisfies either q<=11 and |L|>=3q, or q>=26 and |L|>=2q+12.",
+      "status": "proved",
+      "depends_on": ["def_wilf", "def_depth", "thm_sparse_wilf_3q_minus_1"],
+      "refs": ["kliem-stump", "eliahou-fromentin"],
+      "lean": "None (exact integer verifier .ultramath/smxwhupda/m5/verify_completion_extension.py)"
+    },
+    {
+      "id": "prop_minimal_counterexample_alpha_bound",
+      "kind": "proposition",
+      "name": "Minimal-depth counterexample restriction q alpha_q > e(n-1)",
+      "statement": "If S is a counterexample W(S)<0 of minimal depth q, then H=h+1=m-p_q-alpha_q, and if q>e=|P| then q*alpha_q > e*(n-1), where n=|P cap L|. In particular for p_q=1 one has q*alpha_q > n^2-1.",
+      "status": "proved",
+      "depends_on": ["def_wilf", "def_depth", "thm_truncation_identity"],
+      "refs": ["eliahou-2020"],
+      "lean": "None (exact polynomial identity verified in .ultramath/smxwhupda/m5/verify_completion_extension.py)"
+    }
+  ]
+}

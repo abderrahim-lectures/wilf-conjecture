@@ -1,0 +1,4 @@
+formal type-II signature OK: {'q': 5, 'n': 5, 'p': (5, 0, 0, 0), 'alpha': (4, 0, 3, 3, 54), 'p_q': 6, 'H': 11, 'delta': 15, 'L': 30, 'm': 71, 'e': 11, 'rho': 24, 'W': -1, 'W_T': 975, 'W0_T': 75, 'caps': {2: 31, 3: 90, 4: 111, 5: 111}}
+capacity sharpening example: old (m1 2.3) = [0, 10, 38] refined = [0, 1, 11]
+q=4 type-I arithmetic: -Phi4(n)=C(n,3); n=5 impossible; n=6 forces p_4=1
+ALL FORMAL CHECKS PASSED

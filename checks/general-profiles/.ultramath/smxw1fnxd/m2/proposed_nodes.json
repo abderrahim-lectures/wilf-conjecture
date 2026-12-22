@@ -1,0 +1,22 @@
+[
+  {
+    "id": "lem_general_profile_gap_identity_m2",
+    "kind": "lemma",
+    "name": "general_profile_gap_identity",
+    "statement": "For every numerical semigroup with q=ceil(c/m), rho=qm-c, L_p=sum_{j<q}(j-1)p_j, D=#decomposable Apery elements, J=sum of their levels, and Phi_q(n)=n^2-C(n+q-2,q-1), one has W0-Phi_q(n)=n(n-1)(q-1)+C(n+q-2,q-1)-n^2+rho-n L_p+(n-1)q D-n J. Equivalently W0=rho+n(|L|-q)-qD.",
+    "status": "checked",
+    "depends_on": ["def_wilf", "def_depth", "def_apery"],
+    "lean": null,
+    "refs": [".ultramath/smxw1fnxd/m2/verify_identities.py"]
+  },
+  {
+    "id": "thm_n2_general_profile_q6_12_m2",
+    "kind": "theorem",
+    "name": "n2_general_profile_bound",
+    "statement": "For every numerical semigroup S with n=|P cap L|=2 and 6<=q(S)<=12, W0(S)>=Phi_q(2)=4-q, including all non-concentrated profiles P cap L={m,b}.",
+    "status": "proved",
+    "depends_on": ["lem_general_profile_gap_identity_m2"],
+    "lean": null,
+    "refs": [".ultramath/smxw1fnxd/m2/n2_cert.py"]
+  }
+]

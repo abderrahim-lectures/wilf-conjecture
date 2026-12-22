@@ -1,0 +1,11 @@
+CAP CERTIFICATES EXACTLY VERIFIED: 175 records (q=17..26)
+profile records loaded: 5442 elapsed 2.6
+  checked 1000 / 5442 elapsed 23.3
+  checked 2000 / 5442 elapsed 47.9
+  checked 3000 / 5442 elapsed 69.1
+  checked 4000 / 5442 elapsed 91.7
+  checked 5000 / 5442 elapsed 109.4
+profiles 195 expected 195 missing 0 extra 0 badcov 0 modes {'free': 162, 'cell': 33} minLB 9
+ALL M6 Q=17 PROFILE CERTIFICATES VERIFIED EXACTLY
+AUDIT M6 Q17 PASSED; elapsed 120.7
+EXIT=0

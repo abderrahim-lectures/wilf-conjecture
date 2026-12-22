@@ -1,0 +1,33 @@
+=== 1. Analytic Boolean / truncation-defect checks ===
+q=11 n=7 Slack=1001 max_kF=1001 noBrow<=-3045
+q=11 n=8 Slack=2002 max_kF=2002 noBrow<=-8064
+q=11 n=9 Slack=3432 max_kF=3432 noBrow<=-19520
+q=11 n=10 Slack=4762 max_kF=4862 noBrow<=-43848
+  Mneg=-5148 F=4862 rho_req=991/1001 rho0=8/17 maxrho=25/34 (at b3=1)
+  bound0=-7436/17 <= Slack True ; bound1=37609/17 <= Slack True
+q=11 n=11 Slack=0 max_kF=4862 noBrow<=-92488
+  Mneg=-19448 F=4862 rho_req=4/5 rho0=1/2 maxrho=13/17 (at b3=1)
+  bound0=-7293 <= Slack True ; bound1=-858 <= Slack True
+q=12 n=7 Slack=1638 max_kF=1638 noBrow<=-4410
+q=12 n=8 Slack=3640 max_kF=3640 noBrow<=-12432
+q=12 n=9 Slack=7072 max_kF=7072 noBrow<=-31896
+q=12 n=10 Slack=11934 max_kF=11934 noBrow<=-75672
+q=12 n=11 Slack=16675 max_kF=16796 noBrow<=-168070
+  Mneg=-22100 F=16796 rho_req=3525/3536 rho0=9/19 maxrho=14/19 (at b3=1)
+  bound0=-69836/19 <= Slack True ; bound1=124644/19 <= Slack True
+q=12 n=12 Slack=0 max_kF=16796 noBrow<=-352848
+  Mneg=-75582 F=16796 rho_req=9/11 rho0=1/2 maxrho=29/38 (at b3=1)
+  bound0=-29393 <= Slack True ; bound1=-5083 <= Slack True
+analytic checks passed: [('boolean', 11, 7), ('boolean', 11, 8), ('boolean', 11, 9), ('refined', 11, 10), ('refined', 11, 11), ('boolean', 12, 7), ('boolean', 12, 8), ('boolean', 12, 9), ('boolean', 12, 10), ('refined', 12, 11), ('refined', 12, 12)]
+=== 2. Profile partition counts at n=q-1,q ===
+q=11 n=10 total=24310 P3<n=24255 P3=n,p3>=1=45 supp12,p2>=1=9 concentrated=1 sum=24310
+q=11 n=11 total=43758 P3<n=43692 P3=n,p3>=1=55 supp12,p2>=1=10 concentrated=1 sum=43758
+q=12 n=11 total=92378 P3<n=92312 P3=n,p3>=1=55 supp12,p2>=1=10 concentrated=1 sum=92378
+q=12 n=12 total=167960 P3<n=167882 P3=n,p3>=1=66 supp12,p2>=1=11 concentrated=1 sum=167960
+=== 3. Audit of m3 support-{1,2} boundary certificates ===
+records=2980 expected=2980 bad=0 missing=0 extra=0
+  q=11 n=10 cases=576 minLB=451342/221
+  q=11 n=11 cases=640 minLB=230968799/83980
+  q=12 n=11 cases=840 minLB=1211449857/167960
+  q=12 n=12 cases=924 minLB=25295111/2261
+COORDINATOR INDEPENDENT AUDIT PASSED

@@ -1,0 +1,23 @@
+'NumericalSemigroup.GeneralBandTable.gStratum_eq_erase_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalSemigroup.GeneralBandTable.betaQ_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalSemigroup.GeneralBandTable.betaQ_one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalSemigroup.GeneralBandTable.alpha_eq_sum_betaQ_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalSemigroup.GeneralBandTable.W0_sub_rho_eq_beta_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NumericalSemigroup.GeneralBandTable.bandSurv_eq_biUnion_gStratum_gen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NumericalSemigroup.GeneralBandTable.card_bandSurv_eq_hQ_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalSemigroup.GeneralBandTable.bandSurv_one_card_eq_sum_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NumericalSemigroup.GeneralBandTable.condensed_band_inequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NumericalSemigroup.GeneralBandTable.hQ_le_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalSemigroup.GeneralBandTable.normalized_degree_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalSemigroup.GeneralBandTable.hQ_eq_bandH_of_concentrated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0

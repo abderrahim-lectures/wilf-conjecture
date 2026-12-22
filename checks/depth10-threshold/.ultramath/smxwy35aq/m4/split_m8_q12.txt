@@ -1,0 +1,22 @@
+# cumulative Kunz m=2..8, q=10..12
+SPLIT q=10 n=1 cnt=28 cnt_conc=28 minAll=0 mAll=2 rhoAll=0 minNon=9223372036854775807 mNon=0 rhoNon=0 minConc=0 mConc=2 rhoConc=0 pNon= pConc=1,0,0,0,0,0,0,0,0,
+SPLIT q=10 n=2 cnt=764 cnt_conc=13 minAll=-4 mAll=7 rhoAll=4 minNon=-4 mNon=7 rhoNon=4 minConc=18 mConc=4 rhoConc=0 pNon=1,1,0,0,0,0,0,0,0, pConc=2,0,0,0,0,0,0,0,0,
+SPLIT q=10 n=3 cnt=8305 cnt_conc=5 minAll=0 mAll=7 rhoAll=0 minNon=0 mNon=7 rhoNon=0 minConc=54 mConc=6 rhoConc=0 pNon=1,0,0,0,2,0,0,0,0, pConc=3,0,0,0,0,0,0,0,0,
+SPLIT q=10 n=4 cnt=45749 cnt_conc=1 minAll=12 mAll=5 rhoAll=0 minNon=12 mNon=5 rhoNon=0 minConc=108 mConc=8 rhoConc=0 pNon=1,0,0,0,0,0,0,0,3, pConc=4,0,0,0,0,0,0,0,0,
+SPLIT q=10 n=5 cnt=137769 cnt_conc=0 minAll=20 mAll=6 rhoAll=0 minNon=20 mNon=6 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,4, pConc=
+SPLIT q=10 n=6 cnt=221397 cnt_conc=0 minAll=30 mAll=7 rhoAll=0 minNon=30 mNon=7 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,5, pConc=
+SPLIT q=10 n=7 cnt=150645 cnt_conc=0 minAll=42 mAll=8 rhoAll=0 minNon=42 mNon=8 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,6, pConc=
+SPLIT q=11 n=1 cnt=28 cnt_conc=28 minAll=0 mAll=2 rhoAll=0 minNon=9223372036854775807 mNon=0 rhoNon=0 minConc=0 mConc=2 rhoConc=0 pNon= pConc=1,0,0,0,0,0,0,0,0,0,
+SPLIT q=11 n=2 cnt=850 cnt_conc=13 minAll=-5 mAll=7 rhoAll=5 minNon=-5 mNon=7 rhoNon=5 minConc=20 mConc=4 rhoConc=0 pNon=1,1,0,0,0,0,0,0,0,0, pConc=2,0,0,0,0,0,0,0,0,0,
+SPLIT q=11 n=3 cnt=10231 cnt_conc=5 minAll=-3 mAll=7 rhoAll=5 minNon=-3 mNon=7 rhoNon=5 minConc=60 mConc=6 rhoConc=0 pNon=1,0,0,0,0,2,0,0,0,0, pConc=3,0,0,0,0,0,0,0,0,0,
+SPLIT q=11 n=4 cnt=62554 cnt_conc=1 minAll=11 mAll=7 rhoAll=3 minNon=11 mNon=7 rhoNon=3 minConc=120 mConc=8 rhoConc=0 pNon=1,0,0,0,0,2,0,0,0,1, pConc=4,0,0,0,0,0,0,0,0,0,
+SPLIT q=11 n=5 cnt=209134 cnt_conc=0 minAll=20 mAll=6 rhoAll=0 minNon=20 mNon=6 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,0,4, pConc=
+SPLIT q=11 n=6 cnt=372971 cnt_conc=0 minAll=30 mAll=7 rhoAll=0 minNon=30 mNon=7 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,0,5, pConc=
+SPLIT q=11 n=7 cnt=281587 cnt_conc=0 minAll=42 mAll=8 rhoAll=0 minNon=42 mNon=8 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,0,6, pConc=
+SPLIT q=12 n=1 cnt=28 cnt_conc=28 minAll=0 mAll=2 rhoAll=0 minNon=9223372036854775807 mNon=0 rhoNon=0 minConc=0 mConc=2 rhoConc=0 pNon= pConc=1,0,0,0,0,0,0,0,0,0,0,
+SPLIT q=12 n=2 cnt=934 cnt_conc=13 minAll=-4 mAll=7 rhoAll=5 minNon=-4 mNon=7 rhoNon=5 minConc=22 mConc=4 rhoConc=0 pNon=1,0,1,0,0,0,0,0,0,0,0, pConc=2,0,0,0,0,0,0,0,0,0,0,
+SPLIT q=12 n=3 cnt=12370 cnt_conc=5 minAll=0 mAll=7 rhoAll=0 minNon=0 mNon=7 rhoNon=0 minConc=66 mConc=6 rhoConc=0 pNon=1,0,0,0,0,2,0,0,0,0,0, pConc=3,0,0,0,0,0,0,0,0,0,0,
+SPLIT q=12 n=4 cnt=83209 cnt_conc=1 minAll=12 mAll=5 rhoAll=0 minNon=12 mNon=5 rhoNon=0 minConc=132 mConc=8 rhoConc=0 pNon=1,0,0,0,0,0,0,0,0,0,3, pConc=4,0,0,0,0,0,0,0,0,0,0,
+SPLIT q=12 n=5 cnt=305949 cnt_conc=0 minAll=20 mAll=6 rhoAll=0 minNon=20 mNon=6 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,0,0,4, pConc=
+SPLIT q=12 n=6 cnt=600059 cnt_conc=0 minAll=30 mAll=7 rhoAll=0 minNon=30 mNon=7 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,0,0,5, pConc=
+SPLIT q=12 n=7 cnt=498208 cnt_conc=0 minAll=42 mAll=8 rhoAll=0 minNon=42 mNon=8 rhoNon=0 minConc=9223372036854775807 mConc=0 rhoConc=0 pNon=1,0,0,0,0,0,0,0,0,0,6, pConc=

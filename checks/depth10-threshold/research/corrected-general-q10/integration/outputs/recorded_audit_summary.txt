@@ -1,0 +1,38 @@
+Recorded exact-check outputs (rerun by research/corrected-general-q10/verify.sh):
+
+verify_numbers.py:
+B_10 table OK: [0, -12, -81, -312, -940, -2502, -5908, -12742, -25578, -48520, -92257, -167816]
+minimizing k for n=2..12: [[6,7],[7],[7],[8],[8],[8],[8],[8],[9],[9],[9]]
+criterion B_q(n)=Phi_q(n) <=> q<=6 or n=1 or n>=q OK for q<=20,n<=25
+boundary and gain checks OK
+witness checks OK; B_18(10)=-4085750 B_78(5)=-11531120 B_20(3)=-672 Phi_20(3)=-201
+top-layer requirement (max over p with nU+p<=10): nU=3:-42, nU=4:51, nU=5:210, nU=6:510, nU=7:937, nU=8:1359, nU=9:1347
+ALL INTEGRATION NUMBER CHECKS PASSED
+
+audit_q10.py (independent exact checker) on m1 base files:
+n=3..4  base_n3_4   8624 cases  COVERAGE OK  min lb(W0-B10)=25/2      at (1,2,0^6) open (1/2,5/9)   PASSED
+n=5..6  base_n5_6   62720 cases COVERAGE OK  min mu(5)=4547/77, mu(6)=7037/55                   PASSED
+n=7     base_n7     96040 cases COVERAGE OK  min mu(7)=103951/429                               PASSED
+n=8     base_n8     192136 cases COVERAGE OK min mu(8)=59673/143                                PASSED
+n=9     base_n9_p0  180152 cases COVERAGE OK min mu=47003/26 (part 0/2)                         PASSED
+n=9     base_n9_p1  180152 cases COVERAGE OK min mu=191621/286 (part 1/2)                       PASSED
+n=10    base_n10 (4 parts, 640584 cases): see live output of verify.sh; margins recorded in
+        integration/margins/n10*.json
+
+p9_direct/verify_free_p9.py certs/free_p9_n10.jsonl.gz 10:
+COVERAGE OK: 12870 profiles (p_9>0, n=10)
+min exact LB(G_10) = 34240 at (1, 8, 0, 0, 0, 0, 0, 0, 1)
+EXACT VERIFICATION PASSED (all LB > -1 => W_0 >= B_10(n) by integrality)
+
+top_layer/verify_top_layer_Bq.py:
+q=10/11/12 top-layer LB2/LB8/finite/monotonic/binomial checks PASSED
+ALL EXACT TOP-LAYER B_q CHECKS PASSED
+
+q11_q12/audit_qQ.py:
+q=11 n=3..4 13440 cases min lb 46/3, 500/9  PASSED
+q=11 n=5    31680 cases min lb 80          PASSED
+q=12 n=3..4 23100 cases min lb 157/7, 7471/99 PASSED
+
+aggregate_margins.py: margins mu(1..9)=0, 12, 25/2, 255/7, 4547/77, 7037/55,
+103951/429, 59673/143, 191621/286; propagation to n=10 FAILS for base margins
+(needs 51,210,510,937,1359,1347) — superseded by the analytic top-layer theorem.

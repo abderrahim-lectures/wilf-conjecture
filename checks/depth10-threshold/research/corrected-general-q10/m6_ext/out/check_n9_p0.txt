@@ -1,0 +1,12 @@
+FILE ../m1/certs/base_n9_p0.jsonl.gz cases 180152 bad 0 min lb_B (Fraction(47003, 26), ((7, 2, 0, 0, 0, 0, 0, 0), '0', '1/9', True)) min lb_phi (Fraction(11929, 26), ((7, 2, 0, 0, 0, 0, 0, 0), '0', '1/9', True)) (split file: partial coverage expected)
+Traceback (most recent call last):
+  File "/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxwhupda/m6/scripts/check_q10_base.py", line 218, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxwhupda/m6/scripts/check_q10_base.py", line 214, in main
+    res=check_file(t)
+        ^^^^^^^^^^^^^
+  File "/workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/.ultramath/smxwhupda/m6/scripts/check_q10_base.py", line 160, in check_file
+    fn,nlo,nhi,base,ncpu=args
+    ^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 5, got 4)

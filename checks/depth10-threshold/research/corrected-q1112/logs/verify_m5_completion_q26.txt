@@ -1,0 +1,15 @@
+=== Checking Kunz identities and criterion on valid Kunz vectors (m<=5, k<=4) ===
+PASS: 208 valid Kunz vectors; identities and criterion conclusions hold
+=== Boundary C=12 residual shape ===
+PASS: lambda=(q-2,2^3,1^8) has (h,Ppos,Pany)=(12, 3, 11); m=21 margin=120-q; criterion kills q>=9
+=== Analytic regime q >= 2C+4 for C=12..25 ===
+PASS: 8056 candidate shapes satisfy the doubling/involution criterion at q0=max(26,2s+2)
+=== Finite range 26 <= q <= 2C+3, C=12..25 (restricted enumeration) ===
+PASS: PartA(P_t>=11 with lambda_2>=t/2)=1094, PartB(candidate)=185702, bad=0
+=== Independent full-partition check for C=12..16 (Lemma L2 + bound) ===
+PASS: 2176 partitions with P_t>=11 checked exhaustively, bad=0
+=== Small-depth frontier q=4..25, C=q..25 (prior theorem covers C<=q-1) ===
+PASS: certified horizon C_q (ell <= 2q + C_q) for q=4..25:
+  4:4, 5:4, 6:7, 7:7, 8:11, 9:10, 10:15, 11:13, 12:17, 13:16, 14:19, 15:19, 16:20, 17:21, 18:22, 19:23, 20:24, 21:25, 22:25, 23:25, 24:25, 25:25
+  L_max(q)=2q+C_q: 6:19, 7:21, 8:27, 9:28, 10:35, 11:35, 12:41, 13:42, 14:47, 15:49, 16:52, 17:55, 18:58, 19:61, 20:64, 21:67, 22:69, 23:71, 24:73, 25:75
+=== ALL EXACT CHECKS PASSED (152 s) ===

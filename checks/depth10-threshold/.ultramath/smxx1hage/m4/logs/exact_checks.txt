@@ -1,0 +1,46 @@
+q=11 B_q table:
+  n= 1 B=0 Phi=0 shift=0 minimizing k=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  n= 2 B=-16 Phi=-7 shift=9 minimizing k=[7]
+  n= 3 B=-108 Phi=-57 shift=51 minimizing k=[7, 8]
+  n= 4 B=-447 Phi=-270 shift=177 minimizing k=[8]
+  n= 5 B=-1410 Phi=-976 shift=434 minimizing k=[8]
+  n= 6 B=-3932 Phi=-2967 shift=965 minimizing k=[9]
+  n= 7 B=-9912 Phi=-7959 shift=1953 minimizing k=[9]
+  n= 8 B=-22752 Phi=-19384 shift=3368 minimizing k=[9]
+  n= 9 B=-48458 Phi=-43677 shift=4781 minimizing k=[9]
+  n=10 B=-97040 Phi=-92278 shift=4762 minimizing k=[9]
+  n=11 B=-184635 Phi=-184635 shift=0 minimizing k=[10]
+  n=12 B=-352572 Phi=-352572 shift=0 minimizing k=[10]
+  residual profiles q=11 n=7: C(14,8)=3003
+  residual profiles q=11 n=8: C(15,8)=6435
+  residual profiles q=11 n=9: C(16,8)=12870
+  residual profiles q=11 n=10: C(17,8)=24310
+  residual profiles q=11 n=11: C(18,8)=43758
+  total residual profiles q=11: 90376
+q=12 B_q table:
+  n= 1 B=0 Phi=0 shift=0 minimizing k=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  n= 2 B=-20 Phi=-8 shift=12 minimizing k=[7, 8]
+  n= 3 B=-144 Phi=-69 shift=75 minimizing k=[8]
+  n= 4 B=-612 Phi=-348 shift=264 minimizing k=[9]
+  n= 5 B=-2070 Phi=-1340 shift=730 minimizing k=[9]
+  n= 6 B=-5934 Phi=-4332 shift=1602 minimizing k=[10]
+  n= 7 B=-15918 Phi=-12327 shift=3591 minimizing k=[10]
+  n= 8 B=-38768 Phi=-31760 shift=7008 minimizing k=[10]
+  n= 9 B=-87354 Phi=-75501 shift=11853 minimizing k=[10]
+  n=10 B=-184556 Phi=-167860 shift=16696 minimizing k=[10]
+  n=11 B=-369270 Phi=-352595 shift=16675 minimizing k=[10]
+  n=12 B=-705288 Phi=-705288 shift=0 minimizing k=[11]
+  residual profiles q=12 n=7: C(15,9)=5005
+  residual profiles q=12 n=8: C(16,9)=11440
+  residual profiles q=12 n=9: C(17,9)=24310
+  residual profiles q=12 n=10: C(18,9)=48620
+  residual profiles q=12 n=11: C(19,9)=92378
+  residual profiles q=12 n=12: C(20,9)=167960
+  total residual profiles q=12: 349713
+q=11 Farey breakpoints=33 cells=64
+q=12 Farey breakpoints=43 cells=84
+EXACT CHECKS PASSED
+
+real	0m0.223s
+user	0m0.011s
+sys	0m0.005s

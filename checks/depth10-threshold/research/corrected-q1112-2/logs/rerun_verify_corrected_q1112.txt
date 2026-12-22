@@ -1,0 +1,284 @@
+== arithmetic tables and profile counts ==
+q=11 B_q table:
+  n= 1 B=0 Phi=0 shift=0 minimizing k=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  n= 2 B=-16 Phi=-7 shift=9 minimizing k=[7]
+  n= 3 B=-108 Phi=-57 shift=51 minimizing k=[7, 8]
+  n= 4 B=-447 Phi=-270 shift=177 minimizing k=[8]
+  n= 5 B=-1410 Phi=-976 shift=434 minimizing k=[8]
+  n= 6 B=-3932 Phi=-2967 shift=965 minimizing k=[9]
+  n= 7 B=-9912 Phi=-7959 shift=1953 minimizing k=[9]
+  n= 8 B=-22752 Phi=-19384 shift=3368 minimizing k=[9]
+  n= 9 B=-48458 Phi=-43677 shift=4781 minimizing k=[9]
+  n=10 B=-97040 Phi=-92278 shift=4762 minimizing k=[9]
+  n=11 B=-184635 Phi=-184635 shift=0 minimizing k=[10]
+  n=12 B=-352572 Phi=-352572 shift=0 minimizing k=[10]
+  residual profiles q=11 n=7: C(14,8)=3003
+  residual profiles q=11 n=8: C(15,8)=6435
+  residual profiles q=11 n=9: C(16,8)=12870
+  residual profiles q=11 n=10: C(17,8)=24310
+  residual profiles q=11 n=11: C(18,8)=43758
+  total residual profiles q=11: 90376
+q=12 B_q table:
+  n= 1 B=0 Phi=0 shift=0 minimizing k=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  n= 2 B=-20 Phi=-8 shift=12 minimizing k=[7, 8]
+  n= 3 B=-144 Phi=-69 shift=75 minimizing k=[8]
+  n= 4 B=-612 Phi=-348 shift=264 minimizing k=[9]
+  n= 5 B=-2070 Phi=-1340 shift=730 minimizing k=[9]
+  n= 6 B=-5934 Phi=-4332 shift=1602 minimizing k=[10]
+  n= 7 B=-15918 Phi=-12327 shift=3591 minimizing k=[10]
+  n= 8 B=-38768 Phi=-31760 shift=7008 minimizing k=[10]
+  n= 9 B=-87354 Phi=-75501 shift=11853 minimizing k=[10]
+  n=10 B=-184556 Phi=-167860 shift=16696 minimizing k=[10]
+  n=11 B=-369270 Phi=-352595 shift=16675 minimizing k=[10]
+  n=12 B=-705288 Phi=-705288 shift=0 minimizing k=[11]
+  residual profiles q=12 n=7: C(15,9)=5005
+  residual profiles q=12 n=8: C(16,9)=11440
+  residual profiles q=12 n=9: C(17,9)=24310
+  residual profiles q=12 n=10: C(18,9)=48620
+  residual profiles q=12 n=11: C(19,9)=92378
+  residual profiles q=12 n=12: C(20,9)=167960
+  total residual profiles q=12: 349713
+q=11 Farey breakpoints=33 cells=64
+q=12 Farey breakpoints=43 cells=84
+EXACT CHECKS PASSED
+== independent audit of analytic truncation-defect proof + m3 boundary certs ==
+=== 1. Analytic Boolean / truncation-defect checks ===
+q=11 n=7 Slack=1001 max_kF=1001 noBrow<=-3045
+q=11 n=8 Slack=2002 max_kF=2002 noBrow<=-8064
+q=11 n=9 Slack=3432 max_kF=3432 noBrow<=-19520
+q=11 n=10 Slack=4762 max_kF=4862 noBrow<=-43848
+  Mneg=-5148 F=4862 rho_req=991/1001 rho0=8/17 maxrho=25/34 (at b3=1)
+  bound0=-7436/17 <= Slack True ; bound1=37609/17 <= Slack True
+q=11 n=11 Slack=0 max_kF=4862 noBrow<=-92488
+  Mneg=-19448 F=4862 rho_req=4/5 rho0=1/2 maxrho=13/17 (at b3=1)
+  bound0=-7293 <= Slack True ; bound1=-858 <= Slack True
+q=12 n=7 Slack=1638 max_kF=1638 noBrow<=-4410
+q=12 n=8 Slack=3640 max_kF=3640 noBrow<=-12432
+q=12 n=9 Slack=7072 max_kF=7072 noBrow<=-31896
+q=12 n=10 Slack=11934 max_kF=11934 noBrow<=-75672
+q=12 n=11 Slack=16675 max_kF=16796 noBrow<=-168070
+  Mneg=-22100 F=16796 rho_req=3525/3536 rho0=9/19 maxrho=14/19 (at b3=1)
+  bound0=-69836/19 <= Slack True ; bound1=124644/19 <= Slack True
+q=12 n=12 Slack=0 max_kF=16796 noBrow<=-352848
+  Mneg=-75582 F=16796 rho_req=9/11 rho0=1/2 maxrho=29/38 (at b3=1)
+  bound0=-29393 <= Slack True ; bound1=-5083 <= Slack True
+analytic checks passed: [('boolean', 11, 7), ('boolean', 11, 8), ('boolean', 11, 9), ('refined', 11, 10), ('refined', 11, 11), ('boolean', 12, 7), ('boolean', 12, 8), ('boolean', 12, 9), ('boolean', 12, 10), ('refined', 12, 11), ('refined', 12, 12)]
+=== 2. Profile partition counts at n=q-1,q ===
+q=11 n=10 total=24310 P3<n=24255 P3=n,p3>=1=45 supp12,p2>=1=9 concentrated=1 sum=24310
+q=11 n=11 total=43758 P3<n=43692 P3=n,p3>=1=55 supp12,p2>=1=10 concentrated=1 sum=43758
+q=12 n=11 total=92378 P3<n=92312 P3=n,p3>=1=55 supp12,p2>=1=10 concentrated=1 sum=92378
+q=12 n=12 total=167960 P3<n=167882 P3=n,p3>=1=66 supp12,p2>=1=11 concentrated=1 sum=167960
+=== 3. Audit of m3 support-{1,2} boundary certificates ===
+records=2980 expected=2980 bad=0 missing=0 extra=0
+  q=11 n=10 cases=576 minLB=451342/221
+  q=11 n=11 cases=640 minLB=230968799/83980
+  q=12 n=11 cases=840 minLB=1211449857/167960
+  q=12 n=12 cases=924 minLB=25295111/2261
+COORDINATOR INDEPENDENT AUDIT PASSED
+== member m3 own verifier ==
+=== I. EXACT CERTIFICATE AUDIT (support-{1,2}, p_2>=1) ===
+records=2980 expected=2980 bad=0 missing=0 extra=0
+  q=11 n=10: cases=576 min exact LB(W_0-B_q(n))=451342/221 at p=(9, 1, 0, 0, 0, 0, 0, 0, 0, 0), cell=(0,1/10), open=True
+  q=11 n=11: cases=640 min exact LB(W_0-B_q(n))=230968799/83980 at p=(10, 1, 0, 0, 0, 0, 0, 0, 0, 0), cell=(0,1/10), open=True
+  q=12 n=11: cases=840 min exact LB(W_0-B_q(n))=1211449857/167960 at p=(10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), cell=(0,1/11), open=True
+  q=12 n=12: cases=924 min exact LB(W_0-B_q(n))=25295111/2261 at p=(11, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), cell=(0,1/11), open=True
+CERTIFICATE AUDIT PASSED: every dual y<=0 satisfies A^T y<=c and L_B>-1 exactly.
+
+=== II. ANALYTIC TRUNCATION-DEFECT BOUNDS ===
+--- q=11 ---
+  n=7: BOOLEAN max_k F_q^(k)(n)=1001 <= Slack=1001  [OK]
+  n=8: BOOLEAN max_k F_q^(k)(n)=2002 <= Slack=2002  [OK]
+  n=9: BOOLEAN max_k F_q^(k)(n)=3432 <= Slack=3432  [OK]
+  n=10: Mneg=-5148 F=4862 Slack=4762 rho_req=991/1001
+        P3<n: rho0=8/17 bound=-7436/17 <= Slack (True)
+        P3=n,p3>=1: maxrho=25/34 at b3=1 bound=37609/17 <= Slack (True)
+  n=11: Mneg=-19448 F=4862 Slack=0 rho_req=4/5
+        P3<n: rho0=1/2 bound=-7293 <= Slack (True)
+        P3=n,p3>=1: maxrho=13/17 at b3=1 bound=-858 <= Slack (True)
+--- q=12 ---
+  n=7: BOOLEAN max_k F_q^(k)(n)=1638 <= Slack=1638  [OK]
+  n=8: BOOLEAN max_k F_q^(k)(n)=3640 <= Slack=3640  [OK]
+  n=9: BOOLEAN max_k F_q^(k)(n)=7072 <= Slack=7072  [OK]
+  n=10: BOOLEAN max_k F_q^(k)(n)=11934 <= Slack=11934  [OK]
+  n=11: Mneg=-22100 F=16796 Slack=16675 rho_req=3525/3536
+        P3<n: rho0=9/19 bound=-69836/19 <= Slack (True)
+        P3=n,p3>=1: maxrho=14/19 at b3=1 bound=124644/19 <= Slack (True)
+  n=12: Mneg=-75582 F=16796 Slack=0 rho_req=9/11
+        P3<n: rho0=1/2 bound=-29393 <= Slack (True)
+        P3=n,p3>=1: maxrho=29/38 at b3=1 bound=-5083 <= Slack (True)
+ANALYTIC DEFECT CHECKS PASSED (exact integers/Fractions).
+
+=== III. ASSEMBLY LEDGER (q=11,12, p_{q-1}=0) ===
+  q=11 n=7: B_q(n)=-9912 Phi_q(n)=-7959 Delta=1953 :: Boolean defect + lower-depth theorem (max_k F <= Slack)
+  q=11 n=8: B_q(n)=-22752 Phi_q(n)=-19384 Delta=3368 :: Boolean defect + lower-depth theorem (max_k F <= Slack)
+  q=11 n=9: B_q(n)=-48458 Phi_q(n)=-43677 Delta=4781 :: Boolean defect + lower-depth theorem (max_k F <= Slack)
+  q=11 n=10: B_q(n)=-97040 Phi_q(n)=-92278 Delta=4762 :: defect refinement: P3<n or (P3=n,p3>=1); support{1,2},p2>=1 by exact duals; p2=0 by TCB [profiles: P3<n:24255, P3=n,p3>=1:45, supp{1,2},p2>=1:9, concentrated:1]
+  q=11 n=11: B_q(n)=-184635 Phi_q(n)=-184635 Delta=0 :: defect refinement + support{1,2} exact duals (n=q boundary) [profiles: P3<n:43692, P3=n,p3>=1:55, supp{1,2},p2>=1:10, concentrated:1]
+  q=12 n=7: B_q(n)=-15918 Phi_q(n)=-12327 Delta=3591 :: Boolean defect + lower-depth theorem (max_k F <= Slack)
+  q=12 n=8: B_q(n)=-38768 Phi_q(n)=-31760 Delta=7008 :: Boolean defect + lower-depth theorem (max_k F <= Slack)
+  q=12 n=9: B_q(n)=-87354 Phi_q(n)=-75501 Delta=11853 :: Boolean defect + lower-depth theorem (max_k F <= Slack)
+  q=12 n=10: B_q(n)=-184556 Phi_q(n)=-167860 Delta=16696 :: Boolean defect + lower-depth theorem (max_k F <= Slack)
+  q=12 n=11: B_q(n)=-369270 Phi_q(n)=-352595 Delta=16675 :: defect refinement: P3<n or (P3=n,p3>=1); support{1,2},p2>=1 by exact duals; p2=0 by TCB [profiles: P3<n:92312, P3=n,p3>=1:55, supp{1,2},p2>=1:10, concentrated:1]
+  q=12 n=12: B_q(n)=-705288 Phi_q(n)=-705288 Delta=0 :: defect refinement + support{1,2} exact duals (n=q boundary) [profiles: P3<n:167882, P3=n,p3>=1:66, supp{1,2},p2>=1:11, concentrated:1]
+All residual (q,n) cells covered; combined with n<=6 base certs, concentrated bound,
+n=1,2, Theorem C (p_{q-1}>0) and Corollary 4.4 (n>=q+1), this proves
+  W_0(S) >= B_11(n) for every depth-11 semigroup with p_10=0 and every n>=1,
+  W_0(S) >= B_12(n) for every depth-12 semigroup with p_11=0 and every n>=1.
+
+ALL EXACT CHECKS PASSED.
+== independent cell-free certificates: q=11 n=7..11 ==
+q=11 n=7..11 records=91762 profiles_expected=90376 profiles_seen=90376 free_records=90354 cell_records=1408
+missing_profiles=0 bad_coverage=0 extra_profiles=0 dup=0 max_dual_support=353 elapsed=51.8s
+per-n table (cells=64):
+  n= 7 profiles=  3003 free=  3000 cell=  192 profile_cells=  192192/  192192 minLB=21 (21.000000) at [4, 3, 0, 0, 0, 0, 0, 0, 0]
+  n= 8 profiles=  6435 free=  6432 cell=  192 profile_cells=  411840/  411840 minLB=16 (16.000000) at [4, 4, 0, 0, 0, 0, 0, 0, 0]
+  n= 9 profiles= 12870 free= 12867 cell=  192 profile_cells=  823680/  823680 minLB=9 (9.000000) at [4, 5, 0, 0, 0, 0, 0, 0, 0]
+  n=10 profiles= 24310 free= 24307 cell=  192 profile_cells= 1555840/ 1555840 minLB=0 (0.000000) at [4, 6, 0, 0, 0, 0, 0, 0, 0]
+  n=11 profiles= 43758 free= 43748 cell=  640 profile_cells= 2800512/ 2800512 minLB=0 (0.000000) at [11, 0, 0, 0, 0, 0, 0, 0, 0]
+total profile-cell cases covered (free counted over all 64 cells): 5784064
+EXACT VERIFICATION PASSED
+ALL BOUNDS > -1 => W_0 >= B_q(n) by integrality
+== independent cell-free certificates: q=12 n=7,8 ==
+q=12 n=7..8 records=16943 profiles_expected=16445 profiles_seen=16445 free_records=16439 cell_records=504
+missing_profiles=0 bad_coverage=0 extra_profiles=0 dup=0 max_dual_support=456 elapsed=9.4s
+per-n table (cells=84):
+  n= 7 profiles=  5005 free=  5002 cell=  252 profile_cells=  420420/  420420 minLB=21 (21.000000) at [4, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+  n= 8 profiles= 11440 free= 11437 cell=  252 profile_cells=  960960/  960960 minLB=16 (16.000000) at [4, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+total profile-cell cases covered (free counted over all 84 cells): 1381380
+EXACT VERIFICATION PASSED
+ALL BOUNDS > -1 => W_0 >= B_q(n) by integrality
+== independent q=12 support-{1,2} boundary certificates (n=11,12) ==
+q=12 support12 boundary profiles=21 records=1266 free=6 cell=1260 bad=0
+  n=11 minLB=44 (44.000000) at [5, 6, 0, 0, 0, 0, 0, 0, 0, 0] ('free',)
+  n=12 minLB=25295111/2261 (11187.576736) at [11, 1, 0, 0, 0, 0, 0, 0, 0, 0] ('0', '1/11', 1)
+EXACT VERIFICATION PASSED
+== extended sparse range |L| <= 2q+12 (independent boundary check) ==
+q=12: partitions(Delta=24, maxpart=11)=1303, survivors=0
+q=26: partitions(Delta=38, maxpart=25)=25743, survivors=0
+q=27: partitions(Delta=39, maxpart=26)=30913, survivors=0
+q>=28: extremal shapes with P_t>=11: 19
+non-positive-margin (shape,m) entries for q>=28: 1
+  BADMARGIN (1, (2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1), 12, 12, 3, 11, 21, 11, -1, 120)
+single residual shape: (q-2,2^3,1^8), m=21, q>=121; D=11 -> e=10 >= 21/3
+Eliahou 2020 Theorem 1 (|P|>=m/3 => Wilf) excludes it; q<=120 margin >=0.
+EXACT VERIFICATION PASSED: |L|<=2q+12, q>=12 => W>=0
+== support-{1,2} W_0<0 refutation ==
+minimal witness: m=14 c=98 q=7 rho=0 n=3 profile=(1, 2, 0, 0, 0, 0) |L|=23 p_q=4 d_q=10 W0=-1 W=63
+family b=2: m=26 c=182 q=7 rho=0 n=3 profile=(1, 2, 0, 0, 0, 0) |L|=23 p_q=16 d_q=10 W0=-1 W=255
+family b=3: m=98 c=686 q=7 rho=0 n=4 profile=(1, 3, 0, 0, 0, 0) |L|=34 p_q=78 d_q=20 W0=-4 W=2102
+family b=4: m=386 c=2702 q=7 rho=0 n=5 profile=(1, 4, 0, 0, 0, 0) |L|=47 p_q=351 d_q=35 W0=-10 W=14030
+SUPPORT-{1,2} W_0<0 REFUTATION VERIFIED EXACTLY
+== member m5 completion verifier (|L|<=2q+25 and small-depth frontier) ==
+=== Checking Kunz identities and criterion on valid Kunz vectors (m<=5, k<=4) ===
+PASS: 208 valid Kunz vectors; identities and criterion conclusions hold
+=== Boundary C=12 residual shape ===
+PASS: lambda=(q-2,2^3,1^8) has (h,Ppos,Pany)=(12, 3, 11); m=21 margin=120-q; criterion kills q>=9
+=== Analytic regime q >= 2C+4 for C=12..25 ===
+PASS: 8056 candidate shapes satisfy the doubling/involution criterion at q0=max(26,2s+2)
+=== Finite range 26 <= q <= 2C+3, C=12..25 (restricted enumeration) ===
+PASS: PartA(P_t>=11 with lambda_2>=t/2)=1094, PartB(candidate)=185702, bad=0
+=== Independent full-partition check for C=12..16 (Lemma L2 + bound) ===
+PASS: 2176 partitions with P_t>=11 checked exhaustively, bad=0
+=== Small-depth frontier q=4..25, C=q..25 (prior theorem covers C<=q-1) ===
+PASS: certified horizon C_q (ell <= 2q + C_q) for q=4..25:
+  4:4, 5:4, 6:7, 7:7, 8:11, 9:10, 10:15, 11:13, 12:17, 13:16, 14:19, 15:19, 16:20, 17:21, 18:22, 19:23, 20:24, 21:25, 22:25, 23:25, 24:25, 25:25
+  L_max(q)=2q+C_q: 6:19, 7:21, 8:27, 9:28, 10:35, 11:35, 12:41, 13:42, 14:47, 15:49, 16:52, 17:55, 18:58, 19:61, 20:64, 21:67, 22:69, 23:71, 24:73, 25:75
+=== ALL EXACT CHECKS PASSED (30 s) ===
+== member m4 Task 4 verifier ==
+V1: verified 3078 exact cell-free dual certificates; full profile coverage q=10..12,n=2..5 OK
+V2: C_T(p) >= I_full(p)-nLp on all 3078 profiles; strict 3069, equal 9
+    equality profiles: [(10, (1, 1, 0, 0, 0, 0, 0, 0, 0)), (10, (1, 2, 0, 0, 0, 0, 0, 0, 0)), (10, (1, 3, 0, 0, 0, 0, 0, 0, 0)), (10, (1, 4, 0, 0, 0, 0, 0, 0, 0)), (11, (1, 2, 0, 0, 0, 0, 0, 0, 0, 0)), (11, (1, 3, 0, 0, 0, 0, 0, 0, 0, 0)), (11, (1, 4, 0, 0, 0, 0, 0, 0, 0, 0)), (12, (1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0)), (12, (1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0))]
+V3: verified 539 exact sharp-witness semigroups from generators/Kunz vectors; all attain the certified dual bound C_T(p)
+V4: high-level identity 2(J-1)>=q (b1=0): 263 grid profiles, all 263 realized/sharp; checked on 43506 enumerated m<=6 semigroups (14842 high-level)
+V5: parsed 27 m<=10 enumeration rows (q=10..12); internal min consistency OK; 2919 profile minima checked >= C_T
+V6: per-cell certified bounds (non-concentrated profiles):
+    q=10 n=2: min C_T(nonconc)=-14 at (1, 1, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-20; sharp nonconc=5/8 (all 5/9)
+    q=10 n=3: min C_T(nonconc)=-87 at (1, 2, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-100; sharp nonconc=15/44 (all 15/45)
+    q=10 n=4: min C_T(nonconc)=-324 at (1, 3, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-348; sharp nonconc=35/164 (all 35/165)
+    q=10 n=5: min C_T(nonconc)=-960 at (1, 4, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-980; sharp nonconc=63/494 (all 63/495)
+    q=11 n=2: min C_T(nonconc)=-17 at (1, 1, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-25; sharp nonconc=6/9 (all 6/10)
+    q=11 n=3: min C_T(nonconc)=-114 at (1, 2, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-132; sharp nonconc=20/54 (all 20/55)
+    q=11 n=4: min C_T(nonconc)=-459 at (1, 3, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-483; sharp nonconc=49/219 (all 49/220)
+    q=11 n=5: min C_T(nonconc)=-1430 at (1, 4, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-1470; sharp nonconc=90/714 (all 90/715)
+    q=12 n=2: min C_T(nonconc)=-20 at (1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-30; sharp nonconc=7/10 (all 7/11)
+    q=12 n=3: min C_T(nonconc)=-144 at (1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-168; sharp nonconc=27/65 (all 27/66)
+    q=12 n=4: min C_T(nonconc)=-624 at (1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-648; sharp nonconc=73/285 (all 73/286)
+    q=12 n=5: min C_T(nonconc)=-2090 at (1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0); min I_full(nonconc)=-2130; sharp nonconc=149/1000 (all 149/1001)
+ALL TASK-4 EXACT CHECKS PASSED in 6.9s
+== member m6 top-layer all-q verifier ==
+PASS unimodality identity T_{j+1}-T_j = U_j((q-j-1)k-q)/(j+1)
+PASS j0 = q-ceil(q/k) locates the maximum: M_q(k)=T_{j0}(q,k)
+PASS hockey-stick sum_{j=0}^{q-1} U_j = C(k+q-1,q-1) and partial sums
+PASS C(k+q-1,q-1)-M_q(k) >= RHS(q,k) for q=10..17, k=2..50
+PASS tail M-bound certificate for q=10..17 from k=51
+PASS Lemma B base inequalities for all M>=9 (checked M=9..99; algebra in proof.md)
+PASS Lemma B increment base monotonicity in M
+PASS Lemma B finite sanity M=9..30, k=2..60
+PASS j0-1 >= floor(q/2)-2 and binomial domination
+PASS s-increment identities F,H and positivity (q>=10,k>=2)
+PASS uniform binomial lower bound C(k+q-1,q-2) >= 3k-2 for q>=10,k>=2
+PASS k=1 case: s(s+1) >= Phi_q(1+s) >= B_q(1+s)
+PASS Key Lemma sanity: LB_2, LB_{q-2} >= Phi_q(n) >= B_q(n)
+PASS reduction algebra: coefficients, vertex values LB_2, LB_{q-2}, p_1-vertex
+ALL EXACT TOP-LAYER ALL-q CHECKS PASSED
+== top-layer analytic theorem q=10,11,12 ==
+q=10: top-layer LB2/LB8/finite/monotonic/binomial checks PASSED
+q=11: top-layer LB2/LB8/finite/monotonic/binomial checks PASSED
+q=12: top-layer LB2/LB8/finite/monotonic/binomial checks PASSED
+ALL EXACT TOP-LAYER B_q CHECKS PASSED
+== baseline q=11,12 n=3..6 exact certificates ==
+q=11 n=3..3 cases=2816 expected=2816 bad=0 missing=0 extra=0
+min lb_B (Fraction(46, 3), ((1, 2, 0, 0, 0, 0, 0, 0, 0, 0), '1/3', '3/8', True))
+min lb_phi (Fraction(-107, 3), ((1, 2, 0, 0, 0, 0, 0, 0, 0, 0), '1/3', '3/8', True))
+EXACT VERIFICATION PASSED
+q=11 n=4..4 cases=10496 expected=10496 bad=0 missing=0 extra=0
+min lb_B (Fraction(500, 9), ((3, 1, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/10', True))
+min lb_phi (Fraction(-1093, 9), ((3, 1, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/10', True))
+EXACT VERIFICATION PASSED
+q=11 n=5..5 cases=31616 expected=31616 bad=0 missing=0 extra=0
+min lb_B (Fraction(2127, 22), ((4, 1, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/10', True))
+min lb_phi (Fraction(-7421, 22), ((4, 1, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/10', True))
+EXACT VERIFICATION PASSED
+q=11 n=6..6 cases=82304 expected=82304 bad=0 missing=0 extra=0
+min lb_B (Fraction(120994, 715), ((5, 1, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/10', True))
+min lb_phi (Fraction(-568981, 715), ((5, 1, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/10', True))
+EXACT VERIFICATION PASSED
+q=12 n=3..3 cases=4536 expected=4536 bad=0 missing=0 extra=0
+min lb_B (Fraction(157, 7), ((1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0), '3/7', '4/9', True))
+min lb_phi (Fraction(-368, 7), ((1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0), '3/7', '4/9', True))
+EXACT VERIFICATION PASSED
+q=12 n=4..4 cases=18396 expected=18396 bad=0 missing=0 extra=0
+min lb_B (Fraction(7471, 99), ((3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+min lb_phi (Fraction(-18665, 99), ((3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+EXACT VERIFICATION PASSED
+q=12 n=5..5 cases=59976 expected=59976 bad=0 missing=0 extra=0
+min lb_B (Fraction(45803, 264), ((4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+min lb_phi (Fraction(-146917, 264), ((4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+EXACT VERIFICATION PASSED
+q=12 n=6..6 cases=168084 expected=168084 bad=0 missing=0 extra=0
+min lb_B (Fraction(14077, 65), ((5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+min lb_phi (Fraction(-90053, 65), ((5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+EXACT VERIFICATION PASSED
+== support-{1,2} base/floor-window profile certificates ==
+A: base family certified for q=4..12, b=1..4 (36 witnesses); formula W0-rho=(b+1)-C(b+q-1,b)
+  gem q=10 b=3 n=4 m=193624 profile=(1,3,0^7) W0-rho=-216 d_q=220 |L|=496
+  gem q=11 b=3 n=4 m=104004 profile=(1,3,0^8) W0-rho=-296 d_q=220 |L|=531
+  gem q=10 b=4 n=5 m=112406 profile=(1,4,0^7) W0-rho=-710 d_q=715 |L|=1288
+  gem q=11 b=4 n=5 m=120124 profile=(1,4,0^8) W0-rho=-1075 d_q=715 |L|=1358
+  gem q=12 b=4 n=5 m=184775 profile=(1,4,0^9) W0-rho=-1367 d_q=1001 |L|=2129
+  gem q=11 b=5 n=6 m=192101 profile=(1,5,0^8) W0-rho=-3242 d_q=2002 |L|=3130
+  gem q=12 b=5 n=6 m=10643245 profile=(1,5,0^9) W0-rho=-4488 d_q=3003 |L|=5258
+  gem q=13 b=3 n=4 m=147967 profile=(1,3,0^10) W0-rho=-500 d_q=364 |L|=1058
+  gem q=13 b=2 n=3 m=154491 profile=(1,2,0^10) W0-rho=-90 d_q=78 |L|=308
+B: 9 floor-window witnesses certified exactly (all levels/residues/conductor).
+C: full-saturation formula fails at q=11,b=3: achieved -296 < -282 = 4-C(13,3).
+Saved 45 exact certificates to /workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/research/corrected-q1112/certs/support12_profiles.json
+ALL SUPPORT-{1,2} PROFILE CERTIFICATES VERIFIED EXACTLY (43846 checks)
+OK q=10 b=3 m=193624 c=1742713 d_q=220 |L|=496 W0-rho=-216 (max Apéry and conductor verified by Dijkstra)
+OK q=11 b=3 m=104004 c=1040195 d_q=220 |L|=531 W0-rho=-296 (max Apéry and conductor verified by Dijkstra)
+OK q=11 b=4 m=120124 c=1201420 d_q=715 |L|=1358 W0-rho=-1075 (max Apéry and conductor verified by Dijkstra)
+OK q=11 b=5 m=192101 c=1921302 d_q=2002 |L|=3130 W0-rho=-3242 (max Apéry and conductor verified by Dijkstra)
+OK q=13 b=3 m=147967 c=1775679 d_q=364 |L|=1058 W0-rho=-500 (max Apéry and conductor verified by Dijkstra)
+ALL DIJKSTRA/APERY AUDITS PASSED
+ALL CORRECTED-Q1112 VERIFICATIONS PASSED
+EXIT=0

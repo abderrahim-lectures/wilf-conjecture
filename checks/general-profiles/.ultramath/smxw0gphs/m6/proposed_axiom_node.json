@@ -1,0 +1,10 @@
+{
+  "id": "ex_strong_key_lemma_counterexample_q12_n5_m6",
+  "kind": "example",
+  "name": "KeyLemmaRangeWitness.counterexample_check",
+  "statement": "The numerical semigroup <4677,5681,5682,5737,5747> U [52794,inf) has q=12, n=5, concentrated profile, W0-rho=-1347 < -1340=Phi_12(5), while W0=1983 and W=7798779.",
+  "status": "checked",
+  "depends_on": ["def_wilf", "def_depth", "def_apery"],
+  "lean": "lean/NumericalSemigroup/KeyLemmaRangeWitness.lean:KeyLemmaRangeWitness.counterexample_check",
+  "refs": ["results/key-lemma-range.md"]
+}

@@ -1,0 +1,542 @@
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 3399, "nclauses": 14618, "secs": 0.055}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 3338, "nclauses": 14292, "secs": 0.109}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 3274, "nclauses": 13945, "secs": 0.088}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 3215, "nclauses": 13623, "secs": 0.031}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 3096, "nclauses": 12962, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 3153, "nclauses": 13280, "secs": 0.074}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 3036, "nclauses": 12623, "secs": 0.071}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2981, "nclauses": 12309, "secs": 0.117}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2862, "nclauses": 11612, "secs": 0.077}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2923, "nclauses": 11974, "secs": 0.16}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2765, "nclauses": 11029, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2813, "nclauses": 11322, "secs": 0.117}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2714, "nclauses": 10715, "secs": 0.056}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2668, "nclauses": 10426, "secs": 0.067}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2619, "nclauses": 10116, "secs": 0.058}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2528, "nclauses": 9525, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2575, "nclauses": 9831, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "empty", "kind": "kunz", "nvars": null, "nclauses": null, "secs": 0.0, "reason": "value_7_mult_1_avail_0"}
+{"q": 8, "L": 31, "lam": [7, 6, 4, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2484, "nclauses": 9242, "secs": 0.091}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 3316, "nclauses": 13868, "secs": 0.104}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 3247, "nclauses": 13506, "secs": 0.114}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 3174, "nclauses": 13124, "secs": 0.096}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 3109, "nclauses": 12775, "secs": 0.072}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 3040, "nclauses": 12406, "secs": 0.085}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2979, "nclauses": 12070, "secs": 0.05}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2914, "nclauses": 11714, "secs": 0.098}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2857, "nclauses": 11391, "secs": 0.069}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2737, "nclauses": 10698, "secs": 0.084}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2796, "nclauses": 11048, "secs": 0.13}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2687, "nclauses": 10408, "secs": 0.072}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2639, "nclauses": 10115, "secs": 0.075}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2587, "nclauses": 9802, "secs": 0.048}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2495, "nclauses": 9222, "secs": 0.04}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2543, "nclauses": 9522, "secs": 0.049}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2455, "nclauses": 8955, "secs": 0.044}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2411, "nclauses": 8668, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "empty", "kind": "kunz", "nvars": null, "nclauses": null, "secs": 0.001, "reason": "value_7_mult_1_avail_0"}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2373, "nclauses": 8412, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 3603, "nclauses": 15045, "secs": 0.087}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 3679, "nclauses": 15443, "secs": 0.134}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 3457, "nclauses": 14271, "secs": 0.133}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 3529, "nclauses": 14656, "secs": 0.163}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 3319, "nclauses": 13523, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 3387, "nclauses": 13895, "secs": 0.097}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 3253, "nclauses": 13160, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 3127, "nclauses": 12451, "secs": 0.042}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 3189, "nclauses": 12801, "secs": 0.104}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 3067, "nclauses": 12105, "secs": 0.067}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 3009, "nclauses": 11764, "secs": 0.093}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2954, "nclauses": 11435, "secs": 0.076}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2850, "nclauses": 10799, "secs": 0.039}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2801, "nclauses": 10492, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2754, "nclauses": 10189, "secs": 0.034}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2901, "nclauses": 11115, "secs": 0.131}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2709, "nclauses": 9895, "secs": 0.06}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2666, "nclauses": 9605, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 19, "status": "empty", "kind": "kunz", "nvars": null, "nclauses": null, "secs": 0.0, "reason": "value_7_mult_1_avail_0"}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2322, "nclauses": 8828, "secs": 0.058}
+{"q": 8, "L": 31, "lam": [7, 6, 3, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2623, "nclauses": 9322, "secs": 0.081}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2273, "nclauses": 8593, "secs": 0.057}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2225, "nclauses": 8364, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2134, "nclauses": 7918, "secs": 0.053}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2179, "nclauses": 8138, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2091, "nclauses": 7701, "secs": 0.044}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2009, "nclauses": 7282, "secs": 0.04}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2049, "nclauses": 7490, "secs": 0.074}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1970, "nclauses": 7080, "secs": 0.041}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1931, "nclauses": 6865, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1869, "nclauses": 6518, "secs": 0.026}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1901, "nclauses": 6701, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1838, "nclauses": 6341, "secs": 0.023}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1809, "nclauses": 6167, "secs": 0.03}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1781, "nclauses": 5999, "secs": 0.028}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1755, "nclauses": 5834, "secs": 0.029}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1730, "nclauses": 5675, "secs": 0.027}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "empty", "kind": "kunz", "nvars": null, "nclauses": null, "secs": 0.0, "reason": "value_7_mult_1_avail_0"}
+{"q": 8, "L": 31, "lam": [7, 6, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1705, "nclauses": 5517, "secs": 0.031}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2282, "nclauses": 7725, "secs": 0.083}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2288, "nclauses": 7718, "secs": 0.147}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 7737, "secs": 0.078}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2275, "nclauses": 7763, "secs": 0.069}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2274, "nclauses": 7794, "secs": 0.056}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2276, "nclauses": 7839, "secs": 0.077}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2285, "nclauses": 7953, "secs": 0.082}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2279, "nclauses": 7889, "secs": 0.14}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2298, "nclauses": 8083, "secs": 0.059}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2292, "nclauses": 8022, "secs": 0.077}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2321, "nclauses": 8273, "secs": 0.05}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2311, "nclauses": 8190, "secs": 0.069}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2332, "nclauses": 8361, "secs": 0.037}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2346, "nclauses": 8463, "secs": 0.055}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2379, "nclauses": 8691, "secs": 0.039}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2361, "nclauses": 8570, "secs": 0.071}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2420, "nclauses": 8957, "secs": 0.056}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2398, "nclauses": 8817, "secs": 0.11}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2443, "nclauses": 9102, "secs": 0.062}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2524, "nclauses": 8568, "secs": 0.13}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2533, "nclauses": 8572, "secs": 0.172}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2521, "nclauses": 8591, "secs": 0.073}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2517, "nclauses": 8648, "secs": 0.12}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2516, "nclauses": 8606, "secs": 0.177}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2516, "nclauses": 8682, "secs": 0.117}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2524, "nclauses": 8796, "secs": 0.057}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2521, "nclauses": 8743, "secs": 0.198}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2533, "nclauses": 8876, "secs": 0.07}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2540, "nclauses": 8948, "secs": 0.076}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2552, "nclauses": 9047, "secs": 0.07}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2572, "nclauses": 9218, "secs": 0.064}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2559, "nclauses": 9119, "secs": 0.099}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2583, "nclauses": 9309, "secs": 0.064}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2600, "nclauses": 9427, "secs": 0.094}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2615, "nclauses": 9537, "secs": 0.108}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2636, "nclauses": 9674, "secs": 0.089}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2655, "nclauses": 9803, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2680, "nclauses": 9959, "secs": 0.053}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 3, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 19, "status": "unsat", "kind": "kunz", "nvars": 2703, "nclauses": 10107, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2250, "nclauses": 7438, "secs": 0.076}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2280, "nclauses": 7603, "secs": 0.079}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2331, "nclauses": 7895, "secs": 0.075}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2306, "nclauses": 7751, "secs": 0.086}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2352, "nclauses": 8022, "secs": 0.087}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2372, "nclauses": 8145, "secs": 0.087}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2403, "nclauses": 8353, "secs": 0.026}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2388, "nclauses": 8251, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2414, "nclauses": 8438, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2422, "nclauses": 8507, "secs": 0.034}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2447, "nclauses": 8701, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2437, "nclauses": 8620, "secs": 0.052}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2458, "nclauses": 8825, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2453, "nclauses": 8765, "secs": 0.073}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2459, "nclauses": 8868, "secs": 0.064}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2459, "nclauses": 8907, "secs": 0.069}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2455, "nclauses": 8929, "secs": 0.085}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2450, "nclauses": 8947, "secs": 0.084}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2441, "nclauses": 8948, "secs": 0.099}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2488, "nclauses": 8248, "secs": 0.118}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2519, "nclauses": 8420, "secs": 0.071}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2548, "nclauses": 8583, "secs": 0.062}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2574, "nclauses": 8734, "secs": 0.088}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2598, "nclauses": 8876, "secs": 0.119}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2619, "nclauses": 9006, "secs": 0.085}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2638, "nclauses": 9127, "secs": 0.089}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2668, "nclauses": 9336, "secs": 0.03}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2654, "nclauses": 9236, "secs": 0.096}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2679, "nclauses": 9424, "secs": 0.074}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2692, "nclauses": 9525, "secs": 0.109}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2703, "nclauses": 9613, "secs": 0.049}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2712, "nclauses": 9692, "secs": 0.087}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2718, "nclauses": 9759, "secs": 0.101}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2722, "nclauses": 9817, "secs": 0.059}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2722, "nclauses": 9900, "secs": 0.073}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2723, "nclauses": 9863, "secs": 0.136}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2712, "nclauses": 9941, "secs": 0.089}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2718, "nclauses": 9925, "secs": 0.132}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 1611, "nclauses": 4949, "secs": 0.072}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 1605, "nclauses": 4939, "secs": 0.031}
+{"q": 8, "L": 31, "lam": [6, 6, 4, 2, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 19, "status": "unsat", "kind": "kunz", "nvars": 2703, "nclauses": 9945, "secs": 0.135}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 1593, "nclauses": 4921, "secs": 0.064}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 1598, "nclauses": 4927, "secs": 0.11}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 1587, "nclauses": 4913, "secs": 0.055}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 1583, "nclauses": 4911, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 1578, "nclauses": 4907, "secs": 0.068}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 1575, "nclauses": 4909, "secs": 0.071}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1571, "nclauses": 4909, "secs": 0.065}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1567, "nclauses": 4905, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1563, "nclauses": 4925, "secs": 0.058}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1565, "nclauses": 4919, "secs": 0.071}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1559, "nclauses": 4939, "secs": 0.018}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1557, "nclauses": 4947, "secs": 0.015}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1560, "nclauses": 4929, "secs": 0.057}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1557, "nclauses": 4961, "secs": 0.015}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1556, "nclauses": 4973, "secs": 0.02}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1557, "nclauses": 4991, "secs": 0.024}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 1557, "nclauses": 5007, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 1781, "nclauses": 5491, "secs": 0.057}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 1773, "nclauses": 5475, "secs": 0.053}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 1760, "nclauses": 5455, "secs": 0.021}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 1767, "nclauses": 5467, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 1755, "nclauses": 5451, "secs": 0.023}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 1749, "nclauses": 5443, "secs": 0.026}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 1745, "nclauses": 5443, "secs": 0.024}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 1740, "nclauses": 5439, "secs": 0.019}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1737, "nclauses": 5443, "secs": 0.013}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1733, "nclauses": 5443, "secs": 0.022}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1726, "nclauses": 5449, "secs": 0.022}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1730, "nclauses": 5449, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1721, "nclauses": 5461, "secs": 0.03}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1724, "nclauses": 5457, "secs": 0.041}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1718, "nclauses": 5481, "secs": 0.034}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1720, "nclauses": 5473, "secs": 0.048}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1717, "nclauses": 5509, "secs": 0.022}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1718, "nclauses": 5497, "secs": 0.037}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 1718, "nclauses": 5529, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 3, 1, 1, 1, 1, 1], "m": 21, "T": 16, "rho": 19, "status": "unsat", "kind": "kunz", "nvars": 1718, "nclauses": 5545, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2159, "nclauses": 6811, "secs": 0.037}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2151, "nclauses": 6752, "secs": 0.049}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2173, "nclauses": 6927, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2164, "nclauses": 6862, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2189, "nclauses": 7055, "secs": 0.052}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2179, "nclauses": 6984, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2196, "nclauses": 7118, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2207, "nclauses": 7195, "secs": 0.04}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2225, "nclauses": 7337, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2215, "nclauses": 7264, "secs": 0.052}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2251, "nclauses": 7525, "secs": 0.059}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2239, "nclauses": 7442, "secs": 0.074}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2273, "nclauses": 7689, "secs": 0.021}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2260, "nclauses": 7600, "secs": 0.038}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2283, "nclauses": 7770, "secs": 0.021}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2297, "nclauses": 7865, "secs": 0.04}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2308, "nclauses": 7952, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2323, "nclauses": 8053, "secs": 0.044}
+{"q": 8, "L": 31, "lam": [6, 6, 3, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2335, "nclauses": 8146, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2087, "nclauses": 7161, "secs": 0.073}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2088, "nclauses": 7143, "secs": 0.113}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2093, "nclauses": 7237, "secs": 0.079}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2090, "nclauses": 7199, "secs": 0.143}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2100, "nclauses": 7295, "secs": 0.093}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2107, "nclauses": 7353, "secs": 0.135}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2118, "nclauses": 7431, "secs": 0.104}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2129, "nclauses": 7509, "secs": 0.068}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2144, "nclauses": 7607, "secs": 0.042}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2178, "nclauses": 7827, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2157, "nclauses": 7691, "secs": 0.068}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2193, "nclauses": 7925, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2212, "nclauses": 8043, "secs": 0.076}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2231, "nclauses": 8161, "secs": 0.087}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2254, "nclauses": 8299, "secs": 0.091}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 8437, "secs": 0.061}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2331, "nclauses": 8753, "secs": 0.083}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2304, "nclauses": 8595, "secs": 0.13}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 2, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2362, "nclauses": 8931, "secs": 0.069}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2088, "nclauses": 7143, "secs": 0.103}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2087, "nclauses": 7161, "secs": 0.078}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2093, "nclauses": 7237, "secs": 0.089}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2090, "nclauses": 7199, "secs": 0.115}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2107, "nclauses": 7353, "secs": 0.062}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2100, "nclauses": 7295, "secs": 0.101}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2118, "nclauses": 7431, "secs": 0.099}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2129, "nclauses": 7509, "secs": 0.083}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2157, "nclauses": 7691, "secs": 0.088}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2144, "nclauses": 7607, "secs": 0.109}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2178, "nclauses": 7827, "secs": 0.059}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2193, "nclauses": 7925, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2231, "nclauses": 8161, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2212, "nclauses": 8043, "secs": 0.081}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2254, "nclauses": 8299, "secs": 0.061}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 8437, "secs": 0.074}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2304, "nclauses": 8595, "secs": 0.088}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2331, "nclauses": 8753, "secs": 0.092}
+{"q": 8, "L": 31, "lam": [6, 5, 5, 2, 2, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2362, "nclauses": 8931, "secs": 0.076}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2088, "nclauses": 7143, "secs": 0.052}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2087, "nclauses": 7161, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2090, "nclauses": 7199, "secs": 0.061}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2093, "nclauses": 7237, "secs": 0.046}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2107, "nclauses": 7353, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2100, "nclauses": 7295, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2129, "nclauses": 7509, "secs": 0.047}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2118, "nclauses": 7431, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2144, "nclauses": 7607, "secs": 0.078}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2157, "nclauses": 7691, "secs": 0.073}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2178, "nclauses": 7827, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2193, "nclauses": 7925, "secs": 0.063}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2212, "nclauses": 8043, "secs": 0.055}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2231, "nclauses": 8161, "secs": 0.057}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2254, "nclauses": 8299, "secs": 0.069}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 8437, "secs": 0.063}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2304, "nclauses": 8595, "secs": 0.064}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2331, "nclauses": 8753, "secs": 0.065}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 2, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2362, "nclauses": 8931, "secs": 0.081}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2088, "nclauses": 7143, "secs": 0.122}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2087, "nclauses": 7161, "secs": 0.047}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2090, "nclauses": 7199, "secs": 0.042}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2093, "nclauses": 7237, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2100, "nclauses": 7295, "secs": 0.056}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2107, "nclauses": 7353, "secs": 0.058}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2118, "nclauses": 7431, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2129, "nclauses": 7509, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2144, "nclauses": 7607, "secs": 0.04}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2157, "nclauses": 7691, "secs": 0.037}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2178, "nclauses": 7827, "secs": 0.037}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2193, "nclauses": 7925, "secs": 0.048}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2212, "nclauses": 8043, "secs": 0.06}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2231, "nclauses": 8161, "secs": 0.062}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2254, "nclauses": 8299, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 8437, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2304, "nclauses": 8595, "secs": 0.036}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2331, "nclauses": 8753, "secs": 0.052}
+{"q": 8, "L": 31, "lam": [6, 5, 2, 2, 2, 2, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2362, "nclauses": 8931, "secs": 0.045}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2282, "nclauses": 7725, "secs": 0.199}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2288, "nclauses": 7718, "secs": 0.207}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2275, "nclauses": 7763, "secs": 0.128}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 7737, "secs": 0.282}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2274, "nclauses": 7794, "secs": 0.226}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2276, "nclauses": 7839, "secs": 0.197}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2279, "nclauses": 7889, "secs": 0.247}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2285, "nclauses": 7953, "secs": 0.158}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2298, "nclauses": 8083, "secs": 0.161}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2292, "nclauses": 8022, "secs": 0.193}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2321, "nclauses": 8273, "secs": 0.156}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2311, "nclauses": 8190, "secs": 0.271}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2346, "nclauses": 8463, "secs": 0.16}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2332, "nclauses": 8361, "secs": 0.289}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2361, "nclauses": 8570, "secs": 0.137}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2379, "nclauses": 8691, "secs": 0.138}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2420, "nclauses": 8957, "secs": 0.145}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2398, "nclauses": 8817, "secs": 0.214}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2443, "nclauses": 9102, "secs": 0.111}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2533, "nclauses": 8572, "secs": 0.154}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2524, "nclauses": 8568, "secs": 0.175}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2521, "nclauses": 8591, "secs": 0.164}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2516, "nclauses": 8606, "secs": 0.123}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2516, "nclauses": 8682, "secs": 0.124}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2517, "nclauses": 8648, "secs": 0.357}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2521, "nclauses": 8743, "secs": 0.216}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2533, "nclauses": 8876, "secs": 0.159}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2524, "nclauses": 8796, "secs": 0.218}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2552, "nclauses": 9047, "secs": 0.154}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2540, "nclauses": 8948, "secs": 0.285}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2559, "nclauses": 9119, "secs": 0.163}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2572, "nclauses": 9218, "secs": 0.258}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2583, "nclauses": 9309, "secs": 0.245}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2600, "nclauses": 9427, "secs": 0.128}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2636, "nclauses": 9674, "secs": 0.115}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2615, "nclauses": 9537, "secs": 0.224}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2655, "nclauses": 9803, "secs": 0.149}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2680, "nclauses": 9959, "secs": 0.115}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 1566, "nclauses": 4915, "secs": 0.167}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 1566, "nclauses": 4931, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 3, 1, 1], "m": 21, "T": 16, "rho": 19, "status": "unsat", "kind": "kunz", "nvars": 2703, "nclauses": 10107, "secs": 0.239}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 1568, "nclauses": 4956, "secs": 0.032}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 1569, "nclauses": 4977, "secs": 0.059}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 1572, "nclauses": 5007, "secs": 0.067}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 1574, "nclauses": 5033, "secs": 0.075}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 1581, "nclauses": 5099, "secs": 0.016}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 1578, "nclauses": 5068, "secs": 0.097}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1586, "nclauses": 5139, "secs": 0.047}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1588, "nclauses": 5163, "secs": 0.04}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1599, "nclauses": 5253, "secs": 0.053}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1595, "nclauses": 5217, "secs": 0.076}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1605, "nclauses": 5298, "secs": 0.042}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1610, "nclauses": 5339, "secs": 0.079}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1617, "nclauses": 5389, "secs": 0.058}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1623, "nclauses": 5435, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1638, "nclauses": 5541, "secs": 0.025}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1631, "nclauses": 5490, "secs": 0.05}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 4, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 1647, "nclauses": 5601, "secs": 0.044}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 1638, "nclauses": 5221, "secs": 0.063}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 1630, "nclauses": 5203, "secs": 0.07}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 1624, "nclauses": 5197, "secs": 0.09}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 1619, "nclauses": 5193, "secs": 0.104}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 1616, "nclauses": 5201, "secs": 0.1}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 1614, "nclauses": 5211, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 1614, "nclauses": 5233, "secs": 0.082}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 1615, "nclauses": 5257, "secs": 0.066}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1618, "nclauses": 5293, "secs": 0.063}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1620, "nclauses": 5319, "secs": 0.053}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1631, "nclauses": 5417, "secs": 0.065}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1627, "nclauses": 5379, "secs": 0.1}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1637, "nclauses": 5467, "secs": 0.061}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1644, "nclauses": 5519, "secs": 0.061}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1663, "nclauses": 5649, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1653, "nclauses": 5583, "secs": 0.093}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1675, "nclauses": 5727, "secs": 0.104}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1688, "nclauses": 5807, "secs": 0.091}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 1703, "nclauses": 5899, "secs": 0.123}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2288, "nclauses": 7718, "secs": 0.3}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2282, "nclauses": 7725, "secs": 0.219}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2275, "nclauses": 7763, "secs": 0.133}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 7737, "secs": 0.222}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2276, "nclauses": 7839, "secs": 0.105}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2274, "nclauses": 7794, "secs": 0.289}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2279, "nclauses": 7889, "secs": 0.129}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2285, "nclauses": 7953, "secs": 0.178}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2292, "nclauses": 8022, "secs": 0.215}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2298, "nclauses": 8083, "secs": 0.163}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2321, "nclauses": 8273, "secs": 0.09}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2311, "nclauses": 8190, "secs": 0.272}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2332, "nclauses": 8361, "secs": 0.2}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2346, "nclauses": 8463, "secs": 0.158}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2361, "nclauses": 8570, "secs": 0.181}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2379, "nclauses": 8691, "secs": 0.181}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2420, "nclauses": 8957, "secs": 0.129}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2398, "nclauses": 8817, "secs": 0.183}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2288, "nclauses": 7718, "secs": 0.149}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 3, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2443, "nclauses": 9102, "secs": 0.204}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2282, "nclauses": 7725, "secs": 0.158}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2277, "nclauses": 7737, "secs": 0.183}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2275, "nclauses": 7763, "secs": 0.134}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2274, "nclauses": 7794, "secs": 0.205}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2276, "nclauses": 7839, "secs": 0.132}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2279, "nclauses": 7889, "secs": 0.095}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2285, "nclauses": 7953, "secs": 0.114}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2292, "nclauses": 8022, "secs": 0.131}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2298, "nclauses": 8083, "secs": 0.115}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2311, "nclauses": 8190, "secs": 0.114}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2321, "nclauses": 8273, "secs": 0.132}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2332, "nclauses": 8361, "secs": 0.145}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2346, "nclauses": 8463, "secs": 0.179}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2379, "nclauses": 8691, "secs": 0.091}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2361, "nclauses": 8570, "secs": 0.222}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2420, "nclauses": 8957, "secs": 0.078}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2398, "nclauses": 8817, "secs": 0.146}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 970, "nclauses": 2416, "secs": 0.023}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 977, "nclauses": 2451, "secs": 0.023}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 986, "nclauses": 2497, "secs": 0.025}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 993, "nclauses": 2533, "secs": 0.026}
+{"q": 8, "L": 31, "lam": [6, 4, 4, 3, 1, 1, 1, 1, 1, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2443, "nclauses": 9102, "secs": 0.137}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 1002, "nclauses": 2580, "secs": 0.039}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 1009, "nclauses": 2617, "secs": 0.027}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 1018, "nclauses": 2665, "secs": 0.05}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 1025, "nclauses": 2703, "secs": 0.036}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1034, "nclauses": 2752, "secs": 0.026}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1041, "nclauses": 2791, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1059, "nclauses": 2889, "secs": 0.023}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1052, "nclauses": 2850, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1075, "nclauses": 2979, "secs": 0.023}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1068, "nclauses": 2939, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1084, "nclauses": 3030, "secs": 0.036}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1091, "nclauses": 3071, "secs": 0.027}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1107, "nclauses": 3165, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1100, "nclauses": 3123, "secs": 0.051}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 1066, "nclauses": 2659, "secs": 0.018}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 1116, "nclauses": 3218, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 1074, "nclauses": 2699, "secs": 0.018}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 1091, "nclauses": 2786, "secs": 0.018}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 1083, "nclauses": 2745, "secs": 0.028}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 1108, "nclauses": 2875, "secs": 0.019}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 1100, "nclauses": 2833, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 1117, "nclauses": 2923, "secs": 0.018}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 1125, "nclauses": 2966, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1134, "nclauses": 3015, "secs": 0.028}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1142, "nclauses": 3059, "secs": 0.026}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1152, "nclauses": 3114, "secs": 0.031}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1160, "nclauses": 3158, "secs": 0.027}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1169, "nclauses": 3208, "secs": 0.044}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1177, "nclauses": 3253, "secs": 0.042}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1186, "nclauses": 3304, "secs": 0.036}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1194, "nclauses": 3350, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1203, "nclauses": 3402, "secs": 0.033}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1211, "nclauses": 3449, "secs": 0.044}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 1220, "nclauses": 3502, "secs": 0.035}
+{"q": 8, "L": 31, "lam": [5, 5, 5, 2, 2, 2, 2], "m": 21, "T": 16, "rho": 19, "status": "unsat", "kind": "kunz", "nvars": 1228, "nclauses": 3550, "secs": 0.043}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2120, "nclauses": 6225, "secs": 0.175}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2106, "nclauses": 6140, "secs": 0.287}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2136, "nclauses": 6323, "secs": 0.279}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2151, "nclauses": 6415, "secs": 0.214}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2184, "nclauses": 6619, "secs": 0.159}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2168, "nclauses": 6520, "secs": 0.269}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2202, "nclauses": 6731, "secs": 0.272}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2219, "nclauses": 6837, "secs": 0.266}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2254, "nclauses": 7059, "secs": 0.365}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2238, "nclauses": 6956, "secs": 0.476}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2297, "nclauses": 7325, "secs": 0.31}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2279, "nclauses": 7212, "secs": 0.466}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2336, "nclauses": 7571, "secs": 0.14}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2317, "nclauses": 7451, "secs": 0.484}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2377, "nclauses": 7831, "secs": 0.202}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2357, "nclauses": 7704, "secs": 0.51}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2420, "nclauses": 8105, "secs": 0.218}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2399, "nclauses": 7971, "secs": 0.462}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 1647, "nclauses": 4895, "secs": 0.084}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 4, 3, 2], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2443, "nclauses": 8252, "secs": 0.271}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 1654, "nclauses": 4945, "secs": 0.065}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 1667, "nclauses": 5043, "secs": 0.115}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 1661, "nclauses": 4997, "secs": 0.147}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 1678, "nclauses": 5133, "secs": 0.136}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 1673, "nclauses": 5091, "secs": 0.189}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 1687, "nclauses": 5215, "secs": 0.127}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 1683, "nclauses": 5177, "secs": 0.178}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 1692, "nclauses": 5279, "secs": 0.142}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 1691, "nclauses": 5255, "secs": 0.15}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 1701, "nclauses": 5367, "secs": 0.141}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 1698, "nclauses": 5333, "secs": 0.194}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 1706, "nclauses": 5433, "secs": 0.085}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 1704, "nclauses": 5403, "secs": 0.153}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 1709, "nclauses": 5491, "secs": 0.082}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 1708, "nclauses": 5465, "secs": 0.137}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 1710, "nclauses": 5541, "secs": 0.105}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 1710, "nclauses": 5519, "secs": 0.151}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 3, 3], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 1710, "nclauses": 5565, "secs": 0.116}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2106, "nclauses": 6140, "secs": 0.161}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2120, "nclauses": 6225, "secs": 0.195}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2151, "nclauses": 6415, "secs": 0.12}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2136, "nclauses": 6323, "secs": 0.266}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2184, "nclauses": 6619, "secs": 0.189}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2168, "nclauses": 6520, "secs": 0.282}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2202, "nclauses": 6731, "secs": 0.22}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2219, "nclauses": 6837, "secs": 0.28}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2238, "nclauses": 6956, "secs": 0.229}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2254, "nclauses": 7059, "secs": 0.191}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2297, "nclauses": 7325, "secs": 0.205}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2279, "nclauses": 7212, "secs": 0.415}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2317, "nclauses": 7451, "secs": 0.321}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2336, "nclauses": 7571, "secs": 0.317}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2377, "nclauses": 7831, "secs": 0.204}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2357, "nclauses": 7704, "secs": 0.473}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2399, "nclauses": 7971, "secs": 0.327}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2420, "nclauses": 8105, "secs": 0.373}
+{"q": 8, "L": 31, "lam": [5, 5, 4, 3, 2, 2, 2], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2443, "nclauses": 8252, "secs": 0.472}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2408, "nclauses": 7194, "secs": 0.264}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2417, "nclauses": 7258, "secs": 0.286}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2426, "nclauses": 7324, "secs": 0.376}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2434, "nclauses": 7384, "secs": 0.323}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2442, "nclauses": 7446, "secs": 0.502}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2449, "nclauses": 7502, "secs": 0.285}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2456, "nclauses": 7560, "secs": 0.25}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2462, "nclauses": 7612, "secs": 0.378}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2473, "nclauses": 7714, "secs": 0.423}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2468, "nclauses": 7666, "secs": 0.627}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2480, "nclauses": 7798, "secs": 0.419}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2478, "nclauses": 7764, "secs": 0.902}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2487, "nclauses": 7862, "secs": 0.857}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 2491, "nclauses": 7906, "secs": 0.645}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 2495, "nclauses": 7952, "secs": 0.598}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 2498, "nclauses": 7992, "secs": 0.625}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 2503, "nclauses": 8070, "secs": 0.285}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 2501, "nclauses": 8034, "secs": 1.191}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 2505, "nclauses": 8108, "secs": 0.826}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 19, "status": "unsat", "kind": "kunz", "nvars": 2506, "nclauses": 8140, "secs": 0.364}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 20, "status": "unsat", "kind": "kunz", "nvars": 2507, "nclauses": 8174, "secs": 0.414}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 21, "status": "unsat", "kind": "kunz", "nvars": 2507, "nclauses": 8202, "secs": 0.329}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 3], "m": 24, "T": 18, "rho": 22, "status": "unsat", "kind": "kunz", "nvars": 2507, "nclauses": 8232, "secs": 0.366}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 0, "status": "unsat", "kind": "kunz", "nvars": 2700, "nclauses": 8159, "secs": 0.256}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 1, "status": "unsat", "kind": "kunz", "nvars": 2722, "nclauses": 8291, "secs": 0.091}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 2, "status": "unsat", "kind": "kunz", "nvars": 2744, "nclauses": 8427, "secs": 0.166}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 3, "status": "unsat", "kind": "kunz", "nvars": 2767, "nclauses": 8567, "secs": 0.345}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 4, "status": "unsat", "kind": "kunz", "nvars": 2790, "nclauses": 8711, "secs": 0.338}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 5, "status": "unsat", "kind": "kunz", "nvars": 2814, "nclauses": 8859, "secs": 0.437}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 6, "status": "unsat", "kind": "kunz", "nvars": 2838, "nclauses": 9011, "secs": 0.399}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 7, "status": "unsat", "kind": "kunz", "nvars": 2863, "nclauses": 9167, "secs": 0.563}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 8, "status": "unsat", "kind": "kunz", "nvars": 2888, "nclauses": 9327, "secs": 0.621}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 9, "status": "unsat", "kind": "kunz", "nvars": 2912, "nclauses": 9481, "secs": 0.315}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 10, "status": "unsat", "kind": "kunz", "nvars": 2945, "nclauses": 9687, "secs": 0.71}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 11, "status": "unsat", "kind": "kunz", "nvars": 2971, "nclauses": 9851, "secs": 0.93}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 12, "status": "unsat", "kind": "kunz", "nvars": 2997, "nclauses": 10019, "secs": 1.749}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 13, "status": "unsat", "kind": "kunz", "nvars": 3024, "nclauses": 10191, "secs": 1.7}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 15, "status": "unsat", "kind": "kunz", "nvars": 3079, "nclauses": 10547, "secs": 0.275}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 14, "status": "unsat", "kind": "kunz", "nvars": 3051, "nclauses": 10367, "secs": 1.013}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 17, "status": "unsat", "kind": "kunz", "nvars": 3136, "nclauses": 10919, "secs": 0.882}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 16, "status": "unsat", "kind": "kunz", "nvars": 3107, "nclauses": 10731, "secs": 1.425}
+{"q": 8, "L": 31, "lam": [5, 4, 4, 4, 3, 2, 1], "m": 20, "T": 15, "rho": 18, "status": "unsat", "kind": "kunz", "nvars": 3165, "nclauses": 11111, "secs": 1.431}

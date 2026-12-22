@@ -1,0 +1,42 @@
+{
+ "layers": [
+  {
+   "q": 10,
+   "L": 45,
+   "C": 25,
+   "Delta": 35,
+   "partitions": 6615,
+   "crude_negative_pairs": 7743,
+   "bmatch_kills": 4601,
+   "cover_margin_histogram": {
+    "1": 1433,
+    "2": 1226,
+    "3": 811,
+    "4": 490,
+    "5": 269,
+    "6": 152,
+    "7": 104,
+    "8": 51,
+    "9": 23,
+    "10": 13,
+    "11": 12,
+    "12": 10,
+    "13": 5,
+    "14": 2
+   },
+   "structural_kills": 329,
+   "structural_counts": {
+    "T2_bound_d4": 19,
+    "T2_nodiv_d4": 32,
+    "T2_nodiv_d3": 69,
+    "T3_nodiv3": 126,
+    "T2_bound_d3": 27,
+    "T3_bound": 56
+   },
+   "residual_pairs": 2909,
+   "rho_tasks": 61075,
+   "secs": 1.98
+  }
+ ],
+ "scan_secs": 1.98
+}

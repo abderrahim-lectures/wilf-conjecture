@@ -1,0 +1,4 @@
+EVEN/ODD FAMILY CHECKS PASSED for 4<=q<=8, 3<=k<=10
+formulas: L=(q-2)k+2, W0=(q-2)k^2+(4-q)k-2, margin=3-k
+REGION-B K=9 TOP-GAP CHILD CHECK PASSED: base W0=-60, child p_3=1, W0=-15
+ALL FAMILY CERTIFICATES PASSED

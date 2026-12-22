@@ -1,0 +1,4 @@
+q=12 n=5..5 cases=59976 expected=59976 bad=0 missing=0 extra=0
+min lb_B (Fraction(45803, 264), ((4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+min lb_phi (Fraction(-146917, 264), ((4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), '0', '1/11', True))
+EXACT VERIFICATION PASSED

@@ -1,0 +1,26 @@
+A. Lemma 2.1 equivalence: 0 mismatches (q=2..30)
+B. fast B3 counts vs m5 bit predicate: 0 mismatches
+C. m5 finite range: exactly 4 exceptional (partition,m) triples
+    (12, 18, 20, (11, 10, 2, 2, 1, 1, 1, 1, 1), -30)
+    (13, 17, 20, (6, 6, 6, 6, 6), -2)
+    (13, 17, 21, (6, 6, 6, 6, 6), -15)
+    (13, 18, 21, (7, 6, 6, 6, 6), -9)
+D. R1 infeasible: forced (x,y) = [(5, 10), (10, 5), (10, 15), (15, 10)] ; x+y gives d_r >= 7 > 2
+E. m2 q=10..13, Delta<=q+13: 0 negative margins; min = 20
+F. s=18: u=2 shapes [(2, (2, 2, 2, 2, 2, 2, 2, 2, 2, 2))] have (Ppos,Pany)=(0,10), margin >= 10C > 0
+F. s=19: u=2 shapes [(2, (3, 2, 2, 2, 2, 2, 2, 2, 2, 2)), (2, (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1))] have (Ppos,Pany)=(0,10), margin >= 10C > 0
+G. m6 Prop 3.1 endpoints R=0,R=Rmax: 98922 checks (q=41..80), 0 violations
+H. T_k family: profile (2,3,0) at k=2, (3,2,0,...) for k>=3; invariants verified for k=2..60
+ALL SPARSE AUDIT CHECKS PASSED
+R2 m=20 q=13 valid=162792 total=162792 maxD=12 minW=97 any_neg=0
+  arg: 13 706 806 1006 1206 1306
+R2 m=21 q=13 valid=232560 total=232560 maxD=13 minW=90 any_neg=0
+  arg: 19 206 506 606 906 1106
+R3 m=21 q=13 valid=376872 total=1162800 maxD=13 minW=88 any_neg=0
+  arg: 9 707 1206 1306 1506 1606
+duplication identity checks passed: 300
+T_k family formulas verified for k=2..60
+
+real	0m45.222s
+user	0m3.408s
+sys	0m0.122s

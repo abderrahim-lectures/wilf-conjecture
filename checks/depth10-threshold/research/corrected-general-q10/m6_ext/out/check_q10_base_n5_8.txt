@@ -1,0 +1,2 @@
+FILE ../m1/certs/base_n5_6.jsonl.gz cases 62720 bad 112 min lb_B (Fraction(4547, 77), ((4, 1, 0, 0, 0, 0, 0, 0), '0', '1/9', True)) min lb_phi (Fraction(-22443, 55), ((5, 1, 0, 0, 0, 0, 0, 0), '0', '1/9', True))
+../m1/certs/base_n5_6.jsonl.gz COVERAGE FAIL missing 112 extra 0 seen 62720 expected 62832

@@ -1,0 +1,75 @@
+=== m4 clean-room independent audit (direction d5) ===
+time: 2026-12-22 02:58:15
+
+[1/3] q=17 profile duals and 175 cap certificates (q=17..26)
+  cap certificates: 175 records, coverage complete; min slack-bound = 0; residual totals {17: 913, 18: 892, 19: 1264, 20: 1095, 21: 1779, 22: 1774, 23: 2204, 24: 2642, 25: 3608, 26: 2916}; elapsed 0.5s
+  q17 profile records checked 1000/5442 elapsed 36.2s
+  q17 profile records checked 2000/5442 elapsed 68.1s
+  q17 profile records checked 3000/5442 elapsed 90.6s
+  q17 profile records checked 4000/5442 elapsed 119.3s
+  q17 profile records checked 5000/5442 elapsed 146.0s
+  q17 profiles: 195 (free 162, cell 33); records 5442; min exact LB = 9; elapsed 163.8s
+
+[2/3] analytic strict-gap theorem, Farey table and semigroup scan
+  tie classification: {'qmax': 120, 'multi': [(11, 3, [7, 8]), (25, 3, [16, 17])], 'elapsed': 0.85}
+  tie finite-box reduction: [(3, 4, 15, 3), (3, 7, 36, 2), (3, 16, 153, 1)]
+  hockey-stick/profile identity patterns: {'patterns_checked': 11488}
+  suffix-length combinatorial lemma: {'qmax': 6, 'arrays_checked': 60}
+  exclusion Lemmas A/B: {'lemmaA_excluded': True, 'lemmaB_tie_cases_excluded': True}
+  Phi_q(n)-B_q(n) gap: {'qmax': 150, 'elapsed': 2.35}
+  band-polytope L_q closed form: {'pairs_7_150': 11016, 'equality_cells': [(7, 2)]}
+  witnesses from definitions: 7_2, 6_3, collision (free value 9), 11 known witnesses
+  Kunz scan m=2, Cmax=120: 60 semigroups, total 60, elapsed 0.0s
+  Kunz scan m=3, Cmax=120: 859 semigroups, total 919, elapsed 1.6s
+  Kunz scan m=4, Cmax=120: 11218 semigroups, total 12137, elapsed 20.1s
+  Kunz scan m=5, Cmax=100: 36372 semigroups, total 48509, elapsed 57.9s
+  Kunz scan m=6, Cmax=80: 85088 semigroups, total 133597, elapsed 111.6s
+  Kunz scan m=7, Cmax=70: 136406 semigroups, total 270003, elapsed 174.3s
+  Kunz scan m=8, Cmax=60: 180477 semigroups, total 450480, elapsed 225.3s
+  Kunz scan m=9, Cmax=45: 65917 semigroups, total 516397, elapsed 236.3s
+  Kunz scan m=10, Cmax=40: 58057 semigroups, total 574454, elapsed 244.3s
+  Kunz scan m=11, Cmax=36: 33459 semigroups, total 607913, elapsed 248.2s
+  Kunz scan m=12, Cmax=30: 10880 semigroups, total 618793, elapsed 249.3s
+  Kunz scan m=13, Cmax=28: 6144 semigroups, total 624937, elapsed 249.9s
+  semigroup scan: {"H_cases_tested": 172306, "H_failures": [], "H_min_margin": 4, "W0_negative_cases": 0, "W0_negative_sample": [], "concentrated_failures": 0, "counts_by_m": {"2": 60, "3": 859, "4": 11218, "5": 36372, "6": 85088, "7": 136406, "8": 180477, "9": 65917, "10": 58057, "11": 33459, "12": 10880, "13": 6144}, "elapsed": 249.92, "min_W": 0, "min_W0": 0, "min_W0_info": [2, 2, 1, 0, 0, 0], "n2_failures": 0, "nonconcentrated_equality_cases": [], "q_ge_18_below": [], "q_ge_18_below_count": 0, "q_ge_18_cases_checked": 25998, "q_ge_18_min_slack": "56", "q_le_17_bound_failures": 0, "strict_gap_min_slack": 1, "total": 624937, "truncation_formula_records_checked": 195291, "wilf_failures": 0}
+  q=10: 33 breakpoints, H values [-8, -52, -216, -710, -1996, -4998, -11432, -24301, -48610, -92367, -167948]
+  q=11: 43 breakpoints, H values [-9, -63, -296, -1075, -3242, -8533, -20232, -44156, -92368, -184745, -352704]
+  q=12: 47 breakpoints, H values [-10, -75, -360, -1367, -4488, -12775, -32552, -75924, -167950, -352705, -705420]
+  q=13: 59 breakpoints, H values [-11, -90, -500, -2095, -7218, -21511, -57304, -139572, -315890, -672388, -1358436]
+  q=14: 65 breakpoints, H values [-12, -102, -570, -2585, -9598, -30653, -87040, -224904, -537800, -1205193, -2555632]
+  q=15: 73 breakpoints, H values [-13, -123, -780, -3705, -14358, -47789, -141304, -379944, -944780, -2200033, -4843764]
+  q=16: 81 breakpoints, H values [-14, -133, -876, -4465, -18498, -65501, -205096, -581616, -1519970, -3708573, -8532900]
+  q=17: 97 breakpoints, H values [-15, -161, -1148, -6097, -26250, -96509, -313624, -922704, -2500598, -6323581, -15070420]
+  q=18: 103 breakpoints, H values [-16, -168, -1274, -7210, -32970, -128198, -438826, -1355103, -3842840, -10142121, -25168794]
+  q=19: 121 breakpoints, H values [-17, -204, -1616, -9490, -44940, -180866, -640720, -2047311, -6005990, -16391221, -42041364]
+  q=20: 129 breakpoints, H values [-18, -213, -1776, -11050, -55280, -234150, -869872, -2905751, -8887440, -25230051, -67179048]
+  q=21: 141 breakpoints, H values [-19, -252, -2196, -14130, -72990, -319158, -1224072, -4221351, -13327590, -39043851, -107239068]
+  q=22: 151 breakpoints, H values [-20, -270, -2460, -16410, -88236, -404397, -1620468, -5822379, -19106220, -58057703, -165112026]
+  q=23: 173 breakpoints, H values [-21, -305, -2900, -20290, -113536, -535957, -2212488, -8190459, -27690510, -86672003, -253816356]
+  q=24: 181 breakpoints, H values [-22, -315, -3140, -23070, -135246, -666841, -2866960, -11025603, -38640540, -125144593, -378608244]
+  q=25: 201 breakpoints, H values [-23, -363, -3740, -28270, -170346, -863401, -3817000, -15097203, -54417990, -181242193, -563730324]
+  q=26: 213 breakpoints, H values [-24, -381, -4052, -31845, -200376, -1057595, -4856038, -19902861, -74194890, -255143163, -818226852]
+  q=27: 231 breakpoints, H values [-25, -426, -4728, -38397, -247878, -1342607, -6328600, -26634573, -101963202, -360045675, -1185385644]
+  q=28: 243 breakpoints, H values [-26, -456, -5288, -44548, -297696, -1665524, -8084824, -34917390, -136680908, -495788975, -1680030564]
+  q=29: 271 breakpoints, H values [-27, -494, -5876, -51025, -351338, -2025205, -10139064, -45240221, -183312350, -684075535, -2376690836]
+  q=30: 279 breakpoints, H values [-28, -507, -6266, -56615, -404898, -2418481, -12518792, -57642741, -240635330, -923893685, -3298623276]
+  Farey H(q,n): {"computed_cells": 231, "elapsed": 5.89, "nmax": 12, "nonunit_cells": [[22, 3, -270, [["2/13", "3/19"]]], [22, 4, -2460, [["2/13", "3/19"]]], [22, 5, -16410, [["2/13", "3/19"]]], [28, 3, -456, [["2/17", "3/25"]]], [28, 4, -5288, [["2/17", "3/25"]]], [28, 5, -44548, [["2/17", "3/25"]]], [28, 6, -297696, [["2/17", "3/25"]]], [28, 7, -1665524, [["2/17", "3/25"]]], [28, 8, -8084824, [["2/17", "3/25"]]], [28, 9, -34917390, [["2/17", "3/25"]]], [28, 10, -136680908, [["2/17", "3/25"]]]], "qmax": 30, "saved_cells_compared": 231, "saved_cells_total": 231}
+
+[3/3] independent cross-check of the q=18 residual duals (member m5, d1)
+  q=18 records checked 1000/5891 elapsed 21.6s
+  q=18 records checked 2000/5891 elapsed 64.8s
+  q=18 records checked 3000/5891 elapsed 98.0s
+  q=18 records checked 4000/5891 elapsed 131.9s
+  q=18 records checked 5000/5891 elapsed 177.3s
+  q=18 cross-check: {"cell_profiles": 26, "cells_per_profile": 192, "elapsed": 196.1, "expected_profiles": 925, "free_profiles": 899, "min_lb": "9", "path": ".ultramath/smxy1oera/m5/certs/new_q18.jsonl.gz", "profiles": 925, "q": 18, "records": 5891, "residual_counts": {"3": 104, "4": 164, "5": 209, "6": 251, "9": 164}, "sha256": "50d70f100424b36b382ea6d5c31ef4bd05b6dcbf58d80423bcf0f792aaa3ea54"}
+
+SHA-256 of audited inputs:
+  b5411835caff175430667f48dcc6cf131532b5b3da201c900c68ab7a1bbd0966  .ultramath/smxxp7k8a/m6/certs/cap_certs.jsonl
+  59073fe16dce68b535a78c0fe11a2d9447e65ee758745e132b930bfd4ac1de2b  .ultramath/smxxp7k8a/m6/certs/new_q17.jsonl.gz
+  a0c8009e6b48dcf45c346789a07c3df437801eeda6d11170fcb0fecbbacb632b  .ultramath/smxxp7k8a/m6/certs/new_q17_extra.jsonl.gz
+  213569aeb36e43c1c2c502992783b36434a0a31255fc6ee8fc6a2bb3357928d1  .ultramath/smxxp7k8a/m6/out/cap_table.json
+  dee98c71820aecd57e476e3d17039e60533d8ec6419fc6f3c7ce215b1646263d  .ultramath/smxxp7k8a/m4/H_ext.json
+  50d70f100424b36b382ea6d5c31ef4bd05b6dcbf58d80423bcf0f792aaa3ea54  .ultramath/smxy1oera/m5/certs/new_q18.jsonl.gz
+
+ALL CLEAN-ROOM AUDIT CHECKS PASSED; elapsed 638.8s
+EXIT=0

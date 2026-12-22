@@ -1,0 +1,29 @@
+[
+ {
+  "id": "thm_d4_strict_profile_band_gap",
+  "kind": "theorem",
+  "name": "Strict profile-corrected band gap for q>=7 (D4, m8)",
+  "statement": "For 7<=q<=150 and 2<=n<=q-1, every numerical semigroup S of depth q with |P cap L|=n satisfies W_0(S)-rho(S)+n L_p(S) >= B_q(n)+1. For arbitrary q>=7 the proof covers every pair (q,n) whose minimizing index of B_q^(k)(n) is unique, and all n=2. In particular the profile-corrected band inequality W_0-rho+nL_p>=B_q(n) is never attained for q>=7, 2<=n<=q-1 (all profiles at q=10,11,12). Exact verifier: .ultramath/smxwhupda/m8/verify_d4.py; proof: .ultramath/smxwhupda/m8/proof.md.",
+  "status": "proved",
+  "depends_on": ["thm_general_profile_band_bound", "lem_Bq_equals_Phi_criterion"],
+  "refs": ["Eliahou2018"]
+ },
+ {
+  "id": "thm_d4_full_macaulay_profile_bound",
+  "kind": "theorem",
+  "name": "Full-Macaulay profile-dependent band bound (D4, m8)",
+  "statement": "For every profile p=(p_1,...,p_{q-1}), n=sum p_j>=2, define eta_{r,w}=C(P_w+r-2,r)/C(n+r-2,r), w_r(theta)=min{w:eta_{r,w}>=theta}, cap_r=q+2-r-w_r, K_p(theta)=max{k: k-r+1<=cap_r(theta) for 2<=r<=k}, and I_full(p)=int_0^1 min_{k<=K_p(theta)} B_q^(k)(n) dtheta. Then W_0(S)-rho(S) >= I_full(p)-n L_p(S). Moreover I_full>=I_row2 with strict improvement on 973/1182 checked profiles, and min_p(I_full-nL_p)=R_q(n) on the checked grid q=7..11,n=3,4 and q=12,n=3,4. Exact verifier: .ultramath/smxwhupda/m8/verify_d4.py.",
+  "status": "proved",
+  "depends_on": ["thm_general_profile_band_bound", "thm_general_profile_Rq_bound"],
+  "refs": ["Eliahou2018"]
+ },
+ {
+  "id": "check_d4_exact_enumeration_and_witnesses",
+  "kind": "check",
+  "name": "Exact small-multiplicity enumeration and concentrated/shifted minima (D4, m8)",
+  "statement": "Exact Kunz enumeration m<=10,q<=10 (52,441,296 semigroups) and m<=8,q<=12; shifted-family exact invariants at (10,3),(10,4),(11,3),(12,3); all known Bacher/strong/nonconcentrated witnesses checked against B_q, R_q, I_full; strict gap W_0-rho+nL_p>=B_q(n)+1 verified on 52M table rows for q>=7,2<=n<=q-1. Exact verifier: .ultramath/smxwhupda/m8/verify_d4.py; data: small_cell_min_m10_q10.out, small_cell_min_m8_q12.out.",
+  "status": "checked",
+  "depends_on": ["thm_d4_strict_profile_band_gap", "thm_d4_full_macaulay_profile_bound"],
+  "refs": []
+ }
+]

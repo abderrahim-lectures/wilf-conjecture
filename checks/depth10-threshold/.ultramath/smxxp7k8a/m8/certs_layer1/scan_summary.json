@@ -1,0 +1,274 @@
+{
+ "layers": [
+  {
+   "q": 10,
+   "L": 42,
+   "C": 22,
+   "Delta": 32,
+   "partitions": 4206,
+   "crude_negative_pairs": 1304,
+   "bmatch_kills": 909,
+   "cover_margin_histogram": {
+    "1": 316,
+    "2": 262,
+    "3": 160,
+    "4": 77,
+    "5": 43,
+    "6": 24,
+    "7": 18,
+    "8": 7,
+    "9": 2
+   },
+   "structural_kills": 111,
+   "structural_counts": {
+    "T2_nodiv_d3": 31,
+    "T3_nodiv3": 44,
+    "T3_bound": 21,
+    "T2_bound_d3": 15
+   },
+   "residual_pairs": 330,
+   "rho_tasks": 6652,
+   "secs": 0.7
+  },
+  {
+   "q": 11,
+   "L": 45,
+   "C": 23,
+   "Delta": 34,
+   "partitions": 6912,
+   "crude_negative_pairs": 1034,
+   "bmatch_kills": 747,
+   "cover_margin_histogram": {
+    "1": 286,
+    "2": 250,
+    "3": 107,
+    "4": 57,
+    "5": 29,
+    "6": 15,
+    "7": 2,
+    "8": 1
+   },
+   "structural_kills": 217,
+   "structural_counts": {
+    "T2_bound_d3": 42,
+    "T3_bound": 45,
+    "T2_nodiv_d3": 64,
+    "T3_nodiv3": 65,
+    "T2_nodiv_d4": 1
+   },
+   "residual_pairs": 176,
+   "rho_tasks": 3504,
+   "secs": 0.47
+  },
+  {
+   "q": 12,
+   "L": 49,
+   "C": 25,
+   "Delta": 37,
+   "partitions": 12866,
+   "crude_negative_pairs": 883,
+   "bmatch_kills": 600,
+   "cover_margin_histogram": {
+    "1": 214,
+    "2": 204,
+    "3": 80,
+    "4": 44,
+    "5": 25,
+    "6": 15,
+    "7": 11,
+    "8": 6,
+    "9": 1
+   },
+   "structural_kills": 415,
+   "structural_counts": {
+    "T2_bound_d3": 79,
+    "T3_bound": 81,
+    "T2_nodiv_d3": 127,
+    "T3_nodiv3": 127,
+    "T2_nodiv_d4": 1
+   },
+   "residual_pairs": 74,
+   "rho_tasks": 1464,
+   "secs": 0.38
+  },
+  {
+   "q": 13,
+   "L": 50,
+   "C": 24,
+   "Delta": 37,
+   "partitions": 14552,
+   "crude_negative_pairs": 239,
+   "bmatch_kills": 130,
+   "cover_margin_histogram": {
+    "1": 53,
+    "2": 41,
+    "3": 21,
+    "4": 11,
+    "5": 4
+   },
+   "structural_kills": 210,
+   "structural_counts": {
+    "T2_nodiv_d3": 62,
+    "T3_nodiv3": 62,
+    "T2_bound_d3": 43,
+    "T3_bound": 43
+   },
+   "residual_pairs": 4,
+   "rho_tasks": 91,
+   "secs": 0.17
+  },
+  {
+   "q": 14,
+   "L": 53,
+   "C": 25,
+   "Delta": 39,
+   "partitions": 22142,
+   "crude_negative_pairs": 196,
+   "bmatch_kills": 79,
+   "cover_margin_histogram": {
+    "1": 31,
+    "2": 20,
+    "3": 16,
+    "4": 8,
+    "5": 3,
+    "9": 1
+   },
+   "structural_kills": 234,
+   "structural_counts": {
+    "T2_nodiv_d3": 74,
+    "T3_nodiv3": 74,
+    "T2_bound_d3": 43,
+    "T3_bound": 43
+   },
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "secs": 0.24
+  },
+  {
+   "q": 15,
+   "L": 56,
+   "C": 26,
+   "Delta": 41,
+   "partitions": 33104,
+   "crude_negative_pairs": 211,
+   "bmatch_kills": 92,
+   "cover_margin_histogram": {
+    "1": 40,
+    "2": 23,
+    "3": 16,
+    "4": 8,
+    "5": 2,
+    "8": 1,
+    "9": 1,
+    "10": 1
+   },
+   "structural_kills": 238,
+   "structural_counts": {
+    "T2_nodiv_d3": 74,
+    "T3_nodiv3": 74,
+    "T2_bound_d3": 45,
+    "T3_bound": 45
+   },
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "secs": 0.55
+  },
+  {
+   "q": 16,
+   "L": 59,
+   "C": 27,
+   "Delta": 43,
+   "partitions": 48772,
+   "crude_negative_pairs": 209,
+   "bmatch_kills": 80,
+   "cover_margin_histogram": {
+    "1": 29,
+    "2": 18,
+    "3": 15,
+    "4": 8,
+    "5": 2,
+    "7": 1,
+    "8": 2,
+    "9": 1,
+    "10": 3,
+    "11": 1
+   },
+   "structural_kills": 258,
+   "structural_counts": {
+    "T2_nodiv_d3": 84,
+    "T3_nodiv3": 84,
+    "T2_bound_d3": 45,
+    "T3_bound": 45
+   },
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "secs": 0.91
+  },
+  {
+   "q": 17,
+   "L": 62,
+   "C": 28,
+   "Delta": 45,
+   "partitions": 70927,
+   "crude_negative_pairs": 259,
+   "bmatch_kills": 109,
+   "cover_margin_histogram": {
+    "1": 39,
+    "2": 21,
+    "3": 16,
+    "4": 7,
+    "5": 2,
+    "6": 2,
+    "7": 4,
+    "8": 4,
+    "9": 7,
+    "10": 4,
+    "11": 3
+   },
+   "structural_kills": 300,
+   "structural_counts": {
+    "T2_nodiv_d3": 104,
+    "T3_nodiv3": 104,
+    "T2_bound_d3": 46,
+    "T3_bound": 46
+   },
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "secs": 1.14
+  },
+  {
+   "q": 18,
+   "L": 65,
+   "C": 29,
+   "Delta": 47,
+   "partitions": 101982,
+   "crude_negative_pairs": 277,
+   "bmatch_kills": 122,
+   "cover_margin_histogram": {
+    "1": 32,
+    "2": 20,
+    "3": 16,
+    "4": 7,
+    "5": 4,
+    "6": 4,
+    "7": 7,
+    "8": 8,
+    "9": 10,
+    "10": 7,
+    "11": 5,
+    "12": 2
+   },
+   "structural_kills": 310,
+   "structural_counts": {
+    "T2_nodiv_d3": 109,
+    "T3_nodiv3": 109,
+    "T2_bound_d3": 46,
+    "T3_bound": 46
+   },
+   "residual_pairs": 0,
+   "rho_tasks": 0,
+   "secs": 1.81
+  }
+ ],
+ "scan_secs": 6.38
+}

@@ -1,0 +1,8 @@
+NEG W0=-3 q=12 m=41 c=492 rho=0 n=3 pq=20 L=83 gens=41,103,106,
+NEG W0=-1 q=10 m=89 c=888 rho=2 n=3 pq=74 L=49 gens=89,237,244,
+NEG W0=-3 q=11 m=36 c=396 rho=0 n=3 pq=15 L=76 gens=36,85,86,
+NEG W0=-3 q=10 m=80 c=800 rho=0 n=3 pq=65 L=49 gens=80,215,216,
+trials=5000000 valid=765196 neg=4
+BEST q=10 m=80 c=800 rho=0 n=3 pq=65 L=49 gens=80,215,216, W0=-3
+BEST q=11 m=36 c=396 rho=0 n=3 pq=15 L=76 gens=36,85,86, W0=-3
+BEST q=12 m=41 c=492 rho=0 n=3 pq=20 L=83 gens=41,103,106, W0=-3

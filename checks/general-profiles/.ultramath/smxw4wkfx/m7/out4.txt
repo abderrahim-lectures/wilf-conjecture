@@ -1,0 +1,32 @@
+m=3 total=5 fail=0 valid_deletions=3
+m=4 total=30 fail=0 valid_deletions=25
+FAIL m=5 q=4 rho=3 n=2 G=1 bestdG=-2 P=[5,7,]
+m=5 total=117 fail=1 valid_deletions=108
+m=6 total=487 fail=1 valid_deletions=473
+FAIL m=7 q=4 rho=5 n=2 G=3 bestdG=-2 P=[7,9,]
+FAIL m=7 q=4 rho=4 n=2 G=2 bestdG=-2 P=[7,10,]
+m=7 total=1647 fail=3 valid_deletions=1629
+FAIL m=8 q=4 rho=6 n=2 G=4 bestdG=-2 P=[8,10,]
+FAIL m=8 q=4 rho=6 n=2 G=4 bestdG=-2 P=[8,11,]
+FAIL m=8 q=4 rho=5 n=2 G=3 bestdG=-2 P=[8,11,]
+m=8 total=6110 fail=6 valid_deletions=6093
+FAIL m=9 q=4 rho=7 n=2 G=5 bestdG=-2 P=[9,11,]
+FAIL m=9 q=4 rho=5 n=2 G=3 bestdG=-2 P=[9,13,]
+m=9 total=20065 fail=8 valid_deletions=20045
+FAIL m=10 q=4 rho=8 n=2 G=6 bestdG=-2 P=[10,12,]
+FAIL m=10 q=4 rho=8 n=2 G=6 bestdG=-2 P=[10,13,]
+FAIL m=10 q=4 rho=7 n=2 G=5 bestdG=-2 P=[10,13,]
+FAIL m=10 q=4 rho=7 n=2 G=5 bestdG=-2 P=[10,14,]
+FAIL m=10 q=4 rho=6 n=2 G=4 bestdG=-2 P=[10,14,]
+m=10 total=69679 fail=13 valid_deletions=69671
+FAIL m=11 q=4 rho=9 n=2 G=7 bestdG=-2 P=[11,13,]
+FAIL m=11 q=4 rho=9 n=2 G=7 bestdG=-2 P=[11,14,]
+FAIL m=11 q=4 rho=9 n=2 G=7 bestdG=-2 P=[11,15,]
+FAIL m=11 q=4 rho=8 n=2 G=6 bestdG=-2 P=[11,14,]
+FAIL m=11 q=4 rho=8 n=2 G=6 bestdG=-2 P=[11,15,]
+FAIL m=11 q=4 rho=7 n=2 G=5 bestdG=-2 P=[11,15,]
+FAIL m=11 q=4 rho=6 n=2 G=4 bestdG=-2 P=[11,16,]
+m=11 total=219731 fail=20 valid_deletions=219745
+m=12 total=755822 fail=25 valid_deletions=755859
+m=13 total=2324287 fail=37 valid_deletions=2324378
+DONE Q=4 M=13 total=2324287 fail=37 valid_deletions=2324378

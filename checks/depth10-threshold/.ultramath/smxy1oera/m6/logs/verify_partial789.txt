@@ -1,0 +1,38 @@
+VERIFIED 942 exact dual certificates (q=7..9 partial)
+proved_H=907, exceptions=35
+  EXCEPTION q=7 n=2 p=(1, 1, 0, 0, 0, 0) lb=-6 H=-5
+  EXCEPTION q=7 n=3 p=(1, 2, 0, 0, 0, 0) lb=-30 H=-25
+  EXCEPTION q=7 n=4 p=(1, 3, 0, 0, 0, 0) lb=-92 H=-80
+  EXCEPTION q=7 n=4 p=(2, 2, 0, 0, 0, 0) lb=-86 H=-80
+  EXCEPTION q=7 n=5 p=(1, 4, 0, 0, 0, 0) lb=-222 H=-205
+  EXCEPTION q=7 n=5 p=(2, 3, 0, 0, 0, 0) lb=-2153/10 H=-205
+  EXCEPTION q=7 n=5 p=(3, 2, 0, 0, 0, 0) lb=-2069/10 H=-205
+  EXCEPTION q=7 n=6 p=(1, 5, 0, 0, 0, 0) lb=-462 H=-456
+  EXCEPTION q=8 n=2 p=(1, 1, 0, 0, 0, 0, 0) lb=-8 H=-6
+  EXCEPTION q=8 n=3 p=(1, 1, 1, 0, 0, 0, 0) lb=-1252/35 H=-33
+  EXCEPTION q=8 n=3 p=(1, 2, 0, 0, 0, 0, 0) lb=-44 H=-33
+  EXCEPTION q=8 n=3 p=(2, 1, 0, 0, 0, 0, 0) lb=-38 H=-33
+  EXCEPTION q=8 n=4 p=(1, 2, 1, 0, 0, 0, 0) lb=-13348/105 H=-116
+  EXCEPTION q=8 n=4 p=(1, 3, 0, 0, 0, 0, 0) lb=-148 H=-116
+  EXCEPTION q=8 n=4 p=(2, 1, 1, 0, 0, 0, 0) lb=-12508/105 H=-116
+  EXCEPTION q=8 n=4 p=(2, 2, 0, 0, 0, 0, 0) lb=-140 H=-116
+  EXCEPTION q=8 n=4 p=(3, 1, 0, 0, 0, 0, 0) lb=-128 H=-116
+  EXCEPTION q=8 n=5 p=(1, 3, 1, 0, 0, 0, 0) lb=-14339/42 H=-325
+  EXCEPTION q=8 n=5 p=(1, 4, 0, 0, 0, 0, 0) lb=-390 H=-325
+  EXCEPTION q=8 n=5 p=(2, 2, 1, 0, 0, 0, 0) lb=-13919/42 H=-325
+  EXCEPTION q=8 n=5 p=(2, 3, 0, 0, 0, 0, 0) lb=-380 H=-325
+  EXCEPTION q=8 n=5 p=(3, 2, 0, 0, 0, 0, 0) lb=-365 H=-325
+  EXCEPTION q=8 n=5 p=(4, 1, 0, 0, 0, 0, 0) lb=-345 H=-325
+  EXCEPTION q=9 n=2 p=(1, 0, 1, 0, 0, 0, 0, 0) lb=-9 H=-7
+  EXCEPTION q=9 n=2 p=(1, 1, 0, 0, 0, 0, 0, 0) lb=-11 H=-7
+  EXCEPTION q=9 n=3 p=(1, 1, 1, 0, 0, 0, 0, 0) lb=-384/7 H=-42
+  EXCEPTION q=9 n=3 p=(1, 2, 0, 0, 0, 0, 0, 0) lb=-63 H=-42
+  EXCEPTION q=9 n=3 p=(2, 0, 1, 0, 0, 0, 0, 0) lb=-633/14 H=-42
+  EXCEPTION q=9 n=3 p=(2, 1, 0, 0, 0, 0, 0, 0) lb=-55 H=-42
+  EXCEPTION q=9 n=4 p=(1, 2, 1, 0, 0, 0, 0, 0) lb=-590/3 H=-161
+  EXCEPTION q=9 n=4 p=(1, 3, 0, 0, 0, 0, 0, 0) lb=-220 H=-161
+  EXCEPTION q=9 n=4 p=(2, 1, 1, 0, 0, 0, 0, 0) lb=-3950/21 H=-161
+  EXCEPTION q=9 n=4 p=(2, 2, 0, 0, 0, 0, 0, 0) lb=-212 H=-161
+  EXCEPTION q=9 n=4 p=(3, 0, 1, 0, 0, 0, 0, 0) lb=-3572/21 H=-161
+  EXCEPTION q=9 n=4 p=(3, 1, 0, 0, 0, 0, 0, 0) lb=-200 H=-161
+ALL Q789 PARTIAL CERTIFICATES VERIFIED EXACTLY

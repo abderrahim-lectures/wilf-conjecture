@@ -1,0 +1,9 @@
+minimal witness: m=14 c=98 q=7 rho=0 n=3 profile=(1, 2, 0, 0, 0, 0) |L|=23 p_q=4 d_q=10 W0=-1 W=63
+family b=2: m=26 c=182 q=7 rho=0 n=3 profile=(1, 2, 0, 0, 0, 0) |L|=23 p_q=16 d_q=10 W0=-1 W=255
+family b=3: m=98 c=686 q=7 rho=0 n=4 profile=(1, 3, 0, 0, 0, 0) |L|=34 p_q=78 d_q=20 W0=-4 W=2102
+family b=4: m=386 c=2702 q=7 rho=0 n=5 profile=(1, 4, 0, 0, 0, 0) |L|=47 p_q=351 d_q=35 W0=-10 W=14030
+SUPPORT-{1,2} W_0<0 REFUTATION VERIFIED EXACTLY
+
+real	0m0.153s
+user	0m0.015s
+sys	0m0.001s

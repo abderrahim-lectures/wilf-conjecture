@@ -1,0 +1,57 @@
+=== exact feasibility checks of (I)-(II) ===
+q=4: no feasible (s,t) (checked t,s<500; algebraic proof in report)
+q=5: no feasible (s,t) (checked t,s<500; algebraic proof in report)
+feasible tuples (t<=200,s<=2000): 369381
+min n tuple (n,q,s,t): (9, 18, 7, 2)
+min q tuple (q,n,s,t): (6, 98, 58, 40)
+min n by q (q=6..20):
+  q= 6 -> min n=(98, 58, 40)
+  q= 7 -> min n=(21, 13, 8)
+  q= 8 -> min n=(14, 9, 5)
+  q= 9 -> min n=(12, 8, 4)
+  q=10 -> min n=(13, 9, 4)
+  q=11 -> min n=(10, 7, 3)
+  q=12 -> min n=(10, 7, 3)
+  q=13 -> min n=(11, 8, 3)
+  q=14 -> min n=(11, 8, 3)
+  q=15 -> min n=(11, 8, 3)
+  q=16 -> min n=(11, 8, 3)
+  q=17 -> min n=(11, 8, 3)
+  q=18 -> min n=(9, 7, 2)
+  q=19 -> min n=(9, 7, 2)
+  q=20 -> min n=(9, 7, 2)
+min q by n (n=9..25):
+  n= 9 -> min q=(18, 7, 2)
+  n=10 -> min q=(11, 7, 3)
+  n=11 -> min q=(12, 8, 3)
+  n=12 -> min q=(9, 8, 4)
+  n=13 -> min q=(10, 9, 4)
+  n=14 -> min q=(8, 9, 5)
+  n=15 -> min q=(9, 10, 5)
+  n=16 -> min q=(9, 11, 5)
+  n=17 -> min q=(8, 11, 6)
+  n=18 -> min q=(8, 12, 6)
+  n=19 -> min q=(8, 12, 7)
+  n=20 -> min q=(8, 13, 7)
+  n=21 -> min q=(7, 13, 8)
+  n=22 -> min q=(8, 14, 8)
+  n=23 -> min q=(8, 15, 8)
+  n=24 -> min q=(7, 15, 9)
+  n=25 -> min q=(8, 17, 8)
+
+=== known W0<0 witnesses ===
+support12_q7           q= 7 n= 3 L= 23 p_{q-1}=0 W0=-1  L>=Llow:True
+regionB_m572           q= 4 n= 8 L= 51 p_{q-1}=0 W0=-4  L>=Llow:True
+mixedB3_m480           q= 4 n= 8 L= 45 p_{q-1}=0 W0=-8  L>=Llow:True
+delgado_q4             q= 4 n= 3 L= 13 p_{q-1}=0 W0=-1  L>=Llow:True
+delgado_q6             q= 6 n= 3 L= 29 p_{q-1}=0 W0=-3  L>=Llow:True
+delgado_q8             q= 8 n= 3 L= 54 p_{q-1}=0 W0=-6  L>=Llow:True
+delgado_q10            q=10 n= 3 L= 90 p_{q-1}=0 W0=-10  L>=Llow:True
+delgado_q12            q=12 n= 3 L=139 p_{q-1}=0 W0=-15  L>=Llow:True
+evenodd_q4_k4          q= 4 n= 4 L= 10 p_{q-1}=0 W0=30  L>=Llow:True
+evenodd_q5_k4          q= 5 n= 4 L= 14 p_{q-1}=0 W0=42  L>=Llow:True
+evenodd_q6_k4          q= 6 n= 4 L= 18 p_{q-1}=0 W0=54  L>=Llow:True
+regionB_K9_base        q= 4 n=10 L= 74 p_{q-1}=0 W0=-60  L>=Llow:True
+regionB_K9_child_p3=1  q= 4 n=11 L= 75 p_{q-1}=1 W0=-15  L>=Llow:True
+d4_support12_q4        q= 4 n= 8 L= 45 p_{q-1}=0 W0=-4  L>=Llow:True
+ALL MINIMALITY-CONSTRAINT CHECKS PASSED

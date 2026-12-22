@@ -1,0 +1,8 @@
+formal type-II signature invariants OK: {'H': 11, 'delta': 15, 'LT': 19, 'L': 30, 'alpha5': 54, 'e': 11, 'W': -1}
+4-subsets of {1..46}: 163185
+satisfying closure P1 (a+b<=46 => a+b in A): 10251
+minimum |F(A)| over P1-satisfying A: 4
+minimisers (first 10): [(10, 20, 30, 40), (11, 22, 33, 44)]
+Since alpha_3 = 3 < 4 = min |F(A)|, the formal type-II signature
+is NOT realised by any numerical semigroup.  OBSTRUCTION VERIFIED.
+ALL CHECKS PASSED

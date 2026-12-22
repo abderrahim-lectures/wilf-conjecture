@@ -1,0 +1,126 @@
+== 1. Exact LP dual certificates ==
+LP PASS q=4 n=3 a=0 p=[1, 2]: C=W0-rho >= -7 (B=-1, vars=3, rows=13, dual_support=3)
+LP PASS q=4 n=3 a=1 p=[2, 1]: C=W0-rho >= -4 (B=-1, vars=12, rows=23, dual_support=5)
+LP PASS q=4 n=3 a=2 p=[3, 0]: C=W0-rho >= -1 (B=-1, vars=5, rows=18, dual_support=4)
+LP PASS q=5 n=3 a=0 p=[1, 2, 0]: C=W0-rho >= -12 (B=-6, vars=6, rows=22, dual_support=6)
+LP PASS q=5 n=3 a=1 p=[2, 1, 0]: C=W0-rho >= -9 (B=-6, vars=23, rows=37, dual_support=12)
+LP PASS q=5 n=3 a=2 p=[3, 0, 0]: C=W0-rho >= -6 (B=-6, vars=8, rows=28, dual_support=7)
+LP PASS q=7 n=3 a=0 p=[1, 2, 0, 0, 0]: C=W0-rho >= -30 (B=-24, vars=13, rows=46, dual_support=11)
+LP PASS q=7 n=3 a=1 p=[2, 1, 0, 0, 0]: C=W0-rho >= -76/3 (B=-24, vars=59, rows=74, dual_support=17)
+LP PASS q=7 n=3 a=2 p=[3, 0, 0, 0, 0]: C=W0-rho >= -19 (B=-24, vars=15, rows=54, dual_support=11)
+LP PASS q=6 n=3 a=0 p=[1, 2, 0, 0]: C=W0-rho >= -18 (B=-12, vars=9, rows=33, dual_support=7)
+LP PASS q=6 n=3 a=1 p=[2, 1, 0, 0]: C=W0-rho >= -15 (B=-12, vars=38, rows=54, dual_support=10)
+LP PASS q=6 n=3 a=2 p=[3, 0, 0, 0]: C=W0-rho >= -12 (B=-12, vars=11, rows=40, dual_support=9)
+EXACT LP DUAL CERTIFICATES PASSED: 12 records
+== 2. Compile exact finite enumerator ==
+== 3. Exact finite enumerations (all support-{1,2} n=3 configurations up to M) ==
+q=4 n=3 exhaustive over all valid support-{1,2} semigroups with m <= 18
+prof0 count=1895 min_W0=-1 m=14 rho=0 u=8 v=9 eta 0 0 0 3 4
+prof1 count=6681 min_W0=2 m=13 rho=0 u=8 v=6 eta 0 0 0 1 3
+prof2 count=8100 min_W0=0 m=7 rho=0 u=1 v=3 eta 0 0 0 0 3
+global_min_W0=-1
+FINITE SUPPORT CHECK PASSED
+q=5 n=3 exhaustive over all valid support-{1,2} semigroups with m <= 49
+prof0 count=162590 min_W0=-1 m=19 rho=5 u=7 v=8 eta 0 0 0 3 4 5
+prof1 count=533214 min_W0=3 m=13 rho=2 u=9 v=-1 eta 0 0 0 2 1 4
+prof2 count=573548 min_W0=0 m=13 rho=8 u=-4 v=-3 eta 0 0 0 0 3 4
+global_min_W0=-1
+FINITE SUPPORT CHECK PASSED
+q=6 n=3 exhaustive over all valid support-{1,2} semigroups with m <= 47
+prof0 count=120209 min_W0=-3 m=23 rho=0 u=16 v=17 eta 0 0 0 3 0 4 5
+prof1 count=410849 min_W0=2 m=23 rho=8 u=13 v=-8 eta 0 0 0 3 0 4 5
+prof2 count=456445 min_W0=-1 m=19 rho=8 u=-8 v=-7 eta 0 0 0 3 0 4 5
+global_min_W0=-3
+FINITE SUPPORT CHECK PASSED
+q=7 n=3 exhaustive over all valid support-{1,2} semigroups with m <= 90
+prof0 count=1949580 min_W0=-3 m=32 rho=0 u=18 v=19 eta 0 0 0 3 4 0 5 6
+prof1 count=6395615 min_W0=5 m=20 rho=3 u=6 v=11 eta 0 0 1 0 2 3 3 4
+prof2 count=6809693 min_W0=-1 m=14 rho=0 u=8 v=9 eta 0 0 0 0 0 3 0 4
+global_min_W0=-3
+FINITE SUPPORT CHECK PASSED
+== 4. Exact n=2 finite checks (supplementary) ==
+q=4 n=2 exhaustive m<=100
+prof0 count=157633 min_W0=0 m=5 rho=0 u=1 eta 0 0 1 1 1
+prof1 count=320950 min_W0=0 m=3 rho=0 u=1 eta 0 0 0 0 1
+global_min=0
+FINITE N2 CHECK PASSED
+q=5 n=2 exhaustive m<=100
+prof0 count=155633 min_W0=0 m=5 rho=1 u=2 eta 0 0 0 1 1 1
+prof1 count=317700 min_W0=0 m=4 rho=2 u=-1 eta 0 0 0 0 1 1
+global_min=0
+FINITE N2 CHECK PASSED
+q=6 n=2 exhaustive m<=100
+prof0 count=153883 min_W0=0 m=7 rho=0 u=1 eta 0 0 1 1 1 1 1
+prof1 count=315691 min_W0=0 m=4 rho=0 u=1 eta 0 0 0 0 1 0 1
+global_min=0
+FINITE N2 CHECK PASSED
+q=7 n=2 exhaustive m<=100
+prof0 count=152005 min_W0=0 m=7 rho=0 u=4 eta 0 0 0 1 1 0 1 1
+prof1 count=313044 min_W0=0 m=5 rho=0 u=3 eta 0 0 0 0 0 1 0 1
+global_min=0
+FINITE N2 CHECK PASSED
+== 5. From-definitions witness verification ==
+WITNESS PASS: q4_prof0_min: m=14 q=4 rho=0 gens=[22, 23] n=3 profile=[3, 0, 0] |L|=13 d_q=10 p_q=4 eta=[0, 3, 4] W0=-1
+WITNESS PASS: q4_prof1_min: m=13 q=4 rho=0 gens=[21, 32] n=3 profile=[2, 1, 0] |L|=10 d_q=7 p_q=6 eta=[0, 1, 3] W0=2
+WITNESS PASS: q4_prof2_min: m=7 q=4 rho=0 gens=[15, 17] n=3 profile=[1, 2, 0] |L|=8 d_q=6 p_q=1 eta=[0, 0, 3] W0=0
+WITNESS PASS: q5_prof0_min: m=19 q=5 rho=5 gens=[26, 27] n=3 profile=[3, 0, 0, 0] |L|=23 d_q=15 p_q=4 eta=[0, 3, 4, 5] W0=-1
+WITNESS PASS: q5_prof1_min: m=13 q=5 rho=2 gens=[22, 25] n=3 profile=[2, 1, 0, 0] |L|=17 d_q=10 p_q=3 eta=[0, 2, 1, 4] W0=3
+WITNESS PASS: q5_prof2_min: m=13 q=5 rho=8 gens=[22, 23] n=3 profile=[1, 2, 0, 0] |L|=14 d_q=10 p_q=3 eta=[0, 0, 3, 4] W0=0
+WITNESS PASS: q6_prof0_min: m=23 q=6 rho=0 gens=[39, 40] n=3 profile=[3, 0, 0, 0, 0] |L|=29 d_q=15 p_q=8 eta=[0, 3, 0, 4, 5] W0=-3
+WITNESS PASS: q6_prof0_min_alt: m=26 q=6 rho=0 gens=[44, 45] n=3 profile=[3, 0, 0, 0, 0] |L|=29 d_q=15 p_q=11 eta=[0, 3, 0, 4, 5] W0=-3
+WITNESS PASS: q6_prof1_min: m=23 q=6 rho=8 gens=[36, 38] n=3 profile=[2, 1, 0, 0, 0] |L|=28 d_q=15 p_q=8 eta=[0, 3, 0, 4, 5] W0=2
+WITNESS PASS: q6_prof2_min: m=19 q=6 rho=8 gens=[30, 31] n=3 profile=[1, 2, 0, 0, 0] |L|=27 d_q=15 p_q=4 eta=[0, 3, 0, 4, 5] W0=-1
+WITNESS PASS: q4_n2_prof0_min: m=5 q=4 rho=0 gens=[6] n=2 profile=[2, 0, 0] |L|=10 d_q=5 p_q=0 eta=[1, 1, 1] W0=0
+WITNESS PASS: q4_n2_prof1_min: m=3 q=4 rho=0 gens=[7] n=2 profile=[1, 1, 0] |L|=6 d_q=3 p_q=0 eta=[0, 0, 1] W0=0
+WITNESS PASS: q5_n2_prof0_min: m=5 q=5 rho=1 gens=[7] n=2 profile=[2, 0, 0, 0] |L|=12 d_q=5 p_q=0 eta=[0, 1, 1, 1] W0=0
+WITNESS PASS: q5_n2_prof1_min: m=4 q=5 rho=2 gens=[7] n=2 profile=[1, 1, 0, 0] |L|=9 d_q=4 p_q=0 eta=[0, 0, 1, 1] W0=0
+WITNESS PASS: q6_n2_prof0_min: m=7 q=6 rho=0 gens=[8] n=2 profile=[2, 0, 0, 0, 0] |L|=21 d_q=7 p_q=0 eta=[1, 1, 1, 1, 1] W0=0
+WITNESS PASS: q6_n2_prof1_min: m=4 q=6 rho=0 gens=[9] n=2 profile=[1, 1, 0, 0, 0] |L|=12 d_q=4 p_q=0 eta=[0, 0, 1, 0, 1] W0=0
+WITNESS PASS: q7_n2_prof0_min: m=7 q=7 rho=0 gens=[11] n=2 profile=[2, 0, 0, 0, 0, 0] |L|=21 d_q=6 p_q=1 eta=[0, 1, 1, 0, 1, 1] W0=0
+WITNESS PASS: q7_n2_prof1_min: m=5 q=7 rho=0 gens=[13] n=2 profile=[1, 1, 0, 0, 0, 0] |L|=14 d_q=4 p_q=1 eta=[0, 0, 0, 1, 0, 1] W0=0
+WITNESS PASS: q7_prof0_min: m=32 q=7 rho=0 gens=[50, 51] n=3 profile=[3, 0, 0, 0, 0, 0] |L|=48 d_q=21 p_q=11 eta=[0, 3, 4, 0, 5, 6] W0=-3
+WITNESS PASS: q7_prof1_min: m=20 q=7 rho=3 gens=[26, 51] n=3 profile=[2, 1, 0, 0, 0, 0] |L|=38 d_q=16 p_q=4 eta=[1, 0, 2, 3, 3, 4] W0=5
+WITNESS PASS: q7_prof2_min: m=14 q=7 rho=0 gens=[36, 37] n=3 profile=[1, 2, 0, 0, 0, 0] |L|=23 d_q=10 p_q=4 eta=[0, 0, 0, 3, 0, 4] W0=-1
+ALL Q4..Q7 N3 AND N2 WITNESSES PASSED
+== 6. Exact CAD verification (q=4,5,6,7 n=3; ~4-6 min) ==
+CADRES 5 3 1 5565 29929 -1 [0, 0, 0, 2, 2, 4] queries [('0', 5), ('1/50', 3), ('1/25', 1), ('3/50', 1), ('2/25', 1), ('1/10', 1), ('3/25', 1), ('7/50', 1), ('4/25', 0), ('9/50', -1), ('1/5', -1), ('11/50', -1)]
+CAD PASS Q=5 prof=1 M=49 Mp=3 LB=-9 Rmax=11 global_minC=-1 cells=5565 samples=29929 time=6.43s
+  rho:c(t) bounds: 0:5 1:3 2:1 3:1 4:1 5:1 6:1 7:1 8:0 9:-1 10:-1 11:-1
+CADRES 5 3 2 1873 7701 -8 [0, 0, 0, 0, 3, 4] queries [('0', 3), ('1/50', 3), ('1/25', 3), ('3/50', 3), ('2/25', -2), ('1/10', -2), ('3/25', -5), ('7/50', -5), ('4/25', -8), ('9/50', -8), ('1/5', -8), ('11/50', -8)]
+CAD PASS Q=5 prof=2 M=49 Mp=0 LB=-12 Rmax=11 global_minC=-8 cells=1873 samples=7701 time=1.71s
+  rho:c(t) bounds: 0:3 1:3 2:3 3:3 4:-2 5:-2 6:-5 7:-5 8:-8 9:-8 10:-8 11:-8
+CADRES 6 3 0 17649 186287 -3 [0, 0, 0, 3, 0, 4, 5] queries [('0', -3), ('1/48', -3), ('1/24', -3), ('1/16', -3), ('1/12', -3), ('5/48', -3), ('1/8', -3), ('7/48', -3), ('1/6', -3)]
+CAD PASS Q=6 prof=0 M=47 Mp=-3 LB=-12 Rmax=8 global_minC=-3 cells=17649 samples=186287 time=48.65s
+  rho:c(t) bounds: 0:-3 1:-3 2:-3 3:-3 4:-3 5:-3 6:-3 7:-3 8:-3
+CADRES 6 3 1 9733 63363 0 [0, 0, 0, 3, 0, 4, 4] queries [('0', 6), ('1/48', 6), ('1/24', 6), ('1/16', 6), ('1/12', 6), ('5/48', 6), ('1/8', 3), ('7/48', 3), ('1/6', 3), ('3/16', 3), ('5/24', 3), ('11/48', 3), ('1/4', 3), ('13/48', 3), ('7/24', 3), ('5/16', 0), ('1/3', 0)]
+CAD PASS Q=6 prof=1 M=47 Mp=2 LB=-15 Rmax=16 global_minC=0 cells=9733 samples=63363 time=16.71s
+  rho:c(t) bounds: 0:6 1:6 2:6 3:6 4:6 5:6 6:3 7:3 8:3 9:3 10:3 11:3 12:3 13:3 14:3 15:0 16:0
+CADRES 6 3 2 2255 10345 0 [0, 0, 0, 0, 3, 0, 4] queries [('0', 0), ('1/48', 0), ('1/24', 0), ('1/16', 0), ('1/12', 0), ('5/48', 0), ('1/8', 0), ('7/48', 0), ('1/6', 0), ('3/16', 0), ('5/24', 0), ('11/48', 0), ('1/4', 0), ('13/48', 0), ('7/24', 0), ('5/16', 0), ('1/3', 0)]
+CAD PASS Q=6 prof=2 M=47 Mp=-1 LB=-18 Rmax=16 global_minC=0 cells=2255 samples=10345 time=2.43s
+  rho:c(t) bounds: 0:0 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0
+CADRES 7 3 0 49257 637809 -10 [0, 0, 3, 0, 4, 5, 6, 7] queries [('0', -3), ('1/91', -3), ('2/91', -3), ('3/91', -3), ('4/91', -3), ('5/91', -4), ('6/91', -7), ('1/13', -10), ('8/91', -10), ('9/91', -10), ('10/91', -10), ('11/91', -10), ('12/91', -10), ('1/7', -10), ('2/13', -10), ('15/91', -10)]
+CAD PASS Q=7 prof=0 M=90 Mp=-3 LB=-19 Rmax=15 global_minC=-10 cells=49257 samples=637809 time=183.32s
+  rho:c(t) bounds: 0:-3 1:-3 2:-3 3:-3 4:-3 5:-4 6:-7 7:-10 8:-10 9:-10 10:-10 11:-10 12:-10 13:-10 14:-10 15:-10
+CADRES 7 3 1 28149 222255 -2 [0, 0, 0, 2, 2, 2, 3, 5] queries [('0', 6), ('1/91', 6), ('2/91', 3), ('3/91', 3), ('4/91', 3), ('5/91', 3), ('6/91', 2), ('1/13', 2), ('8/91', 2), ('9/91', 2), ('10/91', 2), ('11/91', 2), ('12/91', 1), ('1/7', -2), ('2/13', -2), ('15/91', -2), ('16/91', -2), ('17/91', -2), ('18/91', -2), ('19/91', -2), ('20/91', -2), ('3/13', -2), ('22/91', -2), ('23/91', -2), ('24/91', -2), ('25/91', -2), ('2/7', -2), ('27/91', -2), ('4/13', -2), ('29/91', -2)]
+CAD PASS Q=7 prof=1 M=90 Mp=5 LB=-76/3 Rmax=29 global_minC=-2 cells=28149 samples=222255 time=67.75s
+  rho:c(t) bounds: 0:6 1:6 2:3 3:3 4:3 5:3 6:2 7:2 8:2 9:2 10:2 11:2 12:1 13:-2 14:-2 15:-2 16:-2 17:-2 18:-2 19:-2 20:-2 21:-2 22:-2 23:-2 24:-2 25:-2 26:-2 27:-2 28:-2 29:-2
+CADRES 7 3 2 8469 47559 -15 [0, 0, 0, 0, 3, 0, 4, 5] queries [('0', -1), ('1/91', -1), ('2/91', -1), ('3/91', -1), ('4/91', -1), ('5/91', -1), ('6/91', -1), ('1/13', -1), ('8/91', -3), ('9/91', -3), ('10/91', -3), ('11/91', -9), ('12/91', -9), ('1/7', -9), ('2/13', -12), ('15/91', -12), ('16/91', -15), ('17/91', -15), ('18/91', -15), ('19/91', -15), ('20/91', -15), ('3/13', -15), ('22/91', -15), ('23/91', -15), ('24/91', -15), ('25/91', -15), ('2/7', -15), ('27/91', -15), ('4/13', -15)]
+CAD PASS Q=7 prof=2 M=90 Mp=-1 LB=-30 Rmax=28 global_minC=-15 cells=8469 samples=47559 time=12.62s
+  rho:c(t) bounds: 0:-1 1:-1 2:-1 3:-1 4:-1 5:-1 6:-1 7:-1 8:-3 9:-3 10:-3 11:-9 12:-9 13:-9 14:-12 15:-12 16:-15 17:-15 18:-15 19:-15 20:-15 21:-15 22:-15 23:-15 24:-15 25:-15 26:-15 27:-15 28:-15
+EXACT Q4..Q7 N3 CAD VERIFICATION PASSED
+== 7. Assembly arithmetic check ==
+ASSEMBLY PASS Q=4 prof=0 M=18 Mp=-1 LB=-1 Rmax=-1 (LB+Rmax+1=-1 > -2)
+ASSEMBLY PASS Q=4 prof=1 M=18 Mp=2 LB=-4 Rmax=5 (LB+Rmax+1=2 > 1)
+ASSEMBLY PASS Q=4 prof=2 M=18 Mp=0 LB=-7 Rmax=6 (LB+Rmax+1=0 > -1)
+ASSEMBLY PASS Q=5 prof=0 M=49 Mp=-1 LB=-6 Rmax=4 (LB+Rmax+1=-1 > -2)
+ASSEMBLY PASS Q=5 prof=1 M=49 Mp=3 LB=-9 Rmax=11 (LB+Rmax+1=3 > 2)
+ASSEMBLY PASS Q=5 prof=2 M=49 Mp=0 LB=-12 Rmax=11 (LB+Rmax+1=0 > -1)
+ASSEMBLY PASS Q=6 prof=0 M=47 Mp=-3 LB=-12 Rmax=8 (LB+Rmax+1=-3 > -4)
+ASSEMBLY PASS Q=6 prof=1 M=47 Mp=2 LB=-15 Rmax=16 (LB+Rmax+1=2 > 1)
+ASSEMBLY PASS Q=6 prof=2 M=47 Mp=-1 LB=-18 Rmax=16 (LB+Rmax+1=-1 > -2)
+ASSEMBLY PASS Q=7 prof=0 M=90 Mp=-3 LB=-19 Rmax=15 (LB+Rmax+1=-3 > -4)
+ASSEMBLY PASS Q=7 prof=1 M=90 Mp=5 LB=-76/3 Rmax=29 (LB+Rmax+1=14/3 > 4)
+ASSEMBLY PASS Q=7 prof=2 M=90 Mp=-1 LB=-30 Rmax=28 (LB+Rmax+1=-1 > -2)
+ASSEMBLY ARITHMETIC PASSED
+ALL M2 VERIFICATIONS PASSED
+EXIT=0

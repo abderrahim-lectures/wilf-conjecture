@@ -1,0 +1,13 @@
+# Certificates and verifiers for Paper 12 (wilf-depth10-threshold)
+
+Exact rational dual certificates, cap certificates and search programs for the corrected general-profile bounds at depths 10 to 17 (base packages at depth 10: 1,360,408 profile-cell cases; the 720,216-case package for 3 <= n <= 9; depths 11 and 12: 378,224 cases and the residual profiles; depth 13: 6,952,440 cases; depths 16 and 17; the cap table for q = 17..26), the top-layer checks and the strong-failure threshold witness.
+
+All commands run from this directory (`checks/depth10-threshold/`).
+
+- Depth-10 base package: `bash research/corrected-general-q10/verify.sh` (manifest `research/corrected-general-q10/SHA256SUMS`); individual steps in `research/corrected-general-q10/verify.sh`.
+- Depths 11 and 12: `bash research/corrected-q1112/verify.sh`; audits in `research/corrected-q1112-2/verify.sh` and `research/corrected-q1112-3/`.
+- Depth-10 certificate package from the top-heavy-exclusion swarm: `cd .ultramath/smxwhtr8z/m2 && python3 audit_q10.py q10_B10_certs_n3_8.jsonl.gz q10_B10_certs_n9.jsonl.gz`.
+- Depth-17 cap and profile dual records: `research/corrected-q1112-3/` and `.ultramath/smxxp7k8a/m6/` (`certs/cap_certs.jsonl`, `certs/new_q17.jsonl.gz`, `certs/new_q17_extra.jsonl.gz`); verifier `python3 .ultramath/smxxp7k8a/m6/scripts/verify_new.py`.
+- Member verifiers for the auxiliary packages are under `.ultramath/smxx1gps0/`, `.ultramath/smxx1hage/`, `.ultramath/smxwy35aq/` and `.ultramath/smxy1oera/` (scripts in each member directory).
+
+`SHA256SUMS` lists the checksum of every file in this directory. Compiled binaries, CNF scratch files, transcripts and logs are not included; the scripts regenerate them.
