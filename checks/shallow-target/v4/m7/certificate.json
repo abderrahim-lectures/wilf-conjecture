@@ -1,0 +1,114 @@
+{
+  "kunz_box": {
+    "c_minimal_generator_rows": 2766,
+    "cgen_F0_rows": 0,
+    "cgen_Fle1_rows": 0,
+    "cgen_minF_example": {
+      "A": [
+        0,
+        5,
+        10,
+        7
+      ],
+      "F": 2,
+      "W0": 1,
+      "c": 7,
+      "e": 3,
+      "ell": 3,
+      "m": 4,
+      "n": 2,
+      "ptop": 1,
+      "q": 2,
+      "rho": 1
+    },
+    "cgen_min_F": 2,
+    "cgen_min_W0": 1,
+    "cgen_ptop_zero": 0,
+    "equality_F0_rows": 13,
+    "equality_F0_with_ptop_pos": 0,
+    "range": "2<=m<=7, 1<=k_r<=6",
+    "target_violations": 0,
+    "valid_rows": 14016
+  },
+  "n1_parents": {
+    "checked_children": 7105,
+    "m_range": "2..15",
+    "min_child_F": 0,
+    "negative_child_F": 0,
+    "q_range": "2..8",
+    "rho_range": "0..m-2"
+  },
+  "sharp_families": {
+    "family_A": {
+      "F": 2,
+      "W0": 1,
+      "c": 7,
+      "ell": 3,
+      "m": 4,
+      "q": 2
+    },
+    "family_A_all_F2": true,
+    "family_A_checked_m_range": "4..80",
+    "family_A_last": {
+      "F": 2,
+      "W0": 1,
+      "c": 6239,
+      "ell": 3081,
+      "m": 80,
+      "q": 78
+    },
+    "family_B": {
+      "F_child": 0,
+      "F_parent": 1,
+      "c_parent": 8,
+      "m": 4,
+      "q": 2,
+      "r": 0,
+      "x": 11
+    },
+    "family_B_all_parentF1_childF0": true,
+    "family_B_checked_m_range": "4..80",
+    "family_B_last": {
+      "F_child": 0,
+      "F_parent": 1,
+      "c_parent": 6240,
+      "m": 80,
+      "q": 78,
+      "r": 0,
+      "x": 6319
+    }
+  },
+  "tree_box": {
+    "cgen_min_F_in_box": 2,
+    "edge_formula_failures": 0,
+    "edges_checked": 92931,
+    "max_genus": 20,
+    "min_edge_dF": -12,
+    "min_edge_example": {
+      "child_B": [
+        0,
+        40,
+        20
+      ],
+      "dF": -12,
+      "delta": 2,
+      "parent_A": [
+        0,
+        37,
+        20
+      ],
+      "q": 12,
+      "r": 0,
+      "x": 37
+    },
+    "minimal_genus_counterexample_typeII_edges": 0,
+    "minimal_genus_counterexample_typeI_edges": 0,
+    "negative_F_edges": 20928,
+    "nodes_in_cache": 93141,
+    "r0_edges_with_0_le_FP_le_q_plus_1": 111,
+    "r0_lowparent_FS_eq_0": 22,
+    "r0_lowparent_min_FS": 0,
+    "truncation_formula_failures": 0,
+    "truncations_checked": 42059
+  }
+}

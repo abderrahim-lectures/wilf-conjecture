@@ -1,4 +1,4 @@
-% Version: v11 (2026-12-22) - type-I n<=15, frontiers |L|>=36 at q=5 and |L|>=38 at q=6, K=8 open signatures excluded
+% Version: v12 (2026-12-22) - frontiers |L|>=40,46,49,53 at q=7,8,9,10
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these boundaries)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{11}
+\newcommand{\paperversion}{12}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -58,11 +58,11 @@ Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conduc
 Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W(S)=|P|\,|L|-c$.
 A minimal-depth counterexample to Wilf's conjecture is a semigroup with $W(S)<0$ whose conductor truncation has nonnegative Wilf number.
 We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge36$, and every one with $q=6$ satisfies $|L|\ge38$.
-At depths seven, eight, nine and ten every minimal-depth counterexample satisfies $|L|\ge37$, $|L|\ge42$, $|L|\ge45$ and $|L|\ge49$.
+At depths seven, eight, nine and ten every minimal-depth counterexample satisfies $|L|\ge40$, $|L|\ge46$, $|L|\ge49$ and $|L|\ge53$.
 More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,31$, or of depth $6$ with $|L|=18,\dots,35$, satisfies the necessary top-heavy signature conditions.
 The proof enumerates the signatures and runs a level-freezing exact search over the choices of primitive residues.
 We prove that every row of the fifteen signature tables admits no realized signature.
-We apply a Hilbert--Macaulay linear-programming obstruction and the same search to exclude ten further cells: $|L|=25,\dots,30$ at depth $5$ and $|L|=29,\dots,32$ at depth $6$. We exclude the six cells $(q,|L|)=(5,32),(5,33),(5,34),(5,35),(6,36),(6,37)$ by the same method with two sound search prunings.
+We apply a Hilbert--Macaulay linear-programming obstruction and the same search to exclude ten further cells: $|L|=25,\dots,30$ at depth $5$ and $|L|=29,\dots,32$ at depth $6$. We exclude the six cells $(q,|L|)=(5,32),(5,33),(5,34),(5,35),(6,36),(6,37)$ by the same method with two sound search prunings. We prove that every minimal-depth counterexample satisfies $|L|\ge37$ at $q=7$, $|L|\ge42$ at $q=8$, $|L|\ge45$ at $q=9$ and $|L|\ge49$ at $q=10$. We prove that every minimal-depth counterexample satisfies $|L|\ge40$ at $q=7$, $|L|\ge46$ at $q=8$, $|L|\ge49$ at $q=9$ and $|L|\ge53$ at $q=10$.
 We prove that a rational combination of the type constraints with nonnegative coefficients and a strictly negative constant rules out a signature.
 We prove that every nonzero level-$\ell$ primitive is Ap\'ery and that the number of residues in $I_\ell$ equals $d_\ell=\alpha_\ell-p_\ell$.
 We prove that the number of top-level primitives equals $\#\{r:\operatorname{dist}(r)>\operatorname{tail}(r)\}=p_q$.
@@ -134,7 +134,7 @@ there is no numerical semigroup $S$ of depth $q$ and $|L(S)|=L_0$ whose invarian
 
 The second statement excludes the next cases by a level-freezing search. Theorem \ref{thm:extfrontier} in Section \ref{sec:freezing} states it.
 
-We derive Theorem \ref{thm:boundary} from Theorem \ref{thm:empty}, Theorem \ref{thm:extfrontier}, Theorem \ref{thm:lpfrontier}, Theorem \ref{thm:nextcells} and Theorem \ref{thm:cell635}. A minimal-depth counterexample satisfies (N1)--(N5) by Lemma \ref{prop:N1N3} and Lemma \ref{prop:N4} below, and the sharpened capacity by Proposition \ref{prop:sharpcap}. At depth $5$ the sparse range excludes $|L|\le14$, Theorem \ref{thm:empty} excludes $15\le|L|\le20$, Theorem \ref{thm:extfrontier} excludes $21\le|L|\le26$, Theorem \ref{thm:lpfrontier} excludes $27\le|L|\le30$, and Theorem \ref{thm:nextcells} excludes $31$. At depth $6$ the sparse range excludes $|L|\le17$, Theorem \ref{thm:empty} excludes $18\le|L|\le26$, Theorem \ref{thm:extfrontier} excludes $27\le|L|\le30$, Theorem \ref{thm:lpfrontier} excludes $31$ and $32$, Theorem \ref{thm:nextcells} excludes $33$ and $34$, and Theorem \ref{thm:cell635} excludes $35$. At depths seven to ten, Theorem \ref{thm:frontier710} excludes every $|L|$ below $37,42,45,49$.
+We derive Theorem \ref{thm:boundary} from Theorem \ref{thm:empty}, Theorem \ref{thm:extfrontier}, Theorem \ref{thm:lpfrontier}, Theorem \ref{thm:nextcells} and Theorem \ref{thm:cell635}. A minimal-depth counterexample satisfies (N1)--(N5) by Lemma \ref{prop:N1N3} and Lemma \ref{prop:N4} below, and the sharpened capacity by Proposition \ref{prop:sharpcap}. At depth $5$ the sparse range excludes $|L|\le14$, Theorem \ref{thm:empty} excludes $15\le|L|\le20$, Theorem \ref{thm:extfrontier} excludes $21\le|L|\le26$, Theorem \ref{thm:lpfrontier} excludes $27\le|L|\le30$, and Theorem \ref{thm:nextcells} excludes $31$. At depth $6$ the sparse range excludes $|L|\le17$, Theorem \ref{thm:empty} excludes $18\le|L|\le26$, Theorem \ref{thm:extfrontier} excludes $27\le|L|\le30$, Theorem \ref{thm:lpfrontier} excludes $31$ and $32$, Theorem \ref{thm:nextcells} excludes $33$ and $34$, and Theorem \ref{thm:cell635} excludes $35$. At depths seven to ten, Theorem \ref{thm:frontier710v12} excludes every $|L|$ below $40,46,49,53$.
 
 We also correct a divisor screen of Kneser type that was used for the residual type-I signatures at depth four. The screen requires a level-set inequality for every admissible divisor of $m$. The theorem of Kneser gives the inequality only for the order of the actual stabilizer. Lemma \ref{lem:kneserscreen} states the valid minimum screen and a realizable counterexample to the all-divisor form.
 
@@ -1465,6 +1465,30 @@ total & & 7 & 58 & 13\,049\,230 & 2\,258\,105\,872
 \caption{Exact minimal-depth frontier cells at depths seven to ten. Every search reports leaves $=0$, valid $=0$ and found $=0$.}\label{tab:frontier710}
 \end{table}
 
+We next extend the depth-seven to depth-ten frontiers.
+
+\begin{theorem}
+\label{thm:frontier710v12}
+Every minimal-depth counterexample $S$ to the conjecture of Wilf satisfies $|L(S)|\ge40$ at $q=7$, $|L(S)|\ge46$ at $q=8$, $|L(S)|\ge49$ at $q=9$ and $|L(S)|\ge53$ at $q=10$.
+\end{theorem}
+
+\begin{proof}
+Theorem \ref{thm:frontier710} gives the earlier frontier. We exclude the fifteen cells $(7,37),(7,38),(7,39)$, $(8,42),(8,43),(8,44),(8,45)$, $(9,45),(9,46),(9,47),(9,48)$, $(10,49),(10,50),(10,51),(10,52)$. For every cell the exact necessary-condition enumeration produces the row list, and the level-freezing search reports leaves $=0$, valid $=0$ and found $=0$. Table \ref{tab:frontier710v12} records the totals. Three independent exact enumerators give byte-identical row lists in every cell, and a third row verifier accepts every row. The totals are $61\,030\,491$ rows and $30\,743\,171\,889$ nodes. The cell $(7,40)$ was not searched and is left open.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{*{5}{r}}
+$q$ & cells & rows & nodes & frontier\\ \hline
+7 & 37,38,39 & 6\,462\,746 & 9\,810\,984\,020 & 40\\
+8 & 42,43,44,45 & 17\,179\,703 & 11\,361\,900\,243 & 46\\
+9 & 45,46,47,48 & 17\,587\,723 & 5\,401\,770\,248 & 49\\
+10 & 49,50,51,52 & 19\,800\,319 & 4\,168\,517\,378 & 53\\
+\end{tabular}
+\caption{Exact frontier cells at depths seven to ten for Theorem \ref{thm:frontier710v12}. Every search reports leaves $=0$, valid $=0$ and found $=0$.}\label{tab:frontier710v12}
+\end{table}
+
 \section{Infinite formal top-heavy signatures}
 \label{sec:formal}
 
@@ -1994,7 +2018,7 @@ We check the multi-step truncation identities of Lemma \ref{lem:truncchain} and 
 
 We record the checks for the cell $(6,35)$ and the six cells $(5,32)$ through $(6,37)$. For $(6,35)$ the enumeration gives $1\,898\,368$ rows, and an independent re-enumeration matches by SHA-256. The linear program checks $49\,159$ exact rational certificates with zero bad rows. The sharpened-window and width linear programs leave $11\,802$ rows. The search visits $64\,090\,197$ nodes with leaves $=0$, valid $=0$ and found $=0$. For the six further cells the exact enumeration gives $20\,199\,404$ rows and the LP produces $389\,996$ certificates; the sharpened-window and width programs give $61\,701$ and $14\,621$ certificates. The search covers all $71\,658$ remaining rows over $927\,676\,186$ nodes and reports leaves $=0$, valid $=0$ and found $=0$. All $466\,318$ certificates re-check with no bad case. The two new prunings are checked on $1\,109$ exhaustive small-$m$ controls and $4\,000$ random positive controls. The earlier fast-$3$ search path is unsound (it misses $77$ of $3\,771$ valid control rows) and is not used.
 
-We record the checks for the $q=7,8,9,10$ frontiers. All $65$ cells total $13\,049\,230$ rows and $2\,258\,105\,872$ nodes, and every search log reports leaves $=0$, valid $=0$ and found $=0$. All $137$ SHA-256 sums verify. A second independent enumeration from the defining identities matches in all $65$ cells. The zero-row boundary cells are the seven listed in Theorem \ref{thm:frontier710}. The profile bounds at depths seven to ten and the sparse bounds used in Theorem \ref{thm:frontier710} are recalled inputs of the series. The check recorded here is the exact row enumeration and search.
+We record the checks for the $q=7,8,9,10$ frontiers. The $65$ cells of Theorem \ref{thm:frontier710} total $13\,049\,230$ rows and $2\,258\,105\,872$ nodes, and every search log reports leaves $=0$, valid $=0$ and found $=0$. A second independent enumeration matches in all $65$ cells. The zero-row boundary cells are the seven listed there. For Theorem \ref{thm:frontier710v12} the fifteen further cells total $61\,030\,491$ rows and $30\,743\,171\,889$ nodes, with leaves $=0$, valid $=0$ and found $=0$ in every cell. Three exact enumerators give byte-identical lists and a row verifier accepts every row. The next cell $(7,40)$ was not attempted.
 
 The polynomial checks for Propositions \ref{prop:sigmalp}--\ref{prop:lpfamily} use exact rational and integer arithmetic. So the additive inequality passes $4\,875$ exact validation cases. The checks for the constant $3$ use exact integer and symbolic arithmetic. The combinatorics for $\tau\le20$ covers $1\,048\,555$ cases, the semigroup checks cover $2\,441$ cases, the family checks cover $q=4,5,6$ and $a\le12$, and the polynomial identities are checked by exact algebra. The non-realisability verifier checks the closed forms, the polynomial inequality and the integer inequalities. It also checks the $q=4$, $A=4$ member over all $\binom{34}{4}=46\,376$ offset sets, with $324$ level-count matches and none with $p=(5,0,0,0)$. The saturation checks confirm the union-size identity for $2\le m\le12$ and $2\le s\le8$. They confirm non-existence for $(q,A)$ in $\{(3,2),(3,3),(4,2),(4,3),(5,2),(5,3),(6,2),(6,3),(7,2)\}$, including $341\,055$ subsets at $(6,3)$. The saturation hypothesis is sharp: $S=\langle13,19,21,22\rangle$ has $q=4$, $A=3$ and $\alpha=(1,3,0,6,3)$. We find that the $A=4$ members of the family of Definition \ref{def:lpfamily} are excluded by exact searches that visit $52\,359$, $916\,894$ and $10\,009\,124$ nodes.
 
@@ -2006,7 +2030,7 @@ We record the checks for Theorem \ref{thm:q4frontier}. For $4\le L\le12$ the enu
 
 We record the checks for the multiplicity-thirty-three box. The verifier checks the five new cells and the $84$ chunk input hashes of $(10,32)$. It also checks the four row-list hashes of $(q,33)$, the search logs and the totals $67\,312\,272$ rows and $7\,260\,950\,148$ nodes. The two pruning rules are checked against the baseline on chunk $0$ and on $695$ actual semigroups. All search logs report leaves $=0$, valid $=0$ and found $=0$. The exact checkers and reports are published with the paper.
 
-We collect the open frontier as follows. We leave next the cases $|L|=36$ at $q=5$ and $|L|=38$ at $q=6$. We leave open general top-heavy exclusion at $q=5,6$ for all $|L|$. We leave open type-I exclusion at $q=4$ for $n\ge16$. We leave open critical-edge types I and II in general. We leave open the concentrated classification for $K=6$ and $K\ge9$. For $K=8$, Theorem \ref{thm:k8open} excludes the $115$ open signatures and the earlier bounds exclude the rest of the forced-both signatures. The $189$ non-forced signatures with near-miss witnesses were not searched for separate $p_4=0$ realizations with $W<0$. For $K=9$, there are $299$ signatures and $4\,163$ $\rho$-cases without a search. The case $K\ge10$ remains open. We leave open near-miss realizability with $p_4\ge2$ for the four $K=7$ signatures. We leave open the direct Kunz search beyond $m=31$ at $q=7,\dots,10$, and the cell $q=10$, $m=32$. We leave open the depth-four cells with $|L|\ge30$; the cell $(4,30)$ has $341$ width-feasible rows. We leave open the direct Kunz search for $m\ge34$ at $q=7,8,9,10$, the exact optimal constant under actual $W<0$, and the existence of a level-one concentrated semigroup with $W<0$. We leave open the completion inequality and the conjecture of Wilf itself.
+We collect the open frontier as follows. We leave next the cases $|L|=36$ at $q=5$ and $|L|=38$ at $q=6$. We leave open general top-heavy exclusion at $q=5,6$ for all $|L|$. We leave open type-I exclusion at $q=4$ for $n\ge16$. We leave open critical-edge types I and II in general. We leave open the concentrated classification for $K=6$ and $K\ge9$. For $K=8$, Theorem \ref{thm:k8open} excludes the $115$ open signatures and the earlier bounds exclude the rest of the forced-both signatures. The $189$ non-forced signatures with near-miss witnesses were not searched for separate $p_4=0$ realizations with $W<0$. For $K=9$, there are $299$ signatures and $4\,163$ $\rho$-cases without a search. The case $K\ge10$ remains open. We leave open near-miss realizability with $p_4\ge2$ for the four $K=7$ signatures. We leave open the direct Kunz search beyond $m=31$ at $q=7,\dots,10$, and the cell $q=10$, $m=32$. We leave open the depth-four cells with $|L|\ge30$; the cell $(4,30)$ has $341$ width-feasible rows. We leave open the cell $(7,40)$ and the layers beyond the frontiers $40,46,49,53$ at depths seven to ten. We leave open the direct Kunz search for $m\ge34$ at $q=7,8,9,10$, the exact optimal constant under actual $W<0$, and the existence of a level-one concentrated semigroup with $W<0$. We leave open the completion inequality and the conjecture of Wilf itself.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

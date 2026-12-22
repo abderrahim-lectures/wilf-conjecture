@@ -1,0 +1,231 @@
+{
+ "all_checks_passed": true,
+ "cpp_output_files_checked": 4,
+ "small_box": {
+  "C1_violations": 0,
+  "Delta_ge_qm1_violations": 0,
+  "Dq_ge_q_violations": 0,
+  "equality_T_family": 30,
+  "equality_e2_rho0": 5,
+  "equality_examples_first": [
+   [
+    2,
+    1,
+    0,
+    2,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   [
+    2,
+    2,
+    0,
+    2,
+    0,
+    0,
+    [
+     2
+    ]
+   ],
+   [
+    2,
+    3,
+    0,
+    2,
+    0,
+    0,
+    [
+     3
+    ]
+   ],
+   [
+    2,
+    4,
+    0,
+    2,
+    0,
+    0,
+    [
+     4
+    ]
+   ],
+   [
+    2,
+    5,
+    0,
+    2,
+    0,
+    0,
+    [
+     5
+    ]
+   ],
+   [
+    3,
+    1,
+    0,
+    3,
+    0,
+    0,
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    3,
+    2,
+    0,
+    2,
+    1,
+    1,
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    3,
+    2,
+    0,
+    3,
+    0,
+    0,
+    [
+     2,
+     2
+    ]
+   ],
+   [
+    3,
+    4,
+    0,
+    2,
+    1,
+    2,
+    [
+     2,
+     4
+    ]
+   ],
+   [
+    3,
+    3,
+    0,
+    3,
+    0,
+    0,
+    [
+     3,
+     3
+    ]
+   ]
+  ],
+  "equality_other": 0,
+  "open_e_lt_s": 44,
+  "open_equalities": 2,
+  "open_equality_other": 0,
+  "open_min_slack": 0,
+  "open_new_band_rows": 10,
+  "open_violations": 0,
+  "total": 6163
+ },
+ "threshold_equivalence_grid": 1289340,
+ "witnesses": {
+  "equality_T_family_m4_q4": {
+   "C1_slack": 0,
+   "Dq": 0,
+   "L": 4,
+   "W": 0,
+   "c": 16,
+   "e": 4,
+   "gens": [
+    4,
+    17,
+    18,
+    19
+   ],
+   "m": 4,
+   "q": 4,
+   "rho": 0,
+   "s": 0
+  },
+  "equality_e2_rho0_7_8": {
+   "C1_slack": 0,
+   "Delta": 15,
+   "Dq": 15,
+   "L": 21,
+   "W": 0,
+   "c": 42,
+   "e": 2,
+   "gens": [
+    7,
+    8
+   ],
+   "m": 7,
+   "q": 6,
+   "rho": 0,
+   "s": 5
+  },
+  "new_band_witness_50": {
+   "C1_slack": 710,
+   "Delta": 74,
+   "Dq": 87,
+   "W": 593,
+   "c": 187,
+   "e": 10,
+   "gens": [
+    50,
+    52,
+    55,
+    56,
+    69,
+    70,
+    77,
+    85,
+    94,
+    98
+   ],
+   "m": 50,
+   "q": 4,
+   "rho": 13,
+   "s": 40
+  },
+  "new_band_witness_60": {
+   "C1_slack": 760,
+   "Delta": 79,
+   "Dq": 96,
+   "L": 83,
+   "W": 607,
+   "band_lhs": 200,
+   "band_rhs": 200,
+   "c": 223,
+   "e": 10,
+   "g": 140,
+   "gens": [
+    60,
+    62,
+    66,
+    67,
+    83,
+    84,
+    92,
+    105,
+    114,
+    118
+   ],
+   "m": 60,
+   "n": 10,
+   "pq": 0,
+   "q": 4,
+   "rho": 17,
+   "s": 50,
+   "type": 22,
+   "zhai_lhs": 306,
+   "zhai_rhs": 472
+  }
+ }
+}

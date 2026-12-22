@@ -1,4 +1,4 @@
-% Version: v8 (2026-12-22) - middle-depth frontier through C = 51, small-depth frontier through q = 18; cite the depth-4 and depth-5 frontier in the smallq45 proof
+% Version: v9 (2026-12-22) - small-depth frontier through q = 18 extended at q = 10, 11, 12
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,7 +40,7 @@
 \allowdisplaybreaks
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
-\newcommand{\paperversion}{8}
+\newcommand{\paperversion}{9}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -58,7 +58,7 @@ Write $L=S\cap[0,c)$, $n=|P\cap L|$ and $q=\lceil c/m\rceil$.
 The completion inequality relates the Wilf number $W(S)=|P|\,|L|-c$ to the arithmetic of $|L|$ and $c$.
 We prove that every numerical semigroup with $|L|\le3q-1$ satisfies the completion inequality. We prove the completion inequality at $q=5$ through $|L|\le21$ and at $q=6,7,8,9$ through $|L|\le(27,31,35,39)$.
 We prove that every semigroup with $q\ge12$ and $|L|\le2q+18$ satisfies it, and every one with $q\ge10$ and $|L|\le2q+13$.
-We prove that every semigroup with $q\ge26$ and $|L|\le2q+50$ satisfies it, and we give the small-depth frontier for $4\le q\le25$, including $|L|\le19$ at every depth. We prove it for every numerical semigroup with $6\le q\le18$ and $|L|\le(25,27,33,34,44,47,51,53,56,59,62,65,68)$ at $q=6,\dots,18$.
+We prove that every semigroup with $q\ge26$ and $|L|\le2q+50$ satisfies it, and we give the small-depth frontier for $4\le q\le25$, including $|L|\le19$ at every depth. We prove it for every numerical semigroup with $6\le q\le18$ and $|L|\le(25,27,33,34,45,48,52,53,56,59,62,65,68)$ at $q=6,\dots,18$.
 For $q\ge41$, $k\in\{2,3,4\}$ and $A_2\le2A_1+2$, we prove the dominance-failing inequality
 \[
 \binom{k+1}{2}+R\sum_{i=1}^k g(A_i)\ \le\ \frac{20(\Delta_0+R)}{q+\Delta_0+R}
@@ -905,19 +905,34 @@ satisfies $W(S)\ge0$. Equivalently every counterexample with $6\le q\le18$ has
 Theorems \ref{thm:smallq69}, \ref{thm:smallq59}, \ref{thm:frontier1018} and \ref{thm:smallnext} cover the earlier layers. For the $36$ new contiguous layers the exact reduction enumerates $1\,268\,117$ partitions. It finds $33\,358$ crude negative $(\lambda,m)$ pairs and kills $19\,904$ by $B_{\mathrm{match}}$ and $7\,638$ by the structural lemmas. It leaves $5\,816$ residual pairs. The $118\,959$ exact CNF tasks are all solved: $117\,459$ UNSAT and $1\,500$ empty before the SAT step, with no SAT model. The verifier rescans $41$ layers and checks exact record coverage. It re-derives all $1\,500$ empty records and re-solves a sample of $140$ tasks. It matches $61\,950$ common tasks against independent earlier artifacts with zero status conflicts. Hence $W(S)\ge0$ in all layers. The next layers $(4,21)$, $(5,22)$, $(10,45)$, $(11,48)$, $(12,52)$ are not claimed here.
 \end{proof}
 
+We next close the nine next layers at depths ten to eighteen.
+
+\begin{theorem}
+\label{thm:smallv9}
+Every numerical semigroup $S$ with $10\le q(S)\le18$ and
+\[
+|L(S)|\le(45,48,52,53,56,59,62,65,68)\qquad(q=10,\dots,18)
+\]
+satisfies $W(S)\ge0$. Equivalently every counterexample with $10\le q\le18$ has $|L|\ge(46,49,53,54,57,60,63,66,69)$.
+\end{theorem}
+
+\begin{proof}
+Theorem \ref{thm:smallv8} covers the earlier layers. The exact scan over the nine new layers covers $500\,874$ partitions and $35\,169$ exact Kunz-CNF tasks. Every task is UNSAT or empty before the SAT step, and there is no SAT model. The verifier re-derives the CNF records and checks a sample with an independent solver. Hence $W(S)\ge0$ in every layer.
+\end{proof}
+
 We record the resulting small-depth frontier.
 
 \begin{corollary}
 \label{cor:smallfrontier}
 For $4\le q\le25$ put $L_{\max}(q)=2q+C_q$, where
 \[
-(C_q)_{q=4}^{25}=(12,11,13,13,17,16,24,25,27,27,28,29,30,31,32,51,51,51,51,51,51,51).
+(C_q)_{q=4}^{25}=(12,11,13,13,17,16,25,26,28,27,28,29,30,31,32,51,51,51,51,51,51,51).
 \]
 Then every numerical semigroup with $4\le q\le25$ and $|L|\le L_{\max}(q)$ satisfies $W(S)\ge0$.
 \end{corollary}
 
 \begin{proof}
-For $4\le q\le18$ the bound is the exact partition evaluation of \eqref{eq:B3margin} at the critical multiplicity, together with Theorems \ref{thm:smallq45}, \ref{thm:smallq69}, \ref{thm:smallq59}, \ref{thm:frontier1018}, \ref{thm:smallnext} and \ref{thm:smallv8}.
+For $4\le q\le18$ the bound is the exact partition evaluation of \eqref{eq:B3margin} at the critical multiplicity, together with Theorems \ref{thm:smallq45}, \ref{thm:smallq69}, \ref{thm:smallq59}, \ref{thm:frontier1018}, \ref{thm:smallnext}, \ref{thm:smallv8} and \ref{thm:smallv9}.
 For $19\le q\le25$ the bound is Theorem \ref{thm:mid2q51}.
 The values agree with Theorem \ref{thm:sparse25} when $C_q\ge q-1$ and improve it otherwise.
 \end{proof}
@@ -931,7 +946,7 @@ Every counterexample to the conjecture of Wilf satisfies $|L|\ge21$ and
 |L|\ge
 \begin{cases}
 21,22,26,28,34,35,&q=4,\dots,9,\\
-45,48,52,54,57,60,63,66,69,&10\le q\le18,\\
+46,49,53,54,57,60,63,66,69,&10\le q\le18,\\
 90,92,94,96,98,100,102,&19\le q\le25,\\
 2q+51,&26\le q\le40,\\
 142,&q=41,\\
@@ -942,7 +957,7 @@ Every counterexample to the conjecture of Wilf satisfies $|L|\ge21$ and
 \end{corollary}
 
 \begin{proof}
-For $q\le3$ we have $W_0(S)\ge0$ by Theorem \ref{thm:depth3}. For $4\le q\le25$ use Corollary \ref{cor:smallfrontier}, with $L_{\max}(4)=20$ and the values of Theorems \ref{thm:smallq45}, \ref{thm:smallq69}, \ref{thm:frontier1018}, \ref{thm:smallnext}, \ref{thm:smallv8} and \ref{thm:mid2q51}; Corollary \ref{cor:allL19} gives the initial bound $|L|\ge20$.
+For $q\le3$ we have $W_0(S)\ge0$ by Theorem \ref{thm:depth3}. For $4\le q\le25$ use Corollary \ref{cor:smallfrontier}, with $L_{\max}(4)=20$ and the values of Theorems \ref{thm:smallq45}, \ref{thm:smallq69}, \ref{thm:frontier1018}, \ref{thm:smallnext}, \ref{thm:smallv8}, \ref{thm:smallv9} and \ref{thm:mid2q51}; Corollary \ref{cor:allL19} gives the initial bound $|L|\ge20$.
 For $26\le q\le40$ use Corollary \ref{cor:Cfrontier}, which gives $|L|\ge2q+51$.
 For $q=41$ use Theorem \ref{thm:domq41}. For $42\le q\le50$ use Theorem \ref{thm:domq42_50}.
 For $q\ge51$ use Corollary \ref{cor:domfrontier}, which gives $|L|\ge3q+7$.
@@ -1458,7 +1473,7 @@ We check Theorem \ref{thm:mid2q47} by exact integer arithmetic. We record the sc
 
 We check Theorem \ref{thm:mid2q51} by exact integer arithmetic. The verifier recomputes every residual invariant, re-runs the KDC, Svoray and K2 classifications, checks unique exact coverage of all CNF tasks and checks all SHA-256 sums. For $C=48,49,50,51$ it finds $37\,402$, $61\,581$, $93\,000$ and $143\,353$ residual pairs, leaves $13\,786$, $29\,648$, $52\,544$ and $91\,999$ CNF tasks, and every task is UNSAT or empty with no SAT model.
 
-We check Theorem \ref{thm:smallv8} by exact integer computation. The verifier rescans $41$ layers covering $1\,306\,071$ partitions and checks exact record coverage. It re-derives all $1\,500$ empty records and re-solves a $140$-task sample. It matches $61\,950$ common tasks against independent earlier artifacts with zero status conflicts.
+We check Theorem \ref{thm:smallv8} by exact integer computation. The verifier rescans $41$ layers covering $1\,306\,071$ partitions and checks exact record coverage. It re-derives all $1\,500$ empty records and re-solves a $140$-task sample. It matches $61\,950$ common tasks against independent earlier artifacts with zero status conflicts. We check Theorem \ref{thm:smallv9} on the nine next layers at $q=10,\dots,18$: $500\,874$ partitions and $35\,169$ exact Kunz-CNF tasks, all UNSAT or empty.
 
 We check Theorem \ref{thm:smallnext} by the scan of the $15$ layers. We find $1\,283$ residual pairs, and the last five layers have zero residuals. We remove $116$ pairs by the exact filter: $70$ closure, $15$ torsion, $27$ small-small P3 and $4$ Sidon. We keep $1\,167$ pairs, with split $24+468+272+403$. The $q=4$, $|L|=21$ block of Theorem \ref{thm:smallnext} leaves $403$ open residual pairs. We obtain $481+9\,321+6\,909=16\,711$ full-Kunz tasks from the other $764$ pairs. We find $480+9\,306+6\,765=16\,551$ UNSAT tasks and $1+15+144=160$ empty tasks, with no satisfying assignment. For Theorem \ref{thm:smallnext} the next layers $q=6,7,8,9$ at $|L|=23,25,31,32$ give $55,10,27,1$ residual pairs and are not killed by that scan. Theorem \ref{thm:smallq59} closes them together with all remaining layers through $|L|=39$ at $q=9$: $30$ layers, $191\,793$ tasks, $189\,351$ UNSAT and $2\,442$ empty, no witness; the open layer $q=4$, $|L|=21$ keeps $403$ residual pairs and $8\,504$ tasks. Theorem \ref{thm:frontier1018} for the two new layers at $q=10,\dots,18$ uses $798\,968$ partitions and $24\,831$ crude negative pairs. It makes $15\,420$ matching kills and $4\,639$ structural kills, leaves $4\,772$ residuals, and gives $97\,214$ tasks ($96\,542$ UNSAT $+$ $672$ empty).
 
