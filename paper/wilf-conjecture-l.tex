@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-21) - band-polytope bound L_q(n): proofs at (7,3) and (10,3), equality outside the band regime
+% Version: v2 (2026-12-21) - sharp n=2 bound, C1 refutation for all q>=9, and sharpened (16,4) obstruction
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -55,7 +55,7 @@
 \maketitle
 \enlargethispage{6pt}
 \begin{abstract}
-Let $S$ be a numerical semigroup of depth $q$ with multiplicity $m$ and conductor $c$. Write $\rho=qm-c$, $L=S\cap[0,c)$, $n=|P\cap L|$, $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $F=W_0-\rho+nL_p$. For $q\ge4$ and $n\ge1$ put $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})$, $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$ and $L_q(n)=\min_{1\le k\le q}F_k(q,n)$, where $F_k$ is the closed form of the concentrated band minimum. Conjecture L states that $F\ge L_q(n)$ for every numerical semigroup of depth $q\ge4$. We prove $L_q(n)\ge\Bq_q(n)$ and show that $L_q(n)=\Bq_q(n)$ exactly when $q\le6$, $n=1$ or $n\ge q$. We evaluate $L_q$ at seven pairs and find $L_q(n)=\Phi_q(n)>\Bq_q(n)$ there. For $n=3$ we prove a level formula, support and capacity bounds for the band numbers, a band expansion of $F$, and a dual certificate criterion for linear relaxations. These tools give $F\ge-19$ for every depth-seven semigroup with $n=3$, and $F\ge-63$ for every depth-ten semigroup with $n=3$. The first bound is exact and gives $\delta(7,3)=-19=L_7(3)=\Phi_7(3)$, so $\Bq_7(3)+1=-23$ is false. The second bound gives $\Bq_{10}(3)+1=-80$ false and leaves $-63\le\delta(10,3)\le-46$. A shifted-family lemma realizes $F=\Phi_q(n)$ at each of the seven pairs, so equality in Conjecture L holds outside the band regime. Let $d=\gcd(n,q)$. Then $d$ divides $F$, every $\Bq_q^{(k)}(n)$, $\Bq_q(n)$, $\Phi_q(n)$ and $L_q(n)$. Hence $F\ge\Bq_q(n)+d$ for $q\ge7$ and $2\le n\le q-1$. At $(16,4)$ one has $L_{16}(4)=-1544$, and no concentrated semigroup reaches $L_{16}(4)+1$. For the AMED class $e=m-1$, there is a unique decomposable Ap\'ery element, of level $j_0$ with $2\le j_0\le q$. In this class $n\ge2$, $p_q=m-1-n$, $d_q=n+1$ and $F=n^2(q-1)+n-q-nj_0$. Hence $F\ge(n^2-n)(q-1)-q\ge q-2\ge2$, and $F\ge L_q(n)+2\ge\Bq_q(n)+2$. Thus no AMED semigroup reaches $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ or $L_q(n)+1$. For every $q\ge4$ and $n\ge2$ there is an AMED semigroup with $F=(n^2-n)(q-1)-q$. A conflict-grid proposition records $1699$ conflicts among $1701$ pairs with $4\le q\le60$ and $2\le n\le q-1$.
+Let $S$ be a numerical semigroup of depth $q$ with multiplicity $m$ and conductor $c$. Write $\rho=qm-c$, $L=S\cap[0,c)$, $n=|P\cap L|$, $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $F=W_0-\rho+nL_p$. For $q\ge4$ and $n\ge1$ put $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})$, $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$ and $L_q(n)=\min_{1\le k\le q}F_k(q,n)$, where $F_k$ is the closed form of the concentrated band minimum. Conjecture L states that $F\ge L_q(n)$ for every numerical semigroup of depth $q\ge4$. We prove $L_q(n)\ge\Bq_q(n)$ and show that $L_q(n)=\Bq_q(n)$ exactly when $q\le6$, $n=1$ or $n\ge q$. We evaluate $L_q$ at seven pairs and find $L_q(n)=\Phi_q(n)>\Bq_q(n)$ there. For $n=3$ we prove a level formula, support and capacity bounds for the band numbers, a band expansion of $F$, and a dual certificate criterion for linear relaxations. These tools give $F\ge-19$ for every depth-seven semigroup with $n=3$, and $F\ge-63$ for every depth-ten semigroup with $n=3$. The first bound is exact and gives $\delta(7,3)=-19=L_7(3)=\Phi_7(3)$, so $\Bq_7(3)+1=-23$ is false. The second bound gives $\Bq_{10}(3)+1=-80$ false and leaves $-63\le\delta(10,3)\le-46$. For $n=2$ we prove the strong bound $F\ge\Phi_q(2)=4-q$ for every profile of depth $q\ge4$. An explicit family reaches this bound, and a direct computation gives $L_q(2)=-\lfloor(q-2)^2/8\rfloor$. Hence the prediction $\delta(q,2)=\Bq_q(2)+\gcd(q,2)$ is false for every $q\ge9$; at $(9,2)$ it predicts $-8$, while $\delta(9,2)=-5$. A shifted-family lemma realizes $F=\Phi_q(n)$ at each of the seven pairs, so equality in Conjecture L holds outside the band regime. Let $d=\gcd(n,q)$. Then $d$ divides $F$, every $\Bq_q^{(k)}(n)$, $\Bq_q(n)$, $\Phi_q(n)$ and $L_q(n)$. Hence $F\ge\Bq_q(n)+d$ for $q\ge7$ and $2\le n\le q-1$. At $(16,4)$ one has $L_{16}(4)=-1544$, and every concentrated semigroup of depth $16$ with $n=4$ satisfies $F\ge-1540$. For the AMED class $e=m-1$, there is a unique decomposable Ap\'ery element, of level $j_0$ with $2\le j_0\le q$. In this class $n\ge2$, $p_q=m-1-n$, $d_q=n+1$ and $F=n^2(q-1)+n-q-nj_0$. Hence $F\ge(n^2-n)(q-1)-q\ge q-2\ge2$, and $F\ge L_q(n)+2\ge\Bq_q(n)+2$. Thus no AMED semigroup reaches $\Bq_q(n)$, $\Bq_q(n)+1$, $L_q(n)$ or $L_q(n)+1$. For every $q\ge4$ and $n\ge2$ there is an AMED semigroup with $F=(n^2-n)(q-1)-q$. A conflict-grid proposition records $1699$ conflicts among $1701$ pairs with $4\le q\le60$ and $2\le n\le q-1$.
 \end{abstract}
 
 \section{Introduction}
@@ -71,7 +71,9 @@ We first settle Conjecture L at the two profiles that expose the conflict with t
 
 We next locate equality in Conjecture L outside the band regime. We evaluate $L_q(n)$ at seven pairs and find $L_q(n)=\Phi_q(n)>\Bq_q(n)$. At each of these pairs a concentrated shifted-family semigroup reaches $F=\Phi_q(n)=L_q(n)$ (Theorem \ref{thm:equality7}). We also prove integrality constraints and treat the AMED class $e=m-1$, which stays far above the bound.
 
-Section \ref{sec:recall} fixes the notation and recalls the series bounds. Section \ref{sec:n3} proves the level-cap lemmas and the dual certificate method for $n=3$. Section \ref{sec:q7} proves Conjecture L at $(7,3)$, and Section \ref{sec:q10} proves it at $(10,3)$. Section \ref{sec:equality} proves equality outside the band regime and records the conflict grid. Section \ref{sec:integrality} proves integrality and the AMED results. Section \ref{sec:checks} records the exact checks and the open problems.
+We also treat $n=2$. For every depth $q\ge4$ with $n=2$ we prove $F(S)\ge\Phi_q(2)=4-q$ for every profile, and an explicit family reaches $4-q$ (Theorem \ref{thm:n2sharp} and Proposition \ref{prop:n2attain}). Lemma \ref{lem:Lq2formula} gives $L_q(2)=-\lfloor(q-2)^2/8\rfloor$. These results show that the prediction $\delta(q,2)=\Bq_q(2)+\gcd(q,2)$ is false for every $q\ge9$ (Corollary \ref{cor:n2c1false}). At $(16,4)$ we sharpen the obstruction for concentrated profiles to $F\ge-1540$ (Corollary \ref{cor:164sharp}).
+
+Section \ref{sec:recall} fixes the notation and recalls the series bounds. Section \ref{sec:n3} proves the level-cap lemmas and the dual certificate method for $n=3$. Section \ref{sec:q7} proves Conjecture L at $(7,3)$, and Section \ref{sec:q10} proves it at $(10,3)$. Section \ref{sec:equality} proves equality outside the band regime and records the conflict grid. Section \ref{sec:n2} proves the sharp bound at $n=2$ and shows that the prediction is false for all $q\ge9$. Section \ref{sec:integrality} proves integrality and the AMED results. Section \ref{sec:checks} records the exact checks and the open problems.
 
 \section{Notation and recalled results}
 \label{sec:recall}
@@ -693,6 +695,160 @@ The only remaining pairs are $(7,2)$ and $(8,2)$, and the first conflict is $(7,
 For each pair in the range we evaluate $\Bq_q(n)$ as the minimum of the integers $\Bq_q^{(k)}(n)$ over $1\le k\le q$. We evaluate $L_q(n)$ as the minimum of the integers $F_k(q,n)$ from \eqref{eq:Fk}, and compute $\gcd(n,q)$ by the Euclidean algorithm. This exact integer computation covers $1701$ pairs. It finds $1699$ strict inequalities. The pairs $(7,2)$ and $(8,2)$ satisfy equality, because there $L_q(n)=\Phi_q(n)=\Bq_q(n)+1$ and $\gcd(n,q)=1$ or $2$ respectively. The first strict inequality in increasing $q$ and then $n$ occurs at $(7,3)$, where $\Bq_7(3)=-24$, $\gcd(3,7)=1$ and $L_7(3)=-19$.
 \end{proof}
 
+\section{The sharp bound at \texorpdfstring{$n=2$}{n=2} and the failure of the prediction}
+\label{sec:n2}
+
+This section proves Conjecture \ref{conj:L} at $n=2$ in the stronger form $F(S)\ge\Phi_q(2)$, and it shows that the prediction $\delta(q,2)=\Bq_q(2)+\gcd(q,2)$ is false for every $q\ge9$. We first evaluate $L_q(2)$.
+
+\begin{lemma}
+\label{lem:Lq2formula}
+For every integer $q\ge4$ one has $L_q(2)=-\lfloor(q-2)^2/8\rfloor$.
+\end{lemma}
+
+\begin{proof}
+We substitute $n=2$ in \eqref{eq:Fk}. Since $H_m=m+1$, the first branch gives
+\[
+F_k(q,2)=(k+1)(2(q+1-2k)+2k-q)-2=(k+1)(q+2-2k)-2
+\]
+for $1\le k\le\lfloor(q+1)/2\rfloor$. This is a concave quadratic in $k$, so its minimum on this range is at an end. At $k=1$ the value is $2q-2$. At $k=\lfloor(q+1)/2\rfloor$ the value is $q$ for even $q$ and $(q-1)/2$ for odd $q$. These values are nonnegative, so the first branch is nonnegative.
+
+For $\lfloor(q+1)/2\rfloor<k\le q$ put $b=q-k$. Then $a=q+1-k=b+1$, and the second branch gives
+\[
+F_k(q,2)=(b+1)H_{b+1}-bH_k-2=(b+1)(b+2)-b(q-b+1)-2=2b^2-b(q-2).
+\]
+Here $0\le b\le\lfloor(q-2)/2\rfloor$. Put $d=q-2$. Then $2b^2-db=2(b-d/4)^2-d^2/8$. Write $d=4s+r$ with $0\le r\le3$. The distance from $d/4$ to the nearest integer is $0$, $1/4$, $1/2$, $1/4$ for $r=0,1,2,3$. Hence the minimum over integers $b$ is $-\lfloor d^2/8\rfloor$. The nearest integer lies in $0\le b\le\lfloor d/2\rfloor$, because $d\ge2$. The first branch is nonnegative, so $L_q(2)=-\lfloor(q-2)^2/8\rfloor$.
+\end{proof}
+
+We next prove the sharp bound for every profile at $n=2$.
+
+\begin{theorem}
+\label{thm:n2sharp}
+If $S$ has depth $q\ge4$ and $n=|P\cap L|=2$, then
+\[
+F(S)=W_0(S)-\rho(S)+2L_p(S)\ \ge\ \Phi_q(2)=4-q.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $P\cap L=\{m,u\}$ with $u>m$. Every Ap\'ery element of $S$ lies below $c+m$, because every residue modulo $m$ has a representative in $[c,c+m)$.
+
+Let $x$ be a decomposable Ap\'ery element in levels $1,\dots,q$. Then $x\in S^*+S^*$ and $x<c+m$. Write $x$ as a sum of primitive elements. No summand is at least $c$, because every other summand is at least $m$. Hence every summand lies in $P\cap L=\{m,u\}$. No summand equals $m$, because then $x-m\in S$. Hence $x=ru$ for an integer $r\ge2$.
+
+Let $q_0$ be the order of $u$ modulo $m$. For $r\ge1$ one has $ru\in\Ap(S,m)$ if and only if $r<q_0$ and $ru<c+m$. If $r\ge q_0$, then $q_0u=sm$ for an integer $s\ge1$, and $ru-m=(r-q_0)u+(s-1)m\in S$. If $1\le r<q_0$ and $ru-m=am+bu$ with $a,b\ge0$, then $(r-b)u=(a+1)m$. Then $0<r-b<q_0$ and $q_0$ divides $r-b$, a contradiction.
+
+The levels $j_r=\lfloor(ru+\rho)/m\rfloor$ increase strictly with $r$, because $u>m$. Also $j_r\le q$ if and only if $ru<c+m$. Hence the contributing $r$ form a range $2,\dots,R$ with $1\le R\le q$; we set $R=1$ when the range is empty. Also $j_r\ge r$, so $R\le q$. Put $\beta=u/m-1\ge0$ and $t=\rho/m\in[0,1)$. Then
+\[
+j_r=r+\lfloor r\beta+t\rfloor.
+\]
+From $j_R\le q$ we get $y_R:=R\beta+t<q+1-R$. For $2\le r\le R$ write $y_r:=r\beta+t$. The identity $y_r=(r/R)y_R+(1-r/R)t$ and $t<1$ give
+\[
+y_r=\frac rR y_R+\Bigl(1-\frac rR\Bigr)t<1+\frac{r(q-R)}R.
+\]
+Hence $\lfloor y_r\rfloor\le\lceil rq/R\rceil-r$, so $j_r\le\lceil rq/R\rceil$.
+
+By Lemma \ref{lem:bandexp} and the same expansion as in Lemma \ref{lem:exp3}, with $n=2$,
+\[
+F(S)=2(q-1)+\sum_{r=2}^q\sum_{j=r}^q(q-2j)\beta_{j,r}.
+\]
+The only nonzero terms with $r\ge2$ are $\beta_{j_r,r}=1$ for $2\le r\le R$. The element $ru$ is a sum of $r$ elements of $P\cap L$, and no shorter sum gives $ru$ because $r<q_0$. Also $ru\in sA$ with $A=P\cap L$ forces $s=r$, for the same reason. Hence
+\[
+F(S)=2(q-1)+\sum_{r=2}^R(q-2j_r)
+\ \ge\ 2(q-1)+\sum_{r=2}^R\Bigl(q-2\Bigl\lceil\frac{rq}{R}\Bigr\rceil\Bigr)=:S(q,R).
+\]
+
+We compute $S(q,R)$. For $R=1$ one has $S(q,1)=2(q-1)$. For $R\ge2$ we have
+\[
+S(q,R)=2(q-1)+q(R-1)-2\sum_{r=2}^R\Bigl\lceil\frac{rq}{R}\Bigr\rceil .
+\]
+The relation $\lceil rq/R\rceil=q-\lfloor(R-r)q/R\rfloor$ gives
+$\sum_{r=2}^R\lceil rq/R\rceil=q(R-1)-\sum_{s=1}^{R-2}\lfloor sq/R\rfloor$.
+The standard floor sum identity
+\[
+\sum_{s=1}^{R-1}\Bigl\lfloor\frac{sq}{R}\Bigr\rfloor
+=\frac{(q-1)(R-1)+\gcd(q,R)-1}{2}
+\]
+together with $\lfloor(R-1)q/R\rfloor=q-\lceil q/R\rceil$ gives
+\[
+S(q,R)=\gcd(q,R)-R-2+2\Bigl\lceil\frac qR\Bigr\rceil.
+\]
+For $R=1$ this formula also holds by direct evaluation.
+
+We show that $S(q,R)\ge4-q$. For $R=q$ one has $S(q,q)=0\ge4-q$. For $R\le q-1$ put $k=q-R\ge1$. Then
+\[
+S(q,R)-(4-q)=\gcd(q,R)+k+2\Bigl\lceil\frac kR\Bigr\rceil-4.
+\]
+If $k=1$, then $R=q-1$ and $\gcd(q,R)=1$, so the right side is $0$. If $k=2$, it is at least $1+2+2-4=1>0$. If $k=3$, it is at least $1+3+2-4=2>0$. If $k\ge4$, it is at least $1+k+2-4=k-1\ge3>0$. Hence $S(q,R)\ge4-q$ in every case. Since $4-q=\Phi_q(2)$, we get $F(S)\ge4-q=\Phi_q(2)$.
+\end{proof}
+
+We next show that the bound is attained for every $q\ge4$.
+
+\begin{proposition}
+\label{prop:n2attain}
+For every integer $q\ge4$ the semigroup
+\[
+S_q=\bigl(\langle2q,\,2(q+1)\rangle\cap[0,c_q)\bigr)\cup[c_q,\infty),\qquad
+c_q=2q^2-2q+2,
+\]
+has depth $q$, $n=2$ and $F(S_q)=\Phi_q(2)=4-q$.
+\end{proposition}
+
+\begin{proof}
+Put $m=2q$, $u=2(q+1)$ and $\rho=2q-2$. Then $c_q=qm-\rho$, and $c_q-(q-1)m=2$. Hence $q=\lceil c_q/m\rceil$ and the residue is $\rho=2q-2$. The set $S_q$ is closed under addition. Below $c_q$ it consists of the sums of $m$ and $u$, and it contains $[c_q,\infty)$.
+
+We next find $P\cap L$. Every positive element of $S_q$ is at least $m$, and $2m>u$. Hence $m$ and $u$ are primitive elements of $S_q$. Every sum $am+bu$ with $a+b\ge2$ is decomposable. Every element of $S_q\cap[0,c_q)$ is such a sum. Therefore $P\cap L=\{m,u\}$ and $n=2$.
+
+We next list the decomposable Ap\'ery elements in levels $1,\dots,q$. By the proof of Theorem \ref{thm:n2sharp}, these are the powers $ru$ with $2\le r\le R$. The order of $u$ modulo $m$ is $q$, because $\gcd(2q,2q+2)=2$. Hence $r<q$. For $2\le r\le q-1$ the level is
+\[
+j_r=\Bigl\lfloor\frac{ru+\rho}{m}\Bigr\rfloor
+=\Bigl\lfloor\frac{2qr+2r+2q-2}{2q}\Bigr\rfloor
+=\Bigl\lfloor r+1+\frac{r-1}{q}\Bigr\rfloor=r+1.
+\]
+Thus $R=q-1$, and the levels $j_2,\dots,j_{q-1}$ are $3,4,\dots,q$. By the expansion in the proof of Theorem \ref{thm:n2sharp},
+\[
+F(S_q)=2(q-1)+\sum_{r=2}^{q-1}\bigl(q-2(r+1)\bigr)
+=2(q-1)+\sum_{j=3}^q(q-2j)=4-q.
+\]
+This proves the claim.
+\end{proof}
+
+We next show that the prediction $\delta(q,2)=\Bq_q(2)+\gcd(q,2)$ is false for all large $q$.
+
+\begin{corollary}
+\label{cor:n2c1false}
+For every integer $q\ge9$ one has $\delta(q,2)=4-q\ne\Bq_q(2)+\gcd(q,2)$. At $(q,n)=(9,2)$ the prediction gives $-8$, while $\delta(9,2)=-5$.
+\end{corollary}
+
+\begin{proof}
+By definition of $\Bq_q$,
+\[
+\Bq_q^{(k)}(2)=(q-k)\Bigl(4-\binom{k+1}{k}\Bigr)=(q-k)(3-k).
+\]
+For $k\le3$ this is nonnegative. For $k\ge4$, put $j=k-3$. Then $\Bq_q^{(k)}(2)=-j(q-3-j)$, and the maximum of $j(q-3-j)$ over integers $1\le j\le q-3$ is $\lfloor(q-3)^2/4\rfloor$. Hence
+\[
+\Bq_q(2)=-\Big\lfloor\frac{(q-3)^2}{4}\Big\rfloor.
+\]
+Theorem \ref{thm:n2sharp} and Proposition \ref{prop:n2attain} give $\delta(q,2)=4-q$ for every $q\ge4$. If $q=2s$ is even with $s\ge5$, then
+\[
+\Bq_{2s}(2)+2=-s^2+3s,\qquad -s^2+3s-(4-2s)=-(s-1)(s-4)<0.
+\]
+If $q=2s+1$ is odd with $s\ge4$, then
+\[
+\Bq_q(2)+1=-s^2+2s,\qquad -s^2+2s-(3-2s)=-(s-1)(s-3)<0.
+\]
+Hence $\Bq_q(2)+\gcd(q,2)<4-q=\delta(q,2)$ for every $q\ge9$. At $q=9$ we have $\Bq_9(2)+1=-8$ and $\delta(9,2)=4-9=-5$.
+\end{proof}
+
+We record where the strong $n=2$ bound coincides with $L_q(2)$.
+
+\begin{remark}
+\label{rem:n2equality}
+For $n=2$ one has $L_q(2)=\Phi_q(2)$ exactly when $q\le8$. For $q\ge9$ one has $\Phi_q(2)=4-q>-\lfloor(q-2)^2/8\rfloor=L_q(2)$, so every semigroup of depth $q$ with $n=2$ satisfies $F(S)>L_q(2)$. For $q\le8$ the shifted family of Lemma \ref{lem:shifted} with $n=2$ is concentrated and reaches $F=\Phi_q(2)=L_q(2)$.
+\end{remark}
+
+\begin{proof}
+For $q=4,\dots,8$ the values of $\lfloor(q-2)^2/8\rfloor$ are $0,1,2,3,4$, equal to $q-4$. For $q\ge9$ one has $(q-2)^2/8\ge q-3$, because $(q-6)^2\ge8$. Hence $\lfloor(q-2)^2/8\rfloor\ge q-3>q-4$, and Lemma \ref{lem:Lq2formula} gives the strict inequality. The last claim is Lemma \ref{lem:shiftedF}.
+\end{proof}
+
 \section{Integrality obstruction and structured classes}
 \label{sec:integrality}
 
@@ -765,6 +921,20 @@ Direct substitution in \eqref{eq:Fk} gives the minimum $-1544$, attained at $k=1
 W_0(S)-\rho(S)=n|L|-q\,d_q=4|L|-16d_q,
 \]
 which is divisible by $4$. Since $-1543\equiv1\pmod4$, the value $-1543$ cannot occur.
+\end{proof}
+
+We next sharpen the obstruction at $(16,4)$ for concentrated profiles.
+
+\begin{corollary}
+\label{cor:164sharp}
+Let $S$ be concentrated with depth $16$ and $|P\cap L|=4$. Then
+\[
+F(S)\ \ge\ -1540=L_{16}(4)+4.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $S$ be a concentrated semigroup of depth $16$ with $n=4$. Then $L_p(S)=0$. By Theorem \ref{thm:concentrated} and Corollary \ref{cor:164}, one has $F(S)\ge L_{16}(4)=-1544$ and $4\mid F(S)$. The minimum of \eqref{eq:Fk} is reached at $k=12$ and $k=13$. The mechanical necessity inequality excludes both paths: at $k=12$ it gives $3t<0$, and at $k=13$ it gives $10t<-4$. The gcd of the differing rows $B_5,\dots,B_{13}$ is $1$. Hence equality $F(S)=L_{16}(4)=-1544$ is impossible for concentrated profiles. Since $4\mid F(S)$ and $F(S)\ge-1544$, the next possible value is $-1540$. This proves the claim.
 \end{proof}
 
 We next pass to the AMED class. We first record the Ap\'ery count identities used in its analysis.
@@ -905,7 +1075,9 @@ The values $L_q(n)$ at the seven pairs of Lemma \ref{lem:seven} and at $(16,4)$ 
 
 The six shifted witnesses of Example \ref{ex:witnesses} were recomputed from their generators. For each example the computation recomputes the Ap\'ery set, the primitive set, the level counts $\alpha_j$ and $p_j$, and then computes $d_q$, $|L|$, $W_0$, $W$ and $F$. The results match the table in Example \ref{ex:witnesses}. For $(8,7)$ the parameters of Lemma \ref{lem:shifted} give the stated values through the general proof; we did not perform a direct generator-level computation for $m=200712$. The values in Examples \ref{ex:witness73} and \ref{ex:witness103} were recomputed from their generators in the same way.
 
-We leave open the following problems. We leave open Conjecture L for general profiles outside the proved cases $(7,3)$ and $(10,3)$; the next cases $q=8,9$ and $q\ge11$ with $n=3$ need an extension of the box-tree computation. We leave open the exact value of $\delta(10,3)$ between $-63$ and $-46$, and the attainment of $L_{10}(3)$ by a non-concentrated semigroup. We leave open the equality classification of Conjecture L when $L_q(n)<\Phi_q(n)$, and the question whether equality can occur in that range. By Corollary \ref{cor:164}, the case $L_q(n)+1$ at $(16,4)$ is excluded; attainment of $L_{16}(4)=-1544$ itself remains open. We do not include the concentrated classification for $n=2$, which depends on the strong bound $W_0-\rho\ge\Phi_q(2)=4-q$ and on a proof of $L_q(2)=-\lfloor(q-2)^2/8\rfloor$. We leave open the general form of the conjecture of Wilf.
+The identity $S(q,R)=\gcd(q,R)-R-2+2\lceil q/R\rceil$ was checked in exact integer arithmetic on $45\,144$ cases, namely all $4\le q\le300$ and $1\le R\le q$. The invariants of the family $S_q$ were recomputed from its generators for $4\le q\le120$, which gives $117$ families. The inequality $\Bq_q(2)+\gcd(q,2)<4-q$ was checked for $9\le q\le500$, which gives $492$ rows. A separate exact certificate recomputes $3\,234$ grid values, checks the seven boundary witnesses, and checks the divisibility by $4$ and the mechanical exclusion at the tie $(16,4)$. % claim-ok: exact checks of the n=2 and tie (16,4) certificates
+
+We leave open the following problems. We leave open Conjecture L for general profiles outside the proved cases $(7,3)$, $(10,3)$ and $n=2$. We need an extension of the box-tree computation for the next cases $q=8,9$ and $q\ge11$ with $n=3$. We leave open the exact value of $\delta(10,3)$ between $-63$ and $-46$, and the attainment of $L_{10}(3)$ by a non-concentrated semigroup. We leave open the equality classification of Conjecture L when $L_q(n)<\Phi_q(n)$ and $n\ge3$. The case $n=2$ is settled: Theorem \ref{thm:n2sharp} gives the strong bound $F(S)\ge\Phi_q(2)=4-q$ for every profile, Lemma \ref{lem:Lq2formula} gives $L_q(2)=-\lfloor(q-2)^2/8\rfloor$, and Remark \ref{rem:n2equality} records where equality holds. By Corollary \ref{cor:164sharp}, every concentrated semigroup of depth $16$ with $n=4$ satisfies $F\ge-1540$; the attainment of $L_{16}(4)=-1544$ for general profiles remains open. We leave open the general form of the conjecture of Wilf.
 
 \begin{thebibliography}{99}
 

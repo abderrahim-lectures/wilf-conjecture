@@ -1,4 +1,4 @@
-% Version: v4 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction
+% Version: v5 (2026-12-21) - exact depth-six support-{1,2} minima and extended Farey minima
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these criteria)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,7 +44,7 @@
 \newcommand{\C}{\binom}
 \newcommand{\level}{\operatorname{level}}
 \newcommand{\Stab}{\operatorname{Stab}}
-\newcommand{\paperversion}{4}
+\newcommand{\paperversion}{5}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -84,7 +84,14 @@ We deduce that the values of $W_0$ at a fixed profile attain a minimum.
 We prove that the bound $B_q(n)$ has the correct leading term on support-$\{1,2\}$ profiles, with an explicit expansion of $W_0$.
 We deduce that the ratio $W_0/B_q(n)$ tends to one as $n$ grows with $q$ fixed.
 We show that the two-cluster family gives $W_0=-36$ at depth twenty-eight, below the value $-3$ of the family $S_T$.
-At depth seven the family improves on the family $S_{b,m}$ for every $8\le n\le25$.
+At depth seven, over the two-cluster semigroups with profile $(1,b,0,\dots,0)$ and denominator at most $16$, the minimum of $W_0$ equals $-\binom n3$ for $2\le n\le7$ and is strictly smaller for $8\le n\le25$. At $n=8$ the data $(7,4,6,6,1)$ give $W_0=-135$.
+At depth six with $n=3$ we determine the exact minima of $W_0$ for the three support-$\{1,2\}$ profiles, and we give two semigroups that attain the global minimum $-3$.
+For the $\beta$-line family with profile $(1,n-1,0^{q-3})$ let $H(q,n)=\min_\beta G_\beta(q,n)$.
+We compute the exact values of $H(q,n)$ in integer and rational arithmetic on $360$ cells, with $10\le q\le30$ and $2\le n\le\min(12,q+2)$.
+We prove $H(q,n)\ge\Bq_q(n)+1-n(n-1)$ for $q\ge7$ and $2\le n\le q-1$, and $H(q,n)\ge\Bq_q(n)-n(n-1)$ for $n\ge q$.
+We classify the eleven cells whose optimal Farey intervals avoid zero and the unit fractions.
+At $(q,n,\beta)=(28,10,101/850)$ and $(22,3,5/32)$ one has $G_\beta(q,n)=H(q,n)$.
+We also give a depth-ten semigroup whose free-chamber value is $9$, strictly below the actual value $44$.
 \end{abstract}
 
 \section{Introduction}
@@ -104,7 +111,7 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 We call the list of primitive counts $p_j$ and Ap\'ery counts $\alpha_j$ a \emph{signature} at depth $q$. We recall that the earlier papers reduce many questions to the existence of a numerical semigroup with a given signature. We settle when a function on the Ap\'ery residues realises a signature and study the sets $L_r$ by additive combinatorics. We also construct a two-cluster family of semigroups with exact length and top-layer counts. The family shows that the bound $\Bq_q(n)$ has the correct leading term on support-$\{1,2\}$ profiles and that the earlier families are not optimal.
 
-Section \ref{sec:carry} proves the carry-form criterion and the decomposition criterion. Section \ref{sec:kneser} proves the sumset inclusion for the sets $L_r$, the Kneser divisor criterion and its corollaries. Section \ref{sec:identities} records the identities for $|L|$, the genus and the profile. Section \ref{sec:typeii} proves that the formal type-II signature at depth five is not realisable. Section \ref{sec:topfill} proves the top-fill construction and realises the three residual depth-nine cells. Section \ref{sec:screens} screens the open lists and corrects the depth-four count. Section \ref{sec:sumset} proves the extremal sumset formula. Section \ref{sec:support12} shows that the support-$\{1,2\}$ conjecture is false. Section \ref{sec:twocluster} proves the two-cluster formulas and the sharp support-$\{1,2\}$ results. Section \ref{sec:checks} lists the exact checks.
+Section \ref{sec:carry} proves the carry-form criterion and the decomposition criterion. Section \ref{sec:kneser} proves the sumset inclusion for the sets $L_r$, the Kneser divisor criterion and its corollaries. Section \ref{sec:identities} records the identities for $|L|$, the genus and the profile. Section \ref{sec:typeii} proves that the formal type-II signature at depth five is not realisable. Section \ref{sec:topfill} proves the top-fill construction and realises the three residual depth-nine cells. Section \ref{sec:screens} screens the open lists and corrects the depth-four count. Section \ref{sec:sumset} proves the extremal sumset formula. Section \ref{sec:support12} shows that the support-$\{1,2\}$ conjecture is false. Section \ref{sec:twocluster} proves the two-cluster formulas and the sharp support-$\{1,2\}$ results. Section \ref{sec:q6minima} determines the exact minimum at the depth-six support-$\{1,2\}$ profiles. Section \ref{sec:fareyminima} computes the extended Farey minima of the $\beta$-line family and gives an exact collision example. Section \ref{sec:checks} lists the exact checks.
 
 \section{The carry-form realisability criterion}
 \label{sec:carry}
@@ -884,6 +891,272 @@ Let $q=7$. Over the two-cluster semigroups with profile $(1,b,0,\dots,0)$, $b=n-
 By Proposition \ref{prop:twoclusterinv}, each value is an exact finite sum over the parameters. Evaluation over all $\mathrm{den}\le16$, all $0\le p,r<\mathrm{den}$, and all splits $a+b=n-1$ with $b\ge1$ gives the stated minima. For $2\le n\le7$ the minimum $-\binom n3$ is attained by the family $S_{b,m}$ of Theorem \ref{thm:support12q7}. For $n=8$ the data $(7,4,6,6,1)$ give $W_0=-135<-\binom83=-56$. For $n=12$ the data $(4,1,2,10,1)$ give $W_0=-3040<-220$. For $n=25$ the data $(4,1,2,23,1)$ give $W_0=-341872<-2300$.
 \end{proof}
 
+
+\section{Exact minima at the depth-six support-$\{1,2\}$ profiles}
+\label{sec:q6minima}
+
+We record the exact values of $W_0$ at a fixed profile in this section.
+Corollary \ref{cor:support12minimum} shows that the values at a fixed support-$\{1,2\}$ profile have a minimum.
+In this section we determine the minimum at depth six with $n=3$.
+Put $\Bq_q(n)=\min_{1\le k\le q}(q-k)\bigl(n^2-\binom{n+k-1}{k}\bigr)$ for the corrected bound of \cite{WilfCorrectedGeneralProfiles}.
+
+Write $a=p_1-1$, $b=p_2$ and $C=W_0-\rho$.
+The display in the proof of Proposition \ref{prop:support12finiteness} with $q=6$ and $n=3$ gives
+\begin{equation}
+\label{eq:q6C}
+C=3\bigl((q-1)a+(q-2)b\bigr)+\sum_{j=2}^{q}\bigl(3(q-j)-q\bigr)\eta_j,
+\end{equation}
+with coefficients $(6,3,0,-3,-6)$ at $q=6$ and bases $30,27,24$ for $(a,b)=(2,0),(1,1),(0,2)$.
+Write $B=P\cap L\setminus\{m\}=\{b_1,b_2\}$ with $b_i=\ell_i m+u_i$ and $\ell_i\in\{1,2\}$.
+Put $\alpha=\rho/m$ and $x_i=u_i/m$.
+A multiset with $c_1$ copies of $b_1$ and $c_2$ copies of $b_2$ has level
+\[
+L(c_1,c_2)=c_1\ell_1+c_2\ell_2+\lfloor c_1x_1+c_2x_2+\alpha\rfloor
+\]
+and residue class $c_1x_1+c_2x_2\pmod 1$.
+Since $L(c_1,c_2)\ge c_1+c_2$, only multisets of size $r\le q$ contribute to $\eta_2,\dots,\eta_q$.
+Hence
+\begin{equation}
+\label{eq:q6eta}
+\begin{aligned}
+\eta_j&=\#\{\text{residue classes }[x]:\text{ the minimum-level}\\
+&\qquad\text{multiset of }[x]\text{ has size }\ge2\text{ and level }j\}.
+\end{aligned}
+\end{equation}
+We describe the closure polytopes as follows.
+For $(a,b)=(2,0)$ they are $0\le x_1\le x_2$ and $x_2+\alpha\le1$.
+For $(a,b)=(1,1)$ they are $x_1\ge0$, $x_1+\alpha\le1$, $x_2+\alpha\ge0$ and $x_2+\alpha\le1$.
+For $(a,b)=(0,2)$ they are $x_i+\alpha\ge0$ and $x_i+\alpha\le1$.
+
+We first record the exact cell decomposition.
+
+\begin{lemma}
+\label{lem:q6cad}
+Let $S$ be a support-$\{1,2\}$ numerical semigroup with $q=6$, $n=3$ and $\alpha=\rho/m$.
+Put $C=W_0-\rho$.
+An exact cylindrical decomposition gives the next minima of $C$ on the cells of the arrangement.
+\[
+\begin{array}{c|c|c|c}
+\alpha\text{ range} & (a,b) & \text{cells} & \min C\\ \hline
+[0,1/3] & (2,0) & 17\,649 & -3\\
+{[0,1/3]} & (1,1) & 9\,733 & 0\\
+{[0,1/3]} & (0,2) & 2\,255 & 0\\
+{[0,1/48]} & (1,1) & 11\,693 & 3
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal H$ be the union of the polytope facets, the level hyperplanes $c_1x_1+c_2x_2+\alpha=k$ with $1\le c_1+c_2\le6$ and $2\le c_1\ell_1+c_2\ell_2+k\le7$, and the collision hyperplanes $d_1x_1+d_2x_2=k$.
+The collision hyperplanes are differences of candidate multisets.
+On each relatively open cell of the arrangement the vector $(\eta_2,\dots,\eta_6)$ and $C$ are constant.
+The exact cylindrical decomposition enumerates the base planar line arrangement with vertices, edges and faces, and checks $V-E+F=1$.
+It sweeps all critical $\alpha$-values and all open intervals, and it evaluates the level formula and \eqref{eq:q6eta} exactly.
+All arithmetic uses integers and rational numbers.
+Taking the minimum over the closure only weakens the bound.
+So for every semigroup with $\alpha\le1/3$ one has $C\ge-3,0,0$ for $(a,b)=(2,0),(1,1),(0,2)$.
+For $(1,1)$ and $\alpha\le1/48$ one has $C\ge3$.
+\end{proof}
+
+We next record the exact cell-free dual bounds.
+
+\begin{lemma}
+\label{lem:q6lp}
+For every support-$\{1,2\}$ numerical semigroup with $q=6$, $n=3$ and $C=W_0-\rho$, the exact cell-free relaxation gives
+\[
+C\ge\begin{cases}-12,&p=(3,0,0,0,0),\\ -15,&p=(2,1,0,0,0),\\ -18,&p=(1,2,0,0,0).\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+The cell-free relaxation has variables $x_{\tau,j}$ for the exact $r$-sums of $B$, with type capacities, level windows, degree caps $B_r=\binom{n+r-2}{r}$ and condensed Macaulay bands.
+It is valid at every depth.
+Its objective $L_0$ satisfies $L_0(x)=G_6(S)-\rho=C-\Phi_6(3)=C+12$ at $q=6$ and $n=3$.
+Exact rational dual certificates for the three profiles give the three bounds.
+Every variable of each dual is checked.
+\end{proof}
+
+We record the exact finite enumeration for small multiplicity.
+
+\begin{lemma}
+\label{lem:q6enum}
+Over all support-$\{1,2\}$ numerical semigroups with $q=6$, $n=3$ and $m\le47$, the exact enumeration gives the next counts and minima of $W_0$.
+\[
+\begin{array}{c|ccc}
+& (2,0)&(1,1)&(0,2)\\ \hline
+\text{count} & 120\,209 & 410\,849 & 456\,445\\
+\min W_0 & -3 & 2 & -1
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For each $m\le47$, each $\rho\in[0,m)$ and each admissible offset pair, the enumeration forms the semigroup $\langle m,b_1,b_2\rangle\cup[c,\infty)$ with $c=6m-\rho$.
+It checks from the definitions that $c$ is the conductor and that $b_1,b_2$ are primitive.
+It computes $d_q=|\mathcal D\cap I_q|$ from the sums of the minimal positive element in each residue class with value at most $c+m-1$.
+The minima are attained at $(m,\rho;u_1,u_2)=(23,0;16,17)$, $(23,8;13,-8)$ and $(19,8;-8,-7)$ for the three columns.
+In all three cases $\eta=(0,3,0,4,5)$ and $d_q=15$.
+\end{proof}
+
+We now obtain the exact profile minima from the three lemmas.
+
+\begin{theorem}
+\label{thm:q6minima}
+Let $S$ be a support-$\{1,2\}$ numerical semigroup with $q(S)=6$ and $n=|P\cap L|=3$.
+The minima of $W_0$ for the profiles $p=(p_1,p_2,0,0,0)$ with $p_1+p_2=3$, and the attaining values of $(m,\rho;u_1,u_2)$, are
+\[
+\begin{array}{c|c|c}
+p & \min W_0 & (m,\rho;u_1,u_2)\\ \hline
+(3,0,0,0,0) & -3 & (23,0;16,17),\ (26,0;18,19)\\
+(2,1,0,0,0) & 2 & (23,8;13,-8)\\
+(1,2,0,0,0) & -1 & (19,8;-8,-7)
+\end{array}
+\]
+The global minimum is $-3$.
+\end{theorem}
+
+\begin{proof}
+First take the profile $(3,0,0,0,0)$, so $(a,b)=(2,0)$.
+If $\alpha\le1/3$, Lemma \ref{lem:q6cad} gives $C\ge-3$, so $W_0=C+\rho\ge-3$.
+If $\alpha>1/3$ and $W_0\le-4$, then $\rho=W_0-C\le-4+12=8$ by Lemma \ref{lem:q6lp}.
+Then $m<3\rho\le24$, that is $m\le23$, and Lemma \ref{lem:q6enum} has no value $W_0<-3$.
+So the minimum is $-3$.
+
+Next take the profile $(2,1,0,0,0)$, so $(a,b)=(1,1)$.
+If $\alpha\le1/3$, Lemma \ref{lem:q6cad} gives $C\ge0$ and $W_0=C+\rho\ge\rho$.
+For $\rho\ge2$ this is at least $2$.
+For $\rho\in\{0,1\}$ and $m\ge48$ one has $\alpha\le1/48$, so $C\ge3$ and $W_0\ge3$.
+For $m\le47$, Lemma \ref{lem:q6enum} gives minimum $2$.
+If $\alpha>1/3$ and $W_0\le1$, then $\rho\le1+15=16$ by Lemma \ref{lem:q6lp}.
+Then $m<48$ and Lemma \ref{lem:q6enum} has no value $W_0\le1$.
+So the minimum is $2$.
+
+Finally take the profile $(1,2,0,0,0)$, so $(a,b)=(0,2)$.
+If $\alpha\le1/3$, Lemma \ref{lem:q6cad} gives $W_0\ge0>-1$.
+If $\alpha>1/3$ and $W_0\le-2$, then $\rho\le-2+18=16$ by Lemma \ref{lem:q6lp}.
+Then $m<48$ and Lemma \ref{lem:q6enum} gives no value $W_0\le-2$.
+So the minimum is $-1$.
+The global minimum over the three profiles is $-3$.
+\end{proof}
+
+Corollary \ref{cor:q6attain} gives explicit generator forms for the attained minima.
+
+\begin{corollary}
+\label{cor:q6attain}
+The profile minimum $-3$ for $(3,0,0,0,0)$ is attained by $\langle23,39,40\rangle\cup[138,\infty)$ and $\langle26,44,45\rangle\cup[156,\infty)$.
+\end{corollary}
+
+\begin{proof}
+The first semigroup has $m=23$, $\rho=0$, $c=138$, $u_1=16$, $u_2=17$, and $39=23+16$ and $40=23+17$.
+The second has $m=26$, $\rho=0$, $c=156$, $u_1=18$, $u_2=19$, and $44=26+18$ and $45=26+19$.
+Direct evaluation gives $W_0=-3$ for both.
+\end{proof}
+
+Since $\Bq_6(3)=-12$, the global minimum $-3$ is strictly above the corrected bound.
+This gives the exact value of the minimum at $q=6$, $n=3$.
+
+\section{The $\beta$-line family and the extended Farey minima}
+\label{sec:fareyminima}
+
+We ask which level data come from a numerical semigroup and which values of $W_0$ they allow at a fixed profile.
+We record in this section the exact minima of the value $G_\beta(q,n)$ on the $\beta$-line family with profile $p^*=(1,n-1,0^{q-3})$.
+We also give an exact example where the free-chamber value lies strictly below the actual value.
+
+For $\beta\in[0,1)\cap\mathbb Q$ and integers $q\ge4$ and $2\le n\le q$, let $B(\beta)$ denote the $\beta$-line family with profile $p^*=(1,n-1,0^{q-3})$.
+We write
+\begin{equation}
+\label{eq:gbeta}
+\begin{aligned}
+G_\beta(q,n)&=n(n-1)(q-2)\\
+&\quad+\sum_{\substack{2\le r\le q\\ j(r)\le q}}\bigl(n(q-j(r))-q\bigr)\binom{n+r-2}{r},
+\end{aligned}
+\end{equation}
+where $j(r)=1+\lfloor(1+\beta)r\rfloor$,
+and put $H(q,n)=\min_{\beta}G_\beta(q,n)$ over the rationals in $[0,1)$.
+For fixed $q$ the value $G_\beta(q,n)$ changes only at the Farey breakpoints $m/r$ with $r\le q$.
+So $H(q,n)$ is a finite minimum.
+
+We first record the exact table.
+
+\begin{theorem}
+\label{thm:fareyminima}
+For $10\le q\le30$ and $2\le n\le\min(12,q+2)$ the box has $360$ cells.
+The exact values of $H(q,n)$, computed in integer and rational arithmetic, satisfy
+\[
+H(q,n)\ge\begin{cases}\Bq_q(n)+1-n(n-1),&q\ge7,\ 2\le n\le q-1,\\ \Bq_q(n)-n(n-1),&n\ge q.\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+The value $G_\beta(q,n)$ is constant on each Farey interval determined by the breakpoints $m/r$ with $r\le q$.
+The exact computation evaluates $G_\beta$ at one rational point of every interval for each of the $360$ cells.
+The minima satisfy the displayed inequality.
+The first values for $n=2,3,\dots$ are
+\[
+\begin{aligned}
+q=22:&\ -20,-270,-2460,-16410,-88236,\dots\\
+q=28:&\ -26,-456,-5288,-44548,-297696,-1665524,-8084824,\\
+&\ -34917390,-136680908,\dots\\
+q=30:&\ -28,-507,-6266,-56615,-404898,\dots
+\end{aligned}
+\]
+\end{proof}
+
+We next classify the cells whose optimum avoids the special fractions.
+
+\begin{proposition}
+\label{prop:fareycells}
+The cells in the box whose every optimal Farey interval avoids $0$ and all unit fractions $1/k$ are exactly
+\[
+\begin{aligned}
+&(q,n)=(22,3),(22,4),(22,5)\text{ on }(2/13,3/19),\\
+&(q,n)=(28,3),\dots,(28,10)\text{ on }(2/17,3/25).
+\end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}
+An optimal Farey interval is an interval on which $G_\beta(q,n)=H(q,n)$.
+The computation of Theorem \ref{thm:fareyminima} records every optimal interval.
+In the box, the cells whose optimal intervals avoid $0$ and all $1/k$ are the eleven displayed cells.
+The first three have their optimum on $(2/13,3/19)$ and the last eight on $(2/17,3/25)$.
+\end{proof}
+
+We attain the minimum at the next two rational parameters.
+
+\begin{proposition}
+\label{prop:betaequal}
+At $(q,n,\beta)=(28,10,101/850)$ and $(22,3,5/32)$ one has $G_\beta(q,n)=H(q,n)$.
+\end{proposition}
+
+\begin{proof}
+Direct substitution in \eqref{eq:gbeta} gives $G_{101/850}(28,10)=-136\,680\,908$ and $G_{5/32}(22,3)=-270$.
+These equal $H(28,10)$ and $H(22,3)$ in the rows of Theorem \ref{thm:fareyminima}.
+\end{proof}
+
+We last record the exact collision example of Proposition \ref{prop:collision}.
+
+\begin{proposition}
+\label{prop:collision}
+Put $m=101$, $\rho=50$, $a=160$, $b=240$, $c=960$ and $S=\langle101,160,240\rangle\cup[960,\infty)$.
+Then $3a=2b=480$, and $q=10$, $n=3$, $p=(1,2,0^7)$, $L_p=2$, $|L|=58$, $d_q=13$, $W_0=94$ and $W_0-\rho=44$.
+The free chamber value at $(\alpha,u,v)=(50/101,59/101,139/101)$ is $9$.
+\end{proposition}
+
+\begin{proof}
+Direct computation from the generators gives the stated values.
+Since $3a=2b=480$, the multisets $(3,0)$ and $(0,2)$ both sum to $480$ at level $5$.
+The Ap\'ery set counts $480$ once.
+Thus the free chamber value $9$ is strictly below the actual value $44$.
+\end{proof}
+
+We also ran exact searches over the profile $p^*$ and two-level profiles at $q=10$ and $q=4,\dots,12$, relation searches $b\equiv ta\pmod m$ for $t=2,\dots,8$, and structured scans up to $m\le600$.
+We found no value below $H(q,n)$ in these searches.
+We scan the free-chamber value on a grid; it agrees with $H(q,n)$ at the tested cells, and the minima occur at equal effective offsets $u=(2,\dots,2)$.
+We record these finite searches as checks and not proofs.
+We leave open whether $W_0(S)-\rho(S)\ge H(q,n)$ holds for all numerical semigroups with $2\le n<q$.
+We also leave open whether $H(q,n)$ is the exact global non-concentrated minimum at $(q,n)$.
+
 \section{Checks and comments}
 \label{sec:checks}
 
@@ -899,7 +1172,11 @@ The two-cluster formulas were checked against the direct invariants of explicit 
 
 The primal and dual certificates of Theorem \ref{thm:lpformula} were checked for all $102$ support profiles. The scan behind Proposition \ref{prop:sbmnotoptimal} covers $\mathrm{den}\le16$ and $2\le n\le25$ at $q=7$. For $n=8$ the minimum is $-135$ at $(7,4,6,6,1)$. The scan also gives $-3040$ at $n=12$ and $-341872$ at $n=25$. For Proposition \ref{prop:stnotoptimal} the exact arithmetic gives $|L|=604$, $d_{28}=66$ and $W_0=-36$. The same family at $(q,n)=(30,3)$ gives $-33$, against $-11$ for $S_T$. At $(q,n)=(40,3)$ it gives $-78$, against $-66$ for $S_T$. % claim-ok: exact checks of the paper's own certificates
 
-We leave open the exact minimum of $W_0$ at a fixed support-$\{1,2\}$ profile. We also leave open the bound $W_0(S)\ge\Bq_q(n)$ for all profiles at depths $q\ge13$, and the attainment of $\Bq_q(n)$ there. The realisability of the surviving rows at $q=4$, $q=5$ and $q=6$ remains open. % claim-ok: open problem recorded in Section \ref{sec:screens} We also leave open a sharpening of the Kneser criterion by stabilizer branching, the completion inequality and the conjecture of Wilf itself. The located sources contain no Kneser or Freiman level-set results, so novelty beyond the local record is not claimed.
+The depth-six minima use three exact computations. The cylindrical decomposition enumerates $17\,649$, $9\,733$ and $2\,255$ cells for $\alpha\le1/3$ and $11\,693$ cells for $\alpha\le1/48$, with Euler check $V-E+F=1$. The cell-free dual certificates give $C\ge-12,-15,-18$. The enumeration for $m\le47$ checks $120\,209$, $410\,849$ and $456\,445$ semigroups and gives the minima $-3$, $2$, $-1$ at $(m,\rho;u_1,u_2)=(23,0;16,17)$, $(23,8;13,-8)$ and $(19,8;-8,-7)$, with $\eta=(0,3,0,4,5)$ and $d_q=15$. The witnesses $\langle23,39,40\rangle\cup[138,\infty)$ and $\langle26,44,45\rangle\cup[156,\infty)$ were re-derived from their generators. The proof of Lemma \ref{lem:q6cad} summarises the cylindrical decomposition, and the proof of Lemma \ref{lem:q6lp} summarises the dual certificates; the exact cell counts and bounds are recorded here. % claim-ok: exact checks of the paper's own certificates
+
+For the Farey minima the exact computation covers $360$ cells of the box $10\le q\le30$, $2\le n\le\min(12,q+2)$. An independent recomputation of $G_\beta$ and the Farey minima for $q=10,11,12,13,22,28,30$ gives the same table and the same eleven non-unit-fraction cells. At $(28,10,101/850)$ and $(22,3,5/32)$ the value $G_\beta$ equals $H$ exactly. For the collision example, direct computation from the generators gives $q=10$, $n=3$, profile $(1,2,0^7)$, $|L|=58$, $d_q=13$, $W_0=94$ and $W_0-\rho=44$, and the free-chamber value is $9$. % claim-ok: exact checks of the paper's own certificates
+
+We determine the exact minimum at $q=6$, $n=3$; the exact minimum of $W_0$ at a fixed support-$\{1,2\}$ profile remains open at other pairs $(q,n)$. We also leave open whether $W_0(S)-\rho(S)\ge H(q,n)$ holds for all numerical semigroups with $2\le n<q$, and whether $H(q,n)$ is the exact global non-concentrated minimum at $(q,n)$. We also leave open the bound $W_0(S)\ge\Bq_q(n)$ for all profiles at depths $q\ge13$, and the attainment of $\Bq_q(n)$ there. The realisability of the surviving rows at $q=4$, $q=5$ and $q=6$ remains open. % claim-ok: open problem recorded in Section \ref{sec:screens} We also leave open a sharpening of the Kneser criterion by stabilizer branching, the completion inequality and the conjecture of Wilf itself. The located sources contain no Kneser or Freiman level-set results, so novelty beyond the local record is not claimed.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

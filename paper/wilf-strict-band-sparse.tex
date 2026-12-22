@@ -1,4 +1,4 @@
-% Version: v5 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction
+% Version: v6 (2026-12-21) - tie classification of the band function and Lean 4 band-table passage
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -42,7 +42,7 @@
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\Bq}{\mathcal B}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{5}
+\newcommand{\paperversion}{6}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -57,7 +57,7 @@
 \begin{abstract}
 Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
 Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ counts the decomposable elements in the last interval $I_q=[c,c+m)$.
-The number $W_0$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$, because $W(S)=W_0(S)+p_q(|L|-q)$ and $|L|\ge q$.
+The number $W_0$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$, because $|L|\ge q$ and $W(S)=W_0(S)+p_q(|L|-q)$.
 For a profile $p=(p_1,\dots,p_{q-1})$ put $L_p=\sum_{j=1}^{q-1}(j-1)p_j$ and $\Bq_q(n)=\min_{1\le k\le q}(q-k)(n^2-\binom{n+k-1}{k})$.
 The band bound says $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)$.
 We prove the strict form $W_0(S)-\rho(S)+nL_p(S)\ge\Bq_q(n)+1$ for every $q\ge7$ and $2\le n\le q-1$.
@@ -65,11 +65,12 @@ The constant $+1$ is sharp at $(q,n)=(7,2)$.
 For a concentrated profile we prove the sharper bound $W_0(S)-\rho(S)\ge L_q(n)$, where $L_q(n)$ is the minimum over $1\le k\le q$ of an explicit closed-form expression in $n$ and $q$.
 We deduce that the profile-corrected inequality is never attained, and that an equality $W_0(S)=\Bq_q(n)$ forces $L_p(S)\ge1$.
 We prove that $L_q(n)\ge\Bq_q(n)+1$ for $q\ge7$ and $2\le n\le q-1$, and that equality holds only at $(q,n)=(7,2)$.
+Over all $q$ and $3\le n\le q-1$ the only ties of $\Bq_q^{(k)}(n)$ are the adjacent pairs $(6,3,4)$, $(11,3,7)$ and $(25,3,16)$.
 We prove the Boolean defect identity $F_q(n;\lambda)=\int_0^1F_q(n;\lambda^\theta)\,d\theta$ for every $q\ge4$ and $n\ge2$.
 For a concentrated semigroup of depth $q\ge5$ with $n\ge2$, we prove that $W_0(S)-\rho(S)=\Bq_q(n)$ forces $\lambda_{r,w}=1$ for $2\le r\le q-1$ and $2\le w\le W_r$.
-We prove $W_0(S)\ge\Bq_q(n)+1$ for every concentrated semigroup of depth $q\ge5$ with $n\ge2$, and in particular when $\rho(S)=0$.
+We prove $W_0(S)\ge\Bq_q(n)+1$ for every concentrated semigroup of depth $q\ge5$ with $n\ge2$, including $\rho(S)=0$.
 At depth twelve we prove the truncation-defect bound $R_{12}\ge-\mathrm{Slack}_{12}(n)$ for $7\le n\le10$.
-We prove the top-layer margin bound that reduces the strict form at depths eleven and twelve to the residual profiles.
+We prove a top-layer margin bound at depths eleven and twelve.
 We prove $W_0(S)\ge\Bq_q(n)+1$ for every semigroup of depth eleven or twelve with $7\le n\le11$.
 For the profile $(4,6,0^{q-3})$ we prove $W_0(S)\ge\Bq_q(10)+1$ for $11\le q\le24$.
 For a fixed profile $p$ we prove the profile bound $W_0(S)-\rho(S)\ge I_{\mathrm{full}}(p)-nL_p(S)$, and $I_{\mathrm{full}}(p)\ge\Bq_q(n)$.
@@ -461,6 +462,32 @@ Since $\alpha<1$, we have $w\in[-(q-k-1),-(q-k-2))$. As $u>0$, \eqref{eq:multimi
 2>ku+w\ge\frac{(k-2)(-w)}2>\frac{(k-2)(q-k-2)}2 .
 \]
 Thus $(k-2)(q-k-2)<4$. For $q\ge9$ and $3\le k\le q-3$, the function $(k-2)(q-k-2)$ is concave in $k$ and equals $q-5\ge4$ at both endpoints. Hence it is at least $4$ on the whole interval, a contradiction. For $q=7,8$ and $3\le n\le q-1$, a direct integer check shows $D(k)\ne0$ for $3\le k\le q-3$, so no pair of minimizers occurs. For $n=2$, Step 4 excludes every minimizer. This proves the theorem.
+\end{proof}
+
+We next classify the ties of the integer function $\Bq_q^{(k)}(n)$.
+
+\begin{proposition}
+\label{prop:ties}
+Let $q\ge7$ and $3\le n\le q-1$. The function $\Bq_q^{(k)}(n)$ has more than one minimizing index $k\in\{1,\dots,q\}$ if and only if $(q,n)=(11,3)$ or $(q,n)=(25,3)$, with minimizers $\{7,8\}$ and $\{16,17\}$. Over all $q$ and $3\le n\le q-1$ the only ties are the adjacent pairs $(q,n,k)=(6,3,4)$, $(11,3,7)$ and $(25,3,16)$, where $k$ and $k+1$ both minimize.
+\end{proposition}
+
+\begin{proof}
+For $q=6$ and $3\le n\le5$, direct evaluation gives no tie except $(q,n,k)=(6,3,4)$. Assume now that $q\ge7$, and put $C_j:=\binom{n+j-1}{j}$. We have $\Bq_q^{(1)}(n)=(q-1)n(n-1)>0$ and $\Bq_q^{(2)}(n)=(q-2)n(n-1)/2>0$. Also $\Bq_q^{(q)}(n)=0$ and $\Bq_q^{(q-1)}(n)=\Phi_q(n)<0$. By Lemma \ref{lem:q2gap} we have $\Phi_q(n)-\Bq_q^{(q-2)}(n)>0$. Hence every minimizer lies in $[3,q-2]$ and satisfies $C_k>n^2$.
+
+Put $g(j):=(q-j)(C_j-n^2)=-\Bq_q^{(j)}(n)$. On $C_j>n^2$ we have
+\[
+\frac{g(j+1)}{g(j)}
+=\frac{q-j-1}{q-j}\Bigl(1+\frac{(n-1)C_j}{(j+1)(C_j-n^2)}\Bigr).
+\]
+Both factors are positive and decrease in $j$, so the ratio decreases in $j$. Hence the maximizers of $g$, that is, the minimizers of $\Bq_q^{(j)}(n)$, form a singleton or a pair $k,k+1$ with $g(k+1)=g(k)$. The equality $g(k+1)=g(k)$ is equivalent to
+\[
+C_k-n^2=(q-k-1)\frac{C_k(n-1)}{k+1}.
+\]
+Put $t:=n^2(k+1)/C_k$. Then $q-k-1=(k+1-t)/(n-1)$ and $(n-1)(q-k)=k+n-t$. Since $q-k-1\ge1$ and $C_k>n^2$, the number $t$ is a positive integer. Thus $C_k\mid n^2(k+1)$ and $C_k\le n^2(k+1)$. Put $f_k(n):=C_k/n^2$. Then $f_k(n)\le k+1$. For fixed $k\ge3$ the number $f_k(n)$ increases with $n\ge2$, because its ratio is $n(n+k)/(n+1)^2>1$. This bounds $n$ and $k$. First, $k=3$ gives $n\le20$; $k=4$ gives $n\le7$; $k=5$ gives $n\le5$; and $k=6,7$ give $n\le4$. For $k\ge8$ the case $n\ge4$ would force $(k+2)(k+3)\le96$, which fails at $k=8$. For $n=3$ we get $C_k=(k+1)(k+2)/2\le9(k+1)$, so $k\le16$. Exact enumeration of the box $n\le20$, $k\le16$ for $C_k\mid n^2(k+1)$ returns exactly
+\[
+(n,k,C_k,t)=(3,4,15,3),\quad(3,7,36,2),\quad(3,16,153,1).
+\]
+These give $(q,n)=(k+(k+n-t)/(n-1),n)=(6,3),(11,3),(25,3)$. For $q\ge7$ this leaves the ties at $(11,3)$ and $(25,3)$. Direct evaluation gives the minimizers $\{7,8\}$ at $(11,3)$ and $\{16,17\}$ at $(25,3)$.
 \end{proof}
 
 We record the sharpness of the constant $+1$.
@@ -1154,7 +1181,7 @@ Suppose that $q\ge5$ and $n\ge2$. For every concentrated numerical semigroup $S$
 \end{theorem}
 
 \begin{proof}
-By Theorem \ref{thm:bandrecall} and $L_p(S)=0$, we have $W_0(S)\ge\Bq_q(n)$. Suppose that $W_0(S)=\Bq_q(n)$. Then $W_0(S)-\rho(S)=\Bq_q(n)$, and Theorem \ref{thm:equalityrecall} gives $\Bq_q(n)=\Phi_q(n)$. Lemma \ref{lem:eqstruct} gives $\lambda=E_{q-1}$. Hence $\beta_{3,2}=B_2=\binom n2$ and $\beta_{q,q-1}=B_{q-1}=\binom{n+q-3}{q-1}$.
+By Theorem \ref{thm:bandrecall} and $L_p(S)=0$, we have $W_0(S)\ge\Bq_q(n)$. Suppose that $W_0(S)=\Bq_q(n)$. Then $W_0(S)-\rho(S)=\Bq_q(n)$, and Theorem \ref{thm:equalityrecall} gives $\Bq_q(n)=\Phi_q(n)$. Lemma \ref{lem:criterionrecall} then gives $q\in\{4,5,6\}$, $n=1$ or $n\ge q$. Lemma \ref{lem:eqstruct} gives $\lambda=E_{q-1}$. Hence $\beta_{3,2}=B_2=\binom n2$ and $\beta_{q,q-1}=B_{q-1}=\binom{n+q-3}{q-1}$.
 
 The set $B=P\cap L\setminus\{m\}$ has $n-1$ elements. There are $\binom n2$ multisets of size two from $B$. Since $\beta_{3,2}=\binom n2$, all these pair sums are distinct Ap\'ery elements in level $3$. With $\rho=0$ we have $I_3=[3m,4m)$, so every pair sum is at least $3m$. Summing over all multiset pairs gives
 \[
@@ -1308,7 +1335,7 @@ The general bound $W_0(S)\ge\Bq_q(n)$ for all profiles at depths $q\ge13$ is not
 
 We list the exact checks behind the finite assertions. All are exact integer computations. % claim-ok: exact checks of the paper's own certificates
 
-For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the bound $(q-k)(k-2)\ge k$ for $7\le q\le150$ and $2\le n\le q-1$. It checks the ratio identity and the endpoint inequality $(k-2)(q-k-2)\ge4$ for $9\le q<500$. It checks by exact integer evaluation that no two consecutive minimizers occur for $q=7,8$ and $3\le n\le q-1$. For $q\le150$ and $n\ge3$, the only multiple minimizers are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$. % claim-ok: exact checks of the paper's own certificates
+For Theorem \ref{thm:strict} and Section \ref{sec:fullmac}, the verifier checks the tables of $\Bq_q(n)$ and $\Phi_q(n)$ and the criterion of Lemma \ref{lem:criterion} for $q\le60$ and $n\le60$. It checks the minimizer range $3\le k\le q-2$ and the inequality $k(q-k+1)<2q$ for $7\le q\le150$ and $2\le n\le q-1$. It checks the ratio identity and the endpoint inequality $(k-2)(q-k-2)\ge4$ for $9\le q<500$. It checks by exact integer evaluation that no two consecutive minimizers occur for $q=7,8$ and $3\le n\le q-1$. The exact verifier was re-run with exit status $0$. For Proposition \ref{prop:ties}, the exact enumeration of the box $n\le20$, $k\le16$ for $C_k\mid n^2(k+1)$ returns exactly the three triples $(3,4,15,3)$, $(3,7,36,2)$ and $(3,16,153,1)$. Direct evaluation confirms the ties at $(6,3)$, $(11,3)$ and $(25,3)$. At the two ties with $q\ge7$ one has $(k-2)(q-k-2)=10$ and $98$. For $7\le q\le150$ and $n\ge3$, the only multiple minimizers are $(11,3)$ and $(25,3)$. It checks the profile bound $I_{\mathrm{full}}\ge I_{\mathrm{row2}}$ on $1\,182$ profiles; the inequality is strict on $973$ of them. It checks the two examples at $q=10$ and $n=3$, the step-profile formula and all inequalities on $163\,794$ Kunz semigroups with $3\le m\le7$ and $q\le10$. It also checks the sharpness example at $(q,n)=(7,2)$. % claim-ok: exact checks of the paper's own certificates
 
 For Lemma \ref{lem:window}, Lemma \ref{lem:q2gap}, Theorem \ref{thm:bandmin}, Theorem \ref{thm:bandminstrict} and Corollary \ref{cor:bandmineq}, the exact verifier checks the closed form of $F_k(q,n)$ against direct Boolean optimization for $q\le14$ and $n\le8$. It checks $L_q(n)\ge\Bq_q(n)+1$ for all $11\,016$ pairs with $7\le q\le150$ and $2\le n\le q-1$. The smallest gap is $1$, and it occurs only at $(7,2)$. It checks the criterion $\Bq_q(n)=\Phi_q(n)$ for $q\le30$ and $n\le40$, the shifted-family rows for $7\le q\le10$ and $2\le n\le4$, and the values at $q=10$ and $n=3$. It confirms the gap values of Lemma \ref{lem:q2gap} at $n=2,3,4,5$ and the equality $g(7,2)=1$. % claim-ok: exact checks of the paper's own certificates
 
@@ -1321,6 +1348,8 @@ For Lemma \ref{lem:slack12} we checked the values of $\Bq_q(n)$, $\Phi_q(n)$, $\
 For Theorem \ref{thm:strictq1112} we evaluated the top-layer margins exactly for $q=11,12$ and $7\le n\le11$. The smallest margins are $5757$ at $q=11$ and $9731$ at $q=12$. The cell-free certificates at $q=11$ have smallest margins $21,16,9,0,0$ for $n=7,\dots,11$. At $q=12$ they have smallest margins $21,16$ for $n=7,8$. The zero-margin profiles at $q=11$ are $p_1=4,p_2=6$ at $n=10$ and $p_1=11$ at $n=11$. The cell-$[0,0]$ certificate at $q=11$, $n=10$ gives $13715706/221$. At $q=12$, $n=11$ the $10$ support-$\{1,2\}$ profiles have minimum certified bound $1211449857/167960$. The independent re-run checks $27$ programs and $109\,971$ certificate records at $q=11,12$. % claim-ok: exact checks of the paper's own certificates
 
 For Proposition \ref{prop:profile460} the cell-free certificates give the lower bound $0$ for $11\le q\le20$ and $340$ for $21\le q\le24$. The cell-$[0,0]$ certificates at $q=11,\dots,20$ give the ten positive rational values $L_q$ listed in the proof. The genus census covers $38\,858\,195$ semigroups of genus at most $32$. It finds minimum $W_0=0$ and no support-$\{1,2\}$ row with $W_0<0$ outside the criterion. % claim-ok: exact checks of the paper's own certificates
+
+A Lean~4 development over the numerical-semigroup API formalizes the passage from a semigroup to the band table. It works at every depth $q\ge2$ and for every profile. It defines $\beta_{j,r}$, $h_r^{(w)}$, $b_j$ and $L_p$. It kernel-checks the partition of $P\cap L$ by levels $1,\dots,q-1$ and $|P\cap L|=\sum_j p_j=n$ ($\mathtt{Pleft\_eq\_biUnion\_Plevel\_gen}$, $\mathtt{Pleft\_card\_eq\_sum\_p\_gen}$). Every Ap\'ery-level element has a shortest exact length $r\in[1,j]$, and $\alpha_j=\sum_{r=1}^j\beta_{j,r}$ ($\mathtt{exists\_gStratum\_of\_aperyLevel\_gen}$, $\mathtt{card\_aperyLevel\_eq\_sum\_betaQ\_gen}$, $\mathtt{alpha\_eq\_sum\_betaQ\_gen}$). The first-row values are $\beta_{1,1}=p_1-1$, $\beta_{j,1}=p_j$ for $2\le j\le q-1$, $\beta_{q,1}=0$, $\alpha_1=p_1-1$, $\alpha_j=p_j+b_j$ and $\alpha_q=b_q$ ($\mathtt{betaQ\_one\_one}$, $\mathtt{betaQ\_one\_level}$, $\mathtt{betaQ\_one\_top}$, $\mathtt{alpha\_one\_eq\_p}$, $\mathtt{alpha\_eq\_p\_add\_bQ}$, $\mathtt{alpha\_top\_eq\_bQ}$). Shortest representations over $P\cap L$ agree with those over $B$ ($\mathtt{gStratum\_eq\_erase\_mult}$). The profile expansion $W_0-\rho=n(n-1)(q-1)-nL_p+\sum_{j=2}^q(n(q-j)-q)b_j$ holds ($\mathtt{W0\_sub\_rho\_eq\_sum\_alpha\_gen}$, $\mathtt{W0\_sub\_rho\_eq\_beta\_expansion}$). The band counts agree with $h_r^{(w)}$, and $h_1^{(w)}=\sum_{j\le\min(w,q-1)}p_j-1$ ($\mathtt{bandSurv\_eq\_biUnion\_gStratum\_gen}$, $\mathtt{card\_bandSurv\_eq\_hQ\_gen}$, $\mathtt{bandSurv\_one\_card\_eq\_sum\_p}$). The condensed Macaulay inequality $r\,h_r^{(w)}\le(h_1^{(w)}+r-1)h_{r-1}^{(w)}$ holds for $1\le w$ and $2\le r\le q$ ($\mathtt{condensed\_band\_inequality}$). The sumset cap $h_r^{(w)}\le\binom{n+r-2}{r}$ and the cross-multiplied form of $\lambda_{r,w}\le\lambda_{r-1,w}$ hold ($\mathtt{hQ\_le\_choose}$, $\mathtt{normalized\_degree\_mono}$). The band counts agree with the concentrated development ($\mathtt{hQ\_eq\_bandH\_of\_concentrated}$). The development uses only the axioms $\mathtt{propext}$, $\mathtt{Classical.choice}$ and $\mathtt{Quot.sound}$. It contains no $\mathtt{sorry}$, $\mathtt{admit}$ or $\mathtt{native\_decide}$. The analytic top-layer transfer and the truncation-defect theorems remain outside this Lean layer. % claim-ok: exact checks of the paper's own certificates
 
 We leave open the exclusion of top-heavy counterexamples in general and the completion inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ for $n|L|<c$. We also leave open the realization of $L_q(n)$ by a concentrated semigroup when $L_q(n)<\Phi_q(n)$, the sharp profile-dependent constant and the conjecture of Wilf itself. % claim-ok: open problems
 

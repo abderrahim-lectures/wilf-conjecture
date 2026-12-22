@@ -1,4 +1,4 @@
-% Version: v5 (2026-12-21) - add equality at depth two, the direct Eliahou-negative family, the Delgado genus minima, and gluing and dilation transformation laws
+% Version: v6 (2026-12-21) - add equality classifications, the graph census, the K=7 and K=8 cases, the top-window lemma, the Lean extension and the fixed-genus theorem
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these bounds)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -44,7 +44,7 @@
 \newcommand{\Max}{\operatorname{Max}}
 \newcommand{\Min}{\operatorname{Min}}
 \newcommand{\ord}{\operatorname{ord}}
-\newcommand{\paperversion}{5}
+\newcommand{\paperversion}{6}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -151,6 +151,30 @@ For a dilation $S=dS'+a\mathbb N$ with $T=S'+a\mathbb N$ we prove formulas for $
 For a dilation we prove $\PF(S)=\{df+a(d-1):f\in\PF(T)\}$, $t(S)=t(T)$, $K_{\mathrm{top}}(S)=1$ and $K_g(S)=m(S)-1-t(T)$.
 For a dilation we prove $\lambda_S(f)=\sum_{k=0}^{d-1}\lambda_T(\lfloor(f-ak)/d\rfloor)$ for every $f\ge0$.
 Conjecture 4.9 of Marashdeh holds on every dilation, with slack at least $e-2$.
+We prove that at depth two $|L+L|=1+a+|B+B|$, and we classify the equality $|L+L|=3\ell-3$ by arithmetic progressions of $B$.
+For every semigroup with $q\ge2$ we prove $|L+L|=\ell+|T|$ and $|L+L|\le\ell+c-3$. Equality $|L+L|=3\ell-3$ forces $c\ge2\ell$.
+We classify equality in the lower bound $|(L+L)\cap[c+m,2c)|\ge q-2$ and in the upper bound for $|(L+L)\cap[c,2c)|$.
+Equality in the upper sumset bound $|(L+L)\cap[c,2c)|\le c-\max(p_q,\min(c,2\kappa+1))$ holds exactly when $2\max L+1\le c$ and the intersection is empty, or when $2\max L+1>c$ and the intersection equals $[c,2\max L]$.
+In the equality cases of the small-PF census through genus $33$ with $e=4$, one has $q\ge3$, $|B(S)|=1$, $t=3$, $\kappa=1$, $\PF(S)=\{b,F-b,F\}$, $c$ even and $\ell=(c-2)/2$.
+For $T_1=(L+L)\cap[c+m,2c)$ we prove that $|T_1|=q-2$ holds exactly when $T_1=\{km:q+1\le k\le2q-2\}$.
+Through genus $33$ the strict type bound has exactly $13$ equality cases. Nine have $(e,\tau,t)=(3,2,2)$ and four have $(4,2,4)$.
+Through genus $33$ every semigroup with $q\ge3$ and $e\ge3$ satisfies $|\PF(S)\cap[1,m-1]|\le e-3$. Equality holds in $1\,332$ cases: $1\,256$ with $e=3$ and $76$ with $e=4$.
+Through genus $33$, every numerical semigroup with $q\ge3$ and $e\ge5$ satisfies $|B(S)|\le e-4$.
+Through genus $29$ the equality $|L+L|=3\ell-3$ with coprime generators has exactly $16\,734$ cases.
+The list $\langle3,4\rangle,\langle4,5\rangle,\langle5,6\rangle,\dots$ does not contain all equality cases, since $\langle3,5\rangle$, $\langle3,7\rangle$ and $\langle4,7\rangle$ satisfy it.
+If $S$ is almost symmetric, then $x\mapsto F(S)+m-x$ is an involution of the graph of Eliahou. Its orbits form a matching that covers every vertex.
+For $S=\langle m,b\rangle$ the graph is the half-graph $H_{m-2}$, and every $H_n$ occurs.
+We prove that every fibre of the weight map is a matching with at most one loop. This gives $|E|\le d\lceil|V|/2\rceil$, $\lambda(G)\le d$, and $|E|\ge d$ with equality exactly when the weight map is injective.
+We compute the number $\gamma_g$ of isomorphism classes of Eliahou graphs for $g=1,\dots,29$. The total is $1\,868\,914$, and the terms from genus $21$ to genus $29$ are new.
+Through genus $29$ exactly $143$ semigroups satisfy $W=0$, and none satisfies $W<0$. They are $69$ with $e=2$ and $74$ with $e=m>2$.
+Their graphs form exactly seven classes $H_0,\dots,H_6$. Each class also has a realisation with $W>0$.
+All $20$ loopy graphs on at most $3$ vertices occur as graphs of semigroups. Also $69$ of the $70$ loopy graphs on $4$ vertices occur through genus $29$.
+Every numerical semigroup with $K=7$ satisfies $W\ge0$. Every numerical semigroup with $K=8$ and $m\ge44$ satisfies $W\ge0$.
+For $I_K=[c+d_0+1,c+m)$ we prove $I_K\subset X$, $|A|=d_0$ and $|D_0\cap I_K|\le d_0$.
+We prove $2K_{\mathrm{top}}\le m+e-2$. When $K_{\mathrm{top}}\ge e$, we prove $e\le m-2$ and $|I_K\cap P|\ge2K_{\mathrm{top}}-m+1$.
+We prove $e-1+\sigma-t=d_0+\mathrm{terms}-|D_0|$. Conjecture 4.9 of Marashdeh, in the form $t\le e-1+\sigma$, is equivalent to $|D_0|\le d_0+\mathrm{terms}$.
+The condition $|A\cap D_0|\le\mathrm{terms}$ implies Conjecture 4.9 of Marashdeh.
+For $m\ge4$ and $m\le g\le2m-2$ we prove $(e-1)|L|\ge2(m-1)$, with one exception.
 \end{abstract}
 
 \section{Introduction}
@@ -170,9 +194,9 @@ By \cite[Proposition 2.2]{EliahouFromentin2019}, one has $W(S)=W_0(S)+p_q(|L|-q)
 
 Two invariants of Eliahou and Marashdeh organize this paper. The Ap\'ery poset $Q(S)$ has ground set $X\setminus\{0\}$, where $X=\Ap(S,m)$ is the Ap\'ery set of $S$ with respect to $m$. Its order is $x\preceq_S y$ when $y-x\in S$. The graph $G(S)$ of Eliahou has a vertex set inside $X\setminus\{0\}$, and it joins $x$ and $y$ when $x+y\in X\setminus\{0\}$. The type $t(S)=|\PF(S)|$ counts the pseudo-Frobenius numbers.
 
-Section \ref{sec:identity} proves the graph--type identity and the type form of the matching bound of Eliahou. Section \ref{sec:tree} records the dynamics of types and graphs along the semigroup tree. Section \ref{sec:typebound} improves the type bound of D'Anna and Moscariello, and Section \ref{sec:typeme} proves a sharper form when $e<m$, its strict form and the $\tau=1$ locus. Section \ref{sec:K567} settles the cases $K=5$ for all $m$ and $K=6,7$ in ranges. Section \ref{sec:toprun} decomposes the top run of pseudo-Frobenius numbers and proves the offset inequality. Section \ref{sec:marashdeh49} proves Conjecture 4.9 of Marashdeh for $q\le2$. Section \ref{sec:sumsets} proves exact sumset identities for $L$ and the Ap\'ery set. Section \ref{sec:ef} shows that the literal $B_3$ hypothesis of a proposition of Eliahou and Fromentin is insufficient and proves corrected family theorems under the intended hypothesis. Section \ref{sec:hilbert} proves genus and socle bounds from a Hilbert function. Section \ref{sec:L19} proves the inequality of Wilf when $|L|\le19$. Section \ref{sec:checks} lists the exact checks and the open problems.
+Section \ref{sec:identity} proves the graph--type identity and the type form of the matching bound of Eliahou. Section \ref{sec:tree} records the dynamics of types and graphs along the semigroup tree. Section \ref{sec:typebound} improves the type bound of D'Anna and Moscariello, and Section \ref{sec:typeme} proves a sharper form when $e<m$, its strict form and the $\tau=1$ locus. Section \ref{sec:K567} settles the cases $K=5$ for all $m$, $K=6$ for $m\ge26$, $K=7$ for all $m$, and $K=8$ for $m\ge44$. Section \ref{sec:toprun} decomposes the top run of pseudo-Frobenius numbers and proves the offset inequality. Section \ref{sec:marashdeh49} proves Conjecture 4.9 of Marashdeh for $q\le2$. Section \ref{sec:sumsets} proves exact sumset identities for $L$ and the Ap\'ery set. Section \ref{sec:ef} shows that the literal $B_3$ hypothesis of a proposition of Eliahou and Fromentin is insufficient and proves corrected family theorems under the intended hypothesis. Section \ref{sec:hilbert} proves genus and socle bounds from a Hilbert function. Section \ref{sec:L19} proves the inequality of Wilf when $|L|\le19$. Section \ref{sec:checks} lists the exact checks and the open problems.
 
-For the equality cases of the strict type bound, Section \ref{sec:deptheq} classifies the small cases. Section \ref{sec:delgado} proves the minimum-genus results for the questions of Delgado and constructs an Eliahou-negative family with unbounded left primitive count. Section \ref{sec:gluing} proves exact transformation laws for gluings and dilations, and gives consequences for the conjectures of Marashdeh.
+For the equality cases of the strict type bound, Section \ref{sec:deptheq} classifies the small cases. Section \ref{sec:delgado} proves the minimum-genus results for the questions of Delgado and constructs an Eliahou-negative family with unbounded left primitive count. Section \ref{sec:gluing} proves exact transformation laws for gluings and dilations, and gives consequences for the conjectures of Marashdeh. Section \ref{sec:equality} classifies the equality cases of the sumset and type bounds. Section \ref{sec:graphstructure} proves structure results for the graph of Eliahou and its census through genus $29$. Section \ref{sec:topwindow} proves the top-window lemma and the slack identity. Section \ref{sec:hilbert} also proves a fixed-genus inequality.
 \section{The graph--type identity, the matching bound and a high-type case}
 \label{sec:identity}
 
@@ -821,7 +845,7 @@ Let $S$ be a numerical semigroup with $q(S)=3$, $|L(S)|=5$ and $e(S)=4$. Then $t
 By Corollary \ref{cor:conj4mult}, $m\le(e-1)\tau+2=8$. An exact check over all Ap\'ery sets with $m\le8$ satisfying the Kunz inequalities gives exactly two semigroups with $q=3$, $|L|=5$ and $e=4$, namely $\langle7,9,10,22\rangle$ and $\langle7,11,12,20\rangle$. The same check gives no semigroup with $q\ge4$ and $(e,\tau)=(4,2)$. Thus the equality cases with $(e,\tau)=(4,2)$ are these two and the two of Proposition \ref{prop:q2tau2}.
 \end{proof}
 
-\section{Type-driven cases for $K=5$, $6$ and $7$}
+\section{Type-driven cases for $K=5$, $6$, $7$ and $8$}
 \label{sec:K567}
 
 We next settle the cases with few graph vertices, where $K=|V(G(S))|=m-1-t(S)$. We begin with a residue bound.
@@ -876,9 +900,59 @@ Every numerical semigroup with $K=7$ and $m\ge38$ satisfies $W(S)\ge0$.
 For $m\ge42$, the high-type criterion of Theorem \ref{thm:hightype} gives $W\ge0$. For $m=39,40,41$, we have $\beta(m,7)=26$ while $\lfloor2m/3\rfloor+1=27,27,28$, so Proposition \ref{prop:residuebound} excludes these multiplicities. For $m=38$, $\beta(38,7)=26$ and $\lfloor2m/3\rfloor+1=26$, so only $d=26$ is possible. The same exact search gives $2\,736$ residue patterns and $9\,612$ configurations. All are killed by a negative constant or by the absence of a feasible solution. This proves the theorem.
 \end{proof}
 
+We next treat $K=7$ for all multiplicities.
+
+\begin{theorem}
+\label{thm:K7all}
+Every numerical semigroup with $K=|V(G(S))|=7$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $W(S)<0$ and $K_g:=|V(G(S))|=K$. By Theorem \ref{thm:eliahou1} we have $d:=m-e>2m/3$. By \cite[Theorem 1.3]{EliahouFromentin2019} we have $q\ge4$. Also
+\[
+W(S)=e\tau-qd+\rho,
+\]
+where $\tau=|L|-q$. Put $k:=\operatorname{vm}(G(S))$ and $\nu:=\nu(G(S))$. Theorem \ref{prop:matching} gives $2\tau\ge k(q-1)+\nu+2(K-k)\ge k(q-1)+2(K-k)$. By Proposition \ref{prop:weightmap} and distinct Ap\'ery residues, $d\le|E(G)|$. Let $M_K(k)$ be the maximum number of edges in a loopy graph on $K$ non-isolated vertices with $\operatorname{vm}=k$. Then $d\le M_K(k)$.
+
+An exact enumeration of all loopy graphs gives
+\[
+M_7=(7,8,13,14,21,28)\ (2\le k\le7),
+\]
+\[
+M_8=(8,9,15,16,21,23,36)\ (2\le k\le8).
+\]
+The finite integer scan over $(k,q,\tau,\rho)$ with $W<0$ and $2\tau\ge k(q-1)+2(K-k)$ leaves only tuples with $|L|=q+\tau\le20$. This contradicts the inequality of Wilf for $|L|\le20$, which is Theorem \ref{thm:L19} together with the exact certificates for $|L|=20$ in Section \ref{sec:checks}. This proves the theorem.
+\end{proof}
+
+We record the independent checks in the remaining multiplicity ranges.
+
+\begin{proof}[Proof of the range checks]
+For $K=7$, the case $m\le19$ follows from Theorem \ref{prop:kliem}(5). For $20\le m\le37$, the exact values of $\beta(m,7)$ are
+\[
+19,20,20,22,23,23,23,25,25,25,25,25,25,26,26,26,26,26.
+\]
+They give $94$ pairs $(m,d)$ with $d>2m/3$. A direct analytic check eliminates $34$ pairs. An exact integer DFS on the remaining $60$ pairs reports no exact configuration, so no pair survives. For $38\le m\le41$, the analytic scan leaves only tuples with $|L|\le20$. For $m\ge42$, the bound $d\le28\le2m/3$ excludes all cases.
+\end{proof}
+
+We next treat $K=8$.
+
+\begin{theorem}
+\label{thm:K8}
+Every numerical semigroup with $K=|V(G(S))|=8$ and multiplicity $m\ge44$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $W(S)<0$ and $K_g=8$. Then $d\le M_8(k)\le36$. If $m\ge54$, then $d\le36\le2m/3$, contradicting $d>2m/3$. Thus it remains to treat $44\le m\le53$. For these multiplicities we use the difference bound
+\[
+m-1\ge56-4\binom{37-d}{2}.
+\]
+It counts $56$ ordered differences. The number of sum collisions is at most $\binom{37-d}{2}$, and each collision gives at most $4$ difference equalities. This bound removes all but a finite list of pairs $(m,d)$. The analytic scan above then leaves only tuples with $|L|\le20$. The inequality of Wilf for $|L|\le20$ gives a contradiction. Hence $W(S)\ge0$.
+\end{proof}
+
 \section{Top-run decomposition and the offset inequality}
 \label{sec:toprun}
 
+We bound the Wilf number of a numerical semigroup through the top run of its pseudo-Frobenius numbers and the offset $K$.
 Let $\ell=\max L(S)$ and $F=c-1$, and put $K:=F-\ell$ and $s:=t-K$.
 
 We first describe the top run of pseudo-Frobenius numbers.
@@ -1074,6 +1148,104 @@ The slack in the proof of Theorem \ref{thm:marashdeh49} is the sum of three nonn
 
 We note that the equality cases include $T_{m,1}$, $T_{m,2}$ and the family $c=2m$ with $B=[0,a-1]$ and $2a-1\le m$.
 
+\section{The top window, the slack identity and exact censuses}
+\label{sec:topwindow}
+
+This section proves the top-window lemma, rewrites the slack in Conjecture 4.9 of Marashdeh, and records exact censuses.
+
+Put $T=\max L(S)$, $K_{\mathrm{top}}=c-1-T$ and $d_0=T-(c-m)=m-1-K_{\mathrm{top}}$. Put $I_K=[c+m-K_{\mathrm{top}},c+m)=[c+d_0+1,c+m)$ and $A=X\setminus I_K$, where $X=\Ap(S,m)\setminus\{0\}$. Write $D_0=X\cap D$, where $D=S^*+S^*$.
+
+We first prove a combinatorial lemma on cyclic intervals.
+
+\begin{lemma}
+\label{lem:cyclicblock}
+Let $B\subset\mathbb Z/m\mathbb Z$ be a cyclic interval of length $d_0+1$ containing $0$, and put $R=B\setminus\{0\}$. Then $|(R+R)\cap(\mathbb Z/m\mathbb Z\setminus B)|\le d_0$.
+\end{lemma}
+
+\begin{proof}
+If $B$ is the whole group, then the left side is $0$. Otherwise write $B=\{-j,\dots,k\}$ with $j,k\ge0$ and $j+k=d_0$. A sum of a positive element and a negative element lies in $[-j+1,k-1]\subset B$. Positive-positive sums outside $B$ come from the interval $[k+1,2k]$, which gives at most $k$ residues modulo $m$. Negative-negative sums outside $B$ come from $[-2j,-j-1]$, which gives at most $j$ residues. The two sets contribute at most $k+j=d_0$ residues.
+\end{proof}
+
+We next prove the top-window lemma.
+
+\begin{theorem}
+\label{thm:topwindow}
+For every numerical semigroup $S\ne\mathbb N$, one has $I_K\subset X$, $|A|=d_0$ and
+\[
+|D_0\cap I_K|=|(L+L)\cap I_K|\le d_0=m-1-K_{\mathrm{top}}.
+\]
+\end{theorem}
+
+\begin{proof}
+The interval $I_K$ has length $K_{\mathrm{top}}\le m-1$ and lies in $[c+1,c+m)$. Every $x\in I_K$ lies in $S$, and $x-m\in[T+1,c)$ is a gap. Hence $I_K\subset X$ and $|A|=|X|-|I_K|=(m-1)-K_{\mathrm{top}}=d_0$.
+
+The residues of $I_K$ are the complement of $B=\{c,\dots,c+d_0\}$ modulo $m$. The residue $0$ lies in $B$. Indeed, if $x\in I_K$ satisfies $x\equiv0\pmod m$, then $x-m\in S$, contradicting $x\in X$. Let $x\in D_0\cap I_K$ and write $x=a+b$ with $a,b\in S^*$. By Lemma \ref{lem:eliahou13} we have $a,b\in X$. Also $a,b\le x-m\le c-1<\min I_K$, so $a,b\in A$. Thus $x\bmod m\in(R+R)\cap(\mathbb Z/m\mathbb Z\setminus B)$, where $R=B\setminus\{0\}$. The map $x\mapsto x\bmod m$ is injective on $I_K$. Lemma \ref{lem:cyclicblock} gives the bound.
+
+Finally, $D_0\cap I_K=(L+L)\cap I_K$. The inclusion $L+L\subset S^*+S^*$ on $I_K$ holds because an element of $I_K\cap(L+L)$ is a sum of two positive elements of $L$. Conversely, every $x\in(L+L)\cap I_K$ lies in $X$, because $x-m\in[T+1,c)$ is a gap.
+\end{proof}
+
+We next record the first consequence of the top-window lemma (Corollary \ref{cor:topwindowbound}).
+
+\begin{corollary}
+\label{cor:topwindowbound}
+For every numerical semigroup $S\ne\mathbb N$, one has $2K_{\mathrm{top}}\le m+e-2$.
+\end{corollary}
+
+\begin{proof}
+Write $K=K_{\mathrm{top}}$ and $K_{\mathrm{prim}}=|I_K\cap P|$. Then $K=K_{\mathrm{prim}}+|D_0\cap I_K|\le|P\setminus\{m\}|+d_0\le(e-1)+(m-1-K)=m+e-2-K$. Hence $2K\le m+e-2$.
+\end{proof}
+
+We next bound the primitive elements in the top window.
+
+\begin{corollary}
+\label{cor:topwindowprim}
+If $K_{\mathrm{top}}\ge e$, then $e\le m-2$ and $|I_K\cap P|\ge2K_{\mathrm{top}}-m+1$.
+\end{corollary}
+
+\begin{proof}
+Write $K=K_{\mathrm{top}}$. The bound $2K\le m+e-2$ with $K\ge e$ gives $2e\le m+e-2$, so $e\le m-2$. By Theorem \ref{thm:topwindow} we have $K_{\mathrm{prim}}=K-|D_0\cap I_K|\ge K-d_0=2K-m+1$.
+\end{proof}
+
+We next prove the slack identity.
+
+\begin{theorem}
+\label{thm:identityB}
+For every numerical semigroup $S\ne\mathbb N$, put $\mathrm{terms}=\sum_{f\in\PF(S),\ f<T}(|L|-1-\lambda_S(f))$. Then
+\[
+e-1+\sigma(S)-t(S)=d_0+\mathrm{terms}-|D_0|.
+\]
+\end{theorem}
+
+\begin{proof}
+By Propositions \ref{prop:toprun} and \ref{prop:pfdecomp} we have $t=K+s$ and $\sigma=s+\mathrm{terms}$, where $K=K_{\mathrm{top}}$. Thus
+\[
+e-1+\sigma-t=e-1+s+\mathrm{terms}-(K+s)=e-1+\mathrm{terms}-K.
+\]
+Since $K=m-1-d_0$ and $|D_0|=|X\cap D|=m-e$ by \cite[Proposition 10]{Eliahou2020}, this equals $e-m+d_0+\mathrm{terms}=d_0+\mathrm{terms}-|D_0|$.
+\end{proof}
+
+We next rewrite Conjecture 4.9 of Marashdeh.
+
+\begin{corollary}
+\label{cor:conj49equiv}
+Conjecture 4.9 of \cite{Marashdeh2026}, in the form $t\le e-1+\sigma$, is equivalent to $|D_0|\le d_0+\mathrm{terms}$. It is also equivalent to $|D_0\cap I_K|\le|A\setminus D_0|+\mathrm{terms}$.
+\end{corollary}
+
+\begin{proof}
+The first equivalence follows from Theorem \ref{thm:identityB}. For the second, use $|D_0|=|D_0\cap I_K|+|A\cap D_0|$ and $|A|=d_0$. Then $d_0+\mathrm{terms}-|D_0|=|A\setminus D_0|+\mathrm{terms}-|D_0\cap I_K|$.
+\end{proof}
+
+We next record a sufficient condition.
+
+\begin{corollary}
+\label{cor:conj49sufficient}
+If $|A\cap D_0|\le\mathrm{terms}$, then Conjecture 4.9 of \cite{Marashdeh2026} holds.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:topwindow} we have $|D_0\cap I_K|\le d_0$. Hence $|D_0|=|D_0\cap I_K|+|A\cap D_0|\le d_0+\mathrm{terms}$. Corollary \ref{cor:conj49equiv} gives the claim.
+\end{proof}
+
 \section{Sumsets of $L$ and the Ap\'ery set}
 \label{sec:sumsets}
 
@@ -1156,6 +1328,241 @@ When $\tau=\ell-q>0$ for a numerical semigroup with $q\ge2$, one has $|L+L|\ge2\
 
 \begin{proof}
 If $\tau>0$, then $L$ is not an arithmetic progression, so Theorem \ref{thm:sumsetlower} gives $|L+L|\ge2\ell$. Theorem \ref{thm:sumsetupper} gives $|L+L|\le\ell+c-p_q$. Subtracting gives $c\ge\ell+p_q$. Since $g=c-\ell$ and $e=n+p_q$, this is $g\ge e-n$.
+\end{proof}
+
+\section{Equality classifications and exact censuses}
+\label{sec:equality}
+
+This section classifies the equality cases of the sumset bounds and of the two type bounds. It also records exact censuses through genus $33$.
+
+We first treat the depth-two case.
+
+\begin{theorem}
+\label{thm:q2sumseteq}
+Let $S$ be a numerical semigroup with $q=2$. Put $c=m+u$ with $2\le u\le m$, and write $L=\{0\}\cup(m+B)$ with $B\subset[0,u)$, $0\in B$, $u-1\notin B$ and $a=|B|$. Then $|L+L|=1+a+|B+B|$. Equality $|L+L|=3\ell-3$ holds if and only if $B=\{0,d,\dots,(a-1)d\}$ for an integer $d\ge1$ with $(a-1)d\le u-2$.
+\end{theorem}
+
+\begin{proof}
+Since $u\le m$, the set $L+L$ is the disjoint union of $\{0\}$, $m+B$ and $2m+(B+B)$. So $|L+L|=1+a+|B+B|$. Also $\ell=1+a$. The proof of Theorem \ref{thm:sumsetlower} gives $|B+B|\ge2a-1$, with equality exactly when $B$ is an arithmetic progression. Thus $|L+L|\ge3a=3\ell-3$, and equality holds exactly when $B=\{0,d,\dots,(a-1)d\}$ for some $d\ge1$. Since $B\subset[0,u)$ and $u-1\notin B$, this is equivalent to $(a-1)d\le u-2$.
+\end{proof}
+
+We next add the coprimality hypothesis.
+
+\begin{corollary}
+\label{cor:q2sumsetgcd}
+With the hypotheses of Theorem \ref{thm:q2sumseteq}, assume $\gcd(m,L\setminus\{0\})=1$. Then $|L+L|=3\ell-3$ holds if and only if $a\ge2$, $\gcd(m,d)=1$ and $(a-1)d\le u-2$ for some $d\ge1$.
+\end{corollary}
+
+\begin{proof}
+Since $L\setminus\{0\}=\{m\}\cup(m+B)$, the numbers $m$ and $m+b$ generate the same residue subgroup as $m$ and $B$. By Theorem \ref{thm:q2sumseteq} the set $B$ is $\{0,d,\dots,(a-1)d\}$. For $a\ge2$ the subgroup is generated by $m$ and $d$. For $a=1$ we have $L\setminus\{0\}=\{m\}$, so the gcd equals $m>1$. Hence the coprimality condition is equivalent to $a\ge2$ and $\gcd(m,d)=1$.
+\end{proof}
+
+We next record the general bound.
+
+\begin{theorem}
+\label{thm:sumseteqgeneral}
+Let $S$ be a numerical semigroup with $q\ge2$ and put $T=(L+L)\cap[c,2c)$. Then $|L+L|=\ell+|T|$ and $T\subseteq[c,2\max L]$. Hence $|L+L|\le\ell+c-3$, and equality $|L+L|=3\ell-3$ forces $c\ge2\ell$.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{thm:sumset1} we have $(L+L)\cap[0,c)=L$, so $|L+L|=\ell+|T|$. Every element of $L+L$ is at most $2\max L$, so $T\subseteq[c,2\max L]$. Since $c-1\notin S$, we have $\max L\le c-2$, and $|T|\le c-3$. Thus $|L+L|\le\ell+c-3$. If $|L+L|=3\ell-3$, then $3\ell-3\le\ell+c-3$, so $c\ge2\ell$.
+\end{proof}
+
+We next classify equality in the two remaining sumset bounds.
+
+\begin{corollary}
+\label{cor:sumsetmultipleseq}
+For a numerical semigroup with $q\ge2$, put $T_1=(L+L)\cap[c+m,2c)$. One has $|T_1|=q-2$ exactly when $T_1=\{km:q+1\le k\le2q-2\}$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:sumsetmultiples} shows that $T_1$ contains $\{km:q+1\le k\le2q-2\}$, a set of size $q-2$. So $|T_1|=q-2$ holds exactly when $T_1$ equals this set.
+\end{proof}
+
+We next treat equality in the upper bound.
+
+\begin{corollary}
+\label{cor:sumsetuppereq}
+Let $S$ be a numerical semigroup with $q\ge2$, and put $T=(L+L)\cap[c,2c)$ and $\kappa=c-1-\max L$. Equality $|T|=c-\max(p_q,\min(c,2\kappa+1))$ holds if and only if either $2\max L+1\le c$ and $T=\emptyset$, or $2\max L+1>c$ and $T=[c,2\max L]$.
+\end{corollary}
+
+\begin{proof}
+Put $A=P\cap[c,c+m)$ and $B=[\max(c,2\max L+1),2c)$, and put $U=[c,2c)\setminus T$. The proof of Theorem \ref{thm:sumsetupper} shows that $A$ and $B$ lie in $U$, that $|A|=p_q$ and that $|B|=\min(c,2\kappa+1)$. The bound reads $|U|\ge\max(|A|,|B|)$, and equality holds exactly when $U=A\cup B$ and one of $A,B$ contains the other. The element $2c-1$ lies in $B$ and not in $A$, so $B\subseteq A$ is impossible. Hence $A\subseteq B$ and $U=B$. If $2\max L+1\le c$, then $B=[c,2c)$ and $T=\emptyset$. If $2\max L+1>c$, then $B=[2\max L+1,2c)$ and $T=[c,2\max L]$. The converse follows by reversing the steps.
+\end{proof}
+
+We next record the equality census for the strict type bound.
+
+\begin{proposition}
+\label{prop:stricttypecensus33}
+Through genus $33$ the strict type bound $t=(e-2)\tau$ with $3\le e<m$ and $\tau\ge2$ has exactly $13$ equality cases. Nine have $(e,\tau,t)=(3,2,2)$ and four have $(e,\tau,t)=(4,2,4)$, namely $\langle7,8,10,19\rangle$, $\langle7,9,10,15\rangle$, $\langle7,9,10,22\rangle$ and $\langle7,11,12,20\rangle$. There is no equality with $\tau\ge3$ or with $e\ge5$ in this range.
+\end{proposition}
+
+\begin{proof}
+An exact enumeration along the semigroup tree reproduces all $63\,754\,402$ numerical semigroups of genus at most $33$. Testing the inequality of Theorem \ref{thm:stricttype} on each one gives exactly $13$ equality cases. The four cases stated are the semigroups of Proposition \ref{prop:q2tau2} and Remark \ref{rem:q3tau2}. The remaining nine have $(e,\tau,t)=(3,2,2)$. No case with $\tau\ge3$ or with $e\ge5$ occurs.
+\end{proof}
+
+We next treat the small pseudo-Frobenius bound. Put $B(S)=\PF(S)\cap[1,m-1]$.
+
+\begin{theorem}
+\label{thm:smallpfcensus33}
+Through genus $33$, every numerical semigroup $S$ with $q\ge3$ and $e\ge3$ satisfies $|B(S)|\le e-3$. Equality holds in exactly $1\,332$ cases: $1\,256$ have $e=3$ and $B(S)=\emptyset$, and $76$ have $e=4$.
+\end{theorem}
+
+\begin{proof}
+The exact enumeration of all $63\,754\,402$ semigroups of genus at most $33$ checks the bound in every case. It counts the equality cases by embedding dimension. The case $e=3$ gives $1\,256$ sets $B(S)=\emptyset$. The case $e=4$ gives $76$ cases. No case with $e\ge5$ attains equality.
+\end{proof}
+
+We next describe the cases with $e=4$.
+
+\begin{corollary}
+\label{cor:smallpfeq4}
+In the equality cases of Theorem \ref{thm:smallpfcensus33} with $e=4$, one has $q\ge3$, $|B(S)|=1$, $t=3$, $\kappa=1$, $\PF(S)=\{b,F-b,F\}$ for some $b$, $c$ even and $\ell=(c-2)/2$.
+\end{corollary}
+
+\begin{proof}
+The exact enumeration of Theorem \ref{thm:smallpfcensus33} supplies the list. In every case of embedding dimension $4$, the set $B(S)$ has one element $b$. The remaining pseudo-Frobenius numbers are $F-b$ and $F$, so $t=3$. The value $\kappa$ equals $1$, the conductor is even, and $\ell=(c-2)/2$.
+\end{proof}
+
+We record the absence of equality for $e\ge5$.
+
+\begin{corollary}
+\label{cor:smallpfnone5}
+Through genus $33$, every numerical semigroup with $q\ge3$ and $e\ge5$ satisfies $|B(S)|\le e-4$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:smallpfcensus33} no equality case has $e\ge5$. The maximum of $|B(S)|-(e-3)$ over the range equals $-1$. This is the stated bound.
+\end{proof}
+
+We next record the sumset equality census.
+
+\begin{proposition}
+\label{prop:sumseteqcensus29}
+Through genus $29$ the equality $|L+L|=3\ell-3$ with $\gcd(m,L\setminus\{0\})=1$ has exactly $16\,734$ cases. Of these $2\,781$ have $q=2$ and $13\,953$ have $q\ge3$. Also $12\,760$ are symmetric and $3\,974$ have $c>2\ell$. Through genus $33$ all $36\,950$ symmetric semigroups with coprime generators satisfy equality.
+\end{proposition}
+
+\begin{proof}
+An exact enumeration of all $8\,749\,565$ numerical semigroups of genus at most $29$ checks the equality and the gcd condition. It counts the equality cases by depth and by symmetry. The depth-two cases all satisfy the arithmetic-progression condition of Theorem \ref{thm:q2sumseteq}. The symmetric count through genus $33$ comes from the same enumeration with the bound $33$.
+\end{proof}
+
+We record a refutation of the incomplete list of equality cases.
+
+\begin{proposition}
+\label{prop:sumsetlistrefuted}
+The list $\langle3,4\rangle,\langle4,5\rangle,\langle5,6\rangle,\dots$ does not contain all equality cases of $|L+L|=3\ell-3$ with $\gcd(m,L\setminus\{0\})=1$. For example, $\langle3,5\rangle$, $\langle3,7\rangle$ and $\langle4,7\rangle$ satisfy the equality, and Theorem \ref{thm:q2sumseteq} gives infinite families with $q=2$.
+\end{proposition}
+
+\begin{proof}
+For $S=\langle3,5\rangle$ we have $c=8$, $L=\{0,3,5,6\}$ and $|L+L|=9=3\ell-3$. The same direct count gives equality for $\langle3,7\rangle$ and $\langle4,7\rangle$. Every $q=2$ semigroup whose set $B$ is an arithmetic progression satisfies the equality by Theorem \ref{thm:q2sumseteq}. Such semigroups form infinite families.
+\end{proof}
+
+\section{Eliahou-graph structure and the graph census}
+\label{sec:graphstructure}
+
+This section proves structural properties of the graph of Eliahou and records its exact census through genus $29$.
+
+We recall that a loopy graph allows loops and has no multiple edges. Let $\lambda(G)$ be the number of loops of $G$. Let $\operatorname{vm}(G)$ be the maximum number of vertices touched by a matching of $G$, where loops are allowed. A numerical semigroup is almost symmetric when $2g=F+t$; see \cite{Delgado2020Survey}.
+
+We first treat the almost-symmetric case.
+
+\begin{theorem}
+\label{thm:asmatching}
+Let $S$ be an almost symmetric numerical semigroup, so $2g(S)=F(S)+t(S)$. Then $\tau(x)=F(S)+m-x$ is an involution of $V(G(S))$. Its fixed points are loops, its non-fixed orbits are edges, and $G(S)$ has a matching that covers every vertex. Hence $\operatorname{vm}(G(S))=|V(G(S))|=m-1-t(S)$.
+\end{theorem}
+
+\begin{proof}
+We use the gap involution $y\mapsto F-y$. For $f\in\PF(S)$, the number $F-f$ is a gap unless $f=F$. In the almost-symmetric case this gives $\PF(S)=\{F\}\cup\{y\ \mathrm{gap}:F-y\ \mathrm{gap}\}$, with count $2g=F+1+A$ for a suitable number $A$.
+
+Let $x\in V(G(S))=X\setminus\Max Q(S)$. Put $y=x-m$. Then $y$ is a gap, $y\notin\PF(S)$ and $y<F$. The almost-symmetric description gives $\tau(x)=F-y\in S$. Also $\tau(x)-m=F-x\notin S$, because $x\in X$. Hence $\tau(x)\in X$. If $\tau(x)\in\Max Q(S)$, then $x=F-f\notin S$ for some $f\in\PF(S)$, a contradiction. Thus $\tau$ maps $V(G(S))$ into itself and is an involution.
+
+A fixed point satisfies $2x=F+m\in X$, so it gives a loop. For a non-fixed orbit we have $x+\tau(x)=F+m\in X$, so it gives an edge. These loops and edges are pairwise disjoint and cover every vertex. Thus they form a matching covering $V(G(S))$. Therefore $\operatorname{vm}(G(S))=|V(G(S))|=m-1-t(S)$ by Theorem \ref{thm:graphid}.
+\end{proof}
+
+We next treat two-generated semigroups (Proposition \ref{prop:twogen}). For $n\ge1$, let $H_n$ be the loopy graph on $\{1,\dots,n\}$ with an edge $\{i,j\}$ when $i+j\le n+1$ and a loop at $i$ when $2i\le n+1$.
+
+\begin{proposition}
+\label{prop:twogen}
+Let $S=\langle m,b\rangle$ with $\gcd(m,b)=1$. Then $G(S)$ is isomorphic to $H_{m-2}$ through the map $j\mapsto jb$. Every graph $H_n$ occurs as $G(S)$ for a numerical semigroup.
+\end{proposition}
+
+\begin{proof}
+We have $\Ap(S,m)=\{jb:0\le j\le m-1\}$. The maximal element of the Ap\'ery poset is $(m-1)b$, so the vertices of $G(S)$ are $jb$ with $1\le j\le m-2$. The sum $ib+jb=(i+j)b$ lies in $X$ exactly when $i+j\le m-1$. Also $2ib\in X$ exactly when $2i\le m-1$. This is the graph $H_{m-2}$. For every $n\ge1$, the semigroup $\langle n+2,n+3\rangle$ has multiplicity $n+2$ and $G(S)=H_n$.
+\end{proof}
+
+We next bound the fibres of the weight map.
+
+\begin{theorem}
+\label{thm:weightfibres}
+For the weight map $\operatorname{wt}:E(G(S))\to X\cap D$, $\{x,y\}\mapsto x+y$, every fibre is a matching with at most one loop. Hence $|E(G)|\le d\lceil|V|/2\rceil$, $\lambda(G)\le d$, and $\deg_G(x)+\mathbf 1_{x\ \mathrm{loopy}}\le d$ for every vertex $x$. Also $|E|\ge d$, with equality if and only if $\operatorname{wt}$ is injective.
+\end{theorem}
+
+\begin{proof}
+Put $d=|X\cap D|$. Suppose two edges $\{x,y\}$ and $\{x,z\}$ have equal weight. Then $x+y=x+z$, so $y=z$. Thus the edges in a fibre are pairwise disjoint. If two loops $x,x$ and $y,y$ have equal weight, then $2x=2y$, so $x=y$. Hence a fibre has at most one loop. Each fibre has at most $\lceil|V|/2\rceil$ edges. The weight map is surjective by Proposition \ref{prop:weightmap}, so it has $d$ fibres. This gives $|E(G)|\le d\lceil|V|/2\rceil$ and $\lambda(G)\le d$.
+
+For a fixed vertex $x$, distinct edges at $x$ have distinct weights, because $x+y=x+z$ gives $y=z$. A loop at $x$ has weight $2x$, which differs from $x+y$ for $y\ne x$. Hence $\deg_G(x)+\mathbf 1_{x\ \mathrm{loopy}}\le d$. Finally, $|E(G)|\ge|X\cap D|=d$ by surjectivity. Equality holds exactly when all weights of edges are distinct.
+\end{proof}
+
+We next record the exact census of Eliahou graphs. Let $\gamma_g$ be the number of isomorphism classes of graphs $G(S)$ with $g(S)=g$.
+
+\begin{theorem}
+\label{thm:graphcensus}
+The values of $\gamma_g$ for $g=1,\dots,29$ are
+\[
+\begin{aligned}
+&1,1,2,3,4,6,11,15,27,41,66,115,190,322,569,1014,1761,\\
+&3107,5475,9621,16954,29797,52451,91744,160597,279537,\\
+&485142,840658,1452055.
+\end{aligned}
+\]
+Their sum is $1\,868\,914$. The terms $\gamma_{21},\dots,\gamma_{29}$ are new, and the terms up to $\gamma_{20}$ reproduce \cite{Eliahou2020}.
+\end{theorem}
+
+\begin{proof}
+We enumerate all $8\,749\,564$ nonzero numerical semigroups of genus at most $29$ along the semigroup tree. We canonicalize each loopy graph by colour-preserving isomorphism with canonical certificates. The method is cross-checked against brute-force permutation classes on at most $4$ vertices. It is also cross-checked against exact isomorphism tests on genus at most $12$. The count sums to $1\,868\,914$ classes.
+\end{proof}
+
+We next classify the cases with $W=0$.
+
+\begin{theorem}
+\label{thm:w0census29}
+Through genus $29$, exactly $143$ nonzero numerical semigroups satisfy $W=0$, and none satisfies $W<0$. Among these $143$ semigroups, $69$ have $e=2$ and $74$ have $e=m>2$. No case with $2<e<m$ occurs, and every case with $e=m$ is $T_{m,k}$.
+\end{theorem}
+
+\begin{proof}
+The exact enumeration of Theorem \ref{thm:graphcensus} computes $W$ for every semigroup of genus at most $29$. It finds no negative value. The $e=2$ cases are $69$, including the $29$ semigroups $\langle2,b\rangle$ with $b$ odd. The $e=m$ cases are the $103$ semigroups $T_{m,k}$. The two lists overlap in the $29$ semigroups $\langle2,b\rangle$, so their union has $69+103-29=143$ elements. No semigroup with $2<e<m$ has $W=0$.
+\end{proof}
+
+We next collect the graphs of the cases with $W=0$.
+
+\begin{theorem}
+\label{thm:w0classes29}
+The Eliahou graphs of the $143$ semigroups of Theorem \ref{thm:w0census29} fall into exactly $7$ isomorphism classes $H_0,\dots,H_6$. The class $H_0$ is the empty graph, and $H_6$ first appears at genus $28$ through $\langle8,9\rangle$. The classes $H_1,\dots,H_6$ contain the $40$ two-generated semigroups with $m\ge3$.
+\end{theorem}
+
+\begin{proof}
+The same enumeration computes the isomorphism class of $G(S)$ for each of the $143$ semigroups. The classes are $H_0,\dots,H_6$, and they are pairwise distinct. The class $H_6$ first occurs at genus $28$ for $\langle8,9\rangle$. The two-generated cases with $m\ge3$ give $40$ semigroups, and they distribute among $H_1,\dots,H_6$.
+\end{proof}
+
+We next record the graph classes of the cases with $W=0$.
+
+\begin{corollary}
+\label{cor:w0notinvariant}
+Through genus $29$, each of the seven classes $H_0,\dots,H_6$ has a realisation with $W>0$. So the equation $W=0$ is not determined by the isomorphism class of $G(S)$ in this range.
+\end{corollary}
+
+\begin{proof}
+The enumeration of Theorem \ref{thm:w0classes29} records a semigroup with $W>0$ in each class $H_0,\dots,H_6$. Hence the same graph occurs with $W=0$ and with $W>0$.
+\end{proof}
+
+We next record the small graphs that occur (Proposition \ref{prop:smallgraphs}).
+
+\begin{proposition}
+\label{prop:smallgraphs}
+Every one of the $20$ loopy graphs on at most $3$ vertices occurs as $G(S)$ for a numerical semigroup. Also $69$ of the $70$ loopy graphs on $4$ vertices occur through genus $29$. The missing graph is the four disjoint loops.
+\end{proposition}
+
+\begin{proof}
+The enumeration through genus $29$ tests all loopy graphs on at most $4$ vertices against the graphs $G(S)$. On at most $3$ vertices it finds all $20$ graphs. On $4$ vertices it finds $69$ of the $70$ graphs. The minimal definitions are recorded by genus and multiplicity. The largest minimal genus is $19$, for the three disjoint loops. The missing graph is the four disjoint loops.
 \end{proof}
 
 \section{The Eliahou--Fromentin family: a $B_3$ counterexample and corrected theorems}
@@ -1374,7 +1781,7 @@ The number $n(S)=|P(S)\cap L(S)|$ has no upper bound among numerical semigroups 
 \end{corollary}
 
 \begin{proof}
-Proposition \ref{prop:q67family} gives $W_0(S_r)=-\binom r3<0$ and $n(S_r)=r$ for every $r\ge3$. Hence $n$ is unbounded.
+Proposition \ref{prop:q67family} gives $W_0(S_r)=-\binom r3<0$ and $n(S_r)=r$ for every $r\ge3$. Hence $n$ is unbounded. This answers Question 67 of \cite{Delgado2017}.
 \end{proof}
 
 We next determine the minimum genus for small negative Eliahou numbers.
@@ -1440,6 +1847,149 @@ Every numerical semigroup with multiplicity $m$ and embedding dimension $e$ sati
 
 \begin{proof}
 In the proof of Theorem \ref{thm:genusbound}, $G(m,e)$ is the minimum of $\sum kH_k$. The elements of order one contribute $e-1$, and the remaining $m-e$ elements have weight at least two. So $g(S)\ge(e-1)+2(m-e)=2m-e-1$.
+\end{proof}
+
+We next prove a fixed-genus inequality.
+
+\begin{theorem}
+\label{thm:fixedgenus}
+Let $S$ be a numerical semigroup with multiplicity $m\ge4$ and genus $g$, and assume $m\le g\le2m-2$. Then $(e-1)|L|\ge2(m-1)$, with the unique exception $m=9$, $g=13$, $k=(1,2,1,1,2,2,2,2)$, $e=4$, $|L|=5$ and $W=2<3$. Equivalently $W\ge2m-g-2$ except at this exception.
+\end{theorem}
+
+\begin{proof}
+Put $N:=|L|=c-g$ and $W=eN-c=(e-1)N-g$. Let $k=(k_1,\dots,k_{m-1})$ be the Kunz vector of $S$. Put $x_i=k_i-1\ge0$ and $j:=\sum_i x_i=g-(m-1)$. Since $m\le g\le2m-2$, we have $1\le j\le m-1$. Put $r:=\max_i x_i$. The case $r=0$ is $T_{m,1}$, which lies outside the range.
+
+The Ap\'ery set is $X=\{w_i=i+mk_i:0\le i<m\}$. Put $d:=\#\{i\in[1,m-1]:w_i\ \mathrm{is\ decomposable}\}$. Then $e-1=m-1-d$. Put $f:=\max_i(i+mx_i)$. Then $c=f+1$ and $N=c-g=f+2-m-j$. Also $w_i$ is decomposable exactly when tight Kunz inequalities hold: $a+b\equiv i\pmod m$, and $x_i=x_a+x_b+1$ if $a+b=i$, respectively $x_i=x_a+x_b+2$ if $a+b=i+m$, for some $a,b\ge1$.
+
+Let $S_2=\{i:x_i>0\}$. Since $\sum_i x_i=j$ and $\max_i x_i=r$, we have $|S_2|\le j-r+1\le m-r$. Hence
+\[
+e-1=m-1-d\ge m-1-|S_2|\ge r-1.
+\]
+Also $f=\max_i(i+mx_i)\ge mr+1$. Hence $N=f+2-m-j\ge m(r-2)+4$.
+
+We treat three cases for $r$. Suppose first that $r\ge3$. Then $e-1\ge r-1$ and $N\ge m(r-2)+4$. Hence
+\[
+(e-1)N\ge(r-1)\bigl(m(r-2)+4\bigr)\ge2(m+4)>2(m-1).
+\]
+For $r\ge4$ the left side is at least $6m$.
+
+Assume next that $r=1$. Since $j\ge1$, the support $S_2$ is nonempty. Put $n_0:=\max S_2$ and $Z:=[1,n_0]\setminus S_2$. Put $\mu:=|Z|=n_0-j$. Then $f=m+n_0$, $c=m+n_0+1$ and $N=n_0+2-j=\mu+2$.
+
+An index $i\in S_2$ is decomposable exactly when $i=a+b$ for some $a,b\in Z$. The alternative $a+b=i+m$ needs $x_i=x_a+x_b+2$, which is impossible when $x_i\le1$. Every index outside $S_2$ is primitive. Put $D:=S_2\cap(Z+Z)$ and $d=|D|$. Then $e-1=m-1-d$. The claim is
+\[
+(m-1-d)(\mu+2)\ge2(m-1),
+\]
+which is equivalent to $(m-1)\mu\ge d(\mu+2)$.
+
+The right-hand condition is monotone in $m$ with $Z,\mu,d$ fixed. Thus it suffices to prove it for the least multiplicity $m=n_0+1$, that is $m-1=n_0$. So it suffices to prove $n_0\mu\ge d(\mu+2)$. Since $d\le|S_2|=n_0-\mu$, this holds when $2n_0\le\mu(\mu+2)$. Since $d\le\binom{\mu+1}{2}=\mu(\mu+1)/2$, it holds when $2n_0\ge(\mu+1)(\mu+2)$. Thus only the middle region
+\[
+\frac{\mu(\mu+2)}{2}<n_0<\frac{(\mu+1)(\mu+2)}{2}
+\]
+needs work. In this region, if $S_2\not\subset Z+Z$, then $d\le n_0-\mu-1$. The bound $2n_0\le(\mu+1)(\mu+2)$ then gives the claim. Hence a counterexample in the middle region must satisfy
+\[
+[1,n_0]=Z\cup(Z+Z).
+\tag{2.4}
+\]
+
+We now bound this case by parity. Put $\epsilon=|Z\cap2\mathbb Z|$ and $o=|Z\cap(2\mathbb Z+1)|$, so $\mu=\epsilon+o$. The odd representations by an element of $Z$ or an unordered pair from $Z$ number
+\[
+C_{\mathrm{odd}}=o+\epsilon o=o(\epsilon+1).
+\]
+The even representations number $C_{\mathrm{even}}=\epsilon+\binom{\epsilon+1}{2}+\binom{o+1}{2}$. Their sum is $\mu(\mu+3)/2$, and
+\[
+C_{\mathrm{even}}-C_{\mathrm{odd}}=\frac{(\epsilon-o+1)^2+\mu-1}{2}\ge0.
+\]
+Since (2.4) covers all $n_0$ integers, we have $\lceil n_0/2\rceil\le C_{\mathrm{odd}}$. Hence
+\[
+n_0\le2C_{\mathrm{odd}}=\frac{\mu(\mu+3)}{2}-\bigl(C_{\mathrm{even}}-C_{\mathrm{odd}}\bigr).
+\]
+
+If $\mu$ is even, then $\epsilon-o$ is even. Hence $(\epsilon-o+1)^2\ge1$ and $C_{\mathrm{even}}-C_{\mathrm{odd}}\ge\mu/2$. Then $n_0\le\mu(\mu+2)/2$, contradicting the middle region. If $\mu$ is odd and $\epsilon-o\ne-1$, then $\epsilon-o+1$ is a nonzero even integer. Hence $(\epsilon-o+1)^2\ge4$ and $C_{\mathrm{even}}-C_{\mathrm{odd}}\ge(\mu+3)/2$. Then $n_0\le(\mu-1)(\mu+3)/2<\mu(\mu+2)/2$, again a contradiction.
+
+It remains that $\mu$ is odd and $\epsilon-o=-1$. Then $o=\epsilon+1$ and $\mu=2\epsilon+1$. Also $C_{\mathrm{even}}-C_{\mathrm{odd}}=(\mu-1)/2$, so $n_0\le2(\epsilon+1)^2$. The lower endpoint of the middle region is $\mu(\mu+2)/2=2(\epsilon+1)^2-\tfrac12$. Hence $n_0\ge2(\epsilon+1)^2$, and so $n_0=2m_0^2$ with $m_0:=\epsilon+1$.
+
+In this case $C_{\mathrm{odd}}=m_0^2=\lceil n_0/2\rceil$ equals the number of odd integers in $[1,n_0]$. Thus every odd representation is distinct and has value at most $n_0$. Write $O=Z\cap(2\mathbb Z+1)$ and $E=Z\cap2\mathbb Z$, and put $E=2F$. Then $|O|=m_0$, $|F|=m_0-1$, and
+\[
+O\sqcup(E+O)=\{1,3,\dots,2m_0^2-1\}.
+\]
+Divide odd integers by the bijection $x\mapsto(x+1)/2$ and put $A=\{(o+1)/2:o\in O\}$. Then $A\sqcup(A+F)=[1,m_0^2]$, $|A|=m_0$, $|F|=m_0-1$ and $1\in A$. Equivalently, with $A_0=A-1$ and $G=\{0\}\cup F$, we have
+\[
+A_0\oplus G=[0,m_0^2-1],\qquad |A_0|=|G|=m_0,\qquad 0\in A_0\cap G.
+\tag{2.7}
+\]
+Also $1\in Z$, so $1\in A$.
+
+We use the mixed-radix factorization lemma. Every direct factorization $A_0\oplus G=[0,n-1]$ with $0\in A_0\cap G$ has the following form. There are $k\ge1$, integers $n_1,\dots,n_k\ge2$ with product $n$, a partition $I\sqcup J=\{1,\dots,k\}$, and place values $d_1=1$, $d_i=n_1\cdots n_{i-1}$, such that
+\[
+A_0=\Bigl\{\sum_{i\in I}\epsilon_i d_i\Bigr\},\quad G=\Bigl\{\sum_{j\in J}\epsilon_j d_j\Bigr\},
+\]
+with $0\le\epsilon_i<n_i$. The proof is by induction. If $1\in A_0$, put $b=\min(G\setminus\{0\})$. The translates $g+[0,b-1]$ must tile $[0,n-1]$. Hence $A_0=[0,b-1]+bA'_0$ and $G=bG'$. Otherwise swap the roles of $A_0$ and $G$.
+
+Apply the lemma with $n=m_0^2$. We show that $m_0^2-1$ is never in the right side of the even-coverage condition
+\[
+[1,m_0^2]\subset F\cup(F+F)\cup(A+A-1)
+\tag{2.8}
+\]
+when $m_0\ge3$. In mixed-radix digits, $m_0^2-1$ has all digits $n_i-1$. The set $I$ is nonempty because $|A_0|=m_0\ge3$.
+
+Suppose first that $m_0^2-1\in F$. Then it is supported on $J$. At each $i\in I$ its digit is $n_i-1\ge1$, a contradiction. Suppose next that $m_0^2-1\in F+F$. Write $y_1+y_2=m_0^2-1$ with $y_1,y_2\in F\subset G$. At a position $i\in I$ both digits are $0$, so the output digit equals the incoming carry $c\in\{0,1\}$. The target digit $n_i-1\ge1$ forces $c=1$ and $n_i=2$. The outgoing carry is then $0$. Position $1$ cannot lie in $I$, because it has no incoming carry. A position $j\in J$ that sends a carry $1$ must have $y_{1,j}=y_{2,j}=n_j-1$ and must receive a carry $1$. Hence a carry $1$ propagates backwards to position $1$, where the incoming carry is $0$. Position $1$ cannot produce carry $1$ when $1\in J$. This is a contradiction.
+
+Suppose finally that $m_0^2-1\in A+A-1$. Write $x_1+x_2=m_0^2-2$ with $x_1,x_2\in A_0$. The target digits are $n_1-2$ at position $1$ and $n_i-1$ at positions $i\ge2$. At a position $j\in J$ with $j\ge2$ the digits are $0$. So the target digit $n_j-1\ge1$ forces incoming carry $1$ and $n_j=2$. The outgoing carry is then $0$. A carry $1$ out of a position $i\in I$ with $i\ge2$ requires incoming carry $1$ and both digits $n_i-1$. Hence a carry killed at a $J$-position can never be produced again. A carry $1$ into a $J$-position must come from the initial block of $I$-positions starting at position $1$. Thus at most one $J$-position is at least $2$. It has $n_j=2$, and every other $J$-position is position $1$ with $n_1=2$. Hence $|J|\le2$ and $m_0=\prod_{j\in J}n_j\le4$.
+
+Since $m_0\ge3$, only $m_0=4$ is possible, with $J=\{1,j\}$ and $n_1=n_j=2$. Position $1$ lies in $J$, so its outgoing carry is $0$. Then the carry into $j$ cannot be $1$. For $j=2$ this is immediate. For $j>2$ the first $I$-position after $1$ starts with incoming carry $0$ and cannot produce a carry out. This is a contradiction. Thus (2.8) fails for $m_0\ge3$.
+
+The case $m_0=1$ gives $\epsilon=0$, $o=1$, $\mu=1$ and $Z=\{1\}$. Hence $n_0=2$ and $m=3$. The case $m_0=2$ gives $\epsilon=1$, $o=2$, $\mu=3$ and $n_0=8$. A direct check of the three-element subsets $Z\subset[1,8]$ with $1\in Z$ and $Z\cup(Z+Z)=[1,8]$ leaves only $Z=\{1,3,4\}$. This gives $m=9$ and $k=(1,2,1,1,2,2,2,2)$. For this semigroup,
+\[
+\Ap(S,9)=\{0,10,12,13,20,23,24,25,26\},\qquad c=18,\qquad g=13,\qquad |L|=5,
+\]
+$P=\{9,10,12,13\}$, $e=4$ and $W=2$. Thus $(e-1)|L|=15<16=2(m-1)$ and $W=2<3=2m-g-2$. This proves the case $r=1$.
+
+Assume finally that $r=2$. Put $Z=\{i:x_i=0\}$, $O=\{i:x_i=1\}$, $H=\{i:x_i=2\}$, and $z=|Z|$, $b=|O|$, $a=|H|$. Then $a\ge1$. Put $M=\max H$ and $\delta=M-a$. Since $j=2a+b\le m-1=z+a+b$, we have $\eta:=z-a\ge0$. Also $m-1=z+a+b=:m_1$. A direct substitution gives $f=2m+M$ and $N=c-g=z+M-a+3=z+3+\delta$.
+
+By the tight-Kunz criterion, every $i\in Z$ is primitive. An index $i\in O$ is decomposable exactly when $i=u+v$ with $u,v\in Z$; let $d_O$ count these. An index $i\in H$ is decomposable exactly when either $i=u+v$ with $u\in Z$, $v\in O$, or $i+m=u+v$ with $u,v\in Z$. Let $d_1$ and $d_2$ count these two cases. Then $d=d_O+d_1+d_2$ and $e-1=m-1-d$.
+
+First, $d_O+d_2\le P:=z(z+1)/2$. Indeed, $d_O$ counts distinct sums $u+v\le m-1$ of unordered pairs from $Z$. Also $d_2$ counts distinct sums $u+v=m+i\ge m+1$ with $i\in H$. These are distinct pair sums of the $P$ unordered pairs from $Z$.
+
+Second, $d_O\le b$ and $d_1+d_2\le a$. Hence $d=d_O+d_1+d_2\le b+a$. Also $d_O+d_2\le P$ and $d_1\le a$ give $d\le P+a$. Thus
+\[
+d\le\min\bigl(\min(b,P)+a,\ P+a\bigr).
+\]
+Third, let $U=[1,M]\setminus H$. Then $|U|=M-a=\delta$. Any $i\in H\cap(Z+O)$ is $i=u+v\le M$ with $u\in Z\cap U$ and $v\in O\cap U$. Since $Z\cap O$ is empty, $u\ne v$. Hence
+\[
+d_1\le\min\Bigl(a,\binom{\delta}{2}\Bigr).
+\]
+If $\delta\le1$, then $d_1=0$. In all cases
+\[
+d\le D:=P+\min\Bigl(a,\binom{\delta}{2}\Bigr).
+\]
+Together with the bound above, this gives $d\le D_0:=\min(\min(b,P)+a,\ P+\min(a,\binom{\delta}{2}))$.
+
+We prove that for all integers $z\ge a\ge1$, $b\ge0$ and $\delta\ge0$,
+\[
+(m_1-D_0)(z+3+\delta)\ge2m_1,
+\tag{3.5}
+\]
+with $m_1=z+a+b$, $P=z(z+1)/2$ and $D_0$ as above. Together with the bounds on $d$, this gives $(e-1)N=(m_1-d)N\ge(m_1-D_0)(z+3+\delta)\ge2m_1=2(m-1)$.
+
+Recall that $a\le z$. Suppose first that $\delta\ge2$. If $b\le P$, then $D_0\le b+a$, so $m_1-D_0\ge z$. Also $2m_1=2(z+a+b)\le2(z+z+P)=z^2+5z$. Meanwhile $(m_1-D_0)(z+3+\delta)\ge z(z+5)=z^2+5z$.
+
+If $b>P$ in the case $\delta\ge2$, write $u:=b-P\ge1$. Then $D_0\le P+a$, so $m_1-D_0\ge z+u$. Now $2m_1=2(z+a+P+u)=z^2+3z+2a+2u$, while
+\[
+(m_1-D_0)(z+3+\delta)\ge(z+u)(z+3+\delta)=z^2+3z+z\delta+u(z+3+\delta).
+\]
+We have $z\delta\ge2z\ge2a$ and $u(z+3+\delta)\ge5u\ge2u$. This proves (3.5) for $\delta\ge2$.
+
+Suppose next that $\delta\le1$. Then $d_1=0$, so $d\le P$ in addition to the earlier bounds. Hence $D_0$ may be replaced by $\min(\min(b,P)+a,P)$. If $b\le P$, put $s:=a+b$. If $s\le P$, then $m_1-D_0\ge z$ and $2m_1=2(z+s)\le2(z+P)=z^2+3z\le z(z+3+\delta)$. If $s>P$, put $u:=s-P\ge1$. Then $m_1-D_0\ge z+u$ and $2m_1=2(z+P+u)=z^2+3z+2u$. Also $(z+u)(z+3+\delta)\ge(z+u)(z+3)=z^2+3z+uz+3u\ge z^2+3z+2u$.
+
+If $b>P$ in the case $\delta\le1$, put $u:=b-P\ge1$. Then $m_1-D_0\ge z+a+u$. Also
+\[
+\begin{aligned}
+(z+a+u)(z+3+\delta)&\ge(z+a+u)(z+3)\\
+&=z^2+3z+a(z+3)+u(z+3)\\
+&\ge z^2+3z+2a+2u=2m_1.
+\end{aligned}
+\]
+This proves (3.5) and completes the proof of Theorem \ref{thm:fixedgenus}.
 \end{proof}
 
 We next bound the type through the socle degrees.
@@ -1602,7 +2152,7 @@ In the notation above, $s_{\mathrm{dec}}\le P_5+P_4+\min(f(\rho,a_2,a_1),\rho)$,
 Every pair with deficit sum at least $5$ is counted by $P_5$, and every pair of sum $4$ by $P_4$. The $(2,1)$ pairs with $C=3$ have both summands in $Z$, and their targets are distinct elements of $[0,m-1)$ bounded by both $f$ and $\rho$. Adding gives the bound.
 \end{proof}
 
-We find that the two bounds exclude $235$ of the $526$ qualifying pairs by an exact count. The bound of Lemma \ref{lem:RB} alone excludes $226$, and Lemma \ref{lem:B3witness} raises the count to $235$. So $291$ search jobs remain. We find that $14$ of the $48$ jobs unfinished in the earlier computation are excluded by these two bounds. We run the search over all placements of the deficit multiset and all Kunz inequalities, and count $s_{\rm dec}$ exactly; it returns no negative Wilf number. We record that $257$ of the $291$ search jobs are complete at the time of writing, each with minimum $W\ge0$, and $34$ are still running. We make no claim for $|L|=20$ yet.
+We find that the two bounds exclude $235$ of the $526$ qualifying pairs by an exact count. The bound of Lemma \ref{lem:RB} alone excludes $226$, and Lemma \ref{lem:B3witness} raises the count to $235$. So $291$ search jobs remain. We find that $14$ of the $48$ jobs unfinished in the earlier computation are excluded by these two bounds. We run the search over all placements of the deficit multiset and all Kunz inequalities, and count $s_{\rm dec}$ exactly; it returns no negative Wilf number. We record that $267$ search outputs and $24$ certificate-covered jobs cover all $291$ jobs, with $36$ exact killed certificates and no uncovered job. Every run reports a nonnegative minimum of $W$. Hence every numerical semigroup with $|L|\le20$ satisfies the inequality of Wilf.
 
 \subsection{Refined deficit bounds for the $|L|=20$ cell}
 
@@ -1906,7 +2456,21 @@ We check Theorems \ref{thm:K5all}--\ref{thm:K7} by exact integer and rational ar
 
 We check the new finite assertions by exact integer arithmetic. For Propositions \ref{prop:q2stricteq} and \ref{prop:q2tau2} and Remark \ref{rem:q3tau2}, we list the residue sets $B$ and the Ap\'ery sets at the stated small multiplicities. For Proposition \ref{prop:q67family}, we check the formulas by brute force for $3\le r\le7$. For Theorem \ref{thm:delgado-minima}, we compute again all $778$ entries of the list of Bacher and obtain the distribution $-1:520$, $-2:91$, $-3:82$, $-4:85$ and the four unique minimizers. For the gluing laws we check $9\,702$ proper gluings, and for the dilation laws we check $620$ dilations. All these checks pass.
 
-We leave open the conjecture of Wilf, the inequality $\Theta(S)\ge\sum_{i=1}^{d}\lambda_S(f_i)$ on $K\le e-2$, and Conjecture 7.6 of \cite{Marashdeh2026}. We also leave open Conjecture 4.9 of \cite{Marashdeh2026} on $K\ge e$ with $q\ge3$. We leave open the cases $K=6$ at $m=20,\dots,25$ and $K=7$ at $m=20,\dots,37$, the case $|L|=20$, and whether the graph--type method can improve the depth bounds for $q\ge13$. The local prior-art audit found no earlier statement of the graph--type identity, the sharpened type bound, the top-run refinement or the offset inequality.
+We check the equality and census assertions of Sections \ref{sec:equality} and \ref{sec:graphstructure} by exact enumeration. Through genus $33$ the enumeration covers all $63\,754\,402$ numerical semigroups. It counts $13$ equality cases of the strict type bound, nine with $(e,\tau,t)=(3,2,2)$ and four with $(4,2,4)$. It counts $1\,332$ equality cases of the small pseudo-Frobenius bound, $1\,256$ with $e=3$ and $76$ with $e=4$. No equality with $e\ge5$ occurs. Through genus $35$ the strict type count stays $13$, and the small pseudo-Frobenius count is $1\,528$, with $83$ cases having $e\ge4$, all with $e=4$. Through genus $29$ the enumeration covers all $8\,749\,565$ semigroups. It counts $16\,734$ equality cases of $|L+L|=3\ell-3$ with gcd $1$: $2\,781$ at $q=2$, $13\,953$ at $q\ge3$, $12\,760$ symmetric, and $3\,974$ with $c>2\ell$. The symmetric coprime count through genus $33$ is $36\,950$, and all satisfy equality.
+
+The graph census through genus $29$ covers all $8\,749\,564$ nonzero semigroups and $1\,868\,914$ isomorphism classes. It finds exactly $143$ semigroups with $W=0$ and seven graph classes $H_0,\dots,H_6$. The class $H_6$ first appears at genus $28$ through $\langle8,9\rangle$. Each class has a realisation with $W>0$. All $20$ loopy graphs on at most $3$ vertices occur, and $69$ of the $70$ on $4$ vertices occur. The missing graph is the four disjoint loops. The structural identities are checked on all $33\,281$ semigroups of genus at most $18$, with no violation.
+
+For Theorems \ref{thm:K7all} and \ref{thm:K8} we run exact integer checks. The edge maxima $M_7$ and $M_8$ come from complete enumeration of all $1\,044$ and $12\,346$ loopy graphs. The table $\beta(m,7)$ is computed for $20\le m\le37$. The $94$ pairs $(m,d)$ split into $34$ excluded pairs and $60$ exact integer DFS jobs. These jobs cover $15\,908\,373\,402$ configurations, with no exact configuration. For $K=8$ the $40$ pairs with $44\le m\le53$ are checked.
+
+For the top window and the slack identity we check $7\,567\,133\,093$ semigroups with $q=3$ and $m\le24$. The counts are $716\,548\,139$ for $m=22$, $1\,768\,907\,320$ for $m=23$ and $4\,626\,727\,004$ for $m=24$. The count for $m\le21$ is $454\,950\,630$. In this range Conjectures 4.9, 5.2 and 7.6 have no violation. Identity B and Theorem \ref{thm:topwindow} fail in no case. There are $12\,944$ cases with $K_{\mathrm{top}}\ge e$, and the minimum slack is $1$ for every $m\ge10$. The $702$ equality cases of Conjecture 4.9 all have $K_{\mathrm{top}}\le e-1$. The genus census through $35$ covers all $171\,202\,689$ nonzero semigroups. It has $868$ equality cases of Conjecture 4.9 and $56$ with $K_{\mathrm{top}}\ge e$, $52$ at $q=2$ and $4$ at $q=4$. It has $1\,585$ equality cases of Theorem \ref{thm:topwindow}. It has $184$ semigroups with $W=0$. All $184$ satisfy $e=t+1$ and are $e=2$ or $T_{m,k}$. The strict type equality count stays $13$ through genus $35$. Conjecture 5.2 has minimum slack $2$ on both censuses, and the $q=3$ census has $24$ semigroups with $W=0$.
+
+For the $|L|=20$ cell, $267$ search outputs and $24$ certificate-covered jobs cover all $291$ jobs. The $36$ exact certificates all report no negative configuration, and no job is uncovered. Hence every numerical semigroup with $|L|\le20$ satisfies the inequality of Wilf.
+
+We check Theorem \ref{thm:fixedgenus} by exact integer enumeration. For $4\le m\le18$ the range contains $12\,189\,104$ semigroups and exactly one violation. The violation is the exception in the statement. The counts are $119\,066$ for $4\le m\le13$, $188\,511$ for $m=14$, $456\,029$ for $m=15$, $1\,188\,523$ for $m=16$, $2\,848\,334$ for $m=17$ and $7\,388\,641$ for $m=18$. The parameter inequality (3.5) is checked on the grid $1\le z\le25$, $1\le a\le z$, $0\le b\le59$ and $0\le\delta\le\min(z+b,25)$.
+
+A Lean 4.35.0 extension formalizes $43$ declarations over the project numerical semigroup library. It uses no sorry, admit, native\_decide or new axiom. All $43$ print-axioms lines are exactly propext, Classical.choice and Quot.sound. The four files are GraphType4, StrictType, OrderedFull and PFBound. The main declarations include lower\_slack\_sum\_nonneg, conj49\_equality\_iff, conj49\_strict\_of\_Ktop\_le and conj49\_equality\_iff\_Ktop\_le. They also include conj49\_iff\_sum, two\_mul\_card\_L\_le\_maxL\_add\_three and type\_le\_e\_minus\_two\_mul\_tau\_add\_one\_sub\_u. Further declarations are type\_le\_e\_minus\_two\_mul\_tau\_of\_ge\_four, type\_le\_e\_minus\_two\_mul\_tau\_of\_ge\_four\_nat, m5\_bound\_eq\_iff\_of\_embeddingDim\_eq\_mult and ordered\_identity\_tail\_ge. PFBound proves $|\PF(S)\cap[1,m-1]|\le e-2$ for $q\ge2$. These are not formalized: almost-symmetric equality, the $\delta=1$ small-doubling inequality, the strict small-pseudo-Frobenius bound and its equality classification, the matching-bound type form, the high-type criterion and the $e=3$ strict type bound.
+
+We leave open the conjecture of Wilf, the inequality $\Theta(S)\ge\sum_{i=1}^{d}\lambda_S(f_i)$ on $K\le e-2$, and Conjecture 7.6 of \cite{Marashdeh2026}. We also leave open Conjecture 4.9 of \cite{Marashdeh2026} on $K\ge e$ with $q\ge3$. We leave open the cases $K=6$ at $m=20,\dots,25$ and $K=8$ at $m=20,\dots,43$. We leave open $K\ge9$ below the high-type threshold $\lceil3K(K+1)/4\rceil$. We leave open the exact minima of $\mathrm{GE}_n$ for $n\le-5$, and the equality classification of $|L+L|=3\ell-3$ for $q\ge3$ with $c>2\ell$. We leave open the bound $|B(S)|\le e-4$ for $e\ge5$ and the equality classification of $t=(e-2)\tau$ for $e\ge4$ in general. We leave open the classification of Eliahou graphs with prescribed $(m,e,t)$ and the minimal genus of the four disjoint loops beyond $29$. We leave open whether the graph--type method can improve the depth bounds for $q\ge13$. The local prior-art audit found no earlier statement of the graph--type identity, the sharpened type bound, the top-run refinement or the offset inequality.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 

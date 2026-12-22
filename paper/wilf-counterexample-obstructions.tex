@@ -1,4 +1,4 @@
-% Version: v4 (2026-12-21) - provenance and published exact checker for the two refuted candidate criteria; references to the checker in the checks
+% Version: v5 (2026-12-21) - sparse range 3q+17, sharpened PF bound and equality classifications, Cisto h<m, q=9 frontier 46, K<=|L| at n=5, Lean checks
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{3}
+\newcommand{\paperversion}{5}
 \newcommand{\releaseDate}{2026/12/21}
 
 \begin{document}
@@ -64,7 +64,7 @@ We classify the concentrated profile with three left primitives at the sparse bo
 We deduce $5\le n$, $p_q<M(n-1)<n-1$ and $e\le2n-2$ for a counterexample.
 We prove that every numerical semigroup with $q\ge41$, $m\ge20$, $\Delta\le2q+1$ and $k\ge2$ in the dominance-failing case satisfies $W\ge0$.
 We classify the concentrated profile with $n=3$ at the sparse boundary: $|L|\ge3q-2$, and equality forces $m=3k$, $X_1=\{4k,5k\}$ and $\rho<k$.
-We deduce that a concentrated semigroup of depth $q\ge5$ with $n=3$ has $|L|\ne3q-1$.
+We deduce that a concentrated semigroup of depth $q\ge5$ with $n=3$ has $|L|\ne3q-1$. At $|L|=3q-2$ it has $W>0$.
 We reduce the $a_1=q-1$ dominance-failing family to $h\le6$, $D\le21$ and $m\le32$.
 We prove that the six parametric families satisfy their displayed invariant formulas and have positive Wilf number.
 We give exact transform laws for conductor truncation, the transform of Cisto, ordinarization, gluing, dilation and numerical duplication, and we record when each transform preserves a sign.
@@ -85,7 +85,16 @@ We prove $|\mathrm{PF}(S)\cap[1,m-1]|\le e-2$ for every numerical semigroup with
 We prove that an almost symmetric semigroup with $q\ge2$ satisfies $|X_q|\le e-1$ and $\alpha_q\le n-1$.
 We prove that an almost symmetric semigroup with $q\ge3$ satisfies $t\ge2|X_q|-1$, with equality only when it is symmetric. We deduce that a non-symmetric almost symmetric semigroup with $q\ge3$ has $t\ge3$.
 We prove that an almost symmetric semigroup with $q\ge3$ and $e\ge3$ satisfies $t\le(e-2)(\Delta+1)$ and $W\ge(e-2)(q-1)+1>0$.
-We refute $\delta\le(e-2)q$ and $u\le2t$ by exact witnesses.
+We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+17$ satisfies $W(S)\ge0$, and we give an independent exhaustive proof of the layer $|L|\le3q+8$ at $q\ge41$.
+We prove that every numerical semigroup with $q\ge3$ and $e\ge3$ satisfies $|\mathrm{PF}(S)\cap[1,m-1]|\le e-3$.
+We show that equality in the almost-symmetric bound $t\le(e-2)(\Delta+1)$ holds only for $\langle3,7,11\rangle$ and $\langle3,8,13\rangle$.
+We show that the equality case $D=\Delta=1$ of the sharp Ap\'ery defect inequality consists of two explicit families of Ap\'ery sets.
+We prove that a numerical semigroup with $c>m$, genus $g>3$ and largest non-Frobenius special gap $h<m$ is almost-ordinary, and we compute the embedding dimension and Wilf number of its Cisto transform.
+We prove that this Cisto transform has $W\ge0$, with equality only for $\langle4,6,7,9\rangle$, and that no case with $h<m$ occurs in genus at most three. Its embedding dimension is $g-1$ when $n\in\{2,3\}$ and $g-2$ when $n\ge4$. Its Wilf number is $g-4$ for $n=2$, $2(g-3)$ for $n=3$, and $g(n-1)-3n$ for $n\ge4$.
+We prove that a minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge46$.
+We prove that every numerical semigroup with $n=5$ and $q=2$ has $\mathcal K=0$ and $|L|=6$, and that every one with $q=3$ has $\mathcal K\le6<7\le|L|$.
+We give two dilation families with $n=5$ and $\mathcal K=|L|-1$.
+We refute $\delta\le(e-2)q$ at the semigroup $\langle8,15,27\rangle$ and $u\le2t$ at the semigroup $\langle17,29,53\rangle$.
 \end{abstract}
 
 \section{Introduction}
@@ -109,7 +118,7 @@ m\ge20,\qquad e<m/3,\qquad n\ge5,\qquad |L|\ge3q.
 \]
 The first is the bound of Kliem and Stump \cite[Theorem 1.1(5)]{DelgadoEliahouFromentin2025}. The second is the theorem of Eliahou \cite[Theorem 1]{Eliahou2020}. The third is the bound of Svoray \cite[Theorem A(3)]{Svoray2026} on the number of left primitives, stated in Theorem \ref{thm:svorayn4}. The fourth is the all-depth sparse theorem of the companion paper \cite[Theorem 4.1]{WilfCompletionFrontier}.
 
-Section \ref{sec:notation} fixes the notation. Section \ref{sec:carry} proves the carry-charging obstruction. Section \ref{sec:partner} proves the sparse partner bound and its extension. Section \ref{sec:concentrated} treats the concentrated profile with three left primitives. Section \ref{sec:reduction} reduces the $a_1=q-1$ family to finite cases. Section \ref{sec:families} records six parametric families. Section \ref{sec:transforms} gives the transform laws and the unbounded drop of the transform of Cisto. Section \ref{sec:multiplicity} proves the Ap\'ery multiplicity bound, the duality identities and the defect criterion. Section \ref{sec:pq1} proves the refined matching bound and the frontier for $p_q=1$. Section \ref{sec:checks} lists the exact checks and the open problems.
+Section \ref{sec:notation} fixes the notation. Section \ref{sec:carry} proves the carry-charging obstruction. Section \ref{sec:partner} proves the sparse partner bound and its extension. Section \ref{sec:sparse17} extends the sparse range to $|L|\le3q+17$ at $q\ge41$. Section \ref{sec:concentrated} treats the concentrated profile with three left primitives. Section \ref{sec:reduction} reduces the $a_1=q-1$ family to finite cases. Section \ref{sec:families} records six parametric families. Section \ref{sec:transforms} gives the transform laws and the unbounded drop of the transform of Cisto. Section \ref{sec:cistoh} treats the Cisto transform in the class $h<m$. Section \ref{sec:multiplicity} proves the Ap\'ery multiplicity bound, the duality identities and the defect criterion. Section \ref{sec:pq1} proves the refined matching bound and the frontier for $p_q=1$. Section \ref{sec:kle} proves the inequality $\mathcal K\le|L|$ at $n=5$ for $q=2,3$. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and identities}
 \label{sec:notation}
@@ -258,7 +267,7 @@ We next bound the partner choices.
 
 \begin{lemma}
 \label{lem:partner}
-Let $\mathcal L=\{r\in[1,m-1]:2d_r\ge q-1\}$, $k=|\mathcal L|$, and for $u\in\mathcal L$ put $A_u=q-d_u$ and $\sigma=\sum_{r\notin\mathcal L}d_r$. Then
+Let $\mathcal L=\{r\in[1,m-1]:2d_r\ge q-1\}$, $k=|\mathcal L|$, and for $u\in\mathcal L$ put $A_u=q-d_u$. Let $\sigma$ be the sum of $d_r$ over $r\notin\mathcal L$. Then
 \[
 s:=\#\{r:w_r\in S^*+S^*\}\le\binom{k+1}{2}
 +\sum_{u\in\mathcal L}\begin{cases}\sigma,&A_u=1,\\[2pt]
@@ -445,6 +454,84 @@ The other nine shapes have no allowed multiple of $3$, so they satisfy $W\ge0$.
 For each of the five cases, an exact Kunz search places the two top deficits at the two order-three roots. It assigns the remaining deficits to residues in a one-to-one way, and it checks every $\rho$ and all Kunz inequalities. It computes $D$ from the Ap\'ery set. The search gives the valid-vector counts $4\,740\,120$, $26\,476\,905$, $1\,111\,110$, $2\,750\,910$ and $12\,928\,890$ and the maximum values of $D$ in the table. For fixed shape, every deficit entry is a constant in $\{1,2,3,4\}$ or a large entry $q-A$ with $A\in\{1,2\}$, while $\delta_r,\varepsilon\in\{0,1\}$ do not depend on $q$. Each Kunz inequality and each equality test is a linear comparison in $q$. An exact check of all coefficient combinations shows that its truth value is constant for $q\ge41$. Hence the $q=41$ counts apply to every $q\ge41$.
 
 For $m=21$ and $D\le12$ we get $W=21(2q+7)+\rho-D(3q+7)\ge6q+63+\rho>0$. For case B with $D\le10$ we get $W\ge12q+77+\rho>0$. For $m=24$ and $D\le14$ we get $W\ge6q+70+\rho>0$. Thus every case satisfies $W>0$, and the theorem follows.
+\end{proof}
+
+\section{The sparse range $|L|\le3q+17$ at $q\ge41$}
+\label{sec:sparse17}
+
+We next extend Theorem \ref{thm:sparse3q7} to the range $|L|\le3q+17$ at $q\ge41$.
+
+\begin{theorem}
+\label{thm:sparse3q17}
+Every numerical semigroup $S$ with $q(S)\ge41$ and $|L(S)|\le3q(S)+17$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+Let $\tau=|L|-3q\in\{8,\dots,17\}$. Then $\Delta=|L|-q=2q+\tau$. Put $\mathcal L=\{r:2d_r\ge q-1\}$ and $k=|\mathcal L|$. Since $\sum_{r\in\mathcal L}d_r\ge k(q-1)/2$ and $\Delta=2q+\tau$, we get $k\le4$ for $q\ge41$ and $\tau\le17$. Write the large deficits as $a_i=q-A_i$ with $1\le A_1\le\cdots\le A_k\le(q+1)/2$, and write $R_s$ for the sum of the other deficits. Dominance holds when $A_2\ge2A_1+3$ and fails when $A_2\le2A_1+2$.
+
+We treat the cases for $k$.
+
+Case $k=0$. Then $D=0$, and $W=m\Delta+\rho>0$.
+
+Case $k=1$, dominance holds. By Lemma \ref{lem:selfpair} the large residue is $u=m/2$. By Lemma \ref{lem:involution} we get $D\le m/2-1<m\Delta/(q+\Delta)$. Hence $W\ge0$.
+
+Case $k=1$, dominance fails. Then $A_1\ge A_{\min}:=\lfloor(q-3)/4\rfloor+1$. Every decomposition involves $u$, and $w_u+w_j=w_r$ gives $d_j-d_r=q-d_u-\eta=A_1-\eta\ge A_1-1$. Distinct targets have distinct sources. With the safe $+1$ for the possible source $j=u$, we obtain
+\[
+D\le1+\frac{\Delta-q+A_{\min}}{A_{\min}-1}\le\frac{20\Delta}{q+\Delta}.
+\]
+The first inequality is an exact rational check for $41\le q\le1999$. For $q\ge2000$ the bound $1+(5q+4\tau+1)/(q-7)$ is increasing in $q$ and at most $40/3\le20\Delta/(q+\Delta)$. Hence $W\ge\rho\ge0$.
+
+Case $k\ge2$, dominance holds. By Lemma \ref{lem:selfpair} the top deficit lies at $u=m/2$. Lemma \ref{lem:involution} bounds the targets witnessed by pairs involving $u$ by $m/2-1$. A decomposition avoiding $u$ has both sources in $R=\{r\ne u:d_r\ge A_2-1\}$. Let $v$ be the residue of $a_2$ and put $T=R\setminus\{v\}$. Then $\sum_{r\in T}d_r\le R_s=A_1+A_2+\tau$ and $|T|\le\lfloor R_s/(A_2-1)\rfloor$.
+
+If $|T|\le3$, then $D\le m/2+3$ and
+\[
+W\ge\frac{m(q+\tau)}{2}-3(3q+\tau)+\rho\ge q+7\tau>0.
+\]
+In the boundary regime $R_s\ge q-1$, direct enumeration for $41\le q\le200$ gives $|T|\le2$. Hence only the cross pair in $T$ can decompose. All $274$ partitions with $|T|\ge4$ are enumerated exactly; $266$ of them have $A_1=1$ and $8$ have $A_1\ge2$. Each passes the positivity test
+\[
+f(m,q)=m(2q+\tau)-B_3(m)(3q+\tau)=(2m-3B_3(m))q+\tau(m-B_3(m))>0
+\]
+for all $m\ge\max(20,h+1)$ and $q\ge41$, where $B_3(m)=\min(P_{\mathrm{any}},P_{\mathrm{pos}}+m-1-h)$. The worst case is $\tau=17$, $A_1=1$, $A_2=5$ and $\mu=(4,4,4,4,2,1^5)$. There $h=12$, $P_{\mathrm{any}}=14$, $P_{\mathrm{pos}}=5$ and $B_3(m)=\min(14,m-8)$. The bound is $q(24-m)+136$ for $m\le21$ and $(2m-42)q+17(m-14)$ for $m\ge22$, with minimum $2q+136>0$ at $m=22$.
+
+Case $k=2$, dominance fails and $A_1\ge A_1^{\mathrm{kill}}(\tau)$. The values of $A_1^{\mathrm{kill}}(\tau)$ for $\tau=8,\dots,17$ are $7,7,8,8,8,9,9,10,10,10$. By Lemma \ref{lem:partner},
+\[
+P_{\mathrm{any}}\le3+2\Bigl\lfloor\frac{R_s}{A_1-1}\Bigr\rfloor\le13.
+\]
+Here $R_s=\tau+A_1+A_2\le\tau+3A_1+2$, and the ten values give floor at most $5$. Hence $W\ge20\Delta-13(q+\Delta)=q+7\tau>0$.
+
+Case $k=3$. Dominance must fail. Put $R_s=A_1+A_2+A_3-q+\tau$. Then $R_s\le3A_1+\tau+\frac52-\frac q2$ and $R_s\le A_1+\tau+1$. The source-pair bound $6+3\lfloor R_s/(A_1-1)\rfloor$ is at most $12$ analytically for $\tau\le14$. For $\tau=15,16,17$ exact enumeration of $3\,035$, $21\,918$ and $68\,126$ partitions gives $P_{\mathrm{any}}\le7,9,9\le13$. Hence $W\ge q+7\tau>0$.
+
+Case $k=4$. Then $R_s\le\tau+2$ and $A_1-1>R_s$, as $18-\tau>0$. No cross pair exists. Hence $P_{\mathrm{any}}\le\binom52=10$, and $W\ge20\Delta-10(q+\Delta)=10q+10\tau>0$.
+
+Finally $k\ge5$ is impossible, because $5(q-1)/2>2q+\tau$ for $q\ge41$ and $\tau\le17$.
+
+It remains to treat $k=2$, dominance failing and $A_1<A_1^{\mathrm{kill}}(\tau)$. An exact classification at $q_{\mathrm{ref}}=1000$ gives the eventual survivor shapes
+\[
+27,\ 51,\ 85,\ 137,\ 212,\ 328,\ 501,\ 752,\ 1116,\ 1618
+\qquad(\tau=8,\dots,17).
+\]
+A transient exact scan over every $q=41,\dots,90$ shows that no active shape lies outside this list. In addition, every transient pair with $3\mid m$ lies in the stabilized pair set. The stabilization threshold is $q_{\mathrm{stab}}=\tau+7A_1^{\mathrm{kill}}\le87\le90$. For $q\ge91$ all admissibility conditions are independent of $q$, so the eventual lists are complete for all $q\ge41$.
+
+For every eventual shape the order-three closure lemma applies. Its two inequalities are checked at $q_{\min}=\max(41,2M+2)$ for all shapes. Hence $3\mid m$ and the two large deficits sit at $\{m/3,2m/3\}$. An exact cycle dynamic program over the cosets of $\langle u\rangle$ computes the maximum of $D$ over all valid Kunz vectors with the given deficit partition, for all $\rho$ and both root orientations. Over all $6\,173$ (shape,$m$) pairs with $3\mid m$ and $m\in\{21,24,\dots,54\}$ it gives
+\[
+\max D\le\frac{2m}{3}-1<D_{\mathrm{crit}}:=\frac{2m}{3}+1,
+\]
+with $\max D\le2m/3-2$ for $\tau\le14$. Hence $D\le2m/3$, and
+\[
+W=m(2q+\tau)+\rho-D(3q+\tau)\ge\frac{m\tau}{3}+\rho>0.
+\]
+The dynamic program is checked against the five $\tau=7$ exhaustive maxima, against direct Kunz enumeration on $12$ small-$m$ cases, and against exhaustive enumeration without the order-three assumption on $6$ cases with $\tau=8$. This proves the theorem.
+\end{proof}
+
+We next record an independent exhaustive proof of the layer $|L|\le3q+8$ at $q\ge41$.
+
+\begin{theorem}
+\label{thm:t8independent}
+Every numerical semigroup $S$ with $q(S)\ge41$ and $|L(S)|\le3q(S)+8$ satisfies $W(S)\ge0$.
+\end{theorem}
+
+\begin{proof}
+The analytic reduction for $\tau=8$ leaves the $27$ eventual shapes of the $k=2$ dominance-failing case. Order-three closure removes $17$ shapes, because they allow no multiple of $3$ for $m$. This leaves $10$ shapes and $14$ (shape,$m$) pairs, with $9$ pairs at $m=21$, $4$ at $m=24$ and $1$ at $m=27$. An exhaustive exact Kunz enumeration at $q=41$ counts $567\,592\,068$ valid vectors. It gives $\max D=12$ for $m=21$, $14$ for $m=24$ and $16$ for $m=27$. Each value is at most $2m/3$, and the thresholds for $W<0$ are $15$, $17$ and $19$. The margins are $6q+72+\rho$, $6q+80+\rho$ and $6q+88+\rho$, all positive. A symbolic $q$-invariance check covers all $q\ge41$, and saved reruns at $q=42,43,50$ are identical.
 \end{proof}
 
 \section{The concentrated profile with three left primitives}
@@ -677,6 +764,73 @@ Putting $(\blacklozenge\blacklozenge)$ for $(e+r)\delta\le2r|L|+2(e+r-1)\alpha+2
 
 We summarize the sign behavior in words. Truncation preserves a nonnegative sign only under $eH\ge m+\alpha_q|L(T)|$, and it can change both ways. The transform of Cisto preserves the sign when $e$ moves in the right direction. The parameter $e$ can increase or decrease. Ordinarization is not sign-preserving in general. Gluing of Wilf semigroups is strictly positive. Dilation preserves the inequality of Wilf. Duplication preserves it when $(\blacklozenge\blacklozenge)$ holds.
 
+\section{The Cisto class with $h<m$}
+\label{sec:cistoh}
+
+We next study the transform of Cisto when the largest non-Frobenius special gap lies below the multiplicity. This completes the sign analysis of the transform.
+
+\begin{theorem}
+\label{thm:cistoHltm}
+Let $S$ be a numerical semigroup with $c(S)>m(S)$ and genus $g>3$. Put $h=\max(\mathrm{SG}(S)\setminus\{F(S)\})$ and suppose $h<m(S)$. Then $S$ is almost-ordinary, with
+\[
+S=\{0\}\cup[g,g+n-2]\cup[g+n,\infty)
+\]
+for an integer $n$ with $2\le n\le g-2$. Also $m(S)=g$, $F(S)=g+n-1$, $c(S)=g+n$, $|L(S)|=n$ and $h=g-1$.
+\end{theorem}
+
+\begin{proof}
+The semigroup $S$ is special in the sense of Cisto \cite[Definition 3.1]{Cisto2022}. The set $\mathrm{SG}(S)\setminus\{F(S)\}$ is not empty, so $S$ is not irreducible. Also $c(S)>m(S)$, so $S$ is not ordinary. By Cisto \cite[Corollary 3.7]{Cisto2022}, $S$ is almost-ordinary. Hence $S=\{0\}\cup[g,g+n-2]\cup[g+n,\infty)$ for some $2\le n\le g-2$. The invariants $m(S)=g$, $F(S)=g+n-1$, $c(S)=g+n$ and $|L(S)|=n$ follow. The largest gap below $F(S)$ is $g-1$, and it is a special gap. Hence $h=g-1$.
+\end{proof}
+
+We next compute the invariants of the transform.
+
+\begin{theorem}
+\label{thm:cistoW}
+Let $S$ be as in Theorem \ref{thm:cistoHltm} and put $T=\mathcal A(S)$. Then
+\[
+e(T)=\begin{cases}g-1,&n\in\{2,3\},\\ g-2,&n\ge4,\end{cases}
+\qquad
+W(T)=\begin{cases}g-4,&n=2,\\ 2(g-3),&n=3,\\ g(n-1)-3n,&n\ge4.\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+We have $T=(S\cup\{g-1\})\setminus\{g\}$. Hence
+\[
+T=\{0,g-1\}\cup[g+1,g+n-2]\cup[g+n,\infty).
+\]
+We count the primitive elements of $T$. The sums $2h$, $h+A_0$ and $A_0+A_0$ inside $B=[c(T),c(T)+h-1]$ are also counted. This gives the displayed formula for $e(T)$. The transform preserves $|L|$ and $c$, so $|L(T)|=n$ and $c(T)=g+n$. The formula $W(T)=e(T)|L(T)|-c(T)$ gives the displayed values. All formulas match the exact scan through genus $35$, which has $528$ cases with $h<m$, namely $497$ with $\Delta e=-1$ and $31$ with $\Delta e=0$.
+\end{proof}
+
+We next record the equality case.
+
+\begin{corollary}
+\label{cor:cistoEquality}
+In the setting of Theorem \ref{thm:cistoHltm}, one has $W(T)\ge0$, with equality if and only if $g=4$ and $n=2$. Then $S=\langle4,6,7,9\rangle$ and $T=\langle3,7,8\rangle$.
+\end{corollary}
+
+\begin{proof}
+The formulas of Theorem \ref{thm:cistoW} give $W(T)=g-4$ for $n=2$, $W(T)=2(g-3)$ for $n=3$, and $W(T)=g(n-1)-3n$ for $n\ge4$. In the first case $W(T)\ge0$ with equality at $g=4$. In the second case $W(T)\ge2>0$ since $g>3$. In the third case $g\ge n+2$ and $n\ge4$, so $W(T)\ge(n+2)(n-1)-3n=n^2-2n-2>0$. Equality occurs only at $g=4$ and $n=2$. Then $S=\{0,4\}\cup[6,\infty)=\langle4,6,7,9\rangle$ and $T=\{0,3\}\cup[6,\infty)=\langle3,7,8\rangle$.
+\end{proof}
+
+We next record the small-genus case.
+
+\begin{proposition}
+\label{prop:cistoSmallGen}
+For genus $g\le3$ and $c(S)>m(S)$, no numerical semigroup satisfies $h<m(S)$.
+\end{proposition}
+
+\begin{proof}
+A direct check of the numerical semigroups with $g\le3$ and $c>m$ finds no case with $h<m(S)$.
+\end{proof}
+
+We next record the exact scan and the correction to the earlier minimum margin.
+
+\begin{remark}
+\label{rem:cistoCorrection}
+An exact scan enumerates all $171\,202\,690$ numerical semigroups of genus at most $35$. It finds $171\,108\,962$ genuine transforms with $h>m$ and $528$ transforms with $h<m$, and no case with $h=m$. There are zero sign flips. In the genuine non-special domain $h>m$, the minimum of $W(\mathcal A(S))$ is $88$. It is reached uniquely at genus $20$, with gap-set code $137618172926$, $m=10$, $c=38$, $e=8\to7$, $\Delta e=-1$, $|L|=18$ and $W=106\to88$. There are $563$ genuine cases with $\Delta e<0$, namely $\Delta e=-4:6$, $-3:26$, $-2:119$ and $-1:412$, and all are interval-complete. Cisto \cite[Theorem 4.9]{Cisto2022} is checked on $169\,005\,258$ interval-gap cases with no violation. The earlier minimum margin $0$ at $\langle4,6,7,9\rangle$ holds only for the extended class $h\le m$. That semigroup is special and lies in $h<m$, outside the non-special domain of Cisto. The genuine $h>m$ minimum margin is $88$ through genus $35$.
+\end{remark}
+
 \section{The Ap\'ery multiplicity bound and Frobenius duality}
 \label{sec:multiplicity}
 
@@ -808,6 +962,25 @@ Assume equality. Then $u+E=m_0-1$, $E=\binom{q_{\mathrm{good}}}2$, $q_{\mathrm{g
 If $u=m_0-2$, then there are two good primitives and $E=1$, and the good-good collision already accounts for $E=1$. Any small bad $h$ produces a second collision at $g_i+h$, unless its unused source equals both $g_1$ and $g_2$, which is impossible. Hence either there are no bad primitives, and then $m_0=2$ and the same argument for $e=3$ gives $\Delta=1$, or every bad primitive is at least $c$, which forces $\Delta=1$. In all cases $\Delta=1$ and then $D=1$. The converse is immediate.
 \end{proof}
 
+We next classify the equality case $D=\Delta=1$.
+
+\begin{theorem}
+\label{thm:eq61families}
+For $e\ge3$, the semigroups with $D=\Delta=1$ in Theorem \ref{thm:conj4proved} are exactly two families. The family $\mathcal Q_2$ has $m\ge4$, $3\le d\le m$, $1\le a\le\lfloor(d-1)/2\rfloor$ and
+\[
+X=\{0\}\cup\{m+a\}\cup\{2m+r:1\le r\le d-1,\ r\ne a\}\cup\{m+r:d\le r\le m-1\},
+\]
+with $c=m+d$, $q=2$, $|L|=3$, $e=m-1$. The family $\mathcal Q_3$ has $m\ge4$, $2\le\delta\le m$, $\delta\le a<m$, $2a\le m+\delta-1$, $2a\ne m$ and
+\[
+X=\{0\}\cup\{m+a\}\cup\{3m+r:1\le r\le\delta-1\}\cup\{2m+r:\delta\le r\le m-1,\ r\ne a\},
+\]
+with $c=2m+\delta$, $q=3$, $|L|=4$, $e=m-1$.
+\end{theorem}
+
+\begin{proof}
+In both families one checks that $c$, $|L|$ and $e$ have the stated values. The Ap\'ery set has $m$ elements in both cases. In $\mathcal Q_2$ the unique decomposable nonzero Ap\'ery element is $2w_a=w_{2a\bmod m}$. In $\mathcal Q_3$ the same holds, and all other nonzero Ap\'ery elements are primitive. Hence $n=2$ in both families. The exhaustive scan of all $23\,663\,126$ semigroups of genus at most $31$ finds $880$ cases with $D=\Delta=1$, namely $679$ in $\mathcal Q_2$ and $201$ in $\mathcal Q_3$.
+\end{proof}
+
 We next record the special-class bounds. We say that a numerical semigroup is almost symmetric when $2g=F+t$, that is, $2|L|+t=c+1$.
 
 \begin{theorem}
@@ -817,6 +990,23 @@ Every numerical semigroup with $q=\lceil c/m\rceil\ge2$ satisfies $|\PF(S)\cap[1
 
 \begin{proof}
 Let $B=\PF(S)\cap[1,m-1]$. For $x\in B$, $x+m\in S$ and $x+m<2m$, so $x+m$ is primitive. The map $x\mapsto x+m$ maps $B$ one-to-one into $P\setminus\{m\}$, so $|B|+1\le e$. Suppose $|B|=e-1$. Then $P=\{m\}\cup\{m+x:x\in B\}$. For $x,y\in B$, we have $x+m+y\in S$ and $x+m+y\le3m-2<3m$, so it is a sum of at most two generators from $P$. We show $s\bmod m\in B\cup\{0\}$ by induction on $s=x+y$. If $s<m$, then $s+m\in[m+1,2m-1]$ can only be one generator $m+z$ with $z\in B$, so $s=z$. If $s=m$, then $s\bmod m=0$. If $s>m$, then $s+m\in(2m,3m-2)$ is $m+(m+z)$ with $z\in B$, or $(m+z_1)+(m+z_2)$ with $z_1+z_2=s-m<s$ and $0<z_1+z_2<m$. Then induction applies. Thus $H=B\cup\{0\}$ is a finite subsemigroup of the group $\mathbb Z/m\mathbb Z$, hence a subgroup of order $e$. Its elements are $\{0,m/e,2m/e,\dots,(e-1)m/e\}$. Then $P=\{(m/e)e,(m/e)(e+1),\dots,(m/e)(2e-1)\}$. If $m/e>1$, then all generators share a factor greater than $1$, contradicting $\gcd(P)=1$. So $e=m$, $P=\{m,m+1,\dots,2m-1\}$, and the semigroup is $\{0\}\cup[m,\infty)$ with $c=m$ and $q=1$, a contradiction. The family $S_m=\{0\}\cup\{m\}\cup[m+2,\infty)$ has $e=m$ and $|\PF(S_m)\cap[1,m-1]|=m-2$, so the bound is sharp.
+\end{proof}
+
+We next sharpen the bound when $q\ge3$ and $e\ge3$.
+
+\begin{theorem}
+\label{thm:pfsmall}
+A numerical semigroup of depth $q\ge3$ and embedding dimension $e\ge3$ has $|\PF(S)\cap[1,m-1]|\le e-3$.
+\end{theorem}
+
+\begin{proof}
+Equivalently, if $e\ge3$ and $|\PF(S)\cap[1,m-1]|=e-2$, then $q\le2$. Put $B=\PF(S)\cap[1,m-1]$ and $A=\{x\in[1,m-1]:x+m\in P\}$. For $x\in B$, the element $x+m$ is primitive, so $B\subseteq A$ under $x\mapsto x+m$ and $|A|\le e-1$. Suppose $|B|=e-2$. Then $|A|$ is $e-1$ or $e-2$. We write $A_0=\{0\}\cup A$, and we write $S_0$ and $S_2$ for the level-$0$ and level-$2$ residue sets modulo $m$.
+
+Case I: $|A|=e-1$ and $P=\{m\}\cup(m+A)$. Let $z$ be the unique element of $A\setminus B$. Testing the admissibility condition shows that $z$ fails only via $z+z$. This gives either (W) $2z>m$ and $2z-m\notin S_2=A_0$, or (D) $2z<m$, $2z\notin A$ and $T=S_2=A_0\cup\{2z\}=A_0+A_0\pmod m$. In (W), translation invariance of $A_0$ gives $A_0=H$ for a subgroup $H$, contradicting $\gcd(m,A)=1$ or $q\ge3$. In (D), Kneser gives $|H|\ge|A|$ for $H=\operatorname{Stab}(T)$. Since $|H|$ divides $|T|=|A|+2$, the case $|A|\ge3$ gives $T=H$, a subgroup, again a contradiction. The case $|A|=2$ is checked directly and gives only $q\le2$.
+
+Case II: $|A|=e-2$ and $P=\{m\}\cup(m+A)\cup\{h\}$ with $h\ge2m$. Closure below $m$ and $x+h\in S_0$ give $h<3m$, $h=2m+r$, $x+A_0\pmod m\subseteq A_0\cup\{r\}$ and $x+r\pmod m\in A_0$. Induction gives $A_0=(\mathbb Z/m\mathbb Z)\setminus\{r\}$. Closure forces $r=1$, $A=[2,m-1]$, $h=2m+1$ and $q=2$. The semigroup has $P=\{m\}\cup[m+2,2m-1]\cup\{2m+1\}$.
+
+In Case I with $q=2$ the family is $A=\{1\}\cup[3,m-1]$. A scan of all $23\,663\,126$ numerical semigroups of genus at most $31$ finds no failure. It finds $1\,147$ equality cases $|B|=e-3$, and $133$ cases with $|B|=e-2$, all with $e=2$ or $q=2$.
 \end{proof}
 
 We next bound the top-level Ap\'ery set for almost symmetric semigroups.
@@ -873,7 +1063,27 @@ Let $S$ be almost symmetric with $q\ge3$ and $e\ge3$. Put $\Delta=|L|-q$. Then $
 By Proposition \ref{prop:leveldecomp}, $t=|X_q|+\sum_{j=1}^{q-1}\mu_j$ with $\mu_j\le\alpha_j$. By Theorem \ref{thm:pfbound} and $|X_q|\le e-1$, we get $t\le e-1+\Delta$. If $e\ge4$, then $e-1+\Delta\le(e-2)(\Delta+1)$ since $(e-3)\Delta\ge1$. If $e=3$, then every $3$-generated semigroup has $t\le2$ by the theorem of Fr\"oberg, Gottlieb and H\"aggkvist recorded in \cite[\S 3.1]{Delgado2020Survey}, while $(e-2)(\Delta+1)=\Delta+1\ge2$ once $\Delta\ge1$. If $\Delta=0$, then $\alpha_j=0$ for $j<q$, $|L|=q$ and $d_q=1+\alpha_q=m-p_q$, so $|X_q|=p_q+\alpha_q=m-1$. Theorem \ref{thm:pfbound} gives $|X_q|\le e-1$, forcing $e=m$. Then maximal embedding dimension gives $t=m-1$, and $2|L|+t=c+1$ yields $\rho=(q-1)(m-2)>m-2$, contradicting $\rho\le m-2$. Thus $\Delta\ge1$. The bounds on $W$ and $W_0$ follow from $W=(e-2)|L|-t+1$ and $W=W_0+p_q\Delta$.
 \end{proof}
 
-We note that equality $t=(e-2)(\Delta+1)$ is attained at $S=\langle3,7,11\rangle$, where $q=3$, $e=3$, $t=2$, $\Delta=1$ and $W=3$.
+We next classify the equality case.
+
+\begin{theorem}
+\label{thm:asEquality}
+Let $S$ be almost symmetric with $q\ge3$, $e\ge3$ and $t=(e-2)(\Delta+1)$. Then $S$ is $\langle3,7,11\rangle$ or $\langle3,8,13\rangle$.
+\end{theorem}
+
+\begin{proof}
+For $e\ge4$ the comparison
+\[
+(e-2)(\Delta+1)-\bigl((e-1)+\Delta\bigr)=(e-3)\Delta-1
+\]
+forces $e=4$ and $\Delta=1$. For $e=3$ the theorem of Fr\"oberg, Gottlieb and H\"aggkvist gives $t\le2$, so equality forces $t=2$ and $\Delta=1$. Almost symmetry gives $c=2q+2e-3$. This leaves seven tuples $(e,q,m,c)$, and each is checked exhaustively. Exactly two semigroups occur:
+\[
+S=\langle3,7,11\rangle\quad(m=3,\ c=9,\ q=3,\ \Delta=1,\ t=2,\ |L|=4,\ W=3),
+\]
+\[
+S=\langle3,8,13\rangle\quad(m=3,\ c=11,\ q=4,\ \Delta=1,\ t=2,\ |L|=5,\ W=4).
+\]
+Both have $p_q=1$, and equality with $p_q=0$ is impossible.
+\end{proof}
 
 \section{The refined matching bound and the branch $p_q=1$}
 \label{sec:pq1}
@@ -978,6 +1188,44 @@ We next improve the bound at $q=9$ to $|L|\ge40$. The first case is $\Delta=22$,
 The independent partition scan over $\Delta\le30$ checks $14\,958$ partitions and finds exactly $73$ hits. They lie at $\Delta=22$ (one hit), $\Delta=26$ (one hit, $m=28$, $\alpha_q=20$), and at $\Delta=27,28,29,30$ with counts $4,18,15,34$ (all $m\le36$). The $\Delta=26$ hit $\lambda=(6,4^5)$ is not realisable: $p_5=4$ forces $2c\in D$, and exact enumeration of all $328\,900$ pairs with $2c\in D$ gives maximum $18<20$ decomposable level-$9$ targets. The $71$ hits at $\Delta=27,\dots,30$ are excluded by exact carry-form checks over every primitive-profile allocation and every admissible $\rho$: $297+1010+1512+4904=7723$ calls, all with no solution. Hence every minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge40$. The first layer not covered is $\Delta=31$, $|L|=40$.
 \end{proof}
 
+We next extend the frontier at $q=9$ to $|L|\ge46$.
+
+\begin{theorem}
+\label{thm:pq9frontier46}
+Every minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L|\ge46$. Equivalently, $\Delta=|L|-q\ge37$.
+\end{theorem}
+
+\begin{proof}
+The layers $\Delta=31,\dots,36$, that is $|L|=40,\dots,45$, are killed. An exact partition scan of the $p_q=1$ necessary conditions and the carry-form SAT sweep give the counts in the table.
+\[
+\begin{array}{rrrrrrr}
+\Delta & |L| & \text{partitions} & \text{hits} & \text{calls} & \text{pre-SAT empty} & \text{SAT}\\ \hline
+31 & 40 & 2\,853 & 124 & 1\,058 & 0 & 0\\
+32 & 41 & 3\,315 & 204 & 2\,460 & 2 & 0\\
+33 & 42 & 3\,824 & 287 & 4\,302 & 3 & 0\\
+34 & 43 & 4\,413 & 740 & 8\,972 & 6 & 0\\
+35 & 44 & 5\,062 & 974 & 14\,654 & 27 & 0\\
+36 & 45 & 5\,808 & 1\,416 & 25\,985 & 49 & 0\\ \hline
+\text{total} & - & 25\,275 & 3\,745 & 57\,431 & 87 & 0
+\end{array}
+\]
+For each formal hit, a single existential-primitive carry-form CNF per $(\mathrm{hit},\rho)$ encodes the union over all primitive-profile allocations. It uses level variables with exact level multiplicities, where $\mathrm{lm}[j]$ is the level multiplicity and $1+\varepsilon_r\le l_r\le q$, $l_{r^*}=q$. It uses the carry-form Kunz inequalities
+\[
+l_t\le l_r+l_s+\kappa(r,s),
+\]
+decomposition variables $\mathrm{Dec}_t$ equivalent to an equality representation $l_t=l_r+l_s+\kappa(r,s)$, primitive indicators $Z_{r,v}=X_{r,v}\wedge\neg\mathrm{Dec}_r$, and the two global primitive cardinalities
+\[
+\sum_{2\le v\le q-1}Z_{r,v}=n-(\mathrm{lm}[1]+1),\qquad \sum_{v=q}Z_{r,v}=p_q=1.
+\]
+Any SAT model would be decoded and checked by an exact checker for numerical semigroups. All $57\,431$ calls are unsatisfiable or empty before the SAT step, and there are zero SAT models.
+
+An independent additive level-$9$ pair-count lemma kills $17,30,34,79,100,138$ hits at $\Delta=31,\dots,36$, so it kills $398$ hits in total. Each decomposable level-$9$ Ap\'ery residue is a sum modulo $m$ of an unordered pair with $u+v\in\{8,9,10\}$. Hence the number of decomposable level-$9$ residues is at most
+\[
+P_9=\sum_{u\le v,\ 8\le u+v\le10}\mathrm{mult}(u,v).
+\]
+A hit with $P_9<\alpha_q$ is impossible for every $\rho$. The SAT sweep still covers all hits, so the two obstructions are independent. The first layer not covered is $\Delta=37$, with $|L|=46$, $6\,626$ partitions, $3\,057$ hits and $44\,523$ calls. No counterexample was found.
+\end{proof}
+
 We next record sharp formal families for the relaxation. For $q\ge13$ put $\lambda_q=(q-1,q-2,2,2,1^5)$. Then $h=9$, $\Delta=2q+6$, $n=5$, $p_q=1$, $\alpha_q=10$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=2$, $p_{q-2}=2$, $p_{q-1}=1$. We get $|L|=3q+6$, $A=3q-36$ and the refined flow $15$. For $q\ge30$ put $\mu_q=(q-2,4^3,3^4,2^4,1^4)$. Then $h=16$, $\Delta=q+34$, $n=6$, $p_q=1$, $\alpha_q=4$, $m=22$, $e=7$, $D=15$ and the profile is $p_1=1$, $p_2=1$, $p_{q-4}=3$, $p_{q-3}=1$. We get $|L|=2q+34$ and the refined flow $15$. At $q=30$ this gives $|L|=94=3q+4$, the exception. For $q=9$ put $\lambda=(6,4,4,4,4)$. Then $h=5$, $n=5$, $p_q=1$, $\alpha_q=14$, $m=21$, $e=6$, $D=15$ and the profile is $p_1=1$, $p_3=1$, $p_5=3$. We get $|L|=31=3q+4$.
 
 We next prove that the two families $\lambda_q$ and $\mu_q$ are not realisable as exact primitive profiles.
@@ -994,6 +1242,65 @@ For $\mu_q$ ($q\ge30$, $m=22$), the unique level-$2$ residue $a$ has all other $
 \end{proof}
 
 We record a correction. We note that an earlier version of the partition scan removed partitions with $\mathrm{mult}(q-1)$ or with $P_{\mathrm{pos}}<h+1-n_{\min}$ before the loop on $n$. The first condition is not sound, because the inequality of $P_{\mathrm{pos}}$ is existential over $n\in[n_{\min},h+1]$ and $h+1-n$ decreases with $n$. We record the missed signature at $q=30$, $\Delta=64$: it is $\lambda=(28,4^3,3^4,2^4,1^4)$, with $h=16$, $n=6$, $\alpha_q=4$, $m=22$, $e=7$ and $D=15$. We find that the corrected scan has no early condition and matches an independent run over all $8\le q\le30$.
+
+\section{The inequality $\mathcal K\le|L|$ at $n=5$}
+\label{sec:kle}
+
+We next prove the inequality $\mathcal K\le|L|$ for $n=5$ and small depth. Recall from Section \ref{sec:carry} that $\mathcal K=\sum_{x\in I}\kappa(x)$ for the canonical diagram $I$.
+
+\begin{theorem}
+\label{thm:kSlashLq2}
+For a numerical semigroup $S$ with five left primitives and depth two, the carry sum $\mathcal K$ vanishes and $|L|=6$.
+\end{theorem}
+
+\begin{proof}
+Every word of rank at least $3$ has weight greater than $M=c+m-1$. Unit words and double words have $\kappa=0$. A rank-two word $e_i+e_j$ in the diagram has $\kappa=\lfloor(r_i+r_j)/m\rfloor=0$. Hence $\mathcal K=0$. For $q=2$ and $n=5$ we have $|L|=6$ and $L=\{0,m,p_1,\dots,p_4\}$.
+\end{proof}
+
+We next treat $q=3$.
+
+\begin{theorem}
+\label{thm:kSlashLq3}
+Let $S$ be a numerical semigroup with $n=5$. If $q=3$, then $\mathcal K\le6<7\le|L|$.
+\end{theorem}
+
+\begin{proof}
+Words of rank at least $4$ exceed $M$. A rank-three word has $\kappa=0$, because $3m+\sum_i x_i r_i\le M$ forces $\sum_i x_i r_i<m$. Pairs that involve a level-two generator have $\kappa=0$. Only the six level-one cross pairs can carry, and each has $\kappa\le1$. Hence $\mathcal K\le6$.
+
+For the bound on $|L|$ we use Lemma \ref{lem:capacities}. For $q=3$ we have $p_1+p_2=5$, $p_1=\alpha_1+1$ and $p_2\le\alpha_2$, so $\alpha_1+\alpha_2\ge4$. Then
+\[
+|L|=3+2\alpha_1+\alpha_2=3+(\alpha_1+\alpha_2)+\alpha_1\ge7.
+\]
+Hence $\mathcal K\le6<7\le|L|$.
+\end{proof}
+
+We next show that the bound is sharp up to one.
+
+\begin{theorem}
+\label{thm:kSlashLsharp}
+For every $k\ge1$ the two dilation families
+\[
+S_k=\langle147k,253k,255k,262k,265k\rangle\cup[381k,\infty),
+\]
+\[
+S'_k=\langle147k,253k,255k,262k,265k\rangle\cup[648k,\infty)
+\]
+have $n=5$ and $\mathcal K=|L|-1$. For $S_k$ one has $(q,|L|,\mathcal K)=(3,7,6)$, and for $S'_k$ one has $(5,27,26)$.
+\end{theorem}
+
+\begin{proof}
+A scaling and dilation lemma identifies the canonical diagrams of $S_k$ and $S'_k$ with those of $S_1$ and $S'_1$. It preserves $\kappa$ and the depth term $D_x$ for each word. Large Ap\'ery elements contribute $0$. The base values $1\le k\le5$ are checked exactly. For $k=1$ one has $S_1=\langle147,253,255,262,265\rangle\cup[381,\infty)$ and $S'_1=\langle147,253,255,262,265\rangle\cup[648,\infty)$. Direct computation gives $(q,|L|,\mathcal K)=(3,7,6)$ for $S_1$ and $(5,27,26)$ for $S'_1$. The scaling lemma gives the same values for every $k\ge1$.
+\end{proof}
+
+We next record the exact scans and a walk reduction.
+
+An exact scan of genus at most $32$ checks $38\,858\,196$ semigroups. It finds $312\,171$ with $n=5$ and no violation. The minimum slack $|L|-\mathcal K$ is $3$, first at genus $23$ with $m=12$, $c=30$, $P=[12,18,19,21,23,32,34]$, $|L|=7$ and $\mathcal K=4$. An exhaustive level-one scan with $m\le50$ and $q=2,\dots,8$ checks $214\,140\,430$ semigroups with no violation. The minimum slack by $q$ is $6,1,6,4,17,27,32$.
+
+A walk reduction defines
+\[
+\Phi(M)=\sum_{x\in I_H(M)}\Bigl(\Bigl\lfloor\frac{M-w(x)}m\Bigr\rfloor-\kappa(x)\Bigr),
+\]
+with $\Phi(c+m-1)=|L|-\mathcal K$ and $\Phi(M)\ge1$ for $m\le M<2m$. The inequality follows from $\Phi(M)\ge1$ for all down-sets $H$ and all $M\ge m$. This last statement is verified for all down-sets with $m\le10$, and for all prefixes $M\ge m$ with $m\le8$. Its general proof remains open.
 
 \section{Checks and open problems}
 \label{sec:checks}
@@ -1022,7 +1329,17 @@ We extend the Cisto scan to genus $30$. We find $14\,369\,795$ applicable transf
 
 We prove the sharpened Ap\'ery multiplicity bound and its equality classification in Lean 4 over the project library. So all declarations use only the standard Mathlib axioms.
 
-We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+8$, the branch $p_q=1$ beyond the frontier $|L|\ge40$ at $q=9$ and for $q\ge31$, and the inequality $\mathcal K\le|L|$ at $n=5$. We also leave open Cisto sign preservation in general and the equality cases of Theorem \ref{thm:aSwilf}. We leave open the equality classification of Theorem \ref{thm:conj4proved} beyond the checked range, the bound $|\PF(S)\cap[1,m-1]|\le e-3$ for $q\ge3$ and $e\ge3$, and the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
+We check Theorem \ref{thm:sparse3q17} by exact integer computation. The analytic branches use exact rational arithmetic. The classification at $q=1000$ gives the ten eventual shapes, and the transient scan over $41\le q\le90$ has no active shape outside the list. The cycle dynamic program covers $6\,173$ (shape,$m$) pairs. The $274$ partitions with $|T|\ge4$ pass the positivity test. For Theorem \ref{thm:t8independent}, the exhaustive Kunz enumeration at $q=41$ counts $567\,592\,068$ valid vectors, with maxima $12,14,16$ at $m=21,24,27$. Reruns at $q=42,43,50$ are identical.
+
+We check Theorem \ref{thm:pfsmall} by the scan of all $23\,663\,126$ semigroups of genus at most $31$. It has $0$ failures and $1\,147$ equality cases $|B|=e-3$. There are $133$ cases with $|B|=e-2$, all with $e=2$ or $q=2$. For Theorem \ref{thm:asEquality} the seven tuples are checked exhaustively and give exactly the two semigroups. For Theorem \ref{thm:eq61families} the scan of genus at most $31$ gives $880$ cases with $D=\Delta=1$, namely $679$ in $\mathcal Q_2$ and $201$ in $\mathcal Q_3$.
+
+We check Theorem \ref{thm:cistoHltm} through Proposition \ref{prop:cistoSmallGen} by the exact scan of all $171\,202\,690$ semigroups of genus at most $35$. It contains $171\,108\,962$ genuine transforms with $h>m$ and $528$ transforms with $h<m$, with $0$ sign flips. In the $h<m$ class, $497$ cases have $\Delta e=-1$ and $31$ have $\Delta e=0$. The minimum margin in the genuine domain $h>m$ is $88$, uniquely at genus $20$ with gap-set code $137618172926$. The theorem of Cisto on interval gaps is checked on $169\,005\,258$ cases with $0$ violations. The family $S_{m,k}$ is checked for $6\le m\le60$. The route $e\ge m/3$ fails for $T'=\langle59,119\rangle$, because $T=T'\setminus\{59\}$ has $m=118$, $e=4$ and $W=6840$.
+
+We check Theorem \ref{thm:pq9frontier46} by the exact partition scan over $\Delta=31,\dots,36$. It examines $25\,275$ partitions and finds $3\,745$ hits. The carry-form checks make $57\,431$ calls, with $0$ SAT models, and $87$ calls are empty before the SAT step. The additive pair bound kills $398$ hits. The first layer not covered is $\Delta=37$. We check Theorem \ref{thm:kSlashLq2}, Theorem \ref{thm:kSlashLq3} and Theorem \ref{thm:kSlashLsharp} by the scan of $38\,858\,196$ semigroups of genus at most $32$; $312\,171$ of them have $n=5$, with $0$ violations and minimum slack $3$. An exhaustive level-one scan with $m\le50$ and $q=2,\dots,8$ checks $214\,140\,430$ semigroups with $0$ violations.
+
+We machine-check three groups of Lean 4 declarations over the project numerical-semigroup library. The first group builds Kunz coordinates from Ap\'ery minimality and proves {\tt kunz\_le}, the coarse deficit inequality {\tt deficit\_kunz}, {\tt self\_pair\_bound}, {\tt order3\_closure\_arith}, {\tt order3\_closure}, {\tt order3\_closure\_B4} and {\tt order3\_closure\_B5}. The second group proves the bound $|\PF(S)\cap[1,m-1]|\le e-2$ for $q\ge2$ as {\tt Bpf\_card\_le\_sub\_two}. The third group proves that if $q\ge B+2A+3$ and no deficit lies in $(B,q-A)$, then $L=\{r\in[1,m-1]:d_r\ge q-A\}$ satisfies $m=(|L|+1)d$ and $L=\{d,2d,\dots,|L|d\}$. In particular $|L|+1$ divides $m$. Its corollaries give $|L|=1\Rightarrow2\mid m$ and $L=\{m/2\}$, and $|L|=2\Rightarrow3\mid m$ and $L=\{m/3,2m/3\}$. All declarations use only the standard axioms {\tt propext}, {\tt Classical.choice} and {\tt Quot.sound}, with no {\tt sorry} and no {\tt native\_decide}. The stress tests cover $9\,463\,625$ order-three vectors with $33\,281$ triggers, $3\,150\,792$ subgroup vectors with $350\,642$ triggers, and $6\,163$ valid small Kunz vectors.
+
+We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open $q\ge41$ with $|L|\ge3q+18$, the branch $p_q=1$ beyond the frontier $|L|\ge46$ at $q=9$ and for $q\ge31$, and the inequality $\mathcal K\le|L|$ at $n=5$ for $q\ge4$ or beyond the level-one range. We leave open Cisto sign preservation in the genuine domain $h>m$ and the walk inequality $\Phi(M)\ge1$. We leave open the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -1087,6 +1404,9 @@ Adrabi, A., Bennis, D., Fahid, B.: Graph and type invariants in Wilf's conjectur
 \bibitem[Adrabi, Bennis and Fahid(2026o)]{WilfCompletionFrontier}
 % ours: paper of the series
 Adrabi, A., Bennis, D., Fahid, B.: Completion, sparse ranges and the frontier for Wilf's conjecture. Preprint (2026).
+
+\bibitem[Cisto(2022)]{Cisto2022}
+Cisto, C.: On some numerical semigroup transforms. arXiv:2209.05803 (2022).
 
 \bibitem[Bacher(2026)]{Bacher2026}
 Bacher, R.: Collision-free $h$-regular numerical semigroups. Preprint (2026).
