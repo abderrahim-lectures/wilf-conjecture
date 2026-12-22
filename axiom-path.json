@@ -362,7 +362,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "$S=\\langle19,26,27\\rangle\\cup[90,\\infty)$ has $q=5$, $\\rho=5$, $n=3$, $|L|=23$, $d_5=15$, $W_0=-1<0=-\\binom34$; $W=71$. (lead Lean witness check.)",
-   "status": "refuted"
+   "status": "refuted",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/recursion-depth/m8/StructuralCert.lean"
   },
   {
    "depends_on": [
@@ -455,7 +456,8 @@
    ],
    "statement": "The five audit defects are repaired and three further presentation defects fixed in research/general-q4/proof.md / results/general-q4-complete.md: finitebc $b+c$ lemma for $k\\le3$, Section 4 sumset bounds $X_3\\cap3A=\\emptyset$ and $Y\\cap4A=\\emptyset$, and the general-$A$ cumulative $H_2$ count. Checked by verify_general_q4.py (20,066 semigroups m<=9, brute-force Hilbert counts m<=7, 26-state finitebc), fixed verify_repairs_independent.py (6,111 semigroups, 312,467 tuples), NativeAudit m<=13, and generator-tree enumeration m<=16 (77,441,735 semigroups).",
    "status": "checked",
-   "task": "apply the five audit repairs to research/general-q4/proof.md and machine-check the result in Lean"
+   "task": "apply the five audit repairs to research/general-q4/proof.md and machine-check the result in Lean",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/general-q4/GeneralQ4Arithmetic.lean"
   },
   {
    "depends_on": [
@@ -714,7 +716,8 @@
    "lean": "research/depth5-phi5-sharpness/ShiftedFamilyCert.lean:ShiftedFamilyCert.n5",
    "name": "Sharpness of Phi_5",
    "statement": "For every n there is a concentrated depth-five semigroup with W0-rho = Phi_5(n): S(B_n) with B_n={0,1,5,...,5^{n-3}}; for any B, S(B) has alpha_3=|2B|, alpha_4=|3B|, alpha_5=|4B| and W0-rho = 4n(n-1)+(2n-5)|2B|+(n-5)|3B|-5|4B|.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/depth5-phi5-sharpness/ShiftedFamilyCert.lean"
   },
   {
    "depends_on": [
@@ -725,7 +728,8 @@
    "lean": "research/depth5-phi5-equality/CompressionArithmetic.lean:n2_residual_plain",
    "name": "Equality in the concentrated depth-five bound",
    "statement": "W0-rho = Phi_5(n) iff 2X1,3X1,4X1 lie in I_3,I_4,I_5 with full binomial sizes and shortest lengths (the degree-separated shifted B_4 configuration).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/depth5-phi5-equality/CompressionArithmetic.lean"
   },
   {
    "depends_on": [
@@ -750,7 +754,8 @@
    "lean": "research/depth5-phi5-subcases/SubcaseArithmetic.lean:Depth5Subcase.theoremA_margin",
    "name": "Subcase p1=1, p4=0, rho=0",
    "statement": "q=5, p1=1, p4=0, rho=0 implies W0(S)-rho(S) >= Phi_5(n).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/depth5-phi5-subcases/SubcaseArithmetic.lean"
   },
   {
    "depends_on": [
@@ -762,7 +767,8 @@
    "lean": "research/depth5-phi5-subcases/SubcaseArithmetic.lean:Depth5Subcase.theoremB_margin",
    "name": "Subcase profile (1,0,n-1,0)",
    "statement": "Profile (1,0,n-1,0) at depth five implies W0(S)-rho(S) >= Phi_5(n) for every rho.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/depth5-phi5-subcases/SubcaseArithmetic.lean"
   },
   {
    "depends_on": [
@@ -842,7 +848,8 @@
     "Eliahou2018"
    ],
    "statement": "If q(S)=5 and n=|P∩L|≤2, then W0(S)≥Φ5(n) in every profile; for n=2, W0(S)≥−1.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/depth5-phi5-nle2/Audit.lean"
   },
   {
    "depends_on": [
@@ -856,7 +863,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For q>=4, $\\Phi_q(n)=n(n-1)(q-1)+\\sum_{r=2}^{q-2}(n(q-r-1)-q)\\binom{n+r-2}{r}-q\\binom{n+q-3}{q-1}$. Equivalently $-\\Phi_q(n)=\\binom n3+\\sum_{r=4}^{q-1}\\binom{n+r-2}{r}$. Thus $\\Phi_4(n)=-\\binom n3$, $\\Phi_5(n)=-\\binom n4-n(n-1)^2/2$, $\\Phi_6(n)=-\\binom n3-\\binom{n+2}4-\\binom{n+3}5$, with values $\\Phi_6(1..8)=0,-2,-12,-40,-101,-216,-413,-728$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-depth6/m7-certificates/Arithmetic.lean"
   },
   {
    "depends_on": [
@@ -890,7 +898,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Let q(S)=6 and let the profile be concentrated (n,0,0,0,0). Then $W_0(S)-\\rho(S)\\ge\\Phi_6(n)$. Equality is attained for every n>=2 by the base-six sets B={0,1,6,...,6^{n-3}} (B={0} for n=2, D=2) in the family $S(B)=\\langle\\{m\\}\\cup(32D+7+B)\\rangle\\cup[148D+29,\\infty)$ with m=28D+5, rho=20D+1, D>=2, B subset [0,D] containing 0 (assuming gcd of generators 1, which holds for all displayed base-six choices; for general B with gcd>1 the same finite generator set is not a numerical semigroup without the tail adjustment). Two independent proofs: the Boolean-band threshold proof (m2, 23 feasible masks, Lean Depth6Boolean.lean) and rational dual certificates for n=2..19 plus a symbolic certificate for n>=20 (m7, Arithmetic.lean).",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-depth6/m2-band-boolean/Depth6Boolean.lean"
   },
   {
    "depends_on": [
@@ -908,7 +917,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Let q(S)=7 and let the profile be concentrated (n,0,0,0,0,0). Then $W_0(S)-\\rho(S)\\ge\\Phi_7(n)$, sharp for every n>=2 by the shifted base-7 family. Proof: Boolean-band threshold reduction; 15 normalized entries and 43 feasible masks, all gaps nonnegative in n-2 (native Lean Depth7Boolean.lean).",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-depth6/m2-band-boolean/Depth7Boolean.lean"
   },
   {
    "depends_on": [
@@ -920,7 +930,8 @@
    "lean": "research/wilf-top-transfer/TransferArithmetic.lean:WilfTopTransfer.transfer_certificate",
    "name": "Top-layer elimination transfers Phi_q at every depth",
    "statement": "Let q>=4, S depth q, s=p_{q-1}>0, n=|P cap L|, k=n-s, and U=<P_1 U ... U P_{q-2}> U [c,inf). Then U has the same m,c,q,rho and profile (p_1,...,p_{q-2},0), and $W_0(S)-W_0(U)+\\Phi_q(k)-\\Phi_q(n)\\ge s(3s+1)/2\\ge2$. Hence W_0(U)>=Phi_q(k) implies W_0(S)>=Phi_q(n), and W_0(U)-rho>=Phi_q(k) implies W_0(S)-rho>=Phi_q(n). In particular q=6 Phi_6 reduces to p_5=0.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-top-transfer/TransferArithmetic.lean"
   },
   {
    "depends_on": [
@@ -976,7 +987,8 @@
    "lean": "research/wilf-depth6/m4-sparse/SparseArithmetic.lean:correction_bound",
    "name": "Last-strip sumset cover",
    "statement": "For depth q>=2, p_q+d_q=m and W=W_0+p_q(|L|-q). With B={0} U residues((P cap L)\\{m}), |B|=n, every Apery element outside P_q has residue in qB, so $d_q\\le|qB|\\le\\binom{n+q-1}{q}$, $p_q\\ge m-\\binom{n+q-1}{q}$, and $W(S)\\ge W_0(S)+(m-\\binom{n+q-1}{q})(|L|-q)$.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-depth6/m4-sparse/SparseArithmetic.lean"
   },
   {
    "depends_on": [
@@ -988,7 +1000,8 @@
    "lean": "research/wilf-depth6/m4-sparse/SparseArithmetic.lean:sparse_wilf_nonneg",
    "name": "Sparse Kunz deficit pair bound",
    "statement": "Write Ap(S,m) as w_r=r+m k_r, b_r=q (r<=m-1-rho) or q-1 (r>m-1-rho), d_r=b_r-k_r>=0, Delta=sum d_r so |L|=q+Delta. Let D_Ap be the number of decomposable nonzero Apery elements and P_t(Delta) the maximum number of unordered pairs of positive deficit parts with sum >=t over partitions of Delta. Then e=m-D_Ap, $W=m\\Delta+\\rho-D_{Ap}(q+\\Delta)$, and $D_{Ap}\\le P_{q-2}(\\Delta)$, hence $W\\ge m\\Delta+\\rho-P_{q-2}(\\Delta)(q+\\Delta)$.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-depth6/m4-sparse/SparseArithmetic.lean"
   },
   {
    "depends_on": [
@@ -1000,7 +1013,8 @@
    "lean": "research/wilf-depth6/m4-sparse/SparseArithmetic.lean:sparse_wilf_nonneg",
    "name": "Sparse depth-six Wilf bound",
    "statement": "If q(S)=6, m(S)>=20 and |L(S)|<=18, then W(S)>=0. Proof: the deficit pair bound covers |L|<=15 at m>=20 and |L|=16,17,18 at m>=24,32,32; the remaining q=6, 20<=m<=31, Delta<=12 cases were exhaustively checked as exact Kunz vectors: 276,748,070 valid vectors, 0 negative W. (m<=19 is excluded for a counterexample by Kliem-Stump 2022.)",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-depth6/m4-sparse/SparseArithmetic.lean"
   },
   {
    "depends_on": [
@@ -1012,7 +1026,8 @@
    "lean": "research/wilf-depth6/m4-sparse/SparseArithmetic.lean:sparse_wilf_nonneg",
    "name": "Sparse higher-depth Wilf bound",
    "statement": "If q(S)>=7, m(S)>=20 and |L(S)|<=q(S)+14, then W(S)>=0. Proof: the deficit pair bound covers q>=8, Delta<=14 and q=7, Delta<=13 for m>=20 (ratio certificate <=20), and q=7, Delta=14 for m>=23; the remaining q=7, m=20..22, Delta<=14 cases were exhaustively checked (15,828,883 valid Kunz vectors, 0 negative W). Extension completed: q=7, m=20..24, Delta=15 exhaustively checked (1,213,711,260 placements, 195,955,233 valid, 0 negative) and ratio 17*22/15 for m>=25, giving q=7, m>=20, |L|<=22 => W>=0; the Delta=15 ratio is <=20 for q>=9, giving q>=9, m>=20, |L|<=q+15 => W>=0. Only q=8, m=20..22, Delta=15 remains unchecked by this method.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-depth6/m4-sparse/SparseArithmetic.lean"
   },
   {
    "depends_on": [
@@ -1661,7 +1676,8 @@
     "Eliahou2018"
    ],
    "statement": "For arbitrary depth-four $A=P\\cap L$ (all profiles), $H_1=(1,n-1,a+u+b_2,v+w,z,0,\\dots)$, $H_1'=(1,n-1,a+u,v+w,z,0,\\dots)$, $H_2=(1,p_1-1,a,r,b_4,0,\\dots)$, with the same Macaulay bounds; hence $G=R_n-np_2-2np_3+(2n-4)a+(n-4)(u+r)-4(b_2+b_3+b_4)$.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvp6kof/m8/GeneralProfileArithmetic.lean"
   },
   {
    "depends_on": [
@@ -1675,7 +1691,8 @@
     "Eliahou2018"
    ],
    "statement": "If $2\\rho\\le m$ and $n\\ge8$, then $\\mathcal W=W_0+\\binom n3\\ge0$ for every profile, without $P_3$ elimination; profile-only bound $B=K_2+\\lambda(n)(K_3+M(n)-M(k))-np_2-2np_3\\ge0$ for $p_3>0$ and $>-1$ for $p_3=0$.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvp6kof/m8/GeneralProfileLowRho.lean"
   },
   {
    "depends_on": [
@@ -1689,7 +1706,8 @@
     "Eliahou2018"
    ],
    "statement": "If $2\\rho>m$, $p_1\\ge2$ and $n\\ge19$, then $W_0+\\binom n3>0$ for every profile, via $H\\ge\\binom{n+2}3-2np_2-4np_3>0$.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvp6kof/m8/GeneralProfileArithmetic.lean"
   },
   {
    "depends_on": [
@@ -1707,7 +1725,8 @@
    "name": "Condensed Macaulay (Theorem 5.10) and Lemma 5.6 in Lean (closed)",
    "statement": "Eliahou 2018 Section 5 is formalized in Lean: Proposition 5.3 (binomial representations), Lemma 5.6 (realChoose monotonicity/bijection), Lemma 5.7 (Lovasz), Proposition 5.8, Theorem 5.9, the ABREGO-FERNANDEZ-MERCHANT-LLANO shadow inequality and monomial shadow theorem, integer Macaulay Theorem 5.5 for standard graded algebras over a field (integerMacaulay_of_gradedQuotient / integerMacaulay_of_standardGraded and MvPolynomial homogeneous-ideal wrapper), condensed Macaulay Theorem 5.10 + Lemma 5.6 normal forms (condensedMacaulay_of_standardGraded / eliahou_theorem_5_10), band inequality, consequences (2.1)-(2.3), and concrete quotient instantiations (Q4 concentrated, general q=4 H1/H1'/H2, q=5 band survivors).",
    "status": "proved",
-   "task": "formalize Eliahou 2018 Theorem 5.10 and Lemma 5.6 (generalized real binomials) for arbitrary standard graded algebras over a field; the band consequence is already proved in HilbertBand.lean/ValueBand.lean"
+   "task": "formalize Eliahou 2018 Theorem 5.10 and Lemma 5.6 (generalized real binomials) for arbitrary standard graded algebras over a field; the band consequence is already proved in HilbertBand.lean/ValueBand.lean",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/Section5Complete.lean"
   },
   {
    "depends_on": [
@@ -1812,7 +1831,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS with q=5, p4=0, p1>=2, Phi_5(|Pleft|) <= W0(S) (Depth5Gen.depth5_general_p1ge2); p1=1 cases: depth5_general_p1one (n>=3) and depth5_general_p1one_n2 (n=2).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/P1Ge2Final.lean"
   },
   {
    "depends_on": [
@@ -1833,7 +1853,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For every S : NS with q(S)=5, Phi_5(n) <= W0(S) for every profile (and the TauCeti version depth5_general_tauCeti for S : AddSubmonoid Nat with IsNumericalSemigroup). Proved unconditionally from Depth5Gen.depth5_p4zero_NS and the p4-elimination comparison W0(S)-W0(p4delete S) >= p4(1+p4-p2+3p3) plus corrected_transfer.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/P4Elim.lean"
   },
   {
    "depends_on": [
@@ -2122,7 +2143,8 @@
     "Eliahou2018"
    ],
    "statement": "Elementwise levels: if 1<=u,v,t, x in I_u, y in I_v and x+y in I_t, then u+v-1<=t<=u+v+1; if also y in I_1 and m<y, then t is u+1 or u+2 (formalized in N2Semigroup.level_add_bounds and level_add_first_step). Quantitative stratum capacity: let S be concentrated, B=(P cap L)\\{m}=X_1, E_{j,r} the exact-r Apéry strata and beta_{j,r}=|E_{j,r}|, B_t=C(n+t-2,t). If beta_{u,r}>0 and beta_{v,s}>0 and t=r+s<=q, then beta_{u,r}+beta_{v,s}-1+sum_{j=t}^{min(q,u+v-2)} beta_{j,t} <= B_t. Proof: |A+B|>=|A|+|B|-1 for finite integer sets, E_{u,r}+E_{v,s} subset sumExact(X_1,t) and every sum has level >=u+v-1, disjoint from the low target strata. Bare positivity beta_{u,r}>0 does NOT by itself force a target stratum: an exact sum need not remain Apéry or exact. The inequality is formalized on the project NS base (LevelAdditivityNS.beta_pairwise_level_capacity) and on the TauCeti IsNumericalSemigroup base (LevelAdditivityTauCeti.beta_pairwise_level_capacity_tauCeti), and excludes the original artificial 3/6-fold table for every n>=2.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityNS.lean"
   },
   {
    "depends_on": [
@@ -2210,7 +2232,8 @@
     "Eliahou2018"
    ],
    "statement": "Theorem A (large-n band envelope): every real normalized band table satisfies PhiSimple n q <= tableValue; the concentrated semigroup band table satisfies IsBandTable unconditionally and hence W0(S)-rho(S) >= Phi_q(n) for concentrated S with n=|Pleft|>=q (NS and TauCeti).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -2223,7 +2246,8 @@
    "name": "Native dense-polynomial certificates at depths eight through twelve",
    "refs": [],
    "statement": "For each q=8,9,10,11,12 and every generated activation table, native_decide verifies the exact q!-scaled source-minus-Phi polynomial identity in t=n-q and the nonnegativity of every integer coefficient. Counts at q=8..12 are 78,148,274,526,988, respectively (2014 tables). The theorems source_ge_phi prove the resulting evaluation inequality for every integer n>=q. The files use no sorry; #print axioms shows the standard axioms plus the generated native-decision axioms.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m4/EnvelopeQ8.lean"
   },
   {
    "depends_on": [
@@ -2268,7 +2292,8 @@
    "name": "Exact Apéry counts under concentrated conductor truncation",
    "refs": [],
    "statement": "For concentrated S of depth q>=4, T=(S cap [0,c-m)) union [c-m,infinity) has multiplicity m, conductor c-m, depth q-1, unchanged rho and n, concentrated profile, and alpha(T)=(alpha_0(S),...,alpha_{q-1}(S)). Thus the old top count alpha_q(S) disappears. The proof compares decomposable Apéry membership at the same positions below c and in [c-m,c), and shows no old top element x+m can become a decomposable Apéry element x of T.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m5/TruncationArithmetic.lean"
   },
   {
    "depends_on": [
@@ -2280,7 +2305,8 @@
    "name": "Binomial recurrence for the shifted target",
    "refs": [],
    "statement": "For q>=5, Phi_q(n)-Phi_{q-1}(n)=-C(n+q-3,q-1) for Phi_q(n)=-C(n,3)-sum_{r=4}^{q-1}C(n+r-2,r).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m5/TruncationArithmetic.lean"
   },
   {
    "depends_on": [
@@ -2293,7 +2319,8 @@
    "name": "Exact depth-truncation defect",
    "refs": [],
    "statement": "Let F=W0-rho, G_q=F-Phi_q(n), T the conductor truncation, H=d_q-alpha_q=n+sum_{j=2}^{q-1}alpha_j, B_{q-1}=C(n+q-3,q-1), and R_q=(n-1)H+B_{q-1}-q alpha_q. For concentrated S and q>=5, F(S)-F(T)=(n-1)H-q alpha_q and G_q(S)=G_{q-1}(T)+R_q.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m5/TruncationArithmetic.lean"
   },
   {
    "depends_on": [
@@ -2308,7 +2335,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Assume the concentrated Key Lemma at depth q-1, q>=5. If R_q>=0 then the Key Lemma transfers to S. If S violates it, then q alpha_q>(n-1)(d_q-alpha_q)+B_{q-1} and 0<=G_{q-1}(T)<-R_q. Using the proved depth-seven base, every first counterexample at q>=8 has this top-heavy form and tightly bounded truncation slack.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m5/TruncationArithmetic.lean"
   },
   {
    "depends_on": [
@@ -2320,7 +2348,8 @@
    "name": "Nonnegative one-step defect is not necessary (refuted sufficient shortcut)",
    "refs": [],
    "statement": "The assertion R_q>=0 for every concentrated S is false. S=<7,12>_[35,infinity) and T=<7,12>_[28,infinity) have q=5,4, n=2, |L|=11,8, d_q=4,3, alpha=(1,1,0,1,0,1),(1,1,0,1,0), F=2,4, hence R_5=2-4+C(4,4)=-1. Both semigroups nevertheless satisfy their Key-Lemma bounds.",
-   "status": "refuted"
+   "status": "refuted",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m5/TruncationWitness.lean"
   },
   {
    "depends_on": [
@@ -2333,7 +2362,8 @@
    "name": "Zero defect on the shifted equality family at q=8,n=3",
    "refs": [],
    "statement": "S=<57,64,65>_[413,infinity) and its truncation T with tail c=356 have rho=43, alpha(S)=(1,2,0,3,4,5,6,7,8), alpha(T)=(1,2,0,3,4,5,6,7), |L|=87,59, d=36,28, F=-27,-19, hence R_8=0.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m5/TruncationWitness.lean"
   },
   {
    "depends_on": [
@@ -2362,7 +2392,8 @@
     "Eliahou2018"
    ],
    "statement": "For positive levels u,v,t, if x lies in I_u, y in I_v and x+y in I_t, then u+v <= t+1 and t <= u+v+1, equivalently u+v-1 <= t <= u+v+1. If y is in I_1 and m<y, then the level of z+y is u+1 or u+2. These are elementwise full-sumset facts; no naive additivity of Apéry beta support is asserted.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m6/N2Semigroup.lean"
   },
   {
    "depends_on": [
@@ -2378,7 +2409,8 @@
     "Eliahou2018"
    ],
    "statement": "If S is concentrated and X_1={x}, every nonprimitive z in X_j with j>=2 is z=r*x for some 2<=r<=j. In particular all alpha_j entries (j>=2) are successive multiples of x.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m6/N2Semigroup.lean"
   },
   {
    "depends_on": [
@@ -2390,7 +2422,8 @@
    "name": "Apéry predecessor along multiples",
    "refs": [],
    "statement": "If x belongs to S and (r+1)x is Apéry, then r*x is Apéry. Consequently the positive r with r*x Apéry and below c+m form an initial segment {1,...,K}. The predecessor implication is kernel-checked; the finite initial-segment bijection is written in report.md.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m6/N2Semigroup.lean"
   },
   {
    "depends_on": [],
@@ -2400,7 +2433,8 @@
    "name": "Unrestricted superadditive level-path pairing inequality",
    "refs": [],
    "statement": "Let q>=4, K>=1, ell_1=1, ell_K<=q, increments ell_{r+1}>=ell_r+1, and ell_r+ell_s<=ell_{r+s}+1 whenever r+s<=K. Then 2 sum_{r=2}^K ell_r <= (K+2)q-6. The upper increment bound is unnecessary. Proof uses r<->K-r reflection when K>=3, the case ell_K=K separately, and direct arithmetic for K<=2.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m6/N2PathTheorem.lean"
   },
   {
    "depends_on": [
@@ -2412,7 +2446,8 @@
    "name": "Phi_q(2)=4-q",
    "refs": [],
    "statement": "For q>=4, -C(2,3)-sum_{r=4}^{q-1}C(r,r)=4-q. The Lean declaration uses the natural-binomial general Phi_q definition and exact integer casts.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m6/N2PathTheorem.lean"
   },
   {
    "depends_on": [
@@ -2434,7 +2469,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For every q>=4 and every concentrated numerical semigroup of depth q with n=2, W_0-rho >= Phi_q(2)=4-q. Sharpness is the existing shifted family with B={0}. Human semigroup assembly: written fully in report.md. Lean: the unrestricted path objective theorem is kernel-checked; singleton representation, Apéry predecessor and level additivity are separately kernel-checked. The finite d_q=K+1 bijection and final single NS `forall S` instantiation are not yet packaged.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m6/N2PathTheorem.lean"
   },
   {
    "depends_on": [
@@ -2446,7 +2482,8 @@
    "name": "Native finite check of every superadditive n=2 path at q=8..12",
    "refs": [],
    "statement": "For every binary increment path with terminal index 1<=K<=q<=12 and q>=8, bounded by q and satisfying all level-superadditivity constraints, the path value is at least 4-q. Separate Python enumerations extend this path check to every q=4..22 and reconstruct 14425 generator-level examples at q=8..12,m<=30.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m6/N2Paths.lean"
   },
   {
    "depends_on": [],
@@ -2456,7 +2493,8 @@
    "name": "Shifted level interval over the integers",
    "refs": [],
    "statement": "InBand(m,rho,u,x) means u*m-rho <= x < (u+1)*m-rho over the integers; this avoids truncated natural-number subtraction.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2468,7 +2506,8 @@
    "name": "Uniqueness of a shifted level",
    "refs": [],
    "statement": "For m>0, two shifted level intervals containing the same integer have the same level index.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2480,7 +2519,8 @@
    "name": "Three-level incidence for sums",
    "refs": [],
    "statement": "Assume 0<m and 0<=rho<m. If x lies in level u and y in level v, then x+y lies in one of levels u+v-1, u+v, u+v+1. The lower bound uses rho<m and the upper bound uses rho>=0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [],
@@ -2490,7 +2530,8 @@
    "name": "Sharp finite integer sumset bound without truncated subtraction",
    "refs": [],
    "statement": "For nonempty finite sets A,B of integers, |A|+|B| <= |A+B|+1. The proof exhibits A+min(B) and max(A)+B inside A+B and proves that their intersection is exactly {max(A)+min(B)}.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2502,7 +2543,8 @@
    "name": "Quantitative exact-stratum level-additivity inequality",
    "refs": [],
    "statement": "Let A,B,D be finite integer exact-stratum sets and C a full sumset with A+B and D contained in C and |C|<=cap. If (A+B) intersect D is contained in F, then |D|+|A|+|B| <= cap+|F|+1. In beta notation, for full exact sets E_r this yields T_(r+s)+T_r+T_s-1 <= B_(r+s)+|F|, where F is the target exact set in levels reachable from E_r+E_s.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2514,7 +2556,8 @@
    "name": "Exact-stratum deficit when reachable and target levels are disjoint",
    "refs": [],
    "statement": "Under the hypotheses of the exact-stratum cardinality bound, if A+B and D are disjoint then |D|+|A|+|B|-1 <= cap.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2528,7 +2571,8 @@
    "name": "Pairwise level-capacity inequality on beta strata",
    "refs": [],
    "statement": "If source exact strata A,B lie in levels u,v and target exact stratum union D lies at levels j<=u+v-2, with A+B and D in a full sumset C bounded by cap, then |D|+|A|+|B|-1 <= cap. For concentrated beta tables this is sum_{j<=u+v-2} beta_(j,r+s) + beta_(u,r) + beta_(v,s) - 1 <= B_(r+s). Unlike a bare nonzero-support implication, this uses cardinality and includes the loss of Apéry/exact status of sums.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2543,7 +2587,8 @@
    "name": "The artificial 3/6-fold pattern is not realizable",
    "refs": [],
    "statement": "For every n>=2, there cannot be finite integer exact-stratum sets E3,E6 and full sixfold sumset C6 satisfying the consequences of the artificial table: E3 lies only in level 5 with B3 elements, E6 only in level 8 with B6 elements, |C6|<=B6, and E3+E3,E6 are subsets of C6. Indeed E3+E3 lies in levels 9,10,11 and is disjoint from E6, forcing 2*B3-1<=0. For q>=8 this excludes the original artificial table; it is not a proof of the full Key Lemma.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2555,7 +2600,8 @@
    "name": "Native check of artificial-table additivity arithmetic",
    "refs": [],
    "statement": "For each q=8..12 and n=2..6, the explicit artificialBeta table has 3-fold total B3 at level 5, 6-fold total B6 at level 8, no target 6-fold entry at levels 9,10,11, and 2*B3>1. These 25 checks are exact native_decide arithmetic checks, not an enumeration of the strengthened band relaxation.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivity.lean"
   },
   {
    "depends_on": [
@@ -2568,7 +2614,8 @@
    "name": "Exact band table transported to the TauCeti base",
    "refs": [],
    "statement": "For a proper TauCeti numerical semigroup S, betaTC(S,j,r) is the Depth5Bands exact-r stratum cardinality of TauCetiPath.toNS(S). The transport uses only the checked NSBridge; it does not alter TauCeti's numerical-semigroup definitions.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityTauCeti.lean"
   },
   {
    "depends_on": [
@@ -2581,7 +2628,8 @@
    "name": "Pairwise level capacity directly on project numerical semigroups",
    "refs": [],
    "statement": "For every project NS, if K+2=u+v and beta(u,r),beta(v,s) are positive, then sum_{j=0}^K beta(j,r+s)+beta(u,r)+beta(v,s) <= C(|X1|+(r+s)-1,r+s)+1. The proof casts Depth5Bands strata to integers, uses sumExact_add_mem for closure and card_sumExact_le for the binomial cap. Neither a depth-five nor a concentrated-profile assumption is used.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityNS.lean"
   },
   {
    "depends_on": [
@@ -2593,7 +2641,8 @@
    "name": "Concentrated binomial-cap form on project numerical semigroups",
    "refs": [],
    "statement": "Under the concentrated-profile hypothesis n=|P left|=|X1|+1>=2, the project NS pairwise level-capacity inequality has cap B_(r+s)=C(n+(r+s)-2,r+s).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityNS.lean"
   },
   {
    "depends_on": [
@@ -2607,7 +2656,8 @@
    "name": "Direct TauCeti pairwise exact-stratum capacity theorem",
    "refs": [],
    "statement": "The project NS level-capacity theorem holds for betaTC on every proper AddSubmonoid numerical semigroup in the axioms-first TauCeti base. This discharges the former direct-instantiation gap via NSBridge, including the exact-stratum card identities, sumset closure and binomial cap.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityTauCeti.lean"
   },
   {
    "depends_on": [
@@ -2620,7 +2670,8 @@
    "name": "Concentrated pairwise capacity on the TauCeti base",
    "refs": [],
    "statement": "The concentrated binomial-cap form of pairwise level capacity holds directly for betaTC on a proper TauCeti numerical semigroup, with n=card(Pleft).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityTauCeti.lean"
   },
   {
    "depends_on": [
@@ -2634,7 +2685,8 @@
    "name": "Artificial 3/6-fold pattern impossible on the TauCeti base",
    "refs": [],
    "statement": "No proper concentrated TauCeti numerical semigroup with n>=2 can have betaTC(5,3)=B3, betaTC(8,6)=B6 and the sum of betaTC(j,6) over j<9 equal to betaTC(8,6). This is the direct semigroup-level exclusion of the decisive part of the original artificial q>=8 table.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityTauCeti.lean"
   },
   {
    "depends_on": [
@@ -2647,7 +2699,8 @@
    "name": "Depth-two wrapper eliminating TauCeti properness as an extra hypothesis",
    "refs": [],
    "statement": "For every TauCeti numerical semigroup with q>=2, properness follows from ne_top_of_two_le_q, so pairwise level capacity applies without a separate properness assumption. This is the wrapper directly applicable at every open depth q>=8.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m7/LevelAdditivityTauCeti.lean"
   },
   {
    "depends_on": [
@@ -2661,7 +2714,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "If p_q+d_q=m and c=qm-rho, then W0=n|L|-c+qp_q. With Delta=c-n|L|, W0=-Delta+qp_q and W=p_q|L|-Delta. Thus W0<0 iff qp_q<Delta and W<0 iff |L|p_q<Delta.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m8/ShiftedCompletion.lean"
   },
   {
    "depends_on": [
@@ -2674,7 +2728,8 @@
    "name": "Conditional top-primitive threshold (Key Lemma premise now refuted)",
    "refs": [],
    "statement": "Conditional arithmetic: for a concentrated profile with R=|L|-q>0, IF W_0(S)-rho(S)>=Phi_q(n) held, THEN W>=Phi_q(n)+p_q R and p_q R>=-Phi_q(n) would suffice for completion over the integers. The premise is now refuted in q>=8,3<=n<q by ex_key_lemma_counterexample_q12_n5, so no unconditional completion criterion follows; the exact arithmetic implication itself remains valid.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m8/ShiftedCompletion.lean"
   },
   {
    "depends_on": [
@@ -2698,7 +2753,8 @@
    "name": "Positive embedding-dimension certificate",
    "refs": [],
    "statement": "Let R0=L0-q, delta_m=m-(q-1)(K+D)-1 and delta_K=K-(q-2)D-1. Then m-s=2+R0D+delta_m+(q-1)delta_K+(sumMax-s), hence m-s>=2 for q>=4 and admissible shifted parameters.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m8/ShiftedCompletion.lean"
   },
   {
    "depends_on": [
@@ -2710,7 +2766,8 @@
    "name": "Shifted completion sum-of-nonnegative-terms certificate",
    "refs": [],
    "statement": "With U=L0-q+1, A=(q-1)U-2 and C_q=(q-3)(q^3-5q^2+8q-12)/4, exact expansion gives (m-sumMax)L0-c-2=delta_m U+delta_K A+D C_q. For q>=4, U>=0, A=(q-2)(q^2-2q+5)/2>=0 and C_q>=0 (substitute u=q-4 in the cubic).",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m8/ShiftedCompletion.lean"
   },
   {
    "depends_on": [
@@ -2725,7 +2782,8 @@
    "name": "Wilf with explicit positive margin on the complete shifted family",
    "refs": [],
    "statement": "Every numerical semigroup in the general arbitrary-B shifted family of Theorem 5 satisfies W>=2+D*C_q>=2, where D=max B and C_q=(q-3)(q^3-5q^2+8q-12)/4. Consequently |L|W0>(|L|-q)(n|L|-c) whenever n|L|<c. This applies to arbitrary B, not only B_{q-1} sharp cases.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m8/ShiftedCompletion.lean"
   },
   {
    "depends_on": [
@@ -2737,7 +2795,8 @@
    "name": "The n=2 top-primitive completion split",
    "refs": [],
    "statement": "If Phi_q(2)=4-q is proved, then for a concentrated n=2 profile: p_q>=1 and |L|>=2q-1 imply W0+pq(|L|-q)>=3; if p_q=0, e=2 and the classical symmetric two-generator formula gives W=0. The first inequality is Lean-checked; this node does not prove the fixed-n=2 Key Lemma.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m8/ShiftedCompletion.lean"
   },
   {
    "depends_on": [
@@ -2749,7 +2808,8 @@
    "name": "Native minimum-parameter completion checks",
    "refs": [],
    "statement": "native_decide verifies the conservative least-K,m arithmetic for 1377 integer pairs q=4..30, D=0..50. Independently, exact Python checks 5757 pairs q=4..60,D=0..100 and reconstructs 144 numerical semigroups q=4..12 with arbitrary B of D<=4 and gcd 1; all satisfy W>=2.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxvutgft/m8/ShiftedCompletion.lean"
   },
   {
    "depends_on": [
@@ -2779,7 +2839,8 @@
    "name": "Exact Boolean strengthening test at q=8..12",
    "refs": [],
    "statement": "Exact enumeration (native Lean and Python) of all Boolean activation tables of the normalized band system for q=8..12 (78,148,274,526,988 tables) against the pairwise capacity inequality (C): for q=8,9,10 every negative-gap Boolean table violates (C); the first negative-gap Boolean table satisfying (C) is at q=11,n=4 with path (2,2,2,3,3,3,3,3,12,12) and gap -14; at q=12,n=4 another survivor has gap -16. Thus (C) alone resolves the Boolean relaxation at q=8,9,10 but not from q=11. This is a finite Boolean check only; the full real/integer strengthened LP is not resolved. At q=12,n=5 the surviving path (2,2,2,2,3,3,3,3,3,13,13) with gap -7 is realized by the counterexample ex_key_lemma_counterexample_q12_n5.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/key-lemma/BooleanStrengthened.lean"
   },
   {
    "depends_on": [
@@ -2856,7 +2917,8 @@
    "name": "Completion identity qW = |L|W0 - (|L|-q)(n|L|-c)",
    "refs": [],
    "statement": "For every numerical semigroup S with q=q(S), n=|P cap L|, c=qm-rho and p_q+d_q=m: W0=n|L|-c+q*p_q, W=(n+p_q)|L|-c=W0+p_q(|L|-q), and q*W=|L|W0-(|L|-q)(n|L|-c). Hence the completion inequality |L|W0>=(|L|-q)(n|L|-c) (for |L|>q) is equivalent to W>=0.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/WilfCompletion.lean"
   },
   {
    "depends_on": [
@@ -2880,7 +2942,8 @@
    "name": "Residue-pairing inequality for n=2",
    "refs": [],
    "statement": "For integers m>=2, 0<=rho<m, 1<=a<m, d=m/gcd(m,a) and 2<=u<d, with b_r=floor((ra+rho)/m): 2*sum_{r=1}^{u-1} b_r <= b_u(u-1)+rho (equivalently sum_{r=1}^{u-1}(b_r+b_{u-r}) <= (u-1)b_u+rho). Proof: the residues R_r=(ra+rho) mod m, 1<=r<=u, are pairwise distinct; pair r with u-r and count how many residues lie in [0,rho+R_u-m].",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/WilfCompletion.lean"
   },
   {
    "depends_on": [
@@ -2899,7 +2962,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For every numerical semigroup with |P cap L| = 2 (all profiles, all depths), W0(S) >= 0 and W(S) >= 0 on NS and TauCeti; general n=0,1 identities are also proved. Proved in N2General.lean.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -2912,7 +2976,8 @@
    "name": "Completion inequality for n=2",
    "refs": [],
    "statement": "If |P cap L|=2 then W(S)=W_0+p_q(|L|-q)>=0 and |L|W_0(S)>=(|L|-q)(2|L|-c) for every |L|>q.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -2962,7 +3027,8 @@
    "name": "General conductor-truncation identities",
    "refs": [],
    "statement": "Let T=(S cap [0,c-m)) union [c-m,inf). Then T is a numerical semigroup of depth q-1, same m,rho; P_j(T)=P_j(S) and X_j(T)=X_j(S) for j<=q-2; with H=sum_{i=0}^{q-1} alpha_i=d_q-alpha_q, one has p_{q-1}(T)=p_{q-1}+p_q+alpha_q, alpha_{q-1}(T)=alpha_{q-1}-p_{q-1}, d_{q-1}(T)=H-p_{q-1}, |L(T)|=|L|-H, e(T)=e+alpha_q, W0(S)-W0(T)=s|L|+(n-s-1)H-q alpha_q-(q-1)s (s=p_{q-1}), and W(S)-W(T)=e(S)H-m-alpha_q|L(T)| = (s-alpha_q-s)|L(T)|+eH-m.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m6/TruncationGeneral.lean"
   },
   {
    "depends_on": [
@@ -2975,7 +3041,8 @@
    "name": "Minimal-depth counterexamples are top-heavy with alpha_q>=1",
    "refs": [],
    "statement": "If S is a counterexample W(S)<0 of minimal depth q and T=(S cap[0,c-m)) union[c-m,inf), then W(T)>=0 and W(S)=W(T)+e(S)H-m-alpha_q|L(T)|<0, so alpha_q|L(T)|>e(S)H-m+W(T)>=e(S)H-m. Since H>=n, s<=n-1 and m=H+alpha_q+p_q, the branch alpha_q=0 would imply e(S)H>=m and hence W(S)>=W(T)>=0; therefore every minimal-depth counterexample has alpha_q>=1, and e(S)H-m<(alpha_q+a-s)|L(T)| with a=s (primitive Apery count at level q-1).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m6/TruncationGeneral.lean"
   },
   {
    "depends_on": [
@@ -2990,7 +3057,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For q=4, if alpha_4=0 then e(S)H>=m and W(S)=W(T)+e(S)H-m>=W(T)>=0, where T has depth 3 and W(T)>=0 by Eliahou-Fromentin Thm 1.3. This is the B>=0 branch B=s-alpha_4-s=-alpha_4 of the truncation formula; the top-heavy case alpha_4>=1 remains open.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m6/TruncationGeneral.lean"
   },
   {
    "depends_on": [
@@ -3052,7 +3120,8 @@
     "Eliahou2018"
    ],
    "statement": "Using D_Ap<=P_{q-1}(Delta) and the partition bound (plus Kliem-Stump m<=19): if q>=9 and |L|<=2q+7 then W>=0; if 9<=q<=36 and |L|<=2q+8 then W>=0; if 9<=q<=18 and |L|<=2q+9 then W>=0. Exact partition tables give additionally q=6 |L|<=19, q=7 |L|<=21, q=8 |L|<=25, q=9,10,11 |L|<=28,30,32, 12<=q<=18 |L|<=2q+9, 19<=q<=30 |L|<=2q+8. This extends sparse coverage beyond |L|<=q+15 to |L|<=2q+7 for all q>=9 and closes the q=8 Delta=15..17 and q=6 Delta=13 gaps.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m4-SparseImproved.lean"
   },
   {
    "depends_on": [
@@ -3103,7 +3172,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Let S have q=4, concentrated profile (n,0,0), n>=2, P cap L={m} union X_1, D=X_1-m, alpha=min D, beta=max D. If 2*alpha>=m and 2*beta<m+alpha (equivalently min X_1>=3m/2 and 2 max X_1<min X_1+2m), then X_2=empty, alpha_3=|2D|-1_{m in 2D}, the gap J={2beta-m+1,...,alpha-1} lies in P_4-4m, so p_4>=max(0,m+alpha-2beta-1), and W(S)=|P||L|-c>=0 (completion holds). This covers every Eliahou-Fromentin B_3 near-miss family and many non-B_3 configurations, all n>=2.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m7-ArithmeticCheck.lean"
   },
   {
    "depends_on": [
@@ -3127,7 +3197,8 @@
    "name": "Completion profile identity",
    "refs": [],
    "statement": "With Sigma=sum_{i=1}^{q-1} alpha_i and D=sum_{i=1}^{q-2}(q-1-i)alpha_i, for every numerical semigroup with q>=2: |L|=q+Sigma+D, m=1+Sigma+alpha_q+p_q, e=n+p_q, n<=Sigma+1, and W(S)=e|L|-c=(e-q)Sigma+eD+q(n-1-alpha_q)+rho. Hence W<0 iff q alpha_q>(e-q)Sigma+eD+q(n-1)+rho.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m1/Completion.lean"
   },
   {
    "depends_on": [
@@ -3151,7 +3222,8 @@
    "name": "Sufficient criteria for completion",
    "refs": [],
    "statement": "For every numerical semigroup: (i) if e>=q and alpha_q<=n-1 then W>=0; (ii) if e>=q and q alpha_q<=eD+q(n-1)+rho then W>=0; (iii) if q>=4, D=0 and e>=q then W>=0. Conditions (i)-(iii) are Lean-checked arithmetic consequences of the profile identity; exact checks on 363,468 semigroups found no violation of the criteria and 0 failures of the identities.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m1/Completion.lean"
   },
   {
    "depends_on": [
@@ -3246,7 +3318,8 @@
     "Eliahou2018"
    ],
    "statement": "For q=6, p_5=0 and n>=7, with C=sum_{i=0}^5 alpha_i(S) and alpha_6=|X_6\\setminus P|, one has 6 alpha_6 <= (n-1) C + C(n+3,5). Proof: normalize lambda_{r,w}=h_r^(w)/C(n+r-2,r) on the 15-entry staircase; thresholding preserves the order constraints; there are 32 feasible Boolean arrays and the 10 resulting polynomials in n are all <=0 for n>=7. Exact symbolic check research/general-profiles/boolean_truncation_cert.py and native Lean certificate GeneralProfilesBoolean.Q6.boolean_nonneg.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/general-profiles/BooleanTruncationGeneral.lean"
   },
   {
    "depends_on": [
@@ -3296,7 +3369,8 @@
     "Eliahou2018"
    ],
    "statement": "For q=7, p_6=0 and n>=8, with C=sum_{i=0}^6 alpha_i(S) and alpha_7=|X_7\\setminus P|, one has 7 alpha_7 <= (n-1)C+C(n+4,6). Exact symbolic check: 21 staircase entries, 64 feasible Boolean arrays, 12 resulting polynomials all <=0 for n>=8. Native Lean certificate GeneralProfilesBoolean.Q7.boolean_nonneg.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/general-profiles/BooleanTruncationGeneral.lean"
   },
   {
    "depends_on": [
@@ -3464,7 +3538,8 @@
    "name": "Exact gluing formulas and preservation of W>=0",
    "refs": [],
    "statement": "For a gluing S=k1*S1+k2*S2 (gcd(k1,k2)=1, k1 in S2, k2 in S1): F(S)=k1F1+k2F2+k1k2, c(S)=k1c1+k2c2+(k1-1)(k2-1), g(S)=k1g1+k2g2+(k1-1)(k2-1)/2, L(S)=k1L1+k2L2+(k1-1)(k2-1)/2; P(S)=(k1P1 union k2P2) minus {k1k2} exactly when one of k2 in P1, k1 in P2 holds; e=e1+e2-delta with delta=1 iff (k2 in P1 or k1 in P2); W(S)=k1W1+k2W2+k1(e-e1)L1+k2(e-e2)L2+(e-2)(k1-1)(k2-1)/2. Proper gluing with k1,k2>=2 and e>=3 has W>0 whenever W1,W2>=0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m3-GluingDilation.lean"
   },
   {
    "depends_on": [
@@ -3477,7 +3552,8 @@
    "name": "Exact dilation formulas and preservation of W>=0",
    "refs": [],
    "statement": "Let S=dS'+aN with d>=2, gcd(a,d)=1 and U=S'+aN. The bijection x=dy+ak (0<=k<d) gives x in S iff y in U; F(S)=dF(U)+a(d-1), c(S)=dc(U)+(a-1)(d-1), g(S)=dg(U)+(a-1)(d-1)/2, L(S)=dL(U)+(a-1)(d-1)/2; P(S)={a} disjoint d P'_red with P'_red={p in P(S'): p notin S'+aN_{>=1}}; W(S)=dW(U)+(a-1)(d-1)(e(U)-2)/2 if a notin S', dW(S')+(a-1)(d-1)(e'-2)/2 if a in P(S'), and dW(S')+dL(S')+(a-1)(d-1)(e'-1)/2 if a in S'\\P(S'). In particular W>=0 is preserved.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m3-GluingDilation.lean"
   },
   {
    "depends_on": [
@@ -3619,7 +3695,8 @@
    "name": "Semigroup-tree transfer identity for the Wilf number",
    "refs": [],
    "statement": "Let P be a numerical semigroup with P!=N and S=P\\{x} a child, x in P_q(P) (effective generator). Then c(S)=x+1, g(S)=g(P)+1, |L(S)|=|L(P)|+delta with delta=x-c(P) in [0,m(P)-1], and with r=e(S)-e(P)+1 in {0,1,2}: W(S)=W(P)+(r-1)|L(P)|+(e(S)-1)*delta-1 = W(P)+(r-1)|L(P)|+(e(P)+r-2)*delta-1. Moreover r=2 iff x=m(P); if x!=m(P), r=1 iff x+m(P) is primitive in S and r=0 otherwise. In particular W(P)>=|L(P)|+1 implies every child S has W(S)>=0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m2-TreeArithmetic.lean"
   },
   {
    "depends_on": [
@@ -3634,7 +3711,8 @@
     "Svoray2026"
    ],
    "statement": "If S is a counterexample W(S)<0 of minimal genus and P=S union {F(S)} is its parent in the semigroup tree, then exactly one holds: (A) r=1, delta=0, W(P)=0 and 4<=e(P)<m(P) (P lies in the equality locus E_0); or (B) r=0, e(P)=e(S)+1>=6 and 0<=W(P)<=|L(P)|-(e(P)-2)delta, hence 0<=delta<=|L(P)|/4. If E_0 is empty (Moscariello-Sammartino equality in 4<=e<m), (A) is impossible and (B) has 1<=W(P)<=|L(P)|.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/wilf-completion/m2-TreeArithmetic.lean"
   },
   {
    "depends_on": [
@@ -4115,7 +4193,8 @@
    "name": "Strong failure at (q,n)=(20,3) with rho=278",
    "refs": [],
    "statement": "S=<339,379,380> union [6502,infinity) has m=339, c=6502, q=20, rho=278, P cap L={339,379,380} (n=3, concentrated), |L|=1198, d_20=190, alpha=(1,2,0,3,4,5,6,7,8,9,10,0,11,12,13,14,15,16,17,18,19), W_0=72, Phi_20(3)=-201, W_0-rho=-206 < -201 (strong defect -5), unshifted G=273, W=175594>0. Minimal rho in the exact-saturated P20 family is 278 (exhaustive search, m6 audit including gcd>1 cases); M(20,3)=314, so 278<314 lies in the nontrivial rho region. Independent check: research/closest-wall/verify_q20n3_independent.py (exact integers); Lean certificate .ultramath/smxw5r45s/m8/CounterexampleQ20N3.lean compiles exit 0 (native_decide only; header comment says n=4 but formal result and theorem use n=3). Superseded as \"smallest known\": strong-only failures exist with rho=1 (thm_strong_only_rho_min_one).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw5r45s/m8/CounterexampleQ20N3.lean"
   },
   {
    "depends_on": [
@@ -4131,7 +4210,8 @@
    "name": "Strong concentrated bound fails at (q,n)=(14,4) with rho=913",
    "refs": [],
    "statement": "S=<1125,1316,1327,1330> union [14837,infinity) has m=1125, c=14837, q=14, rho=913, n=4, concentrated, |L|=1453, d_14=455, alpha=(1,3,0,6,10,15,21,28,0,36,45,55,66,78,91), W_0=355, Phi_14(4)=-544, W_0-rho=-558 < -544 (strong defect -14), W=964485>0. Minimal rho in the saturated P14 family is 913 (m7/search_q14_n4.cpp, m6/p14_rho_search). Exact checks m7/verify_q14_rho913.py, m8/verify_q14n4.py; Lean .ultramath/smxw5r45s/m8/CounterexampleQ14N4.lean compiles exit 0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw5r45s/m8/CounterexampleQ14N4.lean"
   },
   {
    "depends_on": [
@@ -4148,7 +4228,8 @@
    "name": "Improved (12,5) strong concentrated failure rho=3074, minimal in saturated P12 family",
    "refs": [],
    "statement": "S=<4153,5025,5028,5083,5091> union [46762,infinity) has m=4153, c=46762, q=12, rho=3074, n=5, concentrated, alpha=(1,4,0,10,20,35,56,0,84,120,165,220,286), d_12=1001, |L|=2133, W_0=1727, Phi_12(5)=-1340, W_0-rho=-1347 (strong defect -7), G=3067, W=6687119>0. It realizes the unique (C)+RS+PP survivor path P*=(2,2,2,2,3,3,3,3,3,13,13). Exhaustive search over all B_10 quadruples up to diameter 110 and all integer m,rho,L shows rho=3074 is minimal in the exact-saturated P12 family (search_q12n5_all 1970 3073 110 -> none in range; m6 audit). Exact checks m5/verify_rho3074_witness.py, m8/verify_q12n5.py; Lean CounterexampleQ12N5B.lean compiles exit 0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw5r45s/m8/CounterexampleQ12N5B.lean"
   },
   {
    "depends_on": [
@@ -4811,7 +4892,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For every numerical semigroup $S$ with $q(S)\\ge2$ and integers $1\\le r$, $1\\le w$, the degree-$r$ band survivors `bandSurvivors S w r` are the disjoint union over $j\\in[r,\\min(q,r+w-1)]$ of the exact-length Ap\\'ery strata `stratum S j r`; hence $|\\text{bandSurvivors}\\ S\\ w\\ r|=\\sum_{j=r}^{\\min(q,r+w-1)}\\beta_{j,r}$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4825,7 +4907,8 @@
     "Eliahou2018"
    ],
    "statement": "For every numerical semigroup $S$ with $q(S)\\ge2$ and $1\\le r$, $1\\le w$, $(\\text{bandSurv}\\ S\\ (\\text{firstLevelPrims}\\ S)\\ w\\ r).\\text{card} = \\text{bandH}\\ S\\ r\\ w = \\sum_{j=r}^{\\min(q,r+w-1)}\\beta_{j,r}$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4839,7 +4922,8 @@
     "Eliahou2018"
    ],
    "statement": "For a numerical semigroup and integers $1\\le r$, $2r\\le j$, the exact-length stratum count $\\beta_{j,r}=0$ (an exact $r$-sum of elements of $X_1$ is $<r(2m-\\rho)\\le 2rm-\\rho$ and cannot lie in levels $\\ge 2r$).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4853,7 +4937,8 @@
     "Eliahou2018"
    ],
    "statement": "For $q(S)\\ge2$ and $1\\le w$, $\\text{bandH}\\ S\\ 1\\ w = |X_1(S)|$; for a concentrated profile $|X_1|=|P\\cap L|-1=|\\text{Pleft}|-1$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4868,7 +4953,8 @@
     "Eliahou2018"
    ],
    "statement": "For a concentrated numerical semigroup $S$ with $q(S)\\ge2$, $2\\le r\\le q$, $1\\le w$: $\\text{bandH}\\ S\\ r\\ w \\le \\binom{n+r-2}{r}$ with $n=|\\text{Pleft}|$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4880,7 +4966,8 @@
    "name": "Binomial ratio for BR",
    "refs": [],
    "statement": "For $2\\le n$ and $1\\le r$: $r\\binom{n+r-2}{r}=(n+r-2)\\binom{n+r-3}{r-1}$ (over $\\mathbb R$ used via `mul_BR_eq`).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4896,7 +4983,8 @@
     "Eliahou2018"
    ],
    "statement": "For a concentrated numerical semigroup $S$ with $q(S)\\ge2$, $2\\le r\\le q$, $1\\le w$: $r\\,\\text{bandH}\\ S\\ r\\ w \\le (n+r-2)\\,\\text{bandH}\\ S\\ (r-1)\\ w$ with $n=|\\text{Pleft}|$ (from `Depth5Gen.bandMacaulay_gen` at $A=\\text{firstLevelPrims}\\ S$).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4910,7 +4998,8 @@
     "Eliahou2018"
    ],
    "statement": "For $q(S)\\ge2$, $2\\le r\\le q$, $r\\le w$, $w+1\\le q-r+1$: $\\text{bandH}\\ S\\ r\\ w=\\text{bandH}\\ S\\ r\\ (w+1)$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4929,7 +5018,8 @@
     "Eliahou2018"
    ],
    "statement": "For every concentrated numerical semigroup $S$ with $q(S)\\ge4$, the table $\\lambda_{r,w}=\\text{bandH}\\ S\\ r\\ w/\\binom{n+r-2}{r}$, $n=|\\text{Pleft}|$, satisfies all five `RealEnvelope.IsBandTable n q bandLam` axioms (nonnegativity, upper bound $1$, degree monotonicity, width monotonicity, stability). This discharges the hypothesis `hband` of `RealEnvelope.concentrated_W0_sub_rho_ge_phi`.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4945,7 +5035,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For every project numerical semigroup $S$ with $q(S)\\ge4$, concentrated profile ($P\\cap L=\\{m\\}\\cup X_1$) and $n=|P\\cap L|\\ge q(S)$: $W_0(S)-\\rho(S)\\ge\\Phi_{q(S)}(n)=-\\binom n3-\\sum_{r=4}^{q-1}\\binom{n+r-2}{r}$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4960,7 +5051,8 @@
     "Eliahou2018"
    ],
    "statement": "For every $S:$ AddSubmonoid $\\mathbb N$ with $S.$IsNumericalSemigroup, $q(S)\\ge4$, concentrated profile $\\text{Pleft}\\,S=\\{m\\}\\cup X_1(S)$ and $|\\text{Pleft}\\,S|\\ge q(S)$: $W_0(S)-\\rho(S)\\ge\\Phi_{q(S)}(|\\text{Pleft}\\,S|)$.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -4976,7 +5068,8 @@
     "Eliahou2018"
    ],
    "statement": "If $S$ is concentrated with $q(S)\\ge4$ and $n\\ge q(S)$ and the threshold inequality $p_q(S)\\,(|L(S)|-q(S))\\ge-\\Phi_{q(S)}(n)$ holds, then $W(S)\\ge0$; proved on both the project `NS` base and the TauCeti `AddSubmonoid Nat` base (the only open input for general $S$ remains the completion inequality).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaGeneral.lean"
   },
   {
    "depends_on": [
@@ -5003,7 +5096,8 @@
     "Eliahou2018"
    ],
    "statement": "For $S:$ AddSubmonoid $\\mathbb N$ with $S.$IsNumericalSemigroup, $q(S)\\ge4$ and concentrated profile, the TauCeti-native band table $\\lambda_{r,w}=\\text{bandHTC}\\ S\\ r\\ w/\\binom{\\text{nLeft}\\,S+r-2}{r}$ satisfies `RealEnvelope.IsBandTable (nLeft S) (q S) (bandLamTC S)`; this discharges the hypothesis of `TauCetiTransport.concentrated_W0_sub_rho_ge_phi_tauCeti`.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaTauCetiNative.lean"
   },
   {
    "depends_on": [
@@ -5018,7 +5112,8 @@
     "Eliahou2018"
    ],
    "statement": "For $S:$ AddSubmonoid $\\mathbb N$ with $S.$IsNumericalSemigroup, $q(S)\\ge4$, concentrated profile and $|\\text{Pleft}\\,S|\\ge q(S)$: $\\Phi_{q(S)}(|\\text{Pleft}\\,S|)\\le W_0(S)-\\rho(S)$, stated with the TauCeti-native band table and `TauCetiTransport` transport lemmas (no toNS re-definition needed).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/KeyLemmaTauCetiNative.lean"
   },
   {
    "depends_on": [
@@ -5036,7 +5131,8 @@
     "Eliahou2018"
    ],
    "statement": "For every proper TauCeti numerical semigroup S (S : AddSubmonoid Nat, S.IsNumericalSemigroup, S != top), the project NS invariants and TauCeti invariants agree under TauCetiPath.toNS: multiplicity, conductor, Frobenius number, genus, embedding dimension, Apéry set, primitives, levels (Slevel), Plevel, Xlevel, X_q\\P, alpha, D_q, d_q, W, W0, profile and ZeroHigherProfile.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5048,7 +5144,8 @@
    "name": "Equivalence of proper TauCeti numerical semigroups and NS",
    "refs": [],
    "statement": "{S : AddSubmonoid Nat // S.IsNumericalSemigroup ∧ S != top} is equivalent to NS via toNS/toAddSubmonoid, with both round trips proved. The top semigroup invariants are q top = 0, rho top = 0, L top = empty, Pleft top = empty, nLeft top = 0, W0 top = 0 (and W top = 0 from FinalConditional.W_top).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5063,7 +5160,8 @@
     "Eliahou2018"
    ],
    "statement": "Native definitions on AddSubmonoid Nat of firstLevelPrimsTC, aperyLevelTC, stratumTC, betaTC, bandTTC, bandHTC and bandLamTC (the normalized band table of bandH counts divided by B_r = C(n+r-2,r)).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5075,7 +5173,8 @@
    "name": "TauCeti band functions equal NS band functions",
    "refs": [],
    "statement": "Under TauCetiPath.toNS, each TauCeti-native band function equals the corresponding NS object: firstLevelPrimsTC_eq, aperyLevelTC_eq, stratumTC_eq, betaTC_eq, bandTTC_eq, bandHTC_eq and bandLamTC_eq.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5090,7 +5189,8 @@
     "Eliahou2018"
    ],
    "statement": "For S : AddSubmonoid Nat with IsNumericalSemigroup, 2 <= q S and concentrated profile, W0 S - rho S = nLeft S (nLeft S - 1)(q S - 1) + sum_{r=2}^{q} (-q S * bandTTC S r + nLeft S * sum_{w=1}^{q-r} bandHTC S r w).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5104,7 +5204,8 @@
     "Eliahou2018"
    ],
    "statement": "For concentrated S of depth >= 4 with q S <= nLeft S, RealEnvelope.tableValue (nLeft S) (q S) (bandLamTC S) = ((W0 S - rho S : Int) : Real).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5119,7 +5220,8 @@
     "Eliahou2018"
    ],
    "statement": "For concentrated S with 4 <= q S and q S <= nLeft S, if RealEnvelope.IsBandTable (nLeft S) (q S) (bandLamTC S), then FinalConditional.Phi (q S) (nLeft S) <= W0 S - rho S. (The IsBandTable hypothesis is discharged unconditionally in m8's TauCetiNative.lean via m4_lem_tauCeti_band_equalities.)",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5134,7 +5236,8 @@
     "Eliahou2018"
    ],
    "statement": "For S : AddSubmonoid Nat with IsNumericalSemigroup, q S = 5, p S 1 = 1, p S 4 = 0 and 3 <= nLeft S, Depth5P4.phi (nLeft S) <= (W0 S : Q).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5146,7 +5249,8 @@
    "name": "Compatibility of the definitions of Phi",
    "refs": [],
    "statement": "The general binomial Phi (FinalConditional.Phi) agrees with RealEnvelope.PhiSimple/PhiR over R, with Depth5P4.phi at q=5 over Q, and with the KeyLemmaRangeWitness custom binomial (witness_binom_eq_choose); finally Phi 12 5 = -1340 by kernel decide.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5159,7 +5263,8 @@
    "name": "Arithmetic failure of the Key Lemma at (q,n)=(12,5)",
    "refs": [],
    "statement": "If a TauCeti numerical semigroup has q S = 12, nLeft S = 5 and W0 S - rho S = -1347, then not (Phi (q S) (nLeft S) <= W0 S - rho S), because Phi 12 5 = -1340.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5171,7 +5276,8 @@
    "name": "Properness-free |L|>=q and W0>=0 => W>=0 on TauCeti",
    "refs": [],
    "statement": "For every S : AddSubmonoid Nat with IsNumericalSemigroup (including top), q S <= |L S| and W0 S >= 0 implies W S >= 0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiTransport.lean"
   },
   {
    "depends_on": [
@@ -5186,7 +5292,8 @@
     "Eliahou2018"
    ],
    "statement": "Native TauCeti definitions X4DTC, aCountTC, uCountTC, rCountTC, b2CountTC, b3CountTC, b4CountTC, vCountTC, wCountTC, zCountTC, ordinarySurvivorsTC, highTwoMultipleTC, H1CardTC, H1'CardTC, cumBadTC, cumSurvivorsTC, H2CardTC, apBadTC and highTwoBadTC.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5198,7 +5305,8 @@
    "name": "TauCeti quotient data equals NS quotient data",
    "refs": [],
    "statement": "All TauCeti quotient predicates/counts equal the corresponding NS objects under TauCetiPath.toNS (X4DTC_eq, aCountTC_eq, ..., H1CardTC_eq, H1'CardTC_eq, H2CardTC_eq, apBadTC_eq, exactSurvivors_apBadTC_eq, highTwoBadTC_eq, exactSurvivors_highTwoBadTC_eq).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5212,7 +5320,8 @@
     "Eliahou2018"
    ],
    "statement": "For S : AddSubmonoid Nat with IsNumericalSemigroup and q S = 4, H1CardTC, H1'CardTC and H2CardTC of Pleft S equal H1Seq, H1'Seq and H2Seq evaluated at the TauCeti counts.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5227,7 +5336,8 @@
     "Eliahou2018"
    ],
    "statement": "For S with q S = 4, the exact survivor counts for apBadTC, highTwoBadTC and cumSurvivorsTC equal H1Seq, H1'Seq and H2Seq respectively (generalJAp_survivor_card_tauCeti, generalJApHi_survivor_card_tauCeti, generalCumulative_survivor_card_tauCeti).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5241,7 +5351,8 @@
     "Eliahou2018"
    ],
    "statement": "For any field K, the TauCeti J_Ap and J_Ap-hi exact monomial quotients are generated in degree one: Algebra.adjoin K (exactDegreeOneGenerators K (Pleft S) apBadTC) = top and similarly for highTwoBadTC.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5255,7 +5366,8 @@
     "Eliahou2018"
    ],
    "statement": "Native definitions uTC, vTC, wTC, zTC, ov3TC, ov4TC and sequences lemmaOneHTC, lemmaTwoHTC, lemmaThreeHTC, all proved equal to their NS versions under toNS.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5269,7 +5381,8 @@
     "Eliahou2018"
    ],
    "statement": "For concentrated S with q S = 4 and 4 <= nLeft S, integer Macaulay inequalities for lemmaOneHTC, lemmaTwoHTC and lemmaThreeHTC imply 4 alpha_4 <= R(n) + (2n-4) alpha_2 + (n-4) alpha_3.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5284,7 +5397,8 @@
     "Eliahou2018"
    ],
    "statement": "Integer Macaulay for H1CardTC, H1'CardTC and H2CardTC implies CondensedMacaulay for the corresponding real sequences on the TauCeti base.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiQuotients.lean"
   },
   {
    "depends_on": [
@@ -5298,7 +5412,8 @@
     "Eliahou2018"
    ],
    "statement": "For any predicate P : NS -> Prop, depth5_W0_transfer, depth5_W0_sub_rho_transfer, depth5_PhiInt_transfer and depth5_PhiInt_sub_rho_transfer transport depth-five NS theorems to AddSubmonoid Nat; depth5_general_tauCeti_of_NS specializes to the all-profile theorem.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/TauCetiDepth5.lean"
   },
   {
    "depends_on": [
@@ -5312,7 +5427,8 @@
    "name": "Axiom audit of TauCeti transport layer and TauCeti headline theorems",
    "refs": [],
    "statement": "CheckAxioms.lean audits 50 declarations (8 existing TauCeti headline theorems and 42 transport-layer declarations); every one prints exactly [propext, Classical.choice, Quot.sound]. No sorry/admit/new axiom/native_decide appears in TauCetiTransport.lean, TauCetiQuotients.lean, TauCetiDepth5.lean.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m4/CheckAxioms.lean"
   },
   {
    "depends_on": [
@@ -5336,7 +5452,8 @@
    "name": "Residue-pairing inequality for general n=2 chains",
    "refs": [],
    "statement": "For m > 0, rho < m, a < m, 2 <= u < m / gcd(m,a), with b r = (r*a+rho)/m, one has sum_{r in Ico 1 u} (b r + b(u-r)) <= (u-1)*b u + rho.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -5352,7 +5469,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "If Pleft.card = 2, Pleft = {m,y}, y = kap*m + a with 0 < a < m, d = m/gcd(m,a), u = max {1 <= r <= d-1 : r*y < c+m}, then S.apery = {0} union {r*y : 1 <= r <= u} union Plevel S.q (disjoint), d_q = u+1, the level of r*y is kap*r + (r*a+rho)/m, and |L| = q + sum_{r=1}^u (q - j_r).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -5365,7 +5483,8 @@
    "name": "Exact W0 formula for general n=2",
    "refs": [],
    "statement": "Under Pleft.card = 2 and Pleft = {m,y}, W0 = rho + (u+1)*(q - kap*u) - 2 * sum_{r=1}^u b_r, where b_r = (r*a+rho)/m and u is as in the chain lemma.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -5381,7 +5500,8 @@
     "thm_n2_W0_nonnegative"
    ],
    "statement": "For every S : NS with |P cap L| = 2, W0(S) >= 0. Hence W(S) >= 0 and the completion inequality holds for n=2.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -5395,7 +5515,8 @@
    "name": "n=2 W0/W/completion on TauCeti base",
    "refs": [],
    "statement": "For S : AddSubmonoid Nat with S.IsNumericalSemigroup and (Pleft S).card = 2, W0 S >= 0, W S >= 0, and the completion inequality holds.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -5408,7 +5529,8 @@
    "name": "n=0 and n=1 cases",
    "refs": [],
    "statement": "If Pleft.card = 0 then W0 = 0; if Pleft.card = 1 then W0 = rho and |L| = q, d_q = 1. Hence W0 >= 0 and W >= 0 for n <= 1.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -5422,7 +5544,8 @@
    "name": "Final conditional theorem with completion needed only for n >= 3",
    "refs": [],
    "statement": "For S : AddSubmonoid Nat with S.IsNumericalSemigroup, if the completion inequality holds for every S with 3 <= |Pleft S| (and W0 < 0), then 0 <= W(S). The NS-base version is analogous. All n <= 2 cases are eliminated unconditionally (n=0 W0=0, n=1 W0=rho, n=2 W0>=0).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -5449,7 +5572,8 @@
     "Eliahou2018"
    ],
    "statement": "For all K n a : ℕ with a ≤ n and a < kmShadow (K+1) n, kmShadow (K+1) n ≤ kmShadow K a + kmShadow (K+1) (n-a).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/ShadowTheorem1.lean"
   },
   {
    "depends_on": [],
@@ -5461,7 +5585,8 @@
     "Eliahou2018"
    ],
    "statement": "shadowTerm Pascal identity; min/max alphaRep-betaExt shadow identity kmShadow_alpha_beta; sumC_alphaRep_lt_sumExt; kmShadow_pred_of_crossing; kmShadow_decomp_rep; sumC_init_eq.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/ShadowExt.lean"
   },
   {
    "depends_on": [
@@ -5475,7 +5600,8 @@
     "Eliahou2018"
    ],
    "statement": "For a finite family A of d-element multisets over a type α with decidable equality, kmShadow d A.card ≤ (mshadow A).card, where mshadow A = {m.erase x : m ∈ A, x ∈ m}.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/ShadowMultiset.lean"
   },
   {
    "depends_on": [
@@ -5489,7 +5615,8 @@
     "Eliahou2018"
    ],
    "statement": "For A : Finset (Fin s → ℕ) with deg a = d for all a ∈ A, kmShadow d A.card ≤ (LocalLYM.divShadow A).card.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/ShadowBridge.lean"
   },
   {
    "depends_on": [
@@ -5503,7 +5630,8 @@
     "Eliahou2018"
    ],
    "statement": "For K ≥ 1 and n : ℕ, kmShadow (K+1) (macaulayRaise K n) = n. Consequently kmShadow (K+1) m ≤ n ↔ m ≤ macaulayRaise K n.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/MacaulayRaise.lean"
   },
   {
    "depends_on": [
@@ -5519,7 +5647,8 @@
     "Eliahou2018"
    ],
    "statement": "For K a field, s variables, I d ≤ V K s d homogeneous subspaces closed under mulVar, and 1 ≤ finrank (V K s 0 ⧸ I 0), the Hilbert function h d = finrank K (V K s d ⧸ I d) satisfies MacaulayReal.IntegerMacaulay h (i.e. h (i+1) ≤ macaulayRaise i (h i) for i ≥ 1 and 1 ≤ h 0).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/StandardGradedMacaulay.lean"
   },
   {
    "depends_on": [],
@@ -5531,7 +5660,8 @@
     "Eliahou2018"
    ],
    "statement": "h is the Hilbert function of a standard graded algebra over a field generated in degree 1 by s elements, presented as a quotient of the free graded algebra by homogeneous subspaces closed under multiplication by variables.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/StandardGradedMacaulay.lean"
   },
   {
    "depends_on": [
@@ -5546,7 +5676,8 @@
     "Eliahou2018"
    ],
    "statement": "If h is a standard graded Hilbert function (IsStandardGradedHilbertFunction h), then MacaulayReal.IntegerMacaulay h.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/Section5Complete.lean"
   },
   {
    "depends_on": [
@@ -5561,7 +5692,8 @@
     "Eliahou2018"
    ],
    "statement": "If h is a standard graded Hilbert function, then CondensedMacaulay (fun r => (h r : ℝ)) and BinomialNormalForms (fun r => (h r : ℝ)) hold; consequently d * h d ≤ (h 1 + d - 1) * h (d-1) for d ≥ 1.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/Section5Complete.lean"
   },
   {
    "depends_on": [
@@ -5575,7 +5707,8 @@
     "Eliahou2018"
    ],
    "statement": "For gen : Fin s → ℕ and Good : ℕ → Finset ℕ with hsurj (values attained by degree-d monomials), hclosed (good values closed under subtracting a generator on attained values) and 1 ≤ |Good 0|, the sequence d ↦ |Good d| satisfies IntegerMacaulay.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/QuotientInstantiation.lean"
   },
   {
    "depends_on": [
@@ -5592,7 +5725,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For q(S)=4 and concentrated profile Pleft = firstLevelPrims S, the Hilbert functions lemmaOneH, lemmaTwoH, lemmaThreeH (R/J_0, R/J_Ap, R/I) satisfy MacaulayReal.IntegerMacaulay.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/QuotientInstantiation.lean"
   },
   {
    "depends_on": [
@@ -5607,7 +5741,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For q(S)=4 and Pleft = firstLevelPrims S, CondensedMacaulay and BinomialNormalForms hold for lemmaOneH, lemmaTwoH, lemmaThreeH; hence theorem_C_of_condensed_unconditional recovers the concentrated Theorem C inequality.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/QuotientInstantiation.lean"
   },
   {
    "depends_on": [
@@ -5622,7 +5757,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS and A ⊆ S, the sequence d ↦ H1Card S A d = |ordinarySurvivors S A d| satisfies IntegerMacaulay.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/GeneralQuotientInstantiation.lean"
   },
   {
    "depends_on": [
@@ -5637,7 +5773,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS and A ⊆ S with S.mult ≤ a for a ∈ A, the sequence d ↦ H1'Card S A d = |{ν ∈ ordinarySurvivors S A d : ¬ highTwoMultiple S A d ν}| satisfies IntegerMacaulay.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/GeneralQuotientInstantiation.lean"
   },
   {
    "depends_on": [
@@ -5652,7 +5789,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS and A ⊆ S with S.mult ≤ a for a ∈ A, the sequence d ↦ H2Card S A d = |cumSurvivors S A d| satisfies IntegerMacaulay.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/GeneralQuotientInstantiation.lean"
   },
   {
    "depends_on": [
@@ -5669,7 +5807,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS, A ⊆ S (and S.mult ≤ A for H1' and H2), CondensedMacaulay and BinomialNormalForms hold for the real casts of H1Card S A, H1'Card S A, H2Card S A.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/GeneralQuotientInstantiation.lean"
   },
   {
    "depends_on": [
@@ -5684,7 +5823,8 @@
     "Eliahou2018"
    ],
    "statement": "For q(S)=5 and 1 ≤ w, the sequence r ↦ |Depth5Bands.bandSurvivors S w r| satisfies IntegerMacaulay; consequently CondensedMacaulay and BinomialNormalForms hold for it.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/GeneralQuotientInstantiation.lean"
   },
   {
    "depends_on": [],
@@ -5696,7 +5836,8 @@
     "Eliahou2018"
    ],
    "statement": "VEquivHomogeneous gives a K-linear equivalence between degree-d exponent-vector functions V K s d and MvPolynomial.homogeneousSubmodule (Fin s) K d; on basis single a c it sends to monomial a.toFinsupp c, and VEquivHomogeneous (mulVar i f) = X i * VEquivHomogeneous f.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/MvPolynomialMacaulay.lean"
   },
   {
    "depends_on": [
@@ -5711,7 +5852,8 @@
     "Eliahou2018"
    ],
    "statement": "For K a field, s variables, J an ideal in MvPolynomial (Fin s) K and 1 ≤ finrank (H_0 ⧸ (J ∩ H_0)), the sequence d ↦ finrank K (H_d ⧸ (J ∩ H_d)) satisfies MacaulayReal.IntegerMacaulay; consequently CondensedMacaulay and BinomialNormalForms hold.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/MacaulayReal/MvPolynomialMacaulay.lean"
   },
   {
    "depends_on": [
@@ -5725,7 +5867,8 @@
     "Eliahou2018"
    ],
    "statement": "IsSymmetric S := ∀ x < S.conductor, (x ∈ S ↔ S.conductor - 1 - x ∉ S).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5739,7 +5882,8 @@
     "Eliahou2018"
    ],
    "statement": "IsSymmetricTC S := ∀ x < S.numericalConductor, (x ∈ S ↔ S.numericalConductor - 1 - x ∉ S).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5753,7 +5897,8 @@
     "Eliahou2018"
    ],
    "statement": "For S : NS, 2 ≤ S.mult (an NS has a gap, so mult ≠ 1).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5768,7 +5913,8 @@
     "Eliahou2018"
    ],
    "statement": "For S : NS, 2 ≤ S.embeddingDim (if e = 1 then all positive elements are multiples of m, contradicting finite complement).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5782,7 +5928,8 @@
     "Eliahou2018"
    ],
    "statement": "IsSymmetric S → S.L.card = S.genus, via the involution x ↦ c - 1 - x from L onto the gaps.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5796,7 +5943,8 @@
     "Eliahou2018"
    ],
    "statement": "S.L.card + S.genus = S.conductor.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5811,7 +5959,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : NS, S.q ≤ 2 → 0 ≤ S.W. Proof: Eliahou Prop. 3.13 via dq ≤ C(p1+1,2); q=1 direct.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5826,7 +5975,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : AddSubmonoid ℕ, S.IsNumericalSemigroup → TauCetiPath.q S ≤ 2 → 0 ≤ TauCetiPath.W S.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5843,7 +5993,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : NS, IsSymmetric S → 0 ≤ S.W. Proof: |L|=g, c=2g, e≥2 ⇒ W=g(e-2)≥0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5858,7 +6009,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : AddSubmonoid ℕ, S.IsNumericalSemigroup → IsSymmetricTC S → 0 ≤ TauCetiPath.W S.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5873,7 +6025,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : NS, S.L.card ≤ 3 → 0 ≤ S.W.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5887,7 +6040,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : AddSubmonoid ℕ, S.IsNumericalSemigroup → (TauCetiPath.L S).card ≤ 3 → 0 ≤ TauCetiPath.W S.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5901,7 +6055,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : NS, S.L.card = S.q → 0 ≤ S.W. Structure: L = {jm : j<q}, Pleft={m}, Dq={qm}, W0=rho≥0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5915,7 +6070,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : AddSubmonoid ℕ, S.IsNumericalSemigroup → (TauCetiPath.L S).card = TauCetiPath.q S → 0 ≤ TauCetiPath.W S.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5930,7 +6086,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : NS, S.L.card = S.q + 1 → 0 ≤ S.W. Structure: L = A ∪ {x}, x ∈ I_{q-1}, Pleft={m,x}, Dq ⊆ {qm,x+m,2x}; if dq=3 then q=3 and rho≥1, so W0=rho-1≥0; W=W0+p_q≥0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5944,7 +6101,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : AddSubmonoid ℕ, S.IsNumericalSemigroup → (TauCetiPath.L S).card = TauCetiPath.q S + 1 → 0 ≤ TauCetiPath.W S.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5959,7 +6117,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : NS, S.L.card ≤ S.q + 1 → 0 ≤ S.W (combines |L|=q and |L|=q+1 using |L|≥q).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5973,7 +6132,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : AddSubmonoid ℕ, S.IsNumericalSemigroup → (TauCetiPath.L S).card ≤ TauCetiPath.q S + 1 → 0 ≤ TauCetiPath.W S.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -5989,7 +6149,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : NS, S.q ≤ 2 ∨ IsSymmetric S ∨ S.L.card ≤ S.q + 1 → 0 ≤ S.W.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6005,7 +6166,8 @@
     "Eliahou2018"
    ],
    "statement": "∀ S : AddSubmonoid ℕ, S.IsNumericalSemigroup → (TauCetiPath.q S ≤ 2 ∨ IsSymmetricTC S ∨ (TauCetiPath.L S).card ≤ TauCetiPath.q S + 1) → 0 ≤ TauCetiPath.W S.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6019,7 +6181,8 @@
     "Eliahou2018"
    ],
    "statement": "S.L.card = S.q → S.L = (Finset.range S.q).image (fun j => j * S.mult).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6034,7 +6197,8 @@
     "Eliahou2018"
    ],
    "statement": "2 ≤ S.q → S.L.card = S.q → S.Pleft = {S.mult}.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6049,7 +6213,8 @@
     "Eliahou2018"
    ],
    "statement": "2 ≤ S.q → S.L.card = S.q → S.Dq = {S.q * S.mult}.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6063,7 +6228,8 @@
     "Eliahou2018"
    ],
    "statement": "3 ≤ S.q → S.L = insert x (image (·*m) (range q)) → x ∉ image … → ExtraFacts S x: x∈L, x≠0, m≤x, ¬m∣x, x∈I_{q-1}.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6077,7 +6243,8 @@
     "Eliahou2018"
    ],
    "statement": "3 ≤ S.q → S.L = insert x A → ExtraFacts S x → S.Pleft = {S.mult, x} ∧ S.Pleft.card = 2.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6091,7 +6258,8 @@
     "Eliahou2018"
    ],
    "statement": "3 ≤ S.q → S.L = insert x A → ExtraFacts S x → S.Dq ⊆ {S.q*S.mult, x + S.mult, 2*x}.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6106,7 +6274,8 @@
     "Eliahou2018"
    ],
    "statement": "3 ≤ S.q → S.L = insert x A → ExtraFacts S x → S.dq ≤ 3.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "id": "def_family_q12_n5_infinite",
@@ -6118,7 +6287,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For λ ≥ 1, let t=1210λ+1, m=54t, K=11t, ρ=42t, c=606t, and S_λ = ⟨54t, 65t, 65t+λ, 65t+11λ, 65t+121λ⟩ ∪ [606t,∞). Formalized as NumericalSemigroup.FamilyQ12N5.familyS l hl on the project NS base.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6130,7 +6300,8 @@
    "name": "Uniqueness of base-11 canonical representation below c+m",
    "refs": [],
    "statement": "For λ ≥ 1 and r ≤ 10, a representation (54a+65r)t + λ(c1+11c2+121c3) with c1+c2+c3 ≤ r is unique: a, r and the digits c1,c2,c3 are determined. Proved in NumericalSemigroup.FamilyQ12N5.rep_unique.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6142,7 +6313,8 @@
    "name": "Apéry level characterisation for j ≤ 11 in the family",
    "refs": [],
    "statement": "For j ≤ 11, x ∈ Xlevel j iff x = 65 r t + λ(c1+11c2+121c3) with c1+c2+c3 ≤ r ≤ 9 and j = r + carry r, carry r = (11r+42)/54. Proved as NumericalSemigroup.FamilyQ12N5.mem_Xlevel_iff_rep_zero.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6154,7 +6326,8 @@
    "name": "Apéry level counts of S_λ",
    "refs": [],
    "statement": "(α_0,...,α_12) = (1,4,0,10,20,35,56,0,84,120,165,220,286); in particular d_12 = 1001. Proved as NumericalSemigroup.FamilyQ12N5.alpha_values, using Sym (Fin 4) r cardinality C(r+3,r) and XqMinusP_card = 286.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6166,7 +6339,8 @@
    "name": "Concentrated profile of S_λ with n=5",
    "refs": [],
    "statement": "P ∩ L = Pleft = insert m (Xlevel 1) = firstLevelPrims S_λ has cardinality 5. Proved as NumericalSemigroup.FamilyQ12N5.Pleft_eq_firstLevelPrims and Pleft_card.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6181,7 +6355,8 @@
     "Eliahou2018"
    ],
    "statement": "For every λ ≥ 1, W_0(S_λ) − ρ(S_λ) = −1347, while Φ_12(5) = −1340; hence W_0(S_λ) − ρ(S_λ) − Φ_12(5) = −7 < 0. Proved as NumericalSemigroup.FamilyQ12N5.family_defect and W0_sub_rho_eq.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6197,7 +6372,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For every λ ≥ 1, S_λ is a numerical semigroup with q=12, ρ=42t, |P∩L|=5, concentrated profile Pleft = firstLevelPrims S_λ, W_0−ρ = −1347 < −1340 = Φ_12(5). Hence there are infinitely many counterexamples at (q,n)=(12,5), all with defect −7 and W>0. Axioms: [propext, Classical.choice, Quot.sound].",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6211,7 +6387,8 @@
     "Eliahou2018"
    ],
    "statement": "¬ (∀ S : NS, S.q=12 → S.Pleft.card=5 → S.Pleft=firstLevelPrims S → Φ_12(5) ≤ W_0(S)−ρ(S)). Proved as NumericalSemigroup.FamilyQ12N5.concentrated_phi_key_lemma_false_q12_n5; axioms [propext, Classical.choice, Quot.sound].",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6225,7 +6402,8 @@
     "Eliahou2018"
    ],
    "statement": "The set {S : NS | S.q=12 ∧ |Pleft|=5 ∧ Pleft=firstLevelPrims S ∧ W0(S)−ρ(S) < Φ_12(5)} is infinite, witnessed by the injective sequence n ↦ S_{n+1}. Proved as NumericalSemigroup.FamilyQ12N5.infinitely_many_counterexamples; axioms [propext, Classical.choice, Quot.sound].",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6240,7 +6418,8 @@
     "Eliahou2018"
    ],
    "statement": "For every λ ≥ 1, S_λ has |L|=2133 (L_card_eq_2133), d_12=1001 (dq_eq_1001), and Wilf number W(S_λ)>0 (W_pos); hence the counterexamples to the Key Lemma are not counterexamples to Wilf's conjecture. Axioms [propext, Classical.choice, Quot.sound].",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/FamilyQ12N5.lean"
   },
   {
    "depends_on": [
@@ -6270,7 +6449,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For a project NS semigroup S: S.W0 = |Pleft| |L| - c + q p_q, S.W = p_q |L| - (c - |Pleft| |L|), and q S.W = |L| S.W0 - (|L| - q)(|Pleft| |L| - c).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/FinalPackage.lean"
   },
   {
    "depends_on": [
@@ -6287,7 +6467,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS: 0 <= S.W iff (S.W0 < 0 -> -S.W0 <= p_q (|L|-q)) iff (|Pleft| |L| < c -> |L| p_q >= c - |Pleft| |L|) iff |L| W0 >= (|L|-q)(|Pleft| |L| - c). TauCeti-base versions for deficit and |L|W0 forms are proved as tauCeti_wilf_iff_deficit and tauCeti_wilf_iff_ellW0.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/FinalPackage.lean"
   },
   {
    "depends_on": [
@@ -6304,7 +6485,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "GeneralQ4Reductions.CompletionInequality iff (forall S : AddSubmonoid Nat, S.IsNumericalSemigroup -> 0 <= TauCetiPath.W S). Also equivalent to its deficit form CompletionInequalityDeficit, its |L|W0 form CompletionInequalityEllW0, its NS-base pointwise completion form, and its NS-base pointwise deficit form.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/FinalPackage.lean"
   },
   {
    "depends_on": [
@@ -6320,7 +6502,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "If for every S : AddSubmonoid Nat with S.IsNumericalSemigroup, W0 S < 0 implies -W0 S <= |Plevel S (q S)| * (|L S| - q S), then W S >= 0 for every such S. This is GeneralQ4Reductions.wilf_nonneg_of_completion with the hypothesis displayed; the named-hypothesis and forall forms are final_wilf_conditional and final_wilf_conditional_forall.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/FinalPackage.lean"
   },
   {
    "depends_on": [
@@ -6335,7 +6518,8 @@
     "Eliahou2020"
    ],
    "statement": "For S : NS, if Phi_q(|Pleft|) <= W0 - rho and p_q (|L|-q) >= -Phi_q(|Pleft|) then W0 < 0 implies -W0 <= p_q(|L|-q) (indeed W >= rho >= 0). Consequently the global conjunction of the concentrated Key Lemma and the threshold implies CompletionInequality on the TauCeti base. Since KeyLemmaRangeWitness refutes the Key Lemma at (q,n)=(12,5), CompletionInequality is the honest residual hypothesis.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/FinalPackage.lean"
   },
   {
    "depends_on": [
@@ -6350,7 +6534,8 @@
     "Eliahou2018"
    ],
    "statement": "For S : NS with q >= 4, concentrated profile (Pleft = firstLevelPrims S), |Pleft| = 2 and p_q >= 1: |L| >= 2q - 1, W0 >= rho + 4 - q, hence W >= rho + 3 > 0 and (W0 < 0 -> -W0 <= p_q(|L|-q)). TauCeti form proved as concentrated_n_two_pq_pos_W_nonneg_tauCeti.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/FinalPackage.lean"
   },
   {
    "depends_on": [],
@@ -6360,7 +6545,8 @@
    "name": "Axiom audit of 121 headline declarations (119 exact standard, 1 subset, 1 native_decide finite check)",
    "refs": [],
    "statement": "AxiomAudit.lean prints #print axioms for 121 declarations of NumericalSemigroup, FinalPackage and TrivialRange. 119 depend exactly on [propext, Classical.choice, Quot.sound]; MacaulayReal.consequence_2_2_of_band depends on [propext, Quot.sound]; KeyLemmaRangeWitness.counterexample_check depends on propext, Quot.sound and its native_decide axiom. No sorry/admit/new axiom in lean/NumericalSemigroup sources.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/AxiomAudit.lean"
   },
   {
    "depends_on": [
@@ -6400,7 +6586,8 @@
     "Eliahou2018"
    ],
    "statement": "For S : NS with 2 <= q(S) and |L(S)| = q(S): Pleft = {m}, d_q <= 1, W0 = q(1-d_q)+rho >= 0, W = W0 >= 0, and W0 < 0 -> -W0 <= p_q (|L|-q). TauCeti form proved as W_nonneg_of_L_card_eq_q_tauCeti.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/TrivialRange.lean"
   },
   {
    "depends_on": [
@@ -6419,7 +6606,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS with |Pleft| = 2 (equivalently |P ∩ L| = 2): Pleft = {m, x} with m < x, x = kappa m + a, a = x % m != 0; with u = max{r < m/gcd(m,a) : r x < c+m} one has d_q = u+1, level(r x) = kappa r + floor((r a + rho)/m), W0 - rho = (u+1)(q - kappa u) - 2 sum_{r=1}^u floor((r a + rho)/m), and the residue pairing bound gives W0 >= 0; hence W = W0 + p_q(|L|-q) >= 0 and W0 < 0 -> -W0 <= p_q(|L|-q). TauCeti forms proved. This closes the analytic general n=2 theorem in Lean over NS/TauCeti.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/N2General.lean"
   },
   {
    "depends_on": [
@@ -6526,7 +6714,8 @@
    "name": "Unconditional Wilf classes (q<=2, symmetric, |L|<=q+1)",
    "refs": [],
    "statement": "W(S)>=0 unconditionally for q<=2, symmetric numerical semigroups, |L|<=3, |L|=q, |L|=q+1, |L|<=q+1 on NS and TauCeti bases.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean-omm/NumericalSemigroup/BoundedWilf.lean"
   },
   {
    "depends_on": [
@@ -6579,7 +6768,8 @@
    "name": "Lemma 4.1 arithmetic (ML >= 2 except five profiles) incl. t>=2 case",
    "refs": [],
    "statement": "For n>=3, k>=2, k+s+t=n, s+t>=1: either 2 <= MLq n k s t or (n,k,s,t) is one of (3,2,0,1),(3,2,1,0),(4,2,0,2),(4,2,1,1),(5,2,0,3). The t>=2 unclipped case is proved analytically for n>=12 via LvalR and Bpoly; the finite table 3<=n<=11 is kernel-checked (no native_decide).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P1Ge2Arith2.lean"
   },
   {
    "depends_on": [
@@ -6591,7 +6781,8 @@
    "name": "High-regime constant M_H > 0",
    "refs": [],
    "statement": "For n>=3, k>=2, k+s+t=n, the rational constant M_H(n,k,s,t) of the high-regime identity is strictly positive. Proved for n>=8 by the bound n(n-7)(n^2+5n-26)/24, and for 3<=n<=7 by a kernel-checked finite table.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P1Ge2High.lean"
   },
   {
    "depends_on": [
@@ -6603,7 +6794,8 @@
    "name": "Nonnegativity of R_L and R_H coefficient remainders",
    "refs": [],
    "statement": "Under n>=3, k>=2, k+s+t=n, s+t>=1, 1<=mu<=5/4 and mu <= n(n+4)/((n+1)(k+s+2)), the low remainder R_L is nonnegative; under n>=3, k>=2, k<=n-1, k+s+t=n, mu <= 2n(n+4)/((n+1)(k+s+2)), A=max 0 ((18-n)/20), B=9/5, the high remainder R_H is nonnegative.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P1Ge2Coeffs.lean"
   },
   {
    "depends_on": [
@@ -6616,7 +6808,8 @@
    "name": "Triple-type caps for exceptional depth-five profiles",
    "refs": [],
    "statement": "If q=5, p4=0, p1=2, p2=0 then gbeta 3 3 + gbeta 4 3 + gbeta 5 3 <= 1 + p3. If q=5, p4=0, profile (2,1,1) and 2 rho <= m then gbeta 3 3 + gbeta 4 3 + gbeta 5 3 <= 6.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P1Ge2Caps.lean"
   },
   {
    "depends_on": [
@@ -6634,7 +6827,8 @@
    "name": "Depth-five bound for p1 >= 2 and p4 = 0",
    "refs": [],
    "statement": "For q(S)=5, p4=0 and p1>=2, W0(S) >= Phi_5(|Pleft|), i.e. Depth5P4.phi S.Pleft.card <= S.W0 in Q. Covers concentrated profiles via the concentrated theorem and split low/high regimes 2*rho <= m / m < 2*rho.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P1Ge2Final.lean"
   },
   {
    "depends_on": [
@@ -6647,7 +6841,8 @@
    "name": "Depth-five n=2, p1=1, p4=0 case",
    "refs": [],
    "statement": "For q(S)=5, p1=1, p4=0, |Pleft|=2: W0(S) >= Phi_5(2) = -1. Proved by evaluating the p1=1 low/high identities at n=2 and using integrality of W0-Phi_5(n).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/Depth5N2.lean"
   },
   {
    "depends_on": [
@@ -6662,7 +6857,8 @@
    "name": "All depth-five p4=0 profiles on NS satisfy W0 >= Phi_5(n)",
    "refs": [],
    "statement": "For S : NS with S.q=5 and S.p 4=0: Depth5P4.phi S.Pleft.card <= S.W0. Combines concentrated, p1=1 (n=2 or n>=3) and p1>=2.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/Depth5Assembly.lean"
   },
   {
    "depends_on": [
@@ -6676,7 +6872,8 @@
    "name": "P4-deleted numerical semigroup U",
    "refs": [],
    "statement": "For S : NS with q=5, p4delete S hq is the additive submonoid of N generated by Plevel 1 union Plevel 2 union Plevel 3 together with all integers >= conductor(S), packaged as an NS. It has the same multiplicity, conductor, q and rho as S; Pleft(U)=A123; Plevel j(U)=Plevel j(S) for j=1,2,3 and Plevel 4(U)=empty; L(S)=L(U) disjoint-union Plevel 4.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P4Elim.lean"
   },
   {
    "depends_on": [
@@ -6688,7 +6885,8 @@
    "name": "Deletion bounds for |L| and d_q",
    "refs": [],
    "statement": "For U=p4delete S hq: |L(U)| >= 1 + 4 p1 + 3 p2 + 2 p3 (disjoint chains a,a+m,...,a+(4-j)m for a in P_j, j=1,2,3), Dq(U) subset Dq(S), and d_q(S) - d_q(U) <= p4 (p1+p2) (new decomposable level-q elements are a+b with a in P4, b in P1 union P2).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P4Elim.lean"
   },
   {
    "depends_on": [
@@ -6701,7 +6899,8 @@
    "name": "Exact p4 deletion bound on W0",
    "refs": [],
    "statement": "For q(S)=5, W0(S)-W0(U) >= p4(1 + p4 - p2 + 3 p3) where U=p4delete S hq.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P4Elim.lean"
   },
   {
    "depends_on": [
@@ -6715,7 +6914,8 @@
    "name": "All-profile corrected depth-five bound on NS",
    "refs": [],
    "statement": "For every S : NS with S.q=5, Depth5P4.phi S.Pleft.card <= S.W0. Follows from the p4=0 theorem and P4-deletion via Depth5P4.corrected_transfer.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P4Elim.lean"
   },
   {
    "depends_on": [
@@ -6728,7 +6928,8 @@
    "name": "All-profile corrected depth-five bound on TauCeti base",
    "refs": [],
    "statement": "For S : AddSubmonoid Nat with S.IsNumericalSemigroup and TauCetiPath.q S = 5: Depth5P4.phi (TauCetiPath.nLeft S) <= TauCetiPath.W0 S in Q. Unconditional transport of depth5_general_NS.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m3/P4Elim.lean"
   },
   {
    "depends_on": [
@@ -6747,7 +6948,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For S : NS with 2 <= q(S) and |L(S)| <= q(S)+1: Pleft is the disjoint union of Plevel j (1<=j<=q-1), p_1 = 1 + alpha_1 and Plevel j subset Xlevel j for j>=2 give |Pleft| <= 1 + sum_{i=1}^{q-1} alpha_i <= 1 + (|L|-q), hence |Pleft| <= 2. For |Pleft|<=1 the shared NumericalSemigroup.N2General.n_le_one_W0_nonneg gives W0>=0; for |Pleft|=2 the shared n2_general_W0_nonneg gives W0>=0. Consequently W >= 0 and W0 < 0 -> -W0 <= p_q(|L|-q).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxw4szfj/m6/LowL.lean"
   },
   {
    "depends_on": [
@@ -6764,7 +6966,8 @@
     "Eliahou2018"
    ],
    "statement": "For every numerical semigroup S of depth q=4 with concentrated profile (3,0,0) (P∩L={m}⊔X_1, |X_1|=2), writing X_1={m+u,m+v} (1≤u<v<τ=m−ρ) and a_j=α_j (j=2,3,4): W_0=ρ+18+2a_2−a_3−4a_4 and 4a_4+a_3−2a_2≤19, with equality iff (a_2,a_3,a_4)=(0,3,4). Hence W_0≥−1, and W_0<0 iff ρ=0 and (a_2,a_3,a_4)=(0,3,4); in that case |L|=13, d_4=10, W_0=−1, p_4=m−10, m≥14, W=9m−91≥35>0. In particular all such S satisfy W≥0. Proof: level rules (3.6), Lemmas 3.1–3.2 and case split; finite input m∈{10,11,12,13} checked exactly. (Member m1 Theorem B; m4 independently proved the interval-region case and certified m≤70.)",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m1/checks/TopHeavyChecks.lean"
   },
   {
    "depends_on": [
@@ -6812,7 +7015,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Lean 4 formalization of the completion identities, conductor-truncation identities W_0(S)−W_0(T)=p_{q−1}|L|+(n−p_{q−1}−1)H−qα_q−(q−1)p_{q−1} and W(S)−W(T)=eH−m−α_q|L(T)|, the top-heavy reduction (minimal-depth counterexamples have α_q≥1), and the master inequality W(S)<0≤W(T) ⇒ eH(e+α_q)<m(e+qα_q). All compiled with standard axioms; finite witness checks use native_decide.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m4/TopHeavy.lean"
   },
   {
    "depends_on": [
@@ -6828,7 +7032,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For depth 4 concentrated n=3 with D={α<β}, 2α≥m and 2β<m+α: X_2=∅, α_3∈{2,3}, α_4≤4, W_0=18−α_3−4α_4+ρ≥−1 with equality iff ρ=0,α_3=3,α_4=4; in the equality case |L|=13,d_4=10,p_4=m−10,e=m−7,W=9m−91≥8>0. Structural input is m7 Lemma 2.1; the arithmetic is kernel-checked in RegionQ4.lean.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m4/RegionQ4.lean"
   },
   {
    "depends_on": [
@@ -6844,7 +7049,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Exact enumeration of concentrated depth-4 semigroups: K=2 (n=3), m≤70: 822,201 valid, 1,148 with W_0<0, all ρ=0,|L|=13,d_4=10,p_4=m−10,W_0=−1,W=9m−91 and all in the interval region; K=3 (n=4), m≤55: 2,598,921 valid, 692 with W_0<0, all ρ∈{0,1,2,3},|L|=19,d_4=20,p_4=m−20,W_0=ρ−4,W>0; K=4 (n=5), m≤26: 70,326 valid, none with W_0<0; zero with W<0. Coordinator independently re-implemented the enumeration (research/near-miss-topheavy/indep_enum_conc_q4.cpp) and reproduced the counts and shapes; member m4 EnumCheck.lean certifies count_M32=70 and check_M30.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m4/EnumCheck.lean"
   },
   {
    "depends_on": [
@@ -6879,7 +7085,8 @@
     "Eliahou2018"
    ],
    "statement": "For q=4 concentrated: A_1=Δ, A_2=(2Δ∩W_0box)\\(Δ∪{0}) always. If 2α≥m then X_2=∅, X_3={2m+σ:σ∈2Δ\\(m+({0}∪Δ))}, A_3=(2Δ−m)\\({0}∪Δ), X_4∩D⊂X_1+X_3, α_4≤Kα_3, and W_0−ρ≥3(K+1)(K−α_3)+(2K−2)α_2; in particular α_3≤K implies W_0≥ρ≥0 and W≥0 (new Wilf case outside 2β<m+α). If also 2β<m+α then J_0={2β−m+1,…,α−1}⊂P_4−4m and p_4≥max(0,m+α−2β−1). Sharpness witnesses outside the interval region: S_A=<7,9,11>_27 (p_4=0), S_B=<11,17,18,20>_44 (2α≥m,2β≥m+α,p_4=0), S_C=<7,10,11>_27 (J_0={2}⊂X_4∩D−4m); Region A near-miss <144,209,224,225,231>_576 (W_0=−1,W=2529,p_4=110); n=5 Region B examples <10,15,16,17,18>_40 and <17,26,28,30,32>_68. (Member m2 Lemmas 2.1–2.3, Theorems 2.4–2.6.)",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m2/DelgadoGap.lean"
   },
   {
    "depends_on": [
@@ -6926,7 +7133,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For r≥6 and any B_3 multiset set A⊂Z_{≥0} of size r with 0=min A, D=max A, put M=D+1, m=100M, a_0=152M, b=249M, A_1=a_0+A, S=<{m}∪A_1∪{b}>∪[4m,∞). Then q=4, ρ=0, P∩L={m}∪A_1∪{b}, profile (r+1,1,0) (nonconcentrated), X_1=A_1, X_2={b}, X_3=2A_1, X_4∩D=3A_1⊔(A_1+b)⊔{2b}, α=(1,r,1,C(r+1,2),C(r+2,3)+r+1), |L|=(r+3)(r+4)/2, d_4=(r+2)(r^2+4r+9)/6, W_0=−r(r+2)(r−5)/6<0, W>0, and W_0+C(r+2,3)=r(r+2)>0. Two-block extension with B_2 block C gives profiles (r+1,s,0), W_0=−r(r^2−3rs−9s−1)/6<0 when r^2>3rs+9s+1, W>0. Compact witness S=<480,728,729,732,741,760,799,1194>∪[1920,∞): m=480,c=1920,q=4,ρ=0,n=8,e=396,|L|=45,p_4=388,d_4=92,α=(1,6,1,21,63),W_0=−8,W=15900; truncation T: q=3,|L(T)|=16,d_3=29,α(T)=(1,6,1,21),W_0(T)=41,W(T)=5904. Proves non-concentrated depth-4 top-heavy near-misses exist. (Member m8 Theorems 2.1–2.2.)",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m8/MixedB3Witness.lean"
   },
   {
    "depends_on": [
@@ -6943,7 +7151,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "For m≤a≤c, T_a=(S∩[0,a))∪[a,∞) and G_a={g∉S:a≤g<c}={g_1<…<g_t}, the chain R_0=T_a, R_j=R_{j−1}\\{g_j} consists of numerical semigroups with multiplicity m, R_t=S, g_j∈P(R_{j−1})∩[c(R_{j−1}),c(R_{j−1})+m−1], c(R_j)=g_j+1; for a=(q−1)m, q(R_0)≤q−1 and q(R_j)=q. For x∈P(R)∩[c(R),c(R)+m−1], x≠m, d=x−c(R), S=R\\{x}: c(S)=x+1, q(S)∈{q,q+1}, |L(S)|=L+d, Ap(S,m)=(Ap(R,m)\\{x})∪{x+m}, e(S)=e−1+δ (δ=1 iff x+m primitive), W(S)=W(R)+(δ−1)L+(e−2+δ)d−1. Local-top-strip removal lemma LT is equivalent to Wilf (given depth≤3 base). Critical-edge reduction: any minimal-depth/minimal-|L|/minimal-c counterexample arises by deleting x=F(S) from R with either (I) δ=1,d=0,W(R)=0,W(S)=−1, or (II) δ=0 and W(R)+(e(R)−2)d≤L(R). (Member m3 Theorems 1.2, 2.1, 3.1–3.3; D2Cert.lean compiles.)",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m3/D2Cert.lean"
   },
   {
    "depends_on": [
@@ -6978,7 +7187,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Every numerical semigroup S with 4≤q(S)≤25 and |L(S)|≤3q(S)−1 (equivalently 1≤Δ=|L|−q≤2q−1; Δ=0 has W=ρ≥0) satisfies W(S)=|P||L|−c≥0. Hence in this range the completion inequality p_q(|L|−q)≥−W_0 holds whenever W_0<0, and any counterexample W<0 satisfies q≥26 or |L|≥3q. Proof: Kunz/Apéry deficits d_r=b_r−k_r, Δ=Σd_r, s=m−e, W=mΔ+ρ−s(q+Δ); decomposition w_i+w_j=w_r yields admissible triples and s≤B_3(q,Δ,m), with a bipartite matching refinement B_match for residual cases. Exact verifier checks q=4..25, Δ=1..2q−1; all B_3 thresholds ≤20 for q≤21; 30 residual matching cases for q=22..25 verified. Coordinator independently recomputed all thresholds and all 30 matching bounds, and audited 2,550 Kunz semigroups. (Member m5 Theorem 1; ProofCert.lean compiles.)",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m5/ProofCert.lean"
   },
   {
    "depends_on": [
@@ -6995,7 +7205,8 @@
    "name": "Exact p_q-interval criterion for the top-heavy branch and parameter-free inequalities",
    "refs": [],
    "statement": "For a minimal-depth counterexample W(S)<0<=W(T) with alpha_q>=1, put delta=|L(T)|-(q-1), D=H-n=sum_{j=2}^{q-1}(alpha_j-p_j), m0=H+alpha_q, A0=(q-n)D+q*alpha_q-n(n-1+delta), B0=(q-1)D-(n+alpha_q)delta. For n>=2 there exist integers p_q>=0 and rho in [0,m-1] with W(S)<0<=W(T) satisfying the identities iff p_min<=p_q<=p_max, where p_min=max(0,ceil((B0-m0+1)/(delta+1))), p_max=min(floor((A0-1)/(H+delta-1)), floor((A0-B0-1)/(H-1))); more precisely A=qm-eL=A0-p_q(H+delta-1), B=(q-1)m-(e+alpha_q)|L(T)|=B0-p_q*delta, W(S)=rho-A, W(T)=rho-B, admissible rho are max(0,B)<=rho<=min(A-1,m-1). Consequences: (q-n)D+q*alpha_q>=n(n-1+delta)+1; alpha_q(q+delta)>(n-1)(n+D); q*alpha_q|L(T)|+e[q+sum_{i=1}^{q-2}(q-2i)alpha_i-(q-2)alpha_{q-1}]>=2q-2; (e+(q-1)alpha_q)|L(T)|>=(q-2)eH+(q-1); p_q<=(A0-1)/(H+delta-1); W_0<=-1-p_q(|L|-q)<=-1. If alpha_q>=1 then some nonempty levels i,j<=q-1 have |i+j-q|<=1, hence delta>=floor(q/2)-1 (>=1 at q=4). Lemma 4.1 level-sumset caps eta_k:=alpha_k-p_k (k<=q-1), eta_q:=alpha_q, with explicit q=4 rho=0 table and rho>0 extra kappa=-1 terms. (Member m6 Theorem 3.1, Corollaries 3.2-3.3, Proposition 3.4, Lemma 4.1; TruncationRegion.lean, verify_algebra.py, verify_criterion.py.)",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m6/TruncationRegion.lean"
   },
   {
    "depends_on": [
@@ -7010,7 +7221,8 @@
    "name": "Exact non-realisability certificate for top-heavy q=4, rho=0, n=5,6",
    "refs": [],
    "statement": "For q=4, rho=0, the necessary signature constraints (m>=20, e<m/3, W<0, W(T)>=0, W0(T)>=0, alpha_4>=1, level-sumset caps) yield 55,951 signatures for n=5 (m<=220) and 453,874 for n=6 (m<=440). The corrected complete Kunz search over levels k_r in {1,2,3,4} for the 870 signatures n=5,m<=35 and 517 signatures n=6,m<=40 (1,387 total) returns sigs=1387 found=0 timeout=0 totalLeaves=107691625 (batch_q4_35_40_corrected.out); sanity witness m=4,k=(3,1,4),signature (4,1,0,1,1,0,0,1) returns found=1. Hence no numerical semigroup with q=4,rho=0, n=5,m<=35 or n=6,m<=40, alpha_4>=1 and W<0 exists (first submission rejected because partialOK wrongly pruned residue 0; fixed and independently rerun by coordinator). Also concentrated q=4 n=3 enumeration to m<=100: 4,082,925 candidate pairs, 3,636,488 valid, 3,710 near-misses all rigid (conc_n3_m100.out; independent coordinator reproduction). Longer ranges n=5,m<=40/n=6,m<=45 had 3,179 completed 0 found and 34 timeouts, unused.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwagqtv/m6/TruncationRegion.lean"
   },
   {
    "depends_on": [
@@ -7049,7 +7261,8 @@
    "name": "Exact q=9 all-profile certificate verification",
    "refs": [],
    "statement": "Exact rational verification (verify_all.py and independent verify_independent.py) of 282,429 Model A duals, 47 Model M duals, 4 Model A+ duals, and 308 concentrated cases (verify_q9_conc.py): every lower bound > -1; min Model A lower bound -241/252 at n=4, profile (2,2,0,...), open cell (1/8,1/7) at base min -5/8 at n=5, profile (2,3,0,...), closed cell 3/7, min Model M = -201283/533344, min Model A+ = 3466203295960459/752693152090880; coverage 282,480 non-concentrated + 308 concentrated = 282,788 = 6,427 profiles x 44 cells. Native Lean file checks Phi_9 arithmetic, top-layer gain, profile counts and one exact integer LP dual leaf.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/depth9-all-profiles/lean/Depth9Certificates.lean"
   },
   {
    "depends_on": [
@@ -7077,7 +7290,8 @@
    "name": "Corrected general-profile band bound and sharpness of B_q(n) (m1, swarm smxwah4hz)",
    "refs": [],
    "statement": "For every numerical semigroup of depth q>=4, W_0(S) >= B_q(n)+rho(S)-nL_p(S) >= B_q(n)-n(q-2)(n-1), where B_q(n)=min_{1<=k<=q}(q-k)(n^2-C(n+k-1,k)); B_q(n)=Phi_q(n) iff q<=6 or n=1 or n>=q; non-attainment in the strict range at q=7,8,9 (all n) and selected q=10,11,12 cases; exhaustive q=9 ground truth through m<=10 (14,337,438 semigroups) and concentrated witness S=<61,86,87> cup [549,infty) with W0=-9, G9=27. Member-produced report .ultramath/smxwah4hz/m1/REPORT-D4.md; band and sharpness scripts rerun and pass.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwah4hz/m1/lean/D4Certificates.lean"
   },
   {
    "depends_on": [
@@ -7252,7 +7466,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Lean 4 + Mathlib theorem TopHeavyCriterion.criterion_interval (and the division-free form criterion_iff) over integers q,n,D,a,d with 0<=d, 1<=a, 2<=H=n+D: with H=n+D, m0=H+a, m=m0+p, e=n+p, |L_T|=q-1+d, |L|=H+|L_T|, A=qm-e|L|=A0-p(H+d-1), B=(q-1)m-(e+a)|L_T|=B0-p d, A0=(q-n)D+qa-n(n-1+d), B0=(q-1)D-(n+a)d, there exist integers p>=0 and rho in [0,m-1] with W(S)=rho-A<0<=W(T)=rho-B iff max(0,ceil((B0-m0+1)/(d+1))) <= min(floor((A0-1)/(H+d-1)), floor((A0-B0-1)/(H-1))); rho=max(0,B) is a witness (TopHeavyCriterion.witness_rho). Consequences kernel-checked: A0-B0=a(q+d)-(n-1)H, A0>=1, A0>B0, i.e. (q-n)D+qa>=n(n-1+d)+1 and a(q+d)>(n-1)H (necessary_ineq1/2). Axioms: propext, Classical.choice, Quot.sound only.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwhtr8z/m7/Criterion.lean"
   },
   {
    "depends_on": [
@@ -7266,7 +7481,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "If integers p>=0, rho>=0 satisfy rho<A=Af(q,n,D,a,d,p), B=Bf(q,n,D,a,d,p)<=rho with 0<=d, 2<=H=n+D, then (q-n)D+qa >= n(n-1+d)+1 and a(q+d) > (n-1)H; proved in Lean 4 as TopHeavyCriterion.necessary_ineq1 / necessary_ineq2 (standard axioms only).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwhtr8z/m7/Criterion.lean"
   },
   {
    "depends_on": [
@@ -7282,7 +7498,8 @@
     "KliemStump2022"
    ],
    "statement": "In the concentrated q=4, n=3 stratum (alpha_1=2, D=alpha_2+alpha_3, delta=4+alpha_2, H=3+alpha_2+alpha_3, |L|=10+2alpha_2+alpha_3, W_0=rho+18+2alpha_2-alpha_3-4alpha_4), the rigid signature (alpha_2,alpha_3,alpha_4)=(0,3,4) has A0=1, B0=-19, H+delta-1=9, so the criterion inequality p_4(H+delta-1)<=A0-1=0 forces p_4=0; then rho<A=1 gives rho=0 and m=H+alpha_4+p_4=10 with W(S)=-1<0. Hence no minimal-depth counterexample with this signature and m>=20 exists (Kliem-Stump m<=19), giving a second, criterion-based route to m1's depth-4 concentrated n=3 exclusion once alpha=(1,2,0,3,4) is forced. Lean: TopHeavyCriterion.rigid_signature_dichotomy, q4n3_H/L/LT/W0, rigid_signature_A0/B0/m.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwhtr8z/m7/Criterion.lean"
   },
   {
    "depends_on": [
@@ -7341,7 +7558,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Over integers n,p,L,q,m,rho with c=qm-rho, e=n+p, W=eL-c, W_0=nL-q(m-p)+rho: W = W_0 + p(L-q), q W = L W_0 - (L-q)(nL-c), and for q>0 the completion inequality L W_0 >= (L-q)(nL-c) is equivalent to 0 <= W. Lean 4: TopHeavyCriterion.wilf_decomposition, completion_identity, completion_iff_wilf.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwhtr8z/m7/Criterion.lean"
   },
   {
    "depends_on": [
@@ -7903,7 +8121,8 @@
    "name": "Lean 4 kernel-checked soundness of the exact rational LP dual checker",
    "refs": [],
    "statement": "Lean 4 (files research/corrected-general-q10/lean/): DualCertificate.checkDual_sound: if checkDual N rows ubs c free const y target = true then for every x:N->Q with x_k>=0 off free and rowEval x row_i<=ub_i one has target < const + sum_k c_k x_k; DualCertificate.checkDual_int_sound (target -1, integer G) gives 0<=G; DualCertificateString.checkString_sound for the compact ASCII encoding. Axioms only [propext, Classical.choice, Quot.sound]. CertQ10Batch.lean / CertQ10Small.lean verify 12 actual q=10 base certificates by native_decide; B10Arithmetic.lean proves B_10(1..12), Phi_10 and the exact top-layer margin requirements. Reproduction: bash research/corrected-general-q10/lean/verify.sh.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/corrected-general-q10/lean/DualCertificate.lean"
   },
   {
    "depends_on": [
@@ -7915,7 +8134,8 @@
    "name": "Lean 4 formalization of the general-profile Macaulay-band envelope",
    "refs": [],
    "statement": "BandEnvelopeGeneral.lean (m3) proves BqR n q <= tableValue n q lam for every band table satisfying IsBandTableGen (nonneg, <=1, degree monotonicity, width monotonicity; no stabilization), for all n>=2, q>=4, where BqR n q = min_{1<=k<=q}(q-k)(n^2-C(n+k-1,k)). Steps: Boolean suffix-width row identity, t_{r+1}>0 => t_r>=t_{r+1}+1, hockey-stick sum_Icc_identity_Q, threshold integration. Axioms only [propext, Classical.choice, Quot.sound]. The semigroup -> band-table passage (Lemma 1.2 of results/general-profiles.md) is not formalized.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/corrected-general-q10/lean/BandEnvelopeGeneral.lean"
   },
   {
    "depends_on": [
@@ -9822,7 +10042,8 @@
    "name": "Lean 4 arithmetic, top-layer assembly and concrete q=11/12 dual checks",
    "refs": [],
    "statement": "Directory .ultramath/smxwy35aq/m8: DualCertificate.lean, DualCertificateString.lean, Q1112Arithmetic.lean, Q1112Assembly.lean, TopLayerMin.lean, Defect.lean, Q1112Certs.lean. Kernel-checked: B_11/B_12/Phi_11/Phi_12 tables and boundary values, required-margin tables and conditional q=11/12 assembly up to n<=12/13, linear profile-minimization LB>=min(LB2,LBtop) for q>=5 and endpoints, boundary identity Fdef(m+2,m+2,m)=Catalan(m) (4862, 16796), and 8 minimum-margin q=11/12 base certificates via native_decide on the kernel-checked dual checker. The semigroup-to-band-table passage is NOT formalized. Reproduction: bash .ultramath/smxwy35aq/m8/verify.sh.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwy35aq/m8/Q1112Arithmetic.lean"
   },
   {
    "depends_on": [
@@ -10059,7 +10280,8 @@
     "EliahouFromentin2019"
    ],
    "statement": "Lean 4 + Mathlib (CarryKunz.lean, no sorry): carry_kunz_iff (Admissible m q rho x iff a numerical semigroup with multiplicity m, depth q, rho and Kunz coordinates x), exact binary carry formula and wval_eq_iff, Lset_add_subset (L_a+L_b subset L_{a+b+1}), level_sumset_dichotomy and level_sumset_prime (Cauchy-Davenport for prime m), and formal_typeII_q5_not_realisable (the formal q=5 type-II signature m=71,rho=24,alpha_1=4,alpha_2=0,alpha_3=3 is not realisable: |L_1|=5, |L_3|=8<9=2*5-1).",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxwy3dhm/m7/CarryKunz.lean"
   },
   {
    "depends_on": [
@@ -11558,7 +11780,8 @@
    "name": "Lean 4 finite certificate checker soundness for numerical semigroup invariants",
    "refs": [],
    "statement": "In .ultramath/smxx1hage/m6/lean/CertSound.lean, CertSound.Check.sound proves that for a finite CertData tuple passing the decidable check (L subset [0,c), 0 in L, closure below c, c-1 notin L, explicit finite Apery and primitive sets below c+m, profile/alpha/dq/W0/W matches), the constructed S=L U [c,inf) is a numerical semigroup whose mult, conductor, q, rho, L, Apery, primitives, Pleft, profile, alpha, dq, W0, W all equal the certified data. Generic theorem depends only on [propext, Classical.choice, Quot.sound]. Verifier: bash .ultramath/smxx1hage/m6/verify.sh.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx1hage/m6/lean/CertSound.lean"
   },
   {
    "depends_on": [
@@ -11572,7 +11795,8 @@
    "name": "Lean-native_decide certificates for 12 support-{1,2}/concentrated witnesses",
    "refs": [],
    "statement": "Support12Certs.lean checks 12 concrete CertData tuples by native_decide and extracts all invariants: d_min14 (<14,36,37> U [98,inf): q=7, W0=-1,W=63), d_family_b2..b5 (q=7 family, W0=-1,-4,-10,-20), d_q10 (<80,215,216> U [800,inf): W0=-3), d_q11 (<36,85,86> U [396,inf): W0=-3), d_q12 (<41,103,106> U [492,inf): W0=-3), d_q14 (<44,106,107> U [600,inf): W0=-1), d_q4min (<1310,...,3493> U [5240,inf): q=4, profile (7,1,0), W0=-4, W=49975), d_q6 (<19,30,31> U [106,inf): q=6, profile (1,2,0,0,0), W0=-1,W=83), d_conc_q4 (<80,121,124,133> U [320,inf): W0=-4,W=896). SparseChecks.lean certifies Lemma 1.1 equivalence for q<=30, R1 forced pairs/residues, F1/F2 floor inequalities for q>=26, the four exceptional rows (2.7), and B_7 values. No sorry/admit/axiom; bash .ultramath/smxx1hage/m6/verify.sh ends ALL M6 CHECKS PASSED.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx1hage/m6/lean/Support12Certs.lean"
   },
   {
    "depends_on": [
@@ -11585,7 +11809,8 @@
    "name": "Lean depth-7 support-{1,2} structural formula W0=-C(b+1,3)",
    "refs": [],
    "statement": "Q7Structure.lean proves q7_support12_W0_from_alpha: if q=7, rho=0, alpha_1=alpha_3=alpha_4=alpha_6=0, alpha_2=b, alpha_5=C(b+1,2), alpha_7=C(b+2,3), and |P cap L|=b+1, then W0=-C(b+1,3). FamilyAlgebra.lean proves family_W0_formula, family_W0_neg (b>=2), family_W_formula; Q7Witness.lean certifies the alpha vectors for d_min14 and d_family_b2..b5 and derives W0=-C(b+1,3). Standard axioms for generic theorems; concrete alpha values native_decide. Verifier: bash .ultramath/smxx1hage/m6/verify.sh.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx1hage/m6/lean/Q7Structure.lean"
   },
   {
    "depends_on": [
@@ -12451,7 +12676,8 @@
    "name": "Lean 4 kernel-checked level-freezing arithmetic core over the NS API",
    "refs": [],
    "statement": "LevelFreezing.lean machine-checks primitive_sum_level_le, level_sum_ge_listMax_add_one, primitive_sum_level_ge_of_all_ge, decomposable_apery_primitive_decomp, decomposable_Xlevel_decomp, primitive_add_level_gt, primitive_mul_level_gt, primitive_isApery_of_ne_mult, primitive_mem_Xlevel, primitive_mem_Plevel, Plevel_subset_Xlevel, card_Xlevel_sdiff_Plevel over the project NumericalSemigroup.NS API. Axiom audit (axioms.out): only [propext, Classical.choice, Quot.sound] (arithmetic list lemmas [propext, Quot.sound]); no sorry/admit.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4ptj3/m8/LevelFreezing.lean"
   },
   {
    "depends_on": [
@@ -12464,7 +12690,8 @@
    "name": "Lean 4 reflective exact (full,sharp) frontier counts at six (q,|L|) boundaries",
    "refs": [],
    "statement": "Six native_decide reflection theorems in FrontierCount2Theorems.lean state reportSharp q L = exact (full,sharp) counts: (5,21)=(12906,6204), (5,22)=(23008,11031), (5,23)=(39850,19344), (5,24)=(66181,33232), (6,27)=(35205,14791), (6,28)=(66105,27451), matching saved lists. Each depends on the declared Lean compiler reflection axiom <name>._native.native_decide.ax_1_1 (recorded in axioms.out), plus propext and Quot.sound. Python verify_all.py independently checks 112,053 saved sharp rows predicates and re-enumerates all six cases.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4ptj3/m8/FrontierCount2Theorems.lean"
   },
   {
    "depends_on": [
@@ -12812,7 +13039,8 @@
    "name": "Lean: Kunz deficit identity d_u+d_v-d_r=q+eta, eta in {-1,0,1}",
    "refs": [],
    "statement": "Machine-checked in Lean 4 over CarryKunz.Admissible: for admissible Kunz coordinates x, if w_u+w_v=w_{(u+v) mod m} then d_u+d_v-d_r=q+carry+eps_r-eps_u-eps_v in Z; eta in [-1,1]; every decomposition satisfies d_u+d_v>=q-1; cross partner d_v>=A_u-1 and d_v>=1 when A_u=1.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4qzq2/m2/PartnerBound.lean"
   },
   {
    "depends_on": [
@@ -12824,7 +13052,8 @@
    "name": "Lean: universal partner bound |D| <= binom(k+1,2)+sum sigma or floor(sigma/(A_u-1))",
    "refs": [],
    "statement": "Machine-checked in Lean 4 (standard axioms propext, Classical.choice, Quot.sound): for every admissible Kunz vector, |Dset| <= partnerBound = binom(|Lset|+1,2) + sum_{u in Lset} (if A_u=1 then sigma else sigma/(A_u-1)), where Lset={u:2d_u>=q-1}, A_u=q-d_u=lev_u, sigma=sum_{v in Rest} d_v.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4qzq2/m2/PartnerBound.lean"
   },
   {
    "depends_on": [
@@ -12836,7 +13065,8 @@
    "name": "Lean: dominance-failing partner bound <=13 and D>=14 exclusion for q>=41, Delta<=2q+1",
    "refs": [],
    "statement": "Machine-checked in Lean 4 (standard axioms): Admissible m q rho x -> q>=41 -> Delta<=2q+1 -> |Lset|>=2 -> DominanceFailing -> partnerBound<=13; hence no admissible Kunz vector in this region has |Dset|>=14. Also Delta<=2q+2 gives partnerBound<=15.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4qzq2/m2/Exclusion.lean"
   },
   {
    "depends_on": [
@@ -12848,7 +13078,8 @@
    "name": "Lean: sharp partner-bound boundary Delta=2q+2 gives 15",
    "refs": [],
    "statement": "Machine-checked in Lean 4 (standard axioms): Admissible -> q>=41 -> Delta<=2q+2 -> |Lset|>=2 -> DominanceFailing -> partnerBound<=15; the arithmetic sharpness theorem checks 3+6+6=15 and 3+10+2=15 for (A_1,A_2,sigma)=(2,2,6),(2,6,10). Thus |L|=3q+2 is the first length where the partner method reaches the D>=14 threshold.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4qzq2/m2/Sharpness.lean"
   },
   {
    "depends_on": [
@@ -12860,7 +13091,8 @@
    "name": "Lean native_decide box: 3,495 admissible Kunz vectors, 0 partner-bound failures",
    "refs": [],
    "statement": "KunzCheck.lean: checkAll=true and countAll=3495 for admissible Kunz vectors 2<=m<=6, 1<=q<=6, 0<=rho<m, 0<=x_i<=q; proved by native_decide (reflection axioms reported separately, not used in main theorems). Python verify_partner_bound.py independently: 3,495 vectors, 3,650 identity checks, 0 failures, max partnerBound-D=15.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4qzq2/m2/KunzCheck.lean"
   },
   {
    "depends_on": [
@@ -13104,7 +13336,8 @@
    "name": "Lean 4: S_T family core, level formulas, |L| identities and conditional W_0<0",
    "refs": [],
    "statement": "m7/STFamily.lean and STBridge.lean compile in Lean 4/Mathlib with no sorry/admit and only [propext, Classical.choice, Quot.sound] (two arithmetic lemmas only [propext, Quot.sound]). Proved: S_T parameter identities; pair_inj (residue injectivity on 0<=b<=t<=T); exact level formulas level_zero/one_zero/one_one/mid/top; 6|L|=T(T+1)(2T+1)-12; 2W_0=-(T^2-15T+6); W_0<0 and W>0 for T>=15; on NumericalSemigroup.NS: |L|=sum_{i in Ap}(q-l_i)=sum_{j<q}(q-j)alpha_j and conditional S_T invariant theorems. Not formalised: full generator-to-NS construction of S_T (counts are hypotheses).",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxx4rmrl/m7/STBridge.lean"
   },
   {
    "depends_on": [
@@ -14002,7 +14235,8 @@
    "name": "Sharpened Apery multiplicity bound m-1 <= (e-1)(|L|-q+1) (Lean 4)",
    "refs": [],
    "statement": "For every numerical semigroup S (NS base): S.mult - 1 <= (S.embeddingDim - 1)*(S.L.card - S.q + 1). Proved in Lean 4 over NumericalSemigroup.NS; axioms [propext, Classical.choice, Quot.sound]. Supporting declarations exists_split, Aset_card, Pnonmult_card, nonprimitive_apery_decomp.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxxgk153/m4/AperyMultiplicityBound.lean"
   },
   {
    "depends_on": [
@@ -14014,7 +14248,8 @@
    "name": "Equality case of sharpened Apery multiplicity bound (Lean 4)",
    "refs": [],
    "statement": "If e<m and m-1=(e-1)(|L|-q+1), then (m,e,n)=(3,2,2), S.primitives={3,4} or {3,5}; and m<=(e-1)(|L|-q+1) for e<m with (m,e)!=(3,2); L.card >= q-1+ceil(m/(e-1)). Axioms [propext, Classical.choice, Quot.sound] only; no sorry/native_decide.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxxgk153/m4/AperyMultiplicityEquality.lean"
   },
   {
    "depends_on": [
@@ -14627,7 +14862,8 @@
     "Eliahou2020",
     "Marashdeh2026"
    ],
-   "lean": ".ultramath/smxxgnllr/m3/GraphType.lean"
+   "lean": ".ultramath/smxxgnllr/m3/GraphType.lean",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxxgnllr/m3/GraphType.lean"
   },
   {
    "id": "prop_gt2_residue_bound_beta",
@@ -15485,7 +15721,8 @@
     "Eliahou2020",
     "Marashdeh2026"
    ],
-   "lean": "research/graph-type-3/lean/CheckAxioms.lean"
+   "lean": "research/graph-type-3/lean/CheckAxioms.lean",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/graph-type-3/lean/CheckAxioms.lean"
   },
   {
    "id": "check_gt3_m2_consolidation",
@@ -15650,7 +15887,8 @@
     "def_depth"
    ],
    "refs": [],
-   "lean": ".ultramath/smxxj5jxq/m4/Order3Closure.lean; .ultramath/smxxj5jxq/m4/PFBound.lean; .ultramath/smxxj5jxq/m4/DeficitSubgroup.lean"
+   "lean": ".ultramath/smxxj5jxq/m4/Order3Closure.lean; .ultramath/smxxj5jxq/m4/PFBound.lean; .ultramath/smxxj5jxq/m4/DeficitSubgroup.lean",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxxj5jxq/m4/Order3Closure.lean; .ultramath/smxxj5jxq/m4/PFBound.lean; .ultramath/smxxj5jxq/m4/DeficitSubgroup.lean"
   },
   {
    "id": "thm_m2_cisto_h_lt_m",
@@ -16433,7 +16671,8 @@
     "Marashdeh2026",
     "Eliahou2020"
    ],
-   "lean": "research/graph-type-4/m1_lean/lean/CheckAxioms.lean"
+   "lean": "research/graph-type-4/m1_lean/lean/CheckAxioms.lean",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/graph-type-4/m1_lean/lean/CheckAxioms.lean"
   },
   {
    "id": "thm_gt4_Kg7_all_m",
@@ -16994,7 +17233,8 @@
     "Eliahou2018"
    ],
    "statement": "With D=m-e=sum_{j=2}^q b_j and J=sum_{j=2}^q j b_j, F=W0-rho+nLp=n(n-1)(q-1)+q(n-1)D-nJ >= n(n-1)(q-1)-qD, equality iff J=qD (all decomposable Apery elements in level I_q). Lean StratifiedD.lean proves the identity, D=m-e, J<=qD, the bound, equality iff, and D=1,2,3 specializations with axioms [propext,Classical.choice,Quot.sound].",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxxv7s61/m7/StratifiedD.lean"
   },
   {
    "id": "thm_structd_band_D_interpolation",
@@ -17406,7 +17646,8 @@
     "check_m7_d5_lean_band_table"
    ],
    "refs": [],
-   "lean": ".ultramath/smxxp7k8a/m7/GeneralBandTable.lean:NumericalSemigroup.GeneralBandTable.condensed_band_inequality"
+   "lean": ".ultramath/smxxp7k8a/m7/GeneralBandTable.lean:NumericalSemigroup.GeneralBandTable.condensed_band_inequality",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxxp7k8a/m7/GeneralBandTable.lean"
   },
   {
    "id": "check_m6_cap_certificates",
@@ -17517,7 +17758,8 @@
     "def_depth"
    ],
    "refs": [],
-   "lean": ".ultramath/smxy17dm3/m3/Conj4.lean:NumericalSemigroup.Conj4.conj4_ineq"
+   "lean": ".ultramath/smxy17dm3/m3/Conj4.lean:NumericalSemigroup.Conj4.conj4_ineq",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxy17dm3/m3/Conj4.lean"
   },
   {
    "id": "thm_m3_d4_lean_conj4_equality_ge4",
@@ -17531,7 +17773,8 @@
     "def_depth"
    ],
    "refs": [],
-   "lean": ".ultramath/smxy17dm3/m3/Conj4.lean:NumericalSemigroup.Conj4.conj4_equality_iff_ge4"
+   "lean": ".ultramath/smxy17dm3/m3/Conj4.lean:NumericalSemigroup.Conj4.conj4_equality_iff_ge4",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxy17dm3/m3/Conj4.lean"
   },
   {
    "id": "thm_m3_d4_lean_pq1_paircount",
@@ -17544,7 +17787,8 @@
     "def_depth"
    ],
    "refs": [],
-   "lean": ".ultramath/smxy17dm3/m3/PQ1PairCount.lean:NumericalSemigroup.PQ1PairCount.alpha_q_le_goodPairs"
+   "lean": ".ultramath/smxy17dm3/m3/PQ1PairCount.lean:NumericalSemigroup.PQ1PairCount.alpha_q_le_goodPairs",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxy17dm3/m3/PQ1PairCount.lean"
   },
   {
    "id": "check_m3_d4_lean_run_all",
@@ -17558,7 +17802,8 @@
     "thm_m3_d4_lean_pq1_paircount"
    ],
    "refs": [],
-   "lean": ".ultramath/smxy17dm3/m3/CheckConj4.lean"
+   "lean": ".ultramath/smxy17dm3/m3/CheckConj4.lean",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/.ultramath/smxy17dm3/m3/CheckConj4.lean"
   },
   {
    "id": "thm_structd2_gluing_bound",
@@ -17601,7 +17846,8 @@
     "Eliahou2018"
    ],
    "statement": "With B_q(2)=-floor((q-3)^2/4), L_q(2)=-floor((q-2)^2/8), for all q>=4 and 1<=D<=q-1: f(q,D)=B_q(2) iff (q,D) in {(4,2),(4,3),(5,3),(6,4)}; f=B+1 iff {(5,2),(5,4),(7,5)}; f=L iff {(4,2),(4,3),(5,3),(6,4),(7,5),(8,6)}; f=L+1 iff {(5,2),(5,4),(7,4),(9,7)}. No further solution for q>120 (indeed q>7 for B/B+1, q>9 for L/L+1). For fixed k, Q_B(k)=min{q:4-q-B_q(2)>k}, Q_L(k)=min{q:4-q-L_q(2)>k} bound all solutions; complete k<=30 tables saved (max hit q=21). Lean formalization in StructuredDArithmetic.lean (standard axioms); independent exact checks in m8.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/structured-d-2/m4/StructuredDArithmetic.lean"
   },
   {
    "id": "thm_structd2_n2_W0_minima",
@@ -17687,7 +17933,8 @@
     "Eliahou2018"
    ],
    "statement": "Lean 4 (Mathlib only, no sorry/admit/native_decide, axioms [propext,Classical.choice,Quot.sound]) proves Bq2_closed: min_{1<=k<=q}(q-k)(3-k)=-floor((q-3)^2/4), Lq2_closed: min_k F_k(q,2)=-floor((q-2)^2/8), near_attainment_all_q and near_attainment_min_form for all q>=4,1<=D<=q-1. The clean-room audit independently checks 180,985 semigroups and 5,081 distinct dual certificates; errata E1 (n=2 a_s/B_s=2s-4-q) and E2 (5081 distinct vs 5107 calls) recorded.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/structured-d-2/m4/StructuredDArithmetic.lean"
   },
   {
    "id": "check_structd2_coordinator",
