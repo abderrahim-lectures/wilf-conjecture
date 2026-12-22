@@ -16644,6 +16644,866 @@
    ],
    "refs": [],
    "lean": "research/graph-type-4/m5_conj49/work/verify_math.py"
+  },
+  {
+   "id": "check_tb4_reverification_beyond3",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator re-verification of results/topheavy-beyond-3.md verifiers",
+   "statement": "All five exact re-runs exit 0: verify_formal_lp_exclusion.py (ALL FORMAL LP EXCLUSION CHECKS PASSED); lp_feasible_family_q456.py (ALL EXACT SYMBOLIC CHECKS PASSED FOR q=4,5,6, ALL INTEGERS A>=4); verify_24.py (VERIFY_24 PASSED); verify_n13.py (VERIFY_N13_PARTIAL PASSED: 46 concentrated killed, 84 central killed, 73 open); audit_new_cells.py (AUDIT NEW CELLS PASS: SHA/counts/partitions/search logs of (5,31),(6,33),(6,34)). Logs results/verification/topheavy-beyond-4-reverify-*.out.",
+   "depends_on": [
+    "check_tb3_ten_cell_reverification",
+    "thm_tb3_q6_L34_excluded",
+    "thm_tb3_q5_L31_excluded",
+    "thm_tb3_q6_L33_excluded"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-3/coordinator/audit_new_cells.py"
+  },
+  {
+   "id": "lem_tb4_truncation_chain",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Multi-step conductor-truncation identities and chain inequalities (m7)",
+   "statement": "For depth q>=2, remainder rho, and 2<=Q<=q-1, U_Q=(S cap [0,Qm-rho)) U [Qm-rho,inf) has multiplicity m, conductor Qm-rho, depth Q, remainder rho, X_j(U_Q)=X_j(S), P_j(U_Q)=P_j(S) for j<=Q-1, alpha_Q(U_Q)=alpha_Q(S)-p_Q(S), p_Q(U_Q)=p_Q(S)+p_q(S)+sum_{j=Q+1}^q alpha_j(S), e(U_Q)=m-D_Q, |L(U_Q)|=Q+B_Q, W(U_Q)=mB_Q-D_Q L_Q+rho with B_Q=sum_{i=1}^{Q-1}(Q-i)alpha_i, L_Q=Q+B_Q, D_Q=sum_{j=2}^Q(alpha_j-p_j). For Q=q-1: W(T)=(e+alpha_q)delta+rho-(q-1)D. For a minimal-depth counterexample W(U_Q)>=0 for all 1<=Q<=q-1. Verified by verify_truncation_m7.py on 18418 semigroups, 1548904 assertions, PASS.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m7/verify_truncation_m7.py"
+  },
+  {
+   "id": "thm_tb4_q7_q10_frontiers",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample has |L|>=37 (q=7), 42 (q=8), 45 (q=9), 49 (q=10) (m7)",
+   "statement": "Exact enumeration of all necessary minimal-depth signatures in q=7 L=22..36; q=8 L=26..41; q=9 L=29..44; q=10 L=31..48 (65 cells, 7 zero-row boundary cells, 58 positive), followed by exact level-freezing search: 13,049,230 rows, 2,258,105,872 nodes, all leaves=0 valid=0 found=0. Independent second enumerator (written directly from W0,W,W(T), caps, avoiding A0/B0) gives multiset equality in all 65 cells with no duplicates; SHA-256 all 137 entries verified; coordinator independently re-enumerated 63/65 cells and checked all 58 search logs. Combined with accepted sparse bounds gives the frontier theorem. Repro bash .ultramath/smxxp4gfx/m7/run_all.sh [--full].",
+   "depends_on": [
+    "lem_tb4_truncation_chain",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "thm_general_profiles_q7_proved_ranges",
+    "thm_depth9_all_profiles",
+    "thm_q10_corrected_general_profile_B10",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m7/REPORT.md"
+  },
+  {
+   "id": "check_tb4_m7_frontier_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "m7 frontier cell audit and independent re-enumeration",
+   "statement": "AUDIT.out: AUDIT PASSED cells=65 positive_cells=58 total_rows=13049230 total_nodes=2258105872; all search logs DONE with rows matching list counts and leaves=valid=found=0; enum_m7 and indep_enum_m7 byte/multiset agree on every cell; compare_multiset duplicates=no. Selected list SHA: (7,36) 9359b516..., (8,41) b204145d..., (9,44) 5df75951..., (10,48) 5d6690ad....",
+   "depends_on": [
+    "thm_tb4_q7_q10_frontiers"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m7/audit_cells.py"
+  },
+  {
+   "id": "lem_tb4_triple_window_bound",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Exact triple-window bound for type-I q=4 survivors (m6)",
+   "statement": "For type-I q=4 with p3=0, B=Delta u V, U=C(n,2), a=alpha2-p2, u=|X3 cap 2A|, b2=|Y cap 2A|, Y=X4 cap D, D=U-(a+u), S=a+D-b2=U-u-b2: P_small<=S (small-pair budget), N3<=N_{Delta3}(k,tau,rho,S)+p2*min(C(k+1,2),S+rho)+C(p2+1,2)*min(hmax,max(0,rho-1)), and A=alpha4<=N_{Delta3}+p2*min(...)+C(p2+1,2)*min(...)+b2+b4, where N_{Delta3} is the greedy nested-interval packing bound over prefix size t<=hmax and d1<...<dt<T0=ceil(tau/2), with classes by prefix/middle/tail intersection and lower bounds sum_{I} d_i + rM*T0 + rT*(tau-d1), valid integers in [max(tau,L_I),tau+m). Proof uses saturation counts and m>3rho; no finite trust except exact auxiliary enumeration.",
+   "depends_on": [
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m6/verify_typeI.py"
+  },
+  {
+   "id": "thm_tb4_typeI_q4_n_le_14",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "No type-I minimal-depth counterexample at q=4 has n<=14 (m6)",
+   "statement": "Saved screen survivors: n=12 24 rows SHA 56adeaaf...; n=13 203 rows SHA c0283929...; n=14 988 rows SHA 9c3fde4c.... Exact auxiliary Hilbert-Macaulay enumeration and triple-window bound (3.2) kills every solution: n=12 24/24 rows (41 aux sols, min margin 51); n=13 203/203 (537, min 24, including all 73 formerly open rows); n=14 988/988 (5109, min 12); total 1215 rows/5687 solutions. Two independent exact verifiers verify_typeI.cpp (VERIFY_TYPEI PASSED) and verify_typeI.py (VERIFY_TYPEI_PY PASSED). Combined with accepted n<=11 screen, no type-I minimal-depth counterexample at q=4 has n<=14. n=15 reduced to 188 open rows.",
+   "depends_on": [
+    "lem_tb4_triple_window_bound",
+    "thm_tb3_typeI_q4_n_le_12_excluded",
+    "prop_tb3_typeI_n13_partial_exclusion"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m6/verify_typeI.cpp"
+  },
+  {
+   "id": "check_tb4_m6_typeI_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m6 type-I n=12,13,14 exact verifier package",
+   "statement": "bash .ultramath/smxxp4gfx/m6/run.sh exits 0: SHA-256 saved lists OK; C++ and Python verifiers enumerate every auxiliary solution and check strict margin; positive controls: 20066 depth-4 Kunz semigroups, 589 checked identities/P_small/bound, 693 enumeration coverage, 384 brute_ub3 cases. Coordinator re-ran run.sh exit 0.",
+   "depends_on": [
+    "thm_tb4_typeI_q4_n_le_14",
+    "lem_tb4_triple_window_bound"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m6/run.sh"
+  },
+  {
+   "id": "thm_tb4_m5_K7_all_m_wilf",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every concentrated depth-4 K=7 numerical semigroup satisfies W>=0 for all m (m5)",
+   "statement": "K=7, n=8: exact Theorem C decomposition enumeration gives 75,169 auxiliary solutions and 156 signatures (alpha2,alpha3,alpha4), defect=0 mod4 in 0..52. 74 forced-both signatures (alpha2+U=28,V>=1): 46 killed by bound A W<=84-C(9-alpha2,3)+max(0,rho-1), 20 by sharp V/D3 bound W<=84-C(mup+2,3)-V+D3(mup,max(0,L)), leaving 8 boundary (4,25,82),(4,25,83),(4,25,84),(4,26,84),(5,24,83),(5,24,84),(5,25,84),(6,23,84). Exact sequential branch-and-bound search over the 90 remaining signatures (82 nonforced + 8 boundary) for all p4<=pmax and rho<=55-defect-p4(|L|-4): 1658 cases, nodes=469,955,127, leaves=4351, found=0; reproduced by two single-thread processes. Hence all K=7 concentrated depth-4 semigroups have W>=0. Four formerly unresolved signatures (0,26,71),(1,25,71),(2,27,76),(2,27,77) have found=0 (p4=0 search and p4=1 near-miss search 28 cases/10886489 nodes).",
+   "depends_on": [
+    "prop_tb3_K7_partial_classification",
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m5/work/verify_k7.py"
+  },
+  {
+   "id": "check_tb4_m5_K7_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "m5 K=7 exact verifier, D3 tables and full sequential search reproduction",
+   "statement": "run_all.sh --quick compiles D3/enum/search and runs verify_k7.py (independent Python enumeration 75169/156 matches C++ sols_k7.txt; 46+20+8 forced split; 90-signature search list; totals 1658/469955127/4351/0; all W<0 (p4,rho) cases covered), k8_analyze.py, verify_k8_trans.py (189/224 nonforced realized), k9_analyze.py (2655082 aux/941 sigs, 403 forced-both, 73 killed); run_all.sh --full reproduces exact totals [1658,469955127,4351,0] with two single-thread processes. SHA256SUMS verify.",
+   "depends_on": [
+    "thm_tb4_m5_K7_all_m_wilf",
+    "check_tb4_m3_verification"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m5/work/run_all.sh"
+  },
+  {
+   "id": "prop_tb4_m5_K8_K9_partial",
+   "kind": "proposition",
+   "status": "checked",
+   "name": "K=8 and K=9 concentrated depth-4 abstract near-miss classifications (partial, m5)",
+   "statement": "K=8: 505,407 aux solutions, 415 signatures; 191 forced-both, 111 excluded exactly (66 bound A + 45 sharp V/D3), 80 boundary remain; 224 nonforced, 189 realized by definition-level verified translation-family near-miss witnesses, 35 remain open (k8_remaining35_valid.txt). K=9: 2,655,082 aux solutions, 941 signatures; 403 forced-both, bound A kills 73, leaves 330; sharp D3 bound and searches not evaluated. All-m Wilf for K>=8 remains open.",
+   "depends_on": [
+    "thm_tb4_m5_K7_all_m_wilf"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m5/work/k8_analyze.py"
+  },
+  {
+   "id": "thm_tb4_m2_constant_three",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Optimal additive collision-triple inequality with constant 3 (m2)",
+   "statement": "For every level-1-concentrated numerical semigroup with q>=4, P cap L={m} U (m+Delta), A=|Delta|=alpha_1>=1, p1=A+1, p2=...=p_{q-1}=0, arbitrary rho,p_q: (N2-alpha_2)A <= 3(N3-alpha_3+N2), N2=C(A+1,2), N3=C(A+2,3). Proof: unit pairs U (bad/absorbed + r_s-1 at each good sum, |U|=delta2=N2-alpha2); local lemma W_y=3t_y-sigma_y-|L_y|<=3(t_y-1) via sigma_y+|L_y|>=3; global delta2*A<=3Q with Q=N3-|D_new|=b3+o3+sum(t_y-1); Q<=N3-alpha_3+N2 from two-generator carries U<=N2. Improves constant 12 to 3.",
+   "depends_on": [
+    "thm_tb3_m2_additive_collision_obstruction",
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m2/REPORT.md"
+  },
+  {
+   "id": "cor_tb4_m2_constant_three_optimal",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Optimality of constant 3 and improved sigma5/sigma6 gaps (m2)",
+   "statement": "For q>=4, a>=1, S_{q,a}=<qa+1,...,(q+1)a+1> is level-1 concentrated, top-heavy, c=qm, rho=0, P=[m,m+a], alpha=(1,a,...,a), p=(0,a+1,0,...,0), n=e=a+1, |L|=q+aq(q-1)/2, W=aq(q-1)(a-1)/2>=0, and ratio R_q(a)=3a(a-1)/(a^2+6a-1)=3-3(7a-1)/(a^2+6a-1)<3, with 3-R_q(a)<21/a; hence no C<3 suffices. Gaps for sigma5(t) (A=600t) and sigma6(t) (A=3600t) are A^3/4-5A^2/2-5A/2 and A^3/4-253A^2/100-5A/2; shifted t=s+1 coefficients positive (sigma5 53098500,160198500,161100000,54000000; sigma6 11631202200,34926413400,34959211200,11664000000).",
+   "depends_on": [
+    "thm_tb4_m2_constant_three",
+    "prop_formal_topheavy_family_q5_q6"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m2/REPORT.md"
+  },
+  {
+   "id": "check_tb4_m2_verification",
+   "kind": "example",
+   "status": "checked",
+   "name": "m2 exact verification package for constant 3 and sharpness",
+   "statement": "exh.cpp exhaustive all nonempty Delta subset [1,tau-1], tau<=20: 1,048,555 cases 0 failures (max ratio 3A/(A+2)); verify_improved.py: 16,369 combinatorial cases tau<=14, 2,441 semigroup cases, family rows q=4,5,6 a<=12, symbolic polynomials PASS; verify_family.py q=4 a<=15; SHA256SUMS verify; bash run.sh exit 0.",
+   "depends_on": [
+    "thm_tb4_m2_constant_three",
+    "cor_tb4_m2_constant_three_optimal"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m2/run.sh"
+  },
+  {
+   "id": "thm_tb4_m4_family_nonrealisable",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Infinite LP-feasible equality family of Proposition 6.2 is non-realisable for all q>=4,A>=1 (m4)",
+   "statement": "No numerical semigroup realizes the signature alpha_0=1, alpha_1=A, alpha_2=0, alpha_j=C_{j-1} (3<=j<=q), p_1=A+1, p_j=0 (j>=2), H=1+A+C_2+...+C_{q-2}, m=H+C_{q-1}, rho=0 for any q>=4 and any A>=1. Proof: (F1) decomposable Apery elements are sums of B=m+Delta; (F2) absorption delta_1+...+delta_r<m implies sum in Delta; level-3 saturation |X3|=C2 forces all pair sums>=m, distinct, offsets avoid {0} u Delta, so delta_min>=ceil(m/2); level-4 saturation |X4|=C3 forces all triple sums in [m,2m), distinct, offsets T avoid 0 and Delta, so Delta subset [m/2,2m/3), T subset [m/2,m), Delta cap T=empty; q=4 gives A+C3>m/2 contradiction (A+C3-m/2=(A-1)(A^2+A+6)/12>0 for A>=2; A=1 gives m=4,Delta=T={2}); q>=5 contradicts |X5|=C4>=1 by checking t=2,3,4,5 for x in X5. Removes the A=4 search restriction.",
+   "depends_on": [
+    "prop_tb3_LP_feasible_equality_family",
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m4/REPORT.md"
+  },
+  {
+   "id": "check_tb4_m4_verification",
+   "kind": "example",
+   "status": "checked",
+   "name": "m4 exact verifier for non-realisability of the LP family",
+   "statement": "verify_family_nonreal.py exact integer arithmetic checks closed forms (720 (q,A) pairs), q=4 inequality A+C3-C2-1=(A-1)(A^2+A+6)/6>0, q>=5 inequalities, and brute-forces q=4,A=4 over all C(34,4)=46,376 Delta subsets: 324 level-count matches, 0 with p=(5,0,0,0). Prints ALL FAMILY NON-REALISABILITY CHECKS PASSED; SHA256SUMS verify; bash run.sh exit 0.",
+   "depends_on": [
+    "thm_tb4_m4_family_nonrealisable"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m4/verify_family_nonreal.py"
+  },
+  {
+   "id": "thm_tb4_m3_additive_bounds",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Additive |3X| bounds under one/two pair-sum equalities (m3)",
+   "statement": "For a finite K-set X in a torsion-free abelian group, K>=4: (A) if |2X|<=C(K+1,2)-2 then |3X|<=C(K+2,3)-2K; (B) if |2X|<=C(K+1,2)-1 and delta in 2X then |3X|-|(X+delta) cap 3X|<=C(K+2,3)-2K. Proof by generic homomorphism to Z and induction (K>=9 for A, K>=7 for B) with exact linear-algebra base cases K<=8 (A) and K<=6 (B): maxima 12,25,44,70,104 equal C(K+2,3)-2K. For K=7 both targets are 70.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m3/work/verify_linear_bounds.py"
+  },
+  {
+   "id": "thm_tb4_m3_translation_K7",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Translation-family formulas and exact K=7 classification (m3)",
+   "statement": "For a K-set X subset Z, zeta,delta in Z, rho=delta-zeta>=0 and sufficiently large A, S=<m,m+Delta> U [c,inf) with m=2A+delta, Delta=A+X, c=4m-rho has q=4, exact conductor c iff zeta-1 notin 2X, and alpha2=|2X cap (-inf,zeta)|, alpha3=|2X|-alpha2-1_{delta in 2X}, alpha4=|3X|-|(X+delta) cap 3X|. Among 82 nonforced K=7 near-miss signatures, exactly 78 are realized by such separated translation families (verified witnesses_k7_valid.txt, SHA 61cfed0c...) and exactly four are not: (0,26,71),(1,25,71),(2,27,76),(2,27,77); the first two are excluded by Theorem A/B (|2X|<=26 gives |3X|<=70; |2X|=27 implies delta in 2X and Theorem B gives alpha4<=70; |2X|=28 impossible), the last two by alpha2+alpha3=29>28. Combined verified count with m5 search: 78/82 (m3 witness for (2,26,84): X=(0,70,72,133,165,182,187), zeta=72,delta=73,rho=1,A=716). K=8: 33/145 nonforced excluded by A/B.",
+   "depends_on": [
+    "thm_tb4_m3_additive_bounds",
+    "prop_tb3_K7_partial_classification"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m3/work/verify_k7_witnesses.cpp"
+  },
+  {
+   "id": "check_tb4_m3_verification",
+   "kind": "example",
+   "status": "checked",
+   "name": "m3 exact verifier package for additive bounds and translation classification",
+   "statement": "bash .ultramath/smxxp4gfx/m3/run.sh exits 0: verify_linear_bounds.py K=4..7 exact integers; make_k7_witnesses.py recovers 78 witnesses and missing four; verify_k7_witnesses.cpp definition-level verifies count=78 unique=78; K=8 C++ checks maxns3=104 maxa4=104; exclude_k8_by_bounds.py excludes 33/145; SHA256SUMS verify.",
+   "depends_on": [
+    "thm_tb4_m3_additive_bounds",
+    "thm_tb4_m3_translation_K7"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m3/run.sh"
+  },
+  {
+   "id": "thm_tb4_q6_L35_excluded",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Cell (q,|L|)=(6,35) excluded; minimal-depth q=6 counterexamples have |L|>=36",
+   "statement": "At (6,35): exact enumeration 1,898,368 rows (SHA bd461adc...); level-profile Hilbert-Macaulay LP keeps 22,904 rows (1,818 keys, verify_farkas DONE checked=49159 bad=0); sharpened-window/width LP certifies 11,102 rows (sharp_verify total=11102 bad=0) leaving 11,802 feasible rows; exact level-freezing search DONE q=6 rows=11802 nodes=64090197 leaves=0 valid=0 found=0. Independent re-enumeration (background check) matches SHA; hence every minimal-depth counterexample has |L|>=36 at q=6.",
+   "depends_on": [
+    "thm_tb3_q6_L34_excluded",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m1/cells/q6_L35/search.out"
+  },
+  {
+   "id": "prop_tb4_q5_L32_reduction",
+   "kind": "proposition",
+   "status": "checked",
+   "name": "Cell (q,|L|)=(5,32) reduced to 5,586 exact rows; 667 searched found=0",
+   "statement": "At (5,32): enumeration 1,883,477 rows (SHA 70b6ae30...); LP keeps 11,467 rows (987 keys, 38,190 Farkas certs bad=0); sharpened-window LP certifies 4,530 more (feasible 6,937); width LP certifies 1,351 more (bads=0), leaving 5,586 feasible rows. Exact level-freezing search completed 667 rows with 13,477,057,366 nodes, leaves=0 valid=0 found=0 (two rows need >4.6B nodes each); remaining rows open. Cell (5,32) not excluded; (5,33),(6,36) not attempted.",
+   "depends_on": [
+    "thm_tb3_q5_L31_excluded",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp4gfx/m1/cells/q5_L32/search_progress.txt"
+  },
+  {
+   "id": "thm_tb4_m8_direct_kunz_m_le_31",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Direct Kunz/Apéry search extends the verified box to q<=10, m<=31 (and m=32 at q=7,8,9)",
+   "statement": "The exact fixed-(q,m) signature enumerator gen_rows.cpp (N1)-(N5), criterion, depth bounds, L>=3q, alpha1<=r*) plus exact level-freezing search was run for q=7..10 and m=28..31: rows 4,769,384+7,984,804+12,906,275+20,329,203=45,989,666; nodes 733,593,487+1,726,459,482+2,934,989,756+6,670,268,823=12,065,311,548; all leaves=0 valid=0 found=0. In addition m=32 q=7,8,9 is complete: 10,331,135 rows and 4,377,192,021 nodes, all found=0 (q=10,m=32: 20,795,375 rows, still running). Row SHA-256 sums in outputs/row_hashes.txt; coordinator verifier research/topheavy-beyond-4/verify_m8_cells.py prints M8_AUDIT_PASSED. Combined with the accepted sparse bound |L|<=3q-1 => W>=0 (q<=40) and prior m<=27 box, every numerical semigroup with q<=10 and m<=31 (and m=32 at q=7,8,9) satisfies W>=0.",
+   "depends_on": [
+    "thm_tb3_m7_wilf_q_le_10_m_le_27",
+    "thm_small_q6_q9",
+    "lem_level_freezing_exact_search"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-4/verify_m8_cells.py"
+  },
+  {
+   "id": "check_tb4_m8_direct_kunz_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator audit of m8 direct Kunz search cells",
+   "statement": "verify_m8_cells.py checks row_hashes.txt (16 entries, all SHA-256/count match), direct m=28,29 logs and every chunk log for m=30,31 (all complete), checks DONE q= rows= nodes= leaves=0 valid=0 found=0, recomputes M28_31_TOTALS rows=45,989,666 nodes=12,065,311,548 and M32_COMPLETE_Q789 rows=10,331,135 nodes=4,377,192,021, prints M8_AUDIT_PASSED.",
+   "depends_on": [
+    "thm_tb4_m8_direct_kunz_m_le_31"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-4/verify_m8_cells.py"
+  },
+  {
+   "id": "thm_m3_q9_pq1_L_ge_46",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "q=9 p_q=1 frontier: |L|>=46 (m3, Delta=31..36 killed)",
+   "statement": "Every minimal-depth p_q=1 counterexample to Wilf's conjecture at q=9 satisfies |L|>=46 (equivalently Delta=|L|-q>=37), extending Theorem 4.1 of results/counterexample-construction-3.md from |L|>=40. Exact partition scan of p_q=1 necessary conditions at Delta=31..36 (partitions/hits/calls/empty: 31:2853/124/1058/0; 32:3315/204/2460/2; 33:3824/287/4302/3; 34:4413/740/8972/6; 35:5062/974/14654/27; 36:5808/1416/25985/49; totals 25,275/3,745/57,431/87) and existential-primitive carry-form CNF kills (one CNF per (hit,rho), decoded by check_semigroup if SAT) give 0 SAT; first unscanned layer Delta=37 (|L|=46; 6,626 partitions, 3,057 hits, 44,523 calls). Verifier .ultramath/smxxj5jxq/m3/verify_package.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth",
+    "thm_m3_q9_frontier_L_ge_40"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m3/verify_package.py"
+  },
+  {
+   "id": "lem_m3_additive_pair_count_q9",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Additive level-9 pair-count obstruction for q=9 p_q=1 hits",
+   "statement": "For q=9 and p_q=1, every decomposable level-9 Apery residue is a sum mod m of an unordered pair of nonzero Apery residues with levels u,v and carry kappa in {-1,0,1} satisfying u+v+kappa=9, so u+v in {8,9,10}; with n_j=alpha_j (j<=8) and n_9=p_q+alpha_q=1+alpha_q, the number of decomposable level-9 residues is at most P_9=sum_{u<=v, 8<=u+v<=10} mult(u,v) (mult(u,u)=n_u(n_u+1)/2, mult(u,v)=n_u n_v). If P_9<alpha_q the formal hit is impossible for every rho. Kills 17,30,34,79,100,138 hits at Delta=31..36 (398 total); SAT sweep independently covers all hits. Verifier verify_additive_pair_bound.py.",
+   "depends_on": [
+    "def_W0",
+    "def_apery",
+    "def_depth"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m3/verify_additive_pair_bound.py"
+  },
+  {
+   "id": "check_m3_q9_delta31_36_sat",
+   "kind": "example",
+   "status": "checked",
+   "name": "m3 q=9 Delta=31..36 exact SAT sweep: 57,431 calls, 0 SAT, JSONL/log certs",
+   "statement": "Saved logs Delta31..33 and JSONL certs cert_q9_delta34/35/36.jsonl agree with recomputed partition/hit lists: 25,275 partitions, 3,745 formal hits, 57,431 (hit,rho) calls, 57,344 UNSAT + 87 pre-SAT empty, 0 SAT/witnesses. verify_package.py (5.2s, exit 0) passes: scan totals, log/cert status audit, 206 actual-semigroup controls (205 valid Kunz vectors 3<=m<=5 plus q=26 witness) recovered by both fixed-profile and existential-profile encodings, exhaustive (4,3)/(5,3) encoding equivalence with mutations, additive pair bound, SHA256SUMS OK. Coordinator spot-checked 3 hits x 2 rhos per Delta by rebuilding/re-solving CNFs (all U/E matching certs).",
+   "depends_on": [
+    "thm_m3_q9_pq1_L_ge_46",
+    "lem_m3_additive_pair_count_q9"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxj5jxq/m3/cert_q9_delta36.jsonl"
+  },
+  {
+   "id": "thm_structd_identity_bound",
+   "kind": "theorem",
+   "name": "Codimension identity F=n(n-1)(q-1)+q(n-1)D-nJ and bound F>=n(n-1)(q-1)-qD",
+   "lean": ".ultramath/smxxv7s61/m7/StratifiedD.lean:NumericalSemigroup.StratifiedD.F_lower_bound",
+   "depends_on": [
+    "thm_proof_patterns_master_core"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "With D=m-e=sum_{j=2}^q b_j and J=sum_{j=2}^q j b_j, F=W0-rho+nLp=n(n-1)(q-1)+q(n-1)D-nJ >= n(n-1)(q-1)-qD, equality iff J=qD (all decomposable Apery elements in level I_q). Lean StratifiedD.lean proves the identity, D=m-e, J<=qD, the bound, equality iff, and D=1,2,3 specializations with axioms [propext,Classical.choice,Quot.sound].",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_band_D_interpolation",
+   "kind": "theorem",
+   "name": "Band-polytope codimension interpolation F>=F_band(q,n,D)",
+   "lean": "research/structured-d/coordinator/verify_dual_certificates.py:main",
+   "depends_on": [
+    "thm_proof_patterns_master_core",
+    "thm_general_profile_band_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "B_r=C(n+r-2,r), H_k=C(n+k-1,k), D_k=H_k-n, B_q^(k)=(q-k)(n^2-H_k). For D in [D_k,D_{k+1}], F>=F_band=(1-theta)B_q^(k)+theta B_q^(k+1)>=B_q(n), theta=(D-D_k)/B_{k+1}; F_band=base-qD for D<=B_2, values B_q^(k) at D_k. Reduced LP has explicit rational dual multipliers lam=-m_{k+1}, nu=sum B_j(m_{k+1}-m_j), mu_s=sum_{j=s+1}^k B_j(m_{k+1}-m_j); 5,107 Fraction certificates verified. For concentrated profiles or under Conjecture L, F>=max(L_q(n),F_band).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_D23_exact_min",
+   "kind": "theorem",
+   "name": "Exact minima at D=2,3 (n>=3) and sharpness regimes for general D",
+   "lean": ".ultramath/smxxv7s61/m7/verify.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For every q>=4,n>=3, min F over D=2 is n(n-1)(q-1)-2q and over D=3 is n(n-1)(q-1)-3q, attained by explicit Kunz families (even q: (0,a^{n-1},(2a)^D); odd q: fixed small-n families and parity/top families). General sharpness: for q=2a and n>=D+1, and for q=2a+1 and n>=2D+1, k families give J=qD. Symbolic affine checks for 7 fixed-m families; 56,095 checks.",
+   "status": "proved"
+  },
+  {
+   "id": "prop_structd_n2_distinct_levels",
+   "kind": "proposition",
+   "name": "n=2 obstruction to J=qD: J<=qD-D(D-1)/2",
+   "lean": ".ultramath/smxxv7s61/m7/verify.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For n=2 and D>=2, decomposable Apery elements are 2b,...,(D+1)b with strictly increasing levels in [2,q], so J<=qD-D(D-1)/2<qD and F>=2(q-1)-qD+D(D-1). Sharpened by thm_structd_n2_D_exact.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_sharp_all_D_le_n_minus_1",
+   "kind": "theorem",
+   "name": "Sharp trivial bound for all 0<=D<=n-1, all q>=2; exact n=2 D=2,3 formulas",
+   "lean": "research/structured-d/m6/verify_codim_families.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For all q>=2,n>=2,0<=D<=n-1, min F over q,n,D equals n(n-1)(q-1)-qD, attained by even family (0,a^{n-1},(2a)^D), odd parity family (D<=n-2), odd top family (D=n-1), (0,q,a) for n=2,D=1, and D=0 families. Also n=2,D=2 min F=2(kappa-1) with kappa=max(1,ceil((q-2)/3)) and n=2,D=3 min F=2t-2 (s=0,2), 2t-3 (s=1,3) for q=4t+s, attained by <4,4t+1>,<4,4t+3>,<5,5t+s+1> and k=(0,2t+1,3t+1,t,3t+1). Gluing codimension law and transitions checked.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_n2_D_exact",
+   "kind": "theorem",
+   "name": "Exact n=2 codimension-stratified minimum f(q,D)",
+   "lean": "research/structured-d/coordinator/verify_coordinator.py:check_n2_family",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For q>=4,n=2,D>=1: 1<=D<=q-1 and F>=f(q,D)=2ceil(q/(D+1))-D-3+gcd(q,D+1), equivalently J<=sum_{r=2}^{D+1}ceil(rq/(D+1)); sharp for every q>=4,1<=D<=q-1 via explicit Apery family (coordinator R=q: m=R+2,u=m+1,rho=0; R<q: M=R+3,m=RM,u=Mq-1,rho=m-2). Independently proved by m5 (q>=2 incl. D=0) and m3 (explicit X with closure).",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_near_attainment_n2",
+   "kind": "theorem",
+   "name": "Near-attainment classification for n=2, D<=q-1, q<=120",
+   "lean": "research/structured-d/coordinator/verify_coordinator.py:check_n2_near_attainment",
+   "depends_on": [
+    "thm_structd_n2_D_exact",
+    "thm_proof_patterns_bound_calculus_m1"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Using B_q(2)=-floor((q-3)^2/4), L_q(2)=-floor((q-2)^2/8), for 4<=q<=120: f=B iff (q,D) in {(4,2),(4,3),(5,3),(6,4)}; f=B+1 iff {(5,2),(5,4),(7,5)}; f=L iff {(4,2),(4,3),(5,3),(6,4),(7,5),(8,6)}; f=L+1 iff {(5,2),(5,4),(7,4),(9,7)}. For n>=3,D<=3 no B/B+1/L/L+1 attainment; D=0,n=1 attains B=L=0. The (9,2) Bacher witness has D=7.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_MED_Arf",
+   "kind": "theorem",
+   "name": "MED D=0 class and Arf implies MED",
+   "lean": ".ultramath/smxxv7s61/m2/verify_structured.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "D=0 iff e=m iff all nonzero Apery elements primitive (strict Kunz). Then F=n(n-1)(q-1), W0=nU+rho>=0, W=mU+rho>=0; realization for all q>=4,n>=1,m>=n+1; extremal only n=1 (F=B=L=0). Every Arf semigroup is MED: a decomposable Apery element w_i=w_p+alpha m+w_q+beta m gives w_p+w_q-m in S, contradiction.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_symmetric_two_gen",
+   "kind": "theorem",
+   "name": "Symmetric and two-generated structured-class classification",
+   "lean": ".ultramath/smxxv7s61/m2/verify_structured.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Symmetric m>=3,q>=4: |L|=c/2, X cap I_q={max X}, p_q=0,e=n, D>=1, W0=W=(n-2)c/2, F=n(U+L_p)-qD; D=1 gives AMED minimum. n=2: two-generated; <m,h> has c=(m-1)(h-1), n=e=2, D=m-2, W=0, q=s(m-1)+rho, F=2ell-2-rho with h-1=sm+rho, ell=floor((h+rho)/m). Fixed (q,D) unique semigroup <D+2,t(D+2)+r+1> exists iff gcd(D+2,r+1)=1 (q=t(D+1)+r); equality F=L_q(2)=B_q(2) only <5,6> q4 and <5,7> q5 (D=3). Symmetric n>=3: 2F>=m(q(n-2)-n)+n>0. Complete intersections reduce to symmetric.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_pseudo_symmetric",
+   "kind": "theorem",
+   "name": "Pseudo-symmetric codimension structure",
+   "lean": ".ultramath/smxxv7s61/m2/verify_structured.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Pseudo-symmetric q>=4: |L|=(c-1)/2, W=(c(e-2)-e)/2, X cap I_q={max X}, p_q<=1, e<=n+1; for n>=3, 2F>=m(q(n-2)-n)+2qp_q>0 so no B_q/L_q attainment. n=2 forces p_q=1,e=3,D=m-3; m=3 gives D=0,F=2(q-1)>0; m>=4 open.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_q2_boundary",
+   "kind": "theorem",
+   "name": "Depth q=2 complete codimension theory and W=0 classification",
+   "lean": ".ultramath/smxxv7s61/m1/verify_boundary.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Depth-2 semigroups biject with (m,u,C), S={0} cup (m+C) cup [m+u,inf), 2<=u<=m, C subset {0..u-2}, 0 in C. n=|C|, delta=|(C+C) cap [0,u)|, D=delta-n, J=2D, F=n(n-1)-2D=base-2D identically, W0=rho+F, W=W0+p2(n-1)>=rho>=0. Every D in [0,n(n-1)/2] occurs; W=0 iff T_{m,2} or <3,4>. Verified: 1013 boxes, 92 realization pairs, 88907 q=3 semigroups.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_q3_boundary",
+   "kind": "theorem",
+   "name": "Depth q=3: F=2n(n-1)-3D+n*beta_{2,2}>=0 and sharpness family",
+   "lean": ".ultramath/smxxv7s61/m1/verify_boundary.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "At q=3 only (j,r) in {(2,2),(3,2),(3,3)} occur; x=beta_{2,2}, y=beta_{3,2}, z=beta_{3,3}: F=2n(n-1)-3D+nx>=0, equality iff x=C(n,2), y=0, z=C(n+1,3) (then p2=0). Base-4 family with m>3*4^{n-1}, u_i=4^i attains F=0 for every n>=2; T_{m,3} for n=1; negative F witness k=(0,4,1,5,2) has F=-1,W=0 at q=5.",
+   "status": "proved"
+  },
+  {
+   "id": "thm_structd_level_gap_AMED_W",
+   "kind": "theorem",
+   "name": "Codimension-level-gap bounds; AMED W>=0 equality <3,b>; small codimension and Theorem G",
+   "lean": "research/structured-d/m8/verify_d_stratified.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "R=R(n,D) least R>=2 with C(n+R-1,R)-n>=D; s=(q-2)(n-1)-L_p=sum delta_b >= q-2-floor((q-1)/R); tau>=n+q-3-floor((q-1)/R); W>=n(n+q-3-floor)-qD+rho. For D>=2, s+S_sh>=q-3 and W>=n(n+q-4)-qD+rho, so W>=0 if qD<=n(n+q-4)+rho. AMED (D=1): W>=0 all q>=4, equality iff S=<3,b>, b>=7, 3∤b. n>=2D,D>=2 => W>=1; D=0 => W=m tau+rho>=0. Completion identity sharpened. Verified 246,274 box semigroups, 74,739 AMED, 71,556 Theorem G cases.",
+   "status": "proved"
+  },
+  {
+   "id": "prop_structd_Sk_obstruction",
+   "kind": "proposition",
+   "name": "Band/D-relaxation fails on S_k=<5k,...,5k+4>",
+   "lean": "research/structured-d/m8/verify_d_stratified.py:main",
+   "depends_on": [
+    "thm_structd_band_D_interpolation",
+    "thm_structd_level_gap_AMED_W"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "For S_k=<5k,...,5k+4>, m=5k,q=ceil((5k-1)/4),n=e=5,p_q=0,D=5k-5,L_p=0,tau=2q(q-1),F=W=5q(2q-1-k)>0. Structural D-bound is negative for 3<=k<=15 (~-4q^2); exact Fraction convex combinations of E_{j-1},E_j give feasible monotone band arrays with D(lambda)=D and F(lambda)<0 for every 6<=k<=30 (e.g. -1615/7 at k=10). Hence D-only band relaxation cannot prove F>0 on S_k. No new sparse/top-heavy exclusions from Lemma A alone (Proposition F).",
+   "status": "proved"
+  },
+  {
+   "id": "prop_structd_betti_nondeterminacy",
+   "kind": "proposition",
+   "name": "Factorization/Betti invariants not determined by codimension data",
+   "lean": "research/structured-d/m5/verify_n2_structured.py:main",
+   "depends_on": [
+    "thm_structd_n2_D_exact"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "S1=<4,10,15,17> and S2=<4,11,14,17> both have m=4,c=14,q=4,rho=2,n=2,D=0,J=0,L_p=2,|L|=5,F=6,W=6,W0=4, but Betti(S1)={20,25,27,30,32,34} (6) and Betti(S2)={22,25,28,31,34} (5). For n=2 the band table is rigid: beta_{j_r,r}=1 at j_r=floor((rb+rho)/m), 2<=r<=D+1.",
+   "status": "proved"
+  },
+  {
+   "id": "check_structd_coordinator",
+   "kind": "example",
+   "name": "Coordinator exact verifier package for structured-D",
+   "lean": "research/structured-d/coordinator/verify_coordinator.py:main",
+   "depends_on": [
+    "thm_structd_band_D_interpolation",
+    "thm_structd_n2_D_exact",
+    "thm_structd_near_attainment_n2"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "verify_coordinator.py checks identities, F>=F_band, W/W0 bounds on 53,502 Kunz semigroups (m<=7,q<=8,q>=4); n=2 family full invariants 63 cases q<=12 and conditions 3,157 cases q<=80; D=1,2,3 families 814 cases q<=40,n<=9; near-attainment table q<=120; D=0,n=1 family. verify_dual_certificates.py checks 5,107 exact rational dual certificates for the reduced band LP.",
+   "status": "checked"
+  },
+  {
+   "id": "check_structd_members_package",
+   "kind": "example",
+   "name": "Accepted structured-D member verifier package",
+   "lean": "research/structured-d/run_all.sh:main",
+   "depends_on": [
+    "thm_structd_identity_bound",
+    "thm_structd_D23_exact_min",
+    "thm_structd_n2_D_exact",
+    "thm_structd_MED_Arf",
+    "thm_structd_symmetric_two_gen",
+    "thm_structd_pseudo_symmetric",
+    "thm_structd_q2_boundary",
+    "thm_structd_q3_boundary",
+    "thm_structd_level_gap_AMED_W",
+    "thm_structd_sharp_all_D_le_n_minus_1",
+    "prop_structd_betti_nondeterminacy",
+    "prop_structd_Sk_obstruction",
+    "thm_structd_poset_level_shadow"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "Single command bash research/structured-d/run_all.sh runs coordinator and accepted member verifiers: m7 (Lean StratifiedD.lean + 56,095 checks), m2 (153,338 box + 15,207 two-gen + 10,176 symmetric + 3,236 Arf), m1 (1,013 q=2 + 88,907 q=3), m5 (274,205 box + 169 families + Betti witness), m6 (2,808 families + 105,566 box + 558 gluing + 639 transitions), m8 (246,274 box + 146,295 Lemma A + 71,556 Theorem G + 25 Fraction LP), m3 (121,001 box + 6,498 families + 1,767 explicit n=2 constructions), m4 (866,768 semigroups, level-shadow/chain/type and 118/134 cells); writes results/verification/structured-d-*.out and prints STRUCTURED-D PACKAGE: ALL EXACT CHECKS PASSED.",
+   "status": "checked"
+  },
+  {
+   "id": "thm_structd_poset_level_shadow",
+   "kind": "theorem",
+   "name": "Apery-poset level-shadow, chain/multiset and type bounds",
+   "lean": ".ultramath/smxxv7s61/m4/verify.py:main",
+   "depends_on": [
+    "thm_structd_identity_bound"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "statement": "E=qD-J=sum_{j=2}^{q-1}(q-j)b_j>=0, F=n(n-1)(q-1)-qD+nE. For 2<=j<=q, b_j <= # unordered pairs {u,v} of nonzero Apery elements with lev(u),lev(v)<j and lev(u)+lev(v)<=j+1, so D<=C(n+y,2) with y=D-b_q and E>=y_*(n,D); E=0 => D<=C(n,2). Minimal B-length r forces E>=(r-1)(q-lev x)+C(r-1,2), giving E>=C(R_*(n,D),2). Type t satisfies t=p_q+b_q+sum_{j<q}mu_j, mu_j<=alpha_j, E>=D+p_q-t; t=1 => (p_q,b_q) in {(1,0),(0,1)}, t=2 => p_q+b_q<=2. Bound b_q<=2n-3 refuted by q=4,m=60,rho=51,n=8,B={95,97,101,103,106,116,119}, b_q=25,E=0; E=0 D=C(n,2) sharp n=3..7. Verified on 866,768 semigroups in boxes m<=8,q<=7 and m<=9,q<=7.",
+   "status": "proved"
+  },
+  {
+   "id": "check_m3_d8_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifier for the all-depth strict band gap and tie classification (m3, d8)",
+   "statement": "python3 .ultramath/smxxp7k8a/m3/verify_all.py (exact integers): hockey-stick identity B_q^(k)(n)=n(n-1)(q-1)+sum_{r=2}^k B_r(n(k-r)-q) for q<=25,n<=9; tie divisibility solutions of C_k | n^2(k+1) in the finite box are exactly (n,k,C_k,t)=(3,4,15,3),(3,7,36,2),(3,16,153,1) giving ties (6,3,4),(11,3,7),(25,3,16); direct argmin q=7..60 has multiple minimizers only at (11,3,[7,8]),(25,3,[16,17]); Phi_q(n)-B_q(n)>=2 checked for q<=69 with exact boundary recurrence; witness invariants <9,11,59,61>_[58] (W0-rho=-3=B_7(2)+1) and <31,36,37>_[160] (W0-rho+nLp=B_6(3)=-12). Output: ALL D8 STRICT-GAP / TIE / EQUALITY CHECKS PASSED. Coordinator re-run exit 0.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": ".ultramath/smxxp7k8a/m3/verify_all.py"
+  },
+  {
+   "id": "thm_m3_strict_band_gap_all_q_ge7",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Strict profile-corrected band gap for every depth q>=7: W_0-rho+nL_p >= B_q(n)+1",
+   "statement": "For every numerical semigroup S of depth q>=7 and every n=|P cap L| with 2<=n<=q-1: W_0(S)-rho(S)+n L_p(S) >= B_q(n)+1. Proof: (i) profile expansion gives W_0-rho+nL_p=n(n-1)(q-1)+sum_{r=2}^q[-q h_r^{(W_r)}+n sum_{w=1}^{W_r-1} h_r^{(w)}]; (ii) threshold integration over lambda_{r,w}=h_r^{(w)}/B_r and the cap bound lambda_{r,w}<=C(P_w+r-2,r)/B_r gives W_0-rho+nL_p >= int m_p(theta) dtheta >= B_q(n); (iii) equality forces lambda to be a convex combination of extremal Boolean arrays E_k over minimizers k of B_q^{(k)}(n); (iv) Lemma A excludes lambda=E_k (3<=k<=q-2) since floor((rb+rho)/m)=r+A for all r=2..k forces (k-2)(A-1)<2, impossible for q>=7; (v) Lemma B excludes convex combinations of E_k,E_{k+1} unless (k-2)(A-2)<4, killing the only ties (11,3,7): 10>=4 and (25,3,16): 98>=4. Extends Theorem D of corrected-general-q10 (which had 7<=q<=150) to all q>=7 and repairs the false Step 3 equivalence there.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "thm_general_profile_band_bound",
+    "lem_band_hilbert_general",
+    "check_m3_d8_verifier"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": ".ultramath/smxxp7k8a/m3/verify_all.py"
+  },
+  {
+   "id": "lem_m3_global_tie_classification",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Global minimizer ties of B_q^{(k)}(n)",
+   "statement": "Let B_q^{(k)}(n)=(q-k)(n^2-C(n+k-1,k)). Over all n>=3 the minimizing index k in {1..q} is non-unique exactly for (q,n,k)=(6,3,4),(11,3,7),(25,3,16), always an adjacent pair; for q>=7, 3<=n<=q-1, the only ties are (11,3) with minimizers {7,8} and (25,3) with {16,17}. Proof: g(j)=(q-j)(C_j-n^2) with C_j=C(n+j-1,j) has strictly decreasing ratio g(j+1)/g(j)=((q-j-1)/(q-j))*(1+(n-1)C_j/((j+1)(C_j-n^2))) on C_j>n^2; a tie at (k,k+1) is equivalent to C_k | n^2(k+1) with t=n^2(k+1)/C_k and (n-1)(q-k)=k+n-t; f_k(n)=C_k/n^2 is strictly increasing in n, bounding n and k to a finite box n<=20, k<=16 enumerated exactly; n=2 has integer lambda entries and no convex combination.",
+   "depends_on": [
+    "def_phi_q",
+    "check_m3_d8_verifier"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m3/verify_all.py"
+  },
+  {
+   "id": "cor_m3_concentrated_equality_all_q",
+   "kind": "corollary",
+   "status": "proved",
+   "name": "Concentrated band-polytope equality all q>=7: L_q(n)=B_q(n)+1 iff (q,n)=(7,2)",
+   "statement": "For q>=7 and 2<=n<=q-1, the concentrated band-polytope minimum L_q(n) satisfies L_q(n)>=B_q(n)+1 with equality iff (q,n)=(7,2); equivalently B_q(n) is strictly non-attained by concentrated profiles in this range. Moreover Phi_q(n)-B_q(n)>=2 for q>=8, 2<=n<=q-1, and Phi_7(2)-B_7(2)=1. Sharpness: <9,11,59,61>_[58] has q=7,n=2,L_p=0, W_0-rho=-3=B_7(2)+1; at q=6 the equality W_0-rho+nL_p=B_6(3)=-12 is attained by <31,36,37>_[160]. Consistent with homology-resolutions-3 m2 concentrated bound.",
+   "depends_on": [
+    "thm_m3_strict_band_gap_all_q_ge7",
+    "def_phi_q",
+    "check_m3_d8_verifier"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m3/verify_all.py"
+  },
+  {
+   "id": "thm_m2_q6n3_support12_exact_minima",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact fixed-(q,n) minima for support-{1,2} at q=6,n=3: (-3,2,-1), global -3",
+   "statement": "Over all support-{1,2} numerical semigroups (p_j=0 for j>=3) with q=6 and n=3, the minima of W_0 for profiles p=(p_1,p_2,0,0,0), p_1+p_2=3, are: -3 for (3,0,0,0,0) (attained at (m,rho;u_1,u_2)=(23,0;16,17) and (26,0;18,19)); 2 for (2,1,0,0,0) (at (23,8;13,-8)); -1 for (1,2,0,0,0) (at (19,8;-8,-7)). Global minimum -3 > B_6(3)=-12, attained by <23,39,40> U [138,inf), <26,44,45> U [156,inf), <23,36,38> U [130,inf), <19,30,31> U [106,inf). Closes the gap -12<=min W_0<=-3 of realisability-additive-3. Proof: C=W_0-rho=30,27,24+sum (6,3,0,-3,-6)_j eta_j; exact CAD cell decomposition for alpha<=1/3 gives min C=-3,0,0 (and 3 for (1,1) at alpha<=1/48); exact cell-free LP duals give C>=-12,-15,-18 for alpha>1/3; exhaustive enumeration m<=47 (120209/410849/456445 semigroups) gives minima -3,2,-1; assembly: alpha>1/3 and W_0<=-4 (resp <=1, <=-2) forces m<3rho<=24 (resp <48), covered by the finite enumeration.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "ex_support12_q6_witness",
+    "check_m2_d2_verifier"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m2/run_all.sh"
+  },
+  {
+   "id": "check_m2_d2_verifier",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact coordinator re-run of the q=6,n=3 support-{1,2} verifiers (CAD + LP + finite)",
+   "statement": "bash .ultramath/smxxp7k8a/m2/run_all.sh (exact int/Fraction) passes: verify_lp.py (3 cell-free duals C>=-18,-15,-12 with full all-variable feasibility); finite_q6n3 47 (counts 120209/410849/456445, minima -3/2/-1, eta=(0,3,0,4,5), d_q=15); witness_check.py (generators <23,39,40>, <26,44,45>, <23,36,38>, <19,30,31> from definitions); cad_verify.py (4 arrangements, cells 17649/9733/2255/11693, minC -3,0,0,3, Euler checks). Coordinator re-run log research/corrected-q1112-2/logs/verify_m2_d2.txt.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m2/run_all.sh"
+  },
+  {
+   "id": "check_m4_d4_farey_extension",
+   "kind": "example",
+   "status": "checked",
+   "name": "Extended exact Farey minima H(q,n) (q<=30, n<=12), non-unit cells, collision example",
+   "statement": "python3 .ultramath/smxxp7k8a/m4/verify.py (exact int/Fraction) recomputes H(q,n)=min_beta G_beta(q,n) for 10<=q<=30, 2<=n<=min(12,q+2) (360 cells), agrees with the m5 table on q=10..22,n<=10, and verifies H(q,n)>=B_q(n)+1-n(n-1) (q>=7, n<=q-1; B_q=n(n-1) for n>=q). The only cells whose every optimal Farey interval avoids 0 and all unit fractions are (22,3),(22,4),(22,5) on (2/13,3/19) and (28,3)..(28,10) on (2/17,3/25) (11 cells; e.g. H(28,10)=-136680908, H(22,3)=-270, H(30,10)=-923893685). Family B hypotheses checked at (28,10,101/850) and (22,3,5/32). Collision example: S=<101,160,240> U [960,inf) has m=101,c=960,q=10,rho=50,n=3,p=(1,2,0^7),L_p=2,|L|=58,d_q=13,W_0=94,W_0-rho=44, while the free-chamber value at the same (alpha,u,v)=(50/101,59/101,139/101) is 9 (3a=2b=480); so the full-multiset relaxation is not an equality. Coordinator re-ran verify.py and independently recomputed the table for q=10,11,12,13,22,28,30.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "thm_beta_line_family_m5",
+    "check_farey_H_nonconc_m5"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m4/verify.py"
+  },
+  {
+   "id": "check_m1_d6_perfect_basis",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifier for the perfect-basis saturation obstruction (m1, d6)",
+   "statement": "python3 .ultramath/smxxp7k8a/m1/verify.py (exact ints) passes: union-size identity |U|=C(m+s,s)+(s-1)C(m+s-2,s) for 2<=m<=12, 2<=s<=8; exhaustive non-existence of saturated concentrated level-1 semigroups for (q,A)=(3,2),(3,3),(4,2),(4,3),(5,2),(5,3),(6,2),(6,3),(7,2) (341055 subsets at (6,3), 0 found); the non-saturated witness <13,19,21,22> with alpha=(1,3,0,6,3); the topheavy-beyond-3 Proposition 6.2 hypotheses for q=4,5,6, A=4..8; the 84-case exceptional (q,A)=(3,2) enumeration for the p_q=1 saturation pattern (0 found). Output: ALL CHECKS PASSED. Coordinator re-run exit 0.",
+   "depends_on": [
+    "def_W0"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m1/verify.py"
+  },
+  {
+   "id": "thm_m1_perfect_basis_saturation_obstruction",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Perfect-basis obstruction: saturated top-heavy profiles are non-realisable; p_q bound",
+   "statement": "Let S be concentrated level-1: P={m} U (m+Delta), Delta subset [1,tau-1], tau=m-rho, |Delta|=A>=2. (a) If alpha_1=A, alpha_2=0, alpha_j=C(A+j-2,j-1) (3<=j<=q) and p_q=0, then m=C(A+q-1,q-1) and Delta is a perfect (q-1)-basis of Z/mZ (every element uniquely a sum of at most q-1 elements of Delta); the Bajnok-Berson-Just bound (elementary proof: the s+1 disjoint sets -A, hA-A, (s-1)A have total size C(m+s,s)+(s-1)C(m+s-2,s)>|G|) forbids |A|>=2, s>=2. Hence the pattern is non-realisable for every q>=3, A>=2. (b) With p_q top primitives and the same saturation counts, p_q >= (q-2)C(A+q-3,q-1); for p_q=1 the only unexcluded pair is (q,A)=(3,2), killed by 84-case exact enumeration. Consequently the LP-feasible equality family of topheavy-beyond-3 Proposition 6.2 is non-realisable (this last point overlaps thm_m4_saturation_nonrealisable of completion-pq-gapj-5; the perfect-basis route is independent and yields the p_q=1 and general-p_q statements).",
+   "depends_on": [
+    "def_W0",
+    "check_m1_d6_perfect_basis",
+    "thm_m4_saturation_nonrealisable"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m1/verify.py"
+  },
+  {
+   "id": "check_m7_d5_lean_band_table",
+   "kind": "example",
+   "status": "checked",
+   "name": "Lean 4 verification of the general semigroup-to-band-table passage (m7, d5)",
+   "statement": "bash .ultramath/smxxp7k8a/m7/verify.sh (lake env lean GeneralBandTable.lean against the lean/ build) exits 0; #print axioms for all 12 listed theorems gives only [propext, Classical.choice, Quot.sound]; no sorry/admit/native_decide/new axiom. The file defines betaQ/hQ/bQ/LpQ over the project NS API and checks at arbitrary depth q>=2 and arbitrary profile the level partition of Pleft, alpha_j=sum_{r<=j} betaQ j r, degree-one values, the profile expansion, band survivor identification, the condensed band inequality (instantiated from Depth5Gen.bandMacaulay_gen), hQ<=C(n+r-2,r), normalized degree monotonicity, and agreement with the concentrated BandIdentity.bandH.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m7/verify.sh"
+  },
+  {
+   "id": "thm_m7_lean_general_band_table",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Kernel-checked general band table: profile expansion and condensed Macaulay bands at all depths",
+   "statement": "In Lean 4 over the project NS definitions (Pleft=P cap [0,c), alpha, p, q, rho, W0), for every numerical semigroup S with q>=2 and every profile: betaQ S j r counts Apéry-level elements of shortest exact Pleft-length r (level q counting X_q\\P); hQ S r w = sum_{j=r}^{min(q,r+w-1)} betaQ S j r; bQ S j = sum_{r=2}^j betaQ S j r; LpQ = sum_{j=1}^{q-1}(j-1) p_j; alpha_j=sum_{r=1}^j betaQ S j r; betaQ 1 1=p_1-1, betaQ j 1=p_j (2<=j<=q-1), betaQ q 1=0; W0-rho = n(n-1)(q-1)-n LpQ+sum_{j=2}^q (n(q-j)-q) bQ j; condensed_band_inequality: r h_r^{(w)} <= (h_1^{(w)}+r-1) h_{r-1}^{(w)}; hQ S r w <= C(n+r-2,r); normalized degree monotonicity. Kernel-checked with axioms propext, Classical.choice, Quot.sound only.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "lem_band_hilbert_general",
+    "check_m7_d5_lean_band_table"
+   ],
+   "refs": [],
+   "lean": ".ultramath/smxxp7k8a/m7/GeneralBandTable.lean:NumericalSemigroup.GeneralBandTable.condensed_band_inequality"
+  },
+  {
+   "id": "check_m6_cap_certificates",
+   "kind": "example",
+   "status": "checked",
+   "name": "Cap-LP dual certificates q=17..26 (175 records) and the q=17 closure package",
+   "statement": "Coordinator audit script research/corrected-q1112-2/audit_m6_q17.py (exact int/Fraction, exit 0): 175 cap-LP dual certificates certs/cap_certs.jsonl for q=17..26, 3<=n<=q-2, each dual feasible on every variable and with bound <= Slack_q(n) on the support-window cap polytope lambda_{r,w}<=C(Ptilde_w+r-2,r)/B_r (Ptilde_w=n-1 for w<J, n for w>=J); cap_table.json Jmin summary; 5442 profile dual records new_q17.jsonl.gz + new_q17_extra.jsonl.gz covering 195 profiles (164 residual n=9 profiles supported in levels 1..4 and boundary support-{1,2} p_2>=1 profiles at n=16,17: 15+16), 0 missing, 0 extra, 0 bad coverage, 162 free + 33 cell-wise (160 Farey cells each), minimum exact lower bound 9. Log research/corrected-q1112-2/logs/audit_m6_q17.log.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q"
+   ],
+   "refs": [],
+   "lean": "research/corrected-q1112-2/audit_m6_q17.py"
+  },
+  {
+   "id": "thm_q17_all_profiles_B17",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Depth 17 complete: W_0(S) >= B_17(n) for every depth-17 semigroup and every n>=1",
+   "statement": "For every numerical semigroup S of depth q=17 and every n=|P cap L|>=1: W_0(S)>=B_17(n), with B_17(1..18)=(0,-49,-414,-2195,-9420,-34776,-116133,-348648,-980466,-2614808,-6537278,-15452032,-34767382,-74883928,-155117070,-310234528,-601080101,-1166802786). Proof: n=1 elementary, n=2 all-depth; p_16>0 by the all-q top-layer theorem; p_16=0, n=9: Jmax>=5 by cap certificate (17,9,J=5) bound 77843<=95931=Slack_17(9) and truncation defect with depth 16, Jmax<=4 by 164 exact dual records; n=16,17: support-{1,2} p_2>=1 by 31 exact dual records, otherwise the boundary theorem with depth 16; n=3..8,10..15 by homology-resolutions-3 Theorem 2.4 (independently cap J=2 for n=7,10..15); n>=18 by Corollary 4.4 and B_17=Phi_17. Closes the q=17 open cases of homology-resolutions-3.",
+   "depends_on": [
+    "def_W0",
+    "def_phi_q",
+    "thm_hom3_depth16_bound",
+    "thm_m6_top_layer_analytic_all_q_ge10",
+    "cor_general_profiles_large_n_p0",
+    "thm_hom3_boundary_theorem",
+    "check_m6_cap_certificates"
+   ],
+   "refs": [
+    "Eliahou2018"
+   ],
+   "lean": "research/corrected-q1112-2/audit_m6_q17.py"
+  },
+  {
+   "id": "check_m8_sparse_layers_q10_18",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifiers for the sparse-completion layers q=10..18 (m8, d7)",
+   "statement": "verify_all.py re-derives every deficit-partition scan, checks every vertex cover explicitly (admissible edges covered, capacity < T), re-checks structural kills L22/T2/T3 hypotheses, residual-set equality with residuals.jsonl, task coverage over all rho in [0,m-2], CNF SHA-256, and runs cadical on every task. Saved full logs: verify_full.log (certs_layer1+certs_layer2+certs_mid42: 73930 task records, 51m30s, VERIFICATION PASSED), verify_layer3.log (certs_layer3: 62826 records, 15m45s, VERIFICATION PASSED). Coordinator re-ran --sample 100 certs_layer3 and --sample 50 certs_layer2: full scans re-derived (430134 and 368834 partitions; residuals and coverage exact), sampled tasks UNSAT/empty. Status counts in tasks.jsonl: layer2 34181 unsat+207 empty; layer3 62361 unsat+465 empty.",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ".ultramath/smxxp7k8a/m8/verify_all.py"
+  },
+  {
+   "id": "thm_m8_sparse_layers_q10_18",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Sparse completion layers q=10..18: W>=0 for |L|<=(44,47,51,52,55,58,61,64,67)",
+   "statement": "Every numerical semigroup with 10<=q<=18 and |L| <= (44,47,51,52,55,58,61,64,67)_{q=10..18} satisfies W>=0; equivalently every counterexample with 10<=q<=18 has |L| >= (45,48,52,53,56,59,62,65,68). New layers settled: (10,43),(11,46),(12,50),(13,51),(14,54),(15,57),(16,60),(17,63),(18,66) and (10,44),(11,47),(12,51),(13,52),(14,55),(15,58),(16,61),(17,64),(18,67), extending the completion-pq-gapj-5 frontier (42,45,49,50,53,56,59,62,65). Exact counts for the two new layer sets: 798968 partitions, 24831 crude pairs, 15420 matching kills, 4639 structural kills, 4772 residual pairs, 97214 rho-tasks (96542 unsat + 672 empty, no SAT witness); correction: the structural totals 3618/5416/9034 printed in the member report are miscounted (multiple kill reasons per pair); the verifier-log values 1854, 2785, 4639 are used here.",
+   "depends_on": [
+    "def_completion_inequality",
+    "def_W0",
+    "thm_m6_next_layers_q5_18",
+    "check_m8_sparse_layers_q10_18"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ".ultramath/smxxp7k8a/m8/verify_all.py"
+  },
+  {
+   "id": "check_m5_d1_small_depth_layers",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact verifier for the small-depth completion layers q=5..9 (m5, d1)",
+   "statement": "python3 .ultramath/smxxp7k8a/m5/verify.py --recheck 3 (exact integers, cadical): for each of the 30 claimed layers (5,21);(6,22..27);(7,24..31);(8,30..35);(9,31..39), recomputes all deficit partitions, h, P_pos, P_any, the B3 negative-margin m-range, B_match and the exact task set, requires exact task-set equality with results/<q>_<L>.jsonl, re-checks every empty domain by rebuilding the CNF, and re-solves a deterministic sample of unsat tasks with cadical. TOTAL records=191793 unsat=189351 empty=2442; ALL LAYERS VERIFIED. lib_exact.py/solver_core.py/run_layer.py are byte-identical to the audited research/completion-pq-gapj-4/m5 copies. q4_L21_analysis.py: 33 partitions, 606 neg pairs, 203 B_match kills, 403 residual pairs, 15234 rho-tasks, 998+5602+130 excluded, 8504 open tasks at q=4,|L|=21.",
+   "depends_on": [
+    "def_W0",
+    "def_completion_inequality"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ".ultramath/smxxp7k8a/m5/verify.py"
+  },
+  {
+   "id": "thm_m5_small_depth_completion_layers_q5_9",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Small-depth completion layers: W>=0 at q=5..9 through |L|=(21,27,31,35,39); counterexample |L|>=(21,22,28,32,36,40) at q=4..9",
+   "statement": "Every numerical semigroup with q=5, |L|<=21; q=6, |L|<=27; q=7, |L|<=31; q=8, |L|<=35; q=9, |L|<=39 satisfies W>=0. Combined with |L|<=20 for all depths (graph-type-2 Thm 2.1) and the completion-pq-gapj-5 layers (5,21),(6,22),(7,24),(8,30),(9,31), every counterexample has |L| >= (21,22,28,32,36,40) at q=(4,5,6,7,8,9). The 30 certified layers are (5,21); (6,22..27); (7,24..31); (8,30..35); (9,31..39); five of them coincide with completion-pq-gapj-5 §3.2 (independent re-derivation) and the 25 new layers are (6,23..27), (7,25..31), (8,31..35), (9,32..39). Method: deficit partitions of Delta=L-q with parts <= q-1; Kliem-Stump m>=20; rho<=m-2; W=m*Delta+rho-D*L; T=floor(m*Delta/L)+1; admissibility (s0=a+b-q, c in {s0-1,s0,s0+1}); B3; exact B_match; full-Kunz CNF for every remaining (lambda,m,rho) with sum y>=T. 191793 tasks: 189351 unsat + 2442 empty, no SAT witness. The layer q=4,|L|=21 remains open (8504 reduced tasks).",
+   "depends_on": [
+    "def_W0",
+    "def_completion_inequality",
+    "thm_m6_next_layers_q5_18",
+    "check_m5_d1_small_depth_layers"
+   ],
+   "refs": [
+    "KliemStump2022"
+   ],
+   "lean": ".ultramath/smxxp7k8a/m5/verify.py"
   }
  ]
 }
