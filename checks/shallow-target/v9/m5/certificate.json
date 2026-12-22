@@ -1,0 +1,29 @@
+{
+ "certificate": "m5/shallow-target-5/d7 profile-coordinate reduction",
+ "counts": {
+  "brute_m<=6_q=5": 933,
+  "brute_m<=7_q=4": 1642,
+  "brute_rows_total": 2575,
+  "cap_fail": 0,
+  "converse_witness_ok": 1,
+  "cxx_boxes_run": 1,
+  "finite_pair_lemma_cases": 1584,
+  "finite_pair_lemma_fail": 0,
+  "gen_fail": 0,
+  "ident_fail": 0,
+  "lemA_fail": 0,
+  "minTp_open_brute": 5,
+  "minTp_t0open_brute": null,
+  "open_rows_brute": 13,
+  "open_viol": 0,
+  "pair_cnt_fail": 0,
+  "sha256_boxA_dump": "611e21738b860f981d6bdc96db7a08f537f31ca3d5cec45bd57e012710175b50",
+  "sha256_boxB_dump": "5a9b6a8c65a5021e7030f29763a1e1be57bc3b42cf7a3ae92e6d0c767a55c5da",
+  "t0_cap_fail": 0,
+  "t0_lemmB_fail": 0,
+  "t0_rows_brute": 2173,
+  "t0_viol": 0
+ },
+ "failures": [],
+ "pass_": true
+}

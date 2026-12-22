@@ -1,0 +1,131 @@
+{
+  "boxes": {
+    "q4_m16": {
+      "expected": {
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 1,
+        "minF3": 1,
+        "minFopen": 5,
+        "openrows": 16626,
+        "rows": 6931777,
+        "viol": 0
+      },
+      "got": {
+        "D": 2,
+        "Mmax": 16,
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 1,
+        "minF3": 1,
+        "minFopen": 5,
+        "openrows": 16626,
+        "q": 4,
+        "rows": 6931777,
+        "viol": 0
+      }
+    },
+    "q5_m14": {
+      "expected": {
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 2,
+        "minF3": 2,
+        "minFopen": 4,
+        "openrows": 529,
+        "rows": 3630657,
+        "viol": 0
+      },
+      "got": {
+        "D": 3,
+        "Mmax": 14,
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 2,
+        "minF3": 2,
+        "minFopen": 4,
+        "openrows": 529,
+        "q": 5,
+        "rows": 3630657,
+        "viol": 0
+      }
+    },
+    "q6_m12": {
+      "expected": {
+        "eq_n3": 0,
+        "eq_rows": 1,
+        "minF": 0,
+        "minF3": 1,
+        "minFopen": 0,
+        "openrows": 0,
+        "rows": 1068804,
+        "viol": 0
+      },
+      "got": {
+        "D": 4,
+        "Mmax": 12,
+        "eq_n3": 0,
+        "eq_rows": 1,
+        "minF": 0,
+        "minF3": 1,
+        "minFopen": 0,
+        "openrows": 0,
+        "q": 6,
+        "rows": 1068804,
+        "viol": 0
+      }
+    },
+    "q7_m12": {
+      "expected": {
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 1,
+        "minF3": 2,
+        "minFopen": 0,
+        "openrows": 0,
+        "rows": 2310788,
+        "viol": 0
+      },
+      "got": {
+        "D": 5,
+        "Mmax": 12,
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 1,
+        "minF3": 2,
+        "minFopen": 0,
+        "openrows": 0,
+        "q": 7,
+        "rows": 2310788,
+        "viol": 0
+      }
+    },
+    "q8_m12": {
+      "expected": {
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 1,
+        "minF3": 1,
+        "minFopen": 0,
+        "openrows": 0,
+        "rows": 4537981,
+        "viol": 0
+      },
+      "got": {
+        "D": 6,
+        "Mmax": 12,
+        "eq_n3": 0,
+        "eq_rows": 0,
+        "minF": 1,
+        "minF3": 1,
+        "minFopen": 0,
+        "openrows": 0,
+        "q": 8,
+        "rows": 4537981,
+        "viol": 0
+      }
+    }
+  },
+  "first_eq_q6": "FIRST_EQANY m=4 rho=0 q=6 n=2 pq=0 s=2 h=2 F=0 k: 2 4 6",
+  "status": "ALL COORDINATOR DQ2 CHECKS PASSED"
+}

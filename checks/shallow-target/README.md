@@ -30,3 +30,17 @@ The directories under `v8/` hold the accepted packages of the final reports of 2
 - `easy-axiom-5/followup-m3/run_all.sh` builds and checks `scan_eta1.cpp` (ET1 output SHA-256) and runs `verify.py` (1,359,288 inequality rows, 9,501 restricted-H checks, 72 principal ideals) for the strict S4 theorem and the q=2 and r=1 formulas.
 - `shallow-target-4/m7/verify.py` checks 733 assertions on the half-deficit families and the exact box with 102,756,465 profile rows for the h <= 3 target theorem.
 - `shallow-target-4/m8/verify.py` builds and runs `layer_search.cpp` to check all 19 finite equality layers, the 64 shapes and 2 exceptional u=8 profiles, and the analytic u=8 exclusions.
+
+## Version 9 exact checkers
+
+The directories under `v9/` hold the accepted packages of the Shallow target V report of 2026-12-22:
+
+- `m4/` — the `h=4` slice and the boundary `D=q-2` (`verify.py`, `pattern_scan.cpp`, `boundary_scan.cpp`).
+- `m6/` — the whole `T=0` slice, the carry count, LB2 and the finite Kunz boxes (`verify.py`, `box_check.cpp`).
+- `m2/` — the refined lower bound, the diagonal complement and the genus-22 census.
+- `m3/` — the planar equality lemma and the shape `(1,2,2)` block budget.
+- `m5/` — the independent `T=0` and pair-accounting verifiers and boxes.
+- `m7/` — the all-Kunz and fixed-`h` boxes and the infinite `h=5` family.
+- `m8/` — the `q=4`, `n=3` structural bound, the finite equality layers and `layer_search.cpp`.
+- `coordinator/` — the independent `D=q-2` boxes and structural checks.
+

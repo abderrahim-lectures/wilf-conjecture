@@ -1,0 +1,41 @@
+{
+  "boundary_D_qm2": {
+    "W_le_0": 0,
+    "checked_profiles": 1435215,
+    "valid_open": 11037
+  },
+  "h4_T0": {
+    "consistent": 55,
+    "integer_points": 16,
+    "orbits": 37332,
+    "residual": 2,
+    "s10_found": 0,
+    "s10_geometry": 0,
+    "s10_target_distinct": 4370
+  },
+  "h4_T12": {
+    "1": {
+      "consistent": 106152,
+      "found": 0,
+      "rows": 504,
+      "tested_finite": 71,
+      "unbounded": 0,
+      "unbounded_geom": 0
+    },
+    "2": {
+      "consistent": 651906,
+      "found": 0,
+      "rows": 2932,
+      "tested_finite": 249,
+      "unbounded": 112,
+      "unbounded_geom": 0
+    }
+  },
+  "small_box": {
+    "pair_checks": 34574,
+    "tuples": 21844,
+    "valid": 8026,
+    "witness_pairs": 11743
+  },
+  "status": "PASS"
+}

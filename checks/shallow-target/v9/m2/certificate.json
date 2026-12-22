@@ -1,0 +1,64 @@
+{
+  "exact_enumeration": {
+    "T0_W0_eq_rows": 166,
+    "T0_min_W0": 0,
+    "T0_rows": 198389,
+    "diagonal_delta_dist": {
+      "1": 704,
+      "2": 193,
+      "3": 41,
+      "4": 3
+    },
+    "diagonal_min_W0": 4,
+    "diagonal_min_sigma": 5,
+    "diagonal_open_rows": 941,
+    "diagonal_open_target_violations": 0,
+    "diagonal_q_dist": {
+      "4": 793,
+      "5": 125,
+      "6": 22,
+      "7": 1
+    },
+    "diagonal_u_dist": {
+      "10": 107,
+      "11": 69,
+      "12": 63,
+      "13": 45,
+      "14": 21,
+      "15": 15,
+      "4": 49,
+      "5": 79,
+      "6": 103,
+      "7": 157,
+      "8": 114,
+      "9": 119
+    },
+    "genus_bound": 22,
+    "max_x_min": 8,
+    "semigroups_total": 258580
+  },
+  "interval_lemma": {
+    "m_max": 40,
+    "max_Rminus": 37,
+    "rows": 780
+  },
+  "membership_cross_check": {
+    "genus_max": 10,
+    "rows": 476
+  },
+  "profile_obstruction": {
+    "d_multiset": [
+      3,
+      2,
+      2
+    ],
+    "m": 9,
+    "max_T": 1,
+    "max_alpha": 3,
+    "min_sigma": 17,
+    "q": 4,
+    "realizes_profile_pair": false,
+    "valid_vectors": 19
+  },
+  "sha256": "6f7f4ab77b345dc7c8cd173b5ec65d70389ca51f25b5e3cd8e9159250a558192"
+}
