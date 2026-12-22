@@ -1,4 +1,4 @@
-% Version: v10 (2026-12-22) - q=4 frontier |L|>=30 and direct Kunz box m<=33 at q=7..10
+% Version: v11 (2026-12-22) - type-I n<=15, frontiers |L|>=36 at q=5 and |L|>=38 at q=6, K=8 open signatures excluded
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these boundaries)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{10}
+\newcommand{\paperversion}{11}
 \newcommand{\releaseDate}{2026/12/22}
 
 \begin{document}
@@ -57,12 +57,12 @@
 Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
 Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W(S)=|P|\,|L|-c$.
 A minimal-depth counterexample to Wilf's conjecture is a semigroup with $W(S)<0$ whose conductor truncation has nonnegative Wilf number.
-We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge32$, and every one with $q=6$ satisfies $|L|\ge36$.
+We prove that every minimal-depth counterexample with $q=5$ satisfies $|L|\ge36$, and every one with $q=6$ satisfies $|L|\ge38$.
 At depths seven, eight, nine and ten every minimal-depth counterexample satisfies $|L|\ge37$, $|L|\ge42$, $|L|\ge45$ and $|L|\ge49$.
 More precisely, no numerical semigroup of depth $5$ with $|L|=15,\dots,31$, or of depth $6$ with $|L|=18,\dots,35$, satisfies the necessary top-heavy signature conditions.
 The proof enumerates the signatures and runs a level-freezing exact search over the choices of primitive residues.
 We prove that every row of the fifteen signature tables admits no realized signature.
-We apply a Hilbert--Macaulay linear-programming obstruction and the same search to exclude ten further cells: $|L|=25,\dots,30$ at depth $5$ and $|L|=29,\dots,32$ at depth $6$.
+We apply a Hilbert--Macaulay linear-programming obstruction and the same search to exclude ten further cells: $|L|=25,\dots,30$ at depth $5$ and $|L|=29,\dots,32$ at depth $6$. We exclude the six cells $(q,|L|)=(5,32),(5,33),(5,34),(5,35),(6,36),(6,37)$ by the same method with two sound search prunings.
 We prove that a rational combination of the type constraints with nonnegative coefficients and a strictly negative constant rules out a signature.
 We prove that every nonzero level-$\ell$ primitive is Ap\'ery and that the number of residues in $I_\ell$ equals $d_\ell=\alpha_\ell-p_\ell$.
 We prove that the number of top-level primitives equals $\#\{r:\operatorname{dist}(r)>\operatorname{tail}(r)\}=p_q$.
@@ -71,7 +71,7 @@ For the counts $\eta_j$ we prove the sharpened capacity bound $\eta_j\le\sum_\la
 We record the valid minimum form of the divisor screen of Kneser type.
 We exhibit a realizable depth-four semigroup for which the all-divisor test fails.
 We also exclude the residual type-I signatures at depth four for $n=7$ and $n=8$.
-We prove that no type-I minimal-depth counterexample at depth four has $n\le12$, and a triple-window bound extends the exclusion to $n\le14$.
+We prove that no type-I minimal-depth counterexample at depth four has $n\le12$, and a triple-window bound extends the exclusion to $n\le15$.
 We prove conductor-truncation identities along every intermediate depth $2\le Q\le q-1$.
 We prove that replacing the coarse level window by the sharpened window preserves the soundness of the linear program. With a per-level offset-width bound it excludes $22\,640$ of the $39\,841$ feasible rows.
 We prove that every numerical semigroup of depth at most ten and multiplicity at most thirty-one satisfies the inequality of Wilf. We prove the same at depths seven, eight and nine for multiplicity thirty-two.
@@ -79,7 +79,7 @@ For concentrated profiles at depth four we show that the signature $(1,10,20)$ i
 We classify the nineteen abstract near-miss signatures for $K=5$.
 We exclude six of them as near-misses and realize exactly twelve non-clean ones.
 We prove that every concentrated depth-four numerical semigroup with five left primitives satisfies the inequality of Wilf.
-We prove that every forced-both concentrated depth-four signature with seven left primitives is excluded as a near-miss. Seventy-eight of the eighty-two remaining signatures have exact translation-family witnesses. We deduce that every concentrated depth-four numerical semigroup with seven left primitives satisfies the inequality of Wilf. We prove additive bounds for finite sets in torsion-free abelian groups, give exact formulas for the translation families and classify them at seven left primitives.
+We prove that every forced-both concentrated depth-four signature with seven left primitives is excluded as a near-miss. Seventy-eight of the eighty-two remaining signatures have exact translation-family witnesses. We deduce that every concentrated depth-four numerical semigroup with seven left primitives satisfies the inequality of Wilf. We prove that no concentrated depth-four semigroup with eight left primitives realizes any of the $115$ open $K=8$ signatures with $W<0$, so every forced-both $K=8$ signature has no $W<0$ realization. We prove additive bounds for finite sets in torsion-free abelian groups, give exact formulas for the translation families and classify them at seven left primitives.
 We define formal signatures $\sigma_5(t)$ and $\sigma_6(t)$ at depths five and six with $m\ge20$ and $e<m/3$ for every $t\ge1$.
 Each satisfies the exact criterion of the top-layer count, the conditions (N1)--(N5) and the sharpened capacity.
 Both families have $|L|\to\infty$ and $W_0<0$, and their truncations have positive $W_0$.
@@ -118,7 +118,7 @@ The present paper improves these boundaries at depths five and six.
 
 \begin{theorem}
 \label{thm:boundary}
-Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=5$, then $|L(S)|\ge32$. If $q(S)=6$, then $|L(S)|\ge36$.
+Let $S$ be a minimal-depth counterexample to the conjecture of Wilf. If $q(S)=5$, then $|L(S)|\ge36$. If $q(S)=6$, then $|L(S)|\ge38$.
 \end{theorem}
 
 The proof rests on two finite statements. Conditions (N1)--(N5) below are necessary conditions on the invariants of a minimal-depth counterexample. They are stated in Section \ref{sec:signatures} and proved there.
@@ -140,7 +140,7 @@ We also correct a divisor screen of Kneser type that was used for the residual t
 
 We next exhibit infinite families of formal top-heavy signatures at depths five and six. These signatures satisfy (N1)--(N5), the sharpened capacity, the exact criterion and the depth bounds, and they have $|L|\to\infty$ and $W_0<0$. Hence the arithmetic and capacity layer alone cannot bound $|L|$. Excluding general top-heavy counterexamples requires realisability or additive arguments.
 
-We also extend the type-I exclusion at depth four from $n\le8$ to $n\le14$ by a triple-window bound, and we record a direct Kunz search at depths seven to ten. We prove that every numerical semigroup of depth at most ten and multiplicity at most thirty-one satisfies the inequality of Wilf. We prove the same at depths seven, eight and nine for multiplicity thirty-two. We prove that every minimal-depth counterexample satisfies $|L|\ge37,42,45,49$ at depths seven, eight, nine and ten. We prove that every concentrated depth-four numerical semigroup with seven left primitives satisfies the inequality of Wilf, and we classify the translation families at seven left primitives. We then analyse the formal signatures at depths five and six more deeply. We prove that the Hilbert--Macaulay linear program excludes both families. We prove an additive collision--triple inequality with the optimal constant $3$ that excludes them again for every top-layer count. We also exhibit an infinite family of signatures that satisfies the full relaxation at depths four, five and six with unbounded $|L|$ and negative $W_0$. We prove that this family is never realized, and we prove a perfect-basis obstruction for saturated concentrated profiles. Hence realisability and additive structure are necessary even after the linear-programming layer.
+We also extend the type-I exclusion at depth four from $n\le8$ to $n\le15$ by a triple-window bound, and we record a direct Kunz search at depths seven to ten. We prove that every numerical semigroup of depth at most ten and multiplicity at most thirty-one satisfies the inequality of Wilf. We prove the same at depths seven, eight and nine for multiplicity thirty-two. We prove that every minimal-depth counterexample satisfies $|L|\ge37,42,45,49$ at depths seven, eight, nine and ten. We prove that every concentrated depth-four numerical semigroup with seven left primitives satisfies the inequality of Wilf, and we classify the translation families at seven left primitives. We then analyse the formal signatures at depths five and six more deeply. We prove that the Hilbert--Macaulay linear program excludes both families. We prove an additive collision--triple inequality with the optimal constant $3$ that excludes them again for every top-layer count. We also exhibit an infinite family of signatures that satisfies the full relaxation at depths four, five and six with unbounded $|L|$ and negative $W_0$. We prove that this family is never realized, and we prove a perfect-basis obstruction for saturated concentrated profiles. Hence realisability and additive structure are necessary even after the linear-programming layer.
 
 Section \ref{sec:notation} fixes the notation and recalls the truncation identities, the exact criterion for the top-layer count and the depth bounds. Section \ref{sec:signatures} proves the conditions (N1)--(N5) and states the signature list. Section \ref{sec:search} proves the completeness of the primitive-residue search and records its outcome. Section \ref{sec:coverage} records the multiplicity coverage. Section \ref{sec:freezing} proves the level-freezing lemmas and the extended frontier. Section \ref{sec:lp} proves the Hilbert--Macaulay linear-programming obstruction, improves the level window, and excludes the frontier cells. Section \ref{sec:typeI} treats the residual type-I signatures at depth four. Section \ref{sec:k45} treats concentrated profiles at depth four. Section \ref{sec:direct} records the direct Kunz search at depths seven to ten. Section \ref{sec:formal} gives the infinite formal top-heavy signatures and their linear-programming and additive exclusions. Section \ref{sec:checks} lists the exact checks and the open frontier.
 
@@ -581,9 +581,9 @@ We can now prove Theorem \ref{thm:boundary}.
 \begin{proof}[Proof of Theorem \ref{thm:boundary}]
 Let $S$ be a minimal-depth counterexample. By Theorem \ref{thm:topheavy}, $q\ge4$ and $\alpha_q\ge1$. By Lemmas \ref{prop:N1N3} and \ref{prop:N4}, conditions (N1)--(N4) hold.
 
-If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by Theorem \ref{thm:recsparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $21\le|L|\le26$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=31$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). Hence $|L|\ge32$.
+If $q=5$ and $|L|\le14$, then $W(S)\ge0$ by Theorem \ref{thm:recsparse}, a contradiction. If $15\le|L|\le20$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $21\le|L|\le26$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=31$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). If $32\le|L|\le35$, then Theorem \ref{thm:frontiers36} contradicts (N1)--(N5). Hence $|L|\ge36$.
 
-If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by Theorem \ref{thm:recsparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $31\le|L|\le32$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=33$ or $34$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). If $|L|=35$, then Theorem \ref{thm:cell635} contradicts (N1)--(N5). Hence $|L|\ge36$. This proves the theorem.
+If $q=6$ and $|L|\le17$, then $W(S)\ge0$ by Theorem \ref{thm:recsparse}, a contradiction. If $18\le|L|\le26$, then Theorem \ref{thm:empty} contradicts (N1)--(N5). If $27\le|L|\le30$, then Theorem \ref{thm:extfrontier} contradicts (N1)--(N5). If $31\le|L|\le32$, then Theorem \ref{thm:lpfrontier} contradicts (N1)--(N5). If $|L|=33$ or $34$, then Theorem \ref{thm:nextcells} contradicts (N1)--(N5). If $|L|=35$, then Theorem \ref{thm:cell635} contradicts (N1)--(N5). If $|L|=36$ or $37$, then Theorem \ref{thm:frontiers36} contradicts (N1)--(N5). Hence $|L|\ge38$. This proves the theorem.
 \end{proof}
 
 
@@ -927,6 +927,33 @@ No numerical semigroup of depth $6$ with $|L|=35$ satisfies (N1)--(N5). Hence ev
 The exact enumeration gives $1\,898\,368$ rows, and an independent re-enumeration gives the identical list. The coarse level-profile Hilbert--Macaulay linear program keeps $22\,904$ rows and $1\,818$ keys. It produces $49\,159$ exact rational Farkas certificates, and all pass the exact check with zero bad rows. The sharpened-window and width linear programs remove $11\,102$ further rows and leave $11\,802$ feasible rows. The exact level-freezing search on these $11\,802$ rows visits $64\,090\,197$ nodes and reports leaves $=0$, valid $=0$ and found $=0$. Hence the cell is excluded, which proves the claim.
 \end{proof}
 
+We next exclude the six cells beyond $(6,35)$.
+
+\begin{theorem}
+\label{thm:frontiers36}
+No numerical semigroup of depth $5$ with $|L|\in\{32,33,34,35\}$, or of depth $6$ with $|L|\in\{36,37\}$, satisfies (N1)--(N5). Hence every minimal-depth counterexample satisfies $|L|\ge36$ at $q=5$ and $|L|\ge38$ at $q=6$.
+\end{theorem}
+
+\begin{proof}
+The exact signature enumeration gives $20\,199\,404$ rows in the six cells. Exact rational Hilbert--Macaulay Farkas certificates exclude $389\,996$ keys; the sharpened-window and width linear programs give $61\,701$ and $14\,621$ certificates. The remaining $71\,658$ rows pass to the level-freezing search, which visits $927\,676\,186$ nodes and reports leaves $=0$, valid $=0$ and found $=0$ in every cell. The search uses two new sound prunings: an exact future-multiset coverage upper bound and a level-$2$ forced-removal bound. Both are checked on $1\,109$ exhaustive small-$m$ controls and $4\,000$ random positive controls at $q=5,6$. All $466\,318$ exact dual certificates re-check with no bad case. Table \ref{tab:frontiers36} records the counts.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{*{8}{r}}
+$(q,|L|)$ & rows & LP certs & sharp certs & width certs & search rows & nodes\\ \hline
+$(5,32)$ & 1\,883\,477 & 38\,190 & 4\,530 & 1\,351 & 5\,586 & 50\,763\,408\\
+$(5,33)$ & 2\,675\,705 & 49\,756 & 5\,955 & 1\,781 & 7\,600 & 111\,715\,489\\
+$(5,34)$ & 3\,755\,710 & 64\,285 & 7\,248 & 2\,355 & 10\,371 & 231\,908\,948\\
+$(5,35)$ & 5\,205\,224 & 81\,616 & 9\,210 & 3\,149 & 13\,919 & 469\,448\,235\\
+$(6,36)$ & 2\,749\,240 & 66\,320 & 14\,966 & 2\,500 & 14\,177 & 22\,986\,649\\
+$(6,37)$ & 3\,929\,548 & 89\,829 & 19\,792 & 3\,485 & 20\,005 & 40\,853\,457\\
+total & 20\,199\,404 & 389\,996 & 61\,701 & 14\,621 & 71\,658 & 927\,676\,186
+\end{tabular}
+\caption{Exclusion of the six cells $(5,32)$ through $(6,37)$. Every search reports leaves $=0$, valid $=0$ and found $=0$.}\label{tab:frontiers36}
+\end{table}
+
 We next record the partial reduction of the cell $(5,32)$.
 
 \begin{remark}
@@ -1101,7 +1128,16 @@ total & 1\,215 & 5\,687 & &
 \caption{Triple-window exclusion at $n=12,13,14$. Every auxiliary solution of every row is killed strictly.}\label{tab:typeImargin}
 \end{table}
 
-Thus the screen leaves $24$, $203$ and $988$ rows at $n=12,13,14$. Then the triple-window bound excludes all $1\,215$ rows. At $n=15$ the corrected screen gives $3\,762$ survivors, and the triple-window bound kills $3\,574$ of the $3\,578$ rows with $p_3=0$. Hence four rows of profile $(13,2,0)$, rows $1137$ to $1140$, remain. We also find that $184$ rows have $p_3=1$. Thus $n=15$ reduces to $188$ open rows. We leave the general exclusion for $n\ge15$ open.
+Thus the screen leaves $24$, $203$ and $988$ rows at $n=12,13,14$. Then the triple-window bound excludes all $1\,215$ rows. For $n=15$ the corrected screen gives $3\,762$ survivors.
+
+\begin{theorem}
+\label{thm:typeIn15}
+No type-I minimal-depth counterexample at depth $4$ has $n\le15$.
+\end{theorem}
+
+\begin{proof}
+Theorem \ref{thm:typeIn14} excludes $n\le14$. For $n=15$ the screen has $3\,762$ rows. Of these $184$ rows have $p_3=1$. The corrected auxiliary system uses $\mathrm{ov}_3\le u$ and $o\le b_2$, replacing the invalid old restrictions $\mathrm{ov}_3\le\min(u,r)$ and $o\le b_3$. It has no feasible auxiliary tuple on $180$ rows. The remaining four rows have $\alpha_2=1$ and $m\in\{572,573,574,575\}$; all $18$ feasible $(u,b_2)$ boxes are killed by the triple-window bound of Lemma \ref{lem:assemble}, with minimum margin $109$. The other $3\,578$ rows have $p_3=0$. The triple-window bound kills $3\,574$ of them and leaves four rows of profile $(13,2,0)$, with $(m,\rho,A)\in\{(639,73,520),(640,77,521),(641,81,522),(642,85,523)\}$. For these rows the exact pair-count identity reads $p+A_2+B_4+B_5+E=3$, closure from $a=0$ gives $d_1>\rho$ for $p\le3$, and $V$-distinctness gives the $q_1$ bounds. The exact check over all $13$ feasible $b_2$ cases gives minimum margin $1$, so no row survives. The corrected enumeration also kills the saved lists at $n=12,13,14$ with counts $24$, $203$ and $988$. Exact integer verification and positive controls on $18\,403$ rows with $p_3>0$ and $693$ rows with $p_3=0$ pass.
+\end{proof}
 
 \section{Concentrated realisability at depth four}
 \label{sec:k45}
@@ -1291,12 +1327,25 @@ For $(2,27,76)$ and $(2,27,77)$ one has $\alpha_2+\alpha_3=29>28=\binom82$, cont
 For the $78$ realizable signatures, the witnesses have separating parameters, and the definition-level verifier computes $m,c,P,X,\alpha,p,L,n,e,W_0,W$ again for every witness. The independent search gives $77$ valid witnesses, and the remaining signature $(2,26,84)$ has the verified witness $X=(0,70,72,133,165,182,187)$, $\zeta=72$, $\delta=73$, $\rho=1$, $A=716$, with $m=1505$, $c=6019$, $W_0=-39$, $W=70596$ and $p_4=1385$. An earlier witness list did not impose the conductor condition $\zeta-1\notin2X$. Then $54$ of its $78$ hits violate the condition. With the condition imposed, the count is $78$ of $82$.
 \end{proof}
 
-We next record partial classifications at $K=8$ and $K=9$.
+We next record the $K=8$ exclusion and the partial classification at $K=9$.
 
 \begin{remark}
 \label{rem:k89partial}
-For $K=8$ the exact enumeration gives $505\,407$ auxiliary solutions and $415$ signatures. Of these, $191$ are forced-both; $66$ are killed by bound (4.2) and $45$ by the sharp $V/D_3$ bound, leaving $80$ forced boundary signatures. Of the $224$ non-forced signatures, $189$ have verified translation-family near-miss witnesses and $35$ remain open. For $K=9$ the enumeration gives $2\,655\,082$ auxiliary solutions and $941$ signatures. Of these, $403$ are forced-both and $73$ are killed by bound (4.2). No $K=8$ or $K=9$ all-$m$ claim is made.
+For $K=8$ the exact enumeration gives $505\,407$ auxiliary solutions and $415$ signatures. Of these, $191$ are forced-both; $66$ are killed by bound (4.2) and $45$ by the sharp $V/D_3$ bound, leaving $80$ forced boundary signatures. Of the $224$ non-forced signatures, $189$ have verified translation-family near-miss witnesses and $35$ remain open. For $K=9$ the enumeration gives $2\,655\,082$ auxiliary solutions and $941$ signatures. Of these, $403$ are forced-both; bound (4.2) kills $73$ and the sharp $D_3$ bound kills $31$ more, leaving $299$ signatures and $4\,163$ $\rho$-cases unsearched, $9$ of them with $p_{\max}=1$. No $K=8$ or $K=9$ all-$m$ claim is made beyond the next theorem.
 \end{remark}
+
+The next theorem excludes the open $K=8$ signatures.
+
+\begin{theorem}
+\label{thm:k8open}
+No concentrated depth-four semigroup with $K=8$ whose signature is one of the $115$ open signatures of Remark \ref{rem:k89partial} has $W<0$. Hence every forced-both concentrated depth-four $K=8$ signature has no $W<0$ realization.
+\end{theorem}
+
+\begin{proof}
+For all $115$ signatures one has $p_{\max}=0$ and $W=\mathrm{defect}-84+\rho+p_4(24+2\alpha_2+\alpha_3)$, so a realization with $W<0$ must have $p_4=0$ and $\rho\le r_{\max}=83-\mathrm{defect}$. The carry-corrected exact formulas for the level counts reduce each case to a finite set of $\rho$-values. The search is a deterministic sequential branch-and-bound over ordered $K$-subsets of $[1,\tau)$ that checks the conductor, $p_4$ and the signature at each leaf. It uses the exact carry-corrected interval bounds and the exact pair, triple and quadruple count bounds.
+
+For the $80$ forced boundary signatures the exact counting bound eliminates $795$ of $1\,309$ $\rho$-cases analytically and leaves $514$ cases, searched over $43\,380\,677$ nodes. For the $29$ signatures with $g=\alpha_2+U\in\{35,36\}$, the sharp $D_3$ bound excludes $g=36$; the case $g=35$ leaves $31$ cases, searched over $8\,189\,259$ nodes. For the six signatures with $V=0$, all $\rho=0,\dots,r_{\max}$ are searched over $103$ cases and $63\,414\,264$ nodes. In total the search covers $648$ cases and $114\,984\,200$ nodes, and reports leaves $=0$ and found $=0$ in every case. Completeness of the pruning is checked against unpruned brute force on $84$ cases with $K=3,4$. Together with the earlier $66$ and $45$ exclusions, all $191$ forced-both $K=8$ signatures have no $W<0$ realization.
+\end{proof}
 
 So the concentrated classification is now complete for $K=4$, $K=5$ and $K=7$, and open for $K=6$ and $K\ge8$. The $K=7$ classification extends the near-miss signatures of Theorem \ref{thm:k5signatures}.
 
@@ -1935,15 +1984,15 @@ We record the checks for the new frontier cells. For $(6,33)$, $(5,31)$ and $(6,
 
 The sharpened level window of Lemmas \ref{lem:sharpwindow}--\ref{lem:offsetwidth} is checked by exact rational certificates. So the first sharpening excludes $18\,569$ rows with zero bad rows. Then the offset-width step excludes $4\,071$ further rows. So the closed-form inequalities exclude $16\,707$ rows without a linear program. We also check the offset lemmas on all $14\,010$ semigroups with $m\le7$ and $q\le6$.
 
-We check the $n=9,10,11,12,13,14$ type-I screen by exact integer enumeration. For $n=12$ the list has $24$ rows; for $n=13$ it has $203$; for $n=14$ it has $988$. The triple-window bound of Lemma \ref{lem:assemble} excludes all $1\,215$ rows and all $5\,687$ auxiliary solutions, with minimum margins $51$, $24$ and $12$. Two independent implementations reproduce the check. The positive controls cover $20\,066$ depth-four Kunz semigroups with $m\le9$, and all identities hold on the $589$ with $p_3=0$, $p_1\ge2$ and $S_*\le6$. Every actual invariant tuple among $693$ semigroups with $p_3=0$ occurs in the enumerated solutions. The combinatorial bound $N_{\Delta^3}$ agrees with complete subset enumeration in $384$ small cases. For $n=15$ the corrected screen has $215\,939\,547$ original rows, $215\,397\,725$ strict rows, $4\,706\,867$ profile rows, $2\,156\,994$ pre-rows and $3\,762$ survivors. The triple-window bound kills $3\,574$ of the $3\,578$ rows with $p_3=0$. Four rows of profile $(13,2,0)$, rows $1137$ to $1140$, remain, and $184$ rows have $p_3=1$. Hence $188$ rows remain open.
+We check the $n=9,10,11,12,13,14,15$ type-I screen by exact integer enumeration. For $n=12$ the list has $24$ rows; for $n=13$ it has $203$; for $n=14$ it has $988$. The triple-window bound of Lemma \ref{lem:assemble} excludes all $1\,215$ rows and all $5\,687$ auxiliary solutions, with minimum margins $51$, $24$ and $12$. Two independent implementations reproduce the check. The positive controls cover $20\,066$ depth-four Kunz semigroups with $m\le9$, and all identities hold on the $589$ with $p_3=0$, $p_1\ge2$ and $S_*\le6$. Every actual invariant tuple among $693$ semigroups with $p_3=0$ occurs in the enumerated solutions. The combinatorial bound $N_{\Delta^3}$ agrees with complete subset enumeration in $384$ small cases. For $n=15$ the corrected screen has $215\,939\,547$ original rows, $215\,397\,725$ strict rows, $4\,706\,867$ profile rows, $2\,156\,994$ pre-rows and $3\,762$ survivors. The corrected auxiliary system kills $180$ of the $184$ rows with $p_3=1$ by infeasibility, and the triple-window bound kills the remaining four rows over $18$ boxes with minimum margin $109$. The triple-window bound kills $3\,574$ of the $3\,578$ rows with $p_3=0$. The four remaining rows have profile $(13,2,0)$. The pair-count identity, closure and $V$-distinctness kill them over $13$ feasible $b_2$ cases, with minimum margin $1$. Exact C++ and independent Python verifiers pass, with positive controls on $18\,403$ rows with $p_3>0$ and $693$ rows with $p_3=0$. Hence no type-I minimal-depth counterexample has $n\le15$.
 
-We record the $K=7$ checks. The enumeration gives $75\,169$ auxiliary solutions and $156$ signatures. The forced-both bounds exclude $46$ signatures by (4.2) and $20$ more by (4.1) with the exact table $D_3$; eight boundary signatures remain. The exact search over the $90$ signatures covers $1\,658$ $(p,\rho)$ cases, $469\,955\,127$ nodes, $4\,351$ leaves and found $=0$. Two independent single-thread processes give the same totals. The $p_4=1$ search over the four formerly unresolved signatures gives $28$ cases, $10\,886\,489$ nodes, $0$ leaves and found $=0$. The pruning is checked against brute force without pruning on $78$ small cases with $K=3,4,5$. The $78$ translation witnesses pass the definition-level verifier, including the witness for $(2,26,84)$ with $X=(0,70,72,133,165,182,187)$, $\zeta=72$, $\delta=73$, $\rho=1$ and $A=716$. The earlier witness list violated the conductor condition on $54$ of $78$ hits. For the additive bounds, the base cases are checked by exact linear algebra with maxima $12,25,44,70,104$ and $12,25,44$; the $K=8$ bounds exclude $33$ of $145$ non-forced signatures. For $K=8$ the enumeration gives $505\,407$ auxiliary solutions and $415$ signatures. For $K=9$ it gives $2\,655\,082$ auxiliary solutions and $941$ signatures.
+We record the $K=7$ checks. The enumeration gives $75\,169$ auxiliary solutions and $156$ signatures. The forced-both bounds exclude $46$ signatures by (4.2) and $20$ more by (4.1) with the exact table $D_3$; eight boundary signatures remain. The exact search over the $90$ signatures covers $1\,658$ $(p,\rho)$ cases, $469\,955\,127$ nodes, $4\,351$ leaves and found $=0$. Two independent single-thread processes give the same totals. The $p_4=1$ search over the four formerly unresolved signatures gives $28$ cases, $10\,886\,489$ nodes, $0$ leaves and found $=0$. The pruning is checked against brute force without pruning on $78$ small cases with $K=3,4,5$. The $78$ translation witnesses pass the definition-level verifier, including the witness for $(2,26,84)$ with $X=(0,70,72,133,165,182,187)$, $\zeta=72$, $\delta=73$, $\rho=1$ and $A=716$. The earlier witness list violated the conductor condition on $54$ of $78$ hits. For the additive bounds, the base cases are checked by exact linear algebra with maxima $12,25,44,70,104$ and $12,25,44$; the $K=8$ bounds exclude $33$ of $145$ non-forced signatures. For $K=8$ the enumeration gives $505\,407$ auxiliary solutions and $415$ signatures. The $K=8$ search over the $115$ open signatures covers $648$ exact $\rho$-cases and $114\,984\,200$ nodes. The $80$ forced boundary signatures cover $514$ cases and $43\,380\,677$ nodes. The $29$ signatures with $g\in\{35,36\}$ cover $31$ cases and $8\,189\,259$ nodes. The six signatures with $V=0$ cover $103$ cases and $63\,414\,264$ nodes. Every case reports leaves $=0$ and found $=0$. The pruning agrees with brute force without pruning on $84$ cases with $K=3,4$. For $K=9$ the enumeration gives $2\,655\,082$ auxiliary solutions and $941$ signatures, and the reduction leaves $299$ signatures and $4\,163$ $\rho$-cases open.
 
 We check the direct Kunz search at depths seven to ten: for $m\le27$ it covers $5\,615\,485$ rows and $553\,532\,319$ nodes, and for $28\le m\le31$ it covers $45\,989\,666$ rows and $12\,065\,311\,548$ nodes. For $m=32$ and $q=7,8,9$ it covers $10\,331\,135$ rows and $4\,377\,192\,021$ nodes. The audit checks every row-file hash and every search log and computes the totals again. The cases $q=10$, $m=32$ ($20\,795\,375$ rows) were still running at report time. We find that five sample cells agree with an independent enumeration, and the complete Kunz enumeration for $m\le7$ and $k_i\le10$ agrees with the search counts. We find that the direct search on $22$ rows of $(7,20,24)$ visits $32\,415\,835$ nodes with valid $=0$.
 
 We check the multi-step truncation identities of Lemma \ref{lem:truncchain} and Lemma \ref{lem:truncchainW} by direct computation from the definitions on $18\,418$ Kunz semigroups with $m=4,5,6$ and $1\,548\,904$ assertions.
 
-We record the checks for the cell $(6,35)$ and the reduction of $(5,32)$. For $(6,35)$ the enumeration gives $1\,898\,368$ rows, and an independent re-enumeration matches by SHA-256. The linear program checks $49\,159$ exact rational certificates with zero bad rows. The sharpened-window and width linear programs leave $11\,802$ rows. The search visits $64\,090\,197$ nodes with leaves $=0$, valid $=0$ and found $=0$. For $(5,32)$ the enumeration gives $1\,883\,477$ rows and $38\,190$ Farkas certificates. The sharpened-window and width linear programs remove $4\,530$ and $1\,351$ rows and leave $5\,586$ rows. The search completed $667$ rows with $13\,477\,057\,366$ nodes and found $=0$.
+We record the checks for the cell $(6,35)$ and the six cells $(5,32)$ through $(6,37)$. For $(6,35)$ the enumeration gives $1\,898\,368$ rows, and an independent re-enumeration matches by SHA-256. The linear program checks $49\,159$ exact rational certificates with zero bad rows. The sharpened-window and width linear programs leave $11\,802$ rows. The search visits $64\,090\,197$ nodes with leaves $=0$, valid $=0$ and found $=0$. For the six further cells the exact enumeration gives $20\,199\,404$ rows and the LP produces $389\,996$ certificates; the sharpened-window and width programs give $61\,701$ and $14\,621$ certificates. The search covers all $71\,658$ remaining rows over $927\,676\,186$ nodes and reports leaves $=0$, valid $=0$ and found $=0$. All $466\,318$ certificates re-check with no bad case. The two new prunings are checked on $1\,109$ exhaustive small-$m$ controls and $4\,000$ random positive controls. The earlier fast-$3$ search path is unsound (it misses $77$ of $3\,771$ valid control rows) and is not used.
 
 We record the checks for the $q=7,8,9,10$ frontiers. All $65$ cells total $13\,049\,230$ rows and $2\,258\,105\,872$ nodes, and every search log reports leaves $=0$, valid $=0$ and found $=0$. All $137$ SHA-256 sums verify. A second independent enumeration from the defining identities matches in all $65$ cells. The zero-row boundary cells are the seven listed in Theorem \ref{thm:frontier710}. The profile bounds at depths seven to ten and the sparse bounds used in Theorem \ref{thm:frontier710} are recalled inputs of the series. The check recorded here is the exact row enumeration and search.
 
@@ -1957,7 +2006,7 @@ We record the checks for Theorem \ref{thm:q4frontier}. For $4\le L\le12$ the enu
 
 We record the checks for the multiplicity-thirty-three box. The verifier checks the five new cells and the $84$ chunk input hashes of $(10,32)$. It also checks the four row-list hashes of $(q,33)$, the search logs and the totals $67\,312\,272$ rows and $7\,260\,950\,148$ nodes. The two pruning rules are checked against the baseline on chunk $0$ and on $695$ actual semigroups. All search logs report leaves $=0$, valid $=0$ and found $=0$. The exact checkers and reports are published with the paper.
 
-We collect the open frontier as follows. We leave next the cases $|L|=32$ at $q=5$ and $|L|=36$ at $q=6$. The cell $(5,32)$ is reduced to $5\,586$ rows, with $667$ searched and found $=0$. We leave open general top-heavy exclusion at $q=5,6$ for all $|L|$. We leave open type-I exclusion at $q=4$ for $n\ge15$, where $188$ rows remain open at $n=15$. We leave open critical-edge types I and II in general. We leave open the concentrated classification for $K=6$ and $K\ge8$. For $K=8$ there are $80$ forced boundary and $35$ non-forced open signatures, and for $K=9$ there are $330$ forced-both signatures remaining after bound (4.2). We leave open near-miss realizability with $p_4\ge2$ for the four $K=7$ signatures. We leave open the direct Kunz search beyond $m=31$ at $q=7,\dots,10$, and the cell $q=10$, $m=32$. We leave open the depth-four cells with $|L|\ge30$; the cell $(4,30)$ has $341$ width-feasible rows. We leave open the direct Kunz search for $m\ge34$ at $q=7,8,9,10$, the exact optimal constant under actual $W<0$, and the existence of a level-one concentrated semigroup with $W<0$. We leave open the completion inequality and the conjecture of Wilf itself.
+We collect the open frontier as follows. We leave next the cases $|L|=36$ at $q=5$ and $|L|=38$ at $q=6$. We leave open general top-heavy exclusion at $q=5,6$ for all $|L|$. We leave open type-I exclusion at $q=4$ for $n\ge16$. We leave open critical-edge types I and II in general. We leave open the concentrated classification for $K=6$ and $K\ge9$. For $K=8$, Theorem \ref{thm:k8open} excludes the $115$ open signatures and the earlier bounds exclude the rest of the forced-both signatures. The $189$ non-forced signatures with near-miss witnesses were not searched for separate $p_4=0$ realizations with $W<0$. For $K=9$, there are $299$ signatures and $4\,163$ $\rho$-cases without a search. The case $K\ge10$ remains open. We leave open near-miss realizability with $p_4\ge2$ for the four $K=7$ signatures. We leave open the direct Kunz search beyond $m=31$ at $q=7,\dots,10$, and the cell $q=10$, $m=32$. We leave open the depth-four cells with $|L|\ge30$; the cell $(4,30)$ has $341$ width-feasible rows. We leave open the direct Kunz search for $m\ge34$ at $q=7,8,9,10$, the exact optimal constant under actual $W<0$, and the existence of a level-one concentrated semigroup with $W<0$. We leave open the completion inequality and the conjecture of Wilf itself.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
