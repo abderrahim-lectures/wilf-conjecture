@@ -14,3 +14,6 @@ All commands run from this directory (`checks/depth10-threshold/`).
 
 
 Version 17 (`v17/README.md`) holds the exact checkers for depth 27, the depth-28 boundary, the three $q=9$ support minima and the $q=4$, $n=4$ window, the depth-3 minima and cell-wise $n=4$ duals, the 41-profile Farey package and the complete Boolean truncation-defect classification. Run `bash verify.sh` from `v17/research/corrected-depth-6/`.
+
+
+Version 18 (`v18/README.md`) holds the depth-28 residual package, the six-profile Farey package and the Lean certificate sources. Run `python3 verify_depth28_v2.py` from `v18/research/corrected-depth-6/depth28/` and `sh run_verify.sh` from `v18/research/corrected-depth-6/farey_m1/`.

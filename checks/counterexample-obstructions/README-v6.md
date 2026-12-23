@@ -5,3 +5,6 @@
 - `m5/` and `m8/` — n=5 local inequality, ballot bounds, the Boolean-cube BI/KB counterexample and rank-3 enumeration: Python and C++ sources.
 - `m3/` — Lean files `Conj4.lean` and `PQ1PairCount.lean` with `run_all.sh`.
 Only sources are kept; logs, binaries, oleans and caches are excluded.
+
+
+Version 11 (`v11/README.md`) closes sparse layer $t=36$ and the $q=9$ layers $\Delta=43$ and $\Delta=44$; run `python3 research/counterexample-construction-7/scripts/verify_t36_dispatch.py` from `v11/`.

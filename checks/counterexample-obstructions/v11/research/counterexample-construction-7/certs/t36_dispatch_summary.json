@@ -1,0 +1,59 @@
+{
+ "K_tail": 18,
+ "Q_tail": 146,
+ "a1": {
+  "b4_killed": 67147,
+  "b4_negative": 2750,
+  "cases": 69897,
+  "job_entries": 626,
+  "surv": 0
+ },
+ "band": [
+  41,
+  145
+ ],
+ "checks_passed": 1309388,
+ "k2df": {
+  "checked": 22989154,
+  "min_margin": 611,
+  "surv": 0,
+  "total": 98739677907
+ },
+ "k2dh": {
+  "Apairs": 31,
+  "atleast4": 99168,
+  "closure_failing": 0,
+  "exact4": 70832,
+  "surv": 0
+ },
+ "k3df": {
+  "l1_closed": 2710,
+  "m8_total": 816805353,
+  "surv": 0,
+  "surv_rows": 2710
+ },
+ "k3dh": {
+  "cases": 8522693,
+  "l2_closed": 1580,
+  "surv": 0,
+  "surv_rows": 1580
+ },
+ "k4df": {
+  "cases": 30347317,
+  "surv": 0
+ },
+ "k4dh": {
+  "cases": 1233538,
+  "l3_closed": 1928,
+  "surv": 0,
+  "surv_rows": 1928
+ },
+ "k5": {
+  "cases": 40047,
+  "closed": 5,
+  "surv": 5
+ },
+ "q_min": 41,
+ "t": 36,
+ "total_residual_SAT_jobs": 0
+}
