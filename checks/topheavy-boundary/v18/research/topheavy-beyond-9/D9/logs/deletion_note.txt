@@ -1,0 +1,21 @@
+External deletion of the read-only prior row-shard inputs (observed, not done by D9/m4).
+Path: research/topheavy-beyond-8/D10_m37_q10/work/m37/shards_rows_q10_m37/
+Originally: 280 shard files s_0000.txt .. s_0279.txt (8,623,036,506 bytes, 139,661,324 rows)
+plus SHA256SUMS (21,560 bytes) and .gen_done.
+Observed at 2026-12-23 06:13:32 UTC: directory contained only .gen_done (0 bytes) and
+SHA256SUMS (21,560 bytes); all 280 s_*.txt files were absent.  Our D9 search driver
+completed s_0088 and s_0089 and then failed starting s_0090 with
+".../shards_rows_q10_m37/s_0090.txt: No such file or directory" at epoch 1798006412
+= 2026-12-23 06:13:32 UTC.  Directory mtime of shards_rows_q10_m37: 2026-12-23 06:13.
+Disk free on the project filesystem: 36 GiB at 04:42 UTC, 53 GiB at 05:39 UTC,
+106 GiB at 06:15 UTC (external freeing of ~70 GiB project-wide).
+D9 had copied no row text (per shared-VM rule: do not duplicate multi-GB row lists;
+reuse saved shards in place).  The full 280-shard deep hash audit had already
+completed live at 2026-12-23 03:06:57 UTC and is saved as logs/deep_shard_audit.out
+(SHA-256 fd739e55d8d408e79b8b77a4e9367c5691647f4ee4420cee2e39ffaa09ea4ca2):
+bad 0 bytes 8623036506 lines 139661324 concat_sha
+670ebbe5cda29d6e4aa3e2101bc2c0318b14e44ee817466826b652caf1b24a20 DEEP_AUDIT_PASS.
+The 50 adopted prior search logs (s_0000..s_0049) and 40 D9-computed logs
+(s_0050..s_0089) are saved in this package; remaining shards s_0090..s_0279 cannot
+be read or searched unless the 139,661,324-row stream is regenerated (prior full
+generation wall 37:59.81, User 301.42s) and re-split.
