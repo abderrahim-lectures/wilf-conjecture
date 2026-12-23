@@ -1,0 +1,163 @@
+{
+ "binary_sha256": "39655c20bae021d7cad59f8bda74a68076cb4d529fecf561e330df0f20cd0707",
+ "campaign": "K11 forced-both",
+ "capped": 0,
+ "complete": true,
+ "duplicates": 0,
+ "foreign": 0,
+ "found": 0,
+ "leaves": 0,
+ "nodes": 48058881,
+ "num_shards": 16,
+ "residual": 0,
+ "search_ready_cases_sha256": "857d68f8014d7c9904c623103e29b4c36b10c3fe01cc5efd931b6d3c9a61c05a",
+ "shards": [
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 2831842,
+   "residual": 0,
+   "sha256": "c9b80e25fc736aeb4930afab9e029904a97fbf1841e530234d5d963a372fbb06",
+   "shard": 0
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 2906327,
+   "residual": 0,
+   "sha256": "f30ffdb04b9f8ebd8d01975cbaba788be17657a7cb89f6fd97116382a1b6223f",
+   "shard": 1
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 2978325,
+   "residual": 0,
+   "sha256": "02c28710950ca4f40f1916080babee4d665164b8270c32a8b8f1d7ff3098af5c",
+   "shard": 2
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 2799461,
+   "residual": 0,
+   "sha256": "7bf7630ecfbf297c668bf4ebed92a99839832d121b7eb795b7e51babf4838ae9",
+   "shard": 3
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 2876564,
+   "residual": 0,
+   "sha256": "0a7cebfae1aaa0d142b065b8cfc0cdedcfe76d54102e275c2bc8cba449f5bb37",
+   "shard": 4
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 2952627,
+   "residual": 0,
+   "sha256": "8cacbc0c5c4870b59fd63f2c8b41f5556ab2b9e6e6f26c2322916459156d4def",
+   "shard": 5
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3025012,
+   "residual": 0,
+   "sha256": "99a21aaac6b36b79e64cf19378d0bf47d22f89e40227dc8365e3f0792960cfb3",
+   "shard": 6
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3019533,
+   "residual": 0,
+   "sha256": "d6be913fdb72bee2839eced554e4ed7f2b67cadaecc7fe0047fb06a33c03f51c",
+   "shard": 7
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3100785,
+   "residual": 0,
+   "sha256": "135bb501127f64472013d5a66ba505807ffa677cd0b2c018d9828c633f60dc63",
+   "shard": 8
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3180271,
+   "residual": 0,
+   "sha256": "ff2545e1b3afd639ed6d97124a83e2e5ba860abea00216dab9882d5b8e382ab6",
+   "shard": 9
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3257020,
+   "residual": 0,
+   "sha256": "87d0c31415da28f8a202cda7b9d171a00c21549e626bdf80fc229eda3f0722be",
+   "shard": 10
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 2975437,
+   "residual": 0,
+   "sha256": "717949c13ef88cac704c88da9cf549f89320f1195334bbaa18dd54df07011c58",
+   "shard": 11
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3052838,
+   "residual": 0,
+   "sha256": "5a9e39a578afca1ec7a62794509b60b1fd5862037eb2ea8b9dda6420ed085061",
+   "shard": 12
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3132668,
+   "residual": 0,
+   "sha256": "5ba8d01a023beb0a67dc19231d974a30da02e46037134c8952e0eeb94f798261",
+   "shard": 13
+  },
+  {
+   "capped": 0,
+   "done": 2918,
+   "expected": 2918,
+   "nodes": 3211735,
+   "residual": 0,
+   "sha256": "7f41c9267884aec8ba0f80bbc36a8ef101827681d50ab133c561b418832bd4dd",
+   "shard": 14
+  },
+  {
+   "capped": 0,
+   "done": 2917,
+   "expected": 2917,
+   "nodes": 2758436,
+   "residual": 0,
+   "sha256": "5da87bd3c6773c08327b1d5fca3fbc8082b62dcc1ad05414d2ff8ac1af2e2aef",
+   "shard": 15
+  }
+ ],
+ "source_sha256": "129806a2079b7b5511a6b5c7ee936f561e07890ff16a877de642fe70359e72a2",
+ "total_cases": 46687,
+ "unique_completed": 46687
+}
