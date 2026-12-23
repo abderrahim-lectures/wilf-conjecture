@@ -1,0 +1,28 @@
+# kunz_scan exact depth q=27 m=2..7
+m=2 q=27 count=1 minSlack(W0-B)=0 minW0=0 maxW0=0 minW=0 negW0=0 failB=0 negW=0
+  n=1 count=1 minSlack=0 minW0=0
+m=3 q=27 count=28 minSlack(W0-B)=0 minW0=0 maxW0=26 minW=0 negW0=0 failB=0 negW=0
+  n=1 count=2 minSlack=0 minW0=0
+  n=2 count=26 minSlack=144 minW0=0
+m=4 q=27 count=847 minSlack(W0-B)=0 minW0=0 maxW0=78 minW=0 negW0=0 failB=0 negW=0
+  n=1 count=3 minSlack=0 minW0=0
+  n=2 count=112 minSlack=144 minW0=0
+  n=3 count=732 minSlack=1635 minW0=6
+m=5 q=27 count=14949 minSlack(W0-B)=0 minW0=0 maxW0=156 minW=0 negW0=0 failB=0 negW=0
+  n=1 count=4 minSlack=0 minW0=0
+  n=2 count=201 minSlack=144 minW0=0
+  n=3 count=2774 minSlack=1635 minW0=6
+  n=4 count=11970 minSlack=12297 minW0=12
+m=6 q=27 count=378491 minSlack(W0-B)=0 minW0=0 maxW0=260 minW=0 negW0=0 failB=0 negW=0
+  n=1 count=5 minSlack=0 minW0=0
+  n=2 count=424 minSlack=144 minW0=0
+  n=3 count=9885 minSlack=1635 minW0=6
+  n=4 count=86663 minSlack=12297 minW0=12
+  n=5 count=281514 minSlack=75770 minW0=20
+m=7 q=27 count=6062427 minSlack(W0-B)=0 minW0=0 maxW0=390 minW=0 negW0=0 failB=0 negW=0
+  n=1 count=6 minSlack=0 minW0=0
+  n=2 count=560 minSlack=144 minW0=0
+  n=3 count=17445 minSlack=1629 minW0=0
+  n=4 count=243824 minSlack=12297 minW0=12
+  n=5 count=1614155 minSlack=75770 minW0=20
+  n=6 count=4186437 minSlack=403500 minW0=30

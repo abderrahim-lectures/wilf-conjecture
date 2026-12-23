@@ -1,0 +1,19 @@
+{
+ "cap_duals": {
+  "min_slack_minus_bound": "0",
+  "passed": 175,
+  "records": 175,
+  "sha256": "b5411835caff175430667f48dcc6cf131532b5b3da201c900c68ab7a1bbd0966"
+ },
+ "cap_table_ext": {
+  "jmin_q3_formula_ok": false,
+  "records": 19228,
+  "residual_totals_q23_26": [
+   2204,
+   2642,
+   3608,
+   2916
+  ],
+  "sha256": "e134bcc80a43dac1dcc05ee236d83a9a994bdb5c55d0f128aed05a66de42c798"
+ }
+}

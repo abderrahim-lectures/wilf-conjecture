@@ -1,0 +1,51 @@
+{
+ "layers": [
+  {
+   "calls": 286875,
+   "counts": {
+    "A": 3482,
+    "B": 172686,
+    "K": 44810,
+    "U": 65897
+   },
+   "delta": 41,
+   "full_sha256": "e8b4161c08ec7c8729fc17acaed489376bbb327f6e6205cffe397d3f077f6cf8",
+   "hits": 13572,
+   "mismatches": [],
+   "partitions": 11014,
+   "record_diffs": 0,
+   "status": "PASS",
+   "timings": {
+    "groups_bounds_status_s": 207.28,
+    "hit_enumeration_s": 14.14,
+    "total_s": 222.76
+   }
+  },
+  {
+   "calls": 428410,
+   "counts": {
+    "A": 5516,
+    "B": 254956,
+    "K": 66672,
+    "U": 101266
+   },
+   "delta": 42,
+   "full_sha256": "2db294af19b0bad9b3b722c3fc93e15075e7c43611098e7515b11854cb6d6145",
+   "hits": 17779,
+   "mismatches": [],
+   "partitions": 12446,
+   "record_diffs": 0,
+   "status": "PASS",
+   "timings": {
+    "groups_bounds_status_s": 305.64,
+    "hit_enumeration_s": 25.17,
+    "total_s": 332.86
+   }
+  }
+ ],
+ "mismatches": [],
+ "status": "PASS",
+ "timings": {
+  "total_s": 555.9
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "elapsed_seconds": 5.5,
+ "result": {
+  "A1_branch": {
+   "L1_killed": 1735,
+   "bm_nonzero": 1735,
+   "cases": 52395,
+   "closure_bm": 1735,
+   "remaining": 0
+  },
+  "K3DH_L2": {
+   "killed": 915,
+   "residual": 0,
+   "residual_sample": [],
+   "total": 915
+  },
+  "K3_L1": {
+   "killed": 1658,
+   "residual": 0,
+   "residual_sample": [],
+   "total": 1658
+  },
+  "K4DH_L3": {
+   "killed": 1184,
+   "residual": 0,
+   "residual_sample": [],
+   "total": 1184
+  }
+ },
+ "status": "M5 ANALYTIC LEMMAS AUDIT DONE"
+}

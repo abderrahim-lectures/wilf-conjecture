@@ -1,0 +1,27 @@
+{
+ "Delta": 43,
+ "filter": "exact per-target-level/region potential-pair capacity primitive lower bound + reflection duality",
+ "input_baseline": {
+  "A": 8016,
+  "B": 368680,
+  "K": 96519,
+  "residual": 152280,
+  "source": ".ultramath/smxym6ggh/m2/certs/delta43_presat_summary.json"
+ },
+ "kill": 105382,
+ "kill_P": 104927,
+ "kill_PR": 455,
+ "kill_fraction": "105382/152280",
+ "partition_scan": {
+  "hits": 26460,
+  "partitions": 14008
+ },
+ "rows": 152280,
+ "sha256": {
+  "certs/arith_kill_delta43.jsonl": "a5e7f4427d4de36e05d39b1d260224679e402d2bab032e9527da2988628adac9",
+  "certs/arith_surv_delta43.jsonl": "939da99d31c5479ce212918fbbd597a6b0389266738cd19e00a7665db3233b93",
+  "logs/filter_scan.log": "5b89f6e7ed4926159a9f63e6a46eab5b1a44b6ced0d3307adb777fda60e94159",
+  "work/alive_input.tsv": "c3fd6ffd4907243dd4308376316dff7d8706371f2eec87e41e77d9eb19d178a6"
+ },
+ "survivors": 46898
+}

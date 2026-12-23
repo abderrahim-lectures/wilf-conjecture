@@ -1,0 +1,23 @@
+{
+ "a1_stats": {
+  "b4_killed": 50660,
+  "cases": 52395,
+  "closure_killed": 288,
+  "impossible": 1184
+ },
+ "counts": {
+  "A1_Bmatch": 30,
+  "A1_SAT_jobs": 282,
+  "DH_Bmatch": 1132,
+  "DH_SAT_jobs": 563,
+  "DH_parity": 1537,
+  "K3_Bmatch": 93,
+  "K3_SAT_jobs": 1115,
+  "K3_closure": 766,
+  "K5": 4
+ },
+ "elapsed_seconds": 20.3,
+ "status": "T35 SETTLE JOB AUDIT PASSED (current B_match rules)",
+ "total_cnf_tasks": 43861,
+ "total_jobs": 1960
+}

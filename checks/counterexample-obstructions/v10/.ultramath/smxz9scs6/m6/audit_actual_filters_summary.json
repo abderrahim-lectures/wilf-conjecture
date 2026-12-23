@@ -1,0 +1,51 @@
+{
+ "bounds_groups": 1398,
+ "by_m": {
+  "4": {
+   "alloc_checked": 106,
+   "kunz": 395,
+   "pq1": 58,
+   "q9": 106,
+   "sumset_checked": 106,
+   "unique_bounds_groups": 26
+  },
+  "5": {
+   "alloc_checked": 684,
+   "kunz": 2064,
+   "pq1": 336,
+   "q9": 684,
+   "sumset_checked": 684,
+   "unique_bounds_groups": 70
+  },
+  "6": {
+   "alloc_checked": 6148,
+   "kunz": 15498,
+   "pq1": 2517,
+   "q9": 6148,
+   "sumset_checked": 6148,
+   "unique_bounds_groups": 233
+  },
+  "7": {
+   "alloc_checked": 345,
+   "kunz": 79086,
+   "pq1": 13571,
+   "q9": 35648,
+   "sumset_checked": 336,
+   "unique_bounds_groups": 518
+  },
+  "8": {
+   "alloc_checked": 2750,
+   "kunz": 557361,
+   "pq1": 95293,
+   "q9": 280809,
+   "sumset_checked": 2862,
+   "unique_bounds_groups": 1398
+  }
+ },
+ "delta41_examples_checked": 9,
+ "elapsed_seconds": 147.1,
+ "kdc_tuples": 21,
+ "mmax": 8,
+ "status": "ALL ACTUAL-VECTOR FILTER AUDIT CHECKS PASSED",
+ "total_pq1": 111775
+}

@@ -1,0 +1,17 @@
+{
+ "Delta": 44,
+ "counts": {
+  "plain_unsat": 30,
+  "unsat": 30
+ },
+ "cpu_ns_per_call_floor": 1043279736,
+ "engine_cpu_ns": 9431831314,
+ "engine_cpu_ns_per_call_floor": 314394377,
+ "plain_cpu_ns": 21866402910,
+ "residual_calls": 223530,
+ "residual_cpu_ns_lower_estimate": 233204319552002,
+ "residual_engine_cpu_ns_extrapolated": 70276575120614,
+ "sample_count": 30,
+ "sample_selection": "double-15-even",
+ "total_cpu_ns": 31298392102
+}

@@ -1,0 +1,16 @@
+{
+ "A": 8016,
+ "B": 368680,
+ "Delta": 43,
+ "K": 96519,
+ "bound_sample_groups": 300,
+ "bound_sample_values": 1800,
+ "calls": 625495,
+ "elapsed_seconds": 374.7,
+ "hits": 26460,
+ "m2_kdc_sample_checked": 2000,
+ "partitions": 14008,
+ "residual": 152280,
+ "residual_list_sha256": "f3b25679bdb4252bb34be63e4a755bfa59e7468a30809f50d9a14749a6f32b4f",
+ "status": "INDEPENDENT DELTA43 PRESAT AUDIT PASSED"
+}

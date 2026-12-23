@@ -1,0 +1,38 @@
+{
+ "elapsed_seconds": 0.78,
+ "k2df_independent": {
+  "checked": 14188770,
+  "closure_failing": 6796087491,
+  "closure_holding": 78657879174,
+  "total_shapes": 85453966665,
+  "ub_pruned": 6781898721
+ },
+ "k2df_log": {
+  "A1kill": 18,
+  "checked": 14188770,
+  "closure_failing": 6796087491,
+  "closure_holding": 78657879174,
+  "maxpa_checked": 11,
+  "min_B4_bound": 602,
+  "q_closure": 143,
+  "survivors": 0,
+  "total_k2df_shapes": 85453966665,
+  "ub_pruned": 6781898721
+ },
+ "k2dh_independent": {
+  "Apairs": 29,
+  "closure_failing_checked": 0,
+  "closure_holding_killed": 54613,
+  "partitions": 54613,
+  "survivors": 0
+ },
+ "k2dh_log": {
+  "Apairs": 29,
+  "B3_killed": 0,
+  "closure_failing_checked": 0,
+  "closure_holding_killed": 54613,
+  "partitions": 54613,
+  "survivors": 0
+ },
+ "status": "T35 D4 K2DF/K2DH AGGREGATE AUDIT PASSED"
+}
