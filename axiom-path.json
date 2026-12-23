@@ -20941,7 +20941,8 @@
    "name": "Lean 4 kernel proof of rational LP dual weak duality and integrality step (m7)",
    "refs": [],
    "statement": "In Lean 4/Mathlib (lean/DualSoundness.lean, no sorry): for x>=0 satisfying A x <= u and y<=0 with A^T y <= c, const + sum_i y_i u_i <= const + sum_j c_j x_j (DualCert.dual_bound), its denominator-cleared form dual_bound_scaled for y_i=w_i/L, L>0, w_i<=0, and nonneg_of_gt_neg_one: z integer, z>=r rational, r>-1 => z>=0. These are the exact arithmetic facts used by all cellwise/free dual certificate verifiers.",
-   "status": "proved"
+   "status": "proved",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/corrected-depth-6/lean_m7/lean/DualSoundness.lean"
   },
   {
    "depends_on": [
@@ -20954,7 +20955,8 @@
    "name": "Native Lean exact certificate verifier (all-variable dual feasibility) for depth-27 and depth-28 packages (m7)",
    "refs": [],
    "statement": "Native Lean CertCheck (own model builder, exact Int/Nat, checks all N variables and stored LB) results: q27 residual records=4630 free=2086 cell=2544 profiles=2092 bad=0 maxRows=12072 maxNY=11122 minLB=14; q27 boundary records=204 profiles=51 bad=0 minLB exact fraction ~2.101808107e12; q28 residual merged records=3397 free=2017 cell=1380 profiles=2020 bad=0 maxRows=22650 maxNY=20464 exact minLB=30; q28 boundary records=212 profiles=53 bad=0 exact minLB fraction ~8.315e12. Also pkgcheck q27 coverage 4048=2092+1956 (min margin 293317/30030), boundary 51x4 coarse cells, 424 fine containment; pkgcheck q28-margin universe4984 kept2651 all margins match; exact Python set check 2020 certified + 631 open = 2651 disjoint. Fixed local verifier loop to check all variables.",
-   "status": "checked"
+   "status": "checked",
+   "lean_url": "https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/research/corrected-depth-6/lean_m7/lean/CertCheck.lean"
   },
   {
    "depends_on": [
