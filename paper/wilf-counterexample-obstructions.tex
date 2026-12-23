@@ -1802,8 +1802,10 @@ We next close the two layers at depth nine.
 
 \begin{theorem}
 \label{thm:q9L54}
-Every minimal-depth counterexample to the conjecture of Wilf with $p_q=1$ and $q=9$ has $|L|\ge54$ ($\Delta\ge45$). The layers $\Delta=43$ and $\Delta=44$ are closed.
+Every minimal-depth counterexample to the conjecture of Wilf with $p_q=1$ and $q=9$ has $|L|\ge54$ ($\Delta\ge45$). The layers $\Delta=43$ and $\Delta=44$ left open by Theorem \ref{thm:pq9frontier52} are closed.
 \end{theorem}
+
+This theorem closes the two layers that Theorem \ref{thm:pq9frontier52} left open.
 
 \begin{proof}
 The pre-SAT census of $\Delta=43$ gives $14\,008$ partitions, $26\,460$ hits and $625\,495$ calls, with $152\,280$ residual calls; the capacity and reflection filter leaves $46\,898$ survivors. For $\Delta=44$ the census gives $15\,761$ partitions, $33\,947$ hits and $901\,722$ calls, with $223\,530$ residual calls; the filter leaves $74\,027$ survivors. Both filter steps are re-derived from the definitions in an independent C++ audit.
