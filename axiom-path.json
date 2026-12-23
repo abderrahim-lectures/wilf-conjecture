@@ -21615,6 +21615,73 @@
    ],
    "refs": [],
    "lean": "research/topheavy-beyond-9/D8/run_all.sh"
+  },
+  {
+   "id": "check_tb10_d10_k11_k12_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "D8 independent verification of D10 saved-only and K11/K12 saved data",
+   "statement": "Coordinator/D8 ran bash research/topheavy-beyond-9/D10/run_all.sh --saved-only (exit 0, D10_RUN_ALL_PASSED; SHA256SUMS OK afterwards): K=10 43,906 cases / 5,087,243 nodes leaves=found=0 with 9/9 rerun byte-identical; K11 fresh-stream reproduction record 9a96d2f4... and six files byte-identical; K11 nonforced reduction re-derived 148,260->137,188->129,065 cases/2,586 sigs; K11 wall sample 101/101 cases 280,655 nodes zero; K12 internal consistency. D8 independent audit (research/topheavy-beyond-10/D8/scripts/audit_k11_k12.py, K11_K12_AUDIT_PASSED): all 14 K11/K12 data hashes + 7 D3 table hashes match; K11 4,015 sigs / 214,868 tuples / 55,857,478 raw solutions = 1,323 forced + 2,692 nonforced; K11 forced-both files 1,172 sigs / 46,687 p4=0 cases / 627,998 allowed lines (max 95), nonforced files 129,065 cases / 2,586 sigs / 2,016,823 allowed lines (max 169; p4 120,345/8,708/12); K11 independent Lemma 1-3 reduction matches D10 JSON. K12 7,824 sigs / 711,686 tuples / 234,358,112 raw solutions = 2,247 forced + 5,577 nonforced; saved K12 forced-both files 2,037 sigs / 116,858 cases (p4 0:116,345, 1:513) / 2,122,287 allowed lines (max 200); independent K12 nonforced reduction matches D10 JSON: raw 391,621 -> D3gen 362,823 -> range 348,219 cases / 5,421 sigs (p4 319,407/28,345/467). Recorded raw K12 stream SHA 70dd041b8436d0120351eac5b22d20458894e18f4088234b058bfe7e0d616b79 is audited as a claimed record only, NOT re-enumerated.",
+   "depends_on": [
+    "check_tb9_d10_k11_k12_audit",
+    "lem_tb9_k10_nonforced_bounds"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/D8/scripts/audit_k11_k12.py"
+  },
+  {
+   "id": "thm_tb10_q5_L_ge_39",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Every minimal-depth counterexample at depth q=5 satisfies |L|>=39 (m3/m7/m6/D8)",
+   "statement": "Cell (q,|L|)=(5,38) excluded. Full necessary-condition enumeration 13,310,588 rows (SHA 47fdf4772d3af4123d35e6c2b594cc1743ed12f5046d54b005cc2e6f841053ce); 167,939 keys = 164,475 exact Fraction LP certificates + 3,464 survivor keys -> 56,258 LP-survivor rows SHA 17078eb1...; all 8 sharp chunks 18,951 exact certificates + 37,307 sharp-feasible; width input 39,858 rows = 9,433 exact width certificates + 30,425 width-feasible rows (SHA a72ee2b5e316a59b6cf7658f06430523c7ad4e8ce911d863b019ec54840668e6; width_fail empty); global partition 56,258 = 16,400 sharp c00..c05 certs + 9,433 width certs + 30,425 width-feasible. Exact search_v7 (source SHA 6face1e5..., binary SHA 43448e5e...) over all 30,425 rows in 929 deterministic chunks (0..71 of 125 rows; 72..928 of 25 rows; chunk manifest SHA 5b956afd..., all chunk inputs SHA-verified and concatenation byte-identical to width-feasible file; 30,425 distinct keys): 929/929 chunks DONE, rows=30,425, nodes=4,296,202,453, leaves=0, valid=0, found=0, no residual; canonical row SHA 8797543cd4f419c8c099444a4f7ca21a9a3bd4e6b341d46f4dd0565c1b1eddaf; merged log SHA 681e42777ebbaa073a5af50a9040ed636d258d753ca57949152e04dbd9bae7fe; chunk_stats SHA b9a5f5e1.... Exact Fraction certificate checks bad=0; positive controls unchanged (1,109+2,000+2,000 rows pruned/unpruned row-equal; actual L=38 50-row sample (58871,0,0,0)). Combined with accepted exclusions at q=5 for |L|<=37, every minimal-depth counterexample at depth q=5 satisfies |L|>=39.",
+   "depends_on": [
+    "thm_tb7_q5_L_ge_38",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search",
+    "lem_tb5_search_v7_prunings"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-9/D5_q5_L38/scripts/verify_all.py"
+  },
+  {
+   "id": "check_tb10_d5_q5_L38_complete",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator/D8 exact verification of the completed (5,38) exclusion package",
+   "statement": "D8 ran bash research/topheavy-beyond-9/D5_q5_L38/run_all.sh --saved-only (exit 0, D5_Q5_L38_VERIFY_PASSED, manifest entries=2188, RUN_ALL_PASSED): 164,475 LP + 18,951 sharp + 9,433 width exact Fraction certificates bad=0; global partition exact; AUDIT search completed_chunks=929/929 rows=30425 nodes=4296202453 leaves=0 valid=0 found=0 residual_chunks=0 residual_rows=0 canonical_sha256=8797543c... log_sha256=681e4277.... Also ran bash research/topheavy-beyond-10/D5_38/verify_d5_38_completion.sh (exit 0, D5_38_COMPLETION_PASSED: 929 chunks, 30,425 rows, 4,296,202,453 nodes zero, range 544..928 chunks=385 rows=9625 nodes=882693088, all hashes) and bash research/topheavy-beyond-10/D5D9_verify/run_all.sh --saved-only (exit 0, D5_INDEPENDENT_VERIFY_PASSED: source/artifact hashes, manifest coverage 929/30,425 unique keys, all chunk outputs exact, merge files exact, live sample50=(50,58871,0,0,0), live chunk_000 rerun 125 rows/175,175 nodes exact, pruned/unpruned 1,109 rows v7=(1109,44775,11774,3771,0) vs unpruned=(1109,47360,11774,3771,0)). D8 independent aggregator (research/topheavy-beyond-10/D8/scripts/aggregate_runs.py) independently matched chunks=929/929 rows=30,425 nodes=4,296,202,453 zeros and canonical row SHA 8797543c....",
+   "depends_on": [
+    "thm_tb10_q5_L_ge_39"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/D5_38/verify_d5_38_completion.sh"
+  },
+  {
+   "id": "check_tb10_d5_reduce",
+   "kind": "example",
+   "status": "checked",
+   "name": "Negative structural-reduction tests for cell (5,38) and independent completeness audit",
+   "statement": "D5_reduce package: no enumeration-preserving symmetry/dominance reduction was found between chunks 159..543 and 0..158. Independently verified: all 30,425 search keys distinct (0 duplicates), lvl1 necessary-condition check pass=30,425 fail_lvl1=0 (empty fail list SHA e3b0c442...), rho-node monotonicity fails on 1,042 of 2,460 groups (explicit descent alpha=(0,3,5,14), p=(3,5,0), alpha_q=62, p_q=0, m=85: nodes 1166 at rho=68 vs 1161 at rho=69), search_v8/v9 sound pruning experiments identical node totals (chunk_007 1,645,457; chunk_014 4,407,740; chunk_644 15,990,723). Independent exact completeness audit verifies all 929 chunk hashes/outputs, 30,425 rows, 4,296,202,453 nodes zero, canonical SHA 8797543c..., merged log SHA 681e4277..., stats SHA b9a5f5e1...; live search_v7 rerun on chunk_000 gives nodes=175,175 exact; tampered copies (one node count or found=1) rejected. Runs bash research/topheavy-beyond-10/D5_reduce/run_all.sh -> D5_REDUCE_RUN_ALL_PASSED.",
+   "depends_on": [
+    "thm_tb10_q5_L_ge_39"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/D5_reduce/run_all.sh"
+  },
+  {
+   "id": "check_tb10_engine_audit",
+   "kind": "example",
+   "status": "checked",
+   "name": "Independent engine-correctness audit: fresh references vs D5/D9/K11 production engines",
+   "statement": "Fresh integer-only reference implementations vs production binaries on small controls, ENGINE_AUDIT_PASSED. D5 search_v7 (SHA 43448e5e...): canonical chunk_000 125 rows exact row-by-row nodes=175,175 leaves=valid=found=0; positive_rows 1,109 rows v7 nodes=44,775 leaves=11,774 valid=3,771 found=0 vs unpruned 47,360 same leaves/valid/found, row-by-row agreement with reference. D9 fast_search (SHA 72f4d068...): q=4,m=20 72 rows mode1 nodes=17,647 mode0 nodes=17,849 zeros exact vs reference; canonical q=10,m=37 2000-row prefix nodes=53,650 leaves=valid=found=0, 12 single-row samples exact, deterministic rerun; genuine q=10 25 rows nodes=8,236 leaves=140 valid=61 found=0 row-by-row. K11 search_k11_gen (SHA 39655c20...): brute controls m=24..25 rho<=4 independent reference 92 realizations / 6 sig groups / 6 tuple groups; ALLOW=NONE nodes=6,299 leaves=103 found=92 per-key exact and byte-identical to D10 brute_out_none; allowed-tuple nodes=3,793 leaves=92 found=92; shifted-W allowed rejects all (nodes=3,527 leaves=found=0); 6-shard idx%6 concatenation byte-identical to full run and resume processed=0 skipped=1; canonical nonforced sample head 5 cases nodes=59,201 leaves=found=0 byte-identical. Fresh source rebuilds: fresh_search_v7 (43448e5e...), fresh_unpruned_search (b8d23c23...), fresh_search_k11_gen (39655c20...) byte-identical to production; fresh fast_search/gen_rows_stream/verify_rows reproduce control outputs exactly (timings excluded). No new exclusion claim in this audit.",
+   "depends_on": [
+    "thm_tb9_K10_all2043_no_Wneg",
+    "thm_tb10_q5_L_ge_39"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/engine_audit/verify_engine_audit.py"
   }
  ]
 }
