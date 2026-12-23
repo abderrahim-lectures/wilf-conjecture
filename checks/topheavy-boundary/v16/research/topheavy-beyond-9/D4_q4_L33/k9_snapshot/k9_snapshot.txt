@@ -1,0 +1,24 @@
+K9_SHARDS_SNAPSHOT (read-only independent aggregation; exact integer checks)
+cases_sha256=35e2e9e64b506a6cd36c59d9d8c5888dc20f2db3a7d6648473f1a0aa5986a48f allowed_sha256=f959195c8b9f3fa469de58f5395d8e66b30302b1771c771cd641a38849a59b6e
+CASES_AND_ALLOWED_SHA_OK
+cases_total=13434 distinct=13434 duplicate_case_keys=0 allowed_keys=13829
+shard_sizes=0:840,1:840,2:840,3:840,4:840,5:840,6:840,7:840,8:840,9:840,10:839,11:839,12:839,13:839,14:839,15:839
+FILE D1/outputs/shards file=shard_00_of_16.txt bytes=15248 sha256=8c5a3f5aa30d9d48adb19d490eb3e26ca3f39a9863e5c65df05407e54ec53d15 raw_lines=150 unique_keys=150 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D1/outputs/shards file=shard_01_of_16.txt bytes=12369 sha256=f86e06fc914c1d2df16c5cae029625806d33645d320fb36daaf801119791c00d raw_lines=123 unique_keys=123 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D1/prior_D5A_raw file=shard_00_of_16.txt bytes=12650 sha256=32d4774e653a4523c18dfe1acc9745ac947c2a54de35216239983f20a16b0a62 raw_lines=126 unique_keys=126 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D1/prior_D5A_raw file=shard_01_of_16.txt bytes=12369 sha256=f86e06fc914c1d2df16c5cae029625806d33645d320fb36daaf801119791c00d raw_lines=123 unique_keys=123 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D2/outputs/shards file=shard_08_of_16.txt bytes=31405 sha256=15adb90a15866d928d8df9cf39137889327fbdca351360cbe7f40e0125edfacf raw_lines=310 unique_keys=310 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D2/outputs/shards file=shard_09_of_16.txt bytes=15716 sha256=091f271b8752669787cc4f29c1c61030d71a2c6ee433d4dcde55a81c9a3b08ab raw_lines=153 unique_keys=153 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D2/prior_raw file=shard_08_of_16.txt bytes=18281 sha256=7f4e09245f07b111c5c9c98566deb222f2e611fc5c8b4caf7690d73e39e42dbc raw_lines=178 unique_keys=178 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D2/prior_raw file=shard_09_of_16.txt bytes=15716 sha256=091f271b8752669787cc4f29c1c61030d71a2c6ee433d4dcde55a81c9a3b08ab raw_lines=153 unique_keys=153 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D3/adopted_prior file=shard_00_of_16.txt bytes=12650 sha256=32d4774e653a4523c18dfe1acc9745ac947c2a54de35216239983f20a16b0a62 raw_lines=126 unique_keys=126 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D3/adopted_prior file=shard_01_of_16.txt bytes=12369 sha256=f86e06fc914c1d2df16c5cae029625806d33645d320fb36daaf801119791c00d raw_lines=123 unique_keys=123 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D3/adopted_prior file=shard_08_of_16.txt bytes=18281 sha256=7f4e09245f07b111c5c9c98566deb222f2e611fc5c8b4caf7690d73e39e42dbc raw_lines=178 unique_keys=178 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D3/adopted_prior file=shard_09_of_16.txt bytes=15716 sha256=091f271b8752669787cc4f29c1c61030d71a2c6ee433d4dcde55a81c9a3b08ab raw_lines=153 unique_keys=153 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+FILE D3/outputs/shards file=shard_11_of_16.txt bytes=12231 sha256=d06337b048b96fb73f12d2cc8b627ac1fa812e415b1ec3bc6e5d9802975f2539 raw_lines=122 unique_keys=122 dup_lines=0 bad=0 capped=0 not_in_shard=0 not_in_allow=0 fragment=no status=OK
+MEMBER_KEYS D1=273 D2=463 D3=122
+TOTAL raw_lines=2018 duplicate_lines=0 unique_keys=858 total_nodes=273507987 ok_files=13/13
+COVERAGE 0:150/840 1:123/840 2:0/840 3:0/840 4:0/840 5:0/840 6:0/840 7:0/840 8:310/840 9:153/840 10:0/839 11:122/839 12:0/839 13:0/839 14:0/839 15:0/839
+COMPLETE_SHARDS 
+GLOBAL_COMPLETE 0
+RESIDUAL_OPEN_KEYS 12576

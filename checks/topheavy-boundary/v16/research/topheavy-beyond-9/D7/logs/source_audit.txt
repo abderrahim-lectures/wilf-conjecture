@@ -1,0 +1,14 @@
+SOURCE_AUDIT q=7 L=42 package research/topheavy-beyond-9/D7
+Accepted prior D4 package: research/topheavy-beyond-7/D4/src
+Partial beyond-VIII package: research/topheavy-beyond-8/D4_q7_L42/src
+701758d8630aef7a4c585e29b44725fc3e1eb4aab1e5b64049bd2dcd1bdd80e0  src/enum_m7.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+b63c3d981f41f72714c4e9674f1838ec6f5f2e7ac57ca5608a77346528ff1892  src/indep_enum_m7.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+ca3953f5ea1767005fcfe7b012ab8eec956b0636a7c2fa4ceced2572426268c2  src/indep_enum_fast.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+28444c869e4faab6dddc575d424e4bbe48da8d138715500944300e18fc96853b  src/verify_rows.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+fc2ec80b3267a50e2b59cafee96dc2ee77461fbbb15a3e90cf2e141b6cb93cb5  src/indep_search_unpruned.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+6face1e528084f1cf3a7689f0187c4bf077db344d4bf138a70cb16831892269c  src/search_v7_m1_original.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+131d48d0d08104dd948142cb9a8379f16d78bc6824ae1c5b0e5dc27ccc5d58ff  src/search_pruned.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+6ff2b6ab91ed235dcf9aa81dfae0ce93ca3ef25758eb82d10a4bfae3f6845425  src/check_rep_bound.cpp  IDENTICAL_TO_ACCEPTED_D4_AND_D4_q7_L42
+aggregate.py differs from accepted D4 only in LIST_SHA (L41 -> L42 SHA); LIST_ROWS etc. adapted
+run_shards.sh, make_sha.py, check_controls.py, row_stats.py: make_sha docstring adapted; run_shards/check_controls/row_stats unchanged from D4_q7_L42
+LIST_SHA 2cc41a618fd59ae939e6d150625c91078ddf45d12f5e4cb89c8911b65639dbf2  list/sigs_q7_L42.txt
