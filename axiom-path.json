@@ -21008,9 +21008,9 @@
    "id": "thm_cd6_farey_m1_47_resolved",
    "kind": "theorem",
    "lean": "research/corrected-depth-6/farey_m1/REPORT.md",
-   "name": "Farey exceptions: 47 of 148 resolved (m7 41 + m1 6), 66 remain open; q=7 complete",
+   "name": "Farey exceptions: m7+m1 close 47 of the 113 open-after-depth-4 profiles (82 of 148 resolved incl. earlier 35); 66 remain open; q=7 complete",
    "refs": [],
-   "statement": "For every profile in the 6-profile m1 extension (q7 n5 p=(1,4,0^5) indz B&B; q8 n6 p=(3,3,0^5),(4,2,0^5); q11 n4 p=(1,2,1,0^7),(2,1,1,0^7); q12 n4 p=(3,0,1,0^8) mixed aug/indz cellwise) W_0(S)-rho >= H(q,n) for every semigroup of that profile: exact rational dual/Farkas certificates over all Farey cells give exact LB > H-1, and integrality gives >=H. Combined with m7 41 and corrected-depth-4 35, 47 of the 148 profiles are resolved (35+41+6 with disjoint accounting per corrected-depth-4 package; 113-41-6=66 remain in work/remaining_after_m1.json, SHA 90a00044...819a): remaining by (q,n) q8:10,q9:25,q10:7,q11:9,q12:15; q=7 none remain. Coordinator exact verifier passed; m1 accepted.",
+   "statement": "For every profile in the 6-profile m1 extension (q7 n5 p=(1,4,0^5) indz B&B; q8 n6 p=(3,3,0^5),(4,2,0^5); q11 n4 p=(1,2,1,0^7),(2,1,1,0^7); q12 n4 p=(3,0,1,0^8) mixed aug/indz cellwise) W_0(S)-rho >= H(q,n) for every semigroup of that profile: exact rational dual/Farkas certificates over all Farey cells give exact LB > H-1, and integrality gives >=H. Together m7 41 and m1 6 close 47 of the 113 profiles open after corrected-depth-4 (113-41-6=66 remain in work/remaining_after_m1.json, SHA 90a00044...819a); including corrected-depth-4's 35, 35+41+6=82 of the 148 exception profiles are resolved: remaining by (q,n) q8:10,q9:25,q10:7,q11:9,q12:15; q=7 none remain. Coordinator exact verifier passed; m1 accepted.",
    "status": "proved"
   }
  ]
