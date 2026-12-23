@@ -1,0 +1,113 @@
+{
+  "all_controls_passed": true,
+  "compile_control": {
+    "cxx_flags_resume": "-O3 -march=native -funroll-loops -std=c++17",
+    "pristine_binary_sha256": "95700723a878e5a5e1895982455f4c3169945a710ca5ae315074e3fe39a9c2ef",
+    "rebuild_byte_identical": true,
+    "resume_binary_sha256": "fa299d444eed3437075291202a28bb33ebf0aa29a6bfd0c2ab714d0066ae98ba"
+  },
+  "resume_control": {
+    "fixed_first_run_processed": 2,
+    "fixed_rerun_processed_0_skipped_2_sha_unchanged": true,
+    "fixed_rerun_sha256": "4ff66ea1e127f75e20ae32e6e707a49e756207e2c71749c359d6609d551b75a6",
+    "keys": [
+      [
+        4,
+        43,
+        152,
+        9,
+        0
+      ],
+      [
+        5,
+        44,
+        155,
+        1,
+        0
+      ]
+    ],
+    "pristine_duplicates_created": 2,
+    "pristine_rerun_processed": 2,
+    "pristine_rerun_raw_lines": 4,
+    "saved_lines_exactly_reproduced": true
+  },
+  "sample_rerun_control": [
+    {
+      "fixed_fresh_matches_saved": true,
+      "fixed_rerun_skipped": true,
+      "key": [
+        0,
+        42,
+        133,
+        2,
+        0
+      ],
+      "nodes": 138212,
+      "pristine_fresh_matches_saved": true,
+      "shard": 0
+    },
+    {
+      "fixed_fresh_matches_saved": true,
+      "fixed_rerun_skipped": true,
+      "key": [
+        2,
+        43,
+        165,
+        0,
+        0
+      ],
+      "nodes": 2409,
+      "pristine_fresh_matches_saved": true,
+      "shard": 6
+    },
+    {
+      "fixed_fresh_matches_saved": true,
+      "fixed_rerun_skipped": true,
+      "key": [
+        0,
+        42,
+        132,
+        0,
+        0
+      ],
+      "nodes": 107034,
+      "pristine_fresh_matches_saved": true,
+      "shard": 8
+    },
+    {
+      "fixed_fresh_matches_saved": true,
+      "fixed_rerun_skipped": true,
+      "key": [
+        0,
+        41,
+        133,
+        1,
+        0
+      ],
+      "nodes": 288807,
+      "pristine_fresh_matches_saved": true,
+      "shard": 11
+    },
+    {
+      "fixed_fresh_matches_saved": true,
+      "fixed_rerun_skipped": true,
+      "key": [
+        0,
+        42,
+        132,
+        4,
+        0
+      ],
+      "nodes": 163533,
+      "pristine_fresh_matches_saved": true,
+      "shard": 12
+    }
+  ],
+  "source_sha": {
+    "data_allowed": "f959195c8b9f3fa469de58f5395d8e66b30302b1771c771cd641a38849a59b6e",
+    "data_cases": "35e2e9e64b506a6cd36c59d9d8c5888dc20f2db3a7d6648473f1a0aa5986a48f",
+    "diff_exact_two_lines": true,
+    "pristine": "0dc48b901638de3a05dccf0d9bffb3d16aaf0a27ee1407a27ed154581adfa322",
+    "resume": "9ad9c5b102d9805e9eb5d44b1a7a94a31ea67a5781a0f49963851e920604b6a7"
+  }
+}

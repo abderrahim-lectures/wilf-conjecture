@@ -1,0 +1,467 @@
+{
+  "allowed_sha256": "f959195c8b9f3fa469de58f5395d8e66b30302b1771c771cd641a38849a59b6e",
+  "canonical_cases_sha256": "35e2e9e64b506a6cd36c59d9d8c5888dc20f2db3a7d6648473f1a0aa5986a48f",
+  "complete": false,
+  "complete_shards": [
+    0,
+    11
+  ],
+  "completed_nodes": 2675168416,
+  "completed_unique_keys": 3654,
+  "exclusion_claimed": false,
+  "found": 0,
+  "leaves": 0,
+  "note": "Incomplete: exact verified wall only; no exclusion claimed.",
+  "pristine_binary_sha256": "95700723a878e5a5e1895982455f4c3169945a710ca5ae315074e3fe39a9c2ef",
+  "pristine_source_sha256": "0dc48b901638de3a05dccf0d9bffb3d16aaf0a27ee1407a27ed154581adfa322",
+  "residual_unique_keys": 9780,
+  "residual_unique_keys_sample": [
+    [
+      1,
+      [
+        1,
+        40,
+        135,
+        5,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        135,
+        3,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        136,
+        11,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        137,
+        15,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        138,
+        15,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        139,
+        11,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        140,
+        3,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        140,
+        19,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        141,
+        7,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        41,
+        141,
+        23,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        136,
+        5,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        138,
+        5,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        139,
+        7,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        140,
+        5,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        140,
+        21,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        141,
+        15,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        142,
+        5,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        142,
+        21,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        143,
+        7,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        1,
+        42,
+        143,
+        23,
+        0
+      ]
+    ]
+  ],
+  "resume_binary_sha256": "fa299d444eed3437075291202a28bb33ebf0aa29a6bfd0c2ab714d0066ae98ba",
+  "resume_source_sha256": "9ad9c5b102d9805e9eb5d44b1a7a94a31ea67a5781a0f49963851e920604b6a7",
+  "shards": {
+    "0": {
+      "canonical_dedup_sha256": "a93e9f851719db692de13142965fbb9a97b523580877f695fc42e20b0be91416",
+      "complete": true,
+      "expected_keys": 840,
+      "file_bytes": 86329,
+      "file_sha256": "a93e9f851719db692de13142965fbb9a97b523580877f695fc42e20b0be91416",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 810519096,
+      "path": "research/topheavy-beyond-9/D1/outputs/shards/shard_00_of_16.txt",
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "unique_completed": 840
+    },
+    "1": {
+      "canonical_dedup_sha256": "f86e06fc914c1d2df16c5cae029625806d33645d320fb36daaf801119791c00d",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 12369,
+      "file_sha256": "f86e06fc914c1d2df16c5cae029625806d33645d320fb36daaf801119791c00d",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 27983816,
+      "path": "research/topheavy-beyond-9/D1/outputs/shards/shard_01_of_16.txt",
+      "raw_case9_lines": 123,
+      "residual_keys": 717,
+      "unique_completed": 123
+    },
+    "10": {
+      "canonical_dedup_sha256": "9234bef4ab56b7a9911b5075489e8441d1d34b05c47e340603468920b23b1b98",
+      "complete": false,
+      "expected_keys": 839,
+      "file_bytes": 24222,
+      "file_sha256": "3bd07823fbe7cffb3a97260fd7e61e8d72937c5afaf4ac9ce6a1eaed0fa99815",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 125163416,
+      "path": "research/topheavy-beyond-9/D2/outputs/shards/shard_10_of_16.txt",
+      "raw_case9_lines": 246,
+      "residual_keys": 593,
+      "unique_completed": 246
+    },
+    "11": {
+      "canonical_dedup_sha256": "989b490f83e0470d8bbce19ee17c940e7dc2a98c30ac4af8c511503cbbd62e4c",
+      "complete": true,
+      "expected_keys": 839,
+      "file_bytes": 86341,
+      "file_sha256": "989b490f83e0470d8bbce19ee17c940e7dc2a98c30ac4af8c511503cbbd62e4c",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 773163999,
+      "path": "research/topheavy-beyond-9/D3/outputs/shards/shard_11_of_16.txt",
+      "raw_case9_lines": 839,
+      "residual_keys": 0,
+      "unique_completed": 839
+    },
+    "12": {
+      "canonical_dedup_sha256": "b904b446fbe9bad3eb719d131a768a3773fa9594ebdde77c805c749b89c24f07",
+      "complete": false,
+      "expected_keys": 839,
+      "file_bytes": 747,
+      "file_sha256": "b904b446fbe9bad3eb719d131a768a3773fa9594ebdde77c805c749b89c24f07",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 4212910,
+      "path": "research/topheavy-beyond-9/D3/outputs/shards/shard_12_of_16.txt",
+      "raw_case9_lines": 7,
+      "residual_keys": 832,
+      "unique_completed": 7
+    },
+    "13": {
+      "canonical_dedup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": false,
+      "expected_keys": 839,
+      "file_bytes": 0,
+      "file_sha256": null,
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 0,
+      "path": "research/topheavy-beyond-9/D3/outputs/shards/shard_13_of_16.txt",
+      "raw_case9_lines": 0,
+      "residual_keys": 839,
+      "unique_completed": 0
+    },
+    "14": {
+      "canonical_dedup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": false,
+      "expected_keys": 839,
+      "file_bytes": 0,
+      "file_sha256": null,
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 0,
+      "path": "research/topheavy-beyond-9/D3/outputs/shards/shard_14_of_16.txt",
+      "raw_case9_lines": 0,
+      "residual_keys": 839,
+      "unique_completed": 0
+    },
+    "15": {
+      "canonical_dedup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": false,
+      "expected_keys": 839,
+      "file_bytes": 0,
+      "file_sha256": null,
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 0,
+      "path": "research/topheavy-beyond-9/D3/outputs/shards/shard_15_of_16.txt",
+      "raw_case9_lines": 0,
+      "residual_keys": 839,
+      "unique_completed": 0
+    },
+    "2": {
+      "canonical_dedup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 0,
+      "file_sha256": null,
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 0,
+      "path": "research/topheavy-beyond-9/D1/outputs/shards/shard_02_of_16.txt",
+      "raw_case9_lines": 0,
+      "residual_keys": 840,
+      "unique_completed": 0
+    },
+    "3": {
+      "canonical_dedup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 0,
+      "file_sha256": null,
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 0,
+      "path": "research/topheavy-beyond-9/D1/outputs/shards/shard_03_of_16.txt",
+      "raw_case9_lines": 0,
+      "residual_keys": 840,
+      "unique_completed": 0
+    },
+    "4": {
+      "canonical_dedup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 0,
+      "file_sha256": null,
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 0,
+      "path": "research/topheavy-beyond-9/D1/outputs/shards/shard_04_of_16.txt",
+      "raw_case9_lines": 0,
+      "residual_keys": 840,
+      "unique_completed": 0
+    },
+    "5": {
+      "canonical_dedup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 0,
+      "file_sha256": null,
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 0,
+      "path": "research/topheavy-beyond-9/D1/outputs/shards/shard_05_of_16.txt",
+      "raw_case9_lines": 0,
+      "residual_keys": 840,
+      "unique_completed": 0
+    },
+    "6": {
+      "canonical_dedup_sha256": "0e32ba59cde0f459238740ca87a9bc262f259fed4e282cad9e81484190fc6c81",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 53165,
+      "file_sha256": "c95e9cd10de423e113b4e095a3c46f42c0f0bd1297015f5dbbaf5517ba9eb094",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 310617661,
+      "path": "research/topheavy-beyond-9/D2/outputs/shards/shard_06_of_16.txt",
+      "raw_case9_lines": 521,
+      "residual_keys": 319,
+      "unique_completed": 521
+    },
+    "7": {
+      "canonical_dedup_sha256": "d0d6b5dd156ba9ce000fc044d54bf889a5ae427522d6e1260f5779d499108dc5",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 22727,
+      "file_sha256": "28ad65ceb8248c48c28c4ca470a47fd081997426bdb17454514fbb63a6d8c188",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 145057929,
+      "path": "research/topheavy-beyond-9/D2/outputs/shards/shard_07_of_16.txt",
+      "raw_case9_lines": 228,
+      "residual_keys": 612,
+      "unique_completed": 228
+    },
+    "8": {
+      "canonical_dedup_sha256": "859edfbd733a1200a4cb88da6c25c60597c0adaf25e7302a91501aeda5647a4c",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 50481,
+      "file_sha256": "90e9d4ea79babe3b0c45294208ed2f1ad0582f3a97cddccd2974b5145367ac7f",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 271332573,
+      "path": "research/topheavy-beyond-9/D2/outputs/shards/shard_08_of_16.txt",
+      "raw_case9_lines": 498,
+      "residual_keys": 342,
+      "unique_completed": 498
+    },
+    "9": {
+      "canonical_dedup_sha256": "1251ae48f39a04ae914e4308d9552253360cbcbbf5846ea962aeb9203f053c1c",
+      "complete": false,
+      "expected_keys": 840,
+      "file_bytes": 35522,
+      "file_sha256": "8ace9561185d6d47cd15ce91e7f529136858ed02e0990a05c72778e01e58ccd8",
+      "found": 0,
+      "identical_duplicate_lines_removed": 0,
+      "leaves": 0,
+      "nodes": 207117016,
+      "path": "research/topheavy-beyond-9/D2/outputs/shards/shard_09_of_16.txt",
+      "raw_case9_lines": 352,
+      "residual_keys": 488,
+      "unique_completed": 352
+    }
+  },
+  "total_expected_keys": 13434,
+  "total_identical_duplicate_lines_removed": 0,
+  "total_raw_case9_lines": 3654
+}

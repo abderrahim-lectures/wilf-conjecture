@@ -1,0 +1,26 @@
+--- research/topheavy-beyond-9/D9/src/gen_rows_stream.cpp	2026-12-22 16:49:23.584306367 +0000
++++ research/topheavy-beyond-10/engine_audit/ref/gen_rows_stream_prefix.cpp	2026-12-23 11:33:48.822029387 +0000
+@@ -35,6 +35,7 @@
+     int al[16];
+     ofstream fout;
+     long long rowcount=0;
++    long long rowlimit=0; // audit-only: stop after this many emitted rows
+     // temporary p
+     int pv[16];
+     long long nodes=0;
+@@ -70,6 +71,7 @@
+         for(int i=0;i<len;i++){ if(i) fout<<' '; fout<<v[i]; }
+         fout<<'\n';
+         rowcount++;
++        if(rowlimit>0 && rowcount>=rowlimit){ fout.flush(); exit(0); }
+     }
+ 
+     void process_rho_p(int rho,int L,int Delta,int H,int delta,int top,int capq){
+@@ -169,6 +171,7 @@
+     for(int n=0;n<80;n++){ combv[n][0]=1; for(int k=1;k<16;k++){ combv[n][k]=0; if(k<=n) combv[n][k]=(__int128)n*combv[n-1][k-1]/k; } }
+     Gen g;
+     if(argc>=5) g.fout.open(argv[4]);
++    if(argc>=6) g.rowlimit=atoll(argv[5]);
+     g.run();
+     if(argc>=5) g.fout.close();
+     cout<<"q="<<Q<<" m="<<M<<" minL="<<MINL<<" rows="<<g.rowcount<<"\n";

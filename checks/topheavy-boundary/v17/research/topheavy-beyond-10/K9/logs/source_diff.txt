@@ -1,0 +1,13 @@
+--- research/topheavy-beyond-9/D1/scripts/search_k9_gen.cpp	2026-12-23 03:03:31.128214530 +0000
++++ research/topheavy-beyond-9/D1/scripts/search_k9_gen_resume.cpp	2026-12-23 03:03:31.135023929 +0000
+@@ -556,8 +556,8 @@
+             string line;
+             while(getline(old,line)){
+                 if(line.rfind("CASE9 ",0)==0){
+-                    istringstream iss(line); string tag; int aa,bb,cc,rr,dd;
+-                    iss>>tag>>aa>>bb>>cc>>rr>>dd;
++                    istringstream iss(line); string tag; int aa,bb,cc,de,rr,dd;
++                    if(!(iss>>tag>>aa>>bb>>cc>>de>>rr>>dd)) continue;
+                     done.insert(to_string(aa)+" "+to_string(bb)+" "+to_string(cc)+" "+to_string(rr)+" "+to_string(dd));
+                 }
+             }

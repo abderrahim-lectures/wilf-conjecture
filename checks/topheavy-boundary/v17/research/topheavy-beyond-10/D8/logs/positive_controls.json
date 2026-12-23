@@ -1,0 +1,30 @@
+{
+  "d5_sample": {
+    "found": 0,
+    "leaves": 0,
+    "nodes": 58871,
+    "rows": 50,
+    "valid": 0
+  },
+  "d9_genuine_q10": {
+    "found": 0,
+    "leaves": 140,
+    "nodes": 8236,
+    "rows": 25,
+    "valid": 61
+  },
+  "k11_brute_none": {
+    "found": 92,
+    "groups": 6,
+    "nodes": 6299
+  },
+  "k11_brute_tuple": {
+    "found": 92,
+    "groups": 6,
+    "nodes": 3793
+  },
+  "k11_rebuild_sha": {
+    "brute": "895ccb751a85891b89fa4f0ca0cdb175e747b05121e817f212ea528fbc469a8e",
+    "search": "39655c20bae021d7cad59f8bda74a68076cb4d529fecf561e330df0f20cd0707"
+  }
+}

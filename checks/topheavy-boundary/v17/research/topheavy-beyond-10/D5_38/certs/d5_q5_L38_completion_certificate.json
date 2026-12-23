@@ -1,0 +1,47 @@
+{
+ "cell": [
+  5,
+  38
+ ],
+ "chunks_done": 929,
+ "chunks_total": 929,
+ "concurrent_range_159_543": {
+  "log": "logs/coord_159_543.log",
+  "log_sha256": "cfa1ee0ad409a05f6869215b2501e9af6211377bcda2005c0ef524df5167c694",
+  "note": "chunks 159..543 completed concurrently by another campaign worker; exact completion verifier validates all 929 outputs uniformly"
+ },
+ "found_total": 0,
+ "hashes": {
+  "chunks_manifest.txt": "5b956afddfd788495a6a85994f09d7e0d458b0562349d93b55625ec27bf9dcc6",
+  "package_VERIFY_saved_only.out": "18f18260ab43b733341c54028a0a6f6c8b06dfa2587b30567737f2f74fc6c48e",
+  "package_manifest_entries": 2188,
+  "search_chunk_stats.txt": "b9a5f5e1327e63057b69564289fef7eab414581cc171df3e2b1d445aa40a9b99",
+  "search_partial_stats.txt": "fcf16fe69512b2ebfaa7110ef1084b1ca01bec9ed1f35db546aee0d21ba51b76",
+  "search_residual_chunks.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "search_v7_all.out": "681e42777ebbaa073a5af50a9040ed636d258d753ca57949152e04dbd9bae7fe",
+  "search_v7_canonical.txt": "8797543cd4f419c8c099444a4f7ca21a9a3bd4e6b341d46f4dd0565c1b1eddaf",
+  "width_feasible_q5_L38.txt": "a72ee2b5e316a59b6cf7658f06430523c7ad4e8ce911d863b019ec54840668e6"
+ },
+ "leaves_total": 0,
+ "nodes_total": 4296202453,
+ "our_range": {
+  "chunks_done": 385,
+  "chunks_to_outputs_sha256_manifest": "status/chunks_544_928_outputs.sha256",
+  "chunks_to_outputs_sha256_manifest_sha256": "c4fe6969869c105de6006f0752ebb3c0b84a9ebdeb9546ba8a654f3058d47621",
+  "hi": 928,
+  "lo": 544,
+  "nodes_done": 882693088,
+  "rows_done": 9625
+ },
+ "package_reproduction_command": "bash research/topheavy-beyond-9/D5_q5_L38/run_all.sh --saved-only",
+ "prior_partial_snapshot": {
+  "search_partial_stats.txt_sha256": "0e9aba567819cf3c9d75c91453703b3c5791834d899227fe5e3830192baca4c8",
+  "search_residual_chunks.txt_sha256": "ce6f5728bec789ebd9f9be37fa1f5821cc57fd80ba58385d28e9575bb1b857b6"
+ },
+ "reproduction_command": "bash research/topheavy-beyond-10/D5_38/verify_d5_38_completion.sh --rerun",
+ "rows_total": 30425,
+ "statement": "All 929 deterministic search chunks (30,425 width-feasible q=5, |L|=38 rows) completed with leaves=valid=found=0; cell (5,38) excluded; q=5 implies |L|>=39.",
+ "status": "EXCLUDED_SEARCH_COMPLETE_ZERO_LEAVES",
+ "valid_total": 0,
+ "verifier": "research/topheavy-beyond-10/D5_38/verify_d5_38_completion.py"
+}

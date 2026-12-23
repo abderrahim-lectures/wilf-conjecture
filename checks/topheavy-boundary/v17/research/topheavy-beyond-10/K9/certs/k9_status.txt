@@ -1,0 +1,24 @@
+completed_unique_keys=3654
+residual_unique_keys=9780
+completed_nodes=2675168416
+leaves=0
+found=0
+complete_shards=[0, 11]
+complete=False
+exclusion_claimed=False
+shard_00 unique=840/840 residual=0 nodes=810519096 leaves=0 found=0 sha=a93e9f851719db69 dedup_sha=a93e9f851719db69
+shard_01 unique=123/840 residual=717 nodes=27983816 leaves=0 found=0 sha=f86e06fc914c1d2d dedup_sha=f86e06fc914c1d2d
+shard_02 unique=0/840 residual=840 nodes=0 leaves=0 found=0 sha=- dedup_sha=e3b0c44298fc1c14
+shard_03 unique=0/840 residual=840 nodes=0 leaves=0 found=0 sha=- dedup_sha=e3b0c44298fc1c14
+shard_04 unique=0/840 residual=840 nodes=0 leaves=0 found=0 sha=- dedup_sha=e3b0c44298fc1c14
+shard_05 unique=0/840 residual=840 nodes=0 leaves=0 found=0 sha=- dedup_sha=e3b0c44298fc1c14
+shard_06 unique=521/840 residual=319 nodes=310617661 leaves=0 found=0 sha=c95e9cd10de423e1 dedup_sha=0e32ba59cde0f459
+shard_07 unique=228/840 residual=612 nodes=145057929 leaves=0 found=0 sha=28ad65ceb8248c48 dedup_sha=d0d6b5dd156ba9ce
+shard_08 unique=498/840 residual=342 nodes=271332573 leaves=0 found=0 sha=90e9d4ea79babe3b dedup_sha=859edfbd733a1200
+shard_09 unique=352/840 residual=488 nodes=207117016 leaves=0 found=0 sha=8ace9561185d6d47 dedup_sha=1251ae48f39a04ae
+shard_10 unique=246/839 residual=593 nodes=125163416 leaves=0 found=0 sha=3bd07823fbe7cffb dedup_sha=9234bef4ab56b7a9
+shard_11 unique=839/839 residual=0 nodes=773163999 leaves=0 found=0 sha=989b490f83e0470d dedup_sha=989b490f83e0470d
+shard_12 unique=7/839 residual=832 nodes=4212910 leaves=0 found=0 sha=b904b446fbe9bad3 dedup_sha=b904b446fbe9bad3
+shard_13 unique=0/839 residual=839 nodes=0 leaves=0 found=0 sha=- dedup_sha=e3b0c44298fc1c14
+shard_14 unique=0/839 residual=839 nodes=0 leaves=0 found=0 sha=- dedup_sha=e3b0c44298fc1c14
+shard_15 unique=0/839 residual=839 nodes=0 leaves=0 found=0 sha=- dedup_sha=e3b0c44298fc1c14

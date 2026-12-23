@@ -1,0 +1,50 @@
+{
+  "d5": {
+    "canonical_row_sha256": "8797543cd4f419c8c099444a4f7ca21a9a3bd4e6b341d46f4dd0565c1b1eddaf",
+    "complete": true,
+    "completed_chunk_first_last": [
+      0,
+      928
+    ],
+    "completed_chunks": 929,
+    "completed_rows": 30425,
+    "found": 0,
+    "leaves": 0,
+    "nchunks": 929,
+    "nodes": 4296202453,
+    "official_canonical_sha256": "8797543cd4f419c8c099444a4f7ca21a9a3bd4e6b341d46f4dd0565c1b1eddaf",
+    "residual_chunk_first_last": null,
+    "residual_chunks": 0,
+    "residual_rows": 0,
+    "total_rows": 30425,
+    "valid": 0
+  },
+  "d9": {
+    "canonical_log_sha256": "0d616f115b618281c2bf7294fb98613d128d71b664bd19a42ab9a1882e183dda",
+    "complete": false,
+    "found": 0,
+    "leaves": 0,
+    "log_manifest_checked": true,
+    "nodes": 3227727240,
+    "prior8_row_shards_present": 280,
+    "residual_rows": 94661324,
+    "rows": 45000000,
+    "shards_done": 90,
+    "total_rows": 139661324,
+    "total_shards": 280,
+    "valid": 0
+  },
+  "k9_summary": {
+    "capped": 0,
+    "cert_sha256": "9bc861922180eb9c3f017878209ef7a6bfe9e09ca589da75338f26ead0fe6745",
+    "complete_shards": [
+      0,
+      11
+    ],
+    "completed_nodes": 2511491066,
+    "completed_unique_keys": 3375,
+    "found": 0,
+    "leaves": 0,
+    "residual_unique_keys": 10059
+  }
+}
