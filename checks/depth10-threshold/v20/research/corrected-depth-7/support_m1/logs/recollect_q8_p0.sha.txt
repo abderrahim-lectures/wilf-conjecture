@@ -1,0 +1,5 @@
+recollect_q8_p0_by_m1: command
+  NWORK=2 python3 scripts/collect_bad.py 8 0 1 11 121 10 -6 work/bad_q8_p0_recollect.jsonl
+produced SHA-256 ea2f81b4a0121fb9408dd7a639e73cb1621bae243b10874ec8ccaf37de86733e
+identical byte-for-byte to work/bad_q8_p0_smallrho.jsonl
+(note: the recollect file itself was identical and has been removed; original kept)
