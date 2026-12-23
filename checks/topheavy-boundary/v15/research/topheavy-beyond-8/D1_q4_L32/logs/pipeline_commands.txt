@@ -1,0 +1,23 @@
+# Exact pipeline commands run to produce research/topheavy-beyond-8/D1_q4_L32
+# (all from the package root; sources copied unchanged from
+# research/topheavy-beyond-7/D1_q4_L31/src, see logs/INHERITED_AUDIT.txt).
+python3 src/enum_signatures.py 4 32 work/q4_L32_sigs.txt            # 1,363,435 rows, SHA 8c5f66e0...
+gzip -c work/q4_L32_sigs.txt > data/q4_L32_sigs.txt.gz
+python3 src/run_indep_enum.py 4 32 work/indep_sigs.txt              # sorted SHA 8c5f66e0..., cmp identical
+cmp work/indep_sigs.txt work/q4_L32_sigs.txt
+python3 src/gen_farkas.py work/q4_L32_sigs.txt 4 data/q4_L32_farkas.jsonl.gz data/q4_L32_survkeys.jsonl
+python3 src/filter_surv.py 4 work/q4_L32_sigs.txt data/q4_L32_survkeys.jsonl data/q4_L32_lp_surv.txt
+python3 src/sharp_filter_cell.py 4 data/q4_L32_lp_surv.txt q4_L32
+python3 src/width_lp_q4.py --cells 4:32
+g++ -O3 -std=c++17 -o build/search_q4 src/search_q4.cpp
+python3 src/run_search.py build/search_q4 4 1 data/q4_L32_width_feasible.txt results/search_shards results/search_canonical.log --shard-size 40 --summary-json results/search_summary.json
+# Controls data copied byte-identically from research/topheavy-beyond-7/D1_q4_L31/data/
+# and independently regenerated (cmp identical) by src/gen_q4_controls.py and
+# src/gen_q4_random_controls.py:
+build/search_q4 4 0 0 6948 data/q4_controls_exhaustive_m5_m10.txt > results/controls_mode0.log
+build/search_q4 4 1 0 6948 data/q4_controls_exhaustive_m5_m10.txt > results/controls_mode1.log
+build/search_q4 4 0 0 500 data/q4_controls_random_m11_40.txt > results/controls_random_mode0.log
+build/search_q4 4 1 0 500 data/q4_controls_random_m11_40.txt > results/controls_random_mode1.log
+# Working copies work/q4_L32_sigs.txt and work/indep_sigs.txt deleted after the
+# saved gzip list was hashed (decompressed SHA 8c5f66e0... rechecked by verifier).
+bash run_all.sh > logs/run_all_full.out 2>&1      # full exact verification 406 s

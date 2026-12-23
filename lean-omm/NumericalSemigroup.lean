@@ -108,3 +108,5 @@ import NumericalSemigroup.P4Elim
 import NumericalSemigroup.SparseAudit
 import NumericalSemigroup.FiveSubset
 import NumericalSemigroup.BoolTruncationArchive
+
+import NumericalSemigroup.K9Reduction

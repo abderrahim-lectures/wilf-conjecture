@@ -1,0 +1,203 @@
+{
+  "checks": {
+    "algebraic_identities": {
+      "cells": 2065,
+      "n_range": "2..q+5",
+      "q_range": [
+        2,
+        60
+      ],
+      "status": "PASS"
+    },
+    "direct_theorem_bruteforce": {
+      "cells": 252,
+      "n_range": [
+        5,
+        40
+      ],
+      "q_range": "T..T+6",
+      "status": "PASS"
+    },
+    "lemma1_binomial_bound": {
+      "cells": 351,
+      "g_ratio_range": [
+        5,
+        79
+      ],
+      "m_range": [
+        4,
+        120
+      ],
+      "status": "PASS",
+      "t_checked": "(m-1)^2,(m-1)^2+1,(m-1)^2+2"
+    },
+    "long_range_direct_n5_15_q_to_200": {
+      "cells": 1309,
+      "n_range": [
+        5,
+        15
+      ],
+      "q_range": "T..200",
+      "status": "PASS"
+    },
+    "maximiser_lemmas": {
+      "Q_range": "T-2..T+6",
+      "cells": 198,
+      "m_range": [
+        4,
+        25
+      ],
+      "status": "PASS"
+    },
+    "observed_threshold_n5_20": {
+      "cells": 64,
+      "status": "PASS"
+    }
+  },
+  "counts": {
+    "algebraic_identity_cells": 2065,
+    "bruteforce_theorem_cells": 252,
+    "lemma1_cells": 351,
+    "long_range_direct_cells": 1309,
+    "maximiser_cells": 198,
+    "observed_threshold_cells": 64,
+    "total_cells": 4239
+  },
+  "direction": "G",
+  "elapsed_seconds_integer_note": "verifier uses exact int/Fraction only; elapsed is not part of any assertion",
+  "member": "m6",
+  "problem": "Boolean truncation defect fixed-n threshold",
+  "status": "ALL CHECKS PASSED",
+  "swarm": "smxz9sn7u",
+  "theorem": "For n>=5, T=(n-1)(n-2): for q>=T, (BT) holds iff q=T, with equality at q=T, and fails for all q>T.",
+  "threshold_table": [
+    {
+      "T": 12,
+      "gap_T1": 22,
+      "gap_T2": 52,
+      "gap_T3": 91,
+      "n": 5,
+      "value_at_T": 296
+    },
+    {
+      "T": 20,
+      "gap_T1": 285,
+      "gap_T2": 665,
+      "gap_T3": 1155,
+      "n": 6,
+      "value_at_T": 10525
+    },
+    {
+      "T": 30,
+      "gap_T1": 5481,
+      "gap_T2": 12586,
+      "gap_T3": 21576,
+      "n": 7,
+      "value_at_T": 434274
+    },
+    {
+      "T": 42,
+      "gap_T1": 141778,
+      "gap_T2": 320866,
+      "gap_T3": 543004,
+      "n": 8,
+      "value_at_T": 20737143
+    },
+    {
+      "T": 56,
+      "gap_T1": 4638348,
+      "gap_T2": 10368072,
+      "gap_T3": 17346582,
+      "n": 9,
+      "value_at_T": 1131625648
+    },
+    {
+      "T": 72,
+      "gap_T1": 184138713,
+      "gap_T2": 407337153,
+      "gap_T3": 674842149,
+      "n": 10,
+      "value_at_T": 69663347325
+    },
+    {
+      "T": 90,
+      "gap_T1": 8612835715,
+      "gap_T2": 18885977110,
+      "gap_T3": 31026962395,
+      "n": 11,
+      "value_at_T": 4782608261630
+    },
+    {
+      "T": 110,
+      "gap_T1": 464333035881,
+      "gap_T2": 1010607195741,
+      "gap_T3": 1648369018296,
+      "n": 12,
+      "value_at_T": 362580535820932
+    },
+    {
+      "T": 132,
+      "gap_T1": 28368973183200,
+      "gap_T2": 61350787534400,
+      "gap_T3": 99447647535600,
+      "n": 13,
+      "value_at_T": 30100447102261524
+    },
+    {
+      "T": 156,
+      "gap_T1": 1938034271677595,
+      "gap_T2": 4168101104840855,
+      "gap_T3": 6719999740457705,
+      "n": 14,
+      "value_at_T": 2716725468380133912
+    },
+    {
+      "T": 182,
+      "gap_T1": 146439782923866810,
+      "gap_T2": 313432517837048260,
+      "gap_T3": 502949854203635580,
+      "n": 15,
+      "value_at_T": 264929885836189037268
+    },
+    {
+      "T": 210,
+      "gap_T1": 12129248258088578100,
+      "gap_T2": 25851226085421110900,
+      "gap_T3": 41309999473185493800,
+      "n": 16,
+      "value_at_T": 27764618707609706018835
+    },
+    {
+      "T": 240,
+      "gap_T1": 1092975597259714940696,
+      "gap_T2": 2320767567749703089936,
+      "gap_T3": 3694906259180448340556,
+      "n": 17,
+      "value_at_T": 3112319533415003421039840
+    },
+    {
+      "T": 272,
+      "gap_T1": 106463932364272178140209,
+      "gap_T2": 225307391747645772343233,
+      "gap_T3": 357534123584101978506057,
+      "n": 18,
+      "value_at_T": 371627520751637693796128413
+    },
+    {
+      "T": 306,
+      "gap_T1": 11148388021809242372111895,
+      "gap_T2": 23522715619899913458682830,
+      "gap_T3": 37217447316416986362710505,
+      "n": 19,
+      "value_at_T": 47094053350982977225351707606
+    },
+    {
+      "T": 342,
+      "gap_T1": 1248977393391271550436645787,
+      "gap_T2": 2628216232719056084661162607,
+      "gap_T3": 4147276991079611436346054756,
+      "n": 20,
+      "value_at_T": 6312974398661750769847715469180
+    }
+  ]
+}
