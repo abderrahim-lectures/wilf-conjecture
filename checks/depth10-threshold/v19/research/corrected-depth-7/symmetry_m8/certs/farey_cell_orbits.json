@@ -1,0 +1,1214 @@
+{
+ "q_range": [
+  4,
+  28
+ ],
+ "rows": [
+  {
+   "bps_count": 5,
+   "cells": 8,
+   "cells_plus": 7,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 3,
+   "partial_orbits": 5,
+   "q": 4,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 7,
+   "cells": 12,
+   "cells_plus": 11,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 5,
+   "partial_orbits": 7,
+   "q": 5,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 11,
+   "cells": 20,
+   "cells_plus": 19,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 9,
+   "partial_orbits": 11,
+   "q": 6,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 13,
+   "cells": 24,
+   "cells_plus": 23,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 11,
+   "partial_orbits": 13,
+   "q": 7,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 19,
+   "cells": 36,
+   "cells_plus": 35,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 17,
+   "partial_orbits": 19,
+   "q": 8,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 23,
+   "cells": 44,
+   "cells_plus": 43,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 21,
+   "partial_orbits": 23,
+   "q": 9,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 29,
+   "cells": 56,
+   "cells_plus": 55,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 27,
+   "partial_orbits": 29,
+   "q": 10,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 33,
+   "cells": 64,
+   "cells_plus": 63,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 31,
+   "partial_orbits": 33,
+   "q": 11,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 43,
+   "cells": 84,
+   "cells_plus": 83,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 41,
+   "partial_orbits": 43,
+   "q": 12,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 47,
+   "cells": 92,
+   "cells_plus": 91,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 45,
+   "partial_orbits": 47,
+   "q": 13,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 59,
+   "cells": 116,
+   "cells_plus": 115,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 57,
+   "partial_orbits": 59,
+   "q": 14,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 65,
+   "cells": 128,
+   "cells_plus": 127,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 63,
+   "partial_orbits": 65,
+   "q": 15,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 73,
+   "cells": 144,
+   "cells_plus": 143,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 71,
+   "partial_orbits": 73,
+   "q": 16,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 81,
+   "cells": 160,
+   "cells_plus": 159,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 79,
+   "partial_orbits": 81,
+   "q": 17,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 97,
+   "cells": 192,
+   "cells_plus": 191,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 95,
+   "partial_orbits": 97,
+   "q": 18,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 103,
+   "cells": 204,
+   "cells_plus": 203,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 101,
+   "partial_orbits": 103,
+   "q": 19,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 121,
+   "cells": 240,
+   "cells_plus": 239,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 119,
+   "partial_orbits": 121,
+   "q": 20,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 129,
+   "cells": 256,
+   "cells_plus": 255,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 127,
+   "partial_orbits": 129,
+   "q": 21,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 141,
+   "cells": 280,
+   "cells_plus": 279,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 139,
+   "partial_orbits": 141,
+   "q": 22,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 151,
+   "cells": 300,
+   "cells_plus": 299,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 149,
+   "partial_orbits": 151,
+   "q": 23,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 173,
+   "cells": 344,
+   "cells_plus": 343,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 171,
+   "partial_orbits": 173,
+   "q": 24,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 181,
+   "cells": 360,
+   "cells_plus": 359,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 179,
+   "partial_orbits": 181,
+   "q": 25,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 201,
+   "cells": 400,
+   "cells_plus": 399,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 199,
+   "partial_orbits": 201,
+   "q": 26,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 213,
+   "cells": 424,
+   "cells_plus": 423,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 211,
+   "partial_orbits": 213,
+   "q": 27,
+   "reflection_equals_reversal_on_Cplus": true
+  },
+  {
+   "bps_count": 231,
+   "cells": 460,
+   "cells_plus": 459,
+   "fixed_cells_plus": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     false
+    ]
+   ],
+   "graph_aut_order_C": 1,
+   "graph_aut_order_Cplus": 2,
+   "missing_image": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     false
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     false
+    ]
+   ],
+   "pair_orbits": 229,
+   "partial_orbits": 231,
+   "q": 28,
+   "reflection_equals_reversal_on_Cplus": true
+  }
+ ],
+ "totals": {
+  "all_missing_single_point_zero": true,
+  "cells": 4448,
+  "cells_plus": 4423,
+  "q_count": 25
+ }
+}

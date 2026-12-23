@@ -1,0 +1,330 @@
+{
+ "B28_1": 0,
+ "B28_2": -156,
+ "B28_eq_Phi_checked_range": [
+  28,
+  200
+ ],
+ "boundary_partition": {
+  "n27": {
+   "all_profiles": 247959266474052,
+   "concentrated": 1,
+   "rest_qge11_boundary_theorem": 247959266474025,
+   "support12_p2ge1": 26
+  },
+  "n28": {
+   "all_profiles": 477551179875952,
+   "concentrated": 1,
+   "rest_qge11_boundary_theorem": 477551179875924,
+   "support12_p2ge1": 27
+  }
+ },
+ "boundary_profiles": 53,
+ "boundary_profiles_by_n": {
+  "27": 26,
+  "28": 27
+ },
+ "boundary_records": 212,
+ "certified_by_n": {
+  "10": 144,
+  "14": 239,
+  "3": 168,
+  "4": 219,
+  "5": 280,
+  "6": 251,
+  "7": 461,
+  "9": 494
+ },
+ "certified_modes": {
+  "cell": 4,
+  "free": 2252
+ },
+ "certified_profiles": 2256,
+ "certified_records": 4092,
+ "coarse_cells": 4,
+ "fine_farey_cells_q28": 460,
+ "input_sha256": {
+  "boundary": "d38ab1d8a01129d3529d47f51f928d3743e393ebd050014a8a9d5644313dc776",
+  "cap_table": "e134bcc80a43dac1dcc05ee236d83a9a994bdb5c55d0f128aed05a66de42c798",
+  "kept_after_margin": "2745a61588f7339db72f49310465748db1518a6f4edbedd5cee1a05c1ab0daf2",
+  "m2_cells": "34a512dbff6d5f57e0b4190d3dc1abbaf585e857a91d3ee5c165df7131553d68",
+  "m2_free": "274accab2ebf0e8f7a1f8efff11d9233d8a71f746370956f957676e35026cb30",
+  "margin_summary": "8fbf92a4d4e8bf68195924c0272fb7d15235e45cc9fad448bd1d794811f4f1c0",
+  "open_sorted_v2": "91a804f9d89551262b5e595cc84373e20113e2634e7f987a1876d4de2a4ad3b5",
+  "open_v2": "46c982efaf7a36b6db81853d13a1426680299c035749ea03b4f1fb25e634ec9e",
+  "residual_orig": "259b2d3dc69d4f51af95eab9043840b40ef0114ed7933457da2b4d20890227c0",
+  "residual_v2": "24b9272b3a02f38238108e38a1a818a6bf8ef5b8bc8613552143c4596c345290"
+ },
+ "kept_count": 2651,
+ "margin_J_covered": 2282,
+ "margin_covered_total": 2333,
+ "margin_profile_covered": 51,
+ "margin_recompute_digest_sha256": "4cc3f8395c227b9f302df26e51497f6e5c7ee270c89436287dfb291ced3df5f3",
+ "margin_recompute_performed": true,
+ "max_Jmin": 22,
+ "max_base_depth_for_margin_telescoping": 22,
+ "min_margin_J_covered_at": [
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "min_margin_J_covered_lb": [
+  393347,
+  12870
+ ],
+ "min_margin_profile_covered_at": [
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "min_margin_profile_covered_lb": [
+  127709,
+  360360
+ ],
+ "open_by_n": {
+  "10": 75,
+  "14": 320
+ },
+ "open_count": 395,
+ "profile_partition_per_n": {
+  "10": {
+   "all_profiles": 52451256,
+   "cap_covered_Jmax_ge_Jmin": 52450541,
+   "concentrated": 1,
+   "residual_nonconcentrated": 714
+  },
+  "11": {
+   "all_profiles": 183579396,
+   "cap_covered_Jmax_ge_Jmin": 183579395,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "12": {
+   "all_profiles": 600805296,
+   "cap_covered_Jmax_ge_Jmin": 600805295,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "13": {
+   "all_profiles": 1852482996,
+   "cap_covered_Jmax_ge_Jmin": 1852482995,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "14": {
+   "all_profiles": 5414950296,
+   "cap_covered_Jmax_ge_Jmin": 5414949736,
+   "concentrated": 1,
+   "residual_nonconcentrated": 559
+  },
+  "15": {
+   "all_profiles": 15084504396,
+   "cap_covered_Jmax_ge_Jmin": 15084504395,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "16": {
+   "all_profiles": 40225345056,
+   "cap_covered_Jmax_ge_Jmin": 40225345055,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "17": {
+   "all_profiles": 103077446706,
+   "cap_covered_Jmax_ge_Jmin": 103077446705,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "18": {
+   "all_profiles": 254661927156,
+   "cap_covered_Jmax_ge_Jmin": 254661927155,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "19": {
+   "all_profiles": 608359048206,
+   "cap_covered_Jmax_ge_Jmin": 608359048205,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "20": {
+   "all_profiles": 1408831480056,
+   "cap_covered_Jmax_ge_Jmin": 1408831480055,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "21": {
+   "all_profiles": 3169870830126,
+   "cap_covered_Jmax_ge_Jmin": 3169870830125,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "22": {
+   "all_profiles": 6943526580276,
+   "cap_covered_Jmax_ge_Jmin": 6943526580275,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "23": {
+   "all_profiles": 14833897694226,
+   "cap_covered_Jmax_ge_Jmin": 14833897694225,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "24": {
+   "all_profiles": 30957699535776,
+   "cap_covered_Jmax_ge_Jmin": 30957699535775,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "25": {
+   "all_profiles": 63205303218876,
+   "cap_covered_Jmax_ge_Jmin": 63205303218875,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "26": {
+   "all_profiles": 126410606437752,
+   "cap_covered_Jmax_ge_Jmin": 126410606437751,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "3": {
+   "all_profiles": 351,
+   "cap_covered_Jmax_ge_Jmin": 120,
+   "concentrated": 1,
+   "residual_nonconcentrated": 230
+  },
+  "4": {
+   "all_profiles": 3276,
+   "cap_covered_Jmax_ge_Jmin": 2716,
+   "concentrated": 1,
+   "residual_nonconcentrated": 559
+  },
+  "5": {
+   "all_profiles": 23751,
+   "cap_covered_Jmax_ge_Jmin": 23036,
+   "concentrated": 1,
+   "residual_nonconcentrated": 714
+  },
+  "6": {
+   "all_profiles": 142506,
+   "cap_covered_Jmax_ge_Jmin": 141714,
+   "concentrated": 1,
+   "residual_nonconcentrated": 791
+  },
+  "7": {
+   "all_profiles": 736281,
+   "cap_covered_Jmax_ge_Jmin": 735357,
+   "concentrated": 1,
+   "residual_nonconcentrated": 923
+  },
+  "8": {
+   "all_profiles": 3365856,
+   "cap_covered_Jmax_ge_Jmin": 3365855,
+   "concentrated": 1,
+   "residual_nonconcentrated": 0
+  },
+  "9": {
+   "all_profiles": 13884156,
+   "cap_covered_Jmax_ge_Jmin": 13883661,
+   "concentrated": 1,
+   "residual_nonconcentrated": 494
+  }
+ },
+ "q": 28,
+ "stored_v2_min_lb": [
+  30,
+  1
+ ],
+ "stored_v2_min_lb_at": [
+  [
+   2,
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "free"
+ ],
+ "stored_v2_min_lb_note": "parsed from record lb fields; dual feasibility checked by Lean layer, not here",
+ "universe_count": 4984,
+ "universe_per_n": {
+  "10": 714,
+  "14": 559,
+  "3": 230,
+  "4": 559,
+  "5": 714,
+  "6": 791,
+  "7": 923,
+  "9": 494
+ },
+ "zero_float_used": true
+}

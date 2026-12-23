@@ -1,0 +1,36 @@
+{
+ "verified_A": 30,
+ "verified_B": 9,
+ "verified_C": 2,
+ "verified_total": 41,
+ "exact_dual_records": 758,
+ "min_exact_lb": [
+  -15712517185,
+  5490936
+ ],
+ "min_exact_lb_profile": [
+  1,
+  5,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "min_exact_lb_q": 9,
+ "min_exact_lb_n": 7,
+ "tree_stats": {
+  "bnb_q7_n6_1_5_0_0_0_0.json": {
+   "nodes": 298,
+   "leaves": 97,
+   "farkas": 64
+  },
+  "bnb_indz_q7_n4_1_3_0_0_0_0.json": {
+   "nodes": 398,
+   "leaves": 178,
+   "farkas": 33
+  }
+ },
+ "remaining_count": 72
+}
