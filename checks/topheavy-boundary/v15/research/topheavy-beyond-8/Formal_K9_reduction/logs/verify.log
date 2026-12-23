@@ -1,0 +1,11 @@
+verify: prior D6 reduced-data anchors
+  D6 cases_genD3R.txt: 13829 lines, p4=0: 13434; allowed: 32701 lines
+verify: exhaustive small exact instances (tau=10..14, rho=0..5)
+  checked 6006 instances (468 with V>=1)
+verify: deterministic random larger instances
+  checked 2300 random instances (1951 with V>=1)
+verify: Lean source hygiene
+  src/K9Reduction.lean: 952 lines, no sorry/admit/native_decide/axiom
+verify: fresh Lean compilation
+  lean exit 0; axiom printout (6 theorems) uses only standard axioms
+FORMAL_K9_VERIFY_PASSED
