@@ -21590,6 +21590,31 @@
    "refs": [],
    "statement": "For support-{1,2} numerical semigroups with n=3, the exact global minima W_0 are: q=8: (3,0^6)->-6 (witness <34,60,61> U [272,inf)), (2,1,0^6)->1 (<39,66,68> U [302,inf)), (1,2,0^6)->-3 (<30,51,52> U [231,inf)); q=10: (3,0^8)->-10 (<47,85,86> U [470,inf)), (2,1,0^8)->-1 (<59,104,106> U [578,inf)), (1,2,0^8)->-6 (<43,76,77> U [420,inf)). Proof: C=3((q-1)a+(q-2)b)+sum(3(q-j)-q)eta_j; rho=0 exact CAD slice minima c(0) in {-6,8,0,-10,8,-3}; finite boxes m<=266,224,152,105,147,160 by SHA-pinned exact C++ exhaustive logs with witnesses independently re-evaluated; large-m rho in CAD ranges by exact vertex-infimum CAD bad-strata exclusion (0 bad for five profiles; 226 strata/288 pairs for (8,0) excluded by 275 Farkas +13 exact LP duals) and rho above by exact cellwise/cell-free LP tail bounds; all bad=0 scans and q8p0 bytes reproduced by coordinator. Also 510 exact LP dual records verified (282 q8/10 n3 +228 q10 n4, latter exact lower bounds only).",
    "status": "proved"
+  },
+  {
+   "id": "thm_tb9_direct_kunz_m38_q789",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Direct Kunz search excludes m=38 at q=7,8,9 (m9/D8)",
+   "statement": "The direct-Kunz cells (q,m)=(7,38),(8,38),(9,38) are excluded by the accepted exact level-freezing chain (tools byte-identical to accepted D6/D7/D9). Canonical rows (regenerated and SHA-matched to pre-deletion audit, verify_rows PASS all rows): q7 3,416,334 rows / 7 shards / 1,496,687,728 nodes (stream SHA 5a7ed28e...); q8 14,309,367 rows / 29 shards / 4,341,321,582 nodes (stream SHA 5f8dd621...); q9 57,863,920 rows / 116 shards full from 1,158 chunk logs (last 13,920 rows) / 13,074,527,089 nodes (stream SHA ba2578f3...). Totals 152 shards, 75,589,621 rows, 18,912,536,399 nodes, leaves=0 valid=0 found=0. Positive controls 27 runs q=2..10 (3,490+100 genuine semigroups) mode0=mode1=noblev per row, found=0. Combined with prior direct-Kunz box q=7..10,m<=36 and q=7,8,9,m<=37, every numerical semigroup with 7<=q<=9 and m<=38 satisfies W>=0. No exclusion claimed for q=10,m>=37 or q>=7,m>=39.",
+   "depends_on": [
+    "thm_tb7_direct_kunz_m37_q789",
+    "thm_tb7_direct_kunz_m36_q10"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-9/D8/scripts/verify.py"
+  },
+  {
+   "id": "check_tb9_d8_m38_q789",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of D8 direct Kunz m=38 q=7,8,9 package",
+   "statement": "Coordinator ran bash research/topheavy-beyond-9/D8/run_all.sh (exit 0, VERIFY_D8_ALL_PASSED; 6 binaries rebuilt byte-identical; source/binary SHA OK) and SHA256SUMS 1425/1425 OK; independent aggregation of all 152 shard logs matched q7 3,416,334 rows/1,496,687,728 nodes, q8 14,309,367/4,341,321,582, q9 57,863,920/13,074,527,089, total 75,589,621 rows/18,912,536,399 nodes all zero leaves/valid/found; q9 chunk manifest 1,158 chunks verified; 27 positive controls exact; also ran bash run_all.sh --full-regen: all 75,589,621 rows regenerated from gen_rows_stream, per-shard SHA matched pre-deletion audit, verify_rows PASS all rows (FULL_REGEN_OK). Audit notes: prior D9 control printout ordering reversed for documentation only; own q9 pass-1 constant bug corrected and chunk logs retained/verified.",
+   "depends_on": [
+    "thm_tb9_direct_kunz_m38_q789"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-9/D8/run_all.sh"
   }
  ]
 }
