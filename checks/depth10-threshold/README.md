@@ -11,3 +11,6 @@ All commands run from this directory (`checks/depth10-threshold/`).
 - Member verifiers for the auxiliary packages are under `.ultramath/smxx1gps0/`, `.ultramath/smxx1hage/`, `.ultramath/smxwy35aq/` and `.ultramath/smxy1oera/` (scripts in each member directory).
 
 `SHA256SUMS` lists the checksum of every file in this directory. Compiled binaries, CNF scratch files, transcripts and logs are not included; the scripts regenerate them.
+
+
+Version 17 (`v17/README.md`) holds the exact checkers for depth 27, the depth-28 boundary, the three $q=9$ support minima and the $q=4$, $n=4$ window, the depth-3 minima and cell-wise $n=4$ duals, the 41-profile Farey package and the complete Boolean truncation-defect classification. Run `bash verify.sh` from `v17/research/corrected-depth-6/`.
