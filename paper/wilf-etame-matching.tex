@@ -725,7 +725,7 @@ The next lemma shows that scalar lifting preserves the margin of the e-tame hypo
 \label{lem:scalar-lift}
 Let $k$ be a valid special Kunz vector of depth $q$ with no carry-tight pair.
 Then for every integer $c\ge1$ the vector $c\,k$ is a valid special Kunz vector of depth $cq$ with the same graph, the same $|X\cap D|$, the same $e$ and the same matching number.
-Hence the margin of $c\,k$ equals the margin of $k$.
+Hence it has the same margin in the e-tame matching hypothesis.
 \end{lemma}
 
 \begin{proof}
@@ -820,13 +820,16 @@ Finally $|D(X)|=|f(D(X))|=|\Ap(S,m)\cap D|=|X\cap D|$.
 We now prove the two-corner lemma for two-variable divsets.
 For a two-variable divset $X\subset\mathbb N^2$ write its Ferrers diagram in rows as $X=\{(i,j):0\le i<w_j\}$ with $w_0\ge w_1\ge\dots\ge w_{H-1}>0$.
 
+For a subset $S$ of a cyclic group and $s\in S$, call the forward circular distance from $s$ to the next point of $S$ the gap of $s$ in $S$.
+The gap lemma is the combinatorial core of the two-corner property of Lemma \ref{lem:two-corner}; we now state it.
 \begin{lemma}
 \label{lem:rotation-gap}
-Let $A\ge1$ and let $t\in\mathbb Z/A\mathbb Z$ with the points $s_l=lt$ distinct for $0\le l<n$, and let $g_l$ be the forward circular distance from $s_l$ to the next point among them.
-If $g_0\ge g_1\ge\dots\ge g_{n-1}$, then the sequence $(g_l)$ takes at most two distinct values.
+Let $A\ge1$, let $t\in\mathbb Z/A\mathbb Z$ and let $S=\{lt:0\le l<n\}$ with its points distinct.
+If the gaps of $0,t,\dots,(n-1)t$ in $S$ are nonincreasing in this order, then $S$ has at most two gap values.
 \end{lemma}
 
 \begin{proof}
+Put $s_l=lt$ and let $g_l$ be the gap of $s_l$ in $S$; by hypothesis $g_0\ge\dots\ge g_{n-1}$.
 Then $S-t=\{-t\}\cup(S\setminus\{s_{n-1}\})$.
 Let $J_l$ be the open circular arc from $s_{l+1}$ to $s_{l+1}+g_l$.
 A point $y\in S\cap J_l$ would satisfy $y-t\in(s_l,s_l+g_l)$, which is empty by the definition of $g_l$.
