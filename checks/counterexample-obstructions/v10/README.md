@@ -8,7 +8,7 @@ Exact checkers for the sparse layer $t=35$ and the $q=9$ pre-SAT filter of Paper
 bash .ultramath/smxz9scs6/m5/run_all.sh
 ```
 
-It compiles three exact C++ scanners, re-runs all branch scans for $t=35$, and runs `verify_all.py`. It prints `ALL m5 d6 t=35 CHECKS PASSED; summary written to ...` in about 5.5 s. The run creates `bin/` and `certs/raw/`; these outputs are not committed. The Lean audit files `T35Audit.lean` and `CheckT35.lean` are in `.ultramath/smxz9scs6/m6/`; `T35Audit.lean` is also in `lean-omm/NumericalSemigroup/T35Audit.lean`.
+It compiles three exact C++ scanners, re-runs all branch scans for $t=35$, and runs `verify_all.py`. It prints `ALL m5 d6 t=35 CHECKS PASSED; summary written to ...` in about 5.5 s. The run creates `bin/` and `certs/raw/`; these outputs are not committed. The Lean audit files `T35Audit.lean` and `CheckT35.lean` are in `.ultramath/smxz9scs6/m6/`; `T35Audit.lean` is also in `lean/NumericalSemigroup/T35Audit.lean`.
 
 ## $q=9$, $\Delta=43$ capacity and reflection filter (Lemma `lem:pq9filter43`)
 

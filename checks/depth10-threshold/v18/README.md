@@ -46,4 +46,4 @@ integrality step), `CertCheck.lean` (native checker of every depth-27 and
 depth-28 record on all variables, no bad record) and `PackageCheck.lean`
 (native checker of the depth-27 and depth-28 enumeration and margin
 arithmetic). They are mirrored at the top-level path referenced by
-`axiom-path.json` and built by the `lean-omm` Lake build.
+`axiom-path.json` and built by the `lean` Lake build.

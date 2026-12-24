@@ -1,11 +1,11 @@
 # Lean library for Wilf's conjecture
 
-This directory holds the Lean 4 library `NumericalSemigroup` that formalizes the definitions and the finite and algebraic steps of the series. It builds with Lean v4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0; the pins are in `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`.
+This directory holds the Lean 4 library `NumericalSemigroup` that formalizes the definitions and the finite and algebraic steps of the series. It builds with Lean v4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0; the pins are in `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`. The standalone native Lean checks (no Mathlib) are under `lean/native/`.
 
 ## Build
 
 ```
-cd lean-omm
+cd lean
 lake exe cache get   # downloads the Mathlib oleans for v4.36.0
 lake build
 ```

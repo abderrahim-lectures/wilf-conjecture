@@ -15,13 +15,13 @@ With `--saved-only` it re-checks the exact rational certificates and the saved s
 
 ## Lean 4 formalization of the `K=9` non-forced reduction lemmas
 
-The package is under `research/topheavy-beyond-8/Formal_K9_reduction/`. Its `verify.py` tests 6,006 exhaustive small instances and 2,300 deterministic random instances, checks the source for unfinished proofs, and compiles `src/K9Reduction.lean` with a fresh `lean` call. Run it inside the `lean-omm` Lake environment, which supplies Mathlib:
+The package is under `research/topheavy-beyond-8/Formal_K9_reduction/`. Its `verify.py` tests 6,006 exhaustive small instances and 2,300 deterministic random instances, checks the source for unfinished proofs, and compiles `src/K9Reduction.lean` with a fresh `lean` call. Run it inside the `lean` Lake environment, which supplies Mathlib:
 
 ```sh
-cd lean-omm
+cd lean
 lake env bash -c 'cd ../checks/topheavy-boundary/v15/research/topheavy-beyond-8/Formal_K9_reduction && bash run_all.sh'
 ```
 
-The run prints `FORMAL_K9_VERIFY_PASSED` and `FORMAL_K9_RUN_ALL_PASSED`; the six main declarations use only `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`, `admit` or `native_decide`. The file is also in the library at `lean-omm/NumericalSemigroup/K9Reduction.lean`. The reduced data anchors are under `research/topheavy-beyond-7/D6/data/` and match the v14 package. The OMM report file is not included.
+The run prints `FORMAL_K9_VERIFY_PASSED` and `FORMAL_K9_RUN_ALL_PASSED`; the six main declarations use only `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`, `admit` or `native_decide`. The file is also in the library at `lean/NumericalSemigroup/K9Reduction.lean`. The reduced data anchors are under `research/topheavy-beyond-7/D6/data/` and match the v14 package. The OMM report file is not included.
 
 The top-level `SHA256SUMS` covers every file in this directory.

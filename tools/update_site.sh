@@ -49,7 +49,7 @@ out = {
     "project": src.get("project", "wilf-conjecture"),
     "title": old.get("title") or src.get("title") or "Wilf's conjecture: corrected Apery bounds, near-miss structure and sparse ranges",
     "repo_url": old.get("repo_url", "https://github.com/abderrahim-lectures/wilf-conjecture"),
-    "lean_path_map": old.get("lean_path_map", {"lean/": "lean-omm/"}),
+    "lean_path_map": old.get("lean_path_map", {"lean/": "lean/"}),
     "nodes": src.get("nodes", []),
 }
 json.dump(out, open(dest, "w"), ensure_ascii=False, indent=1)
