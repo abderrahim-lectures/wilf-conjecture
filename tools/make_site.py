@@ -638,6 +638,155 @@ def table(headers, rows, cls="tbl"):
     return f'<div class="table-wrap"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
+ADRABI_AFFILIATION = "Faculty of Sciences, Mohammed V University in Rabat, Morocco; Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco"
+FAHID_AFFILIATION = "Higher School of Technology, Scientific Research and Innovation Laboratory, Ibn Tofail University, Kenitra, Morocco"
+
+CSS = r"""
+:root{
+  --bg:#fbfdfb;--bg-2:#f4f8f5;--surface:#ffffff;--ink:#26332d;--ink-strong:#0d1a14;
+  --muted:#5d6e65;--faint:#8a9a92;--line:#e0e8e3;--line-2:#c8d6ce;
+  --accent:#1a6b43;--accent-2:#1d5db3;--ok:#1b7a45;--bad:#b42318;--open:#1d5db3;--ref:#6b3fc6;--warn:#a15c07;
+  --mono:"JetBrains Mono","IBM Plex Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;font:14.5px/1.72 var(--mono);background:var(--bg);background-image:radial-gradient(1000px 500px at 50% -180px,rgba(26,107,67,.06),transparent 65%);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(26,107,67,.18);color:var(--ink-strong)}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,253,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:7px;font-weight:650;color:var(--ink-strong);white-space:nowrap;letter-spacing:-.01em}
+.brand .prompt{color:var(--accent)}
+.brand-dim{color:var(--muted);font-weight:400}
+.navlinks{margin-left:auto;display:flex;gap:15px;align-items:center;font-size:12px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{color:var(--muted);font-weight:500}
+.navlinks a:hover{color:var(--accent);text-decoration:none}
+.navlinks a.gh{color:var(--accent-2);border-left:1px solid var(--line-2);padding-left:12px}
+.hero{padding:82px 0 56px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"// ";color:var(--faint)}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;letter-spacing:-.04em;margin:18px 0 18px;max-width:940px;color:var(--ink-strong);font-weight:600}
+h1::before{content:"$ ";color:var(--accent);font-weight:400}
+.hero p.sub{font-size:16px;line-height:1.65;color:var(--muted);max-width:820px;margin:0 0 20px}
+.authors{font-size:13px;font-weight:600;color:var(--ink)}
+.authors div{margin:2px 0}
+.authors span{color:var(--muted);font-weight:400}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;background:none;color:var(--accent);font-weight:600;font-size:12.5px;box-shadow:none}
+.btn::before{content:"[";color:var(--faint);margin-right:1px}
+.btn::after{content:"]";color:var(--faint);margin-left:1px}
+.btn:hover{color:var(--ink-strong);text-decoration:none}
+.btn.primary{color:var(--accent)}
+.status-list{list-style:disc;padding-left:20px;margin:34px 0 0;max-width:900px;font-size:13.5px;color:var(--muted)}
+.status-list li{margin:0 0 5px}
+.status-list li::marker{color:var(--accent)}
+.status-list strong{color:var(--ink-strong);font-weight:600}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(21px,2.5vw,28px);letter-spacing:-.025em;line-height:1.2;margin:0 0 10px;color:var(--ink-strong);font-weight:600}
+h2::before{content:"# ";color:var(--accent);font-weight:400}
+h3{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h3::before{content:"› ";color:var(--accent)}
+.sec-sub{color:var(--muted);max-width:800px;margin:0 0 24px;font-size:13.5px;line-height:1.65}
+.prose{max-width:900px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.prose p{margin:0 0 14px}
+.math-display{overflow-x:auto;margin:8px 0}
+.table-wrap{overflow-x:auto;overflow-y:hidden;margin:14px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;background:transparent;font-size:13px}
+table.tbl{min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:transparent;font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom-color:var(--line-2)}
+td{color:var(--ink)}
+td:first-child{color:var(--ink-strong)}
+tr:last-child td{border-bottom:0}
+.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line-2)}
+.timeline li{position:relative;padding:0 0 22px 24px;scroll-margin-top:74px}
+.timeline li:before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;border-radius:0;background:var(--accent)}
+.tl-head{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tl-date{font:500 11.5px var(--mono);color:var(--accent);letter-spacing:.02em}
+.tl-title{font-weight:600;color:var(--ink-strong)}
+.tl-text{color:var(--muted);font-size:13.5px;line-height:1.7}
+.tl-pdf{font-size:12px;white-space:nowrap;color:var(--accent-2)}
+.prose p,.prose li,.tl-text,.res-lead,.res-body,.conc-stmt,.conc-ours,.ref-cite,.ref-simple,td,th{overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.katex{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.res-lead .katex,.res-body .katex,.res-list .katex,.conc-list .katex,.conc-stmt .katex,.conc-ours .katex,.tl-text .katex,.ref-cite .katex,.ref-simple .katex,.bullet-list .katex,.prose p .katex{display:inline-block}
+.res-list,.conc-list,.bullet-list,.tl-text{min-width:0;max-width:100%}
+.res-jump{list-style:disc;padding-left:20px;margin:0 0 18px;font-size:12.5px;font-weight:500}
+.res-jump li{margin:0 0 4px}
+.res-jump li::marker{color:var(--accent)}
+.res-jump a{color:var(--accent-2)}
+.res-jump b{color:var(--ink-strong);font-weight:600}
+.res-heading{display:flex;align-items:center;gap:8px;margin:24px 0 9px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.res-heading::before{content:""}
+.res-dot{width:7px;height:7px;border-radius:0;flex:none}
+.res-heading.proved .res-dot{background:var(--ok)}
+.res-heading.refuted .res-dot{background:var(--bad)}
+.res-heading.open .res-dot{background:var(--open)}
+.res-list.open li::marker{color:var(--open)}
+.res-heading.open .res-dot{background:var(--open)}
+.res-count{margin-left:auto;font:500 11px var(--mono);color:var(--faint);letter-spacing:0}
+.res-list{list-style:disc;padding-left:20px;margin:0}
+.res-list li{margin:0 0 9px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.res-list.proved li::marker{color:var(--ok)}
+.res-list.refuted li::marker{color:var(--bad)}
+.res-list.open li::marker{color:var(--open)}
+.res-lead{font-weight:600;color:var(--ink-strong)}
+.res-body{color:var(--ink)}
+.conc-list{list-style:disc;padding-left:20px;margin:0}
+.conc-list li{margin:0 0 12px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.conc-list li::marker{color:var(--faint)}
+.badge{font-size:11px;font-weight:600;padding:0;border-radius:0;background:none;color:var(--open)}
+.badge::before{content:"[";color:var(--faint);margin-right:1px}
+.badge::after{content:"]";color:var(--faint);margin-left:1px}
+.badge.proved{background:none;color:var(--ok)}
+.badge.refuted{background:none;color:var(--bad)}
+.badge.partial{background:none;color:var(--warn)}
+.conc-who{color:var(--muted);font-size:12.5px}
+.conc-stmt{font-weight:600;color:var(--ink-strong)}
+.conc-ours{color:var(--muted);font-size:12.5px}
+.conc-label{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-right:5px}
+.progress-list{list-style:disc;padding-left:20px;margin:0 0 18px}
+.progress-list li{margin:0 0 8px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.progress-list li::marker{color:var(--accent)}
+.progress-list strong{color:var(--ink-strong);font-weight:600}
+.bullet-list{list-style:disc;padding-left:20px;margin:0 0 20px}
+.bullet-list li{margin-bottom:8px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.bullet-list li::marker{color:var(--accent)}
+.bullet-list strong{color:var(--ink-strong);font-weight:600}
+.paper-list{list-style:disc;padding-left:20px;margin:0 0 18px}.paper-list li{margin:0 0 10px;font-size:13.8px;color:var(--ink);line-height:1.65}.paper-list li::marker{color:var(--accent)}.paper-list strong{color:var(--ink-strong);font-weight:600}
+code{overflow-wrap:anywhere;color:var(--ink-strong);background:#eef3ef;padding:1px 4px;border-radius:2px}
+.refs{list-style:none;margin:0;padding:0}
+.ref-item{border-bottom:1px solid var(--line);padding:12px 0;scroll-margin-top:74px}
+.ref-num{font:500 11.5px var(--mono);color:var(--faint);margin-right:4px}
+.ref-cite{font-size:13.8px;color:var(--ink)}
+.ref-simple{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.65}
+pre.bib{position:relative;background:#f4f8f5;color:var(--ink);border:1px solid var(--line-2);border-radius:0;padding:18px;overflow-x:auto;font:12px/1.65 var(--mono)}
+pre.bib code{white-space:pre;background:none;padding:0;color:inherit}
+.copy{position:absolute;right:10px;top:10px;background:transparent;color:var(--muted);border:1px solid var(--line-2);border-radius:0;padding:3px 8px;font:11px var(--mono);cursor:pointer}
+.copy:hover{color:var(--accent);border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.omm b{color:var(--ink)}
+.statusbar{display:flex;height:14px;border-radius:0;overflow:hidden;border:1px solid var(--line-2);background:var(--surface);margin:12px 0 9px}
+.statusbar span{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:0;margin-right:5px}
+table.defs td:first-child{white-space:nowrap;font-weight:600;width:120px}
+table.tbl td .katex{font-size:0.96em}
+.cellstate{font-weight:600;font-size:12.5px}
+.cellstate.yes{color:var(--ok)}.cellstate.no{color:var(--warn)}.cellstate.part{color:var(--muted)}
+a.cite{font-size:0.92em;white-space:nowrap}
+a.plink{white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2 > *{min-width:0}
+.preview{border:1px solid var(--line);background:var(--surface);padding:6px;margin:18px 0}
+.preview img{display:block;width:100%;height:auto}
+@media(max-width:900px){.hero{padding:56px 0 44px}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:0 18px}.navlinks{gap:10px;font-size:11.5px}.hero{padding:44px 0 36px}section{padding:40px 0}h1{font-size:30px}}
+"""
+
 def main():
     data = json.loads((REPO / "axiom-path.json").read_text(encoding="utf-8"))
     nodes = data["nodes"]
@@ -691,7 +840,7 @@ def main():
             f' <a class="tl-pdf" href="pdf/{pdf}">Read the paper (PDF)</a></div></li>')
     timeline_html = "".join(timeline_items)
 
-    def result_cards(items, cls):
+    def result_list(items, cls):
         out = []
         for t in items:
             mm = re.match(r"^\*\*(.+?)\*\*:?\s*(.*)$", t, re.S)
@@ -699,13 +848,12 @@ def main():
                 lead, body = mm.group(1), mm.group(2)
             else:
                 lead, body = "", t
-            out.append('<article class="res-card ' + cls + '">' +
-                       (f'<div class="res-lead">{render_mixed(lead, cache)}</div>' if lead else '') +
-                       f'<div class="res-body">{render_mixed(body, cache)}</div></article>')
-        return "".join(out)
-    proved_cards = result_cards(SIMPLE_PROVED, "proved")
-    refuted_cards = result_cards(SIMPLE_REFUTED, "refuted")
-    open_cards = result_cards(SIMPLE_OPEN, "open")
+            lead_html = f'<strong class="res-lead">{render_mixed(lead, cache)}</strong> ' if lead else ""
+            out.append(f"<li>{lead_html}{render_mixed(body, cache)}</li>")
+        return f'<ul class="res-list {cls}">' + "".join(out) + "</ul>"
+    proved_cards = result_list(SIMPLE_PROVED, "proved")
+    refuted_cards = result_list(SIMPLE_REFUTED, "refuted")
+    open_cards = result_list(SIMPLE_OPEN, "open")
 
     defs_html = table(["Symbol", "Meaning"],
                       [(render_mixed(a, cache), render_mixed(b, cache)) for a, b in DEFS],
@@ -735,14 +883,12 @@ def main():
         elif sl.startswith("partial"):
             cls = "partial"
         conc_cards.append(
-            f'<article class="conc-card {cls}">'
-            f'<div class="conc-top"><span class="badge {cls}">{render_mixed(state, cache)}</span>'
-            f'<span class="conc-who">{render_mixed(who, cache)}</span></div>'
-            f'<div class="conc-stmt">{render_mixed(stmt, cache)}</div>'
-            f'<div class="conc-ours"><span class="conc-label">What this series adds</span>'
-            f'{render_mixed(ours, cache)}</div>'
-            f'</article>')
-    conc_html = '<div class="conc-grid">' + "".join(conc_cards) + '</div>'
+            f'<li><span class="conc-stmt">{render_mixed(stmt, cache)}</span> '
+            f'<span class="badge {cls}">{render_mixed(state, cache)}</span> '
+            f'<span class="conc-who">({render_mixed(who, cache)})</span>. '
+            f'<span class="conc-ours"><span class="conc-label">What this series adds</span>'
+            f'{render_mixed(ours, cache)}</span></li>')
+    conc_html = '<ul class="conc-list">' + "".join(conc_cards) + '</ul>'
 
     ref_items = []
     for i, r in enumerate(REFERENCES, 1):
@@ -753,8 +899,8 @@ def main():
             f'<span class="ref-simple">{render_mixed(r["simple"], cache)}</span></li>')
     references_html = '<ol class="refs">' + "".join(ref_items) + "</ol>"
 
-    order = [("proved", "#15803d"), ("checked", "#0d9488"), ("cited", "#6d28d9"),
-             ("refuted", "#b91c1c"), ("open", "#1d4ed8"), ("missing", "#b45309")]
+    order = [("proved", "#1b7a45"), ("checked", "#0f766e"), ("cited", "#6b3fc6"),
+             ("refuted", "#b42318"), ("open", "#1d5db3"), ("missing", "#a15c07")]
     bar_parts, legend_parts = [], []
     for s, col in order:
         c = by_status.get(s, 0)
@@ -774,165 +920,20 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfdfb">
 <title>__TITLE__</title>
 <meta name="description" content="Thirty-one self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__NPAPERS__ papers, a timeline of discoveries, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<style>
-:root{--bg:#f6f7f9;--surface:#ffffff;--surface2:#f1f4f8;--ink:#0f172a;--muted:#58677d;--line:#dfe5ee;--accent:#4f46e5;--accent2:#6366f1;--ok:#15803d;--ok-bg:#dcfce7;--open:#1d4ed8;--open-bg:#dbeafe;--warn:#b45309;--warn-bg:#fef3c7;--bad:#b91c1c;--bad-bg:#fee2e2;--ref:#6d28d9;--ref-bg:#ede9fe;--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.07);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:15.5px/1.68 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
-.brand svg{flex:none}
-.navlinks{margin-left:auto;display:flex;gap:13px;align-items:center;font-size:13.5px;flex-wrap:wrap;justify-content:flex-end}
-.navlinks a{color:var(--muted);font-weight:550}.navlinks a:hover{color:var(--ink);text-decoration:none}
-.navlinks a.gh{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
-.hero{padding:60px 0 34px;background:radial-gradient(1200px 420px at 15% -10%, #e0e7ff 0%, transparent 60%),radial-gradient(900px 380px at 95% 0%, #ede9fe 0%, transparent 55%)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:#eef2ff;border:1px solid #c7d2fe;padding:4px 12px;border-radius:999px}
-h1{font-size:clamp(30px,4.2vw,44px);line-height:1.13;letter-spacing:-.025em;margin:16px 0 12px;max-width:960px}
-.hero p.sub{font-size:18px;line-height:1.5;color:var(--muted);max-width:820px;margin:0 0 18px}
-.authors{font-size:15px;color:var(--ink);font-weight:600}.authors span{color:var(--muted);font-weight:400}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:13.5px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.btn:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#4338ca}
-.status{margin:8px 0 0;display:grid;grid-template-columns:1.5fr repeat(5,1fr);gap:12px}
-.status .cell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}
-.status .open{border-color:#93c5fd;background:linear-gradient(180deg,#eff6ff,#ffffff)}
-.status .big{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
-.status .dot{width:9px;height:9px;border-radius:50%;background:var(--open);flex:none}
-.status .num{font-size:23px;font-weight:750;letter-spacing:-.02em}
-.status .lbl{font-size:12px;color:var(--muted);line-height:1.35}
-section{padding:42px 0}
-section + section{border-top:1px solid var(--line)}
-h2{font-size:27px;letter-spacing:-.02em;margin:0 0 6px}
-h3{font-size:16px;margin:0 0 8px}
-.sec-sub{color:var(--muted);margin:0 0 20px;max-width:880px}
-.prose{max-width:940px;font-size:15.5px}.prose p{margin:0 0 13px}
-.math-display{margin:14px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;text-align:center}
-.timeline{list-style:none;counter-reset:tl;padding:0;margin:0}
-.timeline li{counter-increment:tl;position:relative;padding:0 0 18px 46px;border-left:2px solid var(--line);margin-left:14px;scroll-margin-top:74px}
-.timeline li:last-child{border-left-color:transparent;padding-bottom:4px}
-.timeline li::before{content:counter(tl);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin-bottom:3px}
-.tl-date{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.tl-title{font-size:15.5px;font-weight:650;color:var(--ink)}
-.tl-text{font-size:14.6px;line-height:1.55}
-.tl-pdf{font-size:13px;margin-left:8px;white-space:nowrap}
-.prose p,.prose li,.tl-text,.res-lead,.res-body,.conc-stmt,.conc-ours,.feature p,.box li,.ref-cite,.ref-simple,.cellstate,table.tbl td,table.tbl th{overflow-wrap:anywhere}
-.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
-.katex{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
-.res-lead .katex,.res-body .katex,.conc-stmt .katex,.conc-ours .katex,.tl-text .katex,.ref-cite .katex,.ref-simple .katex,.feature p .katex,.prose p .katex{display:inline-block}
-.res-card,.conc-card,.feature,.box,.tl-text{min-width:0;max-width:100%}
-.res-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
-.res-jump-link{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
-.res-jump-link:hover{border-color:var(--accent);text-decoration:none}
-.res-jump-link b{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);font-variant-numeric:tabular-nums}
-.res-jump-link i,.res-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.res-jump-link.proved i,.res-board.proved .res-dot{background:var(--ok)}
-.res-jump-link.refuted i,.res-board.refuted .res-dot{background:var(--bad)}
-.res-jump-link.open i,.res-board.open .res-dot{background:var(--warn)}
-.res-board{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:16px;padding:18px 20px 20px;box-shadow:var(--shadow);margin:0 0 18px;scroll-margin-top:74px}
-.res-board.proved{border-top-color:var(--ok)}
-.res-board.refuted{border-top-color:var(--bad)}
-.res-board.open{border-top-color:var(--warn)}
-.res-board-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
-.res-board-head .res-dot{width:11px;height:11px;flex:none}
-.res-board-head h3{margin:0;font-size:18px;letter-spacing:-.01em}
-.res-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
-.res-grid{column-count:2;column-gap:12px;display:block}
-.res-card{background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 15px 13px;min-width:0;break-inside:avoid;margin:0 0 12px}
-.res-card.proved{border-left-color:var(--ok)}
-.res-card.refuted{border-left-color:var(--bad)}
-.res-card.open{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 6%,var(--surface))}
-.res-lead{font-size:14.8px;font-weight:650;color:var(--ink);line-height:1.45;margin-bottom:4px}
-.res-body{font-size:14.1px;line-height:1.58;color:color-mix(in srgb,var(--ink) 90%,var(--muted))}
-.res-body a,.res-lead a{color:var(--accent)}
-@media (max-width:560px){.res-board{padding:14px 12px 14px}.res-card{padding:10px 12px 11px}}
-.conc-grid{column-count:2;column-gap:16px;display:block}
-.conc-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:block;break-inside:avoid;margin:0 0 16px}
-.conc-card.proved{border-top-color:var(--ok)}
-.conc-card.refuted{border-top-color:var(--bad)}
-.conc-card.partial{border-top-color:var(--warn)}
-.conc-card.open{border-top-color:var(--open)}
-.conc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.conc-who{font-size:13px;color:var(--muted)}
-.conc-stmt{font-size:15.4px;line-height:1.55;color:var(--ink)}
-.conc-ours{margin:10px 0 0;font-size:14.2px;line-height:1.55;background:var(--surface2);border-left:3px solid var(--line);border-radius:0 10px 10px 0;padding:9px 12px;overflow-wrap:anywhere}
-.conc-label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-@media (max-width:900px){.res-grid,.conc-grid{column-count:1}}
-.paper-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px;scroll-margin-top:74px}
-.paper-top{display:flex;align-items:center;gap:10px;margin:0 0 9px;flex-wrap:wrap;font-size:15px}
-.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:#eef2ff;border:1px solid #c7d2fe;padding:2px 9px;border-radius:999px}
-.kicker{font-size:13px;color:var(--muted);font-weight:550}
-.simple{margin:0 0 11px;padding:9px 13px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 10px 10px 0;font-size:14.5px}
-.simple strong{color:var(--ink)}
-.abstract{margin:0 0 14px;font-size:14.8px}
-.paper-actions{display:flex;gap:8px;flex-wrap:wrap}
-.paper-actions .btn{box-shadow:none;padding:6px 13px;font-size:13px}
-.preview{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:20px 0}
-.preview img{display:block;width:100%;height:auto}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
-.feature{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 17px}
-.feature h3{margin:0 0 4px;font-size:15px}
-.feature p{margin:0;font-size:13.5px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.grid2 > *{min-width:0}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow)}
-.box.proved{border-top:3px solid var(--ok)}.box.open{border-top:3px solid var(--warn)}.box.refuted{border-top:3px solid var(--bad)}.box.neutral{border-top:3px solid var(--accent)}
-.box ul{margin:0;padding-left:19px}.box li{margin-bottom:9px}
-.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0 18px;box-shadow:var(--shadow)}
-table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
-table.tbl th,table.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-table.tbl th{background:var(--surface2);font-size:12px;letter-spacing:.02em;color:var(--muted);font-weight:650}
-table.tbl th .katex{text-transform:none}
-table.tbl tr:last-child td{border-bottom:none}
-table.defs td:first-child{white-space:nowrap;font-weight:600;width:120px}
-table.tbl td .katex{font-size:0.96em}
-.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid;white-space:nowrap}
-.badge.open{color:var(--open);background:var(--open-bg);border-color:#93c5fd}
-.badge.proved{color:var(--ok);background:var(--ok-bg);border-color:#86efac}
-.badge.refuted{color:var(--bad);background:var(--bad-bg);border-color:#fca5a5}
-.badge.partial{color:var(--warn);background:var(--warn-bg);border-color:#fcd34d}
-.cellstate{font-weight:600;font-size:13px}
-.cellstate.yes{color:var(--ok)}.cellstate.no{color:var(--warn)}.cellstate.part{color:var(--muted)}
-a.cite{font-size:0.92em;white-space:nowrap}
-a.plink{white-space:nowrap}
-.statusbar{display:flex;height:18px;border-radius:999px;overflow:hidden;border:1px solid var(--line);background:var(--surface);margin:12px 0 9px}
-.statusbar span{display:block;height:100%}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:16px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-ol.refs{list-style:none;counter-reset:none;padding:0;margin:0}
-li.ref-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;box-shadow:var(--shadow);scroll-margin-top:74px}
-.ref-num{font-weight:700;color:var(--accent);margin-right:6px}
-.ref-cite{display:inline}
-.ref-simple{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
-pre.bib{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px 18px;overflow-x:auto;font:13px/1.6 var(--mono);position:relative}
-pre.bib code{color:#e2e8f0;background:none}
-.copy{position:absolute;right:10px;top:10px;padding:4px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font:12px var(--sans)}
-.copy:hover{border-color:#818cf8;color:#fff}
-footer{border-top:1px solid var(--line);background:var(--surface);padding:26px 0 34px;font-size:13.5px;color:var(--muted)}
-footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-footer .omm b{color:var(--ink)}
-@media (max-width:1000px){.status{grid-template-columns:1fr 1fr 1fr}.grid2{grid-template-columns:1fr}.hero{padding-top:38px}nav .wrap{height:auto;flex-wrap:wrap;padding:8px 0}.navlinks{margin-left:0;width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}}
-@media (max-width:560px){.status{grid-template-columns:1fr 1fr}.wrap{padding:0 16px}}
-</style>
+<style>__CSS__</style>
 </head>
 <body>
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="7" cy="24" r="3.4" fill="url(#lg)"/><circle cx="16" cy="9" r="3.4" fill="url(#lg)"/><circle cx="25" cy="19" r="3.4" fill="url(#lg)"/><path d="M8.6 21.4 14.2 11.7M18 10.6l5 6.6M10 24.2l11.7-.4" stroke="#94a3b8" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
-      Wilf's conjecture series
-    </a>
+    <a class="brand" href="#top"><span class="prompt">❯</span> wilf <span class="brand-dim">/ conjecture series</span></a>
     <div class="navlinks">
       <a href="#problem">Problem</a>
       <a href="#timeline">Timeline</a>
@@ -942,10 +943,7 @@ footer .omm b{color:var(--ink)}
       <a href="#axiom-path">Axiom path</a>
       <a href="#lean">Lean</a>
       <a href="#references">References</a>
-      <a class="gh" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
-      </a>
+      <a class="gh" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </nav>
@@ -954,25 +952,25 @@ footer .omm b{color:var(--ink)}
   <div class="wrap">
     <span class="eyebrow">Research series · 2026</span>
     <h1>__TITLE__</h1>
-    <p class="sub">Thirty-one self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, exact refutations, near-miss structure, and sparse ranges up to depth forty — with an interactive axiom path, Lean checks and exact certificates.</p>
-    <div class="authors">Abderrahim Adrabi, Brahim Fahid <span>· Mohammed V University in Rabat</span></div>
+    <p class="sub">__NPAPERS__ self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, exact refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.</p>
+    <div class="authors">
+      <div>Abderrahim Adrabi <span>· __ADRABI_AFFIL__</span></div>
+      <div>Brahim Fahid <span>· __FAHID_AFFIL__</span></div>
+    </div>
     <div class="hero-actions">
       <a class="btn primary" href="#results">Results in simple terms</a>
       <a class="btn" href="#timeline">Timeline of discoveries</a>
       <a class="btn" href="axiom-path.html">Open the interactive axiom path</a>
       <a class="btn" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
-    <div class="status" style="margin-top:32px">
-      <div class="cell open">
-        <div class="big"><span class="dot"></span>Wilf's conjecture is open</div>
-        <div class="lbl">The series proves the results below. The general conjecture is not proved.</div>
-      </div>
-      <div class="cell"><div class="num">__NPAPERS__</div><div class="lbl">self-contained papers</div></div>
-      <div class="cell"><div class="num">__NODES__</div><div class="lbl">nodes in the axiom path</div></div>
-      <div class="cell"><div class="num">__LEAN__</div><div class="lbl">nodes with a Lean reference</div></div>
-      <div class="cell"><div class="num">__REFUTED__</div><div class="lbl">refuted statements</div></div>
-      <div class="cell"><div class="num">__MISSING__</div><div class="lbl">missing task on the path</div></div>
-    </div>
+    <ul class="status-list">
+      <li><strong>Wilf's conjecture is open.</strong> The series proves the results below; the general conjecture is not proved.</li>
+      <li><strong>__NPAPERS__</strong> self-contained papers.</li>
+      <li><strong>__NODES__</strong> nodes in the axiom path.</li>
+      <li><strong>__LEAN__</strong> nodes with a Lean reference.</li>
+      <li><strong>__REFUTED__</strong> refuted statements.</li>
+      <li><strong>__MISSING__</strong> missing task on the path.</li>
+    </ul>
   </div>
 </header>
 
@@ -997,31 +995,25 @@ footer .omm b{color:var(--ink)}
 <section id="results">
   <div class="wrap">
     <h2>Results in simple terms</h2>
-    <p class="sec-sub">The short version of what the series proves, refutes and leaves open. Each card links to the paper and, where relevant, to the reference.</p>
-    <div class="res-jump">
-      <a class="res-jump-link proved" href="#res-proved"><i></i>Proved <b>__NPROVED__</b></a>
-      <a class="res-jump-link refuted" href="#res-refuted"><i></i>Refuted or corrected <b>__NREFUTED__</b></a>
-      <a class="res-jump-link open" href="#res-open"><i></i>Still open <b>__NOPEN__</b></a>
-    </div>
-    <div class="res-board proved" id="res-proved">
-      <div class="res-board-head"><span class="res-dot"></span><h3>What is proved</h3><span class="res-count">__NPROVED__</span></div>
-      <div class="res-grid">__SIMPLE_PROVED__</div>
-    </div>
-    <div class="res-board refuted" id="res-refuted">
-      <div class="res-board-head"><span class="res-dot"></span><h3>What is refuted or corrected</h3><span class="res-count">__NREFUTED__</span></div>
-      <div class="res-grid">__SIMPLE_REFUTED__</div>
-    </div>
-    <div class="res-board open" id="res-open">
-      <div class="res-board-head"><span class="res-dot"></span><h3>What is still open</h3><span class="res-count">__NOPEN__</span></div>
-      <div class="res-grid">__SIMPLE_OPEN__</div>
-    </div>
+    <p class="sec-sub">The short version of what the series proves, refutes and leaves open. Each entry links to the paper and, where relevant, to the reference.</p>
+    <ul class="res-jump">
+      <li><a href="#res-proved">Proved <b>__NPROVED__</b></a></li>
+      <li><a href="#res-refuted">Refuted or corrected <b>__NREFUTED__</b></a></li>
+      <li><a href="#res-open">Still open <b>__NOPEN__</b></a></li>
+    </ul>
+    <h3 class="res-heading proved" id="res-proved"><span class="res-dot"></span>Proved <span class="res-count">__NPROVED__</span></h3>
+    __SIMPLE_PROVED__
+    <h3 class="res-heading refuted" id="res-refuted"><span class="res-dot"></span>Refuted or corrected <span class="res-count">__NREFUTED__</span></h3>
+    __SIMPLE_REFUTED__
+    <h3 class="res-heading open" id="res-open"><span class="res-dot"></span>Still open <span class="res-count">__NOPEN__</span></h3>
+    __SIMPLE_OPEN__
   </div>
 </section>
 
 <section id="conjectures">
   <div class="wrap">
     <h2>Conjectures of other authors and their state</h2>
-    <p class="sec-sub">Problems stated in the literature, one card each: the conjecture, its author (linked to the reference), its present state, and what this series contributes.</p>
+    <p class="sec-sub">Problems stated in the literature, one bullet each: the conjecture, its author (linked to the reference), its present state, and what this series contributes.</p>
     __CONJECTURES__
   </div>
 </section>
@@ -1035,7 +1027,8 @@ footer .omm b{color:var(--ink)}
       <div><h3>Depth map</h3>__PROGRESS_TABLE__</div>
       <div><h3>Verified ranges</h3>__RANGES_TABLE__</div>
     </div>
-    <div class="box neutral" style="margin-top:6px"><h3>Latest gains</h3><ul>__MILESTONES__</ul></div>
+    <h3>Latest gains</h3>
+    <ul class="progress-list">__MILESTONES__</ul>
   </div>
 </section>
 
@@ -1044,12 +1037,12 @@ footer .omm b{color:var(--ink)}
     <h2>Interactive axiom path</h2>
     <p class="sec-sub">From the axioms, through the definitions and lemmas, to the conjectures: __NODES__ nodes, __DEPS__ dependency links and __CITES__ citation links, typeset with KaTeX.</p>
     <div class="preview"><a href="axiom-path.html"><img src="assets/axiom-path-graph.png" alt="Axiom path graph view with the node Wilf's conjecture selected and its dependencies highlighted"></a></div>
-    <div class="features">
-      <div class="feature"><h3>Search and facet filters</h3><p>Full-text search with suggestions, and filters by kind, status, Lean reference and literature reference, with result cards and five sort orders.</p></div>
-      <div class="feature"><h3>Graph navigation</h3><p>A layered map of the whole path plus force, dagre, breadth-first and concentric layouts, minimap, semantic zoom, neighbour focus, and toggles for labels, citations and references.</p></div>
-      <div class="feature"><h3>Linked references</h3><p>Each result is linked to its literature references; each reference lists the results that cite it, with citation edges on the graph.</p></div>
-      <div class="feature"><h3>Debugger and Lean</h3><p>Step through the path with grouped steps, breakpoints, run-to-breakpoint and a neighbourhood mini-graph; every statement is typeset with KaTeX and every Lean reference links to the repository.</p></div>
-    </div>
+    <ul class="bullet-list">
+      <li><strong>Search and facet filters.</strong> Full-text search with suggestions, and filters by kind, status, Lean reference and literature reference, with result cards and five sort orders.</li>
+      <li><strong>Graph navigation.</strong> A layered map of the whole path plus force, dagre, breadth-first and concentric layouts, minimap, semantic zoom, neighbour focus, and toggles for labels, citations and references.</li>
+      <li><strong>Linked references.</strong> Each result is linked to its literature references; each reference lists the results that cite it, with citation edges on the graph.</li>
+      <li><strong>Debugger and Lean.</strong> Step through the path with grouped steps, breakpoints, run-to-breakpoint and a neighbourhood mini-graph; every statement is typeset with KaTeX and every Lean reference links to the repository.</li>
+    </ul>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn primary" href="axiom-path.html">Open the axiom path</a>
       <a class="btn" href="axiom-path.html#status=open">See the __OPENC__ open nodes</a>
@@ -1062,11 +1055,11 @@ footer .omm b{color:var(--ink)}
   <div class="wrap">
     <h2>Lean checks and computations</h2>
     <p class="sec-sub">The repository holds native Lean 4 checks with no Mathlib, the Lean 4 + Mathlib files of the programme, and the axiom path.</p>
-    <div class="features">
-      <div class="feature"><h3>Native Lean searches</h3><p><code>lean/keylemma_search.lean</code> is exhaustive over all subsets B ⊆ [1, m−1] for m ≤ 20: 1,048,574 subsets and 41,380 concentrated configurations with q ≥ 4, with 0 violations and 759 equality cases. <code>lean/completion.lean</code> checks 13,767 Kunz semigroups.</p></div>
-      <div class="feature"><h3>OMM Lean files</h3><p>__LEANFILES__ files under <code>lean-omm/</code> formalize the band, quotient, Macaulay and level-additivity steps over Mathlib and TauCeti; __LEAN__ nodes of the axiom path carry a Lean reference and many link to a file in the repository.</p></div>
-      <div class="feature"><h3>Exact arithmetic</h3><p>Every rational LP certificate and every finite search is checked in exact integer or rational arithmetic; the depth-8 theorem rests on three independent certificate packages, the depth-10 bound on 720,216 exact dual certificates, and the sparse range up to depth 40 on the residue-aware cycle DP.</p></div>
-    </div>
+    <ul class="bullet-list">
+      <li><strong>Native Lean searches.</strong> <code>lean/keylemma_search.lean</code> is exhaustive over all subsets B ⊆ [1, m−1] for m ≤ 20: 1,048,574 subsets and 41,380 concentrated configurations with q ≥ 4, with 0 violations and 759 equality cases. <code>lean/completion.lean</code> checks 13,767 Kunz semigroups.</li>
+      <li><strong>OMM Lean files.</strong> __LEANFILES__ files under <code>lean-omm/</code> formalize the band, quotient, Macaulay and level-additivity steps over Mathlib and TauCeti; __LEAN__ nodes of the axiom path carry a Lean reference and many link to a file in the repository.</li>
+      <li><strong>Exact arithmetic.</strong> Every rational LP certificate and every finite search is checked in exact integer or rational arithmetic; the depth-8 theorem rests on three independent certificate packages, the depth-10 bound on 720,216 exact dual certificates, and the sparse range up to depth 40 on the residue-aware cycle DP.</li>
+    </ul>
     <a class="btn" href="https://github.com/abderrahim-lectures/wilf-conjecture/tree/main/lean" target="_blank" rel="noopener">Browse the Lean checks</a>
   </div>
 </section>
@@ -1115,7 +1108,10 @@ footer .omm b{color:var(--ink)}
                 .replace("__CITES__", str(n_cites)).replace("__LEAN__", str(n_lean))
                 .replace("__LEANFILES__", str(n_lean_files))
                 .replace("__REFUTED__", str(n_refuted))
-                .replace("__OPENC__", str(n_open)).replace("__MISSING__", str(n_missing)))
+                .replace("__OPENC__", str(n_open)).replace("__MISSING__", str(n_missing))
+                .replace("__CSS__", CSS)
+                .replace("__ADRABI_AFFIL__", html.escape(ADRABI_AFFILIATION))
+                .replace("__FAHID_AFFIL__", html.escape(FAHID_AFFILIATION)))
     out = REPO / "docs" / "index.html"
     out.write_text(page, encoding="utf-8")
     print("wrote", out, f"{out.stat().st_size/1024:.0f} KB", "formulas", len(formulas),
