@@ -1,0 +1,13 @@
+{
+ "completion_cut": "(q-2)m+e+1-rho-(2q+C) >= 0",
+ "completion_pruned_rows": 0,
+ "conclusion": "linear universal cut adds zero exclusions on all tested relaxations and cells",
+ "k12_cut": "a3+2a4+3p4-rho >= 0",
+ "k12_identity_grid_checked": 86400,
+ "k12_pruned_rows": 0,
+ "lp_row_model_pruned_keys": 0,
+ "lp_row_model_pruned_rows": 0,
+ "top_heavy_cut": "(q-2)m+e+1-rho-L >= 0",
+ "top_heavy_pruned_keys": 0,
+ "top_heavy_pruned_rows": 0
+}

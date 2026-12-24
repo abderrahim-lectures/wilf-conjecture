@@ -1,0 +1,45 @@
+{
+ "analytic_m_bound_under_e_lt_m_over_3": {
+  "failures": 0,
+  "min_margin": 279,
+  "statement": "m*(3q-5) > 3*(ell-1); integer m >= floor(3*(ell-1)/(3q-5))+1"
+ },
+ "e_lt_m_over_3_count": 0,
+ "equality_condition_count": 468,
+ "equality_count": 468,
+ "frac_chain_F_gt_m_count": 2400,
+ "frac_chain_fails_F_lt_m_m_ge3_count": 12,
+ "q_counts": {
+  "1": 13,
+  "10": 1,
+  "11": 1,
+  "12": 1,
+  "13": 1,
+  "2": 972,
+  "3": 1014,
+  "4": 281,
+  "5": 80,
+  "6": 30,
+  "7": 12,
+  "8": 5,
+  "9": 2
+ },
+ "strict_qge3_min_slack": 1,
+ "total_genus_le_13": 2413,
+ "wneg_width_rows_checked": [
+  {
+   "bad": 0,
+   "min_m_bound_margin": 229,
+   "min_universal_slack": 65,
+   "path": "research/topheavy-beyond-11/D8_q4_L39/data/q4_L39_width_feasible.txt",
+   "rows": 2733
+  },
+  {
+   "bad": 0,
+   "min_m_bound_margin": 279,
+   "min_universal_slack": 65,
+   "path": "research/topheavy-beyond-9/D5_q5_L38/cells/q5_L38/width_feasible_q5_L38.txt",
+   "rows": 30425
+  }
+ ]
+}

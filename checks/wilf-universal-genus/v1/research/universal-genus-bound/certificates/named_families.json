@@ -1,0 +1,607 @@
+{
+ "families": [
+  {
+   "all_equality": true,
+   "boundary_F_lt_m": true,
+   "count": 39,
+   "family": "ordinary O_m m=2..40",
+   "fractional_fails_m_ge_3": true
+  },
+  {
+   "bad": 0,
+   "count": 135,
+   "equality": 2,
+   "family": "two-generated <m,b> coprime 2<=m<=12,m<b<=4m"
+  },
+  {
+   "bad": 0,
+   "count": 21,
+   "family": "EF <m,m+2,m+3> U [3m+2,inf) m=10..30"
+  },
+  {
+   "bad": 0,
+   "count": 16,
+   "family": "depth5 <m,(3m-5)/2,(3m-3)/2> U [5m-5,inf) odd m=19..49"
+  },
+  {
+   "bad": 0,
+   "count": 19,
+   "family": "paper equality <m> U [4m,inf) m=2..20"
+  },
+  {
+   "bad": 0,
+   "count": 14,
+   "family": "source Remark 2.8 <m,m+2,...,2m+1> m=2..15"
+  },
+  {
+   "bad": 0,
+   "count": 5,
+   "family": "sparse scaling k=1..5 (recorded invariants)"
+  }
+ ],
+ "huge_count": 2,
+ "huge_rows": [
+  {
+   "c": 1890840605670,
+   "e": 105044657350,
+   "ell": 3363140,
+   "equality": false,
+   "equality_cond": false,
+   "g": 1890837242530,
+   "m": 105046700315,
+   "name": "bacher_huge_h16_l10",
+   "q": 18,
+   "rho": 0,
+   "slack": 1785788499251
+  },
+  {
+   "c": 2276175564,
+   "e": 27828468,
+   "ell": 20777601,
+   "equality": false,
+   "equality_cond": false,
+   "g": 2255397963,
+   "m": 29181738,
+   "name": "bacher_huge_h73_l5",
+   "q": 78,
+   "rho": 0,
+   "slack": 2224862956
+  }
+ ],
+ "named_count": 25,
+ "named_rows": [
+  {
+   "F": 55,
+   "T": 56,
+   "c": 56,
+   "e": 7,
+   "ell": 13,
+   "equality": false,
+   "equality_cond": false,
+   "g": 43,
+   "gens": [
+    14,
+    22,
+    23
+   ],
+   "m": 14,
+   "maxP": 63,
+   "name": "EF_concentrated_14_22_23_56",
+   "q": 4,
+   "rho": 0,
+   "slack": 23
+  },
+  {
+   "F": 63,
+   "T": 64,
+   "c": 64,
+   "e": 9,
+   "ell": 13,
+   "equality": false,
+   "equality_cond": false,
+   "g": 51,
+   "gens": [
+    16,
+    25,
+    26
+   ],
+   "m": 16,
+   "maxP": 79,
+   "name": "EF_near_16_25_26_64",
+   "q": 4,
+   "rho": 0,
+   "slack": 29
+  },
+  {
+   "F": 67,
+   "T": 68,
+   "c": 68,
+   "e": 10,
+   "ell": 13,
+   "equality": false,
+   "equality_cond": false,
+   "g": 55,
+   "gens": [
+    17,
+    26,
+    28
+   ],
+   "m": 17,
+   "maxP": 83,
+   "name": "EF_near_17_26_28_68",
+   "q": 4,
+   "rho": 0,
+   "slack": 32
+  },
+  {
+   "F": 67,
+   "T": 68,
+   "c": 68,
+   "e": 10,
+   "ell": 13,
+   "equality": false,
+   "equality_cond": false,
+   "g": 55,
+   "gens": [
+    17,
+    27,
+    28
+   ],
+   "m": 17,
+   "maxP": 80,
+   "name": "EF_near_17_27_28_68",
+   "q": 4,
+   "rho": 0,
+   "slack": 32
+  },
+  {
+   "F": 71,
+   "T": 72,
+   "c": 72,
+   "e": 11,
+   "ell": 13,
+   "equality": false,
+   "equality_cond": false,
+   "g": 59,
+   "gens": [
+    18,
+    28,
+    29
+   ],
+   "m": 18,
+   "maxP": 89,
+   "name": "EF_near_18_28_29_72",
+   "q": 4,
+   "rho": 0,
+   "slack": 35
+  },
+  {
+   "F": 239,
+   "T": 240,
+   "c": 240,
+   "e": 44,
+   "ell": 19,
+   "equality": false,
+   "equality_cond": false,
+   "g": 221,
+   "gens": [
+    60,
+    91,
+    94,
+    98
+   ],
+   "m": 60,
+   "maxP": 299,
+   "name": "genus221_nearness_60_91_94_98_240",
+   "q": 4,
+   "rho": 0,
+   "slack": 146
+  },
+  {
+   "F": 89,
+   "T": 90,
+   "c": 90,
+   "e": 7,
+   "ell": 23,
+   "equality": false,
+   "equality_cond": false,
+   "g": 67,
+   "gens": [
+    19,
+    26,
+    27
+   ],
+   "m": 19,
+   "maxP": 101,
+   "name": "depth5_concentrated_m19",
+   "q": 5,
+   "rho": 5,
+   "slack": 37
+  },
+  {
+   "F": 99,
+   "T": 100,
+   "c": 100,
+   "e": 9,
+   "ell": 23,
+   "equality": false,
+   "equality_cond": false,
+   "g": 77,
+   "gens": [
+    21,
+    29,
+    30
+   ],
+   "m": 21,
+   "maxP": 115,
+   "name": "depth5_concentrated_m21",
+   "q": 5,
+   "rho": 5,
+   "slack": 45
+  },
+  {
+   "F": 647,
+   "T": 648,
+   "c": 648,
+   "e": 118,
+   "ell": 27,
+   "equality": false,
+   "equality_cond": false,
+   "g": 621,
+   "gens": [
+    147,
+    253,
+    255,
+    262,
+    265
+   ],
+   "m": 147,
+   "maxP": 794,
+   "name": "sparse_n5_147_253_255_262_265_648",
+   "q": 5,
+   "rho": 87,
+   "slack": 446
+  },
+  {
+   "F": 49,
+   "T": 50,
+   "c": 50,
+   "e": 7,
+   "ell": 14,
+   "equality": false,
+   "equality_cond": false,
+   "g": 36,
+   "gens": [
+    14,
+    17,
+    19
+   ],
+   "m": 14,
+   "maxP": 63,
+   "name": "bacher_14_17_19_50",
+   "q": 4,
+   "rho": 6,
+   "slack": 16
+  },
+  {
+   "F": 97,
+   "T": 98,
+   "c": 98,
+   "e": 7,
+   "ell": 23,
+   "equality": false,
+   "equality_cond": false,
+   "g": 75,
+   "gens": [
+    14,
+    36,
+    37
+   ],
+   "m": 14,
+   "maxP": 105,
+   "name": "bacher_14_36_37_98",
+   "q": 7,
+   "rho": 0,
+   "slack": 55
+  },
+  {
+   "F": 299,
+   "T": 300,
+   "c": 300,
+   "e": 32,
+   "ell": 41,
+   "equality": false,
+   "equality_cond": false,
+   "g": 259,
+   "gens": [
+    50,
+    68,
+    69
+   ],
+   "m": 50,
+   "maxP": 349,
+   "name": "bacher_50_68_69_300",
+   "q": 6,
+   "rho": 0,
+   "slack": 192
+  },
+  {
+   "F": 303,
+   "T": 304,
+   "c": 304,
+   "e": 31,
+   "ell": 42,
+   "equality": false,
+   "equality_cond": false,
+   "g": 262,
+   "gens": [
+    62,
+    82,
+    90,
+    91
+   ],
+   "m": 62,
+   "maxP": 365,
+   "name": "bacher_62_82_90_91_304",
+   "q": 5,
+   "rho": 6,
+   "slack": 170
+  },
+  {
+   "F": 218,
+   "T": 219,
+   "c": 219,
+   "e": 27,
+   "ell": 26,
+   "equality": false,
+   "equality_cond": false,
+   "g": 193,
+   "gens": [
+    55,
+    82,
+    85,
+    90,
+    91
+   ],
+   "m": 55,
+   "maxP": 269,
+   "name": "bacher_55_82_85_90_91_219",
+   "q": 4,
+   "rho": 1,
+   "slack": 111
+  },
+  {
+   "F": 105,
+   "T": 106,
+   "c": 106,
+   "e": 7,
+   "ell": 27,
+   "equality": false,
+   "equality_cond": false,
+   "g": 79,
+   "gens": [
+    19,
+    30,
+    31
+   ],
+   "m": 19,
+   "maxP": 116,
+   "name": "bacher_19_30_31_106",
+   "q": 6,
+   "rho": 8,
+   "slack": 49
+  },
+  {
+   "F": 230,
+   "T": 231,
+   "c": 231,
+   "e": 12,
+   "ell": 52,
+   "equality": false,
+   "equality_cond": false,
+   "g": 179,
+   "gens": [
+    30,
+    51,
+    52
+   ],
+   "m": 30,
+   "maxP": 251,
+   "name": "bacher_30_51_52_231",
+   "q": 8,
+   "rho": 9,
+   "slack": 132
+  },
+  {
+   "F": 922,
+   "T": 923,
+   "c": 923,
+   "e": 29,
+   "ell": 193,
+   "equality": false,
+   "equality_cond": false,
+   "g": 730,
+   "gens": [
+    71,
+    122,
+    123
+   ],
+   "m": 71,
+   "maxP": 993,
+   "name": "bacher_71_122_123_923",
+   "q": 13,
+   "rho": 0,
+   "slack": 618
+  },
+  {
+   "F": 1919,
+   "T": 1920,
+   "c": 1920,
+   "e": 396,
+   "ell": 45,
+   "equality": false,
+   "equality_cond": false,
+   "g": 1875,
+   "gens": [
+    480,
+    728,
+    729,
+    732,
+    741,
+    760,
+    799,
+    1194
+   ],
+   "m": 480,
+   "maxP": 2399,
+   "name": "mixed_B3_480_witness_1920",
+   "q": 4,
+   "rho": 0,
+   "slack": 1312
+  },
+  {
+   "F": 137,
+   "T": 138,
+   "c": 138,
+   "e": 11,
+   "ell": 29,
+   "equality": false,
+   "equality_cond": false,
+   "g": 109,
+   "gens": [
+    23,
+    39,
+    40
+   ],
+   "m": 23,
+   "maxP": 153,
+   "name": "delgado_p6_23_39_40_138",
+   "q": 6,
+   "rho": 0,
+   "slack": 75
+  },
+  {
+   "F": 271,
+   "T": 272,
+   "c": 272,
+   "e": 16,
+   "ell": 54,
+   "equality": false,
+   "equality_cond": false,
+   "g": 218,
+   "gens": [
+    34,
+    60,
+    61
+   ],
+   "m": 34,
+   "maxP": 297,
+   "name": "delgado_p8_34_60_61_272",
+   "q": 8,
+   "rho": 0,
+   "slack": 167
+  },
+  {
+   "F": 31,
+   "T": 32,
+   "c": 32,
+   "e": 4,
+   "ell": 11,
+   "equality": false,
+   "equality_cond": false,
+   "g": 21,
+   "gens": [
+    10,
+    12,
+    13
+   ],
+   "m": 10,
+   "maxP": 41,
+   "name": "EF43_family_m10",
+   "q": 4,
+   "rho": 8,
+   "slack": 6
+  },
+  {
+   "F": 28,
+   "T": 29,
+   "c": 29,
+   "e": 4,
+   "ell": 11,
+   "equality": false,
+   "equality_cond": false,
+   "g": 18,
+   "gens": [
+    9,
+    11,
+    12
+   ],
+   "m": 9,
+   "maxP": 37,
+   "name": "EF43_boundary_m9_class",
+   "q": 4,
+   "rho": 7,
+   "slack": 5
+  },
+  {
+   "F": 23,
+   "T": 24,
+   "c": 24,
+   "e": 6,
+   "ell": 4,
+   "equality": false,
+   "equality_cond": false,
+   "g": 20,
+   "gens": [
+    6
+   ],
+   "m": 6,
+   "maxP": 29,
+   "name": "paper_equality_family_m6_z0",
+   "q": 4,
+   "rho": 0,
+   "slack": 15
+  },
+  {
+   "F": 7,
+   "T": 8,
+   "c": 8,
+   "e": 2,
+   "ell": 4,
+   "equality": false,
+   "equality_cond": false,
+   "g": 4,
+   "gens": [
+    2
+   ],
+   "m": 2,
+   "maxP": 9,
+   "name": "paper_equality_family_m2_z0_class",
+   "q": 4,
+   "rho": 0,
+   "slack": 3
+  },
+  {
+   "F": 77,
+   "T": 138,
+   "c": 78,
+   "e": 2,
+   "ell": 39,
+   "equality": false,
+   "equality_cond": false,
+   "g": 39,
+   "gens": [
+    3,
+    39,
+    40
+   ],
+   "m": 3,
+   "maxP": 40,
+   "name": "delgado_near_m3_39_40",
+   "q": 26,
+   "rho": 0,
+   "slack": 36
+  }
+ ],
+ "total_family_instances": 249
+}

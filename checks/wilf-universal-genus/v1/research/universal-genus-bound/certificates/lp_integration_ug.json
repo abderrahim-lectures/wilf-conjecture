@@ -1,0 +1,136 @@
+{
+ "cells": [
+  [
+   "q4_L39_lp_surv",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 838,
+    "min_slack": 65,
+    "path": "research/topheavy-beyond-11/D8_q4_L39/data/q4_L39_lp_surv.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 11881
+   }
+  ],
+  [
+   "q4_L39_sharp_feas",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 564,
+    "min_slack": 65,
+    "path": "research/topheavy-beyond-11/D8_q4_L39/data/q4_L39_sharp_feasible.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 6702
+   }
+  ],
+  [
+   "q4_L39_width_feas",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 302,
+    "min_slack": 65,
+    "path": "research/topheavy-beyond-11/D8_q4_L39/data/q4_L39_width_feasible.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 2733
+   }
+  ],
+  [
+   "q5_L38_lp_surv",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 3464,
+    "min_slack": 65,
+    "path": "research/topheavy-beyond-9/D5_q5_L38/cells/q5_L38/sigs_q5_L38_lp_surv.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 56258
+   }
+  ],
+  [
+   "q5_L38_sharp_feas",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 2813,
+    "min_slack": 65,
+    "path": "research/topheavy-beyond-9/D5_q5_L38/cells/q5_L38/sharp_feasible_q5_L38.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 39858
+   }
+  ],
+  [
+   "q5_L38_width_feas",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 2373,
+    "min_slack": 65,
+    "path": "research/topheavy-beyond-9/D5_q5_L38/cells/q5_L38/width_feasible_q5_L38.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 30425
+   }
+  ],
+  [
+   "q6_L41_lp_surv",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 7934,
+    "min_slack": 90,
+    "path": "research/topheavy-beyond-9/D6/cells/q6_L41/sigs_q6_L41_lp_surv.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 136837
+   }
+  ],
+  [
+   "q6_L41_width_feas",
+   {
+    "bad_keys": 0,
+    "bad_rows": 0,
+    "eq_rows": 0,
+    "keys": 5219,
+    "min_slack": 90,
+    "path": "research/topheavy-beyond-9/D6/cells/q6_L41/width_feasible_q6_L41.txt",
+    "pruned_keys": 0,
+    "pruned_rows": 0,
+    "rows": 66668
+   }
+  ]
+ ],
+ "q5_L38_historical_residual_159_928": {
+  "bad_keys": 0,
+  "bad_rows": 0,
+  "eq_rows": 0,
+  "keys": 1569,
+  "min_slack": 69,
+  "pruned_keys": 0,
+  "pruned_rows": 0,
+  "rows": 19250
+ },
+ "single_row_constant_lp_certificate": {
+  "real_slack": 65,
+  "rhs": -1,
+  "violating_row_cert_ok": true
+ },
+ "summary": {
+  "total_files_checked": 8,
+  "total_pruned_keys": 0,
+  "total_pruned_rows": 0
+ }
+}

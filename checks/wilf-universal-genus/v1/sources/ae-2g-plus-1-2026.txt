@@ -1,0 +1,587 @@
+                                                        NUMERICAL SEMIGROUPS WITH ae = 2g + 1
+
+                                                    MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+                                                                  Dedicated to the memory of Rolf Waldi
+
+                                                  Abstract. This article discusses numerical semigroups having a generator which
+
+
+
+
+arXiv:2604.21948v1 [math.GR] 22 Apr 2026
+                                                  is as large as possible. This turns out to be 2g + 1, where g is the genus of the
+                                                  semigroup. We will show that these semigroups are closely related to symmetric
+                                                  semigroups and have interesting symmetry properties themselves. Furthermore
+                                                  we will show that Wilf’s question has a positive answer for these semigroups and
+                                                  some semigroups derived thereof.
+
+
+                                                                              1. Introduction
+                                              Numerical semigroups have been studied intensely since their first appearance
+                                           in [10], nevertheless many questions about them are still wide open. One partic-
+                                           ularly intriguing problem is a question of Wilf concerning the ratio of gaps and
+                                           sporadic elements of such a semigroup (cf. [11]):
+                                              For each such numerical semigroup S let F (S) be its Frobenius element, i.e. the
+                                           largest integer not in S, let g(S) be its genus, i.e. the number of positive integers
+                                           not in S (called the gaps of S) and let e(S) be the number of minimal generators
+                                           of S (the embedding dimension of S).
+
+                                           Wilf’s Question. For each numerical semigroup S ̸= N, is it true that
+                                                                               g(S)     e(S) − 1
+                                                                                      ≤          ?
+                                                                            F (S) + 1     e(S)
+                                             If σ(S) denotes the number of integers n < F (S) that are in S (called the
+                                           sporadic elements of S), then the question may be reformulated as
+
+                                           Wilf’s Question. For each numerical semigroup S ̸= N, is it true that
+                                                                           F (S) + 1 ≤ e(S) · σ(S) ?
+                                              Date: April 27, 2026.
+                                              2020 Mathematics Subject Classification. 11D07, 13H10, 13F20, 20M14.
+                                              Key words and phrases. Numerical semigroups, Wilf’s question, parametrization of curve
+                                           singularities.
+                                                                                         1
+2          MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+
+
+   As F (S) + 1 = σ(S) + g(S), this provides a relation between the number of
+gaps and the number of sporadic elements of a numerical semigroup. Though this
+question has a positive answer in a number of cases, it is still wide open in general
+(see [2] for a survey).
+   In this note we study semigroups having a generator “as large as possible” which
+turns out to be 2·g(S)+1. We show that these classes of semigroups have interest-
+ing symmetry properties and are closely related to symmetric semigroups, though
+with the exception of the multiplicity 2 case they are not symmetric themselves.
+We also show that for these semigroups and some semigroups derived from them
+the answer to Wilf’s question is positive.
+   Numerical semigroups in general are closely related to curve singularities as
+they naturally appear as value semigroups of unibranch curve singularities. The
+semigroups studied here bear a close relationship to the classification of curve sin-
+gularities by parametrization as curve singularities whose value semigroups satisfy
+ae = 2g + 1 show that the bounds on the L–determinacy, obtained in [6], are sharp
+in general.
+   Parts of the research for this paper were done while the second author was
+visiting Purdue University. He expresses his gratitude to this institution for its
+support and hospitality.
+
+                       2. Maximal possible generator
+  Throughout this paper S = ⟨a1 , . . . , ae ⟩ will be a numerical semigroup with
+a1 < a2 < · · · < ae , embedding dimension e (so that a1 , . . ., ae are the minimal
+generators of S) and multiplicity m = a1 . By g = g(S) we denote its genus and
+by f = F (S) its Frobenius element.
+
+Lemma 2.1. In the above situation
+
+                                    ae ≤ 2g + 1
+
+Proof. It suffices to show that any λ ∈ N with λ ≥ 2 · g + 2 is contained in S+ + S+ .
+  Let t = ⌊ λ2 ⌋. Then t ≥ g + 1, and we have t pairwise distinct presentations
+
+                               λ = 1 + (λ − 1)
+                               λ = 2 + (λ − 2)
+                                 ..
+                                  .
+                               λ = t + (λ − t)
+                      NUMERICAL SEMIGROUPS WITH ae = 2g + 1                            3
+
+
+
+
+As t > g for at least one equation
+
+                                    λ = i + (λ − i)
+
+neither i nor λ − i can be gaps of S, i.e. both i and λ − i are in S+ , proving the
+lemma.                                                                           □
+
+Proposition 2.2. Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup of genus g. Then
+the following are equivalent:
+   (1) ae = 2g + 1.
+   (2) The assignment φ given by φ(n) = 2g+1−n induces a well defined bijection
+       φ : {1, . . . , 2g} ∩ S −→ {1, . . . , 2g} \ S.
+
+Proof. First assume ae = 2g + 1. We get g equations
+                               ae = 1 + (ae − 1)
+                               ae = 2 + (ae − 2)
+                                  ..
+                                   .
+                               ae = g + (ae − g)
+As ae ∈/ S+ + S+ in each equation at least one summand must be not in S. As
+there are only g gaps, the existence and bijectivity of φ follows.
+  Assume now that a bijection φ : {1, . . . , 2g}∩S −→ {1, . . . , 2g}\S is given by the
+assignment φ. Then for each 1 ≤ n ≤ g in the representation 2g+1 = n+(2g+1−n)
+exactly one summand is in S and one is not. Thus 2g + 1 ∈   / S+ + S+ . On the other
+hand, all g gaps of S are contained in {1, . . . , 2g} by the bijectivity of φ, hence
+2g + 1 ∈ S. Thus it is a minimal generator of S, and by Lemma 2.1 necessarily
+the last one.                                                                         □
+
+Proposition 2.3. Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup of genus g. Then
+ae = 2g + 1 if and only if S ′ = S \ {ae } is a symmetric semigroup.
+  Moreover in case ae = 2g + 1 we have: If e = 2, then a1 = 2 and S ′ = ⟨2, ae + 2⟩
+and if e > 2, then S ′ = ⟨a1 , . . . , ae−1 ⟩. In both cases we have m(S ′ ) = m(S).
+
+Proof. Assume ae = 2g +1. As ae is a minimal generator of S, the set S ′ = S \{ae }
+certainly is a numerical semigroup with g(S ′ ) = g + 1 and F (S ′ ) = 2g(S ′ ) − 1 =
+                              ′
+2g + 1. Hence g(S ′ ) = F (S2)+1 , implying that S ′ is symmetric.
+  Conversely suppose the S ′ = S \ {ae } is symmetric. Then F (S ′ ) = 2g(S ′ ) − 1 =
+2g + 1. If ae ̸= F (S ′ ), then 2g + 1 = F (S ′ ) = F (S) ≤ 2g, a contradiction.
+4          MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+
+
+   If e = 2, S = ⟨m, l⟩ with l ≥ m + 1, then 2g + 1 = (m − 1) · (l − 1) + 1 by
+the formula for the Frobenius element in numerical semigroups generated by two
+elements, hence 2g + 1 > l except in case m = 2 in which case 2g + 1 = l and
+S ′ = ⟨a1 , l + 2⟩ = ⟨2, ae + 2⟩, and in case e > 2 the additional statement is a
+consequence of the following lemma.                                            □
+
+Lemma 2.4. Let S ′ be a symmetric numerical semigroup with multiplicity m ≥ 3.
+Then S ′ is generated by its elements less than F (S ′ ).
+
+Proof. As S ′ is symmetric, F (S ′ ) + 1 = 2g(S ′ ). Thus by Lemma 2.1 any element
+s > F (S ′ ) + 2 cannot be part of a minimal generating set of S ′ . But by symmetry
+(and as m > 2) F (S ′ ) + 1 − m = F (S ′ ) − (m − 1) ∈ S ′ and F (S ′ ) + 2 − m =
+F (S ′ ) − (m − 2) ∈ S ′ , hence all generators are smaller than F (S ′ ).        □
+
+Remark 2.5. The symmetric numerical semigroup S ′ := S \ {ae } in Proposition
+2.3 is derived from an arbitrarily given numerical semigroup S with ae = 2g + 1
+(notation from above). In fact this construction establishes a one-to-one corre-
+spondence between numerical semigroups S having ae = 2g + 1 and symmetric
+numerical semigroups S ′ , the inverse operation is given by S := S ′ ∪ {F (S ′ )},
+where F (S ′ ) denotes the Frobenius number of S ′ .
+  This is obviuos by Proposition 2.3 and Lemma 2.4.
+
+Corollary 2.6. Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup with multiplicity
+m and with ae = 2g + 1. Then
+                          F (S) = ae − m = 2g + 1 − m
+
+  Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup with multiplicity m = a1 and
+n ∈ N be a positive integer. The set
+               RG(n, S) = {L ∈ {1, . . . , n − 1}|L ∈
+                                                    / S, n − L ∈
+                                                               / S}
+is called the set of reflected gaps of S with respect to n. By Ap(S) we denote
+the Apéry–set of S, i.e.
+                          Ap(S) = {s ∈ S | s − m ∈
+                                                 / S}
+Note that Ap(S) contains exactly m elements, that Ap(S) ∪ {m} contains all
+minimal generators of S and that for each Pseudo–Frobenius element p of S we
+have p + m ∈ Ap(S). Recall that an integer p is called Pseudo–Frobenius element
+of S if p ∈
+          / S but p + s ∈ S for all s ∈ S+ .
+                     NUMERICAL SEMIGROUPS WITH ae = 2g + 1                           5
+
+
+
+
+Proposition 2.7. Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup with multiplicity
+m = a1 , genus g = g(S) and with Frobenius element f = F (S). Then the following
+are equivalent:
+     i) ae = 2g + 1.
+    ii) m + RG(f, S) = Ap(S) \ {0, f + m}.
+   iii) ae = f + m and | RG(f, S)| = m − 2.
+
+Proof. First assume that ae = f + m. Then the following holds
+   (1) The map ι : RG(f + m, S) −→ RG(f, S) given by ι(L) = L − m is well–
+       defined (and injective).
+          In fact, if L ∈ RG(f + m, S), then f + m − L ∈    / S, hence f + m − L ≤
+       f , implying L ≥ m. As L is a gap, necessarily L > m and therefore
+       L − m ∈ {1, . . . , f − 1}. Certainly L − m itself is a gap as L is, and so is
+       f − (L − m) = f + m − L. Hence L − m ∈ RG(f, S).
+   (2) L ∈ RG(f, S) \ im(ι) if and only if L + m ∈ Ap(S) \ {0, f + m}.
+          If L ∈ RG(f, S) but L + m ∈      / RG(f + m, S), then L is a gap and
+       f − L = (f + m) − (L + m) is a gap of S, hence necessarily L + m is not a
+       gap of S, thus L + m ∈ Ap(S) \ {0, f + m}.
+          Conversely if L + m ∈ Ap(S) \ {0, f + m}, then L + m ∈ S but L ∈      / S.
+       Furthermore x = f − L = (f + m) − (L + m) ∈       / S, as otherwise f + m =
+       x + (L + m) ∈ S+ contradicting the fact that ae = f + m is a minimal
+       generator. Thus L ∈ RG(f, S) \ im(ι).
+   (3) ae = 2g + 1 if and only if RG(f + m, S) = ∅
+          This is immediate by Proposition 2.2 as ae = f + m.
+
+  With this we are able to complete the proof of the proposition:
+  Assume i). If ae = 2g+1, then ae = f +m by Corollary 2.6, hence RG(f +m, S) =
+∅ by (3), and therefore
+                       m + RG(f, S) = Ap(S) \ {0, f + m}
+by (2), thus ii) holds.
+  Now assume ii), i.e. assume that m + RG(f, S) = Ap(S) \ {0, f + m}. As
+Ap(S) \ {0, f + m} has m − 2 elements, it remains to show that ae = f + m.
+  Assume otherwise. Then ae < f + m (as any s > f + m is in S+ + S+ ) and
+                                           e
+                                           X
+                                 f +m=           ni · a i
+                                           i=1
+6          MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+
+                  e                                                          e
+with ni ≥ 0 and         ni ≥ 2. As f ∈                                             ni · a i ,
+                  P                                                          P
+                                     / S, necessarily n1 = 0, i.e. f + m =
+                  i=1                                                        i=2
+and as ae < f + m,
+                            a2 , . . . , ae ∈ Ap(S) \ {0, f + m}
+Let i0 = min{i | ni > 0} and write f + m = ai0 + s with
+                                                   e
+                                                   X
+                          s = (ni0 − 1) · ai0 +             ni · ai ∈ S+
+                                                  i=i0 +1
+
+As ai0 − m ∈ RG(f, S) is a reflected gap of S with respect to f ,
+                         s = f + m − ai0 = f − (ai0 − m)             ∈
+                                                                     /S
+a contradiction. Hence ae = f + m and | RG(f, S)| = m − 2 and iii) is true.
+  If iii) holds, i.e. if ae = f + m and | RG(f, S)| = m − 2, then by (2) we have that
+                    m + RG(f, S) \ im(ι) = Ap(S) \ {0, f + m}
+has m − 2 elements. Hence im(ι) = ∅, thus RG(f + m, S) = ∅, and therefore
+ae = 2g + 1 by (3), hence we get i).
+  This completes the proof of the proposition.
+                                                                       □
+
+Remark 2.8. The condition ae = f + m is necessary but not sufficient for ae =
+2g + 1:
+  For m ≥ 3 the numerical semigroups S = ⟨m, f + 1, f + 2, . . . f + m⟩ with f > m
+and f not a multiple of m do satisfy
+                                F (S) = f,    ae = f + m
+but ae = 2 · g(S) + 1 holds if and only if f = m + 1.
+  In fact if ae = 2g + 1, then q = ae − ae−1 is a Pseudo-Frobenius element (see
+Lemma 3.1 below), satisfying q < m. Hence q + m ∈ S, and therefore f < q + m <
+2m. Thus g = f − 1, and therefore
+                             f + m = ae = 2g + 1 = 2f − 1
+implying f = m + 1. Conversely S = ⟨m, m + 2, m + 3 . . . 2m + 1⟩ satisfies g = m
+and ae = 2m + 1 = 2g + 1.
+
+Remark 2.9. The condition | RG(f, S)| = m − 2 is necessary but not sufficient
+for ae = 2g + 1 as the numerical semigroup S = ⟨7, 11, 16, 17, 19⟩ shows: It has
+genus 13, so ae < 2g + 1 but has the m − 2 = 5 reflected gaps 5, 8, 10, 12 and 15.
+                      NUMERICAL SEMIGROUPS WITH ae = 2g + 1                            7
+
+
+
+
+        3. Pseudo-Frobenius elements and the canonical ideal
+  Let again S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup with a1 < · · · < ae , genus
+g = g(S), ae = 2g + 1 and assume m = a1 ≥ 2.
+
+Lemma 3.1. The set of Pseudo–Frobenius elements of S is given by
+                          PF(S) = {ae − a1 , . . . , ae − ae−1 }
+
+Proof. By Proposition 2.2 every (positive) gap of S is of the form ae − s for an
+element s in S with s < ae . Such an element ae − s is a Pseudo-Frobenius element
+if and only if (ae − s) + t ∈ S for all t ∈ S+ , i.e. if and only if ae − (s − t) ∈ S
+for all t ∈ S+ . Using Proposition 2.2 again this is equivalent to s − t ∈ / S for all
+0 < t < s, t ∈ S+ , i.e. s a minimal generator of S.                                □
+
+Corollary 3.2. A numerical semigroup S = ⟨a1 , . . . , ae ⟩ with ae = 2g + 1 has type
+                                    t(S) = e(S) − 1
+
+  Recall that for a numerical semigroup S a canonical ideal K = K(S) of S is an
+S–ideal K ⊆ Z such that
+                                K − (K − I) = I
+for each S–ideal I ⊆ Z (cf. [7] §5). A canonical ideal always exists and is unique
+up to translation. Hence there is exactly one canonical ideal K of S with minimal
+element 0.
+
+Remark 3.3. By [7, §5], [1, Prop. 3.2] and [9, ex. 2.14] for an S–ideal K ⊆ Z
+the following are equivalent:
+   (1) K is a canonical ideal of S with minimal element 0.
+   (2) K is a canonical ideal with S ⊆ K ⊆ N.
+   (3) K = {z ∈ Z | F (S) − z ∈ / S}.
+   (4) The elements F (S) − p, where p runs through the Pseudo–Frobenius ele-
+       ments of S form a minimal generating set of K.
+
+  If the numerical semigroup S satisfies the condition ae = 2g + 1, then there is
+the following description of its canonical ideal K:
+
+Proposition 3.4. Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup with ae = 2g + 1
+and let K be its canonical ideal with minimal element 0. Then
+                           K = {s − a1 | s ∈ S} \ {−a1 }
+8            MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+
+
+and as an S–ideal K is generated by the elements
+                          0 = a1 − a1 , a2 − a1 , . . . , ae−1 − a1
+
+Proof. The claim follows from the symmetry of the numerical semigroup S ′ =
+S \ {ae } in Proposition 2.3 and the explicit calculation of the Pseudo–Frobenius
+elements in Lemma 3.1.                                                         □
+
+          4. Estimating the number of gaps and Wilf’s inequality
+  For numerical semigroups S with ae = 2g + 1 the answer to Wilf’s question is
+positive.
+
+Theorem 4.1 (Wilf’s inequality). Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup
+with ae = 2g + 1, genus g(S) and Frobenius element F (S). Then
+                                      g(S)     e−1
+(1)                                          ≤
+                                   F (S) + 1    e
+Proof. As S has type t(S) = e − 1, we get from [3, Theorem 20] that
+                          e · (F (S) + 1 − g(S)) ≥ F (S) + 1
+hence the claim.                                                                  □
+
+Remark 4.2. In the situation of theorem 4.1, we have by corollary 2.6,
+                             F (S) = 2 · g(S) + 1 − m(S)
+hence (1) becomes
+                                     g(S)          e−1
+(2)                                              ≤
+                             2 · g(S) + 2 − m(S)    e
+which is equivalent to
+(3)         e · g(S) ≤ 2 · e · g(S) + 2 · e − e · m(S) − 2 · g(S) − 2 + m(S)
+hence to
+(4)                   0 ≤ (e − 2) · g(S) − (e − 1) · (m(S) − 2)
+i.e. to
+(5)                      (m(S) − 2) · (e − 1) ≤ (e − 2) · g(S)
+resp., if e > 2, to
+                                                       e−1
+(6)                           g(S) ≥ (m(S) − 2) ·
+                                                       e−2
+                      NUMERICAL SEMIGROUPS WITH ae = 2g + 1                         9
+
+
+
+
+Now let S ′ = S \ {ae } be the symmetric semigroup associated with S. Then,
+excluding the case m(S) = 2, by Proposition 2.3 we have m(S ′ ) = m(S) and
+e(S ′ ) = e − 1, and obviously g(S ′ ) = g(S) + 1. Thus equation (6) is equivalent to
+                                                           e(S ′ )
+(7)                      g(S ′ ) ≥ 1 + (m(S ′ ) − 2) ·
+                                                         e(S ′ ) − 1
+for any symmetric semigroup S ′ ̸= N (the case m(S ′ ) = 2 being obvious).
+   Estimate (7) is actually valid for any numerical semigroup T satisfying the
+inequality F (T ) > m(T ) ≥ 2 .
+   In fact for any such T , all integers n with 1 ≤ n ≤ 2 · m(T ) − 1 are either gaps
+or minimal generators, thus
+                             e(T ) + g(T ) ≥ 2 · m(T ) − 1
+We first treat the case m(T ) > e(T ). Then
+        (2 · m(T ) − e(T ) − 2) · (e(T ) − 1) − (m(T ) − 2) · e(T )
+                                             = (e(T ) − 2) · (m(T ) − e(T ) − 1)
+                                             ≥0
+and we conclude
+               (2 · m(T ) − e(T ) − 2) · (e(T ) − 1) ≥ (m(T ) − 2) · e(T )
+hence
+                                                                         e(T )
+(8)          g(T ) ≥ 2 · m(T ) − e(T ) − 1 ≥ 1 + (m(T ) − 2) ·
+                                                                       e(T ) − 1
+In case m(T ) = e(T ) we have
+              m(T ) · (e(T ) − 1) =    m(T ) · (m(T ) − 1)
+                                  >    m(T )2 − m(T ) − 1
+                                  =    (m(T ) − 1) + (m(T ) − 2) · m(T )
+                                  =    (e(T ) − 1) + (m(T ) − 2) · e(T )
+and thus, as F (T ) > m(T ),
+                                                               e(T )
+                     g(T ) ≥ m(T ) > 1 + (m(T ) − 2) ·
+                                                             e(T ) − 1
+(even with strict inequality). Note however that in the remaining case F (T ) <
+m(T ), i.e. T = ⟨m, m + 1, . . . , 2m − 1⟩, inequality (8) does not hold for m ≥ 3.
+  It is not clear to us whether estimate (8) has any relation to Wilf’s question for
+nonsymmetric T .
+10           MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+
+
+                            5. Closing the largest gap
+   A well established technique to study numerical semigroups is deriving them
+from well understood semigroups by closing suitable gaps. In section 2 we have
+seen that all numerical semigroups S = ⟨a1 , . . . , ae ⟩ with ae = 2g + 1 arise from a
+symmetric semigroup by closing its largest gap which provided the basis of most
+of the results obtained so far. In this section we will pick up this theme by closing
+the largest gap of S (i.e. the two largest gaps of a symmetric semigroup). Before
+doing so, we recall some facts and arguments, communicated to us by the late Rolf
+Waldi, that seem to be well known to experts; we include them here for lack of a
+suitable reference.
+   Let S be an arbitrary numerical semigroup. A set D of gaps of S is called
+distinguished if for any gap a of S there exists an element s ∈ S with a + s ∈ D.
+We note that any distinguished set D of S necessarily contains the set PF(S) of
+all the Pseudo–Frobenius elements of S, and that PF(S) itself is a distinguished
+set of gaps of S.
+
+Lemma 5.1. If D is a distinguished set of gaps of S, containing d elements, then
+                                        g(S)      d
+                                               ≤
+                                     F (S) + 1   d+1
+Proof. This is immediate by [3, Theorem 20], as d ≥ t, the type of S.
+  An easy direct argument goes as follows: Set D = {g1 , . . . , gd } and let {s1 , . . . , sn }
+be the set of sporadic elements of S, i.e. the elements s ∈ S with s < F (S). Then
+by the very definition of distinguished, the gaps of S are contained in the set
+                                     d
+                                     [
+                              M=         {gi − s1 , . . . , gi − sn }
+                                     i=1
+
+which contains at most d · n elements. Thus
+                          F (S) + 1 − g(S)    n    1
+                                           ≥     =
+                                g(S)         n·d   d
+which is equivalent to the claim.                                                            □
+   From now on for the remainder of this section let S = ⟨a1 , . . . , ae ⟩ be a nontrivial
+numerical semigroup with ae = 2g +1 and let T = S ∪{ae −a1 }. As ae −a1 = F (S)
+is the largest gap of S, this is again a numerical semigroup with F (T ) < ae − a1 .
+
+Lemma 5.2. If ae > 2 · a1 , then T is minimally generated by a1 , . . . , ae−1 , ae − a1 .
+In particular T has embedding dimension e(T ) = e.
+                       NUMERICAL SEMIGROUPS WITH ae = 2g + 1                               11
+
+
+
+
+Proof. First note that
+         T ∩ ({0, 1, . . . , ae } \ {ae − a1 }) = S ∩ ({0, 1, . . . , ae } \ {ae − a1 })
+hence any element 0 < a < ae − a1 is a minimal generator of S if and only if it is
+a minimal generator of T .
+   The element ae − a1 is a minimal generator of T as it is a gap of S, whereas
+ae ∈ T+ + T+ is not.
+   Now let ae − a1 < a < ae . Clearly if a ∈ S+ + S+ , then a ∈ T+ + T+ . Conversely
+if a ∈ T+ + T+ , a = t1 + t2 , then t1 ≥ a1 as ae > 2 · a1 , hence t2 < ae − a1 and vice
+versa, implying that t1 , t2 ∈ S+ , hence a ∈ S+ + S+ .
+   Finally we note that by Lemma 2.1 resp. its proof any a ∈ T with a ≥ ae =
+2g(S) + 1 = 2g(T ) + 3 cannot be a minimal generator of T , completing the proof
+of the lemma.                                                                         □
+
+Theorem 5.3 (Wilf’s inequality). Let S = ⟨a1 , . . . , ae ⟩ be a numerical semigroup
+with ae = 2g + 1 and let T = S ∪ {ae − a1 }. Then T satisfies Wilf’s inequality
+                                       g(T )     e(T ) − 1
+(9)                                            ≤
+                                    F (T ) + 1     e(T )
+Proof. If e = 1, then T = S = N, and there is nothing to show. Thus we may
+assume e ≥ 2. If ae < 2 · a1 , then by Proposition 2.3
+                                S = ⟨a1 , a1 + 1, . . . , 2a1 − 1⟩
+hence
+                                T = ⟨a1 − 1, a1 , . . . , 2a1 − 3⟩
+and (9) is true as equality. Hence we may assume ae > 2 · a1 . Then e(T ) = e by
+Lemma 5.2, thus by Lemma 5.1 it suffices to show that
+                         D = {ae − 2a1 , ae − a2 , . . . , ae − ae−1 }
+is a distinguished set of gaps of T .
+   By Lemma 5.2 the elements of D certainly are gaps of T .
+   If t is a gap of T , then it is one of S as well. Thus ae − t ∈ S by Proposition 2.2
+and 0 < ae − t < ae . Hence
+                                                 e−1
+                                                 X
+                                      ae − t =         ni · a i
+                                                 i=1
+                        e−1
+for some ni ≥ 0 with          ni > 0. If ni = 0 for all i > 1, then necessarily n1 ≥ 2 (as
+                         P
+                        i=1
+otherwise t = ae − a1 which is not a gap), hence t + (n1 − 2) · a1 = ae − 2 · a1 ∈ D,
+12          MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+
+
+                                                     ni · ai + (ni0 − 1) · ai0 = ae − ai0 ∈ D,
+                                              P
+and if ni0 > 0 for some i0 > 1, then t +
+                                             i̸=i0
+showing that D is a distinguished set of gaps, thus completing the proof of the
+theorem.                                                                     □
+
+Remark 5.4. In the situation of the proof of Theorem 5.3, the set of distinguished
+gaps considered is precisely the set of Pseudo–Frobenius elements of T :
+   As D is distinguished, all Pseudo–Frobenius elements of T are contained in D.
+Conversely for any t ∈ T+ we have ae − 2 · a1 + t ≥ ae − a1 > F (T ), hence
+ae − 2 · a1 + t ∈ T+ . For i > 1 we have by Lemma 3.1 that ae − ai is a Pseudo–
+Frobenius element of S, hence ae − ai + s ∈ S ⊆ T for any s ∈ S+ and ae − ai +
+ae − a1 ≥ ae − a1 > F (T ), hence also ae − ai + ae − a1 ∈ T .
+
+
+                6. Value-Semigroups of Curve Singularities
+   Numerical semigroups are closely related to the local rings of curves and appear
+naturally as value semigroups of unibranch curves singularities. In [4] parametriza-
+tions φ : P = k[[X1 , . . . , XN ]] −→ k[[t]] (or more generally φ : P = k[[X1 , . . . , XN ]] −→
+k[[t1 ]] × · · · × k[[tr ]]) of completions of local rings of curves are studied. Two such
+parametrizations φ and ψ are called left-equivalent or L-equivalent if there
+exists a σ ∈ Autk (P ) such that φ ◦ σ −1 = ψ. A parameterization φ : P =
+k[[X1 , . . . , XN ]] −→ k[[t1 ]] × · · · × k[[tr ]] is called j-L-determined if any other
+parameterization ψ : P = k[[X1 , . . . , XN ]] −→ k[[t1 ]] × · · · × k[[tr ]] with φ = ψ
+(mod mj+1 ) is L-equivalent to φ.
+   In [4, Corollary 12] it was shown that any parametrization φ is 4 · δ(R) − 1-L-
+determined, a bound which was improved in [6, Corollary           
+                                                                    3.3] to 2·δ(R)+1 = 2g+1
+                                                                R
+for unibranch curve singularities, where δ(R) = lg ⧸R denotes the singularity-
+degree of R and where g = g(S) is the genus of the value semigroup of S. This
+bound is sharp as a general bound and value semigroups S of singularities attaining
+this bound satisfy ae = 2g + 1. Conversely for any such S its numerical semigroup
+ring is an example of a singularity attaining this bound. Part of the motivation
+for this paper stems from these studies and the question to understand those
+singularities for which the bound is sharp. Understanding these singularities then
+helps improving the bound for other classes. The following result generalizes [8,
+Theorem 2.1], where it is shown that a plane curve singularity is (c(R)−1)–L–
+determined, where c(R) is the conductor–degree of R, for unibranch singularities.
+                       NUMERICAL SEMIGROUPS WITH ae = 2g + 1                             13
+
+
+
+
+Theorem 6.1. If (R, m, k) is a complete reduced and irreducible Gorenstein–
+curve–singularity with multiplicity m ≥ 3 and conductor degree c(R), then any
+parametrization φ : k[[X1 , . . . , Xn ]] −→ R is (c(R)−1)–L–determined (hence also
+(c(R)−1)–left–right–determined in the sense of [4]).
+
+Proof. Let b1 , . . . , bn be the Herzog–Kunz sequence of R (as defined in [5]) and
+let V (R) = ⟨a1 , . . . , ae ⟩ be the value semigroup of R, which is symmetric as R is
+Gorenstein. By [5, Corollary 2.5] we know bn ≤ ae and by Lemma 2.4,
+                                 ae < F (V (R)) < c(R)
+As by [6] 2.2 any parametrization φ of R is (dR −1)–L–determined where dR =
+min{c(R), bn + 1}, the claim follows.                                     □
+
+Remark 6.2. That a curve singularity R is (c(R)−1)–L–determined is obviously
+the best one can hope for. Thus it is somewhat surprising that for a symmetric
+numerical semigroup S ′ the semigroup ring k[[S ′ ]] obtains the best possible bound
+whereas for the semigroup S = S ′ ∪ {F (S)} obtained from S ′ by closing its largest
+gap the semigroup ring k[[S]] attains the worst possible bound.
+
+
+                                      References
+ [1] V. Barucci, Numerical Semigroup Algebras, in: J. Brewer, S. Glaz, W. Heinzer, B.
+     Olberding (eds.): Multiplicative Ideal Theory in Commutative Algebra 36 - 53, Springer–
+     Verlag, New York (2006).
+ [2] M. Delgado, Conjecture of Wilf: A survey. in Numerical Semigroups (V. Barucci, S.
+     Chapman, M. d’Anna, R. Fröberg eds.) Springer INdAM Series 40 (2020), 39 - 62.
+ [3] R. Fröberg, C. Gottlieb, R. Häggkvist, On numerical semigroups. Semigroup Forum
+     35 (1987), 64 - 83.
+ [4] M. Greuel and G. Pfister, On delta for parametrized curve singularities. J. Algebra
+     615 (2023), 151 - 169.
+ [5] R. Hübl, C. Huneke, S. Maitra and V. Mukundan, Optimal parametrizations and
+     valuations. https://arxiv.org/abs/2509.17139 .
+ [6] R. Hübl and I. Swanson: Equivalence of Curve Singularities and delta–invariants. in
+     preparation.
+ [7] J. Jäger, Längenberechnung und kanonische Ideale in eindimensionalen Ringen. Archiv
+     Math. 39 (1977), 504 - 512.
+ [8] H.D. Nguyen, Parametrization simple irreducible plane curve singularities in arbitrary
+     characteristic. Pure and Applied Mathematics Quarterly 15 (2020), 1053–1066.
+ [9] J.C. Rosales and P. Garcia–Sanchez: Numerical Semigroups. Springer–Verlag, New
+     York, 2009.
+14            MICHAEL HELLUS, REINHOLD HÜBL, AND ANTON RECHENAUER
+
+
+
+
+[10] J.J. Sylvester, Mathematical questions and their solutions. Educational Times, 41 (1884),
+     171 - 178.
+[11] H. Wilf A circle–of–lights algorithm for the money changing problem. Amer. Math.
+     Monthly, 85 (1978), 562 - 565.
+
+
+     Email address: Michael.Hellus@mathematik.uni-regensburg.de
+
+     NWF I -Mathematik, Universität Regensburg, 93040 Regensburg, Germany
+
+     Email address: Reinhold.Huebl@dhbw.de
+
+  Zentrum für mathematisch-naturwissenschaftliches Basiswissen, DHBW Mannheim,
+68163 Mannheim, Germany
+
+     Email address: AntonRechenauer@googlemail.com
+
+     Regensburg, Germany
+

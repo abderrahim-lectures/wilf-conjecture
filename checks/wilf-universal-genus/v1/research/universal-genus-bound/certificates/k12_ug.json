@@ -1,0 +1,52 @@
+{
+ "forced": {
+  "bad_rows": 0,
+  "completed_cases": 104845,
+  "eq_rows": 0,
+  "kind": "forced",
+  "max_slack": 845,
+  "min_example": [
+   2,
+   77,
+   364,
+   35,
+   250,
+   0,
+   555
+  ],
+  "min_slack": 555,
+  "path": "research/topheavy-beyond-11/K12_forced/data/k12_forced_cases_search.txt",
+  "pruned_residual": 0,
+  "pruned_rows": 0,
+  "residual_cases": 12013,
+  "sha256": "3b3f951bdd8b32686fe6439b4d1ed3c6bca33a035fd4b5f1bfe6920a644e5e18",
+  "signatures": 2037,
+  "total_cases": 116858
+ },
+ "nonforced": {
+  "bad_rows": 0,
+  "completed_cases": 256713,
+  "eq_rows": 0,
+  "kind": "nonforced",
+  "max_slack": 811,
+  "min_example": [
+   0,
+   77,
+   352,
+   39,
+   246,
+   0,
+   535
+  ],
+  "min_slack": 535,
+  "path": "research/topheavy-beyond-11/K12_nonforced/data/k12_nonforced_cases.txt",
+  "pruned_residual": 0,
+  "pruned_rows": 0,
+  "residual_cases": 91506,
+  "sha256": "e91c5770ccd2b78acce2ae4486ac9a73c302aa39ca5a68c5eb373e2ca442e516",
+  "signatures": 5421,
+  "total_cases": 348219
+ },
+ "pruned_keys": 0,
+ "pruned_rows": 0
+}

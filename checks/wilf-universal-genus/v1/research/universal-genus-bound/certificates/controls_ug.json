@@ -1,0 +1,12 @@
+{
+ "negative_control": {
+  "row": "40 11 1 1 0 0 12 2 23 6 0 20 12 18 0 0",
+  "slack": -5
+ },
+ "positive_control": {
+  "row": "40 2 5 20 2 0 5 23 9 38 0 66 5 63 0 0",
+  "slack": 35
+ },
+ "row_prune_output": "q=4 L=40 rows=2 bad_rows=1 eq_rows=0 keys=2 bad_keys=1 min_slack=-5 max_slack=35 m=[20,66] e=[5,12] rho=[18,63]",
+ "status": "filter_detects_negative_control"
+}

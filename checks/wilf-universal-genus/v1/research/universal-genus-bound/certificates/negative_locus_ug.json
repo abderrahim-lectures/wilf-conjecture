@@ -1,0 +1,19 @@
+{
+ "bad": 0,
+ "grid_ranges": "q=4..8,m=3..30,n=3..12,p_q=0..6,rho=0..m-2",
+ "grid_tuples": 151900,
+ "negative_control": {
+  "W0": -2,
+  "slack": -5,
+  "tuple": [
+   4,
+   20,
+   2,
+   0,
+   2,
+   18,
+   30
+  ]
+ },
+ "theorem": "q>=4, n>=3, rho<=m-2, W0<0 => Delta_U>=6; n>=5 => Delta_U>((4q-15)/5)m+8, >=13 at m>=20"
+}

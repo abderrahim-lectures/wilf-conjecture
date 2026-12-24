@@ -1,0 +1,483 @@
+% Version: v1 (2026-12-24) - first version: the universal genus bound g>=2m-e-1, its redundancy on the negative locus and frontier measurements
+% Search skipped: alphaxiv (the hybrid literature scan for this topic ran as job 454e9d54 on 2026-12-24; no new alphaXiv query was run for this note)
+% Search skipped: theoremsearch (the hybrid scan returned the recurring TheoremSearch leads for the programme; no new theorem query was run)
+% Search skipped: graphify (the paper proves statements from the audited source and exact computations; no graph query was run)
+% Search skipped: consensus (the hybrid literature scan covers this topic; no new consensus query was run)
+% Search skipped: elicit (no Elicit server is configured in this session)
+% Search skipped: novelty (the hybrid novelty scan ran as job 454e9d54 on 2026-12-24)
+% Search skipped: regional (the source statements come from the registered texts; no regional search was run for this note)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The universal genus bound g>=2m-e-1: redundancy on the negative locus and frontier measurements for Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{The universal genus bound $g\ge2m-e-1$: redundancy on the negative locus and frontier measurements for Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{30pt}
+\begin{abstract}
+Let $S$ be a numerical semigroup with multiplicity $m$, embedding dimension $e$ and genus $g$.
+Hellus, H\"ubl and Rechenauer prove a counting estimate for the genus.
+They ask whether it relates to the conjecture of Wilf.
+We give the exact form of this universal bound for every numerical semigroup.
+The sum of the embedding dimension and the genus is at least twice the multiplicity minus one.
+Equality holds exactly when the Frobenius number and the largest minimal generator are at most twice the multiplicity minus one.
+We rewrite the bound as a linear upper bound on the number of elements below the conductor.
+We record the boundary cases. If the Frobenius number is less than the multiplicity, then the universal counting bound is an equality. The case where the Frobenius number equals the multiplicity is impossible.
+The fractional strengthening of the source fails only in these cases.
+We check the middle comparison of the source case split.
+For a counterexample to the conjecture of Wilf we get a new linear inequality between the multiplicity and the number of elements below the conductor.
+For a counterexample, the number of elements below the conductor lies between the depth and the smaller of two upper bounds.
+The two upper bounds are the universal bound and the floor of the conductor over the embedding dimension.
+With only the known lower bound on the multiplicity, we record the first length at which the new inequality forces a larger multiplicity.
+These first lengths are forty-eight, sixty-eight, eighty-eight, one hundred eight and one hundred twenty-eight for depths four to eight.
+At the four listed open cells the inequality is weaker than the known bound on the multiplicity.
+We show that every formal row with length at most twenty times the depth minus fifty-two satisfies the cut automatically.
+We show that the bound is implied on the negative locus of the auxiliary quantity $W_0$.
+Its slack there is at least six, and at least thirteen under the known bounds.
+We also show that the level and profile identities with depth at least four, at least five left primitives and negative Wilf number imply the bound.
+In this case the length is less than $(q-3)m+2$.
+The exact checker checks the bound on all $2\,413$ numerical semigroups of genus at most $13$.
+Of these, $468$ give equality and $1\,750$ have a minimal generator at least twice the multiplicity.
+The minimum slack for depth at least three is one.
+The fractional bound of the source holds for the $2\,400$ semigroups with Frobenius number larger than the multiplicity.
+It fails for the $12$ with smaller Frobenius number and multiplicity at least three.
+The bound is also checked on $25$ named semigroups, with minimum slack $3$.
+It is also checked on two large recorded rows at $(h,\ell)=(16,10)$ and $(73,5)$.
+It is also checked on $249$ instances of six parametric families: ordinary, two-generated, Eliahou--Fromentin, depth five, the equality family and the sparse scaling family.
+The bound, its equality criterion and the displayed formulas hold in every instance.
+We enumerate four new frontier cells of formal signature rows at depths four to seven and lengths $40$, $39$, $42$ and $43$.
+Their row counts are $13\,221\,060$, $17\,931\,541$, $20\,073\,441$ and $14\,104\,928$.
+Their key counts are $99\,576$, $209\,522$, $339\,768$ and $341\,239$.
+Every row satisfies the level and profile identities, has negative Wilf number and has slack at least $35$, $67$, $92$ and $109$.
+The universal cut removes no row and no key on the saved survivor rows.
+On the $K=12$ concentrated depth-four data the minimum slack is $555$ for the forced-both cases and $535$ for the non-forced cases.
+On the $40\,930$ saved completion frontier lines the worst-case slack is $356$.
+In the signature relaxation the cut is the integer inequality $(q-2)m+e+1-\rho-L\ge0$.
+This inequality removes no integer point on the saved data.
+In the row-level sharpened-window and width models the cut is a constant row, and a violation has the exact Farkas certificate with dual value one.
+No cell is closed by this bound, and the general completion inequality remains open.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+This paper is part of a series of papers towards a solution of the conjecture of Wilf. % claim-ok: series placement required by the owner directive
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m=\min(S\setminus\{0\})$, conductor $c=F(S)+1$, left part $L=S\cap[0,c)$ and $\ell=|L|$. Let $P$ be the minimal generating set, let $e=|P|$, let $n=|P\cap L|$, let $g=c-\ell$ and let $q=\lceil c/m\rceil$. Put $\rho=qm-c$, $p_q=|P\cap[c,c+m)|$, $d_q=m-p_q$ and $W_0=n\ell-qd_q+\rho$. Then $W(S)=e\ell-c=W_0+p_q(\ell-q)$ \cite[Proposition 2.2]{EliahouFromentin2019}. The conjecture of Wilf states that $W(S)\ge0$ \cite{Delgado2020Survey}.
+
+Hellus, H\"ubl and Rechenauer \cite[Remark 4.2]{HellusHueblRechenauer2026} prove a counting estimate for the genus.
+They observe that every integer from $1$ to $2m-1$ is a gap or a minimal generator.
+They derive the bound $e+g\ge2m-1$.
+They also derive the stronger inequality $g\ge2m-e-1\ge1+(m-2)e/(e-1)$ when $F>m$.
+They note that the fractional part fails in the ordinary case $F<m$.
+They ask whether the estimate relates to the conjecture of Wilf for nonsymmetric semigroups.
+We answer that question for the search frontier: the bound is an exact identity for true semigroups.
+On the entire negative locus of $W_0$ the bound is already implied by the existing relaxation.
+The same holds on every formal search with a negative Wilf number and at least five left primitives.
+Hence the bound removes no row and no key from those searches.
+
+We prove the exact form of the bound and its equality criterion in Section \ref{sec:bound}. In Section \ref{sec:counterexample} we apply the bound to a counterexample and prove that it is redundant on the negative locus and on the search target. In Section \ref{sec:census} we verify the bound on all numerical semigroups of genus at most $13$ and on named and parametric families. In Section \ref{sec:frontier} we enumerate four new frontier cells of formal signature rows and measure the pruning of the universal cut on the saved data. In Section \ref{sec:lp} we record the exact integration of the cut into the linear programs and the signature relaxation. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and recalled results}
+\label{sec:notation}
+
+We keep the notation of the earlier papers of the series \cite{WilfCorrectedGeneralProfiles}. We first recall the notation used throughout.
+
+\begin{definition}[{\cite[Section 2]{WilfCorrectedGeneralProfiles}}]
+\label{def:notation}
+Let $S$ be a proper numerical semigroup with multiplicity $m\ge2$, conductor $c$, Frobenius number $F=c-1$, left part $L=S\cap[0,c)$ and $\ell=|L|$. Let $P$ be the minimal generating set, $e=|P|$, $n=|P\cap L|$, $g=c-\ell$, $q=\lceil c/m\rceil$ and $\rho=qm-c$. Put $p_q=|P\cap[c,c+m)|$, $d_q=m-p_q$, $W(S)=e\ell-c$ and $W_0(S)=n\ell-qd_q+\rho$.
+\end{definition}
+
+We next define the formal rows used in the exact searches.
+
+\begin{definition}\label{def:formal-row}% ours: formal row defined in this paper for the exact searches
+Fix integers $q\ge1$ and $L\ge1$. A formal row of depth $q$ and length $L$ is an integer tuple
+\[
+(L,\alpha_1,\dots,\alpha_{q-1},p_2,\dots,p_{q-1},n,D,\delta,\alpha_q,p_q,m,e,\rho)
+\]
+with nonnegative $\alpha_i,p_i,n,p_q$, with $e=n+p_q$, $m=1+\sum_{i=1}^{q-1}\alpha_i+\alpha_q+p_q$ and $L=q+\sum_{i=1}^{q-1}(q-i)\alpha_i$, and with $0\le\rho\le m-1$. These three identities are the level and profile identities. The entries $D$ and $\delta$ are auxiliary entries read by the checkers. Put $c=qm-\rho$, $d_q=m-p_q$, $W_0=nL-qd_q+\rho$ and define the universal slack
+\[
+\Delta_U=(q-2)m+e+1-\rho-L.
+\]
+The formal Wilf number is $W=eL-(qm-\rho)$.
+\end{definition}
+
+We next recall the remark of the source.
+
+\begin{remark}[{\cite[Remark 4.2]{HellusHueblRechenauer2026}}]
+\label{rec:source-remark}
+Let $T$ be a numerical semigroup with $F(T)>m(T)\ge2$, and put $e=e(T)$ and $g=g(T)$. Every integer $n$ with $1\le n\le2m(T)-1$ is a gap or a minimal generator, so $e(T)+g(T)\ge2m(T)-1$. When $m(T)>e(T)$, one has
+\[
+(2m(T)-e(T)-2)(e(T)-1)-(m(T)-2)e(T)=(e(T)-2)(m(T)-e(T)-1)\ge0.
+\]
+When $m(T)=e(T)$, one has $m(T)(e(T)-1)>m(T)^2-m(T)-1=(e(T)-1)+(m(T)-2)e(T)$. In both cases,
+\[
+g(T)\ge2m(T)-e(T)-1\ge1+(m(T)-2)\frac{e(T)}{e(T)-1}.
+\]
+For $F(T)<m(T)$ the semigroup is $T=\langle m,m+1,\dots,2m-1\rangle$, and the right inequality fails for $m\ge3$. The source asks whether the estimate relates to the conjecture of Wilf for nonsymmetric $T$.
+\end{remark}
+
+We next recall the conditions that a counterexample must satisfy. We first recall the bound on the multiplicity.
+
+\begin{theorem}[{\cite[Theorem 1.1]{DelgadoEliahouFromentin2025}}]
+\label{rec:kliem}
+The conjecture of Wilf holds for all numerical semigroups satisfying one of the following conditions:
+(1) $e\le3$;
+(2) $c\le3m$;
+(3) $e\ge m/3$;
+(4) $|L|\le12$;
+(5) $m\le19$.
+\end{theorem}
+
+We also recall the embedding-dimension case.
+
+\begin{theorem}[{\cite[Theorem 1]{Eliahou2020}}]
+\label{rec:eliahou}
+Let $S$ be a numerical semigroup with multiplicity $m$ and minimal generating set $P$. If $|P|\ge m/3$, then $W(S)\ge0$.
+\end{theorem}
+
+We next recall the case of few left primitives.
+
+\begin{theorem}[{\cite[Theorem A(3)]{Svoray2026}}]
+\label{rec:svoray}
+If at most four primitive elements of a numerical semigroup $S$ lie below its conductor, then $W(S)\ge0$.
+\end{theorem}
+
+\section{The universal counting bound}
+\label{sec:bound}
+
+We first state the exact form of the bound and its equality criterion.
+
+\begin{theorem}\label{thm:universal-counting}
+Let $S$ be a numerical semigroup with multiplicity $m\ge2$, embedding dimension $e$ and genus $g$. Then $e+g\ge2m-1$ and $g\ge2m-e-1$. Equality $e+g=2m-1$ holds if and only if $F(S)\le2m-1$ and every minimal generator of $S$ is at most $2m-1$.
+\end{theorem}
+
+\begin{proof}
+Every integer $n$ with $1\le n\le m-1$ is a gap, because $m$ is the least positive element of $S$. Let $m\le n\le2m-1$. If $n\in S$, then $n$ is a minimal generator, because a sum of two positive elements of $S$ is at least $2m>n$. If $n\notin S$, then $n$ is a gap. Thus all $2m-1$ integers $1,\dots,2m-1$ are gaps or minimal generators. This gives $e+g\ge2m-1$. Equality holds if and only if there is no gap above $2m-1$ and no minimal generator above $2m-1$. These two conditions say $F(S)\le2m-1$ and every minimal generator is at most $2m-1$. Subtracting $e$ from the inequality gives $g\ge2m-e-1$.
+\end{proof}
+
+We next rewrite the bound in the series notation.
+
+\begin{corollary}\label{cor:series-form}
+Let $S$ be a proper numerical semigroup. Then
+\[
+g-(2m-e-1)=(q-2)m+e+1-\rho-\ell,
+\]
+and hence $\ell\le(q-2)m+e+1-\rho$. If $q\ge3$, the slack $g-(2m-e-1)$ is at least $1$.
+\end{corollary}
+
+\begin{proof}
+Since $c=qm-\rho$ and $g=c-\ell$, we have $g-(2m-e-1)=c-\ell-2m+e+1=(q-2)m+e+1-\rho-\ell$. The bound $\ell\le(q-2)m+e+1-\rho$ follows from $g\ge2m-e-1$. If $q\ge3$, then $c>2m$, so $F=c-1\ge2m$ is a gap above $2m-1$. By Theorem \ref{thm:universal-counting} equality is then impossible, and the integer slack is at least $1$.
+\end{proof}
+
+We next check the middle comparison of the source in the case $F>m$.
+
+\begin{lemma}\label{lem:source-middle-comparison}
+Let $S$ be a numerical semigroup with $F(S)>m(S)\ge2$. Then $e\le m$ and
+\[
+(2m-e-1)-\Bigl(1+(m-2)\frac{e}{e-1}\Bigr)=\frac{(e-2)(m-e-1)}{e-1}.
+\]
+The comparison $2m-e-1\ge1+(m-2)e/(e-1)$ holds if and only if $e=2$ or $m>e$; it is an equality if and only if $e=2$ or $m=e+1$; it fails if and only if $m=e\ge3$.
+\end{lemma}
+
+\begin{proof}
+Two distinct minimal generators have distinct residues modulo $m$. Otherwise $p_i<p_j$ with $p_j-p_i\in m\mathbb N$, which is positive and lies in $S$, so $p_j=p_i+(p_j-p_i)$ would be decomposable. Since $m$ is a minimal generator, the $e$ minimal generators occupy distinct residues modulo $m$, and hence $e\le m$. The displayed identity is a direct computation: multiply by $e-1$ and expand. Since $e\le m$ and $e\ge2$, the product $(e-2)(m-e-1)$ is zero exactly when $e=2$ or $m=e+1$. It is positive exactly when $e>2$ and $m>e$. It is negative exactly when $e\ge3$ and $m=e$.
+\end{proof}
+
+We next record the boundary cases.
+
+\begin{proposition}\label{prop:boundary-cases}
+Let $S$ be a proper numerical semigroup. If $F(S)<m(S)$, then $S$ attains equality in Theorem \ref{thm:universal-counting}. No proper numerical semigroup satisfies $F(S)=m(S)$.
+\end{proposition}
+
+\begin{proof}
+Every integer $1,\dots,m-1$ is a gap, so $F\ge m-1$. If $F<m$, then $F=m-1$, $c=m$, and $S$ has no positive element below $m$. Hence $S=\{0\}\cup[m,\infty)$. Its minimal generators are $m,m+1,\dots,2m-1$, so $e=m$, and $g=m-1$. Then $q=\lceil c/m\rceil=1$, $\rho=0$ and $L=\{0\}$, so $\ell=1$. We have $F=m-1\le2m-1$ and $\max P=2m-1$, so equality holds in Theorem \ref{thm:universal-counting}. The case $F=m$ is impossible because $m\in S$ while $F\notin S$. For $m\ge3$ the fractional right side of Remark \ref{rec:source-remark} exceeds $g$ by $(m-2)/(m-1)$, and at $m=2$ it equals $g=1$.
+\end{proof}
+
+\section{Consequences for a counterexample}
+\label{sec:counterexample}
+
+Let $S$ be a counterexample to the conjecture of Wilf, that is, $W(S)<0$. Then $m\ge20$ by Theorem \ref{rec:kliem}(5), $e<m/3$ by Theorem \ref{rec:eliahou}, and $n\ge5$ by Theorem \ref{rec:svoray}. Also $q\ge2$: if $q=1$, then $c\le m$ and $S=\{0\}\cup[m,\infty)$, so $W=m\ell-c=m-m=0$. For $q\ge2$ one has $0\le\rho\le m-2$: by definition $\rho<m$, and $\rho=m-1$ would give $F=c-1=(q-1)m\in S$.
+
+We first combine the universal bound with these conditions.
+
+\begin{theorem}\label{thm:counterexample-bound}
+Let $S$ be a counterexample to the conjecture of Wilf. Then
+\[
+3(\ell-1)<(3q-5)m.
+\]
+Equivalently, $m\ge\lfloor3(\ell-1)/(3q-5)\rfloor+1$ and $\ell\le\lfloor((3q-5)m+2)/3\rfloor$.
+\end{theorem}
+
+\begin{proof}
+By Corollary \ref{cor:series-form} and $\rho\ge0$,
+\[
+\ell\le(q-2)m+e+1-\rho<(q-2)m+\frac m3+1.
+\]
+Multiplying by $3$ gives $3\ell<(3q-5)m+3$, hence $3(\ell-1)<(3q-5)m$. The first equivalent form follows because $m$ is an integer larger than $3(\ell-1)/(3q-5)$. The second follows because $3(\ell-1)\le(3q-5)m-1$ gives $3\ell\le(3q-5)m+2$.
+\end{proof}
+
+We next record an interval for the length under the negative Wilf number.
+
+\begin{proposition}\label{prop:counterexample-interval}
+Let $S$ be a counterexample to the conjecture of Wilf. Then
+\[
+q\le\ell\le\min\Bigl((q-2)m+e+1-\rho,\ \Bigl\lfloor\frac{qm-\rho-1}{e}\Bigr\rfloor\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The elements $0,m,2m,\dots,(q-1)m$ lie in $L$, because $(q-1)m<c$. Hence $\ell\ge q$. The first upper bound is Corollary \ref{cor:series-form}. Since $W=e\ell-c<0$ and $c=qm-\rho$, we have $e\ell<qm-\rho$, so $\ell\le\lfloor(qm-\rho-1)/e\rfloor$.
+\end{proof}
+
+We next record the first values forced by Theorem \ref{thm:counterexample-bound}.
+
+\begin{proposition}\label{prop:counterexample-first-values}
+With only $m\ge20$, the inequality $3(\ell-1)<(3q-5)m$ forces $m\ge21$ first at $\ell=48,68,88,108,128$ for $q=4,5,6,7,8$. At the cells $(q,\ell)=(4,40),(5,39),(6,42),(7,43)$ it gives only $m\ge17,12,10,8$.
+\end{proposition}
+
+\begin{proof}
+By Theorem \ref{thm:counterexample-bound}, the inequality $3(\ell-1)<(3q-5)m$ forces $m\ge21$ exactly when $3(\ell-1)\ge20(3q-5)$ for $m=20$. The smallest such $\ell$ is $\lceil20(3q-5)/3\rceil+1$, which is $48,68,88,108,128$ for $q=4,5,6,7,8$. At the four cells we insert $\ell$ into $\lfloor3(\ell-1)/(3q-5)\rfloor+1$, obtaining $17,12,10,8$.
+\end{proof}
+
+Thus Theorem \ref{thm:counterexample-bound} gives no new restriction at the four listed open cells. Proposition \ref{prop:formal-vacuity} explains why the cut holds there automatically.
+
+We next record when the cut holds automatically on a formal row.
+
+\begin{proposition}\label{prop:formal-vacuity}
+Let a formal row satisfy the level and profile identities with $m\ge20$, $n\ge5$ and $\rho\le m-2$. Then $\Delta_U\ge(q-3)m+8-\ell$, and hence $\Delta_U\ge20q-52-\ell$. If $\ell\le20q-52$, then the universal cut is satisfied.
+\end{proposition}
+
+\begin{proof}
+Since $e=n+p_q\ge n\ge5$ and $\rho\le m-2$, we have $\Delta_U=(q-2)m+e+1-\rho-\ell\ge(q-2)m+5-(m-2)+1-\ell=(q-3)m+8-\ell$. Since $m\ge20$, the right side is at least $20q-52-\ell$. If $\ell\le20q-52$, this is nonnegative. In particular the cut holds automatically at $(5,39)$, $(6,42)$ and $(7,43)$, and on every completion frontier line with $q\ge26$ and $\ell=2q+C\le112$.
+\end{proof}
+
+The exact measurements in Proposition \ref{prop:frontier-lists}, Proposition \ref{prop:zero-pruning-cells} and Proposition \ref{prop:completion-measurements} confirm this automatic satisfaction on the saved rows.
+
+We next prove that the cut is redundant on the negative locus of $W_0$.
+
+\begin{theorem}\label{thm:negative-locus-redundancy}
+Let a formal row satisfy the level and profile identities with $q\ge4$, $0\le\rho\le m-2$ and $n\ge3$, and suppose $W_0<0$. Then $\Delta_U\ge6$. If also $n\ge5$, then $\Delta_U>\frac{4q-15}{5}m+8$, so $m\ge20$ gives $\Delta_U\ge13$.
+\end{theorem}
+
+\begin{proof}
+Let $R=(q-2)m+e+1-\rho$, so $\Delta_U=R-\ell$. With $e=n+p_q$ and $c=qm-\rho$,
+\[
+nR-c=m\bigl(n(q-3)-q+1\bigr)+n^2+np_q+3n-2+(n-1)(m-\rho-2).
+\]
+Since $q\ge4$, $n\ge3$ and $\rho\le m-2$, all terms are nonnegative. Therefore $nR-c\ge n^2+3n-2>0$, so $R>c/n$. Since $W_0=n\ell-c+qp_q<0$, we have $\ell<c/n$. Thus $\Delta_U=R-\ell>R-c/n\ge n+3-2/n\ge16/3$. As $\Delta_U$ is an integer, $\Delta_U\ge6$. If $n\ge5$, then $e\ge5$ and $\rho\le m-2$ give $R\ge(q-3)m+8\ge qm/5+8$, while $\ell<c/n\le qm/5$. Hence $\Delta_U>(4q-15)m/5+8$. Since $q\ge4$, this exceeds $m/5+8$, so $m\ge20$ gives $\Delta_U>12$, hence $\Delta_U\ge13$.
+\end{proof}
+
+We next prove that the cut is already implied by the search target.
+
+\begin{theorem}\label{thm:search-redundancy}
+Let a formal row satisfy the level and profile identities with $q\ge4$, $n\ge5$, $p_q\ge0$, $0\le\rho\le m-1$ and $eL-(qm-\rho)<0$. Then $L<(q-3)m+2\le(q-2)m+e+1-\rho$.
+\end{theorem}
+
+\begin{proof}
+Put $A=qm-eL$ and $A_0=q(m-p_q)-nL$. Since $eL-(qm-\rho)<0$ and $\rho\ge0$, we have $A>\rho\ge0$, so $A\ge1$. The level identities give $e=n+p_q$ and
+\[
+A_0=A+p_q(L-q).
+\]
+Since $L=q+\sum_{i=1}^{q-1}(q-i)\alpha_i\ge q$ and $p_q\ge0$, we get $A_0\ge A\ge1$. Hence $nL\le q(m-p_q)-1\le qm-1$. As $n\ge5$, this gives $L\le(qm-1)/5$. Now
+\[
+(q-3)m+2-\frac{qm-1}{5}=\frac{(4q-15)m+11}{5}>0.
+\]
+Thus $L<(q-3)m+2$. Finally, $m+e-1-\rho\ge m+5-1-(m-1)=5>0$, so $(q-3)m+2\le(q-2)m+e+1-\rho$.
+\end{proof}
+
+\section{Exact verification at genus at most 13 and on named families}
+\label{sec:census}
+
+We first verify the bound on the complete census of small genus.
+
+\begin{proposition}\label{prop:genus-census}
+Among the $2\,413$ numerical semigroups of genus at most $13$, all satisfy $e+g\ge2m-1$. Equality holds for $468$ of them, and for exactly those with $F\le2m-1$ and $\max P\le2m-1$. The minimum slack for $q\ge3$ is $1$, and $1\,750$ of the semigroups have a minimal generator at least $2m$.
+\end{proposition}
+
+\begin{proof}
+The numerical semigroups of genus at most $13$ are enumerated by their Kunz coordinates; there are $2\,413$ proper semigroups, with the counts $1,2,4,7,12,23,39,67,118,204,343,592,1001$ by genus. The exact integer checker finds the Ap\'ery set, the minimal generators, the conductor and the genus of every semigroup. It finds no violation of Theorem \ref{thm:universal-counting}. It finds equality in $468$ cases, and the equality criterion holds in exactly the same cases. The minimum slack on the semigroups with $q\ge3$ is $1$. The count of semigroups with a minimal generator at least $2m$ is $1\,750$. Every assertion is an exact integer computation. The published certificate pins the SHA-256 value of the canonical record.
+\end{proof}
+
+We next test the fractional bound of the source on the same census.
+
+\begin{proposition}\label{prop:source-fractional-census}
+On the census of genus at most $13$, the inequality $g\ge1+(m-2)e/(e-1)$ of Remark \ref{rec:source-remark} holds for all $2\,400$ numerical semigroups with $F>m$, fails for all $12$ with $F<m$ and $m\ge3$, and holds with equality only for $\langle2,3\rangle$.
+\end{proposition}
+
+\begin{proof}
+The checker checks the inequality in cross-multiplied integer form $(g-1)(e-1)\ge(m-2)e$. It holds for the $2\,400$ semigroups with $F>m$, with the case split of Lemma \ref{lem:source-middle-comparison}. It fails for the $12$ semigroups with $F<m$ and $m\ge3$, which are the ordinary semigroups of Proposition \ref{prop:boundary-cases}. At $m=2$ the ordinary semigroup $\langle2,3\rangle$ gives equality.
+\end{proof}
+
+We next record the checks on the named rows.
+
+\begin{proposition}\label{prop:named-families}
+For the $25$ named numerical semigroups listed in the published exact certificate, the bound of Theorem \ref{thm:universal-counting} and its equality criterion hold, with minimum slack $3$. They also hold for the two recorded large rows at $(h,\ell)=(16,10)$ and $(73,5)$.
+\end{proposition}
+
+\begin{proof}
+The $25$ named semigroups are those recorded in the earlier papers of the series and in the cited sources. The checker finds each set from its generators and conductor, using the Ap\'ery shortest paths. Every row satisfies the bound. The minimum slack on the $25$ rows is $3$, and no row has equality. The two large rows have invariants $m=105046700315$, $c=1890840605670$, $e=105044657350$, $\ell=3363140$ and $m=29181738$, $c=2276175564$, $e=27828468$, $\ell=20777601$. Both have positive slack.
+\end{proof}
+
+We next record the parametric families.
+
+\begin{proposition}\label{prop:parametric-families}
+On $249$ instances of six parametric families (ordinary, two-generated, Eliahou--Fromentin, depth five, the equality family and the sparse scaling family), the bound and its equality criterion hold. The displayed invariant formulas hold in every instance.
+\end{proposition}
+
+\begin{proof}
+The ordinary family is $O_m=\{0\}\cup[m,\infty)$ for $2\le m\le40$; it has equality in all $39$ rows, and its fractional bound fails for $m\ge3$. The two-generated family is $\langle m,b\rangle$ with $\gcd(m,b)=1$, $2\le m\le12$ and $m<b\le4m$, giving $135$ rows with equality in two. The Eliahou--Fromentin family is $\langle m,m+2,m+3\rangle\cup[3m+2,\infty)$ for $10\le m\le30$ from \cite{WilfDepth4Examples}, with $21$ rows and invariants $c=3m+2$, $\ell=11$, $e=m-6$ and $g=3m-9$. The depth-five family is $\langle m,(3m-5)/2,(3m-3)/2\rangle\cup[5m-5,\infty)$ for odd $19\le m\le49$ from \cite{WilfDepth5}, with $16$ rows and invariants $c=5m-5$, $\ell=23$, $e=m-12$ and $g=5m-28$. The equality family is $\langle m\rangle\cup[4m,\infty)$ for $2\le m\le20$, with $19$ rows. The source family is $\langle m,m+2,\dots,2m+1\rangle$ for $2\le m\le15$ from Remark 2.8 of \cite{HellusHueblRechenauer2026}, with $14$ rows. The sparse scaling family is recorded for $k=1,\dots,5$, with $5$ rows. The checker checks every instance from its definition and finds no violation.
+\end{proof}
+
+\section{Frontier signature enumerations and pruning measurements}
+\label{sec:frontier}
+
+We next record the exact enumeration of four frontier cells.
+
+\begin{proposition}\label{prop:frontier-lists}
+The full necessary-condition signature lists of the cells $(4,40)$, $(5,39)$, $(6,42)$ and $(7,43)$ contain $13\,221\,060$, $17\,931\,541$, $20\,073\,441$ and $14\,104\,928$ rows and $99\,576$, $209\,522$, $339\,768$ and $341\,239$ keys. Every row satisfies the level and profile identities, has $W<0$ and has universal slack at least $35$, $67$, $92$ and $109$.
+\end{proposition}
+
+\begin{proof}
+The exact enumerator generates the formal signature rows that satisfy the accepted necessary conditions of the signature relaxation. It was first validated against the four accepted saved lists: it matches the row counts and SHA-256 values of the cells $(4,39)$, $(5,38)$, $(6,41)$ and $(7,42)$ byte for byte. The four new lists have the exact row and key counts stated. The exact row checker checks the level and profile identities on every row.
+It finds $W<0$ on every row.
+It finds the minimum universal slack $35$, $67$, $92$ and $109$.
+It finds the maximum universal slack $366$, $342$, $332$ and $316$.
+The published certificate pins the SHA-256 value of each full list.
+\end{proof}
+
+We next record the pruning measurements on the saved survivor rows.
+
+\begin{proposition}\label{prop:zero-pruning-cells}
+On the saved linear-program, sharpened-window and width survivor rows of $(4,39)$ and $(5,38)$, on the saved linear-program and width rows of $(6,41)$, and on the $19\,250$ historical residual rows of $(5,38)$, the universal cut removes no row and no key. The minimum slack is $65$ for $(4,39)$ and $(5,38)$, $90$ for $(6,41)$ and $69$ for the residual rows.
+\end{proposition}
+
+\begin{proof}
+A key is the triple of the first profile entries and $\alpha_q$. A key is pruned when every row with that key has negative universal slack. The exact checker reads every saved row list and finds the number of rows, the number of keys and the rows and keys of negative slack. For the linear-program, sharpened-window and width rows of $(4,39)$, the counts of rows are $11\,881$, $6\,702$ and $2\,733$, and the counts of keys are $838$, $564$ and $302$. For $(5,38)$ they are $56\,258$, $39\,858$ and $30\,425$ rows, with $3\,464$, $2\,813$ and $2\,373$ keys. For the linear-program and width rows of $(6,41)$ they are $136\,837$ and $66\,668$ rows, with $7\,934$ and $5\,219$ keys. The historical residual rows of $(5,38)$ number $19\,250$, with $1\,569$ keys. In every list, the minimum slack is positive, and hence no row and no key is pruned. The minimum slacks are $65$, $65$, $90$ and $69$ respectively.
+\end{proof}
+
+We next record the pruning measurements on the $K=12$ data.
+
+\begin{proposition}\label{prop:k12-measurements}
+On the $K=12$ concentrated depth-four data, the universal slack equals $\alpha_3+2\alpha_4+3p_4-\rho$. Its minimum is $555$ over the $116\,858$ forced-both cases and $535$ over the $348\,219$ non-forced cases, and it removes no case.
+\end{proposition}
+
+\begin{proof}
+For the $K=12$ data one has $m=13+\alpha_2+\alpha_3+\alpha_4+p_4$, $L=40+2\alpha_2+\alpha_3$, $e=13+p_4$, $q=4$ and $c=4m-\rho$. Substitution into $\Delta_U=(q-2)m+e+1-\rho-L$ gives $\alpha_3+2\alpha_4+3p_4-\rho$. The exact checker scans the $116\,858$ saved forced-both cases.
+They form $2\,037$ signatures and contain $12\,013$ residual cases.
+The checker also scans the $348\,219$ saved non-forced cases.
+They form $5\,421$ signatures and contain $91\,506$ residual cases.
+It finds minimum slack $555$ in the first family and $535$ in the second.
+It finds no violation of the cut.
+\end{proof}
+
+We next record the measurements on the completion frontier.
+
+\begin{proposition}\label{prop:completion-measurements}
+On the $40\,930$ saved completion frontier lines with $C=44,\dots,60$, the worst-case universal slack is $356$, reached at $(C,q,m)=(60,26,20)$. The frontier row at $q=26$ and $p_q=1$ has slack between $404$ and $423$.
+\end{proposition}
+
+\begin{proof}
+Each frontier line has $\ell=2q+C$, $e\ge5$ and $0\le\rho\le m-2$, so its slack is at least $(q-3)m+8-(2q+C)$. The exact checker reads all $40\,930$ saved open lines and applies this bound. The minimum $356$ occurs at $(C,q,m)=(60,26,20)$. For the formal frontier row $(q,n,\alpha_q,H,\delta,m,\ell,e,D)=(26,5,2,18,45,21,88,6,15)$ and all $\rho\in[0,19]$, substitution gives $\Delta_U=423-\rho$, whose values lie between $404$ and $423$.
+\end{proof}
+
+\section{Integration into the linear programs and controls}
+\label{sec:lp}
+
+We next record the exact integration of the cut.
+
+\begin{proposition}\label{prop:lp-integration}
+In the signature relaxation the universal cut is the integer inequality $(q-2)m+e+1-\rho-L\ge0$, and it removes no integer point on the saved data. In the row-level sharpened-window and width models it is a constant row, and a violation has the exact Farkas certificate with dual value one.
+\end{proposition}
+
+\begin{proof}
+In the signature relaxation, the level identities fix $L$, $n$ and the profile entries, and the cut is the displayed linear inequality in the integer entries $m,e,\rho,L$. The exact checker applies the cut on every saved row; no row and no key is removed. In the row-level models, the entries $\alpha,p,\alpha_q,m,\rho$ and $L$ are fixed, so the cut is the constant inequality $0\le\Delta_U$. If $\Delta_U<0$, the model is infeasible: take the empty equality dual and the dual value $z_{\mathrm{UG}}=1$ on the cut row. The right-hand side equals $\Delta_U<0$, which confirms infeasibility. The exact checker accepts this certificate on a synthetic row with slack $-1$. On every saved row the cut is redundant and the existing certificates remain valid with $z_{\mathrm{UG}}=0$. The row checker detects a negative control row with slack $-5$ and accepts a positive control row with slack $35$. The identity $\alpha_3+2\alpha_4+3p_4-\rho\ge0$ of the $K=12$ cut is verified on $86\,400$ small integer cases. For a direct Kunz search, where the rows are true Kunz vectors, the bound holds by Theorem \ref{thm:universal-counting} and the cut removes no valid vector.
+\end{proof}
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+We list the exact checks. Every checker uses exact integer arithmetic and writes a certificate. % claim-ok: statements about the checks of this paper
+The exact checkers are published in the public repository of the series. % claim-ok: statement about the published checkers
+
+The source lines of Remark \ref{rec:source-remark} are checked verbatim on $10$ line ranges, and the SHA-256 value of the source text is pinned. The census of Proposition \ref{prop:genus-census} is checked on all $2\,413$ numerical semigroups of genus at most $13$, and the fractional bound of Proposition \ref{prop:source-fractional-census} is checked on the same census. The named rows of Proposition \ref{prop:named-families} and the $249$ family instances of Proposition \ref{prop:parametric-families} are checked from their definitions. The four frontier lists of Proposition \ref{prop:frontier-lists} are checked on $13\,221\,060$, $17\,931\,541$, $20\,073\,441$ and $14\,104\,928$ rows. The pruning counts of Proposition \ref{prop:zero-pruning-cells}, Proposition \ref{prop:k12-measurements} and Proposition \ref{prop:completion-measurements} are checked on the saved rows. The integration of Proposition \ref{prop:lp-integration} is checked on the saved rows and with the two control rows.
+
+We also check the analytic bounds on the finite ranges. The grid $q=4,\dots,8$, $m=3,\dots,30$, $n=3,\dots,12$, $p_q=0,\dots,6$, $\rho=0,\dots,m-2$ contains $151\,900$ tuples, and every tuple satisfies the lower bounds of Theorem \ref{thm:negative-locus-redundancy}. The tuple $(q,m,n,p_q,e,\rho,\ell)=(4,20,2,0,2,18,30)$ has $W_0=-2$ and slack $-5$, which shows that the hypothesis $n\ge3$ is needed. For Theorem \ref{thm:search-redundancy}, we use a formal row with $q=4$, $L=29$, $\alpha=(2,4,11)$, $p_2=p_3=1$, $\alpha_q=2$, $p_q=0$, $m=20$, $e=5$ and $\rho=18$.
+It satisfies the level and profile identities and has $W=83$ and slack $-1$.
+Thus the hypothesis $W<0$ is needed. The bounds of Proposition \ref{prop:counterexample-interval} are checked on the $2\,733$ width-feasible rows of $(4,39)$ and the $30\,425$ width-feasible rows of $(5,38)$ with zero failures.
+
+We note that the general completion inequality and the conjecture of Wilf remain open. The universal bound is an exact counting inequality for true semigroups. % claim-ok: summary of the results of this paper
+It gives a new linear consequence for a counterexample, but the bound is implied by the existing relaxation on the negative locus and on every formal search with $W<0$. It prunes no row or key on the saved data. No cell is closed by this bound, and a deeper argument is needed to bound the length or the Wilf number from below. % claim-ok: summary of the scope of this paper
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi and Fahid(2026a)]{WilfDepth4Examples}
+% ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Depth-four counterexamples and a refutation of Eliahou--Fromentin Conjecture 4.3. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026b)]{WilfDepth5}
+% ours: earlier paper of the series
+Adrabi, A., Fahid, B.: A sharp bound at depth five for concentrated profiles. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026e)]{WilfCorrectedGeneralProfiles}
+% ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Delgado, Eliahou and Fromentin(2025)]{DelgadoEliahouFromentin2025}
+Delgado, M., Eliahou, S., Fromentin, J.: A verification of Wilf's conjecture up to genus 100. arXiv:2310.07742 (2023).
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). doi:10.37236/9106.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Hellus, H\"ubl and Rechenauer(2026)]{HellusHueblRechenauer2026}
+Hellus, M., H\"ubl, R., Rechenauer, A.: Numerical semigroups with $a_e=2g+1$. Preprint (2026). arXiv:2604.21948.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of Wilf's conjecture and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
+
+\end{thebibliography}
+
+\end{document}
