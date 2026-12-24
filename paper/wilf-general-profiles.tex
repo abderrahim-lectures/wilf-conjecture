@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-21) - review fixes: Wilf formula e|L| >= c in the introduction
+% Version: v4 (2026-12-24) - correct cor:largen to depths six, seven and eight; add Remark rem:largen-large-q
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -52,7 +52,7 @@
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
 \begin{abstract}
-Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ counts the decomposable elements in the top interval $[c,c+m)$. By a result of Eliahou and Fromentin, $W_0(S)$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$. For every depth $q\ge4$ put $\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}$. We prove that every numerical semigroup of depth five, six or seven satisfies $W_0(S)\ge\Phi_q(n)$, with no restriction on the profile. The proof reduces a profile to the case with no primitive element in the last interval. At depth five this leaves two cases, according to whether the first level has one primitive element or more, and both cases are proved. At depths six and seven we prove a Boolean truncation defect for large $n$. We also prove $W_0(S)\ge\Phi_q(n)$ at depths six and seven for the small values $n\le7$. We prove the Boolean truncation defect for every depth $q\ge4$. For every depth $q\ge6$ the same truncation reduction and the defect bound give the bound when $n\ge q+1$ and no primitive lies in the last interval. We also show that the stronger form $W_0(S)-\rho(S)\ge\Phi_q(n)$ fails for non-concentrated profiles at depth five and at the points of depths eight, twelve and twenty with $n=3,5,3$.
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$ and $W_0(S)=n|L|-q\,d_q+\rho$, where $d_q$ counts the decomposable elements in the top interval $[c,c+m)$. By a result of Eliahou and Fromentin, $W_0(S)$ is a lower bound for the Wilf number $W(S)=|P|\,|L|-c$. For every depth $q\ge4$ put $\Phi_q(n)=-\binom n3-\sum_{r=4}^{q-1}\binom{n+r-2}{r}$. We prove that every numerical semigroup of depth five, six or seven satisfies $W_0(S)\ge\Phi_q(n)$, with no restriction on the profile. The proof reduces a profile to the case with no primitive element in the last interval. At depth five this leaves two cases, according to whether the first level has one primitive element or more, and both cases are proved. At depths six and seven we prove a Boolean truncation defect for large $n$. We also prove $W_0(S)\ge\Phi_q(n)$ at depths six and seven for the small values $n\le7$. We prove the Boolean truncation defect for every depth $q\ge4$. At depths six, seven and eight the same truncation reduction and the defect bound give the bound when $n\ge q+1$ and no primitive lies in the last interval. We also show that the stronger form $W_0(S)-\rho(S)\ge\Phi_q(n)$ fails for non-concentrated profiles at depth five and at the points of depths eight, twelve and twenty with $n=3,5,3$.
 \end{abstract}
 
 \section{Introduction}
@@ -80,7 +80,7 @@ For every depth $q\ge4$ the candidate bound is
 \]
 The two expressions agree by the hockey-stick identity, as Lemma \ref{lem:phi} shows. At depth four the bound is $\Phi_4(n)=-\binom n3$, which is Conjecture \ref{conj:42}. At depth five the concentrated form $W_0(S)-\rho(S)\ge\Phi_5(n)$ was proved in \cite{WilfDepth5}, and the profile $p_4>0$ reduces to $p_4=0$ there. For $n=2$ at every depth the stronger bound $W_0(S)\ge0$ was proved in \cite{WilfN2}. Svoray proves $W(S)\ge0$ when at most four primitive elements lie below the conductor \cite{Svoray2026}.
 
-We prove the bound for every profile at the three next depths. Section \ref{sec:notation} collects the general identities, the band Hilbert functions and the two reductions: conductor truncation and top-layer transfer. Section \ref{sec:depth5} proves $W_0(S)\ge\Phi_5(n)$ for every depth-five profile, and shows that the stronger form fails for non-concentrated profiles at that depth. Section \ref{sec:depth6} proves the depth-six bound and Section \ref{sec:depth7} the depth-seven bound. Section \ref{sec:general} proves the Boolean truncation defect for every depth. It derives a large-$n$ bound for every $q\ge6$ and records the failures of the stronger form at depths eight, twelve and twenty. Section \ref{sec:checks} lists the exact checks.
+We prove the bound for every profile at the three next depths. Section \ref{sec:notation} collects the general identities, the band Hilbert functions and the two reductions: conductor truncation and top-layer transfer. Section \ref{sec:depth5} proves $W_0(S)\ge\Phi_5(n)$ for every depth-five profile, and shows that the stronger form fails for non-concentrated profiles at that depth (Proposition \ref{prop:d5strong}). Section \ref{sec:depth6} proves the depth-six bound and Section \ref{sec:depth7} the depth-seven bound. Section \ref{sec:general} proves the Boolean truncation defect for every depth. It derives a large-$n$ bound at depths six, seven and eight (Corollary \ref{cor:largen}) and records the failures of the stronger form at depths eight, twelve and twenty (Proposition \ref{prop:strongfail}). Section \ref{sec:checks} lists the exact checks.
 
 \section{Notation and general identities}
 \label{sec:notation}
@@ -817,16 +817,23 @@ Hence $R_2\le R_3\le\cdots\le R_{q-1}=1$, so $R_k\le1$ for every $2\le k\le q-2$
 For a real normalized table $\lambda_{r,w}\in[0,1]$ with the same monotonicities, the level sets $\lambda^{(\theta)}_{r,w}=\mathbf 1_{\{\lambda_{r,w}\ge\theta\}}$ are Boolean tables and $\lambda_{r,w}=\int_0^1\lambda^{(\theta)}_{r,w}\,d\theta$. Since $F_q(n;\lambda)$ is affine in the variable part of $\lambda$, the same bound holds for real tables.
 \end{proof}
 
-The proposition gives a bound for every depth when $n$ is large.
+The proposition gives a bound at depths six, seven and eight when $n$ is large.
 
 \begin{corollary}
 \label{cor:largen}
-Let $q\ge6$, and let $S$ have depth $q$, $p_{q-1}=0$ and $n\ge q+1$. Then $W_0(S)\ge\Phi_q(n)$.
+Let $q\in\{6,7,8\}$, and let $S$ have depth $q$, $p_{q-1}=0$ and $n\ge q+1$. Then $W_0(S)\ge\Phi_q(n)$.
 \end{corollary}
 
 \begin{proof}
-We argue by induction on $q$. For $q=6$ the claim is Theorem \ref{thm:depth6}. For $q\ge7$, let $T$ be the truncation of $S$ of Lemma \ref{lem:truncate}. Then $T$ has depth $q-1$ and the same $n$. Lemma \ref{lem:gaprec} gives $G_q(S)=G_{q-1}(T)+R_q$. By Lemma \ref{lem:lambda} and Proposition \ref{prop:boolallq}, the defect $R_q=(n-1)C-q\alpha_q(S)+\binom{n+q-3}{q-1}$ is nonnegative. Moreover $n\ge q+1\ge(q-1)+1$, so the induction hypothesis gives $G_{q-1}(T)\ge0$. Hence $G_q(S)\ge0$.
+For $q=6$ the claim is Theorem \ref{thm:depth6}. For $q=7$ or $q=8$, let $T$ be the truncation of $S$ of Lemma \ref{lem:truncate}. Then $T$ has depth $q-1$ and the same $n$. Lemma \ref{lem:gaprec} gives $G_q(S)=G_{q-1}(T)+R_q$. By Lemma \ref{lem:lambda} and Proposition \ref{prop:boolallq}, the defect $R_q=(n-1)C-q\alpha_q(S)+\binom{n+q-3}{q-1}$ is nonnegative. Moreover $n\ge q+1\ge(q-1)+1$. The depth-$(q-1)$ bound for every profile is Theorem \ref{thm:depth6} for $q=7$ and Theorem \ref{thm:depth7} for $q=8$. Hence $G_{q-1}(T)\ge0$, and therefore $G_q(S)\ge0$.
 \end{proof}
+
+The next remark explains why the proof of Corollary \ref{cor:largen} does not extend to larger depths.
+
+\begin{remark}
+\label{rem:largen-large-q}
+The proof above does not give the bound at depth $q\ge9$. The truncation $T$ of Lemma \ref{lem:truncate} has profile $(p_1,\dots,p_{q-2})$, so $p_{q-2}(T)$ need not vanish. If every numerical semigroup $U$ of depth $q-1$ with $n(U)\ge q+1$ satisfies $W_0(U)\ge\Phi_{q-1}(n(U))$, then every numerical semigroup $S$ of depth $q$ with $p_{q-1}(S)=0$ and $n(S)\ge q+1$ satisfies $W_0(S)\ge\Phi_q(n(S))$ by the same argument. We do not prove the all-profile bound at depth eight here.
+\end{remark}
 
 We finish with the failures of the stronger form $W_0(S)-\rho(S)\ge\Phi_q(n)$ at depths eight, twelve and twenty. We give the three witnesses in the next examples.
 
