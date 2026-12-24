@@ -22106,6 +22106,298 @@
    "refs": [
     "CanSakran2023"
    ]
+  },
+  {
+   "id": "lem_stg_d_le_2ell_equiv",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Duality defect d=c-2|L|=2g-c and equivalence d<=2|L| iff 3c>=4g",
+   "statement": "For every numerical semigroup S with F=F(S), c=F+1, g=|N\\S|=c-|L|, ell=|L|, the source second-type gap count l(S)=|{x notin S: F-x notin S}| equals d:=c-2ell=2g-c=2*A_gp+eps (eps=1 iff F even), and W=e*ell-c=(e-2)ell-d. Hence d<=2ell iff c<=4ell iff 3c>=4g; the excess is d-2ell=4g-3c. The bound d<=2ell fails for arbitrary semigroups; ordered by (genus, conductor) the unique smallest counterexample is S={0}U[5,inf), gaps [1,2,3,4], g=4,c=5,m=5,e=5,ell=1,d=3,W0=W=0,t=4,delta=0,A_gp=1,eps=1 (AP, positioned, concentrated, almost-symmetric, elementary). All 7 non-N semigroups of genus <=3 satisfy d<=2ell; at genus 4 exactly 1 of 7 fails; equality positive controls O3 (d=1,ell=1), O4 (g=3,c=4,d=2=2ell), <3,4>, <5,6> (d=0). Failure counts d>2ell: 12 through genus 8, 688 through genus 16, 1,599 through genus 18, 4,771 through genus 20 (by genus 4..20: 1,1,1,4,5,5,17,23,24,75,103,107,322,433,478,1322,1850). Exact verifier: research/second-type-gaps/coordinator/coord_verify.py; independently confirmed by m1/m4/m6/d5.",
+   "depends_on": [
+    "lem_s1_gap_duality_identity",
+    "def_W0",
+    "def_apery"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/coordinator/coord_verify.py"
+  },
+  {
+   "id": "refuted_stg_d_le_2ell_global",
+   "kind": "conjecture",
+   "status": "refuted",
+   "name": "Refuted: d<=2|L| for arbitrary numerical semigroups (smallest witness O5; infinite families)",
+   "statement": "The proposal d=c-2|L|<=2|L| (equivalently c<=4|L| or 3c>=4g) is false for arbitrary numerical semigroups. Smallest ordered by (genus, conductor): O5={0}U[5,inf), g=4,c=5,ell=1,d=3>2, e=5,W=0. It fails for every ordinary O_m, m>=5 (m-2>2 with ell=1,W=0), for S_n (gaps family, ell=n+1,d=2n+3=2ell+1, AP almost-symmetric concentrated elementary, W=5 at n=1 and W=3n^2+2n-2 for n>=2), for T_q (m=5,c=5q-2,ell=q,d=3q-2>2q,e=5,W=2), for the Bacher q=4 scaling family <9d+5,14d+8,15d+8>U[36d+20,inf) (fixed q=4,n=3,ell=13, W0=-1,d=36d-6,W=81d-46), for EF43 <m,m+2,m+3>U[3m+2,inf) at m>=15 (ell=11,d=3m-20,W=8m-68), for the depth-5 family <m,(3m-5)/2,(3m-3)/2>U[5m-5,inf) at odd m>=21 (ell=23,d=5m-51,W=18m-271), and for <14,22,23>U[56,inf) (ell=13,d=30,W=35) and the genus-221 near-miss <60,91,94,98>U[240,inf) (ell=19,d=202,W=596). All these witnesses have W>=0: d>2ell is compatible with Wilf positivity.",
+   "depends_on": [
+    "lem_stg_d_le_2ell_equiv",
+    "conj_wilf"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/coordinator/positioned_verify.py"
+  },
+  {
+   "id": "lem_stg_prop37_hypothesis_audit",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Proposition 37 and the fibre<=2 map: exact hypothesis content",
+   "statement": "Let S be a numerical semigroup with m+1 in S. The sufficiency (if {x+m+1,F-x+m+1} subset Ap(S,m+1) then x in L(S)) holds for every S without AP. Necessity for all x in L(S) holds iff S is AP: if necessity holds and x is a gap with F-x in S then F+m+1-x=(F-x)+(m+1) in S, while if F-x notin S then x in L(S) and necessity gives F-x+m+1 in S; hence S is F+m+1-positioned. If m+1 notin S, Ap(S,m+1) is undefined in the source. For AP S the source map f(x)=min{x+m+1,F-x+m+1} has codomain L=S cap [0,F) iff F>2m (with Lemma 2 giving F>=2m+3), fibres<=2 is automatic from the two linear branches, and e>=4 is used only for 2<=e-2. Irreducible, almost-symmetric, q<=4, concentrated and n<=4 are not needed (AP witnesses gaps [1,2,3,4,7,8,9,13] non-irreducible/non-AS and C(<10,11>,45)=<10,11,26,27,28,29> q=5,e=6,n=6). Irreducible implies d<=1; almost-symmetric satisfies 2ell+t=F+2 hence d=t-1 and W>=0 (D'Anna-Moscariello Cor. 4). Checked on 93,142 semigroups genus<=20: 15,232 non-AP with m+1 in S all fail necessity; 3,776 non-elementary AP all satisfy d<=2ell; 4,524 elementary AP codomain failures; 1,767 irreducible and 12,544 almost-symmetric with 0 W<0; fibre<=2 raw has 0 failures. Verifier: research/second-type-gaps/m6/run.sh (SHA c5841fb3...).",
+   "depends_on": [
+    "prop_s1_second_type_gap_apery",
+    "thm_s1_ap_wilf",
+    "lem_s1_gap_duality_identity"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/m6/verify_second_type_gaps.py"
+  },
+  {
+   "id": "lem_stg_positioned_shift_prop37",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "Shifted Proposition 37 and fibre map for (F+s)-positioned semigroups",
+   "statement": "If S is (F+s)-positioned for some s in S\\{0} (for all x notin S, F+s-x in S), then for every x in N: x in L(S) iff {x+s,F-x+s} subset Ap(S,s). If moreover F>2s, then f_s(x)=min{x+s,F-x+s} maps L(S) into L=S cap [0,F) with fibres of size at most 2; hence d<=2|L| and W=(e-2)ell-d >= (e-4)ell. Case s=m is the positioned class ((F+m)-positioned); s=m+1 is the source AP class (Lemma 2 gives m+1 in S); s=0 symmetric is trivial d=0. For s=m, F=2m is also covered (equality min=F would force x=m in S). Exact check on all 4,107 semigroups genus<=14: 2,093 positioned, 199 AP not positioned (first gaps [1,2,3,4,7,9], m=5,F=9), 1,546 positioned not AP (first gaps [1,3], m=2,F=3), 135 additional shift-family semigroups non-AP/non-positioned (first with e>=5: genus 11 gaps [1,2,3,4,5,6,8,10,12,13,19], s=9,e=5,ell=9,d=2,W=25); 0 failures of the iff, codomain, fibre<=2, d<=2ell or shift lemma. Verifier: research/second-type-gaps/coordinator/positioned_verify.py (SHA b5639f8e...).",
+   "depends_on": [
+    "lem_s1_gap_duality_identity",
+    "prop_s1_second_type_gap_apery"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/coordinator/positioned_verify.py"
+  },
+  {
+   "id": "thm_stg_positioned_wilf",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Positioned Wilf theorem: every (F+m)-positioned semigroup satisfies Wilf",
+   "statement": "Every positioned numerical semigroup S ((F(S)+m(S))-positioned in the sense of sources/almost-positioned-2026.txt lines 29-36) satisfies Wilf's conjecture W=e*ell-c=(e-2)ell-d>=0. Proof: if F<2m then q=ceil((F+1)/m)<=2 and source Lemma 38(1) (Kaplan) gives W>=0; if F>=2m and e<=3 then source Lemma 38(2) gives W>=0; if F>=2m and e>=4 then the shifted Proposition 37 map f_m with fibres<=2 gives d<=2ell, hence W>=(e-2)ell-2ell=(e-4)ell>=0. This is proved here beyond the source text, which proves Theorem 39 only for AP semigroups; the two classes are incomparable (199 AP not positioned, 1,546 positioned not AP through genus 14; examples of positioned non-AP non-AS non-irreducible with q=3 exist from genus 9). The non-elementary hypothesis is essential: ordinary O_m m>=5 is elementary positioned with ell=1,d=m-2>2. Full proof: research/second-type-gaps/coordinator/POSITIONED.md (SHA a4a31930...).",
+   "depends_on": [
+    "lem_stg_positioned_shift_prop37",
+    "lem_stg_d_le_2ell_equiv",
+    "thm_s1_ap_wilf"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/coordinator/POSITIONED.md"
+  },
+  {
+   "id": "thm_stg_d_le_2ell_suffices_wilf",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "d<=2|L| implies W>=0; every Wilf-negative S forces d>2|L|",
+   "statement": "For every numerical semigroup S, d<=2|L| implies W=(e-2)ell-d>=0: for e>=4, W>=(e-4)ell>=0; for e<=3 source Lemma 38(2) gives W>=0 independently (e=2 two-generated d=0; e=3 d<=ell). Consequently proving d<=2|L| on any class or residual cell excludes all Wilf-negative members. Conversely any Wilf-negative S has e>=4 (source Lemma 38(2)), hence d>(e-2)ell>=2ell; using Svoray Theorem A(3) (e<=4 or n<=4 implies W>=0) every Wilf-negative S has e>=5, n>=5 and d>=3ell+1>=2ell+4. For e=4, W<0 is equivalent to d>2ell. Thus d>2ell is a necessary condition, not an exclusion criterion; it holds widely with W>0 (e.g. T_q, O5, <14,22,23>U[56,inf), genus-221 near-miss, Bacher scaling family, and an actual cell-(4,34) semigroup with d=3932>68 and W=28334).",
+   "depends_on": [
+    "lem_stg_d_le_2ell_equiv",
+    "thm_s1_ap_wilf",
+    "def_W0"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/m4/verify_m4.py"
+  },
+  {
+   "id": "thm_stg_counterexample_necessary_conditions",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Necessary conditions for a Wilf-negative numerical semigroup via W=(e-2)ell-d and completion failure",
+   "statement": "For every numerical semigroup with W<0: e>=4 (e>=5 and n>=5 by Svoray Theorem A(3)); e<m; q>=4; ell>=q+1>=3; tau=ell-q>=1; d>= (e-2)ell+1 >=3ell+1; c>=5ell+1; m>=floor(5ell/q)+1; parity refinement d>=(e-2)ell+1+[(e-2)ell congruent c mod 2]; d=2A_gp+eps gives A_gp>=ceil(((e-2)ell+1-eps)/2)>=ceil((3ell+1-eps)/2); D=m-e>=floor((e*tau+rho)/q)+1>=floor(5tau/q)+1; W0=rho-qD+n*tau<=-1-p_q*tau<0; p_q*tau<=-W0-1; p_q<=floor((c-n*ell-1)/ell); for q<=9 the all-profile bound W0>=Phi_q(n)=n^2-C(n+q-2,q-1) gives p_q*tau<=-Phi_q(n)-1 (q=4: <=C(n,3)-1); t<= (e-2)tau+1 (graph-type Theorem 27) gives delta=d-(t-1)>=(e-2)q+1; completion inequality fails: p_q(ell-q)<-W0. Exact relaxed tuples satisfy this chain in each open frontier cell (4,34),(5,39),(6,42),(7,43) (e.g. (n,p_q,e,D,m,rho,c,d,W,W0) = (5,0,5,38,43,0,172,104,-2,-2) for (4,34)), so the scalar chain leaves all four open; actual m=1000 semigroup <1000,1501,1502,1505,1517,1565>U[4000,inf) in cell (4,34) has ell=34,e=951,p_q=945,d_q=55,d=3932,A_gp=1966,t=979,delta=2954,W0=-16,W=28334. Verifier: research/second-type-gaps/m4/run_all.sh (canonical cert b6ffd18b...).",
+   "depends_on": [
+    "thm_gt_sharpened_type_bound_e_lt_m",
+    "lem_stg_d_le_2ell_equiv",
+    "def_W0"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/m4/verify_m4.py"
+  },
+  {
+   "id": "lem_stg_no_fixed_affine_bound",
+   "kind": "lemma",
+   "status": "proved",
+   "name": "No fixed affine bound d<=c0 ell+c1 on the tested classes; exact constants when e is fixed",
+   "statement": "No pair (c0,c1) of constants independent of e or m satisfies d<=c0*ell+c1 on all numerical semigroups, nor on AP, elementary AP, almost-symmetric, q<=4, concentrated, n<=4, or e<m classes. Sharp family S_{e,k}={0,e,...,(k-1)e}U[ke,inf) has m=e,c=ke,ell=k,e(S)=e,d=(e-2)k=(e-2)ell,W=0 and minimal generators {e}U[ke+1,ke+e-1]. S_{e,q} fixes q, ell=q and n=1 profile (1,0^{q-1}) while d=(e-2)q grows with e. EF43 has ell=11,d=3m-20; depth-5 x,x+1 has ell=23,d=5m-51; ordinary O_m has ell=1,d=m-2; Bacher q=4 scaling <9d+5,14d+8,15d+8>U[36d+20,inf) has fixed (q,n,ell)=(4,3,13), profile (3,0,0), W0=-1, d=36d-6 unbounded and W=81d-46>0. For a fixed embedding dimension e, the exact optimal affine constant is c0=e-2 (c1=0), sharp at S_{e,k}: proved for e=2 (d=0), e=3 (d<=ell, FGH/Lemma38(2)), e=4 (d<=2ell, Svoray Prop. 4.11); for e>=5 it is equivalent to Wilf. Irreducible exactly d in {0,1} (best (c0,c1)=(0,1)); symmetric d=0. Checked on 33,282 semigroups genus<=18: 0 identity failures, 1,599 d>2ell failures, 0 proposer-e<=4/non-elementary AP failures, max d/ell = e-2 at O_e for e=2..18; verifier research/second-type-gaps/d5/run.sh (cert 01fc3f59...).",
+   "depends_on": [
+    "lem_stg_d_le_2ell_equiv",
+    "conj_wilf",
+    "def_W0"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/d5/verify_d5.py"
+  },
+  {
+   "id": "thm_stg_affine_bound_to_wilf_threshold",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Affine bound d<=c0 ell+c1 implies Wilf for c0<=2,c1<=3(3-c0); delta window; c1=4,5 excluded",
+   "statement": "Let S have e>=5,e<m and suppose d<=c0*ell+c1 with integers c0,c1>=0. Then ell>=q+1>=3 and W=(e-2)ell-d >= (e-2-c0)ell-c1. Hence c0<=2 and c1<=3(3-c0) implies W>=0; in particular d<=2ell+3 proves Wilf for all e>=5 (e<=4 known by Svoray). With t<= (e-2)(ell-q)+1 and delta=d-(t-1)>=0, a counterexample must satisfy (e-2)q+1<=delta<=d-1<=c0*ell+c1-1, and if c0<e-2 then (e-2-c0)ell<c1, giving a finite two-sided window. For c0=2: c1<=3 proves W>=0; c1=4 leaves only e=5,ell=3,d=10,q=2,g=13,c=16, excluded by exact genus-13 check (0 hits); c1=5 leaves g in {13,14,17}, c=16,17,21, excluded by exact genus<=17 check (0 hits); c1=6 requires genus 21 (not run; open wall). The affine bound cannot hold globally with fixed constants (lem_stg_no_fixed_affine_bound), so it can only be a per-cell or per-class upper-bound strategy: proving d<=2ell+c1 (c1<=5) on any e>=5 class or residual cell proves Wilf there, while d>2ell never excludes a cell. Verifier: research/second-type-gaps/d5/run.sh.",
+   "depends_on": [
+    "thm_gt_sharpened_type_bound_e_lt_m",
+    "thm_stg_counterexample_necessary_conditions",
+    "lem_stg_no_fixed_affine_bound"
+   ],
+   "refs": [],
+   "lean": "research/second-type-gaps/d5/verify_d5.py"
+  },
+  {
+   "id": "conj_stg_open_d_le_2ell_plus_c1",
+   "kind": "conjecture",
+   "status": "open",
+   "name": "Open wall: d<=2|L|+c1 on e>=5 / residual cells, c1<=6, and Wilf for e>=5",
+   "statement": "Open wall. Wilf for e>=5 is exactly d<=(e-2)ell. No unconditional bound d<=2ell+c1 with c1<=5 on the e<m class (or on any open residual cell with e>=5) is known; such a bound would prove Wilf by thm_stg_affine_bound_to_wilf_threshold. The case c1=6 needs an exact genus-21 scan not performed. No fixed affine bound exists globally. The duality defect d=2A_gp+eps and completion inequality p_q(ell-q)>=-W0 are algebraically equivalent to W>=0; failure requires p_q(ell-q)<-W0 with W0<0, and d>2ell is automatic for counterexamples but compatible with W>0 (O5,T_q,<14,22,23>,genus-221,Bacher scaling,actual (4,34) semigroup), so it has no exclusion power. Exact wall: no counterexample found through genus 20.",
+   "depends_on": [
+    "conj_wilf",
+    "thm_stg_affine_bound_to_wilf_threshold",
+    "thm_stg_counterexample_necessary_conditions"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/coordinator/POSITIONED.md"
+  },
+  {
+   "id": "check_stg_positioned_verify",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of the positioned and shift Proposition 37 theorems",
+   "statement": "python3 research/second-type-gaps/coordinator/positioned_verify.py exits 0 with POSITIONED_VERIFY_OK (genus<=14, 4,107 semigroups, counts 1,1,2,4,7,12,23,39,67,118,204,343,592,1001,1693): 2,093 positioned by genus 1,2,4,6,10,19,27,46,77,122,191,314,490,784; 199 AP not positioned; 1,546 positioned not AP; 135 extra shift-family non-AP/non-positioned; pos_bad=fib_bad=shift_bad=0; all 2,093 positioned have W>=0; certificate positioned_certificate.json SHA-256 9a6c1480..., canonical c37dcbfd...; verifier SHA-256 b5639f8e....",
+   "depends_on": [
+    "thm_stg_positioned_wilf",
+    "lem_stg_positioned_shift_prop37"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/coordinator/positioned_verify.py"
+  },
+  {
+   "id": "check_stg_swarm_verification",
+   "kind": "example",
+   "status": "checked",
+   "name": "Coordinator exact verification of second-type-gaps swarm packages and manifest",
+   "statement": "bash research/second-type-gaps/run_all.sh exits 0 with SECOND_TYPE_GAPS_RUN_ALL_OK and MANIFEST_OK. Components: m1 run.sh D1_VERIFY_OK/HASH_OK 9 (31/31 source locators; 156 genus<=8 with exact genus counts; 6,964 genus<=15; 33,282 genus<=18; AP 49/1,167/4,415; 322 non-elementary AP fibre-map checks max fibre 2; Example 27 source erratum third element <10,11,23,35,47>); m4 run_all.sh (11,769 non-N genus<=16; 0 identity/W<0/W0<0 failures; 688 d>2ell, 12 through genus8; 78,400 integer tuples; named family table; canonical cert b6ffd18b...); m6 run.sh SECOND_TYPE_GAPS_VERIFY_OK (93,142 genus<=20, 93,141 non-N, 10,663 AP, 4,771 d>2ell, 0 W<0, 0 e=4 d>2ell, 0 AS&q>=3, 15,232 non-AP m+1 failures, 4,524 elementary AP codomain failures, 1,767 irreducible, 12,544 almost-symmetric; cert 7fa0126f...); d5 run.sh D5_VERIFY_OK (33,282 genus<=18, 1,599 d>2ell, AP 4,414/1,440/2,974, 0 AP non-elementary violations, 63 elementary AP violations, min O5; cert 01fc3f59...); coordinator coord_verify.py COORD_VERIFY_OK (478 genus<=10, 34 d>2ell, equivalence 3c>=4g 0 failures, named family tuples); manifest SHA256SUMS OK (22 files). All assertions exact integer arithmetic; no floating point.",
+   "depends_on": [
+    "lem_stg_d_le_2ell_equiv",
+    "thm_stg_positioned_wilf",
+    "thm_stg_counterexample_necessary_conditions",
+    "lem_stg_no_fixed_affine_bound",
+    "check_stg_positioned_verify",
+    "lem_stg_prop37_hypothesis_audit"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ],
+   "lean": "research/second-type-gaps/run_all.sh"
+  },
+  {
+   "id": "check_lsg_s3_statements",
+   "kind": "example",
+   "status": "checked",
+   "name": "Exact S3 source locators, finite checks and proof-constant table (large-second-generator)",
+   "statement": "Exact reconstruction and check of Spirito arXiv:1710.09245v1 S3 in series notation. research/large-second-generator/verify_s3_statements.py (certificate_s3.json) checks 26/26 source locators, 12,285 exact rational arithmetic-progression instances of Lemma 3.1, the exact rational table of the six theta-interval constants (A_i,B_i,C_i) with A_5=8/25 smallest, B_5=1/5, C_5=-1/2, lambda_max=5 and lambda^3 xi^2 max=40, Prop 4.6 constant -5/4 and Prop 4.7 bound, and all S3 conclusions on all 2,069 genus<=13 numerical semigroups with a2>(c+m)/3; at equality a2=(c+m)/3 there are 71 semigroups of genus<=13 and Prop 2.1 fails for 42 of them (smallest <4,6,11>, m=4,c=14,q=4,rho=2,a2=6, missing residue 1; <4,6,15,17> passes Prop 2.1 but still has incomplete P1/P2/P3 partition). Source slip recorded: line 82-83 calls c the maximal gap (c=F+1 is in S); Prop 4.9 literal 'lambda<45' is a PDF fraction loss of lambda<4/5 (the proof needs lambda^2<16/25). Source SHA256 e03c460d6cff01f21373156d660ef976eb9ec0dd471aa0e72696dc9366c8819f.",
+   "depends_on": [
+    "ref_Spirito2017",
+    "def_W0"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "thm_lsg_branch_split",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Exact large-second-generator branch split for minimal counterexamples",
+   "statement": "Let S be a proper numerical semigroup with m,c,L,ell,n,e,q,rho,d_q,W0,W and a2 the second minimal generator. Exactly one branch holds: (L) a2>(c+m)/3 or (S) a2<=(c+m)/3. In every minimal-depth counterexample W<0<=W(T) one has W0<0, ell>=q, p_q(ell-q)<-W0 (completion failure), d_q>=n+1 and m>=e+1. In branch (L), Spirito Prop 2.1/2.2 apply: Z/mZ=A cup (A1+A1) cup (A1+A2), m<=e+q1(q1+1)/2+q1q2<=e(e+1)/2, and q1 satisfies the exact integrality form 2q1>=2e-1 or (2e-1-2q1)^2<=(2e+1)^2-8m. Hence m>=20 forces e>=6; e<=9 forces m<=45; and if e>=10: Prop 4.6 excludes m<=T(e)=(8/25)e^2+(1/5)e-5/4 and Prop 4.7 excludes rho=0 (c=0 mod m). Thus every minimal counterexample in branch (L) satisfies either e<=9,m<=e(e+1)/2<=45, or e>=10, rho>=1 and T(e)<m<=e(e+1)/2. Exact check: research/large-second-generator/verify_branch_split.py (certificate_branch.json) verifies the identities and branch split on all 2,413 proper genus<=13 semigroups and on explicit near-miss examples <14,22,23>_[56], <60,91,94,98>_[240], <19,26,27>_[90]; only 139 genus<=13 semigroups have e>=10 in branch (L), all with m<=T(e). Integrated exact branch filter: any residual row/list item with 2m>e(e+1), or e>=10 and m<=T(e), or e>=10 and rho=0 is outside branch (L).",
+   "depends_on": [
+    "conj_wilf",
+    "def_W0",
+    "check_lsg_s3_statements"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "thm_lsg_pruning_lemma",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Profile-forcing pruning lemma: p_1=1 and p_2...p_ceil(q/3)=0 forces a2>(c+m)/3",
+   "statement": "Let S be a proper numerical semigroup of depth q=ceil(c/m)>=2 and profile p_j=|P cap I_j| (1<=j<=q-1). Put K=ceil(q/3)=floor((q+2)/3). If p_1=1 and p_2=...=p_K=0, then a_2>(c+m)/3. Proof: m is the unique primitive in I_1, so every primitive other than m lies at level j>=K+1 and a_2>=(K+1)m-rho; since 3(K+1)>=q+3, 3a_2>=3(K+1)m-3rho>(q+1)m-rho=c+m because 2m>2rho. For q=1 every proper semigroup is {0} union [m,inf) and a_2=m+1>(c+m)/3. Consequently in the complementary branch a_2<=(c+m)/3 one has NOT(p_1=1 and p_2=...=p_K=0), the level lambda of a_2 satisfies 1<=lambda<=K, q>=3, and c>=2m+3. Exact verifier research/large-second-generator/verify_pruning_lemma.py (certificate_pruning.json): algebra q=2..400; 699 profile-forced genus<=13 semigroups, 0 violations; 344 complementary genus<=13 semigroups all satisfy q>=3, lambda<=K, c>=2m+3; identity c=n ell+q p_q-W_0 and completion inequality hold on all 2,413 proper genus<=13 semigroups (0 failures).",
+   "depends_on": [
+    "def_W0",
+    "conj_wilf"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "thm_lsg_complementary_bound",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Complementary branch a2<=(c+m)/3: upper bound and completion relation",
+   "statement": "Under a_2<=(c+m)/3 one has a_2 <= ((q+1)m-rho)/3 = (c+m)/3. With c=n ell+q p_q-W_0 (since d_q=m-p_q) and m=d_q+p_q this upper bound equals (n ell+d_q+(q+1)p_q-W_0)/3. Since a_2>=m+1, the branch implies c>=2m+3 and q>=3. In a minimal counterexample W<0 in branch (S), W_0<0 and the completion inequality fails strictly: p_q(ell-q)<-W_0=c-n ell-q p_q, equivalently c>e ell. Exact identity checks c=n ell+q p_q-W_0 and W=W_0+p_q(ell-q), plus q>=3, lambda(a_2)<=ceil(q/3) and c>=2m+3 in branch (S), are verified on all genus<=13 semigroups and explicit witnesses in research/large-second-generator/verify_pruning_lemma.py and verify_branch_split.py.",
+   "depends_on": [
+    "thm_lsg_pruning_lemma",
+    "def_W0"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "thm_lsg_residual_exclusions",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "Large-second-generator branch exclusions of recorded residual cells and frontier lists",
+   "statement": "Exact branch exclusions computed by research/large-second-generator/verify_residual_map.py (certificate_residual_map.json, exact integers and SHA256). (1) Saved frontier-cell width-feasible row lists: (q,|L|)=(4,31) 455 rows min 2m-e(e+1)=46; (4,33) 681 rows min 50; (5,37) 23,367 rows min 20; (5,38) 30,425 rows min 26; (6,41) 66,668 rows min 32. Every row has 2m>e(e+1), so Prop 2.2(b) excludes the entire large-a2 branch for every row of all five cells. (2) Concentrated depth-4 residual K=9 reduced cases: 13,829 p4=0 plus 395 p4=1 (and all 538 nonforced signatures) have min 2m-e(e+1)=246 and 282, all >0; K=11 forced 46,687 and nonforced 129,065 cases have min margins 552 and 392, all >0; hence branch (L) excludes all 175,752 K=11 cases and all 14,224 K=9 reduced cases by Prop 2.2(b). (3) Direct Kunz cell (q,m)=(10,37): exact branch restriction is e in {9,10}; e<=8 is excluded by 2.2(b) (max e(e+1)/2=36<37), e>=11 by Prop 4.6 (37<=T(11)=3967/100<T(e)), and at e=10 rho=0 is excluded by Prop 4.7; survivors are e=9 (any rho) and e=10 with rho>=1. (4) Depth-28 open 395-profile list: none of the 395 satisfies the profile-forcing condition (0 forcing; 46 have p1=1; n=10:75,n=14:320). (5) Residual q=11,12 profile classes p_{q-1}=0 (p_1>=1,sum=n, q-2 slots): total profiles q=11 n=7..11 = 3,003+6,435+12,870+24,310+43,758=90,376 matching check_coord_cellfree_q11_residual; forcing profiles p1=1,p2=p3=p4=0 count 210,330,495,715,1,001 (sum 2,751); q=12 n=7..12 forcing counts 462,792,1,287,2,002,3,003,4,368. (6) Four open nodes in the current axiom path are stale (superseded by proved thm_tb10_q5_L_ge_39, thm_tb10_direct_kunz_m37_q10, thm_tb10_K11_all4015_no_Wneg, thm_tb10_K9_all941_no_Wneg) and thm_cd6_depth28_v2_partial_Bq's 395 profiles are closed by thm_cd7_depth28_all_profiles_Bq. Walls: rows for the currently unenumerated next frontier cells (q,L)=(4,34),(5,39),(6,42),(7,43) are not saved; the branch filter 2m>e(e+1) or (e>=10 and m<=T(e)) or (e>=10,rho=0) applies row-wise but wholesale exclusion is not claimed.",
+   "depends_on": [
+    "thm_lsg_branch_split",
+    "thm_lsg_pruning_lemma"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "thm_lsg_sharpness",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Sharpness of the quadratic threshold and equality classification for Prop 2.2(b)",
+   "statement": "Exact threshold and boundary examples (research/large-second-generator/verify_sharpness.py, certificate_sharpness.json). T(e)=(8/25)e^2+(1/5)e-5/4 is strictly increasing for e>=10; T(10)=131/4=32.75, T(11)=3967/100=39.67, T(12)=4723/100=47.23. Explicit additive-basis semigroups S(R)=<m> union {2m+r: r in R> (R+R=Z/mZ, 0 notin R) satisfy e=1+|R|, a2>=2m+1>(c+m)/3: (e,m)=(10,32) excess -3/4 W=228; (10,33) +1/4 W=164; (10,34) +5/4 W=182; (11,39) -67/100 W=323; (11,40) +33/100 W=194; (12,47) -23/100 W=427. Thus m=floor(T(e)) is attained at e=10,11,12 (hypothesis of Prop 4.6 saturated, W>0), and m=33 is the smallest integer multiplicity above T(e) for any e>=10 (attained at e=10). Boundary a2=(c+m)/3: smallest genus is 7 at <4,6,11> (m=4,c=14,q=4,rho=2,ell=7,W=7; Prop 2.1 fails, missing residue 1); smallest d=3a2-(c+m)=1 is genus 9 at <5,8,11,14> (a2=8,c=18); d=-1 at genus 6 <4,5>; d=2 at genus 6 <4,6,9>. Prop 2.2(b) equality m=e(e+1)/2 under a2>(c+m)/3 holds only for e=2: exhaustive residues for e=3..6 give 0 perfect A1 sets, and ordered-difference count (e-1)(e-2)<=m-1 fails for e>=7; actual equality family is all two-generated <3,a> with a>=4,3 not dividing a (e.g. <3,4>,<3,5>,<3,7>,..., W=0). Two-generated <m,a> satisfies a2>(c+m)/3 iff a(4-m)>1 (m=2 all; m=3 all a>=4; m>=4 complementary).",
+   "depends_on": [
+    "thm_lsg_branch_split",
+    "check_lsg_s3_statements"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "check_lsg_verifiers",
+   "kind": "example",
+   "status": "checked",
+   "name": "Single-command exact verifier package for the large-second-generator campaign",
+   "statement": "bash research/large-second-generator/run_all.sh reruns verify_s3_statements.py, verify_branch_split.py, verify_pruning_lemma.py, verify_sharpness.py, verify_residual_map.py, verify_controls.py, checks all certificate JSON files and SHA256SUMS, and prints LSG_ALL_VERIFIERS_OK. All arithmetic is exact Python integer/Fraction; source SHA256 e03c460d6cff01f21373156d660ef976eb9ec0dd471aa0e72696dc9366c8819f.",
+   "depends_on": [
+    "check_lsg_s3_statements",
+    "thm_lsg_branch_split",
+    "thm_lsg_pruning_lemma",
+    "thm_lsg_residual_exclusions",
+    "thm_lsg_sharpness"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
   }
  ]
 }
