@@ -21804,6 +21804,308 @@
    ],
    "refs": [],
    "lean": "research/topheavy-beyond-10/run_all.sh"
+  },
+  {
+   "id": "ref_BrancoFariaRosales2026",
+   "kind": "reference",
+   "status": "cited",
+   "key": "BrancoFariaRosales2026",
+   "source": "almost-positioned-2026.txt",
+   "title": "Almost-Positioned numerical semigroups (arXiv:2612.22934)"
+  },
+  {
+   "id": "ref_RosalesBrancoTraesel2026",
+   "kind": "reference",
+   "status": "cited",
+   "key": "RosalesBrancoTraesel2026",
+   "source": "frobenius-r-variety-2026.txt",
+   "title": "Frobenius R-variety of the numerical semigroups contained in a given one (arXiv:2612.23204)"
+  },
+  {
+   "id": "ref_Spirito2017",
+   "kind": "reference",
+   "status": "cited",
+   "key": "Spirito2017",
+   "source": "large-second-generator-2017.txt",
+   "title": "Wilf's conjecture for numerical semigroups with large second generator (arXiv:1710.09245)"
+  },
+  {
+   "id": "ref_CistoEtAl2019",
+   "kind": "reference",
+   "status": "cited",
+   "key": "CistoEtAl2019",
+   "source": "generalized-wilf-gns-2019.txt",
+   "title": "A generalization of Wilf's conjecture for Generalized Numerical Semigroups (arXiv:1909.13120)"
+  },
+  {
+   "id": "ref_Xing2026",
+   "kind": "reference",
+   "status": "cited",
+   "key": "Xing2026",
+   "source": "cyclotomic-edim4-2026.txt",
+   "title": "Cyclotomic numerical semigroups with four minimal generators (arXiv:2611.41226)"
+  },
+  {
+   "id": "ref_HellusHublRechenauer2026",
+   "kind": "reference",
+   "status": "cited",
+   "key": "HellusHublRechenauer2026",
+   "source": "ae-2g-plus-1-2026.txt",
+   "title": "Numerical Semigroups with a_e = 2g+1 (arXiv:2604.21948)"
+  },
+  {
+   "id": "ref_CanSakran2023",
+   "kind": "reference",
+   "status": "cited",
+   "key": "CanSakran2023",
+   "source": "on-generalized-wilf-conjectures-2023.txt",
+   "title": "On Generalized Wilf Conjectures (arXiv:2306.05530)"
+  },
+  {
+   "id": "thm_s1_ap_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Branco-Faria-Rosales 2026, Theorem 39: Wilf for almost-positioned semigroups",
+   "statement": "Every almost-positioned semigroup (Definition 1: S is F(S)+m(S)+1-positioned, i.e. F(S)+m(S)+1-x in S for all x not in S) satisfies Wilf's conjecture e(S)|L(S)|>=c(S) (source's form e(S)g(S) <= (e(S)-1)(F(S)+1)). Located at sources/almost-positioned-2026.txt lines 565-566; proof uses Proposition 37 and Lemma 38. This is a cited source theorem, not a node proved here.",
+   "depends_on": [
+    "conj_wilf"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ]
+  },
+  {
+   "id": "prop_s1_second_type_gap_apery",
+   "kind": "proposition",
+   "status": "cited",
+   "name": "Branco-Faria-Rosales 2026, Proposition 37: second-type gaps via Ap(S,m+1)",
+   "statement": "For an almost-positioned semigroup S and x in N, x is a gap of the second type (x not in S and F(S)-x not in S) iff {x+m(S)+1, F(S)-x+m(S)+1} is contained in Ap(S,m(S)+1). Located at sources/almost-positioned-2026.txt lines 551-552. This gives an injection from the second-type gap set L(S) into pairs in Ap(S,m+1), used in Theorem 39.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ]
+  },
+  {
+   "id": "lem_s1_gap_duality_identity",
+   "kind": "lemma",
+   "status": "cited",
+   "name": "Branco-Faria-Rosales 2026, Lemma 34 and Section 6 dictionary",
+   "statement": "With N(S)={s in S: s<F(S)}, n_source(S)=|N(S)|=|L| (left length), and L_source(S)={x notin S: F(S)-x notin S}, l_source(S)=|L_source(S)|, Lemma 34 states g(S)=(F(S)+1+l_source(S))/2. This is the programme identity l_source(S)=c-2|L|=d, the duality defect of results/counterexample-construction-2.md Theorem 3.4.2, and W=(e-2)|L|-d. Located at sources/almost-positioned-2026.txt lines 508-513, 530-531.",
+   "depends_on": [
+    "def_W0"
+   ],
+   "refs": [
+    "BrancoFariaRosales2026"
+   ]
+  },
+  {
+   "id": "conj_s2_relative_wilf",
+   "kind": "conjecture",
+   "status": "cited",
+   "name": "Rosales-Branco-Traesel 2026, unnumbered relative Wilf question",
+   "statement": "For R(Delta)={S numerical semigroup: S subseteq Delta} and F_Delta(S)=max(Delta\\S), g_Delta(S)=|Delta\\S|, ask whether g_Delta(S) <= (e(S)-1)(n_Delta(S)+n^Delta(S)) for every S in R(Delta). Stated as an open question (not proved) at sources/frobenius-r-variety-2026.txt lines 98-100 and 357-362.",
+   "depends_on": [
+    "conj_wilf"
+   ],
+   "refs": [
+    "RosalesBrancoTraesel2026"
+   ]
+  },
+  {
+   "id": "cor_s2_relative_genus_type",
+   "kind": "corollary",
+   "status": "cited",
+   "name": "Rosales-Branco-Traesel 2026, Corollary 21: relative genus-type bound",
+   "statement": "For S in R(Delta), g_Delta(S) <= t_Delta(S)(n_Delta(S)+n^Delta(S)). Located at sources/frobenius-r-variety-2026.txt line 351 (proof lines 352-356); this is the relative analogue of the type bound and does not by itself prove the relative or ordinary Wilf inequality.",
+   "depends_on": [
+    "def_W0"
+   ],
+   "refs": [
+    "RosalesBrancoTraesel2026"
+   ]
+  },
+  {
+   "id": "thm_s3_large_second_generator_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Spirito 2017, Theorem 4.5 and Proposition 4.6: Wilf for large second generator",
+   "statement": "If a_2 > (c(S)+mu(S))/3, then: (Theorem 4.5) for every eps>0 there is nu_0(eps) such that nu(S)>=nu_0(eps) and mu(S) <= (8/25)nu^2+(1/5)nu-1/2-eps imply Wilf; (Proposition 4.6) nu(S)>=10 and mu(S) <= (8/25)nu^2+(1/5)nu-5/4 imply Wilf. Located at sources/large-second-generator-2017.txt lines 615-623 and 707-714 (with Proposition 2.1-2.2 lines 108-133 and Proposition 3.2/3.3 lines 232-308).",
+   "depends_on": [
+    "conj_wilf"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "prop_s3_second_generator_m_bound",
+   "kind": "proposition",
+   "status": "cited",
+   "name": "Spirito 2017, Proposition 2.2(b): multiplicity bound under large a_2",
+   "statement": "If S=<a_1,...,a_nu> is a numerical semigroup with a_2 > (c(S)+mu(S))/3 then mu <= nu(nu+1)/2, where mu=mu(S) is multiplicity and nu=nu(S) embedding dimension. Located at sources/large-second-generator-2017.txt lines 121-133 (part (b) line 128-129).",
+   "depends_on": [],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "conj_s4_generalized_wilf",
+   "kind": "conjecture",
+   "status": "cited",
+   "name": "Cisto-DiPasquale-Failla-Flores-Peterson-Utano 2019, Generalized Wilf Conjecture",
+   "statement": "For a generalized numerical semigroup S subseteq N^d (finite complement) with e(S)=|G(S)|, n(S)=|{x in S: x <= h for some hole h}| and c(S)=|{x in N^d: x <= h for some hole h}|, the conjecture is e(S)n(S) >= d c(S). Stated unnumbered at sources/generalized-wilf-gns-2019.txt lines 53-70 and 207-210. In d=1 it restricts to ordinary Wilf.",
+   "depends_on": [
+    "conj_wilf"
+   ],
+   "refs": [
+    "CistoEtAl2019"
+   ]
+  },
+  {
+   "id": "thm_s4_irreducible_gns_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Cisto et al. 2019, Theorem 3.6: irreducible GNS satisfy Generalized Wilf",
+   "statement": "Every irreducible generalized numerical semigroup S subseteq N^d satisfies the Generalized Wilf Conjecture e(S)n(S) >= d c(S) (Theorems 3.5 pseudo-symmetric and 3.6 irreducible). Located at sources/generalized-wilf-gns-2019.txt lines 451-452 and 468-469.",
+   "depends_on": [
+    "conj_s4_generalized_wilf"
+   ],
+   "refs": [
+    "CistoEtAl2019"
+   ]
+  },
+  {
+   "id": "thm_s4_monomial_gns_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Cisto et al. 2019, Theorem 4.7: monomial GNS and monomial ideal inequality",
+   "statement": "If S is a monomial generalized numerical semigroup (n(S)=1), then d c(S) <= e(S); equivalently for every zero-dimensional monomial ideal I in k[x_1,...,x_d], d ell(R/I) <= ell(I/I^2). Located at sources/generalized-wilf-gns-2019.txt lines 533-535 (proof uses Lemma 4.8 lines 610-611).",
+   "depends_on": [
+    "conj_s4_generalized_wilf"
+   ],
+   "refs": [
+    "CistoEtAl2019"
+   ]
+  },
+  {
+   "id": "thm_s5_cyclotomic_4gen",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Xing 2026, Theorem 1.1: cyclotomic four-generator semigroups are complete intersections",
+   "statement": "A numerical semigroup S with four minimal generators is cyclotomic (all complex roots of P_S(t)=(1-t)H_S(t) are roots of unity) iff I_S can be generated by three binomials, equivalently Q[S] is a complete intersection. Located at sources/cyclotomic-edim4-2026.txt lines 35-36 (Theorem 4.1 lines 173-178 gives the power-sum obstruction).",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "Xing2026"
+   ]
+  },
+  {
+   "id": "cor_s5_cyclotomic_multiplicities",
+   "kind": "corollary",
+   "status": "cited",
+   "name": "Xing 2026, Corollary 5.1: cyclotomic four-generator multiplicities",
+   "statement": "The multiplicities of cyclotomic numerical semigroups with four minimal generators are exactly the integers m >= 8. Located at sources/cyclotomic-edim4-2026.txt lines 221-222.",
+   "depends_on": [
+    "thm_s5_cyclotomic_4gen"
+   ],
+   "refs": [
+    "Xing2026"
+   ]
+  },
+  {
+   "id": "thm_s6_ae_2g_plus_1_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Hellus-Hubl-Rechenauer 2026, Theorem 4.1: Wilf for a_e=2g+1",
+   "statement": "If S=<a_1,...,a_e> is a numerical semigroup with a_e=2g(S)+1, then g(S)/(F(S)+1) <= (e-1)/e, i.e. S satisfies Wilf's conjecture. Located at sources/ae-2g-plus-1-2026.txt lines 321-325; follows from type t(S)=e(S)-1 (Lemma 3.1, Corollary 3.2 lines 272-282) and the distinguished-gap bound.",
+   "depends_on": [
+    "conj_wilf"
+   ],
+   "refs": [
+    "HellusHublRechenauer2026"
+   ]
+  },
+  {
+   "id": "prop_s6_symmetric_bijection",
+   "kind": "proposition",
+   "status": "cited",
+   "name": "Hellus-Hubl-Rechenauer 2026, Proposition 2.3: a_e=2g+1 iff S\\{a_e} symmetric",
+   "statement": "For a numerical semigroup S of genus g, a_e=2g+1 iff S'=S\\{a_e} is symmetric; moreover if e=2 then a_1=2 and S'=<2,a_e+2>, and if e>2 then S'=<a_1,...,a_{e-1}>, with m(S')=m(S). Located at sources/ae-2g-plus-1-2026.txt lines 121-124; Remark 2.5 lines 151-156 gives the inverse S=S' union {F(S')}.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "HellusHublRechenauer2026"
+   ]
+  },
+  {
+   "id": "thm_s6_closing_largest_gap_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Hellus-Hubl-Rechenauer 2026, Theorem 5.3: closing largest gap preserves Wilf for a_e=2g+1",
+   "statement": "If S=<a_1,...,a_e> has a_e=2g+1 and T=S union {a_e-a_1}=S union {F(S)}, then T satisfies Wilf's inequality g(T)/(F(T)+1) <= (e(T)-1)/e(T). Located at sources/ae-2g-plus-1-2026.txt lines 449-453; Lemma 5.2 lines 429-430 gives e(T)=e when a_e>2a_1.",
+   "depends_on": [
+    "conj_wilf"
+   ],
+   "refs": [
+    "HellusHublRechenauer2026"
+   ]
+  },
+  {
+   "id": "lem_s6_universal_genus_bound",
+   "kind": "lemma",
+   "status": "cited",
+   "name": "Hellus-Hubl-Rechenauer 2026, Remark 4.2 inequality (8): universal gap-generator bound",
+   "statement": "For every numerical semigroup T with F(T)>m(T)>=2, e(T)+g(T)>=2m(T)-1, hence g(T)>=2m(T)-e(T)-1>=1+(m(T)-2)e(T)/(e(T)-1). Located at sources/ae-2g-plus-1-2026.txt lines 358-385 (display (8) at 371-372; open question at 384-385); the source says it is unclear whether it relates to Wilf for nonsymmetric T.",
+   "depends_on": [
+    "def_apery"
+   ],
+   "refs": [
+    "HellusHublRechenauer2026"
+   ]
+  },
+  {
+   "id": "conj_s7_unipotent_wilf",
+   "kind": "conjecture",
+   "status": "cited",
+   "name": "Can-Sakran 2023, Conjecture 1.5: Unipotent Wilf Conjecture",
+   "statement": "Let G be a unipotent linear algebraic group, M=G_N, and S a unipotent numerical monoid in M. Then d_G c_M(S) <= e(S)n_M(S). Located at sources/on-generalized-wilf-conjectures-2023.txt lines 195-198; in M=U(2,N) it becomes ordinary Wilf (lines 202-206).",
+   "depends_on": [
+    "conj_wilf"
+   ],
+   "refs": [
+    "CanSakran2023"
+   ]
+  },
+  {
+   "id": "thm_s7_thick_unipotent_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Can-Sakran 2023, Theorem 6.5: Unipotent Wilf for thick monoids",
+   "statement": "For n>=3 and M=P(n,N), if S is a thick unipotent numerical monoid in M (sum of coordinate genera equals g_M(S)), then the Unipotent Wilf Conjecture 1.7 holds for S. Located at sources/on-generalized-wilf-conjectures-2023.txt lines 1145-1146.",
+   "depends_on": [
+    "conj_s7_unipotent_wilf"
+   ],
+   "refs": [
+    "CanSakran2023"
+   ]
+  },
+  {
+   "id": "thm_s7_thin_unipotent_wilf",
+   "kind": "theorem",
+   "status": "cited",
+   "name": "Can-Sakran 2023, Theorem 6.11: Unipotent Wilf for a thin subfamily",
+   "statement": "Let S be a thin monoid in M=P(n,N) with generating number k. Assume ordinary Wilf holds for all coordinate numerical monoids S_1,...,S_{n-1} and prod c_i = k^{n-1}. Then the Unipotent Wilf Conjecture holds for S and is equivalent to the Generalized Wilf Conjecture. Located at sources/on-generalized-wilf-conjectures-2023.txt lines 1491-1497; Theorem 6.10 lines 1368-1374 gives lower bound (n-1) prod e_i <= e(S).",
+   "depends_on": [
+    "conj_s7_unipotent_wilf",
+    "conj_s4_generalized_wilf"
+   ],
+   "refs": [
+    "CanSakran2023"
+   ]
   }
  ]
 }
