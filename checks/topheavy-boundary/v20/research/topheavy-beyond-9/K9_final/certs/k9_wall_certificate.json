@@ -1,0 +1,258 @@
+{
+  "allowed_sha256": "f959195c8b9f3fa469de58f5395d8e66b30302b1771c771cd641a38849a59b6e",
+  "canonical_cases_sha256": "35e2e9e64b506a6cd36c59d9d8c5888dc20f2db3a7d6648473f1a0aa5986a48f",
+  "capped": 0,
+  "complete_shards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "completed_nodes": 12625360209,
+  "completed_unique_keys": 13434,
+  "found": 0,
+  "leaves": 0,
+  "residual_keys_sample": [],
+  "residual_unique_keys": 0,
+  "shards": {
+    "0": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_00_of_16.dedup.txt",
+      "canonical_dedup_sha256": "a93e9f851719db692de13142965fbb9a97b523580877f695fc42e20b0be91416",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 810519096,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D1/outputs/shards/shard_00_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "1": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_01_of_16.dedup.txt",
+      "canonical_dedup_sha256": "d2d9109e49db04588934915f6f12b8f324f25adfc396b2bc73c8e9001bc9e5bc",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 828045039,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D1/outputs/shards/shard_01_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "10": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_10_of_16.dedup.txt",
+      "canonical_dedup_sha256": "99cd666ea68083f552edcf308505e2c5c2982d3da7781f258e178c3b75804822",
+      "complete": true,
+      "expected_keys": 839,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 741745903,
+      "raw_case9_lines": 839,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D2/outputs/shards/shard_10_of_16.txt"
+      ],
+      "unique_completed": 839
+    },
+    "11": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_11_of_16.dedup.txt",
+      "canonical_dedup_sha256": "989b490f83e0470d8bbce19ee17c940e7dc2a98c30ac4af8c511503cbbd62e4c",
+      "complete": true,
+      "expected_keys": 839,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 773163999,
+      "raw_case9_lines": 839,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D3/outputs/shards/shard_11_of_16.txt"
+      ],
+      "unique_completed": 839
+    },
+    "12": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_12_of_16.dedup.txt",
+      "canonical_dedup_sha256": "c8f126cb2874a102b91d69de33f6971cbc1c325e3c0c1710648986e513f32179",
+      "complete": true,
+      "expected_keys": 839,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 792303880,
+      "raw_case9_lines": 839,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D3/outputs/shards/shard_12_of_16.txt"
+      ],
+      "unique_completed": 839
+    },
+    "13": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_13_of_16.dedup.txt",
+      "canonical_dedup_sha256": "88a5c7911b232dbc4362483c19cf63b7947fb7cb60efa04f930565ac0d983544",
+      "complete": true,
+      "expected_keys": 839,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 831089792,
+      "raw_case9_lines": 839,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D3/outputs/shards/shard_13_of_16.txt"
+      ],
+      "unique_completed": 839
+    },
+    "14": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_14_of_16.dedup.txt",
+      "canonical_dedup_sha256": "d2b8811fe4db84deebeffde06a5ef8265bc234c54805cb319179bfadfde2b2c5",
+      "complete": true,
+      "expected_keys": 839,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 799327455,
+      "raw_case9_lines": 839,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D3/outputs/shards/shard_14_of_16.txt"
+      ],
+      "unique_completed": 839
+    },
+    "15": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_15_of_16.dedup.txt",
+      "canonical_dedup_sha256": "55449a98cd6a92c0e44e0d3230afc5d66318c9ee9c9b485e4f9647dad71aeeba",
+      "complete": true,
+      "expected_keys": 839,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 837128627,
+      "raw_case9_lines": 839,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D3/outputs/shards/shard_15_of_16.txt"
+      ],
+      "unique_completed": 839
+    },
+    "2": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_02_of_16.dedup.txt",
+      "canonical_dedup_sha256": "cc390df7f3e84612e8bd8ec329f69d0a40aedb8f2c5f7dcf4fd9635d7a9dcf6e",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 790076360,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D1/outputs/shards/shard_02_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "3": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_03_of_16.dedup.txt",
+      "canonical_dedup_sha256": "b1367563bf1a469400e52ac34718eef166b07905f15f3f0c151f5dd83c9c6f4b",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 798062145,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D1/outputs/shards/shard_03_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "4": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_04_of_16.dedup.txt",
+      "canonical_dedup_sha256": "a606095c05750558915601b94fe6e443cf9767d6a4b69ad974e14993d4f58451",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 777937232,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D1/outputs/shards/shard_04_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "5": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_05_of_16.dedup.txt",
+      "canonical_dedup_sha256": "e0d22939dd0aec7aa525d4be4acc852266c7a757919a4ebb21c30752047922ff",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 807690668,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D1/outputs/shards/shard_05_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "6": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_06_of_16.dedup.txt",
+      "canonical_dedup_sha256": "4fc73441d1f3921abcc449d1825a5c5c51231dd6efd50e3c0b6a1d1a628ba878",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 739395891,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D2/outputs/shards/shard_06_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "7": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_07_of_16.dedup.txt",
+      "canonical_dedup_sha256": "9233598675f61066b15602dfcdb273482274cabbd8068965d9089000bece0369",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 768745562,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D2/outputs/shards/shard_07_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "8": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_08_of_16.dedup.txt",
+      "canonical_dedup_sha256": "8f0bcac658e558ea6e9a70c3137cd493bed645e9ce569f6c794a7b2cafd4ae56",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 754395074,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D2/outputs/shards/shard_08_of_16.txt"
+      ],
+      "unique_completed": 840
+    },
+    "9": {
+      "canonical_dedup_file": "research/topheavy-beyond-9/K9_final/certs/shard_09_of_16.dedup.txt",
+      "canonical_dedup_sha256": "5d84b5872fd12cde6a31d0686d6af48bfdf8d90a4fdbc7ba73768be8b6c2f2e5",
+      "complete": true,
+      "expected_keys": 840,
+      "identical_duplicate_lines_removed": 0,
+      "nodes": 775733486,
+      "raw_case9_lines": 840,
+      "residual_keys": 0,
+      "source_files": [
+        "/home/adrabi/dev/wilf-conjecture/checks/topheavy-boundary/v20/research/topheavy-beyond-9/D2/outputs/shards/shard_09_of_16.txt"
+      ],
+      "unique_completed": 840
+    }
+  },
+  "total_expected_keys": 13434,
+  "total_identical_duplicate_lines_removed": 0,
+  "total_raw_case9_lines": 13434
+}

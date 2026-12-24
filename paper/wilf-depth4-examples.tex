@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-20) - depth-five concentrated bound, sharpness, equality, p4 elimination, two subcases; writing habit; OMM support
+% Version: v2 (2026-12-24) - fix two proof slips found by the Lean audit; repair the version mirrors
 \documentclass[]{interact}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -32,8 +32,8 @@
 \allowdisplaybreaks
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\C}{\binom}
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/20}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/24}
 
 \begin{document}
 \title{Depth-four counterexamples and a refutation of Eliahou--Fromentin Conjecture 4.3}
@@ -113,7 +113,7 @@ We have $3m+1\notin\langle m,m+2,m+3\rangle$: a sum of $j\le3$ generators has th
 \[
 0,\ m,\ m+2,\ m+3,\ 2m,\ 2m+2,\ 2m+3,\ 2m+4,\ 2m+5,\ 2m+6,\ 3m,
 \]
-eleven elements, and the primitive ones among them are $m,m+2,m+3$, so $|P\cap L|=3$ and $|L|=11$. The intervals are $I_1=[2,m+2)$, $I_2=[m+2,2m+2)$, $I_3=[2m+2,3m+2)$, $I_4=[3m+2,4m+2)$; hence $p_1=1$, $p_2=2$, $p_3=0$. The Ap\'ery set of $S_m$ with respect to $m$ consists of $0$, $m+2$, $m+3$, $2m+4$, $2m+5$, $2m+6$, and $3m+2+s$ for $s\in\{5,\dots,m-1\}\setminus\{m-2\}$. The excluded value $s=m-2$ gives $4m=0+4m$, which is not Ap\'ery. Its companion $4m+1$ is Ap\'ery. Hence $\alpha_0=1$, $\alpha_1=0$, $\alpha_2=2$, $\alpha_3=3$. The sums of two positive elements of $L$ that lie in $I_4=[3m+2,4m+2)$ are exactly $3m+2,\dots,3m+9$. They come from $m+(2m+j)$, $(m+2)+(2m+j)$ and $(m+3)+(2m+j)$ with $0\le j\le6$. Among the elements of $X_4$ this picks out $3m+7$, $3m+8$ and $3m+9$, so $\alpha_4=3$. Hence $d_4=1+0+2+3+3=9$ and $e=3+(m-6)=m-6$. Finally
+eleven elements, and the primitive ones among them are $m,m+2,m+3$, so $|P\cap L|=3$ and $|L|=11$. The intervals are $I_1=[2,m+2)$, $I_2=[m+2,2m+2)$, $I_3=[2m+2,3m+2)$, $I_4=[3m+2,4m+2)$; hence $p_1=1$, $p_2=2$, $p_3=0$. The Ap\'ery set of $S_m$ with respect to $m$ consists of $0$, $m+2$, $m+3$, $2m+4$, $2m+5$, $2m+6$, and $3m+2+s$ for $s\in\{5,\dots,m-1\}\setminus\{m-2\}$. The excluded value $s=m-2$ gives $4m=0+4m$, which is not Ap\'ery. Its companion $4m+1$ is Ap\'ery. Hence $\alpha_0=1$, $\alpha_1=0$, $\alpha_2=2$, $\alpha_3=3$. The sums of two positive elements of $L$ that lie in $I_4=[3m+2,4m+2)$ are $3m+2,\dots,3m+9$ and $4m$. The first eight come from $m+(2m+j)$, $(m+2)+(2m+j)$ and $(m+3)+(2m+j)$ with $0\le j\le6$, and $4m=2m+2m$. Among the elements of $X_4$ this picks out $3m+7$, $3m+8$ and $3m+9$, so $\alpha_4=3$. Hence $d_4=1+0+2+3+3=9$ and $e=3+(m-9)=m-6$. Finally
 \[
 W_0(S_m)=3\cdot11-4\cdot9+(m-2)=m-5,\qquad W_0(S_m)-\rho=m-5-(m-2)=-3,
 \]
