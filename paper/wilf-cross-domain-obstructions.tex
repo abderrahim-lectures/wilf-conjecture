@@ -1,0 +1,932 @@
+% Version: v1 (2026-12-24) — initial paper: cross-domain obstructions to Wilf's conjecture
+% Search skipped: alphaxiv (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+% Search skipped: theoremsearch (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+% Search skipped: papergraph (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+% Search skipped: graphify (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+% Search skipped: consensus (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+% Search skipped: elicit (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+% Search skipped: novelty (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+% Search skipped: regional (consolidation of proved programme results; prior-art sweep recorded in the project ledger)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Cross-domain obstructions to Wilf's conjecture: matching, Hilbert functions, sumsets and tree leaves},pdfauthor={Abderrahim Adrabi, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\C}{\binom}
+\newcommand{\PF}{\operatorname{PF}}
+\newcommand{\vm}{\operatorname{vm}}
+\newcommand{\edim}{\operatorname{edim}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{Cross-domain obstructions to Wilf's conjecture: matching, Hilbert functions, sumsets and tree leaves}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{36pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$.
+Write $L=S\cap[0,c)$, $n=|P\cap L|$, $q=\lceil c/m\rceil$ and $\rho=qm-c$.
+Let $W_0(S)=n|L|-q d_q+\rho$, where $d_q$ counts the decomposable elements in the last interval.
+The Wilf number is $W(S)=|P|\,|L|-c$.
+The completion identity $qW=|L|W_0-(|L|-q)(n|L|-c)$ makes the completion inequality equivalent to $W(S)\ge0$.
+The sections treat the Eliahou graph and matching relaxations, semimodules over a numerical semigroup, good semigroups and value semigroups, and Hilbert functions of two graded algebras.
+They also treat rational faces of the relaxed Kunz polyhedron, residue sumsets and the carry calculus, tree transforms and leaves, and the obstruction triad.
+For the Eliahou graph we prove the fractional weighted-matching bound $\tau(X)\ge|V|+\mu_f(G)$.
+When $m\mid c$ we prove $\tau(X)\ge|V|+\frac{q-2}{2}\vm_f(G)$, with equality for $S=\langle19,21,22,29\rangle$.
+We prove an exact identity for the vertex-maximal matching number in terms of loops and matchings of the underlying simple graph.
+We also prove a vertex-cover degree bound.
+For every $q\ge26$ the pairs F1 and F2 have matching bound $13$ and $14$, above the floor threshold.
+Hence the value-level bipartite matching relaxation fails for every $q\ge26$.
+An exact census of 5,263 divsets, with 4,822 active and 408 wild, shows that every wild divset with $\vm\le5$ has $\vm_f=\vm$.
+Only two wild divsets are rescued by the fractional test, both with $\vm=10$ and $\vm_f=11$.
+The same census shows that every such divset admits no injective residue map modulo its size.
+For semimodules we prove the Apéry-module identity for the conductor and the length of a semimodule.
+We prove the sharp universal bound $c(\Delta)\le m\delta(\Delta)$, attained by $\{0\}\cup[m,\infty)$.
+Hence the threshold of the semimodule question equals $m$.
+We evaluate the Frobenius-gap semimodule and prove that its Wilf number is at most zero.
+Equality holds exactly for $\langle2,2k+1\rangle$ with $k\ge1$ and for $\langle3,4,5\rangle$.
+Hence the natural semimodule inequality holds for all proper semimodules containing zero exactly for those two families.
+Both formulations of the Almirón--Moyano-Fernández bound conjecture are false.
+We verify the local good semigroup $S_{23}$ of Example 3.8 of Maugeri and Zito from its 27 small elements.
+It has conductor $(20,14)$, $c_S=34$, $\ell=11$, genus $23$ and $W_{\mathrm{good}}=-1$.
+We prove that a Gorenstein two-branch value semigroup has genus and length equal to $\delta(R)$.
+Its conductor is twice $\delta(R)$.
+We deduce that its embedding dimension is at least two.
+So the good Wilf inequality holds for every Gorenstein two-branch value semigroup.
+Let $T_1,T_2$ be numerical semigroups and let $R$ be the fiber product of their branch rings.
+We prove that the conductor of $v(R)$ is $c_1+c_2$ and its length is $n_1+n_2-1$.
+We also prove that the good Wilf number of the fiber product is $W_1+W_2+e_1(n_2-1)+e_2(n_1-1)$, with positive slack.
+A census of 1,827 local good semigroups shows that symmetry is equivalent to $c_S=2g(S)$ and $\ell(S)\le c_S/2$.
+For the Apéry order algebra we prove that it is standard graded and Artinian, with Hilbert function $h_r$ and dimension $d_q$.
+We prove that the band Hilbert functions determine every level count $\beta_{j,r}$ and every primitive count $p_j$.
+We also prove that they determine $|L|$, $d_q$, $W_0-\rho$ and $W$.
+For the conductor quotient we prove the Hilbert function formula and the bounds $n+q-1\le|L|\le\binom{n+q-1}{q-1}$.
+We show that the extremal boolean array $E_6$ survives full Macaulay, Gotzmann, lex and Betti constraints.
+Pure powers exclude saturated arrays for $k\ge3$ with $q-k\ge4$, and they exclude $E_6$ for every profile.
+The two Hilbert functions do not determine $p_q$ or the embedding dimension.
+For the relaxed Kunz polyhedron we prove a two-level face lemma.
+It gives infinitely many rational points on bad faces with negative Wilf number for $m=4r$.
+The vector equal to $1$ on $A_r$ and $2$ on $B_r$ is a Kunz vector in the same face $F_r$.
+It has $c=8r$, $g=7r-3$, $e=r+2$ and $W=r^2-3r+6>0$.
+An exact two-level census finds the first violating bad face at $m=9$.
+We prove the carry-Kunz inequality for the levels of residues.
+We prove that carry sums of level elements stay in the predicted level and that cumulative level sets satisfy $L_a+L_b\subseteq L_{a+b+1}$.
+We give an exact identity for the decomposable part of every level.
+We prove that the minimum size of a sumset in $\mathbb Z/m\mathbb Z$ equals $\mu(m,a,b)$.
+Hence we deduce $|L_{a+b+1}|\ge\mu(m,|L_a|,|L_b|)$.
+We prove that the subgroup generated by the primitive residues satisfies $p_q\ge m-|H|$ and $d_q\le|H|$.
+We also prove that $H\ne\mathbb Z/m\mathbb Z$ implies $e\ge n+m/2$, so no counterexample occurs.
+We refute the $m$-free Cauchy--Davenport bound for $S=\langle26,34,47,72\rangle$ and the inequality $d_q\le|L|$ for explicit semigroups at $q=4$ and $q=5$.
+For $S=\langle61,86,87\rangle\cup[549,\infty)$ all 21 exact-level Kneser pairs and all 77 Pollard rows are equalities.
+All 12 cumulative pairs of this semigroup have slack at least one.
+For the semigroup trees we prove the monotonicity of the second Cisto transform and a leaf reduction.
+We prove that the semigroup $T=\langle12,14,16,19,20,22,29\rangle\cup[38,\infty)$ has a unique child in its tree, with embedding dimension $8>7$.
+We refute Remark 6.10 of Cisto by showing that neither leaf set is contained in the other.
+We give exact invariants for the infinite simultaneous-leaf family $S_{m,k}=\langle m,\dots,m+k-1\rangle$ and prove $W>0$.
+We prove that every member of this family is a leaf in both trees.
+Finally, a graded divset argument shows that the formal signature at depths five and six admits no graded divset model.
+For $q=4$ the abstract graded divset exists, but its member at $A=4$ is not realisable.
+The final section records the exact checks and the open problems.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement. Let $m=\min(S\setminus\{0\})$ be its multiplicity, let $c=\max(\mathbb N\setminus S)+1$ be its conductor, and let $P$ be its set of primitive elements. Write $e=|P|$ for the embedding dimension, $L=S\cap[0,c)$ and $n=|P\cap L|$. The conjecture of Wilf asks whether $W(S)=e|L|-c\ge0$ always holds; see the survey of Delgado \cite{Delgado2020Survey}. The number $W(S)$ is the Wilf number.
+
+Let $q=\lceil c/m\rceil$ be the depth and let $\rho=qm-c$. The Eliahou number $W_0(S)$ was introduced by Eliahou and Fromentin \cite{EliahouFromentin2019} as a lower bound for $W(S)$. We relate $W_0$ to the completion inequality in Section \ref{sec:notation}. The identity $qW=|L|W_0-(|L|-q)(n|L|-c)$ shows that the completion inequality is equivalent to $W(S)\ge0$. Every proof attempt in the programme targets this inequality through the invariants $m,c,q,\rho,n,|L|$ and the level counts of the Ap\'ery set.
+
+This paper is part of a series of papers towards a solution of the conjecture of Wilf. Earlier papers of the series prove bounds by depth, by profile and by sparse range; see \cite{WilfGeneralProfiles,WilfCorrectedGeneralProfiles,WilfTopheavyBoundary,WilfSparseQ40,WilfAperyRealisability,WilfHomologyResolutions,WilfCounterexampleObstructions}. The present paper asks one question. Which relaxations of the problem from neighbouring fields can prove the conjecture of Wilf, and what exact obstruction blocks each route? We test seven relaxations. They are graph matching on the Eliahou graph, semimodules over a numerical semigroup, and good semigroups in $\mathbb N^2$. They also include Hilbert functions of two graded algebras, rational faces of the relaxed Kunz polyhedron, residue sumsets of the Ap\'ery levels, and the semigroup trees of Cisto. Each section states the relaxation, proves what it does give, and records an exact obstruction. % claim-ok: description of the series and of the structure of this paper
+
+We first consider the Eliahou graph. Eliahou \cite{Eliahou2020} pairs the nonzero Ap\'ery elements along edges and bounds the total depth $\tau(X)$ by a matching number. Strengthening the matching to a fractional weighted matching gives the unconditional bound $\tau(X)\ge|V|+\mu_f(G)$ (Theorem \ref{thm:matchingbound}). When $\rho=0$ the bound is at least as strong as the matching bound of \cite[Theorem 37]{Eliahou2020}, and it is sharp on an explicit semigroup (Corollary \ref{cor:matchingzero}). The relaxation has two obstructions. First, the value-level bipartite matching relaxation fails for every $q\ge26$ through two explicit parameter pairs (Theorem \ref{thm:matchingwall}). Second, in an exact census of divset boxes every wild divset with matching number at most five has no fractional gap and fails residue injection (Proposition \ref{prop:divsetboxes}). The section also proves an exact loopy matching identity (Proposition \ref{prop:loopyidentity}) and a vertex-cover degree bound (Lemma \ref{lem:coverdegree}).
+
+The second relaxation replaces a numerical semigroup by a semimodule over it, following Almirón and Moyano-Fernández \cite{AlmironMoyanoFernandez2020}. We prove an exact Apéry-module identity (Lemma \ref{lem:aperymodule}) and the sharp universal bound $c(\Delta)\le m\delta(\Delta)$ (Theorem \ref{thm:semimodulethreshold}). We evaluate the Frobenius-gap semimodule and classify the semigroups for which the natural semimodule inequality holds (Theorem \ref{thm:frobeniusgap} and Corollary \ref{cor:semimoduleclass}). Both formulations of the bound conjecture of \cite{AlmironMoyanoFernandez2020} are false (Theorem \ref{thm:amfrefute}). The obstruction is structural. We observe that the Frobenius-gap semimodule lowers the conductor to the second largest gap and adds at most one element.
+
+The third relaxation keeps the Wilf inequality for good semigroups in $\mathbb N^2$, following Maugeri and Zito \cite{MaugeriZito2019,MaugeriZito2020}. We certify their Example 3.8 exactly and compute its good Wilf number $W_{\mathrm{good}}=-1$ (Proposition \ref{prop:mzcertificate}). For value semigroups of rings we prove that every Gorenstein two-branch value semigroup satisfies the good Wilf inequality (Theorem \ref{thm:gorensteinvalue}). We compute the invariants of the fiber product of two branch rings and the exact formula for its good Wilf number (Theorem \ref{thm:fiberproduct}). The positive fiber-product slack is the obstruction to a transfer from numerical Wilf. A finite census of 1,827 local good semigroups checks the symmetry criterion (Proposition \ref{prop:goodcensus}).
+
+We next use the rings and Hilbert functions attached to $S$. The canonical Apéry order algebra is a standard graded Artinian algebra whose Hilbert function records the minimal lengths of the Apéry elements (Proposition \ref{prop:aperyalgebra}). Its triangular family of band Hilbert functions recovers every level count and the completion defect (Proposition \ref{prop:aperyreconstruction}). The conductor quotient determines the Hilbert function $g_i=\#\{s\in L:\ord(s)=i\}$ and gives the bounds $n+q-1\le|L|\le\binom{n+q-1}{q-1}$ (Proposition \ref{prop:conductoralgebra}). This obstruction is exact, as the next proposition shows. The extremal boolean array $E_6$ has truncated polynomial Hilbert functions, so full Macaulay, Gotzmann, lex and Betti constraints cannot remove it (Proposition \ref{prop:hilbertobstruction}). Pure powers of a primitive element exclude saturated arrays for $k\ge3$ with $q-k\ge4$, and they exclude $E_6$ for every profile (Proposition \ref{prop:purepowers}). The two Hilbert functions do not determine $p_q$ or $e$ (Proposition \ref{prop:hilbertinvisible}).
+
+The fifth relaxation is the relaxed Kunz polyhedron of Bruns, García-Sánchez, O'Neill and Wilburne \cite{BrunsGarciaSanchezONeillWilburne2020}. We prove a two-level face lemma (Lemma \ref{lem:twolevelface}). For every $r\ge3$ it yields a positive rational point on a bad face of denominator $4r$ with negative Wilf number (Theorem \ref{thm:rationalfaces}). The same face contains an integer Kunz vector with positive Wilf number (Proposition \ref{prop:samefaceinteger}). Thus rational feasibility cannot replace the positive-integer test. An exact two-level census finds the first violating bad face at $m=9$ (Proposition \ref{prop:twolevelcensus}).
+
+We now represent the level sets as residue sumsets in $\mathbb Z/m\mathbb Z$. We prove the carry-Kunz inequality and an exact carry-sumset inclusion (Theorem \ref{thm:carrykunz}). We prove an exact identity for the decomposable part of each exact level (Theorem \ref{thm:decomposablelevel}). The theorem of Kneser gives a level cut and an exact extremal sumset formula (Corollary \ref{cor:kneserlevel}). The subgroup generated by the primitive residues below the conductor satisfies $p_q\ge m-|H|$ and $d_q\le|H|$; hence a counterexample has $H=\mathbb Z/m\mathbb Z$ (Proposition \ref{prop:subgroupbound}). The relaxation has two exact refutations (Proposition \ref{prop:sumsetrefute}). On a realizable extremal semigroup of depth nine all exact-level Kneser pairs and all Pollard rows are equalities (Proposition \ref{prop:saturation}). Hence the missing information is the carry placement, not the sumset sizes.
+
+The seventh relaxation uses the semigroup trees of Cisto \cite{Cisto2022}. We prove the monotonicity of the second transform and a leaf reduction (Lemma \ref{lem:btransform}). We refute Remark 5.11 of \cite{Cisto2022} by an exact counterexample (Theorem \ref{thm:cistoremark511}) and refute Remark 6.10 by two exact witnesses (Theorem \ref{thm:cistoleaves}). We construct an infinite simultaneous-leaf family with exact invariants and positive Wilf number (Theorem \ref{thm:simultaneousleaf} and Theorem \ref{thm:leafstatus}). Thus leaf status alone does not reduce the problem to a sparse class.
+
+The closing section separates the divset relaxation from the linear-programming and Hilbert relaxations at depths five and six (Proposition \ref{prop:gradedseparation}). It states the obstruction triad: integrality and residue structure, multiplicative grading, and additive carry structure. Hence each single relaxation forgets one of these three ingredients.
+
+Section \ref{sec:notation} fixes the notation and recalls the identities of the series. Section \ref{sec:matching} treats the Eliahou graph. Section \ref{sec:semimodules} treats semimodules. Section \ref{sec:good} treats good semigroups. Section \ref{sec:hilbert} treats Hilbert functions. Section \ref{sec:kunz} treats the relaxed Kunz polyhedron. Section \ref{sec:sumsets} treats residue sumsets. Section \ref{sec:trees} treats the semigroup trees. Section \ref{sec:triad} states the separation and the triad. Section \ref{sec:checks} records the exact checks and the open problems.
+
+\section{Notation and recalled identities}
+\label{sec:notation}
+
+Following \cite[Section 2]{WilfTopheavyBoundary}, let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$ and primitive set $P$. Put $q=\lceil c/m\rceil$, $\rho=qm-c$ and $L=S\cap[0,c)$. For $j\ge0$ put
+\[
+I_j=[jm-\rho,(j+1)m-\rho),\qquad S_j=S\cap I_j,\qquad P_j=P\cap I_j,\qquad p_j=|P_j|.
+\]
+We call $(p_1,\dots,p_{q-1})$ the profile of $S$; then $n=|P\cap L|=\sum_{j=1}^{q-1}p_j$. Let $X=\Ap(S,m)$ be the Ap\'ery set of $S$ with respect to $m$, with $X_0=\{0\}$. Set $X_j=X\cap I_j$ and $\alpha_j=|X_j|$ for $0\le j\le q-1$, and set $\alpha_q=|X_q\setminus P|$. Write $d_q=|D\cap I_q|$, where $D=S^*+S^*$ and $S^*=S\setminus\{0\}$. Write $\ell=|L|$.
+
+We recall two identities of Eliahou and Fromentin.
+
+\begin{proposition}[{\cite[Proposition 4.5]{Eliahou2018}}]
+\label{prop:45}
+Let $S$ be a numerical semigroup. Then
+\[
+d_q=\sum_{i=0}^q\alpha_i,\qquad |L(S)|=\sum_{i=0}^{q-1}(q-i)\alpha_i,
+\]
+with $\alpha_0=1$.
+\end{proposition}
+
+We next recall the relation between $W_0$ and the Wilf number.
+
+\begin{proposition}[{\cite[Proposition 2.2]{EliahouFromentin2019}}]
+\label{prop:22}
+Let $S$ be a numerical semigroup with depth $q$ and $p_q=|P\cap[c,c+m)|$. Then $W(S)=W_0(S)+p_q(|L|-q)$.
+\end{proposition}
+
+Thus $W_0(S)$ is a lower bound for $W(S)$ when $|L|\ge q$, and $|L|\ge q$ by Proposition \ref{prop:45}.
+
+We define the Eliahou number by $W_0(S)=n\,|L|-q\,d_q+\rho$ and the Wilf number by $W(S)=e|L|-c$, where $e=|P|$. Combining Propositions \ref{prop:45} and \ref{prop:22} gives the completion identity
+\begin{equation}
+\label{eq:completion}
+qW(S)=|L|\,W_0(S)-(|L|-q)(n|L|-c).
+\end{equation}
+We call the inequality $|L|W_0\ge(|L|-q)(n|L|-c)$ the completion inequality.
+
+\begin{remark}
+\label{rem:completion}
+The completion identity \eqref{eq:completion} makes the completion inequality equivalent to $W(S)\ge0$.
+\end{remark}
+
+The equivalence holds because $q\ge1$.
+
+We recall the corrected band bound of the series. For a numerical semigroup of depth $q\ge4$ with $n=|P\cap L|$, \cite[Theorem 1.1]{WilfCorrectedGeneralProfiles} gives $W_0(S)\ge B_q(n)$, where
+\[
+B_q(n):=\min_{1\le k\le q}(q-k)\Bigl(n^2-\binom{n+k-1}{k}\Bigr).
+\]
+
+This bound is proved for all profiles at $q\le28$ and in the concentrated all-depth strict form \cite{WilfDepth10Threshold}. Its improvement is one of the open problems of the series. The constant $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$ is the classical smooth value of the depth-$q$ bound.
+
+We close with the depth function of Eliahou \cite{Eliahou2020}. For $x\in S$ let $\delta(x)\in\mathbb Z$ be the unique integer with $x+\delta(x)m\in[c,c+m)$. We call $\delta(x)$ the depth of $x$ \cite[Definition 3]{Eliahou2020}. For a finite subset $A\subseteq S$ put $\tau(A)=\sum_{x\in A}\delta(x)$ \cite[Definition 7]{Eliahou2020}. We write $\delta(x)$ without a qualifier in the sections that use the Eliahou graph.
+
+\section{The Eliahou graph and matching relaxations}
+\label{sec:matching}
+
+This section tests how far matching and linear-programming relaxations on the Eliahou graph can prove bounds on the total depth. We start from the graph of Eliahou.
+
+Let $X=\Ap(S,m)\setminus\{0\}$. The graph $G=G(S)$ has edge set the sets $\{x,y\}\subseteq X$ with $x+y\in X$ (the equality $x=y$ is allowed), and vertex set the set $V$ of endvertices of its edges \cite[Definition 14]{Eliahou2020}. We call an edge true when its endvertices are distinct. An edge is normal when $\delta(x)+\delta(y)\ge q$, and weak when $\delta(x)+\delta(y)=q-1$ \cite[Definition 29]{Eliahou2020}. When $\rho=0$ every edge is normal \cite[Remark 30]{Eliahou2020}.
+
+We give the edge weights that turn the matching bound into a linear program. Let
+\[
+\omega(e)=\begin{cases}
+q-2 & \text{if $e$ is true and normal},\\
+q-3 & \text{if $e$ is true and weak},\\
+(q-2)/2 & \text{if $e$ is a normal loop},\\
+(q-3)/2 & \text{if $e$ is a weak loop}.
+\end{cases}
+\]
+Let $\mu_f(G)$ be the maximum of $\sum_{e\in E}\omega(e)x_e$ over $x_e\ge0$ with $\sum_{e\ni v}x_e\le1$ for every $v\in V$, where a loop counts once at its vertex.
+
+\begin{theorem}
+\label{thm:matchingbound}
+Let $S$ be a numerical semigroup with graph $G=G(S)$, vertex set $V$ and $X=\Ap(S,m)\setminus\{0\}$. Then
+\[
+\tau(X)\ge|V|+\mu_f(G).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $v\in V$. Then $v$ has a neighbour $y\in X$ with $v+y\in X$. Since $y\ge m$ and $v+y\le c+m-1$, we get $v\le c-1$. Hence $v\in L$ and $\delta(v)\ge1$.
+
+Let $x=(x_e)$ be a feasible fractional matching, and write $\ell_v=\sum_{e\ni v}x_e\le1$. Then
+\[
+\sum_{v\in V}\delta(v)
+=\sum_{v\in V}\ell_v\delta(v)+\sum_{v\in V}(1-\ell_v)\delta(v)
+\ge\sum_{v\in V}\ell_v\delta(v)+\sum_{v\in V}(1-\ell_v).
+\]
+The last sum equals $|V|$. For each true edge $e=\{u,v\}$ the edge inequality gives $\delta(u)+\delta(v)\ge q$ when $e$ is normal and $\delta(u)+\delta(v)\ge q-1$ when $e$ is weak \cite[Lemma 28]{Eliahou2020}. For a loop at $v$ we have $2\delta(v)\ge q$ when it is normal and $2\delta(v)\ge q-1$ when it is weak. Therefore
+\[
+\sum_{v\in V}\ell_v(\delta(v)-1)\ge\sum_{e\in E}\omega(e)x_e.
+\]
+Combining the two displays gives $\tau(X)\ge|V|+\sum_e\omega(e)x_e$. Taking the maximum over feasible $x$ proves the theorem.
+\end{proof}
+
+When $\rho=0$ every edge is normal \cite[Remark 30]{Eliahou2020}. Let $\vm_f(G)$ be the maximum of $2\sum_{\text{true}}x_e+\sum_{\text{loops}}x_e$ under the same constraints. Then $\mu_f(G)=\frac{q-2}{2}\vm_f(G)$.
+
+\begin{corollary}
+\label{cor:matchingzero}
+Let $S$ be a numerical semigroup with $\rho=0$ and graph $G=G(S)$. Then
+\[
+\tau(X)\ge|V|+\frac{q-2}{2}\,\vm_f(G).
+\]
+For the semigroup $S=\langle19,21,22,29\rangle$ one has $m=19$, $c=76$, $q=4$, $|V|=15$ and $\vm(G)=10$. Equality holds with $\vm_f(G)=11$ and $\tau(X)=26$.
+\end{corollary}
+
+\begin{proof}
+The first claim follows from Theorem \ref{thm:matchingbound} because every edge is normal. For the second claim, direct computation gives $X$ with $15$ vertices, $32$ edges and three loops. The fractional matching value is $11$, and the dual cover verifies it. Hence the right side is $15+11=26$, which equals $\tau(X)$. The integral matching bound gives only $15+10=25$.
+\end{proof}
+
+We next give an exact form of the integral matching number in terms of loops.
+
+\begin{proposition}
+\label{prop:loopyidentity}
+Let $G$ be a loopy graph with vertex set $V$, underlying simple graph $H$, loopy vertex set $L_0$ and $\lambda=|L_0|$. Then
+\[
+\vm(G)=\lambda+\max_{M}\sum_{\{u,v\}\in M}
+\bigl(\mathbf 1_{u\notin L_0}+\mathbf 1_{v\notin L_0}\bigr),
+\]
+where $M$ runs over the matchings of $H$.
+\end{proposition}
+
+\begin{proof}
+A vertex-maximal matching contains all loops at the loopy vertices \cite[Definition 20 and the text after it]{Eliahou2020}. Start with the $\lambda$ loops. A true edge $e=\{u,v\}$ can replace the loops at its loopy ends. The net gain in covered vertices is the number of nonloopy ends of $e$. The matchings of $H$ are exactly the sets of mutually disjoint true edges. Maximising the gain gives the formula.
+\end{proof}
+
+We next record a degree bound for an arbitrary vertex cover.
+
+\begin{lemma}
+\label{lem:coverdegree}
+Let $X$ be a finite divisor-closed set of monomials and let $C$ be a vertex cover of $G(X)$. Then $|D(X)|\le\sum_{c\in C}\deg(c)$, where $D(X)$ is the set of monomials in $X$ of degree at least two.
+\end{lemma}
+
+\begin{proof}
+Let $u\in D(X)$. Since $u$ is a multiple of a variable and $X$ is divisor-closed, there is a product $u=vw$ with $v,w\in X\setminus\{0\}$. Then $\{v,w\}$ is an edge of $G(X)$. Hence $v\in C$ or $w\in C$. Assign $u$ to one such element $c\in C$. If $u=cw$, then $w$ is a neighbour of $c$, and distinct $u$ assigned to the same $c$ give distinct $w$. Thus at most $\deg(c)$ elements map to $c$. Summing over $C$ gives the bound.
+\end{proof}
+
+We turn to the value-level bipartite matching relaxation of the sparse range. Let $\lambda$ be a partition of $\Delta$ with parts at most $q-1$, let $m$ be the multiplicity, and let $z=m-1-|\lambda|$. Let $n_c$ be the multiplicity of the part $c$. Let the source-pair occurrences from $\lambda$ have multiplicity $\binom{n_a+1}{2}$ for $a=b$ and $n_a n_b$ for $a<b$. Let the target deficits have capacity $n_c$ for $c>0$ and capacity $z$ for $c=0$. We allow a pair $(a,b)$ to match a target $c$ when $c\in\{s_0-1,s_0,s_0+1\}$ with $s_0=a+b-q$, and when $c=s_0+1$ only if $a,b\le q-2$. Let $B_{\mathrm{match}}(q,\Delta,m)$ be the maximum integer bipartite $b$-matching.
+
+\begin{theorem}
+\label{thm:matchingwall}
+For every $q\ge26$ the pair F1 with $m=20$, $\Delta=q+22$ and $\lambda=(q-2,3^3,2^5,1^5)$ has $B_{\mathrm{match}}=13$ and $\lfloor20\Delta/(q+\Delta)\rfloor\le12$. For every $q\ge26$ the pair F2 with $m=21$, $\Delta=q+25$ and $\lambda=(q-2,3^4,2^5,1^5)$ has $B_{\mathrm{match}}=14$ and $\lfloor21\Delta/(q+\Delta)\rfloor\le13$. At $q=24,25$ both pairs attain the floor value.
+\end{theorem}
+
+\begin{proof}
+For $q\ge26$ the only admissible pairs are $(q-2,b)$ with $b\in\{1,2,3\}$. The pair $(q-2,1)$ admits target $0$, $(q-2,2)$ admits targets $0,1$, and $(q-2,3)$ admits targets $0,1,2$. The pair $(q-2,q-2)$ has $s_0=q-4$, whose three target values lie outside $\{0,1,2,3,q-2\}$ for $q\ge26$. Pairs with both entries in $\{1,2,3\}$ have $s_0<0$ and admit no target. Hence the total source capacity is $13$ for F1 and $14$ for F2. Matching the $1$'s to the zero targets, the $2$'s to the $1$-targets and the $3$'s to the $2$-targets reaches these values. The two floor inequalities are checked by the exact rational estimates $110/(q+11)<3$ and $21/2+525/(2(2q+25))<14$ for $q\ge26$. Exact max-flow computation for $q=24,\dots,40$ confirms the values at $q=24,25$ and returns an integral dual cover.
+\end{proof}
+
+We now record one consequence of the integral dual cover for fractional relaxations. The bipartite matching polytope is integral, so $B_{\mathrm{match}}$ is also the optimum of the fractional matching linear program. For a bipartite graph the Gallai--Edmonds decomposition has no odd components of size at least three. Hence the Tutte--Berge deficiency equals the Hall deficiency. Thus neither fractional matching nor the Tutte--Berge and Gallai--Edmonds bounds can pass the wall of Theorem \ref{thm:matchingwall}.
+
+We next record the finite census of divsets. We call a finite divisor-closed set of monomials a \emph{divset}. We call it \emph{active} when every variable appears as a vertex of $G(X)$. We enumerate all divsets of maximum degree at most $D$ in the three boxes $(n,D)=(2,6),(3,3),(4,2)$.
+
+\begin{proposition}
+\label{prop:divsetboxes}
+The three divset boxes contain 5,263 divsets, of which 4,822 are active. They contain 408 wild divsets. Every wild divset with $\vm\le5$ has $\vm_f=\vm$ and admits no injective residue map modulo $|X|$. Only two wild divsets are rescued by the fractional tameness test, and both have $\vm=10$ and $\vm_f=11$.
+\end{proposition}
+
+\begin{proof}
+The counts come from an exact enumeration of divisor-closed monomial sets. The matching numbers are computed by exact dynamic programming and the fractional values by exact rational linear programs with verified dual certificates. The residue maps are enumerated exactly modulo $|X|$ for the nine wild types with $\vm\le5$. The first wild divset is $X=[x_1,x_2]_{\deg\le3}$, with $n=2$, $D=7$, $|V|=5$, $|E|=9$, two loops, $\vm=\vm_f=4$ and $(n+1)\vm-2D=-2$. Its minimum vertex cover is $\{x_1,x_2\}$ with total degree $10$, so the bound of Lemma \ref{lem:coverdegree} gives only $7\le10$. The two rescued divsets have size $19$, $\vm=10$ and $\vm_f=11$, with $(n+1)\vm_f-2D=1$. Every other fractional gap occurs at positive integral margin.
+\end{proof}
+
+We next record the open condition on the matching bound.
+
+\begin{remark}
+\label{rem:etame}
+The proof of Eliahou when $m\mid c$ uses the threshold $|P|\ge m/4$. Replacing the variable count $n+1$ by the embedding dimension $e$ gives the condition $e\,\vm(G(S))\ge2|X\cap D|$. It was checked on 12,335,636 semigroups with no violation and minimum margin zero. This condition is not proved here. Its abstract counterexample is $[x_1,x_2]_{\deg\le3}$, which fails residue injection. If proved, it would imply $W(S)\ge0$ for all special semigroups with $m\mid c$. It is recorded as an open hypothesis.
+\end{remark}
+
+\section{Semimodules over a numerical semigroup}
+\label{sec:semimodules}
+
+This section tests whether the theory of semimodules over a numerical semigroup can supply a sharper inequality. We follow Almirón and Moyano-Fernández \cite{AlmironMoyanoFernandez2020}.
+
+Let $\Gamma\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$ and genus $g$. A $\Gamma$-semimodule is a nonempty set $\Delta\subseteq\mathbb Z$ that is bounded below and satisfies $\Delta+\Gamma\subseteq\Delta$. Its conductor $c(\Delta)$ is the smallest integer with $c(\Delta)+\mathbb N\subseteq\Delta$. We write $g(\Delta)=|\mathbb N\setminus\Delta|$ for the genus and $\delta(\Delta)=|\Delta\cap[0,c(\Delta))|$ for its length. We say that a semimodule containing $0$ is generated by a minimal set $I=\{0=g_0,g_1,\dots,g_r\}$ when all $g_i$ are gaps of $\Gamma$ and all differences $|g_i-g_j|$ are gaps. For the gap semimodule $\Delta_g=\Gamma\cup(g+\Gamma)$, the paper of Almirón and Moyano-Fernández defines $W(g)=2\delta(\Delta_g)-c(\Delta_g)$ \cite[Definition 4.1]{AlmironMoyanoFernandez2020}. We use the convention forced by this formula. For a proper semimodule $\Delta\supset\Gamma$ we put $e(\Delta)=|I|$. For $\Delta=\Gamma$ we put $W(\Gamma)=W_\Gamma(e(\Gamma))$, where $W_\Gamma(k)=k\delta(\Gamma)-c(\Gamma)$ and $e(\Gamma)$ is the semigroup embedding dimension. We also record two normalisation points. Section 2 of \cite{AlmironMoyanoFernandez2020} writes $r=:e(\Delta)$ for a generator set of size $r+1$, while Definition 4.1 uses the total number of minimal generators. The table of \cite[Table 2]{AlmironMoyanoFernandez2020} for $\Gamma=\langle6,8,35\rangle$ equals $-W(g)$ under the formula of Definition 4.1.
+
+We first prove the Apéry-module identity. For $0\le r<m$ let $v_r=\min\{x\in\Delta:x\equiv r\pmod m\}$. Write $v_r=a_rm+r$, let $M=\max_r v_r$, and write $M=Am+s$ with $0\le s<m$.
+
+\begin{lemma}
+\label{lem:aperymodule}
+Let $\Delta\subseteq\mathbb N$ be a $\Gamma$-semimodule containing $0$. Then
+\[
+c(\Delta)=(A-1)m+s+1,\qquad
+\delta(\Delta)=mA-\sum_{r=0}^{m-1}a_r-(m-1-s).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $0\in\Delta$ and $m\in\Gamma$, each residue class meets $\Delta$. In residue class $r$ the elements of $\Delta$ are $v_r,v_r+m,v_r+2m,\dots$. Hence the largest gap of $\Delta$ is $M-m$, and $c(\Delta)=M-m+1$. This gives the first formula.
+
+For the second formula, count the integers $v_r+km$ with $0\le k$ and $v_r+km<c(\Delta)$. For $r\le s$ the count is $A-a_r$. For $r>s$ the count is $A-1-a_r$. Summing over $r$ gives the displayed expression.
+\end{proof}
+
+We next prove the sharp universal threshold.
+
+\begin{theorem}
+\label{thm:semimodulethreshold}
+Let $\Gamma$ be a numerical semigroup of multiplicity $m$. For every $\Gamma$-semimodule $\Delta\subseteq\mathbb N$ containing $0$, one has $c(\Delta)\le m\,\delta(\Delta)$.
+\end{theorem}
+
+\begin{proof}
+Since $0\in\Delta$ and $km\in\Gamma$ for every $k\ge0$, the closure $\Delta+\Gamma\subseteq\Delta$ gives $km\in\Delta$. If $c=c(\Delta)>0$, the multiples $0,m,\dots,(\lceil c/m\rceil-1)m$ lie in $[0,c)$. Their number is $\lceil c/m\rceil$, so $\delta(\Delta)\ge\lceil c/m\rceil$. Hence $c\le m\delta(\Delta)$.
+\end{proof}
+
+We next show that the bound is attained and the threshold is exact (Corollary \ref{cor:semimodulethreshold}).
+
+\begin{corollary}
+\label{cor:semimodulethreshold}
+The semimodule $\Delta_{\min}=\{0\}\cup[m,\infty)$ has $c(\Delta_{\min})=m$ and $\delta(\Delta_{\min})=1$. Its minimal generators are $0,1,\dots,m-1$. Hence the constant of Question 4.13(1) of the paper equals $m$ on semimodules containing $0$.
+\end{corollary}
+
+\begin{proof}
+The set $\Delta_{\min}$ is closed under addition by $\Gamma$ because $\Gamma\subseteq\{0\}\cup[m,\infty)$ and $[m,\infty)+\Gamma\subseteq[m,\infty)$. Its gaps are $1,\dots,m-1$, so $c(\Delta_{\min})=m$ and $\delta(\Delta_{\min})=1$. Each difference between two distinct elements of $\{0,\dots,m-1\}$ is a gap of $\Gamma$, so the generator set is minimal. For $k<m$ one has $W_{\Delta_{\min}}(k)=k-m<0$, and at $k=m$ the value is zero.
+\end{proof}
+
+We turn to the Frobenius-gap semimodule. Let $F=c(\Gamma)-1$ be the Frobenius number and put $\Delta_F=\Gamma\cup\{F\}$. Let $G$ be the second largest gap of $\Gamma$ when $g\ge2$.
+
+\begin{theorem}
+\label{thm:frobeniusgap}
+Let $\Gamma$ be a numerical semigroup with genus $g\ge2$ and Frobenius number $F$. Then
+\[
+c(\Delta_F)=G+1,\qquad \delta(\Delta_F)=G+2-g,\qquad W(F)=G+3-2g.
+\]
+The number $W(F)$ is at most zero, and equality holds exactly for $\Gamma=\langle2,2k+1\rangle$ with $k\ge1$ or $\Gamma=\langle3,4,5\rangle$.
+\end{theorem}
+
+\begin{proof}
+Filling the largest gap $F$ leaves largest gap $G$, so $c(\Delta_F)=G+1$. The elements of $\Delta_F$ below $G+1$ are the elements of $\Gamma\cap[0,G]$ together with $F$ if $F<G+1$. Since $F>G$, the set $\Delta_F\cap[0,G+1)$ is $\Gamma\cap[0,G]$ together with $F$. Its size is $G+1-(g-1)=G+2-g$. This gives the formula for $W(F)$.
+
+For the sign, map $s\in\Gamma\cap[1,F]$ to $F-s$. This map is injective into the $g-1$ gaps other than $F$. Hence $F-g\le g-1$, so $F\le2g-1$, with equality exactly when $\Gamma$ is symmetric.
+
+If $\Gamma$ is symmetric and $g\ge2$, then the largest gap below $F$ is $G=F-m$ and $F=2g-1$. Then $W(F)=2-m$. For multiplicity two one has $\Gamma=\langle2,2k+1\rangle$ for some $k\ge1$, and all these semigroups are symmetric, so $W(F)=0$. All other symmetric semigroups have $m\ge3$, so $W(F)<0$.
+
+If $\Gamma$ is not symmetric, then $F\le2g-2$ and $G\le F-1\le2g-3$, so $W(F)\le0$. Equality forces $F=2g-2$ and $G=F-1$. In this case the same injection maps $\Gamma\cap[1,F-1]$ into the gaps in $[1,F-1]$ with one gap $q$ omitted, and $F-q=q$. If $F>2$, then $F-1$ is not $F/2$ and lies in the image of the map, so $1\in\Gamma$, a contradiction. Hence $F=2$, $g=2$ and the gaps are $1,2$. Thus $\Gamma=\langle3,4,5\rangle$.
+\end{proof}
+
+Hence the classification of the natural semimodule inequality follows at once.
+
+\begin{corollary}
+\label{cor:semimoduleclass}
+Let $\Gamma$ be a numerical semigroup. The inequality $W(\Delta)\ge0$ holds for every proper finitely generated $\Gamma$-semimodule $\Delta\subseteq\mathbb N$ containing $0$ if and only if $\Gamma=\langle2,2k+1\rangle$ with $k\ge1$ or $\Gamma=\langle3,4,5\rangle$.
+\end{corollary}
+
+\begin{proof}
+If $\Gamma=\langle2,2k+1\rangle$, its gaps are the odd numbers $1,3,\dots,2k-1$. The difference of two distinct positive gaps is even and thus not a gap. Hence a minimal generator set contains at most one nonzero generator. For the gap $g\ge3$ the semimodule $\Delta_g$ has gaps the odd numbers below $g$, so $c(\Delta_g)=g-1$ and $\delta(\Delta_g)=(g-1)/2$. Then $W(g)=0$. For $g=1$ one has $\Delta_1=\mathbb N$ and $W=0$. For $\Gamma=\langle3,4,5\rangle$ the gaps are $1,2$ and all four subsets of $\{1,2\}$ occur; direct computation gives $W=0,1,0,0$. In the remaining cases choose a gap $g$ with $W(g)=\min$; Theorem \ref{thm:frobeniusgap} gives $W(F)<0$ for the Frobenius gap $F$, and $\Delta_F$ is proper and generated by $\{0,F\}$.
+\end{proof}
+
+We next refute both formulations of the bound conjecture of \cite{AlmironMoyanoFernandez2020}. We state the refutation for the two forms of Conjecture 4.9 and Conjecture 1.3 of that paper.
+
+\begin{theorem}
+\label{thm:amfrefute}
+Both formulations of the bound conjecture are false. For $\Gamma=\langle3,4\rangle$ one has $e=2$, $W_\Gamma(e)=0$ and the gap $5$ gives $W(5)=-1$. For $\Gamma=\langle4,7,9,10\rangle$ one has $W_\Gamma(e)=1$ and $\min_g W(g)=-2$. For $m\ge5$ the semigroup $S_m=\{0\}\cup[m,\infty)$ has $W_\Gamma(e)=0$, $\min_g W(g)=3-m$ and $\max_g W(g)=4-m$.
+\end{theorem}
+
+\begin{proof}
+For $\Gamma=\langle3,4\rangle$ we have $\delta=3$, $c=6$ and $e=2$, so $W_\Gamma(2)=0$. The gap $5$ is the Frobenius number; the computation in Theorem \ref{thm:frobeniusgap} gives $W(5)=-1$. For $\Gamma=\langle4,7,9,10\rangle$ we have $e=4$, $\delta=2$, $c=7$ and $W_\Gamma(4)=1$. Its gap $6$ gives $W(6)=-2$. For $S_m=\{0\}\cup[m,\infty)$ we have $e=m$, $\delta=1$ and $c=m$, so $W_\Gamma(e)=0$. Its gaps are $1,\dots,m-1$. Direct computation gives $W(g)=4-m$ for $g\le m-2$ and $W(m-1)=3-m$. Hence the minimum is $3-m$ and the maximum is $4-m$. The minimum formulation fails for every $m\ge4$. The existence formulation fails for every $m\ge5$.
+\end{proof}
+
+Thus the semimodule route gives the universal bound $c(\Delta)\le m\delta(\Delta)$ but no numerical information beyond it. Thus the bound is independent of the structure of $\Gamma$ and is attained by the universal semimodule $\Delta_{\min}$ of Corollary \ref{cor:semimodulethreshold}.
+
+\section{Good semigroups and value semigroups}
+\label{sec:good}
+
+In this section we test the good-semigroup analogue of the conjecture of Wilf, following Maugeri and Zito \cite{MaugeriZito2019,MaugeriZito2020}.
+
+We call a cofinite submonoid $S\subseteq\mathbb N^2$ a \emph{local good semigroup} when it is closed under the minimum of two comparable elements. We also require that no element of $S$ has a zero coordinate except $0$. Its conductor is the smallest $\delta\in\mathbb N^2$ with $\delta+\mathbb N^2\subseteq S$, and $c_S=c_1+c_2$ for $\delta=(c_1,c_2)$. Its genus $g(S)$ is the number of levels in $\mathbb N^2\setminus S$, and its length $\ell(S)$ is the number of levels in $S\setminus C(S)$, so $g(S)=c_S-\ell(S)$. The embedding dimension $\edim(S)$ of \cite{MaugeriZito2020} is the minimum cardinality of a system of representatives $\eta\subseteq I_A(S)$. The good Wilf number is $W_{\mathrm{good}}(S)=\edim(S)\ell(S)-c_S$.
+
+We first certify Example 3.8 of \cite{MaugeriZito2019} from its listed small elements. We recall the local good semigroup $S_{23}$.
+
+\begin{proposition}
+\label{prop:mzcertificate}
+The semigroup $S_{23}$ has conductor $(20,14)$, $c_S=34$, $\ell=11$, genus $23$ and multiplicity vector $(4,3)$. Its two numerical projections are $\langle4,9,15\rangle$ and $\langle3,11,13\rangle$. The corrected track hypergraph has two edges and minimum hitting-set size two. Using the embedding dimension $\edim(S_{23})=3$ quoted in the cited paper, one gets $W_{\mathrm{good}}(S_{23})=3\cdot11-34=-1$.
+\end{proposition}
+
+\begin{proof}
+The verifier checks closure under addition, the good-semigroup axioms and the minimality of $(20,14)$ directly from the 27 listed small elements. It computes $\ell=11$ with length vector $(11,0)$, genus $23$ and the ten elements of $I_A(S)$. It verifies that the three elements $(4,3)$, $(8,\infty)$ and $(13,11)$ of the Maugeri--Zito system of representatives lie in $I_A(S)$ and hit every track. The corrected track computation gives binding lower bound two, because the infinite-end conditions remove one earlier hitting set. The value $\edim(S_{23})=3$ is quoted from \cite{MaugeriZito2019}. Also $S_{23}$ is not symmetric because $c_S=34\ne46$.
+\end{proof}
+
+We next prove the positive direction for Gorenstein value semigroups.
+
+\begin{theorem}
+\label{thm:gorensteinvalue}
+Let $R$ be a complete local reduced one-dimensional $k$-algebra with two minimal primes and normalization $\bar R\cong k[[t]]\times k[[u]]$. Assume that $R$ is Gorenstein. Let $S=v(R)\subseteq\mathbb N^2$ be its value semigroup. Then $g(S)=\ell(S)=\delta(R)$ and $c_S=2\delta(R)$.
+\end{theorem}
+
+\begin{proof}
+By the length formula of D'Anna, as quoted in \cite[Introduction]{MaugeriZito2019}, the length of the conductor quotient $R/C$ equals $\ell(S)$, and the length of $\bar R/C$ equals $c_S$. Additivity gives $g(S)=c_S-\ell(S)=\operatorname{length}(\bar R/R)=\delta(R)$.
+
+Let $\omega_R\cong R$ be a canonical module. Apply $\operatorname{Hom}_R(-,\omega_R)$ to the exact sequence $0\to R\to\bar R\to\bar R/R\to0$. The module $\bar R/R$ has finite length, so its $\operatorname{Hom}$ into $\omega_R$ vanishes. The normalisation $\bar R$ is maximal Cohen--Macaulay, so $\operatorname{Ext}^1_R(\bar R,\omega_R)=0$. Moreover $\operatorname{Hom}_R(\bar R,R)$ is the conductor ideal $C$. Hence $\operatorname{Ext}^1_R(\bar R/R,\omega_R)\cong R/C$. Local duality in dimension one equates the length of this module with $\operatorname{length}(\bar R/R)=\delta(R)$. Thus $\ell(S)=\delta(R)$, and $c_S=2\delta(R)$.
+
+\end{proof}
+
+We deduce the good Wilf inequality from the embedding-dimension theorem.
+
+\begin{corollary}
+\label{cor:gorensteinvalue}
+Let $R$ and $S$ be as in Theorem \ref{thm:gorensteinvalue}. Then $\edim(S)\ge2$ and $W_{\mathrm{good}}(S)\ge0$.
+\end{corollary}
+
+\begin{proof}
+By the embedding-dimension theorem of \cite{MaugeriZito2020}, $\edim(S)\ge\edim(R)$. A regular local ring is a domain, while $R$ has two minimal primes, so $\edim(R)\ge2$. Therefore $\edim(S)\ell(S)\ge2\delta(R)=c_S$ by Theorem \ref{thm:gorensteinvalue}.
+\end{proof}
+
+We next compute the fibre-product value semigroup.
+
+\begin{theorem}
+\label{thm:fiberproduct}
+Let $T_1,T_2$ be numerical semigroups with conductors $c_i$, genera $g_i$, lengths $n_i=|L(T_i)|$, embedding dimensions $e_i$ and Wilf numbers $W_i$. Let $R_i=k[[t^a:a\in T_i]]$ and let $R=\{(f,g)\in R_1\times R_2:f(0)=g(0)\}$. Then $S(T_1,T_2)=v(R)$ has $c_S=c_1+c_2$, $\ell=n_1+n_2-1$, $g=g_1+g_2+1$ and $\edim=e_1+e_2$. Its good Wilf number is
+\[
+W_{\mathrm{good}}(S(T_1,T_2))=W_1+W_2+e_1(n_2-1)+e_2(n_1-1).
+\]
+\end{theorem}
+
+\begin{proof}
+The ring $R$ is local and reduced with two branches. A nonzerodivisor of $R$ has two power-series components with equal constant term. Its valuation pair is $(0,0)$ when it is a unit, and lies in $T_1^+\times T_2^+$ otherwise. Hence $S(T_1,T_2)=\{(0,0)\}\cup(T_1^+\times T_2^+)$.
+
+The conductor of $S(T_1,T_2)$ is $(c_1,c_2)$, so $c_S=c_1+c_2$. The levels of $S(T_1,T_2)$ outside the conductor are the levels of $T_1$ below $c_1$, the levels of $T_2$ below $c_2$, and the element $(0,0)$. The union is not disjoint because $(0,0)$ is counted once, so $\ell=n_1+n_2-1$. The genus follows from $g=c_S-\ell$.
+
+For the embedding dimension, the maximal ideal quotient $m_R/m_R^2$ is isomorphic to $(m_1/m_1^2)\oplus(m_2/m_2^2)$, so $\edim(S)\ge\edim(R)=e_1+e_2$. The set $I_A(S)$ consists exactly of $(a,\infty)$ for minimal generators $a$ of $T_1$ and $(\infty,b)$ for minimal generators $b$ of $T_2$. Hence $|I_A(S)|=e_1+e_2$, and $\edim(S)=e_1+e_2$.
+
+Substituting the invariants into $\edim(S)\ell(S)-c_S$ gives the formula.
+\end{proof}
+
+The fibre-product formula gives an exact obstruction to a transfer. Taking $T_2=\langle2,3\rangle$ gives $W_{\mathrm{good}}(S(T,\langle2,3\rangle))=W(T)+2(n(T)-1)$. Thus the value-semigroup version of good Wilf would give only the necessary numerical condition $W(T)\ge-2(n(T)-1)$. Taking $T_1=T_2=T$ gives $W_{\mathrm{good}}=4W(T)+2(c-e)\ge4W(T)$. Thus the positive slack $e_1(n_2-1)+e_2(n_1-1)$ is the obstruction to turning a small negative numerical Wilf number into a good-semigroup counterexample.
+
+We close with the finite census of small good semigroups.
+
+\begin{proposition}
+\label{prop:goodcensus}
+There are exactly 1,827 local good semigroups with $c_1+c_2\le12$. Among them 54 are symmetric. Symmetry holds if and only if $c_S=2g(S)$ for all of them, and $\ell(S)\le c_S/2$ for all of them.
+\end{proposition}
+
+\begin{proof}
+The count comes from an exact Boolean enumeration validated against brute force for $c_1+c_2\le7$. Symmetry is checked on a saturated finite box by the criterion of Delgado. The equivalence with $c_S=2g$ is checked on all 1,827 elements, with zero differences. The inequality $\ell\le c_S/2$ follows in each case.
+\end{proof}
+
+We state the combinatorial lemma suggested by the census.
+
+\begin{conjecture}
+\label{conj:symgood}
+A symmetric local good semigroup satisfies $c_S=2g(S)$.
+\end{conjecture}
+
+The conjecture is checked on the 1,827 semigroups of Proposition \ref{prop:goodcensus}. It is not proved here. Recall that good semigroups in $\mathbb N^2$ are strictly more general than value semigroups, and no description of value good semigroups is known. Thus the negative example $S_{23}$ cannot yet be excluded as a value semigroup.
+
+\section{Hilbert functions of two graded algebras}
+\label{sec:hilbert}
+
+This section tests whether Hilbert functions of graded algebras attached to $S$ can improve the completion inequality. We study two algebras: the Ap\'ery order algebra and the conductor quotient.
+
+Let $A=P\cap L$ and $B=A\setminus\{m\}$. For a decomposable Ap\'ery element $x$ let $\ell_B(x)$ be the least number of elements of $B$ with repetition whose sum is $x$. Put $\beta_{j,r}=\#\{x\in X_j:\ell_B(x)=r\}$ for $2\le j\le q-1$, and let $\beta_{q,r}$ count the elements of $X_q\setminus P$ of length $r$. Put $h_0=1$, $h_1=n-1$ and $h_r=\sum_{j=r}^q\beta_{j,r}$ for $r\ge2$. Put
+\[
+h_1^{(w)}=\sum_{j=1}^{\min(w,q-1)}p_j-1,\qquad
+h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}\quad(r\ge2),\qquad h_0^{(w)}=1.
+\]
+We call the family $\{h_r^{(w)}\}$ the band Hilbert functions. We define the \emph{canonical Ap\'ery order algebra} $\mathcal A(S)$ as the quotient of $K[t^au:a\in\{0\}\cup A]$ with $\deg u=1$ and $\deg t=0$. We generate its ideal by the $t^\nu u^r$ with $\nu\in r\tilde A$ and $\nu-m\in S$, and by $u$.
+
+\begin{proposition}
+\label{prop:aperyalgebra}
+The algebra $\mathcal A(S)$ is graded and Artinian, generated in degree one, with Hilbert function $h_r$. For every $S$ with $q\ge2$ one has $h_0=1$, $h_1=n-1$ and $\sum_{r\ge0}h_r=d_q$.
+\end{proposition}
+
+\begin{proof}
+The monomial basis argument of the series \cite[Lemma 1.2]{WilfGeneralProfiles} shows that degree $r$ survives exactly for the Ap\'ery elements with $\ell_B(x)=r$. Here the low-degree ideals remove the non-Ap\'ery monomials, and the generator $u$ removes shorter representations. Hence $\dim\mathcal A_r=h_r$. The sum of the dimensions equals $d_q$. The degree-one part is spanned by $B$, so $h_1=n-1$. the theorem of Macaulay \cite{Macaulay1927} gives $h_r\le\binom{n+r-2}{r}$ for $r\ge1$. Summing from $0$ to $q$ by the hockey-stick identity gives the bound on $d_q$.
+\end{proof}
+
+We next record the reconstruction of the numerical invariants from the band Hilbert functions.
+
+\begin{proposition}
+\label{prop:aperyreconstruction}
+With the conventions $h_r^{(0)}=0$ and $h_r^{(w)}=h_r$ for $w\ge q+1-r$, one has
+\[
+\beta_{j,r}=h_r^{(j-r+1)}-h_r^{(j-r)},\qquad
+p_1=h_1^{(1)}+1,\qquad p_j=h_1^{(j)}-h_1^{(j-1)},\qquad n=h_1^{(q-1)}+1.
+\]
+The numerical invariants satisfy
+\begin{align*}
+|L|&=1+\sum_{j=1}^{q-1}(q-j)p_j+\sum_{r=2}^{q-1}\sum_{w=1}^{q-r}h_r^{(w)},&
+d_q&=n+\sum_{r=2}^{q}h_r^{(q+1-r)},\\
+W_0-\rho&=n|L|-q d_q,&
+W&=W_0+p_q(|L|-q).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Taking consecutive differences in $w$ isolates $\beta_{r+w-1,r}$, which gives the first formula. The formula for $h_1^{(w)}$ telescopes, and at $w=q-1$ it gives $n-1$. For $|L|$ we substitute $\alpha_0=1$, $\alpha_1=p_1-1$, $\alpha_j=p_j+\sum_{r=2}^j\beta_{j,r}$ and $\alpha_q=\sum_{r=2}^q\beta_{j,r}$ into Proposition \ref{prop:45}. For fixed $r$, the term $\beta_{j,r}$ occurs in $h_r^{(w)}$ exactly for $w\ge j-r+1$, and there are $q-j$ such values with $w\le q-r$. This gives the first displayed formula. The formula for $d_q$ follows from Proposition \ref{prop:45}. The last two formulas are the definitions of $W_0$ and $W$ with $p_q=m-d_q$. Hence the band Hilbert functions and $(m,\rho)$ determine the completion defect $qW$ by \eqref{eq:completion}.
+\end{proof}
+
+We turn to the conductor quotient. Let $A_c=k[[S]]/(t^c)$ and let $\ord(s)$ be the largest $r$ with $s\in r(P\cap L)$.
+
+\begin{proposition}
+\label{prop:conductoralgebra}
+For $q\ge2$ the associated graded algebra of $A_c$ has Hilbert function $g_i=\#\{s\in L:\ord(s)=i\}$. One has $g_0=1$, $g_1=n$, $g_i\ge1$ for $0\le i\le q-1$, $g_i=0$ for $i\ge q$ and $\sum_i g_i=|L|$. The bounds are
+\[
+n+q-1\le|L|\le\binom{n+q-1}{q-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+The ring $A_c$ has basis $\{t^s:s\in L\}$, so its length is $|L|$. Its maximal ideal is generated by the images of $P\cap L$, and no primitive is a sum of two positive elements. Hence $g_1=n$. The powers satisfy $m_c^r=\operatorname{span}\{t^s:s\in r(P\cap L),\ s<c\}$. Therefore $g_i$ counts the elements of $L$ with $\ord(s)=i$. For $0\le i\le q-1$ the multiple $im$ lies in $L$ and has order $i$, so $g_i\ge1$. If $\ord(s)\ge q$, then $s\ge qm>c-1$, so $g_i=0$ for $i\ge q$. Summing gives $|L|=\sum_i g_i$. the theorem of Macaulay \cite{Macaulay1927} gives $g_i\le\binom{n+i-1}{i}$. Summing from $0$ to $q-1$ gives the upper bound. The lower bound follows from $g_0=1$, $g_1=n$ and $g_i\ge1$ for the remaining $q-2$ indices.
+\end{proof}
+
+We next record the obstruction to bounds from the Hilbert function alone. Let $E_6$ be the monotone boolean suffix array at $(q,n)=(8,3)$ with $\beta_{r+2,r}=B_r$ for $2\le r\le6$ and $F(E_6)=B_8(3)=-38$. Here $B_r=\binom{n+r-2}{r}$.
+
+\begin{proposition}
+\label{prop:hilbertobstruction}
+At $(q,n)=(8,3)$ the fixed-$w$ Hilbert sequences of $E_6$ are $(1,2,0,0,\dots)$ for $w\le2$ and $(1,2,3,4,5,6,7,0,0)$ for $w\ge3$. Both are Hilbert functions of truncated polynomial algebras, and they satisfy full Macaulay, Gotzmann, lex and Betti constraints. Hence no constraint on the Hilbert function of a single fixed band quotient removes $E_6$ or raises the bound $B_q(n)$.
+\end{proposition}
+
+\begin{proof}
+For $w\le2$ the sequence is the Hilbert function of $K[x,y]/(x,y)^2$. For $w\ge3$ it is the Hilbert function of $K[x,y]/(x,y)^7$. Both are realized by lex ideals and pass full Macaulay at every step. Hence Gotzmann persistence, lex realizability and maximal Betti compatibility hold. Full Macaulay is strictly stronger than the linear condensed rows used in the programme. The sequence $(1,3,5,8,0)$ passes the condensed rows but fails full Macaulay at $r=3$, because $5=\binom32+\binom21$ raises to $\binom43+\binom32=7<8$. The array $E_6$ passes full Macaulay and reaches $F(E_6)=B_8(3)=-38$.
+\end{proof}
+
+We next show that pure powers exclude the saturated arrays. Let $E_k$ be the saturated boolean suffix array with rows $2\le r\le k$ and suffix length $t_r=k+1-r$. We set row $r$ to $1$ for $w=q-k+1,\dots,q+1-r$, and $\beta_{r+q-k,r}=B_r$.
+
+\begin{proposition}
+\label{prop:purepowers}
+Let $n\ge2$, $k\ge3$ and suppose that a numerical semigroup of depth $q$ realizes $E_k$. Then $q-k\in\{0,1\}$ or $(q-k,k)=(2,3)$. Hence $E_k$ is impossible for $k\ge3$ and $q-k\ge4$, and $E_6$ is impossible for every profile.
+\end{proposition}
+
+\begin{proof}
+Saturation gives $\sum_{j=r}^q\beta_{j,r}=B_r$, the number of $r$-multisets from $B$. Each exact-length-$r$ Ap\'ery element is the sum of at least one such multiset. Equality forces every $r$-multiset to sum to a distinct Ap\'ery element of minimal length $r$, in the single level $j_r=r+q-k$.
+
+Pick $p\in B$ of minimal level $u$ and write $p=um+a$. The pure power $p^r$ is an $r$-multiset, so it has level $j_r$. The level of $p^r$ is $ru+\lfloor(ra+\rho)/m\rfloor$. With $s=q-k$ this gives $f_r:=\lfloor(ra+\rho)/m\rfloor=s-r(u-1)$ for $2\le r\le k$. The sequence $f_r$ has increments in $\{-1,0,1\}$, so $u\in\{1,2\}$.
+
+If $u=1$, then $f_r=s$ is constant. Since $2a+\rho\in(-m,2m)$, we have $f_2\in\{-1,0,1\}$. Thus $s\in\{0,1\}$. If $u=2$, then $f_r=s-r$ and $f_2=s-2\in\{-1,0,1\}$, so $s\in\{1,2,3\}$. For $s=2$ and $u=2$ with $k\ge4$, the case $r=2$ gives $2a+\rho\ge0$, and the case $r=k$ gives $ka+\rho<(3-k)m$. Multiplying the first inequality by $k/2$ contradicts the second. For $s=3$ and $u=2$ with $k\ge3$, the case $r=2$ gives $2a+\rho\ge m$, and the case $r=k$ gives $ka+\rho<(4-k)m$. Again the two inequalities contradict each other. This leaves only the listed cases.
+\end{proof}
+
+We next record the information limits of the two Hilbert functions.
+
+\begin{proposition}
+\label{prop:hilbertinvisible}
+The five depth-four near-misses share $h=(1,2,3,4,0)$, $g=(1,3,6,3)$ and $W_0=-1$. Their multiplicities are $14,16,17,17,18$ and their Wilf numbers are $35,53,62,62,71$. Hence the two Hilbert functions do not determine $p_q$ or the embedding dimension.
+\end{proposition}
+
+\begin{proof}
+The common values follow by direct computation of the two algebras. The multiplicities $m=14,16,17,17,18$ and the common $|L|=13$ give $p_q=m-d_q$ and $W=W_0+p_q(|L|-q)$. This yields the five values of $W$. The Hilbert function of the Ap\'ery order algebra gives $d_q$ but not $m$, so $p_q=m-d_q$ and $e=n+p_q$ stay free.
+\end{proof}
+
+\section{Rational faces of the relaxed Kunz polyhedron}
+\label{sec:kunz}
+
+This section tests whether rational feasibility on faces of the relaxed Kunz polyhedron can replace the integer test. Let $m\ge3$.
+
+Let $P'_m\subset\mathbb R^{m-1}$ be the relaxed Kunz polyhedron of \cite[Definition 3.3]{BrunsGarciaSanchezONeillWilburne2020}, defined by $x_i+x_j\ge x_{i+j}$ for $i+j<m$ and $x_i+x_j+1\ge x_{i+j-m}$ for $i+j>m$. A face $F$ has constant $e(F)$ and $t(F)$ on its relative interior \cite[Theorem 3.10 and Corollary 3.11]{BrunsGarciaSanchezONeillWilburne2020}. A face is bad when $e(F)\le t(F)$ and $2e(F)<m$ \cite[Proposition 6.6]{KliemStump2022}. For $x$ in the relative interior of $F$ put $M=\max_i(mx_i+i)$, $c=M-m+1$, $g=\sum_i x_i$ and $W(x)=e(F)(c-g)-c$.
+
+We first construct a two-level family of faces. For nonempty proper $A\subset\{1,\dots,m-1\}$ let $B$ be its complement. Put $R(A)=\{(a+b)\bmod m\in B:a,b\in A\}$, $s(A)=|R(A)|$, $U(A)=\{a\in A:\exists b\in A,\ (a+b)\bmod m\in B\}$ and $L=\max A$.
+
+\begin{lemma}
+\label{lem:twolevelface}
+Let $\varnothing\ne A\subsetneq\{1,\dots,m-1\}$, let $B$ be its complement, let $L=\max A$ and let $h\ge m+L$. Put $x_i=(h-i)/m$ for $i\in A$ and $x_i=(2h-i)/m$ for $i\in B$. Then $x$ is a positive rational point of $P'_m$ in the relative interior of a face $F_A$. One has
+\[
+e(F_A)=m-s(A),\qquad t(F_A)=m-1-|U(A)|.
+\]
+\end{lemma}
+
+\begin{proof}
+For $i\in A$ we have $h-i\ge h-L\ge m$, and for $i\in B$ we have $2h-i\ge m+L+1$. Hence $x_i\ge1$ for every $i$. Let $\varepsilon_i=1$ on $A$ and $\varepsilon_i=2$ on $B$. Then $mx_i+i=\varepsilon_i h$. Substituting into a defining inequality gives
+\[
+x_i+x_j+\delta_{i+j>m}-x_k=\frac{(\varepsilon_i+\varepsilon_j-\varepsilon_k)h}{m},
+\]
+where $k=(i+j)\bmod m$. The right side is nonnegative, and it vanishes exactly when $i,j\in A$ and $k\in B$. Hence the tight equalities are those with $i,j\in A$ and $k\in B$. They define a face $F_A$ independent of $h$. The formulas for $e(F_A)$ and $t(F_A)$ follow from \cite[Corollary 3.11]{BrunsGarciaSanchezONeillWilburne2020}.
+\end{proof}
+
+We next choose a family of subsets that gives an infinite set of violating points. For $r\ge3$ put $m=4r$ and $A_r=\{1,3,5,\dots,2r-1\}\cup\{2r\}$.
+
+\begin{theorem}
+\label{thm:rationalfaces}
+Let $r\ge3$ and $m=4r$. For the point $x^{(r)}$ of Lemma \ref{lem:twolevelface} with $A=A_r$ and $h=6r$, the face $F_r$ is bad. One has
+\[
+e(F_r)=r+2,\quad t(F_r)=3r-2,\\
+c=8r+1,\quad g=\frac{17r-8}{2},\\
+W(x^{(r)})=-\frac{r^2+8r-18}{2}<0.
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Lemma \ref{lem:twolevelface} with $L=2r$ and $h=6r\ge m+L$. The nonzero residues of $A_r+A_r$ modulo $4r$ form the set $E=\{2,4,\dots,4r-2\}\cup\{2r+1,2r+3,\dots,4r-1\}$ of size $3r-1$. The intersection $E\cap A_r$ is $\{2r\}$. Hence $s(A_r)=3r-2$ and $e=m-s=r+2$. Every $a\in A_r$ occurs as a summand in a tight equality, so $U(A_r)=A_r$ and $t=4r-1-(r+1)=3r-2$. The face is bad because $e=r+2\le3r-2=t$ and $2e=2r+4<4r$ for $r\ge3$. Lemma \ref{lem:twolevelface} gives $M=12r$, $c=8r+1$ and $g=(17r-8)/2$. Substituting gives the displayed $W$.
+\end{proof}
+
+We next show that the same face contains an integer Kunz vector with positive Wilf number.
+
+\begin{proposition}
+\label{prop:samefaceinteger}
+Let $r\ge3$ and $m=4r$. The integer vector $y^{(r)}$ equal to $1$ on $A_r$ and $2$ on $B_r$ is the Kunz vector of a numerical semigroup in the same face $F_r$. It has $c=8r$, $g=7r-3$, $e=r+2$ and $W(y^{(r)})=r^2-3r+6>0$.
+\end{proposition}
+
+\begin{proof}
+The vector $y^{(r)}$ satisfies every Kunz inequality, with tight equalities at $E_{A_r}$. Hence it is a Kunz vector of a numerical semigroup. Its tight set equals that of $x^{(r)}$, so it lies in the relative interior of $F_r$. Direct computation gives $M=8r$, $c=8r$, $g=7r-3$ and $e=r+2$. Then $W=(r+2)(r+3)-8r=r^2-3r+6>0$ for $r\ge3$. The point $x^{(r)}$ violates the validity box $1\le x_i\le\lfloor(M-i)/m\rfloor$. This is why the sign changes.
+\end{proof}
+
+We next record the exact census of the two-level family.
+
+\begin{proposition}
+\label{prop:twolevelcensus}
+For $m=5,\dots,18$ the counts of bad two-level faces are $0,0,0,0,12,0,75,5,579,231,3575,2496,18432,18264$. The counts with $W<0$ are $0,0,0,0,12,0,45,5,138,91,854,656,3140,3400$. Hence the first violating face occurs at $m=9$.
+\end{proposition}
+
+\begin{proof}
+The enumeration runs over all nonempty proper subsets $A\subset\{1,\dots,m-1\}$ and uses exact integer arithmetic for all invariants. It counts the bad faces and those with negative $W$. The first nonzero entry occurs at $m=9$. For $m\le8$ and $m=10$ no violating face occurs in this family. The family $x^{(r)}$ covers $m=4r$ for every $r\ge3$.
+\end{proof}
+
+The census of Proposition \ref{prop:twolevelcensus} gives two small examples. We find at $m=9$ that the point $x=(3,4/3,11/9,8/3,1,22/9,7/3,20/9)$ has $e=4$, $t=5$, $c=20$ and $W=-44/9$. We also find at $m=12$ that the rational point has $W=-15/2$ while the integer point $(1,2,1,2,1,1,2,2,2,2,2)$ on the same face has $W=6$. Hence rational feasibility on faces cannot replace the positive-integer test of the face algorithm. Hence the validity box is essential.
+
+\section{Residue sumsets and the carry calculus}
+\label{sec:sumsets}
+
+This section represents the level sets as residue sumsets and tests size bounds from additive combinatorics. Let $G=\mathbb Z/m\mathbb Z$.
+
+For $0\le i<m$ let $w_i=\min\{x\in S:x\equiv i\pmod m\}$ be the Ap\'ery element. Put $w_i=i+m(\ell_i-\varepsilon_i)$ with $\ell_i=\lfloor(w_i+\rho)/m\rfloor$ and $\varepsilon_i=\mathbf 1_{i+\rho\ge m}$. Let $r^*=m-1-\rho$. Then $0\le\ell_i\le q$ and $\ell_{r^*}=q$. For $0\le j\le q$ put $A_j=\{w_i-jm:\ell_i=j\}\subset[-\rho,m-\rho)$. For $0\le r$ put $L_r=\{i\in G:\ell_i\le r\}$. For residues $a,b$ put $c_0=(a+b)\bmod m$, $\delta=\mathbf 1_{a+b\ge m}$ and $\kappa(a,b)=\varepsilon_{c_0}+\delta-\varepsilon_a-\varepsilon_b$.
+
+\begin{theorem}
+\label{thm:carrykunz}
+For all residues $a,b$ one has $\ell_{c_0}\le\ell_a+\ell_b+\kappa(a,b)$. Let $x\in A_i$ and $y\in A_j$, and put $\kappa(x,y)=\lfloor(x+y+\rho)/m\rfloor$ and $x\oplus y=x+y-\kappa(x,y)m$. Then
+\[
+x\oplus y\in A_{\ell_{(x\oplus y)\bmod m}},\qquad
+\ell_{(x\oplus y)\bmod m}\le\min(q,i+j+\kappa(x,y)),\qquad
+L_a+L_b\subseteq L_{a+b+1}
+\]
+whenever $a+b+1\le q-1$.
+\end{theorem}
+
+\begin{proof}
+The element $w_a+w_b$ lies in $S$ and has residue $c_0$, so $w_{c_0}\le w_a+w_b$. Substituting $w_i=i+m(\ell_i-\varepsilon_i)$ and $a+b=c_0+m\delta$ gives the first inequality. Write $w_a=im+x$ and $w_b=jm+y$. Then $w_a+w_b=(i+j+\kappa)m+(x\oplus y)$. The summand $x\oplus y$ lies in $[-\rho,m-\rho)$ and has residue $c_0$, so it equals $w_{c_0}-\ell_{c_0}m$; hence $x\oplus y\in A_{\ell_{c_0}}$. Applying the first inequality gives the second claim. For $x\in L_a$ and $y\in L_b$ their carried sum has level at most $a+b+1$, so its residue lies in $L_{a+b+1}$.
+\end{proof}
+
+We next identify the decomposable part of each exact level.
+
+\begin{theorem}
+\label{thm:decomposablelevel}
+For every $1\le k\le q$ the decomposable part of level $k$ is
+\[
+A_k^{\mathrm{dec}}=\{x\oplus y:1\le i,j\le q,\ x\in A_i,\ y\in A_j,
+\\
+i+j+\kappa(x,y)=k\}\cap A_k.
+\]
+\end{theorem}
+
+\begin{proof}
+A nonzero Ap\'ery element $w_r$ is decomposable exactly when $w_r=w_a+w_b$ for two nonzero Ap\'ery elements. One direction is immediate. Conversely let $w_r=x+y$ with $x,y\in S_{>0}$. Write $x=w_a+um$ and $y=w_b+vm$ with $u,v\ge0$. Then $w_a+w_b\equiv w_r\pmod m$ and $w_a+w_b\le w_r$. If the inequality were strict, then $w_r-m\ge w_a+w_b\in S$, which contradicts $w_r\in\mathrm{Ap}(S,m)$. Hence $w_r=w_a+w_b$. The level identity follows from $w_a+w_b=(i+j+\kappa(x,y))m+(x\oplus y)$.
+\end{proof}
+
+We next record the level cut from the theorem of Kneser \cite{Kneser1953}. For nonempty $X,Y\subseteq G$ with $|X|=a$ and $|Y|=b$ put
+\[
+\mu(m,a,b)=\min_{h\mid m}h\Bigl(
+\Bigl\lceil\frac ah\Bigr\rceil+\Bigl\lceil\frac bh\Bigr\rceil-1\Bigr),
+\]
+capped at $m$.
+
+\begin{corollary}
+\label{cor:kneserlevel}
+For nonempty $X,Y\subseteq G$ with sizes $a,b$, the minimum of $|X+Y|$ equals $\mu(m,a,b)$. For every semigroup with $a+b+1\le q-1$ one has $|L_{a+b+1}|\ge\mu(m,|L_a|,|L_b|)$.
+\end{corollary}
+
+\begin{proof}
+The first claim is the theorem of Kneser together with an arithmetic progression in the quotient by the stabiliser. The second claim applies it to $X=L_a$ and $Y=L_b$ and uses $L_a+L_b\subseteq L_{a+b+1}$ from Theorem \ref{thm:carrykunz}.
+\end{proof}
+
+We next record the subgroup bound on the top primitives.
+
+\begin{proposition}
+\label{prop:subgroupbound}
+Let $B$ be the set of residues modulo $m$ of the primitive generators in $L$, and let $H=\langle B\rangle\le G$. Then $p_q\ge m-|H|$ and $d_q\le|H|$. If $H\ne G$, then $e\ge n+m/2$, so no counterexample to the conjecture of Wilf occurs.
+\end{proposition}
+
+\begin{proof}
+Every Ap\'ery element of level below $q$ lies below $c$ and is a nonnegative sum of primitive generators in $L$. Hence its residue lies in $H$. A decomposable Ap\'ery element is a sum of two Ap\'ery elements. Iterating the decomposition of Theorem \ref{thm:decomposablelevel} expresses it as a sum of primitives in $L$. Hence its residue lies in $H$. Thus every residue outside $H$ is a top primitive, giving $p_q\ge m-|H|$ and $d_q\le|H|$. A proper subgroup of a cyclic group has order at most $m/2$. Hence $e=n+p_q\ge n+m/2$, and the bound $e\ge m/3$ of the series gives the last claim.
+\end{proof}
+
+We next record two exact refutations. Let $A_j^{\mathrm{res}}$ be the residue set of the exact level $j$.
+
+\begin{proposition}
+\label{prop:sumsetrefute}
+For $S=\langle26,34,47,72\rangle$ the level-two residue set $A_2^{\mathrm{res}}=\{8,21\}$ has sumset $\{3,16\}$ of size $2$, while $\min(26,2+2-1)=3$. For $S=\langle32,49,52,53\rangle\cup[128,\infty)$ one has $d_4=20>19=|L|$. For $S=\langle405,481,482,486,506\rangle\cup[1772,\infty)$ one has $d_5=70>61=|L|$.
+\end{proposition}
+
+\begin{proof}
+The semigroups are given by explicit generators. The Ap\'ery sets are computed by a shortest-path search on residues, and the sumsets are computed exactly. For the first semigroup one has $m=26$, $c=268$, $q=11$, $\rho=18$, $n=4$, $|L|=133$, $d_q=26$ and $W=264$. For the second one has $m=32$, $c=128$, $q=4$, $\rho=0$, $n=4$, $|L|=19$, $d_4=20$ and $W=176$. For the third one has $m=405$, $c=1772$, $q=5$, $\rho=253$, $n=5$, $|L|=61$, $d_5=70$ and $W=18\,968$. These values refute the $m$-free Cauchy--Davenport inequality on exact levels and the inequality $d_q\le|L|$.
+\end{proof}
+
+We next record saturation of size bounds on a realizable extremal.
+
+\begin{proposition}
+\label{prop:saturation}
+Let $S=\langle61,86,87\rangle\cup[549,\infty)$. Then $m=61$, $c=549$, $q=9$, $\rho=0$, $n=3$, $|L|=105$, $d_9=36$ and $W_0=-9$. All $21$ unordered exact-level pairs satisfy $|A_i^{\mathrm{res}}+A_j^{\mathrm{res}}|=\mu(61,\alpha_i,\alpha_j)$. All $77$ two-summand Pollard rows are equalities. All $12$ cumulative Kneser pairs have slack at least one.
+\end{proposition}
+
+\begin{proof}
+The Ap\'ery set is computed exactly. The lower level sets are arithmetic progressions of the stated sizes. Every unordered pair of them reaches the Kneser bound $\mu$, and every two-summand Pollard inequality is an equality because the sets are aligned arithmetic progressions. There are $21$ pairs and $77$ rows in total. The cumulative pairs $L_a+L_b\subseteq L_{a+b+1}$ have slack at least one, and none is tight.
+\end{proof}
+
+The saturation result shows that size-only bounds cannot raise $B_q(n)$. Hence the gap $W_0-B_9(3)=48$ lives in the location of the floor carries relative to $r^*=m-1-\rho$. We note also that the additive energy and doubling bounds are tight on this extremal.
+
+\section{Tree transforms and leaves}
+\label{sec:trees}
+
+This section tests whether the semigroup trees of Cisto reduce a counterexample to a sparse class. We follow \cite[Section 4 to 6]{Cisto2022}.
+
+For a numerical semigroup $S$ let $\mathrm{SG}(S)=\{h\notin S:2h\in S,\ h+s\in S\ \forall s\in S,\ s>0\}$ be the set of special gaps. We define the transform $\mathcal A$ on a non-special semigroup by $(S\cup\{h\})\setminus\{m\}$ with $h=\max(\mathrm{SG}(S)\setminus\{F(S)\})$. We define the transform $\mathcal B$ on a non-ordinary, non-almost-ordinary semigroup by $(S\cup\{u\})\setminus\{m\}$ with $u=\max(\mathbb N\setminus S\setminus\{F(S)\})$. We note that both preserve $F$, $g$ and $|L|$. The second transform satisfies $e(\mathcal B(S))\ge e(S)$ \cite[Proposition 6.7]{Cisto2022}.
+
+\begin{lemma}
+\label{lem:btransform}
+Let $S$ be a non-ordinary, non-almost-ordinary numerical semigroup. Then
+\[
+W(\mathcal B(S))=W(S)+\bigl(e(\mathcal B(S))-e(S)\bigr)\,|L(S)|\ge W(S).
+\]
+\end{lemma}
+
+\begin{proof}
+We note that the transform preserves $c$, $|L|$ and the depth. Hence $W=e|L|-c$ changes by $(e(\mathcal B(S))-e(S))|L(S)|$. The embedding dimension does not decrease by \cite[Proposition 6.7]{Cisto2022}. Since $|L|\ge0$, the inequality follows.
+\end{proof}
+
+We next record the leaf reduction for the second tree. Let $\mathcal T'_{g,\ell}$ be the tree of semigroups with fixed $g$ and $\ell$ under $\mathcal B$, with leaves $\mathcal F'_{g,\ell}$.
+
+\begin{lemma}
+\label{lem:bleafreduction}
+Fix $g>3$ and $2\le\ell\le g-2$. If $W(T)\ge0$ for every $T\in\mathcal F'_{g,\ell}$, then every numerical semigroup $S$ with $g(S)=g$ and $|L(S)|=\ell$ satisfies $W(S)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Along a path from $S$ to a descendant leaf, the reverse steps satisfy $W(\text{parent})\ge W(\text{child})$ by Lemma \ref{lem:btransform}. The tree is finite and has a leaf below every vertex. If $W(S)<0$, then some leaf $T$ below $S$ has $W(T)\le W(S)<0$. Taking the contrapositive gives the claim.
+\end{proof}
+
+We next refute Remark 5.11 of \cite{Cisto2022}. That remark asks whether every non-leaf has an $\mathcal A$-child whose embedding dimension does not exceed its own.
+
+\begin{theorem}
+\label{thm:cistoremark511}
+Let $T=\langle12,14,16,19,20,22,29\rangle\cup[38,\infty)$. Then $g(T)=20$, $|L(T)|=18$, $m(T)=12$, $c(T)=38$, $e(T)=7$, $\rho(T)=10$ and $W(T)=88$. Its only child in $\mathcal T_{20,18}$ is $S=\langle10,12,14,16,29,31,33,35\rangle\cup[38,\infty)$ with $e(S)=8$ and $W(S)=106$. Hence every child of $T$ has larger embedding dimension than $T$.
+\end{theorem}
+
+\begin{proof}
+Direct computation gives $\mathrm{SG}(T)=\{10,27,37\}$ and $F(T)=37$. The only gap in $\mathrm{SG}(T)$ below $m(T)=12$ is $h=10$. The set $T\cup\{10\}$ is irreducible with primitive set $(10,12,14,16,19)$. The unique primitive in $(37/2,37)$ is $19$. Removing it gives exactly $S$. The special-gap condition of \cite[Corollary 5.7]{Cisto2022} then shows that $S$ is the unique child. An exhaustive enumeration of all semigroups of genus at most $20$ confirms the uniqueness and shows that $(20,18)$ is the smallest pair with this property.
+\end{proof}
+
+We next refute Remark 6.10 of \cite{Cisto2022}. That remark asks whether one leaf set is contained in the other.
+
+\begin{theorem}
+\label{thm:cistoleaves}
+At $(g,\ell)=(7,5)$ the semigroup $S_B=\{0,6,7,9,10\}\cup[12,\infty)$ is a leaf of the $\mathcal B$-tree and not a leaf of the $\mathcal A$-tree. Its $\mathcal A$-child is $\langle3,10,14\rangle_{12}$. At $(g,\ell)=(9,6)$ the semigroup $S_A=\{0,6,9,11,12,13\}\cup[15,\infty)$ is a leaf of the $\mathcal A$-tree and not a leaf of the $\mathcal B$-tree. Its $\mathcal B$-child is $\langle3,13,17\rangle_{15}$.
+\end{theorem}
+
+\begin{proof}
+The semigroup $S_B$ has $m=6$, $c=12$, $e=4$ and $W=8$. Its special gaps allow the $\mathcal A$-child $\langle3,10,14\rangle_{12}$, with $e=3$ and $W=3$. It has no $\mathcal B$-child. The semigroup $S_A$ has $m=6$, $c=15$, $e=5$ and $W=15$. All its special gaps satisfy $h\ge m$, so it has no $\mathcal A$-child. It has the $\mathcal B$-child $\langle3,13,17\rangle_{15}$, with $e=3$ and $W=3$. An exhaustive census through genus $20$ confirms that these pairs are the first omissions.
+\end{proof}
+
+We next construct an infinite simultaneous-leaf family. Let $k\ge3$ and $m\ge2k-1$, put $d=k-1$ and $q=\lceil(m-1)/d\rceil$, and set $S_{m,k}=\langle m,m+1,\dots,m+k-1\rangle$.
+
+\begin{theorem}
+\label{thm:simultaneousleaf}
+For every $k\ge3$ and $m\ge2k-1$ one has $m(S_{m,k})=m$, $c(S_{m,k})=qm$, $\rho=0$, $p_q=0$, $e=n=k$ and
+\[
+|L(S_{m,k})|=q+\frac{d\,q(q-1)}2,\qquad
+W(S_{m,k})=W_0(S_{m,k})=q\left(k+\frac{k d(q-1)}2-m\right)>0.
+\]
+\end{theorem}
+
+\begin{proof}
+Every sum of $T$ generators is $Tm+J$ with $0\le J\le dT$, and every such $J$ occurs. Hence in residue $r\in\{1,\dots,m-1\}$ the least element is $w_r=m\lceil r/d\rceil+r$, with level $\lceil r/d\rceil$. The largest is $w_{m-1}=qm+m-1$, so $c=qm$ and $\rho=0$. Each level $1,\dots,q-1$ contains $d$ residues, level $0$ contains $0$, and level $q$ contains $m-1-d(q-1)$ residues. All level-$q$ Ap\'ery elements are decomposable, so the only primitives are $m,\dots,m+d$. Hence $e=n=k$ and $p_q=0$. The counts give $|L|=\sum_{j=0}^{q-1}(q-j)\alpha_j=q+dq(q-1)/2$. Finally $W=k|L|-qm=q(k+kd(q-1)/2-m)$. Since $m\le dq+1$, the bracket is at least $(k-1)+dq(k-2)/2>0$.
+\end{proof}
+
+We next determine the leaf status of this family.
+
+\begin{theorem}
+\label{thm:leafstatus}
+For every $k\ge3$ and $m\ge2k-1$ the semigroup $S_{m,k}$ is a leaf of the $\mathcal B$-tree. It has no $\mathcal A$-child, so it is also a leaf of the $\mathcal A$-tree when it is non-special.
+\end{theorem}
+
+\begin{proof}
+For $1\le h\le m-1$ we check that $h\notin\mathrm{SG}(S_{m,k})$. If $d+1\le h\le m-1$, then $h+m\in[m+d+1,2m-1]$ is a gap, because the only elements of the semigroup in $[m,2m-1]$ are $m,\dots,m+d$. If $1\le h\le d$, then $2h\le2d<m$ is not in the semigroup, since $m\ge2k-1$. Thus $\mathrm{SG}(S)\cap[1,m-1]$ is empty. All $\mathcal A$-children require a special gap below $m$ \cite[Theorem 5.6]{Cisto2022}, so there is no $\mathcal A$-child. For the $\mathcal B$-tree, the gap interval $[m+d+1,2m-1]$ is nonempty. If $q\ge3$, then $2m-1\ne F$ is a gap, so $u\ge2m-1>m+d$. If $q=2$, then $u\ge2m-2>m+d$. In both cases $u>\max P(S)$, so there is no primitive in $(u,F)$. Hence \cite[Theorem 6.5]{Cisto2022} gives no $\mathcal B$-child.
+\end{proof}
+
+Taking $k=5$ gives infinitely many simultaneous leaves with $e=n=5$, $p_q=0$ and $e<m/3$. Hence leaf status alone does not reduce the open $n=5$ and $p_q=0$ slices. We see at genus eighteen that the leaves cover about $80.4$ per cent of the restricted semigroups. Hence the leaf reduction is exact but not sparse.
+
+\section{The graded divset separation and the obstruction triad}
+\label{sec:triad}
+
+This section records the separation between the divset relaxation and the linear-programming and Hilbert relaxations. We recall the formal signature of \cite[Proposition 6.2]{WilfTopheavyBoundary}. For $q\in\{5,6\}$ and $A\ge4$ it is $\alpha=(1,A,0,C_2,\dots,C_{q-1})$ with $C_r=\binom{A+r-1}{r}$, $p_1=A+1$, $p_j=0$ for $j\ge2$, $n=e=A+1$, $\rho=0$, $m=\binom{A+q-1}{q-1}$ and $W=W_0<0$. It satisfies the linear-programming, Hilbert--Macaulay and capacity relaxations. A graded divset model assigns to each variable a positive integer level, with level superadditivity $\ell(x+y)\ge\ell(x)+\ell(y)$ when $\rho=0$.
+
+\begin{proposition}
+\label{prop:gradedseparation}
+Let $q\in\{5,6\}$ and $A\ge4$. The formal signature above admits no graded divset model. For $q=4$ the simplex of all monomials of degree at most three in $A$ variables with levels $1,3,4$ is a valid abstract graded divset, but its member at $A=4$ is not realisable as a numerical semigroup.
+\end{proposition}
+
+\begin{proof}
+For $q=5$ the signature has $C_2+C_3$ decomposable monomials below the top degree, while $m-A-1$ is larger than that sum. Level superadditivity forces all monomials of degree at least four to lie in the top level, which is impossible. Hence $|D(X)|\le C_2+C_3<m-A-1$, a contradiction. For $q=6$ the same argument at degree five gives $|D(X)|\le C_2+C_3+C_4<m-A-1$, again a contradiction. For $q=4$ the simplex with levels $1,3,4$ satisfies level superadditivity for $A=4,5,10$. Its member at $A=4$ fails realisability by the exact search of the series.
+\end{proof}
+
+The results of the paper form one obstruction triad. Each relaxation forgets one of three ingredients. Rational and linear-programming relaxations forget integrality and residue structure. Hilbert-function relaxations forget multiplicative grading and the weight $m$. Cardinality-only sumset and matching bounds forget the additive carry structure. The tree reduction forgets neither ingredient but its leaves are dense and contain the open $n=5$ and $p_q=0$ slices. A proof of the completion inequality needs all three ingredients together. % claim-ok: summary of the results of this paper
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+This section records the exact checks behind the finite assertions and lists the open problems. Every finite certificate uses exact integer or rational arithmetic, and the verification package reproduces all of them with one command. % claim-ok: exact checks or open problems of this paper
+
+The matching bounds of Section \ref{sec:matching} were checked as follows. The divset boxes contain 5,263 divsets and 4,822 active divsets. The $q=25$ wall was checked by exact max-flow for $q=24,\dots,40$, and the two rational inequalities were checked algebraically for all $q\ge26$. The open condition of Remark \ref{rem:etame} was checked on 12,335,636 semigroups. The fractional examples were checked by exact rational dual certificates. % claim-ok: exact checks or open problems of this paper
+
+The semimodule assertions of Section \ref{sec:semimodules} were checked on 2,679 semimodules of genus at most seven by brute force. The identity of Lemma \ref{lem:aperymodule} was checked on 514,198 semimodules over all 1,412 semigroups of genus at most twelve. The gap formula of Theorem \ref{thm:frobeniusgap} was checked on 11,768 semigroups up to genus sixteen. The refutations of Theorem \ref{thm:amfrefute} are exact finite computations. % claim-ok: exact checks or open problems of this paper
+
+The good-semigroup assertions of Section \ref{sec:good} were checked on the 1,827 local good semigroups with $c_1+c_2\le12$. The certificate of Proposition \ref{prop:mzcertificate} was checked from the 27 listed small elements. The fibre-product identities were checked on six pairs. % claim-ok: exact checks or open problems of this paper
+
+The Hilbert assertions of Section \ref{sec:hilbert} were checked on all 25,104 semigroups with $m\le8$ and $q\le5$. Independent monomial-basis checks of the band quotients covered 208 semigroups. The array $E_6$ and its fixed-$w$ sequences were checked directly. The pure-power exclusion was checked for $m\le80$ with no offset pair, and the analytic proof covers all parameters. The grid $4\le q,n\le60$ contains 507 pairs whose minimisers all have $q-k\ge4$. % claim-ok: exact checks or open problems of this paper
+
+The Kunz-face assertions of Section \ref{sec:kunz} were checked by exact rational arithmetic. The two-level census covers all subsets for $m=5,\dots,18$. The families of Theorem \ref{thm:rationalfaces} and Proposition \ref{prop:samefaceinteger} were checked for $m=12$ and for every $r\ge3$ by the algebraic proof. % claim-ok: exact checks or open problems of this paper
+
+The sumset assertions of Section \ref{sec:sumsets} were checked on 7,918 Kunz-box semigroups plus five witnesses. The subgroup bound was checked on 7,922 semigroups with 340 proper-subgroup cases. The saturation counts of Proposition \ref{prop:saturation} are 21 tight exact-level pairs, 77 tight Pollard rows and 12 cumulative pairs with slack at least one. % claim-ok: exact checks or open problems of this paper
+
+The tree assertions of Section \ref{sec:trees} were checked by an exhaustive enumeration. The census covers all 93,141 semigroups of genus at most twenty. It checks 91,203 $\mathcal A$-transforms and 92,931 $\mathcal B$-transforms. The family of Theorem \ref{thm:simultaneousleaf} was checked for 175 pairs $(m,k)$ with $m\le40$ and for large $m$ samples. % claim-ok: exact checks or open problems of this paper
+
+We list the open problems. The condition $e\,\vm(G(S))\ge2|X\cap D|$ of Remark \ref{rem:etame} is open. A carry-majorization inequality for the orbit linear program is open. The valid-box rational question, whether every rational point of $P'_m$ in the validity box satisfies $W(x)\ge0$, is open. The non-realisability of the $q=4$ graded divset of Proposition \ref{prop:gradedseparation} needs a direct additive proof. The value realisation of $S_{23}$ is open, and Conjecture \ref{conj:symgood} is open. A negative-child descent statement for the trees is open. The proposed bound $W_0\ge B_q(n)$ for all $q$ remains open beyond the proved ranges. The conjecture of Wilf itself remains open. % claim-ok: exact checks or open problems of this paper
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi and Fahid(2026a)]{WilfGeneralProfiles} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: General-profile bounds at depths five, six and seven. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026b)]{WilfCorrectedGeneralProfiles} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Corrected general-profile bounds for Wilf's conjecture: the band bound, its sharpness and the strong-failure threshold. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026c)]{WilfDepth10Threshold} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: The corrected general-profile bound at depth ten and the strong-failure threshold: the bound to depth twenty-eight. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026d)]{WilfTopheavyBoundary} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026e)]{WilfSparseQ40} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026f)]{WilfAperyRealisability} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Realisability and additive combinatorics of Ap\'ery level sets in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026g)]{WilfHomologyResolutions} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Hilbert series, Betti numbers and tangent cones in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026h)]{WilfCounterexampleObstructions} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Obstructions to counterexamples in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Almir\'on and Moyano-Fern\'andez(2020)]{AlmironMoyanoFernandez2020} % unverified-ref: arXiv:2012.01358v3 read in the OMM campaign; no local copy is in the corpus
+Almir\'on, P., Moyano-Fern\'andez, J. J.: An extension of the Wilf conjecture to semimodules over a numerical semigroup. arXiv:2012.01358v3 (2020).
+
+\bibitem[Bruns, Garc\'ia-S\'anchez, O'Neill and Wilburne(2020)]{BrunsGarciaSanchezONeillWilburne2020} % unverified-ref: arXiv:2006.15163 read in the OMM campaign; no local copy is in the corpus
+Bruns, W., Garc\'ia-S\'anchez, P. A., O'Neill, C., Wilburne, D.: Wilf's conjecture in fixed multiplicity. arXiv:2006.15163 (2020).
+
+\bibitem[Cisto(2022)]{Cisto2022}
+Cisto, C.: On some numerical semigroup transforms. Algebra Colloquium 29, 509--526 (2022). arXiv:2209.05803.
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: The graph of a numerical semigroup and Wilf's conjecture. Electron. J. Combin. 27(2), P2.15 (2020).
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Gotzmann(1978)]{Gotzmann1978} % unverified-ref: classical theorem recorded in the cross-domain member reports; no local copy
+Gotzmann, G.: Eine Bedingung f\"ur die Existenz von Gleichgradigen Idealen. Comment. Math. Helv. 53, 441--456 (1978).
+
+\bibitem[Kliem and Stump(2022)]{KliemStump2022}
+Kliem, L., Stump, C.: A new face iterator for polyhedra and for more general finite locally branched lattices. arXiv:2209.11518 (2022).
+
+\bibitem[Kneser(1953)]{Kneser1953} % unverified-ref: classical theorem recorded in the cross-domain member reports; no local copy
+Kneser, M.: Absch\"atzung der asymptotischen Dichte von Summenmengen. Math. Z. 58, 459--484 (1953).
+
+\bibitem[Macaulay(1927)]{Macaulay1927} % unverified-ref: classical theorem recorded in the cross-domain member reports; no local copy
+Macaulay, F. S.: Some properties of enumeration in the theory of modular systems. Proc. London Math. Soc. 26, 531--555 (1927).
+
+\bibitem[Maugeri and Zito(2019)]{MaugeriZito2019} % unverified-ref: arXiv:1907.01315v2 read in the OMM campaign; no local copy is in the corpus
+Maugeri, N., Zito, G.: Good semigroups and Wilf's conjecture. arXiv:1907.01315v2 (2019).
+
+\bibitem[Maugeri and Zito(2020)]{MaugeriZito2020} % unverified-ref: arXiv:1903.02057 read in the OMM campaign; no local copy is in the corpus
+Maugeri, N., Zito, G.: Embedding dimension of a good semigroup. arXiv:1903.02057 (2020).
+
+\bibitem[Pollard(1974)]{Pollard1974} % unverified-ref: classical theorem recorded in the cross-domain member reports; no local copy
+Pollard, J. M.: Perpendicular pairs in additive groups. J. London Math. Soc. 9, 53--58 (1974).
+
+\end{thebibliography}
+
+\end{document}
