@@ -1,0 +1,1011 @@
+                                                A GENERALIZATION OF WILF’S CONJECTURE FOR
+                                                    GENERALIZED NUMERICAL SEMIGROUPS
+
+
+
+
+arXiv:1909.13120v1 [math.CO] 28 Sep 2019
+                                            CARMELO CISTO, MICHAEL DIPASQUALE, GIOIA FAILLA, ZACHARY FLORES,
+                                                            CHRIS PETERSON, ROSANNA UTANO
+
+
+                                                    Abstract. A numerical semigroup is a submonoid of N with finite com-
+                                                    plement in N. A generalized numerical semigroup is a submonoid of Nd
+                                                    with finite complement in Nd . In the context of numerical semigroups,
+                                                    Wilf’s conjecture is a long standing open problem whose study has led to
+                                                    new mathematics and new ways of thinking about monoids. A natural
+                                                    extension of Wilf’s conjecture, to the class of C-semigroups, was proposed
+                                                    by Garcı́a-Garcı́a, Marı́n-Aragón, and Vigneron-Tenorio. In this paper,
+                                                    we propose a different generalization of Wilf’s conjecture, to the setting
+                                                    of generalized numerical semigroups, and prove the conjecture for several
+                                                    large families including the irreducible, symmetric, and monomial case. We
+                                                    also discuss the relationship of our conjecture to the extension proposed
+                                                    by Garcı́a-Garcı́a, Marı́n-Aragón, and Vigneron-Tenorio.
+
+
+
+
+                                                                                Introduction
+                                              Let S be a submonoid of N. The hole set of S is defined as H(S) = N \ S. If
+                                           H(S) is a finite set then S is called a numerical semigroup. Every numerical
+                                           semigroup S admits a unique, minimal, finite set of generators G(S). Thus,
+                                           there is a unique finite set G(S) such that every element of S is an N-linear
+                                           combination of elements in G(S) while no proper subset of G(S) has the
+                                           same property. Well-known invariants of a numerical semigroup S are e(S) =
+                                           |G(S)|, F (S) = max{k | k ∈ H(S)}, and n(S) = |{s ∈ S | s < F (S)}|.
+                                           For relationships between these and other invariants of numerical semigroups
+                                           see [16]. An intriguing matter of study concerns the conjectured inequality
+                                           e(S)n(S) ≥ F (S) + 1. This inequality is known as Wilf ’s conjecture because
+                                           of its first appearance in [20]. While Wilf’s conjecture has been proved for
+                                           several classes of numerical semigroups (see for instance [7, 8, 14, 18]), it is
+                                           still open in general. The survey [5] is a good reference for the state of the art
+                                           on this long standing open problem.
+                                              1991 Mathematics Subject Classification. 20M14, 06F05, 11D07.
+                                              Key words and phrases. Numerical semigroup, Wilf’s conjecture, monoid, Frobenius semi-
+                                           group, irreducible semigroup, monomial ideal.
+                                               The research that led to the present paper was partially supported by a grant of the group
+                                           GNSAGA of INdAM. DiPasquale, Peterson, and Flores would like to thank the University
+                                           of Messina for its financial support. The research of DiPasquale, Peterson, and Flores was
+                                           also supported in part by NSF grant DMS-1830676.
+                                                                                         1
+2     C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+   A monoid S ⊆ Nd is called a generalized numerical semigroup (GNS) if
+the hole set H(S) = Nd \ S is finite. As in the case where d = 1, a gen-
+eralized numerical semigroup, S, has a unique, minimal, finite set of gener-
+ators, G(S) and we let e(S) = |G(S)|. Additional properties and features
+of generalized numerical semigroups are provided in [3, 4, 9]. A problem
+posed in [9] was to formulate extensions of Wilf’s conjecture to the setting
+of generalized numerical semigroups. A first possible extension was given
+in [11] for a larger class of semigroups called C-semigroups. Their exten-
+sion is quite natural and has the additional feature of depending on a mono-
+mial order. We propose an alternate generalization of Wilf’s conjecture to
+to the setting of generalized numerical semigroups. Suppose x, y ∈ Nd with
+x = (x(1) , . . . , x(d) ) and y = (y (1) , . . . , y (d) ). There is a natural partial order,
+≤ on Nd , by setting x ≤ y if and only if x(i) ≤ y (i) for all i = 1, . . . , d. Using
+this partial order, define n(S) = |{x ∈ S | x ≤ h for some h ∈ H(S)}| and
+c(S) = |{x ∈ Nd | x ≤ h for some h ∈ H(S)}|. With this notation in place,
+we propose the following generalization of Wilf’s conjecture to the setting of
+generalized numerical semigroups:
+Generalized Wilf Conjecture. If S ⊂ Nd is a GNS then e(S)n(S) ≥ dc(S).
+This paper is concerned with motivating the above conjecture, proving it for
+several large classes of generalized numerical semigroups, and contrasting it
+with the extension of Wilf’s conjecture proposed in [11]. Throughout this
+paper we will refer to the above conjecture as the Generalized Wilf Conjecture.
+   In Section 1 we recall the most important properties about irreducible
+generalized numerical semigroups, a class studied in [4]. Furthermore,
+we explain why the Generalized Wilf Conjecture can be considered as a
+generalization of Wilf’s conjecture. In Section 2 we introduce an oper-
+ation called thickening and in Section 3 we use this operation to prove
+that irreducible generalized numerical semigroups satisfy the proposed
+conjecture. In Section 4 we consider the class of monomial semigroups, i.e.
+semigroups satisfying the statistic n(S) = 1, and we show that elements
+in this class also satisfy the Generalized Wilf Conjecture. In Section 5 we
+compare our proposed extension of Wilf’s conjecture with the one given
+in [11]. The last two sections are devoted to providing additional compu-
+tational evidence for the Generalized Wilf Conjecture and concluding remarks.
+
+
+    1. Frobenius, irreducible, and symmetric semigroups and the
+                     Generalized Wilf Conjecture
+  In this section, we discuss Frobenius and irreducible generalized numerical
+semigroups as introduced in [4]. We motivate our statement of the Generalized
+Wilf Conjecture by considering how Wilf’s conjecture can be extended to
+Frobenius semigroups, and we prove the Generalized Wilf Conjecture for a
+             A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                     3
+
+certain class of Frobenius semigroups. We also fix the basic notation and
+vocabulary that will be used throughout the paper.
+   Throughout the paper, S refers to a generalized numerical semigroup. The
+set of pseudo-Frobenius elements of S is P F (S) = {h ∈ H(S) | h + S ⊂ S}
+while the set of special gaps is EH(S) = {h ∈ P F (S) | 2h ∈ S}. S is called
+irreducible if it is not possible to express S as the intersection of two larger
+generalized numerical semigroups. We have the following theorems.
+Theorem 1.1 ([4], Theorem 2.9). Let S ⊆ Nd be a GNS. Then the following
+statements are equivalent:
+    (1) |P F (S)| = 1.
+    (2) P F (S) = {f} and f has at least one odd component.
+    (3) There exists an f ∈ H(S) such that f − h ∈ S for all h ∈ H(S).
+
+Theorem 1.2 ([4], Theorem 2.10). Let S ⊆ Nd be a GNS. Then the following
+statements are equivalent:
+    (1) P F (S) = {f, 2f }.
+    (2) There exists an f ∈ H(S), with even components, such that f − h ∈ S
+        for all h ∈ H(S) r { 2f }.
+Definition 1.3. S is symmetric if it satisfies the conditions of Theorem 1.1.
+S is pseudo-symmetric if it satisfies the conditions of Theorem 1.2. In both
+cases EH(S) = {f}.
+Definition 1.4. If there exists a unique maximal element f ∈ H(S), with
+respect to the natural partial order in Nd , then we say that S is Frobenius
+with Frobenius element f. We say that (S, f) is a Frobenius GNS.
+Theorem 1.5 ([4]). Let S ⊆ Nd .
+     1) S is irreducible if and only if |EH(S)| = 1.
+     2) S is symmetric if and only if there exists f ∈ H(S) with 2|H(S)| =
+        (f (1) + 1)(f (2) + 1) · · · (f (d) + 1).
+     3) S is pseudo-symmetric if and only if there exists f ∈ H(S) with
+        2|H(S)| − 1 = (f (1) + 1)(f (2) + 1) · · · (f (d) + 1).
+In each case, (S, f) is a Frobenius GNS where in 1), we assume EH(S) = {f}.
+
+ Recall that S ⊂ Nd has a unique finite set of minimal generators (see [3]).
+We will use the following notation throughout the paper:
+Definition 1.6. Given a generalized numerical semigroup S ⊂ Nd we define
+     • G(S) = the set of minimal generators of S
+     • H(S) = Nd \ S
+     • C(h) = {x ∈ Nd | x ≤ h}
+     • C(S) = {x ∈ Nd | x ≤ h for some h ∈ H(S)}
+     • N (h) = {x ∈ S | x ≤ h}
+4     C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+      • N (S) = {x ∈ S | x ≤ h for some h ∈ H(S)}
+      • H(h) = {x ∈ H(S) | x ≤ h}
+      • n(S) = |N (S)|, c(S) = |C(S)|, g(S) = |H(S)|, and e(S) = |G(S)|
+    Consider the map:
+                  Ψh : N (h) → H(h) defined by Ψh (s) = h − s.
+It is elementary to show that Ψh is well defined and injective. As a conse-
+quence, |N (h)| ≤ |H(h)| ≤ |H(S)|.
+Proposition 1.7. Let S ⊆ Nd be a symmetric GNS with Frobenius element
+f. Then e(S)n(S) ≥ d(f (1) + 1) · · · (f (d) + 1).
+Proof. Since S is Frobenius, we have |H(f)| = |H(S)|, |N (f)| = |N (S)|, and
+|C(f)| = |C(S)|. Since S is symmetric, we have 2|H(S)| = (f (1) + 1)(f (2) +
+1) · · · (f (d) + 1) = |C(f)| = |C(S)| = |N (S)| + |H(S)|. This implies that
+n(S) = |N (S)| = |H(S)|. Since e(S) ≥ 2d by [11, Theorem 11], we have
+e(S)n(S) ≥ 2d|H(S)| = d(f (1) + 1) · · · (f (d) + 1) (by Theorem 1.5).     
+   Let S be a symmetric numerical semigroup with Frobenius number F (S),
+then by Proposition 1.7 with d = 1, S satisfies e(S)n(S) ≥ F (S) + 1. This
+inequality is known as Wilf’s conjecture and has been shown to be satisfied
+by several classes of numerical semigroups. In general, the conjecture is wide
+open and is one of the long standing open problems in the study of numerical
+semigroups. The proposition above suggests a straightforward generalization
+for the Wilf conjecture for Frobenius generalized numerical semigroups.
+Conjecture 1.8. (The Generalized Wilf Conjecture for Frobenius GNS) Let
+(S, f) be a Frobenius GNS in Nd . Then e(S)n(S) ≥ d(f (1) + 1) · · · (f (d) + 1).
+    Observe that, if S ⊆ Nd is a GNS and h ∈ H(S) then
+         |C(h)| = |N (h)| + |H(h)| = (h(1) + 1)(h(2) + 1) · · · (h(d) + 1).
+   The key idea in the previous conjecture is to substitute the value F (S) + 1,
+for numerical semigroups, with the cardinality of the set C(f) in the case of
+Frobenius generalized numerical semigroups (S, f), for which there exists a
+unique Frobenius element. However there are more general situations and
+F (S) + 1 may be replaced in a different way. Note that if the GNS is a (S, f)
+Frobenius GNS then
+                    |C(S)| = |C(f)| = (f (1) + 1) · · · (f (d) + 1).
+|C(S)| is known as the conductor if S is a numerical semigroup.
+Lemma 1.9. Let S ⊆ Nd be a GNS of genus g(S). Then
+  (1) |C(S)| = |H(S)| + |N (S)|.
+  (2) (h(1) + 1) · . . . · (h(d) + 1) ≤ |C(S)| for every h ∈ H(S).
+Proof. Trivial.                                                                
+              A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                           5
+
+Example 1.10. In Figure 1), we consider the generalized numerical semi-
+group S = N2 \ {(0, 1), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4), (2, 1), (3, 0), (3, 2)}.
+The minimal system of generators of S is the set G(S)                                 =
+{(2, 0), (5, 0), (0, 2), (0, 3), (1, 5), (1, 6), (3, 1), (4, 1)}. The holes of S,
+marked black in Figure 1), determine the red region C(S) in the fig-
+ure. The elements of S lying in the red region are the elements of
+N (S) = {(0, 0), (2, 0), (3, 1), (0, 2), (2, 2), (0, 3), (0, 4)} (marked by a circle).
+We have n(S) = |N (S)| = 7, e(S) = |G(S)| = 8, C(S) is the disjoint union of
+H(S) and N (S), and c(S) = |C(S)| = 16. Note that for any h ∈ H(S) we
+have (h(1) + 1)(h(2) + 1) ≤ 16.
+
+                      y
+
+                     5
+
+                     4
+
+                     3
+
+                     2
+
+                     1
+
+
+                     O        1      2      3      4     5      x
+
+
+      Figure 1. The generalized numerical semigroup in Example 1.10.
+
+   If we let c(S), for generalized numerical semigroups, play the role of F (S)+1
+in numerical semigroups, we can extend Conjecture 1.8 to arbitrary generalized
+numerical semigroups as follows.
+Generalized Wilf Conjecture. If S ⊆ Nd then e(S)n(S) ≥ d c(S)
+Remark 1.11. The Generalized Wilf Conjecture can also be stated for the class
+of C-semigroups considered in [11]. For readability (and to aid intuition) we
+save discussion of this for a future paper.
+
+                      2. Multiplicity and thickenings
+  A crucial concept for numerical semigroups is multiplicity. There is a natural
+way to define this notion for generalized numerical semigroups which we will
+use to verify the Generalized Wilf Conjecture for large classes of generalized
+numerical semigroups.
+6     C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+Definition 2.1. Let S ⊂ Nd be a generalized numerical semigroup. Let
+M (S)∗ = {h ∈ H(S) | C(h) ∩ S = {0}}. Equivalently, M (S)∗ consists of
+all non-zero x ∈ Nd satisfying that 0 is the only element of S less than or
+equal to x in the natural partial order on Nd . Following [12], we call the ele-
+ments of M (S)∗ the fundamental holes of S. Let M (S) = M (S)∗ ∪ {0}. The
+multiplicity of S is defined as m(S) = |M (S)|.
+Lemma 2.2. The set M (S) is the minimal subset of Nd satisfying that every
+x ∈ Nd can be written as x = m + s, where m ∈ M (S) and s ∈ S.
+Proof. We first prove that every x ∈ Nd can be written as x = m + s, where
+m ∈ M (S) and s ∈ S. Suppose x ∈ Nd . Let s be a maximal element of S
+(under the natural partial order on Nd ) so that s ≤ x. Write x = s + (x − s);
+clearly x − s ∈ Nd since s ≤ x. We prove that x − s ∈ M (S). If x − s ∈/ M (S)
+then there is some s′ ∈ S with s′ 6= 0 so that s′ ≤ x−s. But then s < s+s′ ≤ x,
+contradicting how s was chosen. So x − s ∈ M (S) and x = s + (x − s) gives a
+decomposition of the desired form.
+   Now suppose that T ⊂ Nd satisfies that every x ∈ Nd can be written as
+x = s + t for some s ∈ S and t ∈ T . Suppose that m ∈ M (S). Then
+m = s + t for some s ∈ S, t ∈ T . Since the only element of S less than m is
+0, we have m = 0 + t = t. Thus M (S) ⊆ T .                                   
+Remark 2.3. Even when S has infinitely many holes, the set of fundamental
+holes is finite (see [12]). From an algebraic perspective this is explained by the
+fact that the integral closure of a ring is module finite over the ring.
+Lemma 2.4. Suppose S ⊂ Nd is a generalized numerical semigroup. Then
+c(S) ≤ m(S)n(S).
+Proof. Let ≺ be any total order on Nd which refines the natural partial order.
+Define a map ψ≺ : Nd → M (S)×S as follows: for x ∈ Nd , select s = max≺ {t ∈
+S | t ≤ x}. As in the proof of Lemma 2.2, x − s ∈ M (S). Since ≺ is a total
+order, the decomposition x = s + (x − s) chosen in this way is unique. Define
+ψ≺ (x) = (x − s, s). Clearly this is a well-defined injection.
+  Now restrict ψ≺ to the subset C(S) = {x ∈ Nd : x ≤ h for some h ∈ H(S)}.
+The largest s ∈ S so that s  x also is in C(S). This gives an injection ψ≺ :
+C(S) → M (S) × S ∩ C(S). We observe that c(S) = |C(S)|, m(S) = |M (S)|,
+and |S ∩ C(S)| = n(S), which concludes the proof.                           
+Definition 2.5. We say a generalized numerical semigroup S has minimal
+multiplicity if c(S) = m(S)n(S). In this case every x ∈ C(S) can be written
+uniquely as x = m + s, where m ∈ M (S) and s ∈ S.
+    In the following, S ∗ denotes S \ 0.
+Definition 2.6. Write e1 , . . . , ed+1 for the standard semigroup generators of
+Nd+1 and consider the semigroup isomorphic to Nd inside Nd+1 generated by
+{e1 , . . . , ed+1 } \ ei for some i. By abuse of notation we refer to the latter
+               A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                                   7
+
+semigroup as Nd . Suppose S ⊂ Nd is a semigroup. The k-thickening of S ⊂ Nd
+along axis i in Nd+1 is the semigroup Tk (S, i) ⊂ Nd+1 defined as
+         Tk (S, i) = S ∪ (ei + S) ∪ · · · ∪ (kei + S) ∪ ((k + 1)ei + Nd+1 ).
+Remark 2.7. If S ⊆ Nd is a GNS then T0 (S, i) corresponds to embedding S in
+Nd+1 in the coordinate hyperplane xi = 0.
+Proposition 2.8. Suppose S ⊂ Nd is a semigroup with minimal generating
+set G(S), S-module generators M (S), and multiplicity m(S). The minimal
+generating set of Tk (S, i) ⊂ Nd+1 is
+                          {ei } ∪ G(S) ∪ ((k + 1)ei + M (S)∗ ),
+where M (S)∗ is the set of fundamental holes of S.
+Proof. We first show that any x ∈ Tk (S, i) can be written in terms of the
+prescribed generators. First, if x ∈ jei + S for some 0 ≤ j ≤ k, then clearly
+x is the sum of jei and some number of elements of G(S). Now suppose
+x = (k +1)ei +n for some n ∈ Nd+1 . By Lemma 2.2, there is some m ∈ M (S),
+s ∈ S so that n = m + s. Hence x can be written as a sum of (k + 1)ei , m, and
+some number of generators of S. For minimality, clearly ei and G(S) cannot
+be removed from the generating set. If any element of (k + 1)ei + M (S)∗
+is removed from the generating set, then Lemma 2.2 guarantees that all of
+(k + 1)ei + Nd+1 will not be generated.                                      
+Corollary 2.9. Suppose S ⊂ Nd is a semigroup. Then e(Tk (S, i)) = e(S) +
+m(S), n(Tk (S, i)) = (k + 1)n(S), and c(Tk (S, i)) = (k + 1)c(S).
+Proposition 2.10. If S satisfies the Generalized Wilf Conjecture (dc(S) ≤
+n(S)e(S)) then so does Tk (S, i). Moreover, if S has minimal multiplicity and
+satisfies dc(S) = n(S)e(S), then (d + 1)c(Tk (S, i)) = n(Tk (S, i))e(Tk (S, i)).
+Proof. By Corollary 2.9, (d + 1)c(Tk (S, i)) = (k + 1)(dc(S) + c(S)) and
+n(Tk (S, i))e(Tk (S, i)) = (k + 1)n(S)(e(S) + m(S)). Thus it suffices to show
+that dc(S) + c(S) ≤ n(S)e(S) + n(S)m(S), with equality if dc(S) = n(S)e(S)
+and c(S) = n(S)m(S). This follows from Lemma 2.4 and our assumption that
+S satisfies dc(S) ≤ n(S)e(S).                                               
+Remark 2.11. By Proposition 2.10, it suffices to prove the Generalized Wilf
+Conjecture for semigroups which are not of the form Tk (S, i) for a semigroup
+S of strictly smaller dimension.
+  Thickening is a process that can be iterated any number of times. We use
+the following notation.
+Definition 2.12. Let S ⊂ Nd be a GNS and suppose Nd is embedded in
+Nd+t = SpanN {e1 , . . . , ed+t } along the axes ei1 , . . . , eid and put {ej1 , . . . , ejt } =
+{e1 , . . . , ed+t } \ {ei1 , . . . , eid }. Consider the iterative sequence of thicken-
+ings S1 = Tk1 (S, j1 ), S2 = Tk2 (S1 , j2 ), . . . , St = Tkt (St−1 , jt ). We write
+8     C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+Tk1 ,...,kt (S, j1 , . . . , jt ) for St . If k1 = · · · = kt = k, then we simply write
+Tk (S, j1 , . . . , jt ) for St .
+Remark 2.13. In the sequence S1 , . . . , St constructed in Definition 2.12, order
+does not matter. Thus, once the axis directions j1 , . . . , jt are chosen, there is
+a unique way to iteratively thicken S along these axis directions.
+   Applying Proposition 2.10 repeatedly, we see that if S is a semigroup which
+satisfies the Generalized Wilf Conjecture, then Tk1 ,...,kt (S, ej1 , . . . , ejt ) also
+satisfies the Generalized Wilf Conjecture. We now consider a special case of
+iterative thickening; this is the case when k = 0 for each step.
+   Let A be a subset of Nd , denote by SpanR (A) the R-vector subspace of
+R spanned by the elements of A. Recall that a vector subspace of Rd is
+  d
+
+a coordinate linear space if it is spanned by a subset of the standard basis
+{e1 , e2 , . . . , ed }. The results in the second part of this section are inspired by
+the following proposition.
+Proposition 2.14 ([9], Proposition 5.2). Let S ⊆ Nd be a GNS and H(S) the
+set of its holes. Then SpanR (H(S)) is a coordinate linear space.
+    We will use the following notation:
+      • Sg,d is the set of all GNS with genus g in Nd .
+          (r)
+      • Sg,d = {S ∈ Sg,d | dim(SpanR (H(S))) = r}.
+                                  (r)
+Definition 2.15. Let S ∈ Sg,d .
+     (1) Put Axes(S) = {k ∈ {1, 2, . . . , d} | for all h ∈ H(S), h(k) = 0}, where
+         h(k) is the k-th coordinate of h ∈ Nd .
+     (2) Set {i1 , i2 , . . . , ir } = {1, 2, . . . , d} \ Axes(S) and put ej = eij for j =
+         1, . . . , r. By abuse of notation we write Nr for the sub-monoid of Nd
+         generated by e1 , . . . , er .
+     (3) We define S = Nr ∩ S.
+
+Lemma 2.16. The semigroup S in Definition 2.15 is a generalized numerical
+semigroup of SpanR (H(S)) ∩ Nd ∼
+                               = Nr .
+Proof. Proposition 2.14 shows that SpanR (H(S)) ∩ Nd ∼   = Nr (by abuse of
+notation we refer to SpanR (H(S)) ∩ Nd as Nr ). Since |Nd \ S| is finite, so is
+|Nr \ S|. Hence S is a generalized numerical semigroup in Nr .               
+Lemma 2.17. The following are equivalent:
+                (r)
+     (1) S ∈ Sg,d
+                                  (r)
+     (2) There is some S ′ ∈ Sg,r ⊂ Nr so that S = T0 (S ′ , Axes(S)).
+Proof. (1)⇒(2): Suppose that SpanR (H(S)) = Span{ei1 , . . . , eir } and
+                                           (r)
+Axes(S) = {j1 , . . . , jd−r }. Then S ∈ Sg,r and S = S ∪ (ej1 + Nr+1 ) ∪ (ej2 +
+Nr+2 ) ∪ · · · ∪ (ejd−r + Nd ) = T0 (S, Axes(S)).
+                   A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                                    9
+
+                                                                                         (r)
+   (2)⇒(1):     If S = T0 (S ′ , Axes(S)) for some S ′ ∈ Sg,r , then
+dim(SpanR (H(S))) = dim(SpanR (H(S ′ ))) = r. Since 0-thickenings do not
+                   (r)
+effect genus, S ∈ Sg,d .                                              
+
+Example 2.18. Let S = N5 \ {(0, 0, 0, 1, 0), (0, 0, 0, 2, 0), (0, 1, 0, 0, 0),
+(0, 1, 0, 3, 0)}.        The set of minimal generators of S is G(S) =
+{(1, 0, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 0, 1), (1, 0, 0, 1, 0), (0, 1, 0, 1, 0), (0, 0, 1, 1, 0),
+(0, 0, 0, 1, 1), (0, 0, 0, 3, 0), (1, 0, 0, 2, 0), (0, 1, 0, 2, 0), (0, 0, 1, 2, 0), (0, 0, 0, 2, 1),
+(0, 0, 0, 5, 0), (0, 0, 0, 4, 0), (1, 1, 0, 0, 0), (0, 1, 1, 0, 0), (0, 1, 0, 0, 1), (0, 2, 0, 0, 0),
+(0, 2, 0, 1, 0), (0, 3, 0, 0, 0)}. Furthermore e(S) = 20 and g(S) = 4. In this case
+Axes(S) = {1, 3, 5} and i1 = 2, i2 = 4. With the previous construction we
+have S = N2 \ {(0, 1), (0, 2), (1, 0), (1, 3)}. The set of minimal generators of
+S is G(S) = {(1, 1), (0, 3), (1, 2), (0, 5), (0, 4), (2, 1), (2, 0), (3, 0)}. So e(S) = 8.
+Notice that M (S) = {(0, 0), (0, 1), (0, 2), (1, 0)} and m(S) = 4. If we iterate
+Proposition 2.8 three times, we see how G(S) is obtained from G(S).
+                                      (r)                                 (r)
+Corollary 2.19. Let S ∈ Sg,d and suppose that S ∈ Sg,r satisfies the Gen-
+eralized Wilf Conjecture. Then S satisfies the Generalized Wilf Conjecture.
+Moreover, if S has minimal multiplicity and satisfies the Generalized Wilf
+Conjecture with equality, then so does S.
+Proof. This is immediate from Lemma 2.17 and Proposition 2.10.                                     
+
+     3. the Generalized Wilf Conjecture for Irreducible GNS
+   Proposition 1.7 shows that all symmetric generalized numerical semigroups
+satisfy the Generalized Wilf Conjecture. Now we show that actually this occurs
+for all irreducible GNS. The proof of the conjecture for pseudo-symmetric GNS
+requires some preliminary results and Corollary 2.19.
+Lemma 3.1. Let S ⊆ Nd be an irreducible GNS such that e(S) = 2d. Then
+S is symmetric.
+Proof. If e(S) = 2d then by [3, Theorem 2.8] it follows that S = hAi with
+A = {e1 , . . . , ei−1 , ei+1 , . . . , ed , aei , bei | i ∈ {1, . . . , d}, 1 < a < b ∈ N \
+{0}, GCD(a, b) = 1} ∪ {ei + h(j) ej | j ∈ {1, . . . , d} \ {i}, h(j) ∈ N \ {0}}.
+Observe that a and b generate a numerical semigroup in the i-th axis. We
+distinguish two cases:
+1) a = 2. In such a case H(h2, bi) = {1, 3, 5, . . . , b − 2} and by a simple
+argument we see that H(S) is the set:
+                                                                                         
+         X                                                                               
+    hei +      lj ej | h ∈ H(h2, bi), lj ∈ {0, . . . , h(j) − 1}, j ∈ {1, . . . , d} \ {i} .
+                                                                                         
+            j6=i
+
+Moreover S is a Frobenius GNS with Frobenius element f = (b − 2)ei +
+P        (j) − 1)e and genus g(S) = b−1
+                                        Q       (j)
+  j6=i (h         j                  2    j6=i h . By Theorem 1.5, S is
+10    C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+symmetric.
+2) a > 2. In such a case we show that S is not a Frobenius GNS,
+so it is not irreducible. This will prove the claim of this lemma. Let
+F = ab − a − b P        be the Frobenius number of ha, bi and consider the ele-
+ment h = F ei + j6=i (h(j) − 1)ej . We show that h is a maximal element
+in H(S) with respect to the natural partial order in Nd . First we prove
+that h ∈ H(S). If not, h ∈ hAi and since h                        (j)    / Nd for all
+                                                    P− (ei + h ej ) ∈
+j ∈ {1, . . . , d} \ {i}, then h = λ1 aei + λ2 bei + j6=i µj ej , with λ1 , λ2 , µj ∈ N.
+But this implies F = λ1 a + λ2 b that is a contradiction. So h ∈ H(S), in
+order to prove that it is a maximal hole it suffices to prove that h + ek ∈ S
+for all k ∈ {1, . . . , d}.PIt is obvious that h + ei ∈ S. So let k 6= i, then
+h + ek = (F − 1)ei + j6=i,k (h(j) − 1)ek + ei + h(k) ek . Since ha, bi is a sym-
+metric numerical semigroup, F − 1 ∈ ha, bi, hence (F − 1)ei ∈ S. Therefore
+h + ek ∈ S and h is maximal in H(S). It remains to prove that there exists
+an element in H(S) not comparable with h. Consider x = 2ei + h(k) ek with
+k 6= i. Obviously x  h, moreover one can see by a simple argument that
+x ∈ H(S). This concludes the proof.                                                   
+Remark 3.2. The proof of the previous Lemma shows actually a stronger
+result: If S ⊆ Nd is a GNS with e(S) = 2d, then S is Frobenius if and only if
+S is symmetric.
+   For the claim and the proof of the following Lemma we use the same notation
+of the previous section.
+                            (r)             (r)
+Lemma 3.3. Let S ∈ Sg,d and S ∈ Sg,r be as in Definition 2.15. Then the
+following hold:
+    (1) If S is symmetric then S is symmetric.
+    (2) If S is pesudo-symmetric then S is pseudo-symmetric.
+
+Proof. Let {1, 2, . . . , d} \ Axes(S) = {i1 , i2 , . . . , ir }. Suppose S is symmetric
+or pseudo-symmetric and let f = (f (1) , . . . , f (d) ) be the Frobenius element of
+           Q                     Q
+S. Then di=1 (f (i) + 1) = rk=1 (f (ik ) + 1) since for j ∈ Axes(S) we have
+f (j) + 1 = 1. But f = (f (i1 ) , . . . , f (ir ) ) is the Frobenius element of S. So
+both the statements follow easily from Theorem 1.5 and the fact that g(S) =
+g(S).                                                                                 
+Lemma 3.4. Let S ⊆ Nd be a GNS. Then the following hold:
+                                  (r)
+     (1) If g(S) < d then S ∈ Sg,d for some r < d. In particular g(S) ≥ r.
+                                  (d)
+     (2) If g(S) = d and S ∈ Sg,d then S is not pseudo-symmetric.
+
+Proof. The first statement is quite easy, considering that a vector space of
+dimension r is spanned by exactly r independent vectors. To prove the second
+statement, suppose that (S, f ) is a pseudo-symmetric GNS. Then f /2, f ∈
+                      A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                       11
+
+H(S), so S must have at least d + 1 holes to have d linearly independent holes.
+It follows that if g(S) = d then S is not pseudo-symmetric.                  
+Theorem 3.5. Let S ⊆ Nd be a pseudo-symmetric GNS. Then S satisfies the
+Generalized Wilf Conjecture.
+Proof. Let g = g(S). We know that S has Frobenius element f =
+(f (1) , . . . , f (d) ) and, by Theorem 1.5 (2), we have 2g − 1 = (f (1) + 1) · · · (f (d) +
+1) = c(S). So it suffices to prove that e(S)n(S) ≥ d(2g − 1). If S is pseudo-
+symmetric then, by the map Ψf , g − 1 = |H(f)| − 1 = |N (f)| = n(S). Fur-
+thermore e(S) ≥ 2d + 1 by Lemma 3.1. So e(S)n(S) ≥ (2d + 1)(g − 1) =
+d(2g − 1) + g − (d + 1), in particular if g ≥ d + 1 we conclude. Now consider
+                    (r)                                       (d)
+that S ∈ Sg,d with r ≤ d. If r = d we have S ∈ Sg,d , then by Lemma 3.4
+we have that S is not pseudo-symmetric, a contradiction. If r < d then we
+                             (r)
+can consider S ∈ Sg,r and by Lemma 3.3 it is pseudo symmetric. Moreover
+g(S) ≥ r hence by a similar argument we have that S satisfies the Generalized
+Wilf Conjecture. By Corollary 2.19 the same holds for S.                                    
+   Combining the previous theorem with Proposition 1.7 we can state the
+following general result:
+Theorem 3.6. Let S ⊆ Nd be an irreducible GNS. Then S satisfies the Gen-
+eralized Wilf Conjecture.
+
+                                4. Monomial Semigroups
+  In this section we prove that generalized numerical semigroups satisfying
+n(S) = 1 satisfy the Generalized Wilf Conjecture. We do this by exploiting
+a connection between generalized numerical semigroups with n(S) = 1 and
+monomial ideals. We assume some familiarity with commutative algebra.
+Definition 4.1. Let R = k[x1 , . . . , xd ] and suppose M is a graded R-module.
+If M has finite dimension as a k-vector space then we say that M is zero-
+dimensional and set ℓ(R/I) = dimk M . If I is a homogeneous ideal of R and
+R/I is zero-dimensional, then we simply say I is zero-dimensional.
+Remark 4.2. The disconnect between calling M zero-dimensional while the
+dimension of M as a k-vector space is positive is an unfortunate side effect
+of using dimension to refer to both the Krull dimension of M (which is zero)
+and the dimension of M as a k-vector space (which is positive).
+    Throughout this section, if α = (α(1) , . . . , α(d) ) ∈ Nd , then xα means
+xα1 1 xα2 2 · · · xαd d .
+Proposition 4.3. Suppose S ⊂ Nd is a set containing 0, and S ∗ = S \ {0}.
+The following are equivalent.
+   (1) S is a generalized numerical semigroup with n(S) = 1.
+12     C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+      (2) S ∗ consists of the exponent vectors of the monomials in a zero-
+          dimensional monomial ideal I ⊂ k[x1 , . . . , xd ] (where k is any field).
+Proof. (1)⇒(2): In the polynomial ring k[x1 , . . . , xd ], consider the ideal I =
+hxα | α ∈ S ∗ i. We claim that if xβ is a monomial and xβ ∈ I, then β ∈ S ∗ .
+To see this, notice that xβ ∈ I means xα | xβ for some α ∈ S ∗ . In other
+words α ≤ β in the natural partial order. If β ∈    / S ∗ then n(S) ≥ 2 since α
+would contribute to the set N (S) = {s ∈ S : s ≤ h for some h ∈ H(S)} whose
+cardinality is n(S). Hence β ∈ S ∗ . It follows that S ∗ is exactly the set of the
+exponent vectors of the monomials in the ideal I. Since Nd \ S ∗ is finite, I is
+zero-dimensional.
+(2)⇒(1): Suppose I is a zero-dimensional monomial ideal, and S ∗ = {α     α ∈ Nd |
+  α                              α   β
+x ∈ I}. Since I is an ideal, if x , x ∈ I, then x α +β ∈ I and hence α +β ∈ S ∗ .
+                       ∗
+Thus if we take S = S ∪ {0}, S is a semigroup. Moreover, if xα ∈      / I, then xα
+                                     β                             d
+is not divisible by any monomial x ∈ I, hence the set {n ∈ N | n ≤ α } does
+not contain any elements of S ∗ . It follows that n(S) = 1. Also, Nd \ S is finite
+since I is zero-dimensional.                                                     
+     In view of Proposition 4.3, we make the following definition.
+Definition 4.4. If S is a generalized numerical semigroup satisfying n(S) = 1
+then we call S a monomial semigroup and we call the ideal I = hxα | α ∈ S ∗ i
+the ideal corresponding to S.
+Lemma 4.5. If S ⊂ Nd is a monomial semigroup and I ⊂ R = k[x1 , . . . , xd ]
+is the ideal corresponding to S, then e(S) = ℓ(I/I 2 ) and c(S) = ℓ(R/I).
+Proof. It is well-known that a minimal generating set for S is provided by
+S ∗ \ (S ∗ + S ∗ ). We can identify S ∗ with the monomials in I and S ∗ + S ∗ with
+the monomials in I 2 . It follows that S ∗ \ (S ∗ + S ∗ ) can be identified with the
+monomials in I but not in I 2 . These form a k-vector space basis for I/I 2 .
+Hence e(S) = |S ∗ \ (S ∗ + S ∗ )| = ℓ(I/I 2 ).
+   Recall c(S) = |C(S)|, and C(S) = {n ∈ Nd | n ≤ h for some h ∈ H(S)}.
+Clearly the set C(S) can be identified with monomials not in I. These form a
+basis for R/I, hence c(S) = ℓ(R/I).                                               
+Example 4.6. Let g = 3 and d = 2. Consider the GNS S = N2 \
+{(0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (3, 0)}, which corresponds
+to the monomial ideal I ⊂ k[x, y] generated by all monomials in two vari-
+ables of degree at least four. The minimal set of generators is G(S) =
+{(0, 4), (0, 5), (0, 6), (0, 7), (4, 0), (5, 0), (6, 0), (7, 0), (1, 3), (1, 4), (1, 5), (1, 6),
+(2, 2), (2, 3), (2, 4), (2, 5), (3, 1), (3, 2), (3, 3), (3, 4), (4, 1), (4, 2), (4, 3), (5, 1),
+(5, 2), (6, 1)}; these are the exponent vectors of monomials in I but not in I 2 .
+Figure 2 provides a graphical view of this GNS – black points are the holes of
+the GNS, while the red points are the minimal generators.
+Theorem 4.7 (The Generalized Wilf Conjecture for Monomial Semigroups).
+If S is a monomial semigroup, then dc(S) ≤ e(S). Equivalently (by
+              A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                           13
+
+
+               y
+
+               7
+
+               6
+
+               5
+
+               4
+
+               3
+
+               2
+
+               1
+
+
+               O        1      2      3     4      5      6      7      x
+
+
+                   Figure 2. The semigroup in Example 4.6
+
+Lemma 4.5), if I ⊂ R = k[x1 , . . . , xd ] is a zero-dimensional monomial ideal,
+then dℓ(R/I) ≤ ℓ(I/I 2 ).
+Proof. We proceed by induction on the ambient dimension d and ℓ(R/I) =
+c(S). If d = 1, then I = hxk i and I 2 = hx2k i, so dℓ(R/I) = k = ℓ(I 2 /I).
+Now suppose d > 1 and R = k[x1 , . . . , xd ]. If I ⊂ R is a monomial ideal
+so that ℓ(R/I) = 1 then I = hx1 , . . . , xd i and I/I 2 ∼ = Spank {x1 , . . . , xd }, so
+     2
+ℓ(I/I ) = d = d · ℓ(R/I). Now suppose that I is a monomial ideal in R
+and that the proposed inequality holds for all monomial ideals in less than d
+variables and all monomial quotients of length less than ℓ(R/I). For simplicity
+we write y = xd and put R = R/hyi ∼  = k[x1 , . . . , xd−1 ], I = (I + hyi)/hyi ⊂ R.
+We consider the short exact sequence
+                             R ·y R       R    ∼ R
+(1)                   0→         −
+                                 →   →         =   → 0.
+                            I :y   I   I + hyi   I
+From (1) we get ℓ(R/I) = ℓ(R/(I : y)) + ℓ(R/I). We always have the con-
+tainment I ⊂ I : y. Furthermore the containment is always proper since I
+is zero-dimensional, so ℓ(R/(I : y)) < ℓ(R/I). By the induction hypothesis,
+we thus have dℓ(R/(I : y)) ≤ ℓ((I : y)/(I : y)2 ). Since R involves one less
+                                            2
+variable, we also have (d − 1)ℓ(R/I) ≤ ℓ(I/I ) by induction. Hence
+                                                                            2
+ dℓ(R/I) = dℓ(R/(I : y)) + dℓ(R/I) ≤ ℓ((I : y)/(I : y)2 ) + ℓ(I/I ) + ℓ(R/I).
+14    C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+To complete the induction, it suffices to prove
+                                             2
+(2)             ℓ((I : y)/(I : y)2 ) + ℓ(I/I ) + ℓ(R/I) ≤ ℓ(I/I 2 ).
+We now simplify (2). Using the identity y(I : y) = I ∩ hyi, there is a short
+exact sequence
+                 I : y ·y I      I       ∼  I + hyi ∼ I
+            0→          −
+                        → 2 → 2          = 2        = 2 → 0,
+                 I2 : y   I  I + I ∩ hyi   I + hyi    I
+                                                         2
+which yields ℓ(I/I 2 ) = ℓ((I : y)/(I 2 : y)) + ℓ(I/I ). Plugging this into the
+right hand side of (2) and simplifying, we rewrite (2) as:
+(3)              ℓ((I : y)/(I : y)2 ) + ℓ(R/I) ≤ ℓ((I : y)/(I 2 : y)).
+Finally, notice that (I 2 : y) ⊂ (I : y)2 . From the short exact sequence
+                            (I : y)2   I:y     I :y
+                      0→             → 2   →          →0
+                             I2 : y   I :y   (I : y)2
+we get ℓ((I : y)/(I 2 : y)) − ℓ((I : y)/(I : y)2 ) = ℓ((I : y)2 /(I 2 : y)). So we can
+rewrite (3), hence also (2), as:
+                                                   
+                                 R           (I : y)2
+(4)                           ℓ       ≤ℓ                .
+                                  I           I2 : y
+We prove (4) in Lemma 4.8, completing the induction and the proof.                  
+Lemma 4.8. Suppose I ⊂ R = k[x1 , . . . , xd−1 , y] is a zero-dimensional mono-
+mial ideal and put R = R/hyi ∼
+                             = k[x1 , . . . , xd−1 ] and I = (I + hyi)/hyi ⊂ R.
+Then                                           
+                            R           (I : y)2
+                         ℓ      ≤ℓ                   .
+                            I             I2 : y
+Proof. We first prove that I 2 : y = I(I : y). If m is a monomial in I 2 : y
+then ym = f g for some monomials f, g ∈ I. Hence y | f or y | g; without loss
+assume f = yf ′ . Then m = f ′ g ∈ I(I : y). Conversely if m ∈ I(I : y) then
+m = f g where f ∈ I and g ∈ I : y. Then my = f (gy) ∈ I 2 .
+   Now we prove the inequality by producing an injective map φ from the
+canonical basis of R/I into (I : y)2 /(I 2 : y). The canonical basis for R/I
+consists of monomials in the variables x1 , . . . , xd−1 which are not in I, and
+the canonical basis for (I : y)2 /(I 2 : y) consists of monomials in the variables
+x1 , . . . , xd−1 , y which are in (I : y)2 but not in (I 2 : y).
+   Let m be a monomial in R/I, which we view as a monomial in R without
+the y variable. Since I 2 : y has finite colength, y k m ∈ (I 2 : y) for all k ≫ 0.
+Let t = min{k : y k m ∈ (I 2 : y)}. We claim that y t−1 m ∈ (I : y)2 , as follows.
+Since y t m ∈ (I 2 : y) = I(I : y), y t m = ab where a ∈ I and b ∈ (I : y). Suppose
+y ∤ a. Then y t | b, so b = y t b′ and m = ab′ ∈ I, a contradiction since m ∈  / I.
+Hence y|a so a = ya′ for some a′ ∈ (I : y). Thus y t−1 m = a′ b ∈ (I : y)2 .
+              A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                           15
+
+  Now we define the map φ : R/I → (I : y)2 /(I 2 : y). Given m ∈ R/I (re-
+garded as a monomial in R not including the variable y), let φ(m) = y t−1 m,
+where t is the smallest integer such that y t m ∈ (I 2 : y). By the above argu-
+ment, φ(m) ∈ (I : y)2 but not in (I 2 : y). The map φ is clearly injective, so
+we are done.                                                                 
+
+Remark 4.9. There is a geometric interpretation of the inequality dℓ(R/I) ≤
+ℓ(I/I 2 ) if I is a zero-dimensional monomial ideal which is the initial ideal of a
+radical ideal. Suppose that p1 , . . . , pn ∈ Ad are distinct points in affine d-space
+with corresponding ideals m1 , · · · , mn , and put I = m1 ∩ · · · ∩ mn . We claim
+that dℓ(R/I) = ℓ(I/I 2 ). Since ℓ(R/I) = n (the number of points), it suffices
+to show that ℓ(I/I 2 ) = nd. Since I/I 2 has finite length, we have
+                                           n
+                                           M
+                                 I/I 2 ∼
+                                       =     (I/I 2 )mi ,
+                                           i=1
+
+where (I/I 2 )mi is the localization at mi . Since localization is exact and Imi ∼      =
+          2    ∼         2                                                     2
+mi , (I/I )mi = (mi /mi ). It is straightforward to show that ℓ(mi /mi ) = d (it
+suffices to consider the case mi = hx1 , . . . , xd i), hence ℓ((I/I 2 )mi ) = d for each
+summand above and ℓ(I/I 2 ) = nd. So dℓ(R/I) = ℓ(I/I 2 ) for zero-dimensional
+radical ideals.
+   Now consider what happens under deformation to the initial ideal J =
+in(I). Since the deformation is flat, ℓ(R/I) = ℓ(R/J). However, in(I 2 ) ⊃ J 2 ,
+and these are not necessarily equal. Thus dℓ(R/J) = dℓ(R/I) = ℓ(I/I 2 ) ≤
+ℓ(J/J 2 ), verifying Theorem 4.7 if J is the initial ideal of a zero-dimensional
+radical ideal. Unfortunately, not all zero-dimensional monomial ideals are
+initial ideals of radical ideals (in technical terms, the Hilbert scheme of points
+is not necessarily smoothable), so the above argument does not work for all
+monomial ideals.
+
+Proposition 4.10. If I ⊂ k[x1 , . . . , xd ] is a zero-dimensional monomial ideal,
+then dℓ(R/I) = ℓ(I/I 2 ) if and only if I is a complete intersection.
+
+Proof. First, assume I is a complete intersection, so I = hxa11 , . . . , xadd i. The
+monomials in I/I 2 can be described as those which are divisible by precisely
+one of xai i . Thus the monomials in I/I 2 are in bijection with the set X =
+{xai i m : m ∈/ I and 1 ≤ i ≤ d}. Clearly |X| = dℓ(R/I), so we are done.
+   Now we prove by induction on d and ℓ(R/I) that if dℓ(R/I) = ℓ(I/I 2 ) then
+I is a complete intersection. The cases d = 1 and ℓ(R/I) = 1 are clear. So
+suppose d > 1 and ℓ(R/I) > 1. Using the same notation as in the proof of
+Theorem 4.7, we have the short exact sequence
+
+                                   R ·y R    R
+                            0→         −
+                                       →   →   → 0.
+                                  I :y   I   I
+16    C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+From the proof of Theorem 4.7,
+                  dℓ(R/I) = dℓ(R/(I : y)) + dℓ(R/I)
+                                                        2
+                          ≤ ℓ((I : y)/(I : y)2 ) + ℓ(I/I ) + ℓ(R/I)
+                          ≤ ℓ(I/I 2 ),
+so if dℓ(R/I) = ℓ(I/I 2 ) then dℓ(R/(I : y)) = ℓ((I : y)/(I : y)2 ) and (d −
+                       2
+1)ℓ(R/I) = ℓ(I/I ). By induction on d and ℓ(R/I), both I : y and I must be
+complete intersections.
+   Now we prove that if I : y and             I are both
+                                                        complete
+                                                                     intersections and I is not
+                                              R          (I:y)2
+a complete intersection, then ℓ I < ℓ I 2 :y and hence dℓ(R/I) < ℓ(I/I 2 )
+(by the proof of Theorem 4.7). Examining the proof of Lemma 4.8, it suffices
+to prove that there is a monomial m ∈ I so that m ∈ (I : y)2 but not in I 2 : y.
+This is what we show.
+   Since both I and I : y are complete intersections, I = I +yM where I and M
+                                                          ad−1                             bd−1 B
+are minimally generated as I = hxa11 , . . . , xd−1             i and M = hxb11 , . . . , xd−1 , y i,
+and a1 , . . . , ad−1 , b1 , . . . , bd−1 , B are all positive integers with the exception
+that we allow bi = −∞ with the convention that x−∞                  i   = 0. We stipulate that
+                                bi
+bi < ai (otherwise yxi would be a redundant generator). Since I is not a
+complete intersection bi ≥ 1 for some 1 ≤ i ≤ d − 1. Thus xi2bi ∈ (I : y)2 but
+not in I 2 : y. If x2b  i
+                          i
+                             ∈ I, then we are done. Otherwise 2bi < ai and we claim
+       ai
+that xi ∈ (I : y) but not in I 2 : y.
+                      2                                                                            
+Definition 4.11. A generalized numerical semigroup S ⊂ Nd is an ordinary
+GNS if there is some f ∈ Nd so that S = {0} ∪ (Nd \ C(f )).
+Remark 4.12. In [1] a numerical semigroup S is called ordinary if S = N \
+{1, 2, . . . , n} for some n ∈ N. The corresponding monomial ideal is I = hxn+1 i.
+Definition 4.11 is a natural extension to generalized numerical semigroups of
+the notion of an ordinary numerical semigroup.
+Proposition 4.13. The following conditions on a generalized numerical semi-
+group S are equivalent:
+   (1) S is ordinary.
+   (2) S is a monomial semigroup and its corresponding ideal is a complete
+       intersection.
+   (3) S satisfies n(S) = 1 and dc(S) = e(S).
+Proof. This is immediate from Propositions 4.3 and 4.10.                                          
+  The following example illustrates the equality dc(S) = e(S) satisfied by
+ordinary generalized numerical semigroups.
+Example 4.14. Let f = (2, 3) ∈ N2 . Then C((2, 3)) = {(0, 0), (0, 1), (0, 2),
+(0, 3), (1, 0), (1, 1), (1, 2),
+                              (1, 3), (2, 0), (2, 1), (2, 2), (2, 3)}. The ordinary semi-
+group S = N2 \ C(f) ∪ {(0, 0)} corresponds to the monomial complete in-
+tersection ideal I = hx3 , y 4 i. Visually, the minimal generators of S breaks
+            A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                    17
+
+into two copies of C((2, 3)), namely (3, 0) + C((2, 3)) and (0, 4) + C((2, 3)).
+These are displayed as the red dots in Figure 3. (Notice that these red dots
+correspond to the exponent vectors of monomials in I but not in I 2 , where
+I = hx3 , y 4 i.) The holes of S are marked in black (they are all the elements
+of C((2, 3)) except for (0, 0)), while all points which are red or not marked
+belong to S.
+
+              y
+
+
+
+
+             7
+
+             6
+
+             5
+
+             4
+
+             3
+
+             2
+
+             1
+
+
+             O        1     2    3     4     5      6     7     x
+
+
+                 Figure 3. The ordinary GNS in Example 4.14.
+
+
+ 5. Comparison with a different extension of Wilf’s conjecture
+   In [11] another generalization of Wilf’s conjecture is given. That general-
+ization involves a larger class of affine semigroups, called C-semigroups. We
+will only consider the work of [11] in the case of generalized numerical semi-
+groups. We will need some additional notation from [11] (and also [9]). Let
+≺ be a monomial order satisfying that every monomial is preceded only by
+a finite number of monomials. The maximum of H(S) with respect to ≺ is
+the Frobenius element of S, denoted by F b(S). By convention, F b(Nd ) is the
+vector (−1, . . . , −1) with d coordinates. Denote by n≺ (S) the cardinality of
+the finite set {x ∈ S | x ≺ F b(S)}. The Frobenius number of S is defined as
+n≺ (S) + g(S) and denoted by N (F b(S)).
+18       C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+Conjecture 5.1 (Extended Wilf Conjecture, [11], Conjecture 14). Let S ⊆ Nd
+be a GNS. Then n≺ (S)e(S) ≥ N (F b(S)) + 1, for every monomial order ≺ sat-
+isfying that every monomial is preceded only by a finite number of monomials.
+
+
+   We would like to compare the Generalized Wilf Conjecture and the Ex-
+tended Wilf Conjecture 5.1. First of all, we can remark that the Generalized
+Wilf Conjecture does not depend on the choice of a monomial order. In order
+to provide a simple link between the two conjectures, we recall the following
+property, stated in [4] in a more general case:
+Proposition 5.2 ([4], Proposition 3.4). Every monomial order in Nd extends
+the natural partial order in Nd .
+Proposition 5.3. If S ⊆ Nd is a GNS that satisfies the Generalized Wilf
+Conjecture then S satisfies the Extended Wilf Conjecture 5.1.
+Proof. If d = 1 it is clear that the two inequalities are the same, so we suppose
+that d > 1 and assume that S satisfies the Generalized Wilf Conjecture. Fix
+a monomial order ≺ in Nd . Let s ∈ N (S), then s ≤ h for some h ∈ H(S),
+with respect to the natural partial order in Nd . By Proposition 5.2, s ≺ h ≺
+F b(S), so s ∈ {x ∈ S | x ≺ F b(S)}. Therefore n(S) ≤ n≺ (S). Consider
+the Generalized Wilf Conjecture in the form n(S)(e(S) − d) ≥ dg(S). Hence
+n≺ (S)(e(S) − 1) ≥ n(S)(e(S) − 1) ≥ n(S)(e(S) − d) ≥ dg(S) ≥ g(S) + 1, in
+particular n≺ (S)e(S) ≥ n≺ (S) + g(S) + 1 = N (F b(S)) + 1.                    
+
+   In [11] other classes of generalized numerical semigroups are given for which
+the Extended Wilf Conjecture 5.1 is satisfied. Now we study the behaviour of
+those classes with respect to the Generalized Wilf Conjecture. The first class
+([11], Lemma 15) provides another example, different from ordinary GNS, in
+which the Generalized Wilf Conjecture holds as an equality:
+
+Proposition 5.4. Let h > 1 be a positive integer, i ∈ {1, 2, . . . , d}, k ∈
+{1, 2, . . . , d} \ {i}. Consider the GNS S ⊆ Nd generated by:
+
+     {e1 , e2 , . . . , ei−1 , ei+1 , . . . , ed , 2ei , 3ei }
+                                        ∪ {ei + hek } ∪ {ei + ej | j ∈ {1, 2, . . . , d} \ {k, i}}
+Then S satisfies the Generalized Wilf Conjecture.
+Proof. First we have e(S) = 2d. The set of holes of S is H(S) = {ei , ei +
+ek , ei + 2ek , . . . , ei + (h − 1)ek }, so S is a Frobenius GNS ([4]) with Frobenius
+element
+S          f = ei + (h − 1)ek . Therefore c(S) = |C(f)| = 2h. Furthermore
+  h∈H(S) N (h) = {0, ek , 2ek , . . . , (h − 1)ek , so n(S) = h. Finally dc(S) =
+2dh = n(S)e(S).
+                                                                                    
+              A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                             19
+
+Remark 5.5. Observe that the GNS in the previous proposition can be ex-
+pressed using thickenings. In particular if we consider the numerical semi-
+group h2, 3i in the i-th axis and the GNS Sb = Th−1 (h2, 3i, k), then S =
+    b {1, . . . , d} \ {i, k}). So S satisfies the Generalized Wilf Conjecture also
+T0 (S,
+by Proposition 2.10 and the fact that h2, 3i satisfies Wilf’s conjecture.
+
+  The second class contains semigroups S = Nd \ {ei , 2ei , . . . , (q − 1)ei },
+with i ∈ {1, 2, . . . , d} and k ∈ N \ {0} ([11], Lemma 16). In this case
+S = (Nd \ C((q − 1)ei ) and S satisfies the Generalized Wilf Conjecture by
+Theorem 4.7 or Proposition 2.10.
+
+For the third class ([11], Lemma 17) we prove the following more general result
+
+Proposition 5.6. Let Q ⊆ N be a numerical semigroup satisfying Wilf ’s
+conjecture, j ∈ {1, 2, . . . , d} and a set {qi ∈ N | i ∈ {1, 2, . . . , d} \ {j}}. Then
+S = Nd \ {(x1 , . . . , xd ) ∈ Nd | xj ∈
+                                       / Q, xi ≤ qi , i ∈ {1, 2, . . . , d} \ {j}} is a GNS
+and it satisfies the Generalized Wilf Conjecture.
+
+Proof. Consider the numerical semigroup Q on the axis j. Observe that S is
+obtained by the following sequence of thickenings:
+
+                      S = Tq1 ,q2 ,...,qbj ,...,qd (Q, {1, . . . , d} \ {j}).
+
+Then S satisfies the Generalized Wilf Conjecture by Proposition 2.10.
+                                                                                        
+
+
+                         6. Some computational tests
+   The GAP[10] package numericalsgps[6] offers tools to deal with numerical
+and affine semigroups. In [2], in particular, some procedures for generalized
+numerical semigroups are described and these algorithms are implemented in
+the development version site of the package. Such tools allow to compute all
+generalized numerical semigroups of a given genus and to test the Generalized
+Wilf Conjecture for them. Using this technique we verified that the Gen-
+eralized Wilf Conjecture is satisfied by all generalized numerical semigroups
+in N2 up to genus g = 13, and in N3 up to genus g = 10. Moreover the
+function RandomAffineSemigroupWithGenusAndDimension allows to produce
+a random GNS in Nd of genus g, so it is possible to make a random test
+of the Generalized Wilf Conjecture. Considering a random GNS of genus g,
+from g = 1 up to g = 500 we checked that different random tests give a pos-
+itive answer for the Generalized Wilf Conjecture in Nd from d = 2 to d = 5.
+We summarize the computational positive answers to the Generalized Wilf
+Conjecture in the following table:
+20    C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+
+                                  genus              Test
+                        N2       1 to 13      All semigroups
+                                1 to 500       Random test
+                        N3       1 to 10      All semigroups
+                                1 to 500       Random test
+                        N4      1 to 500        Random test
+                        N5      1 to 500        Random test
+
+Considering the number of such semigroups (see [2] and [11]) the previous
+test confirms a positive answer to the Generalized Wilf Conjecture for a wide
+number of generalized numerical semigroups.
+
+                             7. Concluding Remarks
+   If S ⊂ Nd is a GNS, it is natural to ask for a measure of the size of
+n(S)e(S) − dc(S), which the Generalized Wilf Conjecture postulates is non-
+negative. Such a measure could expose additional terms either improving the
+inequality n(S)e(S) ≥ dc(S) or indicating where one could look for a coun-
+terexample. We briefly consider this question for the case where n(S) = 1,
+so S ∗ is the set of exponent vectors of monomials inside a zero-dimensional
+monomial ideal I ⊂ k[x1 , . . . , xd ]. Let a1 , . . . , ad be the smallest integers such
+that xai i ∈ I, and put J = hxa11 , . . . , xadd i. Suppose that I 2 = JI. In the
+language of integral closures, this means that J is a reduction of I and the
+reduction number of I with respect to J is one (see [19, Chapter 8]). This is a
+very special situation - in general the ideal J need not even be a reduction of I,
+let alone with reduction number one. See for instance the recent preprint [13]
+which bounds the reduction number of monomial ideals in two variables which
+have J = hxa , y b i as a minimal reduction.
+Proposition 7.1. Suppose I ⊂ R = k[x1 , . . . , xd ] is a zero-dimensional mono-
+mial ideal, J = hxa11 , . . . , xadd i where a1 , . . . , ad are the smallest
+                                                                        Q integers such
+      ai              2                               2
+that xi ∈ I, and I = IJ. Then ℓ(I/I ) − dℓ(R/I) = i ai − ℓ(R/I) =
+ℓ(R/J) − ℓ(R/I).
+Proof. Consider the set X = {xai i · m : m ∈  / I}. We first show that X ⊂ I \ I 2 .
+                                       ai
+Suppose for a contradiction that xi m ∈ I 2 where m ∈        / I. Since xai i m ∈ I 2
+                               a          a
+and I 2 = IJ, it follows that xi i m = xj n for some 1 ≤ j ≤ d and n ∈ I. As
+                                           j
+
+           a
+m∈ / I, xj j ∤ m. Thus the only way the equation can be satisfied is if j = i
+and m = n, a contradiction since m ∈    / I. So X ⊂ I \ I 2 . We can just as easily
+                                    ai      a
+see that monomials of the form xi m, xj j n where m, n ∈      / I must be distinct.
+Hence |X| = dℓ(R/I). Now suppose n is a monomial satisfying n ∈            / X and
+         2
+                      Q bi
+n ∈ I \ I . Then n = xi where 0 ≤ bi ≤ ai − 1. It follows that the exponent
+vector of n is in the box B = [0, a1 − 1] × [0, a2 − 1] × · · · × [0, ad − 1]. By
+               A GENERALIZATION OF WILF’S CONJECTURE FOR GNS                               21
+
+our assumption that I 2 = IJ, every monomial whose exponent vector is in B
+is not in I 2 . Notice also that any monomial not in I has an exponent vector
+which is also in B. Q  Hence the number of monomials which are in I \ I 2 but
+not in X is exactly i ai − ℓ(R/I). This completes the proof.               
+Example 7.2. Suppose I = hx5 , x3 y 3 , y 5 i ⊂ R = k[x, y] and J = hx5 , y 5 i.
+Then I 2 = IJ, so this is an example of the situation in Proposition 7.1.
+Here ℓ(I/I 2 ) = 46, ℓ(R/I) = 21, and ℓ(R/J) = 25. We can check that
+46 = 2 · 21 + (25 − 21). In contrast, L = hx5 , xy 4 , y 5 i does not satisfy L2 = LJ;
+the reduction number of L with respect to J is 4 so we only have equality in
+the equation Lk+1 = JLk when k ≥ 4.
+  Proposition 7.1 raises the question of whether the Generalized Wilf Conjec-
+ture is just the largest term of an inequality incorporating other invariants of
+the semigroup S and its integral closure.
+
+                                      References
+[1] Bras-Amorós, M.: The ordinarization transform of a numerical semigroup and semigroups
+    with a large number of intervals. J. Pure Appl.Algebra 213, 2507–2518 (2012).
+[2] Cisto, C., Delgado, M., Garcı́a-Sánchez, P.A., Algorithms for generalized numerical semi-
+    groups, arXiv preprint arXiv:1907.02461, (2019).
+[3] Cisto, C., Failla, G., Utano, R.: On the generators of a generalized numerical semigroup,
+    Analele Univ. “Ovidius”, 27(1):49–59, (2019).
+[4] Cisto, C., Failla, G., Peterson, C., Utano, R.: Irreducible generalized numeri-
+    cal semigroups and uniqueness of the Frobenius element, Semigroup Forum (2019).
+    https://doi.org/10.1007/s00233-019-10040-1, arXiv preprint arXiv:1907.07955, (2019).
+[5] Delgado, M., Conjecture of Wilf: a survey, arXiv preprint arXiv:1902.03461, (2019).
+[6] Delgado, M., Garcı́a-Sánchez, P.A., Morais, J.: NumericalSgps, a package for numeri-
+    cal semigroups, Version 1.1.11. https://gap-packages.github.io/numericalsgps, Mar 2019.
+    Refereed GAP package.
+[7] Dobbs, D., Matthews, G. M., On a question of Wilf concerning numerical semigroups,
+    in: Focus on Commutative Rings Research, Nova Sci. Publ., New York, 193–202, (2006)
+[8] Eliahou, S., Wilf’s conjecture and Macaulay’s theorem, J. Eur. Math. Soc.(JEMS),
+    20(9):2105–2129, (2018).
+[9] Failla, G., Peterson, C., Utano, R.: Algorithms and basic asymptotics for generalized
+    numerical semigroups in Nd , Semigroup Forum 92(2), 460–473 (2016).
+[10] GAP – Groups, Algorithms, and Programming, Version 4.10.0. https://www.gap-
+    system.org, Nov 2018.
+[11] Garcı́a –Garcı́a, J.I., Marı́n –Aragón, D., Vigneron–Tenorio, A., An extension of Wilf’s
+    conjecture to affine semigroups, Semigroup Forum 96 (2), 396–408 (2018).
+[12] Hemmecke, R., Takemura, A., and Yoshida, R., Computing holes in semi-groups and
+    its applications to transportation problems, Contrib. Discrete Math. 4 (1), 81–91 (2009).
+[13] Herzog, J., Moradi, S., Rahimbeigi, M. and Soleyman Jahan, A., On the monomial re-
+    duction number of a monomial ideal in K[x, y], arXiv preprint arXiv:1908.03765, (2019).
+[14] Kaplan, N.: Counting numerical semigroups by genus and some cases of a question of
+    Wilf. J. Pure Appl. Algebra 216, 1016–1032 (2012).
+[15] Matthews, G., Weierstrass pairs and minimum distance of Goppa codes, Des. Codes
+    Cryptogr. 22, 107–121, (2001).
+[16] Rosales, J.C., Garcı́a-Sánchez, P.A., Numerical semigroups, in: Developments in Math-
+    ematics, vol. 20, Springer, New York, (2009).
+22    C. CISTO, M. DIPASQUALE, G. FAILLA, Z. FLORES, C. PETERSON R. UTANO
+
+[17] Rosales, J.C., Garcı́a-Sánchez, P.A., Garcı́a-Garcı́a, J.I., Jiménez Madrid, J.A.: The
+    oversemigroups of a numerical semigroup, Semigroup Forum 67(1), 145–158, (2003).
+[18] Sammartano, A., Numerical semigroups with large embedding dimension satisfy Wilf’s
+    conjecture, Semigroup Forum 85, 439–447 , (2012).
+[19] Swanson, I. and Huneke, C. Integral closure of ideals, rings, and modules, volume
+    336 of London Mathematical Society Lecture Note Series. Cambridge University Press,
+    Cambridge, 2006.
+[20] Wilf, H.S.: A circle-of-lights algorithm for the money-changing problem. Am. Math.
+    Mon. 85, 562–565 (1978).
+
+   Università di Messina, Dipartimento di Matematica e Informatica, Viale Fer-
+dinando Stagno D’Alcontres 31, 98166 Messina, Italy
+   E-mail address: carmelo.cisto@unime.it
+
+  Colorado State University, Department of mathematics, Fort Collins, CO
+80523 USA
+  E-mail address: michael.dipasquale@colostate.edu
+
+  Università Mediterranea di Reggio Calabria, DIIES, Via Graziella, Feo di
+Vito, Reggio Calabria, Italy
+  E-mail address: gioia.failla@unirc.it
+
+  Colorado State University, Department of mathematics, Fort Collins, CO
+80523 USA
+  E-mail address: flores@math.colostate.edu
+
+  Colorado State University, Department of mathematics, Fort Collins, CO
+80523 USA
+  E-mail address: peterson@math.colostate.edu
+
+   Università di Messina, Dipartimento di Matematica e Informatica, Viale Fer-
+dinando Stagno D’Alcontres 31, 98166 Messina, Italy
+   E-mail address: rosanna.utano@unime.it
+

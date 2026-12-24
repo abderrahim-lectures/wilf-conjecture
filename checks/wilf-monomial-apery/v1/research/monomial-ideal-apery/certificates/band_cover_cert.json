@@ -1,0 +1,96 @@
+{
+ "description": "Polynomial-lift monomial ideal J_w: S4 verbatim and collision defect",
+ "stats": {
+  "cases": 311,
+  "collision_cases": 46,
+  "collision_free": 265,
+  "elapsed_sec": 0.63,
+  "equal_Thm47_nonCI": 0,
+  "ew_eq_e": 10,
+  "ew_gt_e": 183,
+  "ew_gt_e_example": [
+   3,
+   [
+    1,
+    2,
+    5
+   ],
+   2,
+   2,
+   1,
+   3,
+   2
+  ],
+  "ew_lt_e": 118,
+  "ew_lt_e_example": [
+   4,
+   [
+    1,
+    2,
+    4,
+    7
+   ],
+   3,
+   2,
+   1,
+   1,
+   2
+  ],
+  "first_collision": [
+   5,
+   [
+    1,
+    2,
+    3,
+    4,
+    9
+   ],
+   5,
+   2,
+   4,
+   1,
+   6,
+   5
+  ],
+  "first_collision_ge_dq": [
+   5,
+   [
+    1,
+    2,
+    3,
+    4,
+    9
+   ],
+   5,
+   2,
+   4,
+   1,
+   6,
+   5
+  ],
+  "genus_counts": {
+   "0": 1,
+   "1": 1,
+   "2": 2,
+   "3": 4,
+   "4": 7,
+   "5": 12,
+   "6": 23,
+   "7": 39,
+   "8": 67
+  },
+  "high_collision": null,
+  "max_ew_minus_e": 73,
+  "max_g": 8,
+  "min_ew_minus_e": -5,
+  "records_count": 311,
+  "records_sha256": "7446426efec2115ac633ad517b3c9c0be12c5a76bfe709a5aff9585675ead96c",
+  "s4_all_ok": 311,
+  "s4_lem48": 311,
+  "s4_prop410": 311,
+  "s4_prop71_cond": 227,
+  "s4_prop71_ok": 227,
+  "s4_thm47": 311,
+  "zero_dim_ok": 311
+ }
+}

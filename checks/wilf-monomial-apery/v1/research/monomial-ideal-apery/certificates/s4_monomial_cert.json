@@ -1,0 +1,906 @@
+{
+ "description": "Exact S4 monomial-ideal statement tests",
+ "example46": {
+  "I": [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  "c_S_lhs": 20,
+  "complete_intersection": false,
+  "e_S": 26,
+  "ell_I_I2": 26,
+  "ell_R_I": 10
+ },
+ "example72": {
+  "I2_eq_IJ": true,
+  "ell_I_I2": 46,
+  "ell_R_I": 21,
+  "ell_R_J": 25,
+  "lem48_holds": true,
+  "lem48_lhs": 5,
+  "lem48_rhs": 5,
+  "prop71_holds": true,
+  "prop71_lhs": 4,
+  "prop71_mid": 4
+ },
+ "locators": {
+  "Example46": "lines 547-554",
+  "Example72": "lines 910-916",
+  "Lemma45": "lines 514-515",
+  "Lemma48": "lines 610-611",
+  "Proposition410": "lines 667-668",
+  "Proposition71": "lines 903-908",
+  "Theorem47": "lines 533-535"
+ },
+ "monomial_gns_d2_c_le_7": [
+  {
+   "I": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "c": 1,
+   "d_times_c": 2,
+   "e": 2,
+   "generalized_wilf_holds": true,
+   "genus": 0,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "c": 2,
+   "d_times_c": 4,
+   "e": 4,
+   "generalized_wilf_holds": true,
+   "genus": 1,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "c": 3,
+   "d_times_c": 6,
+   "e": 6,
+   "generalized_wilf_holds": true,
+   "genus": 2,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "c": 4,
+   "d_times_c": 8,
+   "e": 8,
+   "generalized_wilf_holds": true,
+   "genus": 3,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "c": 5,
+   "d_times_c": 10,
+   "e": 10,
+   "generalized_wilf_holds": true,
+   "genus": 4,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 2,
+   "d_times_c": 4,
+   "e": 4,
+   "generalized_wilf_holds": true,
+   "genus": 1,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 4,
+   "d_times_c": 8,
+   "e": 8,
+   "generalized_wilf_holds": true,
+   "genus": 3,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 3,
+   "d_times_c": 6,
+   "e": 7,
+   "generalized_wilf_holds": true,
+   "genus": 2,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 12,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 5,
+   "d_times_c": 10,
+   "e": 11,
+   "generalized_wilf_holds": true,
+   "genus": 4,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 4,
+   "d_times_c": 8,
+   "e": 9,
+   "generalized_wilf_holds": true,
+   "genus": 3,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 14,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 5,
+   "d_times_c": 10,
+   "e": 11,
+   "generalized_wilf_holds": true,
+   "genus": 4,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 16,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 13,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 3,
+   "d_times_c": 6,
+   "e": 6,
+   "generalized_wilf_holds": true,
+   "genus": 2,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 12,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 5,
+   "d_times_c": 10,
+   "e": 11,
+   "generalized_wilf_holds": true,
+   "genus": 4,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 4,
+   "d_times_c": 8,
+   "e": 9,
+   "generalized_wilf_holds": true,
+   "genus": 3,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 5,
+   "d_times_c": 10,
+   "e": 11,
+   "generalized_wilf_holds": true,
+   "genus": 4,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 17,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 13,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "c": 4,
+   "d_times_c": 8,
+   "e": 8,
+   "generalized_wilf_holds": true,
+   "genus": 3,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 14,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "c": 5,
+   "d_times_c": 10,
+   "e": 11,
+   "generalized_wilf_holds": true,
+   "genus": 4,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 17,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 13,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "c": 5,
+   "d_times_c": 10,
+   "e": 10,
+   "generalized_wilf_holds": true,
+   "genus": 4,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 16,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "c": 6,
+   "d_times_c": 12,
+   "e": 13,
+   "generalized_wilf_holds": true,
+   "genus": 5,
+   "n_S": 1
+  },
+  {
+   "I": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "c": 7,
+   "d_times_c": 14,
+   "e": 15,
+   "generalized_wilf_holds": true,
+   "genus": 6,
+   "n_S": 1
+  }
+ ],
+ "records_count": 1910,
+ "records_sha256": "bfe38ac95a5bb9e97e63136cceb30d6a93f4fb05374d1c7b3af939bbd3e64fa1",
+ "source": "sources/generalized-wilf-gns-2019.txt",
+ "summary": {
+  "I2_eq_IJ_count": 448,
+  "by_d": {
+   "1": {
+    "B": 8,
+    "I2_eq_IJ": 8,
+    "complete_intersections": 8,
+    "count": 8,
+    "eq47": 8,
+    "min_lem48_margin": 0,
+    "min_thm47_margin": 0
+   },
+   "2": {
+    "B": 6,
+    "I2_eq_IJ": 217,
+    "complete_intersections": 36,
+    "count": 923,
+    "eq47": 36,
+    "min_lem48_margin": 0,
+    "min_thm47_margin": 0
+   },
+   "3": {
+    "B": 3,
+    "I2_eq_IJ": 223,
+    "complete_intersections": 27,
+    "count": 979,
+    "eq47": 27,
+    "min_lem48_margin": 0,
+    "min_thm47_margin": 0
+   }
+  },
+  "ideals_tested": 1910,
+  "lem48_holds": 1910,
+  "min_margin": {
+   "lem48_d1": 0,
+   "lem48_d2": 0,
+   "lem48_d3": 0,
+   "thm47_d1": 0,
+   "thm47_d2": 0,
+   "thm47_d3": 0
+  },
+  "monomial_gns_all_hold": true,
+  "monomial_gns_d2_c_le_7": 38,
+  "prop410_holds": 1910,
+  "prop71_holds": 448,
+  "sha256_records": [],
+  "thm47_holds": 1910
+ }
+}

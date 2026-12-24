@@ -1,0 +1,319 @@
+% Version: v1 (2026-12-24) - first version: monomial ideals, cumulative Apery quotient, colon wall, census and candidate bounds
+% Search skipped: alphaxiv (the source literature audit for this note is recorded in the project ledger; no new query was run)
+% Search skipped: theoremsearch (the prior-art sweep for the source dictionary is recorded in the project ledger; no new theorem query was run)
+% Search skipped: papergraph (the source text and its locators were audited in the project literature audit; no new graph query was run)
+% Search skipped: graphify (this note proves new statements from the audited source; no graph query was run)
+% Search skipped: consensus (the hybrid literature scan for this programme is in the daily report; no new consensus query was run)
+% Search skipped: elicit (no Elicit MCP server is configured in this session)
+% Search skipped: novelty (hybrid job bef11132 ran the novelty scan for this topic on 2026-12-24)
+% Search skipped: regional (the source dictionary comes from the audited source text; no regional search was run for this note)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Monomial ideals and the cumulative Apery quotient: exact lengths, colon obstructions and walls for Wilf's conjecture},pdfauthor={Abderrahim Adrabi, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\PF}{\operatorname{PF}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{Monomial ideals and the cumulative Ap\'ery quotient: exact lengths, colon obstructions and walls for Wilf's conjecture}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{30pt}
+\begin{abstract}
+Let $S$ be a numerical semigroup with multiplicity $m$ and conductor $c$. Write $L=S\cap[0,c)$ for the left part and $q=\lceil c/m\rceil$ for the depth. The cumulative Ap\'ery quotient $Q_w$ is the graded quotient attached to the band decomposition at level $w$. We compare $Q_w$ with the monomial-ideal inequality of Cisto, DiPasquale, Failla, Flores, Peterson and Utano for generalized numerical semigroups. We prove the exact length formula for $Q_w$ and deduce that $\ell(Q_w)=d_q$ for every $w\ge q-1$ and $q\ge2$. We refute the literal analogue of their colon-ideal lemma in the semigroup ring. The scan of all semigroups of genus at most $9$ finds $681$ equality failures out of $1\,412$ cases, and we give explicit witnesses at $m=4$ and $m=5$. We construct a polynomial cover $P_0/J_w\to Q_w$ with collision defect $\delta_w\ge0$.
+If $\delta_w=0$, then $P_0/J_w\cong Q_w$ and every source statement transfers to $J_w$ in $s$ variables.
+For the compressed model $J=(Y_1,\dots,Y_s)^q$, we prove that $J^2=JJ_0$ holds exactly when $2q>s(q-1)$, and then the source box identity holds.
+For a one-variable semigroup the canonical ideal is $(x^m)$ with lengths $m$ and $m$.
+Among the $2\,413$ semigroups of genus at most $13$, the source monomial condition holds exactly for the $13$ semigroups $T_{m,1}$, the equality $\ell(I_S/I_S^2)=e$ holds for $398$, and all satisfy $e\ell\ge c$ with $50$ equality cases.
+We prove that the candidate lower bounds $e\ge(n-1)d_q$, $2e\ge d_q$, $e\ell\ge n d_q$, $e\ell\ge(n-1)d_q$ and $2e\ell\ge n d_q$ all fail, with explicit witnesses.
+In the collision-free case the cover satisfies $(n-1)d_q\le\ell(J_w/J_w^2)$.
+In the genus at most $13$ census the failure counts are $2\,023$, $8$, $332$ and $129$.
+On the formal residual rows of the cell $(5,38)$ the bound $2e\ell\ge n d_q$ fails on $8\,535$ of $30\,425$ rows, and on the formal frontier rows at $q=26$ and $p_q=1$ the bound $W_0\ge-p_q$ fails on all $18$ rows.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+This paper is part of a series of papers towards a solution of the conjecture of Wilf.
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c=F+1$, left part $L=S\cap[0,c)$ and $\ell=|L|$. Let $P$ be the minimal generating set, let $e=|P|$, let $n=|P\cap L|$ and let $q=\lceil c/m\rceil$ be the depth. Put $\rho=qm-c$, $d_q=m-p_q$ and $W_0=n\ell-q d_q+\rho$. Then $W(S)=e\ell-c=W_0+p_q(\ell-q)$ \cite[Proposition 2.2]{EliahouFromentin2019}. The conjecture of Wilf states that $W(S)\ge0$ \cite{Delgado2020Survey}.
+
+Cisto, DiPasquale, Failla, Flores, Peterson and Utano \cite{CistoEtAl2019} prove a monomial-ideal inequality for generalized numerical semigroups. For a zero-dimensional monomial ideal $I$ in $d$ variables they prove $d\,\ell(R/I)\le\ell(I/I^2)$ \cite[Theorem 4.7]{CistoEtAl2019}. They also prove a colon-ideal lemma \cite[Lemma 4.8]{CistoEtAl2019}, an equality criterion \cite[Proposition 4.10]{CistoEtAl2019} and a box identity \cite[Proposition 7.1]{CistoEtAl2019}. Their proof uses the colon ideal with respect to a variable. A natural test is whether this proof transfers to the graded cumulative Ap\'ery quotient $Q_w$. The quotient carries the band data of the Ap\'ery set and has length $d_q$ at the top level.
+
+Section \ref{sec:notations} fixes the notation and recalls the source statements. Section \ref{sec:length} proves the exact length formula for $Q_w$. Section \ref{sec:transport} gives the colon wall, the polynomial cover and the compressed model. Section \ref{sec:d1} treats the one-variable case and gives the census at genus at most $13$. Section \ref{sec:walls} gives the candidate bounds and their exact failures. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and source statements}
+\label{sec:notations}
+
+\begin{definition}\label{def:notation}
+Let $S$ be a numerical semigroup with $S\ne\mathbb N$. Write $m=m(S)$, $c=F(S)+1$, $L=S\cap[0,c)$ and $\ell=|L|$. Let $P$ be the minimal generating set, $e=|P|$, $n=|P\cap L|$, $q=\lceil c/m\rceil$, $\rho=qm-c$, $p_q=|P\cap[c,c+m)|$ and $d_q=m-p_q$. Put $W(S)=e\ell-c$ and $W_0(S)=n\ell-q d_q+\rho$. Let $A=P\cap L$ and $B=A\setminus\{m\}$, so $|B|=n-1$ when $n\ge1$. Let $\widetilde A=\{0\}\cup A$. Let $\mathbb K$ be a field. Put $R=\mathbb K[t^b u:b\in\widetilde A]$ with $\deg(t^b u)=1$ and $U=t^0u$. For $w\ge1$ put
+\[
+\begin{aligned}
+J_{\mathrm{Ap}}&=(t^\nu u^r:\nu\in r\widetilde A,\ \nu-m\in S),\\
+J_{\mathrm{hi}}^{(w)}&=(t^\nu u^r:r\ge1,\ \nu\in rA,\ \nu\ge rm+(w-1)m+(m-\rho)).
+\end{aligned}
+\]
+and define the cumulative Ap\'ery quotient
+\[
+Q_w=R/(J_{\mathrm{Ap}}+J_{\mathrm{hi}}^{(w)}+(U)).
+\]
+Put $I^{(w)}=J_{\mathrm{Ap}}+J_{\mathrm{hi}}^{(w)}+(U)$.
+\end{definition}
+
+Let $X_j=\Ap(S,m)\cap I_j$ for $0\le j\le q-1$, let $X_q=\Ap(S,m)\cap I_q\setminus P$, and put $\alpha_j=|X_j|$. Define $\beta_{j,r}$ for $2\le r\le j\le q$ as the number of elements of $X_j$ that are sums of exactly $r$ elements of $B$ and of no fewer than $r$ elements of $B$. Thus $\beta_{j,r}$ is the exact $r$-sum count.
+
+We next recall the source statements that we use. We state them in the terms of the source.
+
+\begin{lemma}[{\cite[Lemma 4.5]{CistoEtAl2019}}]
+\label{rec:s4-lem45}
+Let $T$ be a generalized numerical semigroup that is monomial, with corresponding zero-dimensional monomial ideal $I\subseteq R=k[x_1,\dots,x_d]$. Then $e(T)=\ell(I/I^2)$ and $c(T)=\ell(R/I)$.
+\end{lemma}
+
+We next recall the main inequality of the source.
+
+\begin{theorem}[{\cite[Theorem 4.7]{CistoEtAl2019}}]
+\label{rec:s4-thm47}
+For every zero-dimensional monomial ideal $I\subseteq R=k[x_1,\dots,x_d]$, one has $d\,\ell(R/I)\le\ell(I/I^2)$.
+\end{theorem}
+
+We next recall the colon-ideal lemma of the source.
+
+\begin{lemma}[{\cite[Lemma 4.8]{CistoEtAl2019}}]
+\label{rec:s4-lem48}
+Let $I\subseteq R=k[x_1,\dots,x_{d-1},y]$ be a zero-dimensional monomial ideal. Put $R'=R/(y)$ and $I'=(I+(y))/(y)$. Then $\ell(R'/I')\le\ell\bigl((I:y)^2/(I^2:y)\bigr)$.
+\end{lemma}
+
+We next recall the equality criterion and the box identity of the source.
+
+\begin{proposition}[{\cite[Proposition 4.10]{CistoEtAl2019}}]
+\label{rec:s4-prop410}
+For a zero-dimensional monomial ideal $I\subseteq k[x_1,\dots,x_d]$, one has $d\,\ell(R/I)=\ell(I/I^2)$ if and only if $I$ is a complete intersection.
+\end{proposition}
+
+We next recall the box identity of the source.
+
+\begin{proposition}[{\cite[Proposition 7.1]{CistoEtAl2019}}]
+\label{rec:s4-prop71}
+Let $I\subseteq k[x_1,\dots,x_d]$ be a zero-dimensional monomial ideal. Let $a_i=\min\{a\ge1:x_i^a\in I\}$ and $J=\langle x_1^{a_1},\dots,x_d^{a_d}\rangle$. If $I^2=IJ$, then
+\[
+\ell(I/I^2)-d\,\ell(R/I)=\prod_{i=1}^d a_i-\ell(R/I)=\ell(R/J)-\ell(R/I).
+\]
+\end{proposition}
+
+\section{The exact length of the cumulative Ap\'ery quotient}
+\label{sec:length}
+
+We first compute the Hilbert function of $Q_w$. Let $h_0^{(w)}=1$. The degree-one part has dimension $h_1^{(w)}=\sum_{j=1}^{\min(w,q-1)}p_j-1$. For $r\ge2$, the degree-$r$ part has dimension $h_r^{(w)}=\sum_{j=r}^{\min(q,r+w-1)}\beta_{j,r}$. These are the band Hilbert functions of the quotient.
+
+\begin{theorem}\label{thm:qw-length}
+Let $S$ be a numerical semigroup with $q\ge2$. For every $w\ge1$,
+\[
+\ell(Q_w)=\sum_{j=1}^{\min(w,q-1)}p_j+\sum_{j=2}^{q}\sum_{r=\max(2,j-w+1)}^{j}\beta_{j,r}.
+\]
+\end{theorem}
+
+\begin{proof}
+The quotient $Q_w$ is standard graded and generated in degree one. Its degree-one part has the displayed dimension, because it is spanned by the classes of the generators $t^bu$ in the levels up to $w$. For $r\ge2$, the monomial classes $t^\nu u^r$ with $\nu\in rA$ and $\nu<(r+w)m-\rho$ give the stated sum over $\beta_{j,r}$. Exchanging the sums gives the general formula.
+\end{proof}
+
+We next record the top-level consequence.
+
+\begin{corollary}\label{cor:qw-dq}
+Let $S$ be a numerical semigroup with $q\ge2$. For every $w\ge q-1$, one has $\ell(Q_w)=d_q=m-p_q$.
+\end{corollary}
+
+\begin{proof}
+For $w\ge q-1$, every $j\le q$ and every $r\ge2$ satisfy $r+w-1\ge j$. Hence all $\beta_{j,r}$ with $2\le r\le j\le q$ occur. The sum over $j$ gives the degree-one contribution $n$ with the degree-zero part. The strata partition gives $\sum_{r\ge2}\beta_{j,r}=\alpha_j-p_j$ for $2\le j\le q-1$ and $\sum_{r\ge2}\beta_{q,r}=\alpha_q$. Thus
+\[
+\ell(Q_w)=n+\sum_{j=2}^{q-1}(\alpha_j-p_j)+\alpha_q
+=n+\sum_{i=1}^{q}\alpha_i-\sum_{j=2}^{q-1}p_j.
+\]
+Since $d_q=\sum_{i=0}^{q}\alpha_i$ and $\sum_{j=1}^{q-1}p_j=n$, this equals $n+(m-p_q)-n=m-p_q=d_q$.
+\end{proof}
+
+The hypothesis $q\ge2$ is needed. For $q=1$, the semigroup is $T_{m,1}=\{0\}\cup[m,\infty)$ and $Q_w$ has length $1$, while $d_q=0$.
+
+\section{Transport to the cumulative Ap\'ery quotient}
+\label{sec:transport}
+
+We next test whether the colon-ideal lemma transfers to the semigroup ring $R$.
+
+\begin{proposition}\label{prop:colon-wall}
+The literal analogue of Lemma \ref{rec:s4-lem48} in the semigroup ring $R$ fails. In the scan of all numerical semigroups of genus at most $9$, all $1\le w\le q$ and all $b\in B$, the equality $I^2:y=I(I:y)$ fails in $681$ of $1\,412$ cases. The containment $(I^2:y)\subseteq(I:y)^2$ fails in $403$ cases. Among the $1\,009$ cases where containment holds, the length inequality fails in $218$ cases. Explicit witnesses occur at $m=4$ and $m=5$.
+\end{proposition}
+
+\begin{proof}
+The first witness is $S=\{0,4,5,6,8,9,\dots\}$ with gaps $\{1,2,3,7\}$. It has $m=4$, $c=8$, $q=2$, $\rho=0$, $e=3$, $n=3$, $\ell=4$, $d_q=4$, $p_q=0$ and $W_0=W=4$. Take $w=1$ and $y=t^5u$. The quotient ring $R$ is generated by $t^5u$ and $t^6u$, and the ideal is $I=\langle(0,1),(4,1),(12,2)\rangle$, where $(\nu,r)$ denotes $t^\nu u^r$. One has $(11,2)\in I^2:y$ because $(16,3)=(12,2)+(4,1)$ and $(16,3)+(5,1)=(21,3)\in I^2$. In the ambient polynomial ring the element $y$ divides $(16,3)$, but in $R$ one has the second decomposition $(16,3)=(5,1)+(11,2)$. Thus $(11,2)\notin I(I:y)$ and $(11,2)\notin(I:y)^2$. The monomial generators are $I:y=\langle(0,1),(4,1),(5,1),(12,2)\rangle$, $I^2:y=\langle(0,2),(4,2),(5,2),(8,2),(9,2),(11,2),(24,4)\rangle$, $(I:y)^2=\langle(0,2),(4,2),(5,2),(8,2),(9,2),(10,2),(17,3),(24,4)\rangle$ and $I(I:y)=\langle(0,2),(4,2),(5,2),(8,2),(9,2),(16,3),(17,3),(24,4)\rangle$.
+
+The second witness is $S=\langle5,6,7,8\rangle\cup[10,\infty)$ at $m=5$, $w=1$ and $y=t^7u$, where containment holds and $\ell(R/(I+(y)))=3>2=\ell\bigl((I:y)^2/(I^2:y)\bigr)$. The obstruction is the collision $6+8=7+7=14$. This is not a missing estimate. A monomial element of the non-normal toric ring need not be prime, so the polynomial induction of Lemma \ref{rec:s4-lem48} does not apply. The exact counts are certified by the published verifier for this section.
+\end{proof}
+
+We next construct a polynomial ring where the source statements do apply.
+
+\begin{proposition}\label{prop:polynomial-cover}
+Let $n\ge2$ and put $s=n-1$. Let $P_0=k[Y_b:b\in B]$, let $\pi\colon P_0\to R$ send $Y_b$ to $t^bu$, and put $J_w=\pi^{-1}(I^{(w)})$. Then $J_w$ is a zero-dimensional monomial ideal, and $\pi$ induces a surjective graded map $P_0/J_w\to Q_w$. Define the collision defect $\delta_w=\ell(P_0/J_w)-\ell(Q_w)$. Then $\delta_w\ge0$. If $\delta_w=0$, then $P_0/J_w\cong Q_w$ and every source statement transfers to $J_w$ in $s$ variables.
+\end{proposition}
+
+\begin{proof}
+The ideal $I^{(w)}$ is monomial, so its preimage $J_w$ is monomial. The quotient $P_0/J_w$ is isomorphic to the subalgebra of $Q_w$ generated by the images of the $Y_b$. It is zero-dimensional because $Q_w$ has finite length. The map $P_0/J_w\to Q_w$ is surjective by construction. Thus $\ell(P_0/J_w)\ge\ell(Q_w)$. When $\delta_w=0$, a surjective linear map of equal finite dimension is an isomorphism. Then Lemma \ref{rec:s4-lem45}, Theorem \ref{rec:s4-thm47}, Lemma \ref{rec:s4-lem48}, Proposition \ref{rec:s4-prop410} and Proposition \ref{rec:s4-prop71} apply to the monomial ideal $J_w$ in $s$ variables. \end{proof}
+
+We next record the resulting bound on the cover.
+
+\begin{corollary}\label{cor:cover-bound}
+Let $n\ge2$, $q\ge2$ and $w\ge q-1$. If $\delta_w=0$, then $(n-1)d_q\le\ell(J_w/J_w^2)$.
+\end{corollary}
+
+\begin{proof}
+By Corollary \ref{cor:qw-dq}, $\ell(Q_w)=d_q$. Since $\delta_w=0$, one has $\ell(P_0/J_w)=d_q$, and $P_0/J_w\cong Q_w$. Theorem \ref{rec:s4-thm47} with $d=s=n-1$ gives $(n-1)d_q\le\ell(J_w/J_w^2)$.
+\end{proof}
+
+The bound in Proposition \ref{prop:polynomial-cover} controls the embedding dimension of the monomial generalized semigroup attached to $J_w$. It does not control the embedding dimension $e=n+p_q$ of the original numerical semigroup $S$. The specialization $e\ge(n-1)d_q$ is false, as Section \ref{sec:walls} shows.
+
+We next treat the compressed pure-power model.
+
+\begin{proposition}\label{prop:compressed-model}
+Let $P_0=k[Y_1,\dots,Y_s]$ and let $J=(Y_1,\dots,Y_s)^q$. Then
+\[
+\ell(P_0/J)=\binom{s+q-1}{s},\qquad
+\ell(J/J^2)=\binom{s+2q-1}{s}-\binom{s+q-1}{s}.
+\]
+Let $J_0=\langle Y_1^q,\dots,Y_s^q\rangle$. The condition $J^2=JJ_0$ holds if and only if $2q>s(q-1)$. When it holds, the identity of Proposition \ref{rec:s4-prop71} gives
+\[
+\ell(J/J^2)-s\,\ell(P_0/J)=q^s-\ell(P_0/J).
+\]
+\end{proposition}
+
+\begin{proof}
+The quotient $P_0/J$ has a basis of monomials of degree at most $q-1$, so its length is the number of monomials of degree at most $q-1$ in $s$ variables, which is $\binom{s+q-1}{s}$ by stars and bars. The ideal $J^2$ is $(Y_1,\dots,Y_s)^{2q}$. Thus $\ell(P_0/J^2)=\binom{s+2q-1}{s}$, and subtraction gives $\ell(J/J^2)$.
+
+The ideal $JJ_0$ contains the monomials of degree $2q$ divisible by some $Y_i^q$. The monomials of degree $2q$ not divisible by any $Y_i^q$ have all exponents at most $q-1$. Such a monomial exists if and only if $2q\le s(q-1)$. Hence $J^2=JJ_0$ if and only if $2q>s(q-1)$. In that case the source identity applies with $J=J_0$ and gives the displayed equality.
+\end{proof}
+
+The compressed model occurs for actual numerical semigroups. The shifted compressed concentrated family with $n=3$, $B=\{0,1\}$, $K=\max(q-1,3)$, $m=(q-1)(K+1)+1$, $\rho=m-2K$ and $c=qm-\rho$ attains the compressed Hilbert function for $q=4,5,6,7,8$. The exact verifier checks the five cases.
+
+\section{The one-variable case and the genus census}
+\label{sec:d1}
+
+We next specialize to one variable.
+
+\begin{proposition}\label{prop:d1-census}
+Let $S$ be a numerical semigroup and let $I_S=\langle x^s:s\in S\setminus\{0\}\rangle\subseteq k[x]$. Then $I_S=(x^m)$, so $\ell(k[x]/I_S)=\ell(I_S/I_S^2)=m$. The source monomial condition $n(S)=\ell$ holds exactly when $\ell=1$, equivalently when $S=T_{m,1}=\{0\}\cup[m,\infty)$. Among the $2\,413$ numerical semigroups of genus at most $13$, exactly $13$ satisfy this condition. The equality $\ell(I_S/I_S^2)=e$ holds for $398$ semigroups, and $\ell(k[x]/I_S)=c$ holds for exactly $13$. Both inequalities hold together only for those $13$.
+
+All $2\,413$ semigroups of genus at most $13$ satisfy $e\ell\ge c$ and the completion inequality. The minimum of $W$ is $0$, with $50$ equality cases.
+\end{proposition}
+
+\begin{proof}
+The ring $k[x]$ is a principal ideal domain. Since $m$ is the smallest positive element of $S$, the ideal $I_S$ is generated by $x^m$. Hence $\ell(k[x]/(x^m))=\ell((x^m)/(x^{2m}))=m$.
+
+The equality $n(S)=\ell$ holds exactly when $\ell=1$. For a numerical semigroup, $\ell=1$ means $S\cap[0,c)=\{0\}$. Then $m\ge c$, and $c\ge m$ because $m\notin S$ while every integer at least $c$ lies in $S$. Thus $c=m$ and $S=\{0\}\cup[m,\infty)$. The genus of $T_{m,1}$ is $m-1$. Hence $2\le m\le14$ for genus at most $13$, which gives $13$ semigroups. The equality counts for the individual identities are exact finite counts. The census of all semigroups of genus at most $13$ uses the Kunz-vector enumeration. The exact verifier certifies every count and the $50$ equality cases.
+\end{proof}
+
+The source bounds give $m\le m$ at $d=1$, an identity. For a semigroup with $\ell\ge2$, the canonical ideal $I_S=(x^m)$ has exponent set $[m,\infty)$ strictly larger than $S\setminus\{0\}$. Hence the source correspondence fails, and the source inequalities say nothing about $q$, $\rho$, $d_q$, $p_q$, $|L|$ or $W_0$.
+
+\section{Walls for candidate bounds}
+\label{sec:walls}
+
+We next test the candidate bounds suggested by the transport.
+
+We next give the explicit failure witnesses.
+
+\begin{proposition}\label{prop:lower-bound-walls}
+Each of the following inequalities fails for a numerical semigroup. The smallest displayed witnesses have the stated invariants.
+\begin{enumerate}[label=(\roman*)]
+\item $e\ge(n-1)d_q$ fails at $\langle3,4\rangle$ with $m=3$, $q=2$, $e=2$, $n=2$ and $d_q=3$.
+\item $2e\ge d_q$ fails at $S$ with gaps $\{1,2,3,4,7,8,9,13,14,19\}$, where $m=5$, $q=4$, $e=2$, $\ell=10$ and $d_q=5$.
+\item $e\ell\ge n d_q$ fails at $S$ with gaps $\{1,2,3,4,7,9\}$, where $m=5$, $q=2$, $e=3$, $n=3$, $\ell=4$ and $d_q=5$.
+\item $e\ell\ge(n-1)d_q$ fails at $S$ with gaps $\{1,2,3,4,5,6,9,11,13\}$, where $m=7$, $q=2$, $e=4$, $n=4$, $\ell=5$ and $d_q=7$.
+\item $2e\ell\ge n d_q$ fails at $S=\langle13,14,16,18,19\rangle\cup[26,\infty)$, where $q=2$, $m=13$, $e=5$, $n=5$, $\ell=6$, $d_q=13$ and $2e\ell=60<65=nd_q$.
+\end{enumerate}
+\end{proposition}
+
+
+\begin{proof}
+Each failure is checked by substituting the displayed gaps and invariants into the definitions. For the witness of (ii), the gaps sum to $10$, so $m=5$ and $c=20$; direct enumeration gives $e=2$, $q=4$, $\ell=10$ and $d_q=5$, hence $2e=4<5$. The other cases are direct integer evaluations. The census counts come from the complete Kunz-vector enumeration. The formal-row counts come from parsing the width-feasible signature file. The exact verifier certifies every witness and count.
+\end{proof}
+
+We next record the census counts.
+
+\begin{proposition}\label{prop:census-walls}
+In the genus at most $13$ census the numbers of failures are $2\,023$, $8$, $332$ and $129$ for the bounds in (i), (ii), (iii) and (iv) of Proposition \ref{prop:lower-bound-walls}. For the bound in (v), the $q=2$ Kunz family has no failure for $m\le12$ and passes $2\,089$ exact rows before the witness at $m=13$.
+\end{proposition}
+
+\begin{proof}
+The census comes from the complete Kunz-vector enumeration of all $2\,413$ semigroups of genus at most $13$. The $q=2$ rows are enumerated in exact integer arithmetic. The exact verifier certifies every count and the first failure.
+\end{proof}
+
+We next record the formal-row counts.
+
+\begin{proposition}\label{prop:formal-walls}
+On the formal rows of the residual cell $(q,|L|)=(5,38)$, the bound $2e\ell\ge n d_q$ fails on $8\,535$ of $30\,425$ rows. On the formal frontier rows at $q=26$ and $p_q=1$, the bound $W_0\ge-p_q$ fails on all $18$ rows.
+\end{proposition}
+
+\begin{proof}
+The $30\,425$ rows are the width-feasible signature rows of the cell, parsed in the documented schema. The $18$ rows are the formal frontier tuple for $\rho\in[0,17]$. The exact verifier computes both counts from the rows.
+\end{proof}
+
+The formal rows are necessary-relaxation signatures and not claimed realizations. A failure there blocks an argument from the relaxation alone. It is not a counterexample to the conjecture of Wilf.
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+We list the exact checks. Every verifier uses exact integer arithmetic and writes a certificate.
+
+The source statements Lemma \ref{rec:s4-lem45}, Theorem \ref{rec:s4-thm47}, Lemma \ref{rec:s4-lem48}, Proposition \ref{rec:s4-prop410} and Proposition \ref{rec:s4-prop71} are checked on $1\,910$ zero-dimensional monomial ideals. Equality in Theorem \ref{rec:s4-thm47} occurs in $71$ complete intersections. Proposition \ref{rec:s4-prop71} holds in the $448$ ideals with $I^2=IJ$.
+
+The length identity of Theorem \ref{thm:qw-length} is checked on all $2\,400$ semigroups with $q\ge2$ of genus at most $13$ at $w=q-1$ and $w=q$, and on $68$ named checks. The colon wall of Proposition \ref{prop:colon-wall} is checked on $1\,412$ cases of genus at most $9$. The polynomial cover of Proposition \ref{prop:polynomial-cover} is checked on $311$ cases of genus at most $8$ and on $26$ named families. The compressed model of Proposition \ref{prop:compressed-model} is checked on $80$ pairs and on the shifted family for $q=4,\dots,8$.
+
+The one-variable census of Proposition \ref{prop:d1-census} is checked on all $2\,413$ semigroups of genus at most $13$. The candidate bounds of Proposition \ref{prop:lower-bound-walls} are checked on that census and on $51$ named families. Proposition \ref{prop:census-walls} and Proposition \ref{prop:formal-walls} record the census and formal-row counts. The exact checkers are published in the public repository of the series.
+
+The general completion inequality and the conjecture of Wilf remain open. The transport of this paper bounds the length and embedding dimension of the associated monomial quotient. It does not bound the original embedding dimension $e$ in terms of $d_q$ or $|L|$. The candidate bounds in Proposition \ref{prop:lower-bound-walls} close that route. A deeper argument is needed to relate $Q_w$ to the primes in the profile.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Cisto, DiPasquale, Failla, Flores, Peterson and Utano(2019)]{CistoEtAl2019}
+Cisto, C., DiPasquale, M., Failla, G., Flores, Z., Peterson, C., Utano, R.: A generalization of Wilf's conjecture for Generalized Numerical Semigroups. arXiv:1909.13120 (2019).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}

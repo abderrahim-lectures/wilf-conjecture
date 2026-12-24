@@ -1,0 +1,31 @@
+{
+ "genus_counts": {
+  "0": 1,
+  "1": 1,
+  "2": 2,
+  "3": 4,
+  "4": 7,
+  "5": 12,
+  "6": 23,
+  "7": 39,
+  "8": 67,
+  "9": 118,
+  "10": 204,
+  "11": 343,
+  "12": 592,
+  "13": 1001
+ },
+ "records_count": 2413,
+ "records_sha256": "913586880eb30f6b4a6c73e31c0bf3c81735b2f5ab8fe85bed58d1513e2f7a92",
+ "stats": {
+  "beta_checked": 2413,
+  "direct_check_all_ok": true,
+  "direct_check_count": 1980,
+  "length_identity_verified": 4800,
+  "max_degree": 13,
+  "min_L_over_dq_check": null,
+  "total_semigroups": 2413,
+  "wq_identity": 2400,
+  "wq_minus1_identity": 2400
+ }
+}

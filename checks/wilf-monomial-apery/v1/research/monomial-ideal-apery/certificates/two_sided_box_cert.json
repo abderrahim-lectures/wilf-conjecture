@@ -1,0 +1,38 @@
+{
+ "description": "Two-sided box lemma on exact monomial ideal boxes",
+ "records_sha256": "3865fff1d5086ba6138811f6fcc6bb885cd93ea59af40481fb3aad840d487c0e",
+ "stats": {
+  "by_d": {
+   "1": {
+    "B": 8,
+    "count": 8,
+    "lower_eq": 8,
+    "prop71_hyp": 8,
+    "upper_eq": 8
+   },
+   "2": {
+    "B": 6,
+    "count": 923,
+    "lower_eq": 36,
+    "prop71_hyp": 217,
+    "upper_eq": 217
+   },
+   "3": {
+    "B": 3,
+    "count": 979,
+    "lower_eq": 27,
+    "prop71_hyp": 223,
+    "upper_eq": 223
+   }
+  },
+  "ideals": 1910,
+  "lower_eq_mismatch": 0,
+  "lower_equality_count": 71,
+  "lower_fail": 0,
+  "prop71_when_upper_eq_fail": 0,
+  "prop71_when_upper_eq_ok": 448,
+  "upper_eq_mismatch": 0,
+  "upper_equality_count": 448,
+  "upper_fail": 0
+ }
+}
