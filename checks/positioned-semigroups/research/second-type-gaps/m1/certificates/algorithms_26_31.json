@@ -1,0 +1,298 @@
+{
+ "Example27": {
+  "F": 59,
+  "I_count": 3,
+  "I_msgs": [
+   [
+    10,
+    11,
+    23,
+    35,
+    47
+   ],
+   [
+    10,
+    11,
+    25
+   ],
+   [
+    10,
+    11,
+    34,
+    35,
+    36
+   ]
+  ],
+  "extra_member_verified": [
+   {
+    "F": 59,
+    "ap": true,
+    "beta": 23,
+    "closed": true,
+    "g": 30,
+    "gaps": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     36,
+     37,
+     38,
+     39,
+     48,
+     49,
+     59
+    ],
+    "irreducible_lemma9_empty": true,
+    "m": 10,
+    "m_plus_1_in_S": true,
+    "msg": [
+     10,
+     11,
+     23,
+     35,
+     47
+    ],
+    "parent_gaps": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     37,
+     38,
+     39,
+     48,
+     49,
+     59
+    ],
+    "parent_is_root": true
+   }
+  ],
+  "m": 10,
+  "matches_source": false,
+  "source_lists": [
+   [
+    10,
+    11,
+    25
+   ],
+   [
+    10,
+    11,
+    34,
+    35,
+    36
+   ]
+  ],
+  "source_missed_son_x36": {
+   "2x_minus_F_is_gap": true,
+   "3x_neq_2F": true,
+   "4x_neq_3F": true,
+   "all_Prop25_conditions_hold": true,
+   "in_msg_root": true,
+   "m_plus_1_lt_F_minus_x": true,
+   "x": 36,
+   "x_gt_F_over_2": true,
+   "x_lt_F": true
+  }
+ },
+ "Example32": {
+  "A_count": 2,
+  "A_msgs": [
+   [
+    5,
+    6,
+    9
+   ],
+   [
+    5,
+    6,
+    14
+   ]
+  ],
+  "F": 13,
+  "m": 5,
+  "matches_source": true,
+  "root_msg": [
+   5,
+   6,
+   9
+  ]
+ },
+ "cases": [
+  {
+   "A_count": 1,
+   "F": 11,
+   "I_count": 1,
+   "brute_count": 1,
+   "brute_equal": true,
+   "class_count": 1,
+   "class_sizes": [
+    1
+   ],
+   "m": 4,
+   "prop14_links": 0
+  },
+  {
+   "A_count": 2,
+   "F": 13,
+   "I_count": 1,
+   "brute_count": 2,
+   "brute_equal": true,
+   "class_count": 1,
+   "class_sizes": [
+    2
+   ],
+   "m": 5,
+   "prop14_links": 1
+  },
+  {
+   "A_count": 1,
+   "F": 14,
+   "I_count": 1,
+   "brute_count": 1,
+   "brute_equal": true,
+   "class_count": 1,
+   "class_sizes": [
+    1
+   ],
+   "m": 5,
+   "prop14_links": 0
+  },
+  {
+   "A_count": 1,
+   "F": 19,
+   "I_count": 1,
+   "brute_count": 1,
+   "brute_equal": true,
+   "class_count": 1,
+   "class_sizes": [
+    1
+   ],
+   "m": 5,
+   "prop14_links": 0
+  },
+  {
+   "A_count": 2,
+   "F": 15,
+   "I_count": 1,
+   "brute_count": 2,
+   "brute_equal": true,
+   "class_count": 1,
+   "class_sizes": [
+    2
+   ],
+   "m": 6,
+   "prop14_links": 1
+  },
+  {
+   "A_count": 3,
+   "F": 17,
+   "I_count": 2,
+   "brute_count": 3,
+   "brute_equal": true,
+   "class_count": 2,
+   "class_sizes": [
+    1,
+    2
+   ],
+   "m": 6,
+   "prop14_links": 1
+  },
+  {
+   "A_count": 6,
+   "F": 17,
+   "I_count": 1,
+   "brute_count": 6,
+   "brute_equal": true,
+   "class_count": 1,
+   "class_sizes": [
+    6
+   ],
+   "m": 7,
+   "prop14_links": 5
+  },
+  {
+   "A_count": 6,
+   "F": 19,
+   "I_count": 2,
+   "brute_count": 6,
+   "brute_equal": true,
+   "class_count": 2,
+   "class_sizes": [
+    2,
+    4
+   ],
+   "m": 7,
+   "prop14_links": 4
+  },
+  {
+   "A_count": 6,
+   "F": 19,
+   "I_count": 1,
+   "brute_count": 6,
+   "brute_equal": true,
+   "class_count": 1,
+   "class_sizes": [
+    6
+   ],
+   "m": 8,
+   "prop14_links": 5
+  },
+  {
+   "A_count": 6,
+   "F": 59,
+   "I_count": 3,
+   "brute_count": null,
+   "brute_equal": null,
+   "class_count": 3,
+   "class_sizes": [
+    1,
+    2,
+    3
+   ],
+   "m": 10,
+   "prop14_links": 3
+  }
+ ],
+ "failures": []
+}

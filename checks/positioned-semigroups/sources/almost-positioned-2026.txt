@@ -1,0 +1,638 @@
+                                                ALMOST-POSITIONED NUMERICAL SEMIGROUPS
+
+                                                            M.B. BRANCO, M.C. FARIA, AND J.C. ROSALES
+
+
+
+
+arXiv:2612.22934v1 [math.AC] 14 Dec 2026
+                                                   Abstract. A numerical semigroup S is almost-positioned if for all s ∈
+                                                   N\S we have that F(S) + m(S) + 1 − s ∈ S. In this note we give
+                                                   algorithmics for computing the whole set of almost-positioned numerical
+                                                   semigroup with fixed multiplicity and Frobenius number. Moreover, we
+                                                   prove Wilf’s conjecture for this type of numerical semigroups.
+
+
+
+
+                                                                           1. Introduction
+                                              In this section we fix notation and recall the basic definitions and concepts
+                                           which will be used as well as a brief structure of this note.
+                                              Let Z be the set of integers and N = {z ∈ Z | z ≥ 0}. A submonoid of
+                                           (N, +) is a subset M of N closed under addition, containing the zero ele-
+                                           ment. A submonoid S of (N, +) such that N\S is finite is called a numerical
+                                           semigroup.
+                                              If S is a numerical semigroup, then m(S) = min(S\{0}), F(S) =
+                                           max {z ∈ Z | z ̸∈ S} and g(S) = card(N\S) (cardinality of N\S) are three
+                                           important invariants called multiplicity, Frobenius number and genus of S,
+                                           respectively.
+                                              Let k be a positive integer. A numerical semigroup S is k-positioned if
+                                           for all x ∈ N\S we have that k − x ∈ S. It is clear that if S is a k-positioned
+                                           numerical semigroup then k ≥ F(S). Symmetric numerical semigroups are
+                                           F(S)-positioned which were introduced in [8] and have been widely studied
+                                           (see for example [9] and [2]).
+                                              If S is a k-positioned numerical semigroup and not symmmetric then
+                                           k ≥ F(S) + m(S). Using the terminology introduced in [13] S is called a
+                                           positioned numerical semigroup if it is F(S) + m(S)-positioned.
+                                           Definition 1. A numerical semigroup S is an almost-positioned numerical
+                                           semigroup (AP-semigroup, for short) if S is F(S) + m(S) + 1-positioned.
+                                              In this note we are interested to study this kind of numerical semigroups.
+                                              Following the terminology introduced in [12] S is an elementary numer-
+                                           ical semigroup if F(S) < 2m(S). In Section 2, we study the elementary
+                                              Key words and phrases. Numerical semigroups, Almost-Positioned Numerical semi-
+                                           groups, tree, Frobenius number, Multiplicity, genus and Wilf’s conjecture.
+                                              The first author is supported by the project FCT PTDC/MAT/73544/2006. The
+                                           third autor was partially supported by the research groups FQM-343 (Junta de Andalu-
+                                           cia/Feder) and by the project MTM2017-84890-P. 2010 Mathematics Subject Classifica-
+                                           tion: 20M14, 11D07.
+                                                                                     1
+2                   M.B. BRANCO, M.C. FARIA, AND J.C. ROSALES
+
+almost-positioned numerical semigroups. Particularly, we get an algorithm
+for computing the whole set of elementary almost-positioned numerical semi-
+groups with a given multiplicity m and Frobenius number F.
+   Given a nonempty subset X of N we will denote by ⟨X ⟩ the smallest
+submonoid of (N, +) containing X , that is,
+            {︄ n                                                              }︄
+              ∑︂
+    ⟨X ⟩ :=      λi xi | n ∈ N\{0}, xi ∈ X , λi ∈ N for all i ∈ {1, . . . , n} .
+              i=1
+It is well known (see for instance [14]) that ⟨X ⟩ is a numerical semigroup if
+and only if gcd (X ) = 1.
+   In Section 3, we study the non elementary almost-positioned numerical
+semigroups. Observe that in this case we have that F(S) > 2m(S) and
+m(S) + 1 ∈ S.
+   Now, following the terminology introduced in [11] a numerical semigroup
+is irreducible if it cannot be expressed as the intersection of two numerical
+semigroups properly containing it. In Section 3, we prove that if S is an
+irreducible numerical semigroup and m(S) + 1 ∈ S, then S is an almost-
+positioned numerical semigroup. Let A (m, F ) be the set of all almost-
+positioned numerical semigroups with multiplicity m and Frobenius number
+F and
+    I (⟨m, m + 1⟩ , F ) := {S | S is irreducible numerical semigroup,
+                                   m(S) = m, F(S) = F and m(S) + 1 ∈ S} .
+In Section 3, we define an equivalence          relation ∼ over A }︁(m, F ):
+S ∼ T if and only if S ∪ x ∈ N\S | F − x ̸∈ S and x > F2 =T ∪
+                                    {︁
+
+   x ∈ N\T | F − x ̸∈ T and x > F2 .      We show that A (m, F )/ ∼ =
+{︁                                 }︁
+
+{[S] | S ∈ I (⟨m, m + 1⟩ , F )} where [S] denotes the equivalence class of S
+with respect to ∼. As a consequence of this result, in order to determine
+explicitly the elements in the set A (m, F ) we need
+       1) an algorithm to compute the set I (⟨m, m + 1⟩ , F );
+       2) an algorithm to compute the class [S], for each S ∈
+          I (⟨m, m + 1⟩ , F ).
+    In Sections 4 and 5 we present these two algorithms. In both cases the
+fundamental idea will be to order the elements of I (⟨m, m + 1⟩ , F ) and [S]
+in a rooted tree and characterize the sons of an arbitrary vertex in this tree.
+    If S is a numerical semigroup such that S = ⟨X ⟩ then we say that X is
+a system of generators of S. Moreover, if S ̸= ⟨X ′ ⟩ for all X ′ ⊊ X , then we
+say that X is a minimal system of generators of S. In [14, Corollary 2.8] is
+shown that S has a unique minimal system of generators, which in addition
+is finite. We denote by msg(S) the minimal system of generators of S and
+e(S) = card(msg(S)) is called the embedding dimension of S.
+    In [17] Wilf conjectured that if S is a numerical semigroup then
+e(S)g(S) ≤ (e(S) − 1)(F(S) + 1). This question is still widely open and
+it is one of the most important problems in numerical semigroups theory.
+               ALMOST-POSITIONED NUMERICAL SEMIGROUPS                        3
+
+A very good source of the state of the art of this problem is [5]. Finally, in
+the last section, we prove Wilf’s conjecture for almost-positioned numerical
+semigroups.
+
+     2. Elementary almost-positioned numerical semigroup
+  Note that N is an AP-semigroup and F(N) = −1. If S is a numerical
+semigroup with S ̸= N then F(S) ∈ N\{0}.
+Lemma 2. If S is an AP-semigroup then m(S) + 1 ∈ S.
+Proof. Follows trivially for S = N. Suppose that S ̸= N. Since F(S) ∈ N\S
+we have that F(S) + m(S) + 1 − F(S) ∈ S. Hence m(S) + 1 ∈ S.            □
+  It is straightforward to prove our next result.
+Proposition 3.
+   (1) N is the only AP-semigroup with multiplicity equal to 1.
+   (2) {0, 2, →} is the only AP-semigroup with multiplicity 2.
+   (3) If S is a numerical semigroup with F(S) = m(S) − 1 then S =
+       {0, m(S), →} is an AP-semigroup.
+   (4) If S is a numerical semigroup such that m(S) + 1 ∈ S and F(S) =
+       m(S) + 2 then S = {0, m(S), →} \ {F (S)} and thus S is an AP-
+       semigroup.
+  Now we will determine the whole set of AP-semigroup S with m(S) ≥ 4
+and m(S) + 3 ≤ F(S) ≤ 2m(S) − 1. By using [16, Proposition 2.1] we deduce
+the following result.
+Lemma 4. Let m be an integer such that m ≥ 4, F ∈ {m + 3, . . . , 2m − 1}
+and let A ⊆ {m + 1, . . . , F − 1}. Then S = {0, m} ∪ A ∪ {F + 1, →} is an
+elementary numerical semigroup with multiplicity m and Frobenius number
+F . Moreover, every elementary numerical semigroup with multiplicity m
+and Frobenius number F is of this form.
+  Recall (by Lemma 2) that if S is an AP-semigroup then m(S) + 1 ∈ S
+and thus we have the following.
+Proposition 5. Let m be an integer such that m ≥ 4, F ∈
+{m + 3, . . . , 2m − 1} and let A ⊆ {m + 2, . . . , F − 1}. Then SA =
+{0, m, m + 1} ∪ A ∪ {F + 1, →} is an elementary AP-semigroup if and only
+if for all x ∈ {m + 2, . . . , F − 1} \A, we have that F + m + 1 − x ∈ A.
+Proof. N ecessity. Clearly, SA is a numerical semigroup with m(SA ) = m
+and F(SA ) = F . If x ∈ {m + 2, . . . , F − 1} \A then x ∈ N\SA , and as SA is
+AP-semigroup, we get that F + m + 1 − x ∈ SA ∩ {m + 2, . . . , F − 1} which
+ensures that F + m + 1 − x ∈ A.
+   Suf f iciency. By applying Lemma 4, we have that SA is an elementary
+numerical semigroup with m(SA ) = m and F(SA ) = F . If x ∈ N\SA then
+either x ∈ {1, . . . , m − 1} or x ∈ {m + 2, . . . , F − 1} \A. In both cases
+F + m + 1 − x ∈ SA . Hence SA is an AP-semigroup.                           □
+4                M.B. BRANCO, M.C. FARIA, AND J.C. ROSALES
+
+  Given q ∈ Q we denote by ⌊q⌋ = max {z ∈ Z | z ≤ q} and ⌈q⌉ =
+min {z ∈ Z | z ≥ q}.
+Lemma 6. Let m be an integer with m ≥ 4, F ∈ {m + 3, . . . , 2m − 1}
+and A ⊆ {m + 2, . . . , F − 1} such that SA is an AP-semigroup. Then
+⌈ F −m−2
+     2   ⌉ ≤ card(A).
+Proof. Let B = {m + 2, . . . , F − 1} \A. Then {m + 2, . . . , F − 1} = A ⊔ B,
+where ⊔ means disjoint union. Therefore F − m − 2 = card(A) + card(B).
+By Proposition 5, the map
+                        B → A, b ↦→ F + m + 1 − b
+is injective and so card(B) ≤ card(A). It follows that F − m − 2 ≤ 2.card(A)
+and thus ⌈ F −m−2
+               2   ⌉ ≤ card(A).                                           □
+  The following algorithm compute the set of all elementary AP-semigroups
+with a given multiplicity and Frobenius number.
+Algorithm 7.
+  Input: m and F nonnegative integers such that m ≥ 4, F ∈
+{m + 3, . . . , 2m − 1}.
+  Output: The set {S | S is an AP-semigroup, m(S) = m and F(S) = F }.
+   (1) B = {︁ A ⊆ {m + 2, . . . , F − 1} | card(A) ≥ F −m−2
+                {︁                                          }︁
+                                                        2      .           }︁
+   (2) C = A ∈ B | F + m + 1 − x ∈ A for all x ∈ {m + 2, . . . , F − 1} \ A .
+   (3) Return {SA | A ∈ C}.
+Example 8. Using the previous algorithm we compute the whole set of
+elementary AP-semigroups with multiplicity 6 and Frobenius number 10.
+    (1) the first
+              {︁ loop constructs               }︁ {︁                     }︁
+        B = A ⊆ {8, 9} | card(A) ≥ 1 {︁= {8} , {9} , {8, 9}           }︁ .
+    (2) the second{︁ loop constructs  }︁ C = {8} , {9} , {8, 9} .
+    (3) return S{8} , S{9} , S{8,9} =
+        {︁                                                                   }︁
+           {0, 6, 7, 8, 11, →} , {0, 6, 7, 9, 11, →} , {0, 6, 7, 8, 9, 11, →} .
+
+    3. Non-elementary almost-positioned numerical semigroups
+   Unless otherwise stated, throughout this section m and F are two positive
+integers such that m ≥ 2, F > 2m and F ̸∈ ⟨m, m + 1⟩.
+   Since the set of irreducible numerical semigroups play an important role
+in the study of the set A (m, F ), we need the next results (see for instance
+[3, Lemma 4]).
+Lemma  {︂ 9. Let S be a numerical semigroup. }︂
+                                              Then S is irreducible if and
+                                         F(S)
+only if x ∈ N\S | F(S) − x ̸∈ S and x ̸= 2      = ∅.
+
+Lemma
+    {︂    10. If S is a non irreducible numerical
+                                            }︂    semigroup and α(S) =
+                                       F(S)
+max x ∈ N\S | F(S) − x ̸∈ Sand x ̸= 2 , then S ∪ {α(S)} is an irre-
+ducible numerical semigroup with Frobenius number F (S).
+               ALMOST-POSITIONED NUMERICAL SEMIGROUPS                      5
+
+Proposition 11. If S is an irreducible numerical semigroup and m(S)+1 ∈
+S, then S is an AP-semigroup.
+Proof. If x ∈ N\S and x ̸= F(S)
+                            2 then, by Lemma 9, we have that F(S) − x ∈
+S. As by hypothesis m(S) + 1 ∈ S then F(S) + m(S) + 1 − x ∈ S. If x = F(S)
+                                                                        2
+we claim that F(S) + m(S) + 1 − x = F(S)
+                                     2   + m(S) + 1 ∈ S.  Otherwise, using
+                                                      F(S)
+Lemma 9, we would have F(S) − ( F(S)
+                                   2 + m(S) + 1) = 2 − (m(S) + 1) ∈
+S and applying that m(S) + 1 ∈ S, we obtain that F(S)   2  ∈ S, which is
+impossible.                                                              □
+  As a consequence of Lemmas 9 and 10 we obtain an important result for
+our study.
+Proposition
+{︂            12. Let S be a numerical}︂ semigroup. Then △(S) = S ∪
+                                 F(S)
+  x ∈ N\S | F(S) − x ̸∈ Sand x > 2      is an irreducible numerical semi-
+group with Frobenius number F (S).
+Corollary 13. Let m and F be integers such that 2 ≤ m < 2m < F and
+F ̸∈ ⟨m, m + 1⟩. Then there exists an AP-semigroup with multiplicity m and
+Frobenius number F .
+Proof. It is clear that S = ⟨m, m + 1⟩ ∪ {F + 1, →} is a numerical semigroup
+with multiplicity m and Frobenius number F . By applying Proposition 12,
+we have that △(S) is an irreducible numerical semigroup with F(△(S)) = F .
+Since m < F2 we deduce that m(△(S)) = m.                                   □
+  The next result uses the notation of Lemma 10.
+Proposition 14. Let S be a non irreducible AP-semigroup such that
+m(S) < F (S)
+          2 . Then T = S ∪ {α(S)} is an AP-semigroup with m(T ) = m(S)
+and F(T ) = F(S).
+Proof. By Lemmas 10, we deduce that T is a numerical semigroup with
+m(T ) = m(S) and F(T ) = F(S). It still remains to see that T is an AP-
+semigroup. As S ⊆ T , if x ∈ N\T then x ∈ N\S. Since S is an AP-semigroup
+it implies that F(S) + m(S) + 1 − x ∈ S and thus F(T ) + m(T ) + 1 − x ∈ T .
+Hence T is an AP-semigroup.                                              □
+  Recall that we denote by
+     A (m, F ) = {S | S is AP-semigroup, m(S) = m and F(S) = F } .
+  By using Proposition 14, if S ∈ A (m, F ), we can define the following
+sequence of the elements in A (m, F ):
+     • S0 = S, {︃
+                   Sn ∪ {α(Sn )} if Sn is non-irreducible
+     • Sn+1 =
+                   Sn            otherwise.
+  From the definition of △(S) we have that following remark.
+6                  M.B. BRANCO, M.C. FARIA, AND J.C. ROSALES
+
+Remark 15. Let S ∈ A (m, F ) and let (Sn )n∈N be the previous sequence.
+Then there exists a positive integer k such that Sk = △(S).
+    We define the following equivalence relation over A (m, F ):
+                    S ∼ T if and only if △ (S) = △(T ).
+We denote the equivalence class of S ∈ A (m, F ) modulo ∼ by
+[S] = {T ∈ A (m, F ) | S ∼ T } and the quotient set A (m, F )/ ∼ =
+{[S] | S ∈ A (m, F )}.
+   It is easy to prove from the definitions the following result.
+Lemma 16. If S ∈ A (m, F ) then △(S) is the unique irreducible numerical
+semigroup that contains the all elements in [S].
+    Recall that we denote by
+    I (⟨m, m + 1⟩ , F ) := {S | S is irreducible numerical semigroup,
+                                  m(S) = m, F(S) = F and m(S) + 1 ∈ S} .
+As a consequence of Proposition 11 and Lemma 16 we have the following
+result.
+Proposition        17. The        quotient    set     A (m, F )/      ∼=
+{[S] | S ∈ I (⟨m, m + 1⟩ , F )}. Moreover, if {S, T } ⊆ I (⟨m, m + 1⟩ , F )
+and S ̸= T then [S] ∩ [T ] = ∅.
+   In view of Proposition 17, in order to determine explicitly the elements
+in the set A (m, F ) we need:
+     1) an algorithm to compute the set I (⟨m, m + 1⟩ , F );
+     2) an algorithm to compute the class [S], for each S ∈
+        I (⟨m, m + 1⟩ , F ).
+   Our goal in the next sections will be to give algorithms to solve 1) and
+2).
+
+           4. Algorithm to compute the set I (m, m + 1, F )
+   Unless otherwise stated, throughout this section m and F are two positive
+integers such that m ≥ 2, F > 2m and F ̸∈ ⟨m, m + 1⟩. We denote by
+                                   (︁                         )︁
+             C(⟨m, m + 1⟩, F ) = △ ⟨m, m + 1⟩ ∪ {F + 1, →} .
+   Note that from the proof of Corollary 13, we have that C(⟨m, m + 1⟩, F ) ∈
+I (⟨m, m + 1⟩ , F ).
+Proposition 18. C(⟨m, m+1⟩, F ) is the unique element in S ∈ I (⟨m, m+
+                                                           {︁
+
+1⟩, F ) | x ∈ msg(S) | x < F2 = {m, m + 1} .
+         {︁                   }︁              }︁
+
+Proof. First we have that C(⟨m, m + 1⟩, F ) ∈ I (⟨m, m + 1⟩, F ). If x ∈
+C(⟨m, m + 1⟩, F ) and x < F2 , then x ∈ ⟨m, m + 1⟩. This proves that
+   x ∈ msg(C(⟨m, m + 1⟩, F )) | x < F2 = {m, m + 1}.
+{︁                                    }︁
+                 ALMOST-POSITIONED NUMERICAL SEMIGROUPS                            7
+
+
+{︁ Conversely,    assume    that S      ∈    I (⟨m, m + 1⟩, F ) and
+                    F
+                      }︁
+  x ∈ msg(S)
+           (︁ | x < 2    = {m, m + 1}.
+                                    )︁ By applying Lemma 9, we obtain
+that S = △ ⟨m, m + 1⟩ ∪ {F + 1, →} and thus S = C(⟨m, m + 1⟩, F ). □
+   Note that as a consequence of Proposition 18, we deduce that if S ∈
+I (⟨m, m + {︁1⟩, F )\ {C(⟨m, m + 1⟩, F )} then there exists a positive integer
+β(S) = min x ∈ msg(S)\{m, m + 1} | x < F2 .
+                                                }︁
+   We need to introduce some useful results to compute all elements in the
+set I (⟨m, m + 1⟩, F ).
+Lemma 19. [13, Corollary 4] A numerical semigroup S is irreducible if and
+only if ⌈ F(S)+1
+             2   ⌉ = g(S).
+Lemma 20. [10, Lemma 1.7] Let S be a numerical semigroup and x ∈ S.
+Then S\{x} is a numerical semigroup if and only if x ∈ msg(S).
+Proposition 21. If S ∈ I ⟨m,
+                          (︁             )︁
+                             (︁ m + 1⟩, F \ )︁{C(⟨m, m + 1⟩, F )}, then T =
+(S\{β(S)}) ∪ {F − β(S)} ∈ I ⟨m, m + 1⟩, F .
+Proof. By Lemma 20, we get that S\{β(S)} is a numerical semigroup. Since
+β(S) < F2 , then F − β(S) > F2 and so 2(F − β(S)) ∈ T . Hence, to prove
+that T is a numerical semigroup it suffices to show that F − β(S) + s ∈ S
+for all s ∈ S\{0, β(S)}. From Lemma 9, F − β(S) + s ̸∈ S, implies that
+either F − (F − β(S) + s) ∈ S or (F − β(S) + s) = F2 . If β(S) − s ∈ S,
+then β(S) ̸∈ msg(S), which is impossible. If (F − β(S) + s) = F2 , then
+β(S) = F2 + s > F2 , a contradiction again. Moreover, as g(S) = g(T ) then,
+by Lemma 19, we obtain that T is an irreducible numerical semigroup. □
+   From Proposition  21, we can
+                             )︁ define recurrently the following sequence of
+elements of I ⟨m, m + 1⟩, F :
+              (︁
+
+      • S0 = S, {︃
+                   (S\{β(Sn )}) ∪ {F − β(Sn )} if Sn ̸= C(⟨m, m + 1⟩, F )
+      • Sn+1 =
+                   C(⟨m, m + 1⟩, F )             otherwise.
+   As a consequence of Proposition 18, we have the following remark.
+Remark 22. If S ∈ I ⟨m, m+1⟩, F and (Sn )n∈N is the previous sequence,
+                       (︁            )︁
+
+then there exists a nonnegative integer k such that Sk = C(⟨m, m + 1⟩, F ).
+   A graph G is a pair (V, E), where V is a nonempty set and E is a subset
+of {(v, w) ∈ V × V | v ̸= w}. The elements of V and E are called vertices
+and edges of G, respectively. A path of length n connecting the vertices u
+and v of G is a sequence of distinct edges of the form (v0 , v1 ), (v1 , v2 ),. . .,
+(vn−1 , vn ) with v0 = u and vn = v.
+   A graph G is a tree if there exists a vertex r (known as the root of G) such
+that for every other vertex v of G, there exists a unique path connecting v
+and r. If (u, v) is an edge(︁of the tree then we)︁ say that u is a son of v.
+   We define the graph G I (⟨m, m + 1⟩, F ) as follows: I (⟨m, m + 1⟩, F )
+is the set of vertices and (S, T ) ∈ I (⟨m, m + 1⟩, F ) × I (⟨m, m + 1⟩, F ) is
+an edge if T = (S\{β(S)}) ∪ {F − β(S)}.
+8                  M.B. BRANCO, M.C. FARIA, AND J.C. ROSALES
+
+   As a consequence of Proposition 22 we have the following result.
+Theorem 23. The graph G I (⟨m, m+1⟩, F ) is a tree rooted in C(⟨m, m+
+                              (︁                    )︁
+
+1⟩, F ).
+   Observe that the tree G I (⟨m, m+1⟩, F ) can be constructed recursively,
+                           (︁                    )︁
+
+starting in C(⟨m, m + 1⟩, F ), in each step we are joining each of the vertices
+with its sons.(︁Our next goal is to)︁ characterize the sons of an arbitrary vertex
+in the tree G I (⟨m, m + 1⟩, F ) .
+Lemma 24. [4, Proposition 2.5] Let S be an irreducible numerical semigroup
+with F(S) = F , x ∈ msg(S), x < F , 2x − F ̸∈ S, 3x ̸= 2F and
+4x ̸= 3F . Then S\{x} ∪ {F − x} is irreducible numerical semigroup with
+Frobenius number F .
+
+{︁ Observe(︁       that       from)︁     Proposition
+                                                        F
+                                                         18,
+                                                           }︁     we     have     that
+  x ∈ msg (︁  C(⟨m,  m  +   1⟩, F  )
+                                  )︁ \{m, m  + 1} | x <  2     =   ∅ and  so  the  ele-
+ment
+  (︁    β    C(⟨m, m  + )︁ 1⟩, F )   does  not exist.   By    convention we  say  that
+β C(⟨m, m + 1⟩, F ) = +∞.
+Proposition 25. In the tree G I (⟨m, m + 1⟩, F ) if S ∈ I (⟨m, m + 1⟩, F ),
+                                       (︁                  )︁
+
+then the set of sons of vertex S are S\{x} ∪ {F − x} verifying:
+     (1) x ∈ msg(S) and F2 < x < F ,
+     (2) 2x − F ̸∈ S, 3x ̸= 2F and 4x ̸= 3F ,
+     (3) m + 1 < F − x < β(S).
+Proof. Suppose that x ∈ msg(S) fulfilling the conditions 1), 2) and 3). By
+applying Lemma 24, we obtain that T = (S\{x}) ∪ {F − x} ∈ I (⟨m, m +
+1⟩, F ). Furthermore, by condition 3) we have that β(T ) = F − x. Hence,
+S = (T \{β(T )}) ∪ {F − β(T )} and consequently T is a son of S.
+   Conversely, if T is a son of S, then S = (T \{β(T )}) ∪ {F − β(T )}. Thus
+T = (S\{F − β(T )}) ∪ {F − (F − β(T ))}. It is clear that F − β(T ) ∈
+msg(S), F2 < F − β(T ) < F , F − (F − β(T )) < β(S) and F − β(T ) > m + 1.
+Finally, if we suppose that 2(F − β(T )) − F ∈ S, or 3(F − β(T )) = 2F , or
+4(F − β(T )) = 3F , in all these cases we obtain that F ∈ S, which leads us
+to a contradiction.                                                       □
+  Now we are ready to show how to build, iteratively, all the elements in
+I (⟨m, m + 1⟩, F ). Note that (I (⟨m, m + 1⟩, F ) is a finite set. In fact if
+S ∈ I (⟨m, m + 1⟩, F ) we deduce that ⟨m, m + 1⟩ ∪ {F + 1, →} ⊆ S and there
+are finitely many numerical semigroups that contain ⟨m, m+1⟩∪{F +1, →}.
+Algorithm 26.
+  Input: m and F positive integers such that m < F2 and F ̸∈ ⟨m, m + 1⟩ .
+  Output: The set I (⟨m, m + 1⟩, F ).
+    1. X = {C(⟨m, m + 1⟩, F )}, Y = {C(⟨m, m + 1⟩, F )}.
+    2. For    each     S        ∈        Y      computes      YS        =
+       {T | T = S\{x} ∪ {F − x} fulfilling the conditions of Proposition 25}.
+                ALMOST-POSITIONED NUMERICAL SEMIGROUPS                           9
+             ⋃︁
+     3. Y = S∈Y YS .
+     4. If Y = ∅ then return X.
+     5. X = X ∪ Y and go to step 2.
+Example 27. Let us compute compute the whole        (︁ set (I (⟨10, 11⟩, )︁59). We
+start by the root of the tree, C(⟨10, 11⟩, 59) = △ ⟨10, 11⟩ ∪ {60, →} .
+We(︁ have that ⟨10,   )︁ 11⟩ ∪ {60, →} = ⟨10, 11, 67, 68, 69⟩ and thus
+△ ⟨10, 11, 67, 68, 69⟩ = ⟨10, 11, 34, 35, 36⟩.
+   Now using Algorithm 26 we obtain the following:
+    (1) X = {⟨10, 11, 34, 35, 36⟩} and Y = {⟨10, 11, 34, 35, 36⟩}
+    (2) first loop computes Y⟨10,11,34,35,36⟩ = ⟨10, 11, 25⟩ and so Y =
+        ⟨10, 11, 25⟩
+    (3) second loop computes Y⟨10,11,25⟩ = ∅ and so Y = ⟨10, 11, 25⟩
+    (4) return (I (⟨10, 11⟩, 59) = {⟨10, 11, 34, 35, 36⟩, ⟨10, 11, 25⟩}.
+
+                5. Algorithm to compute the class [△]
+   Unless otherwise stated, throughout this section m and F are two positive
+integers such that m ≥ 2, F > 2m and F ̸∈ ⟨m, m + 1⟩. Let △ be numerical
+semigroup in I (⟨m, m + 1⟩, F ). Our aim, in this section, is to give an
+                            (︁ )︁ the class [△] = {T ∈ A (m, F ) | T ∼ △}.
+algorithm method that compute
+   We define the graph G [△] as follows: [△] is the set of vertices and
+(S, T ) ∈ [△] × [△] is an edge if T = S ∪ {α(S)}.
+   As a consequence of the sequence, defined before Proposition 15, (Sn )n∈N
+we have the following result.
+Theorem 28. If △ ∈ I (⟨m, m + 1⟩, F ), then G [△] is a tree rooted in △.
+                                                  (︁ )︁
+                                       (︁ )︁
+   We know that if S is a son of T in G [△] then S ∪{α(S)} = T . Therefore
+S = T \{α(S)} and T \{α(S)} ∈ A (m, F ). Moreover, by Lemma 20, we have
+that α(S) ∈ msg(T ).
+Lemma 29. Let T ∈ A (m, F ) and x ∈ msg(T )\{m, m + 1} with x < F .
+Then T \{x} ∈ A (m, F ) if and only if F + m + 1 − x ∈ T \{x}.
+Proof. N ecessity. Since x ̸∈ T \{x} and T \{x} ∈ A (m, F ) then, by defini-
+tion, F + m + 1 − x ∈ T \{x}.
+   Suf f iciency. If x ∈ msg(T )\{m, m + 1} then T \{x} is a numerical
+semigroup with m(T \{x}) = m and F(T \{x}) = F . We need to prove that
+T \{x} is an AP-semigroup, that is, if h ∈ N\ (T \{x}) then F + m + 1 − h ∈
+T \{x}. We distinguish two cases.
+   If h = x the result is trivial. If h ̸= x we have that h ̸∈ T and thus
+F + m + 1 − h ∈ T , because T ∈ A (m, F ). Now, if F + m + 1 − h = x we
+obtain that h = F + m + 1 − x ∈ T \{x}, yielding a contradiction. Therefore
+F + m + 1 − h ∈ T \{x} and thus T \{x} ∈ A (m, F ).                       □
+                                                                     (︁ )︁
+   The next result characterizes the sons of a vertex T in the tree G [△] .
+We distinguish two cases depending on whether T = △ or T ̸= △.
+10                M.B. BRANCO, M.C. FARIA, AND J.C. ROSALES
+
+Proposition(︁ )︁30. Let △ ∈ I (⟨m, m + 1⟩, F ) and T ∈ [△]. Then the sons
+of T in G [△] are:
+                                     m + 1}, F2 < x < F, x ̸= F2 + m +
+        {︁
+    (1) △\{x} | x ∈ msg(△)\{m,  }︁
+        {︁ and F + m + 1 ̸= 2x if T = △.
+        1
+    (2) T \{x} }︁ | x ∈ msg(T )\{m, m+1}, α(T ) < x < F and F +m+1−x ∈
+        T \{x} if T ̸= △.
+Proof.       (1) If S is a son of △, then S ∈ A (m, F ) and △ = S ∪ {α(S)}.
+         Hence S = △\{α(S)}, α(S) ∈ msg(△)\{m, m + 1}, F2 < α(S) < F
+         and F +m+1−α(S) ∈ △\{α(S)}. Thus, we obtain that F +m+1 ̸=
+         2α(S). Furthermore F2 + m + 1 ̸= α(S), because otherwise we would
+         have F + m + 1 − α(S) = F + m + 1 − F2 − m − 1 = F2 ∈ △\{α(S)},
+         a contradiction.
+            Conversely, suppose that x ∈ msg(△)\{m, m + 1}, F2 < x < F ,
+         x ̸= F2 + m + 1 and F + m + 1 ̸= 2x. Let us see that F + m +
+         1 − x ∈ △\{x}. Since x ∈ msg(△) and x ̸= m + 1 ∈ △ then we
+         have that x − (m + 1) ̸∈ △. By applying, Lemma 9, we get that
+         F − (x − (m + 1)) ∈ △ or x − (m + 1) = F2 . Hence F + m + 1 − x ∈ △.
+         On the other hand as F +m+1 ̸= 2x then F +m+1−x ∈ △\{x}. By
+         Lemma 29, we have that △\{x} ∈ A (m, F ). As △ is irreducible,
+         by using Lemma 9, we get that α(△\{x}) = x. Therefore △ =
+         (△\{x}) ∪ {α(△\{x})} and so △\{x} is a son of △.
+     (2) If S is a son of T , then S ∈ A (m, F ) and T = S ∪ {α(S)}. Therefore
+         S = T \{α(S)} and clearly α(S) ∈ msg(T )\{m, m+1} and α(S) < F .
+         By Lemma 29, it follows that F +m+1−α(S) ∈ T \{α(S)}. Moreover
+         α(T ) < α(S).
+            Conversely, if x ∈ msg(T )\{m, m + 1}, α(T ) < x < F and F +
+         m + 1 − x ∈ T \{x}, then by Lemma 29 T \{x} ∈ A (m, F ). Also it
+         is clearly α(T \{x}) = x. In such way we have that T = T \{x} ∪
+         {α(T \{x})} and thus T \{x} is a son of T .
+                                                                            □
+
+   We can already present the algorithm announced at the beginning of this
+section.
+Algorithm 31.
+  Input: m and F positive integers such that 2 ≤ m < 2m < F , F ̸∈
+⟨m, m + 1⟩ and △ ∈ I (⟨m, m + 1⟩, F ) .
+  Output: The class [△].
+      1. [△] = {△} and B = {△}.          {︁                         (︁ )︁}︁
+      2. For each
+              ⋃︁  S ∈ B  compute   H S =   T | T is a son of S in G   [△] .
+      3. C = S∈B HS .
+      4. If C = ∅ then return [△].
+      5. [△] = [△] ∪ C, B = C and go to step 2.
+                ALMOST-POSITIONED NUMERICAL SEMIGROUPS                         11
+
+Example 32. By applying Lemma 19 we obtain that △ = ⟨5, 6, 9⟩ =
+{0, 5, 6, 9, 10, 11, 12, 14, →} ∈ I (⟨5, 6⟩, 13) and △ = C(⟨5, 6⟩, 13). Let us
+compute, applying Algorithm 31, the class [△].
+    (1) [⟨5, 6, 9⟩] = {⟨5, 6, 9⟩} and B = {⟨5, 6, 9⟩}.
+    (2) first loop computes H⟨5,6,9⟩ = {⟨5, 6, 9⟩\{9} = ⟨5, 6, 14⟩} and C =
+          {⟨5, 6, 14⟩}.
+    (3) then [△] = {⟨5, 6, 9⟩, ⟨5, 6, 14⟩} and B = {⟨5, 6, 14⟩}.
+    (4) second loop computes H⟨5,6,14⟩ = ∅ and C = ∅.
+    (5) return [△] = {⟨5, 6, 9⟩, ⟨5, 6, 14⟩}.
+
+                           6. Wilf’s conjecture
+   Let S be a numerical semigroup. Denote by N (S) = {s ∈ S | s < F(S)}
+(note that this set fully determines S). Then {F(S) − s | s ∈ N (S)} is a
+subset of N\S and its elements will be called the gaps of the first type. The
+remaining gaps of S, namely, L(S) = {x ∈ N\S | F(S) − x ∈ N\S} will call
+the gaps of the second type. Let us denote by n(S) and l(S) the cardinal of
+N (S) and L(S), respectively.
+   The relation between n(S) and l(S) in a numerical semigroup is quite
+interesting. Wilf in [17] conjectured that e(S)g(S) ≤ (e(S) − 1)(F(S) + 1).
+For some families of numerical semigroups this conjecture is known to be
+true, but the general case remains (︁unsolved.)︁Clearly g(S) = n(S) + l(S) and
+g(S) + n(S) = F(S) + 1 so l(S) ≤ e(S) − 2 n(S) is another way to present
+Wilf’s Conjecture.
+   Let S be a numerical semigroup and let n ∈ S\{0}. The Apéry set of S
+(named so in honour of [1]) with respect to n is Ap(S, n) := {s ∈ S | s − n ̸∈
+S}.
+Lemma 33. [14, Lemma 1.4] If S is a numerical semigroup and n ∈ S\{0}
+then
+                        Ap(S, n) = {w(0), w(1), . . . , w(n − 1)},
+where w(i) is the least element in S such that w(i) ≡ i mod n, for all
+i ∈ {0, . . . , n − 1}.
+  In particular, we have that card(Ap(S, n)) = n.
+
+Lemma 34. If S is a numerical semigroup, then g(S) = F(S)+1+l(S)
+                                                          2      .
+Proof. We have that g(S) + n(S) = F(S) + 1 and g(S) − l(S) = n(S) and
+thus g(S) = F(S)+1+l(S)
+                 2      .                                           □
+
+Lemma 35. If S is an AP-semigroup, then g(S) ≤ F(S)+m(S)
+                                                   2     .
+Proof. Let Q(S) = {x ∈ S | 1 ≤ x ≤ F(S) + m(S)} and q(S) = card(Q(S)).
+Since {1, 2, . . . , F(S) + m(S)} is the disjoint union of the sets N\S and Q(S),
+then F(S) + m(S) = g(S) + q(S). Therefore, the map
+                  N\S → Q(S), x ↦→ F(S) + m(S) + 1 − x
+12                 M.B. BRANCO, M.C. FARIA, AND J.C. ROSALES
+
+is injective and thus g(S) ≤ q(S). Hence, 2g(S) ≤ g(S) + q(S) = F(S) +
+m(S), obtaining the desired result.                                  □
+   As an immediate consequence of Lemmas 34 and 35 we have the following
+result.
+Proposition 36. If S is an AP-semigroup, then l(S) ≤ m(S) − 1.
+  The next result improves the previous proposition and is the key to achieve
+the aim of this section.
+Proposition 37. Let S be an AP-semigroup and let x ∈ N. Then x ∈ L(S)
+if and only if {x + m(S) + 1, F(S) − x + m(S) + 1} ⊆ Ap(S, m(S) + 1).
+Proof. N ecessity. If x ∈ L(S) then, by definition, x ∈ N\S and
+F(S) − x ∈ N\S. As S is an AP-semigroup we obtain that F(S) +
+m(S) + 1 − x ∈ S and F(S) + m(S) + 1 − (F(S) − x) ∈ S. Therefore,
+{x + m(S) + 1, F(S) − x + m(S) + 1} ⊆ Ap(S, m(S) + 1).
+   Suf f iciency. If {x + m(S) + 1, F(S) − x + m(S) + 1} ⊆ Ap(S, m(S) +
+1), then x ∈ N\S and F(S) − x ∈ N\S. Hence x ∈ L(S).                  □
+     The next result is deduced from [7], [15] and [6].
+Lemma 38.
+  (1) If S is an elementary numerical semigroup then S verifies the Wilf ’s
+      Conjecture.
+  (2) If S is a numerical semigroup with e(S) ∈ {2, 3} then S verifies the
+      Wilf ’s Conjecture.
+Theorem 39. If S is an AP-semigroup then S verifies the Wilf ’s Conjec-
+ture.
+Proof. By applying Lemma 38, we need proofs for F(S) > 2m(S) and e(S) ≥
+4. Since S is an AP-semigroup we have that m(S) + 1 ∈ S and so {2m(S) +
+1, 2m + 2} ⊆ S. Consequently, we suppose that F(S) ≥ 2m(S) + 3. If
+x ∈ L(S), by Proposition 37, then {x + m(S) + 1, F(S) − x + m(S) + 1} ⊆
+Ap(S, m(S) + 1). As x + m(S) + 1 + F(S) − x + m(S) + 1 = F(S) + 2m(S) +
+2 ≤ 2F(S) we get that min {x + m(S) + 1, F(S) − x + m(S) + 1} < F(S).
+Therefore, we can define the map
+        L(S) → N (S), x → min {x + m(S) + 1, F(S) − x + m(S) + 1} .
+   Note that if {x, y} ⊆ L(S) and f (x) = f (y) then x = y or y = F(S) − x.
+Thus if s ∈ N (S) then card {x ∈ L(S) | f (x) = s} ≤ 2. Hence, we(︁ obtain
+ )︁ l(S) ≤ 2.n(S). By applying that e(S) ≥ 4 we have that l(S) ≤ e(S) −
+that
+2 n(S). This proves that an AP-semigroup verifies Wilf’s Conjecture.     □
+
+
+                             Acknowledgements
+  The authors would also like to thank the referee for the constructive and
+helpful comments and corrections.
+                  ALMOST-POSITIONED NUMERICAL SEMIGROUPS                               13
+
+                                     References
+ [1] R. Apéry, Sur les branches superlinéaires de courbes algébriques, C. R. Acad. Sci.
+     Paris 222 (1946), 1198-2000.
+ [2] V. Barucci, V. and D. E. Dobbs and M. Fontana Maximality Properties in Numer-
+     ical Semigroups and Applications to One-Dimensional Analytically Irreducible Local
+     Domains. Memoirs of the Amer. Math. Soc. 598, Amer. Math. Soc. Providence, RI,
+     (1997).
+ [3] V. Blanco and J. C. Rosales, On enumeration of the set of numerical semigroups with
+     fixed Frobenius number, Computers & Mathematics with Applications 63 (2012),
+     1204-1211.
+ [4] V. Blanco and J. C. Rosales,The tree of irreducible numerical semigroups with fixed
+     Frobenius number, Forum Mathematicum 23 (2013), 1249-1261.
+ [5] M. Delgado, On question of Eliahou and conjecture of Wilf, Mathematische Zeitschrif
+     288 (2018), 595-627.
+ [6] R. Fröberg, C. Gottlieb and R. Häggkvist, On numerical semigroups, semigroup Fo-
+     rum 35 (1987), 63-83.
+ [7] N. Kaplan, Couting numerical semigroups by genus and some cases of a question of
+     Wilf, J. Pure Applied Algebra 216 (2012), 1016-1032.
+ [8] E. Kunz, The value-semigroup of a one-dimensional Gorenstein ring, Proc. Amer.
+     Math. Soc. 25 (1973), 748-751.
+ [9] J.C. Rosales, On symmetric numerical semigroups, J. Algebra 182 (1996), nº. 2, 422-
+     434.
+[10] J.C. Rosales, Numerical semigroups that differ from a symmetric numerical semigroup
+     in one element, Algebra Colloquium Vol. 15, No. 01, (2008), 23-32.
+[11] J.C. Rosales and M.B. Branco. Irreducible numerical semigroups, Pacific Journal of
+     Mathematics, 209 (2003), 131-144.
+[12] J.C. Rosales and M.B. Branco, On the enumeration of the set of the elementary
+     numerical semigroups with fixed multiplicity, Frobenius number or genus, Kragujevac
+     Journal of Mathematics Volume 46(3) (2022), 433–442.
+[13] J.C. Rosales, M.B. Branco and M.C. Faria, Positioned numerical semigroups to ap-
+     pear in Quaestiones Mathematicae.
+[14] J.C. Rosales and P.A. Garcı́a-Sánchez, Numerical semigroups. Developments in Math-
+     ematics, vol.20, Springer, New York, (2009).
+[15] J.J. Sylvester, Mathematical questions with their solutions, Educational Times 41
+     (1884): 21.
+[16] Y. Zhao, Construting numerical semigroups of a given genus, Semigroup Forum 80
+     (2009), 242-254.
+[17] H. S. Wilf, Circle-of-lights algorithm for money changing problem, Am. Math.
+     Monthly. 85 (1978), 562-565.
+
+  Departamento de Matemática, Universidade de Évora, 7000 Évora, Portu-
+gal
+  Email address: mbb@uevora.pt
+
+   Área Departamental de Fı́sica, Instituto Sup. Eng. de Lisboa, 1959-007
+Lisboa, Portugal
+   Email address: mfaria@adf.isel.ipl.pt
+
+  Departamento de Álgebra, Universidad de Granada, E-18071 Granada,
+Spain
+  Email address: jrosales@ugr.es
+

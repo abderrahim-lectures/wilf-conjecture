@@ -1,0 +1,62 @@
+{
+ "AP_by_genus_16_18": [
+  657,
+  1016,
+  1575
+ ],
+ "AP_count_genus_16_18": 3248,
+ "AP_count_genus_le_18": 4415,
+ "AP_d_gt_2ell_count_genus_16_18": 0,
+ "AP_d_gt_2ell_violations": [],
+ "AP_l_eq_2ell_count_genus_16_18": 0,
+ "AP_max_ratio_witness": {
+  "F": 25,
+  "d": 8,
+  "e": 9,
+  "ell": 9,
+  "gaps": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   25
+  ],
+  "m": 11
+ },
+ "AP_non_elementary_count_genus_16_18": 1118,
+ "AP_non_elementary_e_ge_4_count_genus_16_18": 1111,
+ "genus_counts_0_18": [
+  1,
+  1,
+  2,
+  4,
+  7,
+  12,
+  23,
+  39,
+  67,
+  118,
+  204,
+  343,
+  592,
+  1001,
+  1693,
+  2857,
+  4806,
+  8045,
+  13467
+ ],
+ "total_genus_le_18": 33282
+}

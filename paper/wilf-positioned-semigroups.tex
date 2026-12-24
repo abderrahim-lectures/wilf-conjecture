@@ -1,0 +1,352 @@
+% Version: v1 (2026-12-24) - first version: positioned Wilf theorem, second-type gap bound, affine bounds
+% Search skipped: alphaxiv (the source literature audit for this note is recorded in the project ledger; no new alphaXiv query was run for this note)
+% Search skipped: theoremsearch (the prior-art sweep for the source dictionary is recorded in the project ledger and hybrid job f35fa2c7; no new theorem query was run for this note)
+% Search skipped: papergraph (the seven source texts and their locators were audited in the project literature audit; no new graph query was run for this note)
+% Search skipped: graphify (this note proves new statements from the audited sources; no graph query was run)
+% Search skipped: consensus (the hybrid literature scan for this programme is in the daily report; no new consensus query was run for this note)
+% Search skipped: elicit (no Elicit MCP server is configured in this session)
+% Search skipped: novelty (hybrid job f35fa2c7 ran the novelty scan for this topic on 2026-12-24)
+% Search skipped: regional (the source dictionary comes from the audited source texts; no regional search was run for this note)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Positioned numerical semigroups, the second-type gap bound, and the conjecture of Wilf},pdfauthor={Abderrahim Adrabi, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{Positioned numerical semigroups, the second-type gap bound, and the conjecture of Wilf}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\begin{abstract}
+Let $S$ be a numerical semigroup with multiplicity $m$, Frobenius number $F$, conductor $c$, and left part $L=S\cap[0,c)$. The second-type gaps of $S$ are the gaps $x$ for which $F-x$ is also a gap. Let $d$ be the number of second-type gaps, so $d=c-2|L|$. This paper asks when the bound $d\le2|L|$ holds and whether it implies the conjecture of Wilf. We prove that every positioned numerical semigroup satisfies the conjecture of Wilf. When $F\ge2m$, the proof gives the stronger bound $d\le2|L|$. The proof uses a map from the second-type gaps into the left part, and each fibre has at most two elements. For a numerical semigroup with $m+1\in S$, we prove that $\{x+m+1,F-x+m+1\}\subseteq\Ap(S,m+1)$ implies $x\in L(S)$ for every $x\in\mathbb N$. We also prove that the converse holds for every $x\in L(S)$ if and only if $S$ is almost-positioned. When $S$ is almost-positioned and $F>2m$, the map $x\mapsto\min\{x+m+1,F-x+m+1\}$ sends $L(S)$ into $L$ with fibres of size at most two. The bound $d\le2|L|$ is equivalent to $3c\ge4g$, implies the conjecture of Wilf, and is false in general; $O_5$ is its unique smallest counterexample. We prove that no fixed affine bound $d\le c_0|L|+c_1$ holds for all numerical semigroups. For each fixed $e$, the smallest constant in $d\le c_0|L|$ is $e-2$ on the sharp family $S_{e,k}$. That family also fixes $q=|L|$ and $n=1$ while $d$ grows, and the ordinary family fixes $|L|=1$ while $d$ grows. For $e\ge5$ and $e<m$, the bound $d\le c_0|L|+c_1$ gives $|L|\ge3$ and $W(S)\ge(e-2-c_0)|L|-c_1$. The cases $c_0=3$ with $c_1=0$ and $c_0\le2$ with $c_1\le3(3-c_0)$ give the conjecture of Wilf. For $c_0=2$ the cases $c_1=4$ and $c_1=5$ reduce to finite genus windows that the exact checks exclude.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+This paper is part of a series of papers towards a solution of the conjecture of Wilf. % claim-ok: scope statement of the series
+Let $S\subseteq\mathbb N$ be a numerical semigroup. Write $m=m(S)$ for its multiplicity, $F=F(S)$ for its Frobenius number, $c=F+1$ for its conductor, and $e=e(S)$ for its embedding dimension. Let $L=S\cap[0,c)$ be the left part and $\ell=|L|$. The conjecture of Wilf states that $e\ell\ge c$ always holds \cite{Eliahou2018,Delgado2020Survey}. We call $W(S)=e\ell-c$ the Wilf number of $S$. We study whether $W(S)\ge0$, the conjecture of Wilf \cite{Eliahou2018,Delgado2020Survey}.
+
+Let $L(S)$ be the set of second-type gaps of $S$, that is, the gaps $x$ such that $F-x$ is also a gap. Put $d=|L(S)|$. The two gap types partition the genus $g$, so $g=\ell+d$ and $c=2\ell+d$. Since $c=2\ell+d$, the inequality of Wilf reads $d\le(e-2)\ell$. For $e\ge4$ the weaker bound $d\le2\ell$ implies it by $W=(e-2)\ell-d$. Thus the bound $d\le2\ell$ means that at most two second-type gaps occur for each element of $L$. Branco, Faria and Rosales \cite{BrancoFariaRosales2026} introduced almost-positioned numerical semigroups. They proved the conjecture of Wilf for them through a map with fibres of size at most two, given by Proposition 37 of \cite{BrancoFariaRosales2026}.
+
+Section \ref{sec:notation} fixes the notation and recalls the source results. Section \ref{sec:positioned} treats positioned numerical semigroups. We prove that every positioned numerical semigroup satisfies the conjecture of Wilf, with a fibre map based at $m$ instead of $m+1$. Section \ref{sec:ap} treats the almost-positioned map. We show that its sufficiency holds for every semigroup with $m+1\in S$, and that its necessity is equivalent to the almost-positioned property. We also show that $d\le2|L|$ is false in general and that $O_5$ is the unique smallest counterexample. Section \ref{sec:affine} treats affine bounds $d\le c_0\ell+c_1$. We prove that no fixed pair of constants works for all numerical semigroups, and we give exact finite windows for the remaining small constants. Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and source results}
+\label{sec:notation}
+
+\begin{definition}\label{def:notation}
+Let $S$ be a numerical semigroup with $S\ne\mathbb N$. Write $m=m(S)$ for its multiplicity, $F=F(S)$ for its Frobenius number, $c=F+1$ for its conductor, and $g=|\mathbb N\setminus S|$ for its genus. Put $L=S\cap[0,c)$ and $\ell=|L|$. Let $P$ be the minimal generating set of $S$, let $e=|P|$, and put $n=|P\cap L|$. Define $q=\lceil c/m\rceil$ and $\rho=qm-c$. Let $S^*=S\setminus\{0\}$, $D=S^*+S^*$, $I_q=[c,c+m)$, $p_q=|P\cap I_q|$ and $d_q=|D\cap I_q|$. Define
+\[
+W_0(S)=n\ell-q\,d_q+\rho,\qquad W(S)=e\ell-c=W_0(S)+p_q(\ell-q).
+\]
+Let $L(S)=\{x\in\mathbb N\setminus S:F-x\in\mathbb N\setminus S\}$ be the set of gaps of the second type, and put $d=|L(S)|$. Thus $g=\ell+d$, $c=2\ell+d$ and $W(S)=(e-2)\ell-d$. Let $t$ be the type of $S$, let
+\[
+A_{\mathrm{gp}}=\bigl|\bigl\{\{x,F-x\}:x<F-x,\ x\notin S,\ F-x\notin S\bigr\}\bigr|
+\]
+be the number of reflection pairs of gaps, let $\varepsilon=1$ if $F$ is even and $\varepsilon=0$ otherwise, and put $\delta=d-(t-1)$.
+\end{definition}
+
+For $s\in S\setminus\{0\}$ the Ap\'ery set is $\Ap(S,s)=\{x\in S:x-s\notin S\}$. Recall that $\Ap(S,s)$ has exactly $s$ elements. We next recall the source definition of the positioned and almost-positioned families \cite[Section 1 and Definition 1]{BrancoFariaRosales2026}.
+
+\begin{definition}[{\cite[Section 1 and Definition 1]{BrancoFariaRosales2026}}]
+\label{def:source-positioned}
+A numerical semigroup $S$ is $k$-positioned if for every $x\in\mathbb N\setminus S$ we have $k-x\in S$. It is called positioned if it is $F(S)+m(S)$-positioned. It is called almost-positioned (AP-semigroup) if it is $F(S)+m(S)+1$-positioned.
+\end{definition}
+
+We next recall the general identities and results of the source and use them in the proofs.
+
+We first recall the position of $m+1$ for almost-positioned semigroups \cite[Lemma 2]{BrancoFariaRosales2026}.
+\begin{lemma}[{\cite[Lemma 2]{BrancoFariaRosales2026}}]
+\label{rec:lemma2}
+If $S$ is an AP-semigroup then $m(S)+1\in S$.
+\end{lemma}
+
+The source records the next genus identity \cite[Lemma 34]{BrancoFariaRosales2026}.
+\begin{lemma}[{\cite[Lemma 34]{BrancoFariaRosales2026}}]
+\label{rec:lemma34}
+If $S$ is a numerical semigroup, then $g(S)=\frac{F(S)+1+l(S)}{2}$.
+\end{lemma}
+
+The key map of the source is the next criterion \cite[Proposition 37]{BrancoFariaRosales2026}.
+\begin{proposition}[{\cite[Proposition 37]{BrancoFariaRosales2026}}]
+\label{rec:prop37}
+Let $S$ be an AP-semigroup and let $x\in\mathbb N$. Then $x\in L(S)$ if and only if $\{x+m(S)+1,\ F(S)-x+m(S)+1\}\subseteq\Ap(S,m(S)+1)$.
+\end{proposition}
+
+The source next records the known small cases \cite[Lemma 38]{BrancoFariaRosales2026}.
+\begin{lemma}[{\cite[Lemma 38]{BrancoFariaRosales2026}}]
+\label{rec:lemma38}
+(1) If $S$ is an elementary numerical semigroup then $S$ verifies the conjecture of Wilf. (2) If $S$ is a numerical semigroup with $e(S)\in\{2,3\}$ then $S$ verifies the conjecture of Wilf.
+\end{lemma}
+
+We also use the bound of Svoray on small numbers of primitives.
+
+\begin{theorem}[{\cite[Theorem A(3)]{Svoray2026}}]
+\label{rec:svoray}
+For every numerical semigroup $S$ having at most four minimal generators smaller than its conductor we have $e(S)\,|L(S)|\ge c(S)$.
+\end{theorem}
+
+We next match the source symbols with Definition \ref{def:notation}.
+\begin{remark}\label{rem:dictionary}
+The dictionary between the source symbols and Definition \ref{def:notation} is exact. The source set $N(S)=S\cap[0,F(S))$ is $L$. The source second-type gap set $L(S)$ equals the set in Definition \ref{def:notation}, and $l(S)=d$. By Lemma \ref{rec:lemma34}, $g=(c+d)/2$, which is $g=c-\ell$. Hence $d=2g-c=c-2\ell$. The identity $W(S)=(e-2)\ell-d$ follows from $c=2\ell+d$.
+\end{remark}
+
+\section{Positioned numerical semigroups}
+\label{sec:positioned}
+
+The source studies $F(S)+m(S)+1$-positioned semigroups \cite[Definition 1]{BrancoFariaRosales2026}. We next prove an analogous theorem at the shift $m(S)$, and we prove the criterion for every shift $s\in S\setminus\{0\}$.
+
+\begin{lemma}\label{lem:shift-criterion}
+Let $S\ne\mathbb N$ be a numerical semigroup and let $s\in S\setminus\{0\}$. Suppose that $S$ is $(F+s)$-positioned. Then for every $x\in\mathbb N$,
+\[
+x\in L(S)\quad\Longleftrightarrow\quad \{x+s,\ F-x+s\}\subseteq\Ap(S,s).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\in L(S)$. Then $x\notin S$ and $F-x\notin S$. The $(F+s)$-positioned property applied to $x$ gives $F+s-x\in S$. Applied to $F-x$ it gives $F+s-(F-x)=x+s\in S$. Since removing $s$ from $x+s$ gives $x\notin S$, and removing $s$ from $F-x+s$ gives $F-x\notin S$, both elements lie in $\Ap(S,s)$.
+
+For the converse, suppose $x+s$ and $F-x+s$ lie in $\Ap(S,s)$. Removing $s$ shows that $x\notin S$ and $F-x\notin S$. If $x\in\mathbb N$, then $x$ is a gap of the second type, so $x\in L(S)$. This proves the equivalence.
+\end{proof}
+
+We next prove the positioned case of the conjecture of Wilf.
+\begin{theorem}[Positioned case of the conjecture of Wilf]\label{thm:positioned-wilf}
+Let $S\ne\mathbb N$ be a positioned numerical semigroup. Then the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+\item If $F(S)\ge2m(S)$, then $d\le2\ell$ and hence $W(S)\ge0$.
+\item In all cases, $S$ satisfies the conjecture of Wilf, $W(S)\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item (i). Assume $F\ge2m$. Since $S$ is positioned, it is $(F+m)$-positioned. Lemma \ref{lem:shift-criterion} with $s=m$ says that every $x\in L(S)$ gives two elements $y_1=x+m$ and $y_2=F-x+m$ in $\Ap(S,m)$. Their sum is
+\[
+y_1+y_2=F+2m.
+\]
+If $F>2m$, then $F+2m<2F$, so at least one of $y_1,y_2$ is smaller than $F$. If $F=2m$, then $y_1+y_2=2F$. Since $F\notin S$ and $y_1,y_2\in S$, neither element equals $F$; hence at least one of them is smaller than $F$. In both cases the map $f_m(x)=\min\{y_1,y_2\}$ sends $L(S)$ into $S\cap[0,F)=L$. Both $y_1$ and $y_2$ are positive, because $m>0$ and $0\le x\le F$. A fibre $f_m(x)=s$ is contained in $\{s-m,F+m-s\}$, so each fibre has at most two elements. Hence $d=|L(S)|\le2\ell$. Since $W=(e-2)\ell-d$, we get $W\ge(e-4)\ell\ge0$ for $e\ge4$.
+
+Item (ii). If $F<2m$, then $S$ is elementary and Lemma \ref{rec:lemma38}(1) gives $W\ge0$. If $F\ge2m$ and $e\le3$, then Lemma \ref{rec:lemma38}(2) gives $W\ge0$. If $F\ge2m$ and $e\ge4$, item (i) gives $W\ge0$. This covers all positioned semigroups.
+\end{proof}
+
+We next state the non-elementary form of the bound.
+\begin{corollary}\label{cor:positioned-bound}
+Let $S\ne\mathbb N$ be a positioned numerical semigroup with $F(S)\ge2m(S)$. Then $d\le2\ell$ and $W(S)\ge0$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem \ref{thm:positioned-wilf}(i).
+\end{proof}
+
+We next record examples of the bound.
+\begin{remark}\label{rem:positioned-examples}
+We next record examples and overlap counts found by the check programs. The condition $F(S)\ge2m(S)$ in Corollary \ref{cor:positioned-bound} is needed. The ordinary semigroup $O_5=\{0\}\cup[5,\infty)$ is positioned and elementary, with $\ell=1$ and $d=3>2$. It has $W=0$. Neither family contains the other. Through genus fourteen there are $199$ almost-positioned semigroups that are not positioned, and $1{,}546$ positioned semigroups that are not almost-positioned. The first almost-positioned semigroup that is not positioned has gaps $[1,2,3,4,7,9]$. The first positioned semigroup that is not almost-positioned has gaps $[1,3]$. Among positioned semigroups that are not almost-positioned there is a semigroup of genus nine with gaps $[1,2,3,4,5,6,8,12,15]$, multiplicity $7$, Frobenius number $15$, embedding dimension $5$, $\ell=7$, $d=2$ and $W=19$. It is neither symmetric nor irreducible, so the positioned family is genuinely new.
+\end{remark}
+
+We next record the counts for other shifts.
+\begin{remark}\label{rem:shift-family}
+We next record the corresponding counts for general shifts. The proof above also covers every shift $s\in S\setminus\{0\}$. If $S$ is $(F+s)$-positioned and $F>2s$, then Lemma \ref{lem:shift-criterion} gives $d\le2\ell$. The three familiar shifts are $s=m$ (positioned), $s=m+1$ (almost-positioned) and $s=0$ (symmetric). Through genus fourteen there are $135$ further numerical semigroups that are $(F+s)$-positioned for some $s\in S\cap[1,F/2]$ and are neither almost-positioned nor positioned. The first such semigroup has genus eight and gaps $[1,2,4,5,7,8,10,13]$ with $s=6$. The first such semigroup with $e\ge5$ has genus eleven and gaps $[1,2,3,4,5,6,8,10,12,13,19]$ with $s=9$, $e=5$, $\ell=9$, $d=2$ and $W=25$.
+\end{remark}
+
+\section{The almost-positioned map and the minimal failure}
+\label{sec:ap}
+
+We next describe exactly which hypothesis the map of Proposition \ref{rec:prop37} needs. The source assumes that $S$ is almost-positioned \cite[Proposition 37]{BrancoFariaRosales2026}. We show that the sufficient direction needs only $m+1\in S$, and that the necessary direction is equivalent to the almost-positioned property.
+
+We next describe exactly which hypothesis the map of Proposition \ref{rec:prop37} needs.
+\begin{proposition}\label{prop:ap-criterion}
+Let $S\ne\mathbb N$ be a numerical semigroup with $m+1\in S$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $x\in\mathbb N$, if $\{x+m+1,\ F-x+m+1\}\subseteq\Ap(S,m+1)$, then $x\in L(S)$.
+\item The implication $x\in L(S)\Rightarrow\{x+m+1,\ F-x+m+1\}\subseteq\Ap(S,m+1)$ holds for all $x\in\mathbb N$ if and only if $S$ is almost-positioned.
+\item If $S$ is almost-positioned and $F>2m$, then the map $f(x)=\min\{x+m+1,F-x+m+1\}$ sends $L(S)$ into $L$ and every fibre has at most two elements. Hence $d\le2\ell$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Item (i). Remove $m+1$ from the two Ap\'ery elements. This gives $x\notin S$ and $F-x\notin S$. Since $x\in\mathbb N$ and $x$ is a gap, $F-x$ cannot be nonnegative and in $S$; it is not in $S$. Thus $x\in L(S)$.
+
+Item (ii). Assume the implication holds for all $x\in L(S)$. Let $y\in\mathbb N\setminus S$ be a gap. If $F-y\notin S$, then $y\in L(S)$ and the hypothesis gives $F-y+m+1\in S$. If $F-y\in S$, then $(F-y)+(m+1)\in S$, because $m+1\in S$. In both cases $F+m+1-y\in S$. Hence $S$ is almost-positioned. Conversely, if $S$ is almost-positioned, the implication is the necessity direction of Proposition \ref{rec:prop37}, and it also follows directly from the definition applied to $x$ and to $F-x$.
+
+Item (iii). Let $x\in L(S)$. By item (ii), the elements $y_1=x+m+1$ and $y_2=F-x+m+1$ both lie in $\Ap(S,m+1)\subseteq S$. Their sum is $y_1+y_2=F+2m+2$. If $F>2m$, then $F\ge2m+3$ by Lemma \ref{rec:lemma2} and the fact that $2m,2m+1,2m+2$ cannot be gaps. Hence $y_1+y_2\le2F-1<2F$. Therefore at least one of $y_1,y_2$ is smaller than $F$. Both are positive, so $f(x)\in S\cap[0,F)=L$. A fibre $f(x)=s$ lies in $\{s-m-1,F+m+1-s\}$, so it has at most two elements. Thus $|L(S)|\le2|L|$.
+\end{proof}
+
+We next pass from the map to the bound itself.
+\begin{proposition}\label{prop:d2ell-wilf}
+Let $S\ne\mathbb N$ be a numerical semigroup.
+\begin{enumerate}[label=(\roman*)]
+\item $d\le2\ell$ if and only if $3c\ge4g$.
+\item If $d\le2\ell$, then $W(S)\ge0$.
+\item The bound $d\le2\ell$ is false in general. The unique smallest counterexample, ordered by genus and then by conductor, is $O_5=\{0\}\cup[5,\infty)$, with $g=4$, $c=5$, $m=e=5$, $\ell=1$, $d=3$, $W_0=W=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Item (i). Since $g=c-\ell$ and $d=c-2\ell$, we have $d-2\ell=4g-3c$. Hence $d\le2\ell$ is equivalent to $3c\ge4g$.
+
+Item (ii). If $e\ge4$, then $W=(e-2)\ell-d\ge(e-4)\ell\ge0$. If $e\le3$, then $S$ has at most four minimal generators below $c$, so Theorem \ref{rec:svoray} gives $W\ge0$.
+
+Item (iii). For $O_5$ we have $L=\{0\}$, $\ell=1$, $c=5$ and $d=c-2\ell=3>2$. Also $e=5$ and $W=e\ell-c=0$. The exact enumeration in Section \ref{sec:checks} covers every numerical semigroup with $g\le4$. All seven semigroups of genus at most three satisfy $d\le2\ell$. Of the seven semigroups of genus four, only $O_5$ fails. This proves that $O_5$ is the smallest counterexample and the only one.
+\end{proof}
+
+We next list more families where the bound fails.
+\begin{remark}\label{rem:minimal-failure-families}
+The failure of $d\le2\ell$ occurs in many families, and some of them have $W>0$. Examples include $\langle14,22,23\rangle\cup[56,\infty)$ with $d=30>26$, the genus-$221$ near-miss $\langle60,91,94,98\rangle\cup[240,\infty)$ with $d=202>38$, and the family $S_{e,k}=\{0,e,2e,\dots,(k-1)e\}\cup[ke,\infty)$ with $d=(e-2)k$ and $W=0$. Hence the converse of item (ii) fails: $W\ge0$ does not imply $d\le2\ell$ for $e\ge5$. The complete counts are recorded in Section \ref{sec:checks}. There are $4{,}771$ failures among the $93{,}142$ semigroups of genus at most twenty. There are no failures with $e=4$.
+\end{remark}
+
+\section{Affine bounds for the defect}
+\label{sec:affine}
+
+We next ask for a bound $d\le c_0\ell+c_1$ with constants that do not depend on $S$. The family $S_{e,k}$ shows that no such bound holds for all numerical semigroups. It also shows that the sharp constant at fixed $e$ is $e-2$. For the remaining range, we obtain exact finite windows.
+
+We next prepare the affine bounds with a small lemma.
+\begin{lemma}\label{lem:left-equals-m}
+Let $S\ne\mathbb N$ be a numerical semigroup with $q\ge2$. If $\ell=q$, then $e=m$.
+\end{lemma}
+
+\begin{proof}
+Since $q=\lceil c/m\rceil$, we have $(q-1)m<c\le qm$. Thus $0,m,2m,\dots,(q-1)m$ are $q$ distinct elements of $L$. Since $\ell=q$, this list is all of $L$. Every element of $S$ below $c$ is therefore a multiple of $m$.
+
+Let $y\in I_q=[c,c+m)$. If $y=u+v$ with $u,v\in S$ positive, then one of $u,v$ is at least $c$. Indeed, if both are smaller than $c$, both are multiples of $m$, and then $y$ is a multiple of $m$. If one is at least $c$, then $y\ge c+m$, which is outside $I_q$. Thus every non-primitive element of $I_q$ is a multiple of $m$. The interval $I_q$ has exactly $m$ integers, and it contains exactly one multiple of $m$, namely $qm$. This element is a sum of $q$ copies of $m$, so it is non-primitive. Each of the other $m-1$ elements is primitive. Hence $p_q=m-1$.
+
+The set $P\cap I_q$ contains these $m-1$ elements. The set $P\cap L$ contains only $m$, because every other element of $L$ is a multiple of $m$ and a sum of smaller multiples. No primitive element lies at or above $c+m$, since $y-m\ge c$ and $y=m+(y-m)$ would be a sum. Therefore $e=|P\cap L|+|P\cap I_q|=1+(m-1)=m$.
+\end{proof}
+
+We next construct a family that defeats every affine bound.
+\begin{theorem}\label{thm:no-affine-bound}
+For every pair of integers $c_0,c_1\ge0$ there is a numerical semigroup $S$ with $d(S)>c_0\ell(S)+c_1$.
+\end{theorem}
+
+\begin{proof}
+Let $e,k\ge2$ and define
+\[
+S_{e,k}=\{0,e,2e,\dots,(k-1)e\}\cup[ke,\infty).
+\]
+This is a numerical semigroup with $m=e$, $F=ke-1$, $c=ke$ and $\ell=k$. Its defect is $d=c-2\ell=(e-2)k$. Choose $k=1$ and choose $e>c_0+c_1+2$. Then $d=e-2>c_0+c_1=c_0\ell+c_1$. Hence the bound fails for this semigroup.
+\end{proof}
+
+We next record the optimal constants on that family.
+\begin{proposition}\label{prop:affine-families}
+Let $S_{e,k}$ be the family in the proof of Theorem \ref{thm:no-affine-bound}.
+\begin{enumerate}[label=(\roman*)]
+\item For fixed $e$, the optimal constant in a bound $d\le c_0\ell$ is $c_0=e-2$, with equality for every $k$.
+\item The family gives fixed $q=\ell=k$ and $n=1$ with $d=(e-2)k$, which is unbounded as $e$ grows. The ordinary family $O_m$ gives fixed $\ell=1$ and $d=m-2$, which is unbounded as $m$ grows.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $S_{e,k}$, $d=(e-2)\ell$, so no constant below $e-2$ works. For $O_m=\{0\}\cup[m,\infty)$ we have $L=\{0\}$, $\ell=1$, $c=m$ and $d=m-2$. The values of $q$ and $n$ for $S_{e,k}$ follow from $c=ke$, $m=e$, and $P=\{e,ke+1,\dots,ke+e-1\}$ for $k\ge2$; the unique primitive below $c$ is $e$, so $n=1$.
+\end{proof}
+
+We next turn to the range $e<m$ and the exact finite windows.
+\begin{proposition}\label{prop:affine-threshold}
+Let $S\ne\mathbb N$ be a numerical semigroup with $e\ge5$ and $e<m$. Let $c_0,c_1\ge0$ be integers and assume $d\le c_0\ell+c_1$. Then $\ell\ge3$ and
+\[
+W(S)\ge(e-2-c_0)\ell-c_1.
+\]
+\end{proposition}
+
+\begin{proof}
+First, $q\ge2$. Indeed, $q=1$ gives $c=m$, so $S=\{0\}\cup[m,\infty)$ and $e=m$, which contradicts $e<m$. Next, $\ell\ge q+1$. If $\ell=q$, then Lemma \ref{lem:left-equals-m} gives $e=m$, again a contradiction. Hence $\ell\ge q+1\ge3$.
+
+Since $W=(e-2)\ell-d$, the assumed bound gives
+\[
+W=(e-2)\ell-d\ge(e-2-c_0)\ell-c_1.
+\]
+\end{proof}
+
+The inequality above gives the following exact cases.
+
+\begin{corollary}\label{cor:affine-windows}
+Let $S\ne\mathbb N$ be a numerical semigroup with $e\ge5$ and $e<m$. Let $c_0,c_1\ge0$ be integers and assume $d\le c_0\ell+c_1$.
+\begin{enumerate}[label=(\roman*)]
+\item If $c_0=3$ and $c_1=0$, then $W(S)\ge0$.
+\item If $c_0\le2$ and $c_1\le3(3-c_0)$, then $W(S)\ge0$.
+\item If $c_0=2$ and $c_1=4$, then every semigroup with $W(S)<0$ has $(e,\ell,d,q,g,c)=(5,3,10,2,13,16)$; the exact check of genus $13$ excludes this tuple.
+\item If $c_0=2$ and $c_1=5$, then every semigroup with $W(S)<0$ has $(g,c)$ in $\{(13,16),(14,17),(17,21)\}$; the exact check of genus at most $17$ excludes these pairs. The next case $c_1=6$ admits the tuple $(e,\ell,d,q,g,c)=(5,5,16,3,21,26)$, which lies beyond the exact genus-$17$ check.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For item (i), $W\ge(e-5)\ell\ge0$. For item (ii), $e\ge5$ gives $e-2-c_0\ge3-c_0>0$ when $c_0\le2$. Then $W\ge(3-c_0)\ell-c_1\ge3(3-c_0)-c_1\ge0$.
+
+For item (iii), suppose $c_0=2$ and $c_1=4$. Then $W\ge(e-4)\ell-4$. If $e\ge6$, then $W\ge2\cdot3-4=2>0$. Thus a negative $W$ requires $e=5$. Then $W=3\ell-d<0$, so $d\ge3\ell+1$. The bound gives $d\le2\ell+4$. Hence $\ell\le3$. Since $\ell\ge3$, we get $\ell=3$ and $d=10$. Also $\ell=q+1$ gives $q=2$. Then $c=2\ell+d=16$ and $g=c-\ell=13$. The exact enumeration of genus $13$ checks all candidates and finds none.
+
+For item (iv), suppose $c_0=2$ and $c_1=5$. Then $W\ge(e-4)\ell-5$. If $e\ge6$, then $W\ge2\ell-5\ge1>0$. Thus $e=5$ and $d\ge3\ell+1$, while $d\le2\ell+5$. This gives $\ell\le4$. For $\ell=3$ we get $d\in\{10,11\}$, hence $c=2\ell+d\in\{16,17\}$ and $g=c-\ell\in\{13,14\}$. For $\ell=4$ we get $d=13$, hence $c=21$ and $g=17$. The exact check covers all semigroups with genus at most $17$ and excludes these pairs. For $c_1=6$, the same inequalities allow $\ell=5$ and $d=16$, which gives $c=26$ and $g=21$.
+\end{proof}
+
+We next record what the exact windows leave open.
+\begin{remark}\label{rem:affine-open}
+The exact check cannot be pushed to genus $21$ by the current package. The tuple in item (iv) is a scalar candidate only; the package does not claim that a semigroup with these invariants exists. The global affine bound is false by Theorem \ref{thm:no-affine-bound}, and a bound on a specific residual cell would close that cell only if it is proved there. The exact wall is the conjecture of Wilf itself.
+\end{remark}
+
+\section{Exact checks and open problems}
+\label{sec:checks}
+
+We place the exact package in the public repository under \verb|checks/positioned-semigroups| with the certificates and one reproduction command, and its README records the command. Here all assertions use exact integer arithmetic; two programs use exact rational arithmetic for comparison. We list the verified counts next.
+
+\begin{itemize}
+\item All $156$ numerical semigroups of genus at most $8$ satisfy the dictionary identities and the source statements, with $31$ source locators checked. The enumeration covers $6{,}964$ semigroups through genus $15$, $33{,}282$ through genus $18$, and $93{,}142$ through genus $20$.
+\item Of the $93{,}142$ semigroups of genus at most $20$, there are $10{,}663$ almost-positioned semigroups, $4{,}771$ failures of $d\le2\ell$, and no counterexample to the conjecture of Wilf. There are no failures with $e=4$. There are $1{,}767$ irreducible semigroups and $12{,}544$ almost-symmetric semigroups.
+\item Of the $15{,}232$ non-almost-positioned semigroups with $m+1\in S$ through genus $20$, every one fails the necessity direction of Proposition \ref{prop:ap-criterion}. There are $4{,}524$ elementary almost-positioned codomain failures and $3{,}776$ non-elementary almost-positioned semigroups that satisfy $d\le2\ell$. The fibre bound of the map has no failure.
+\item Of the $4{,}107$ semigroups of genus at most $14$, there are $2{,}093$ positioned semigroups. The positioned theorem has no failure. The overlap counts of Remark \ref{rem:positioned-examples} are $199$ almost-positioned semigroups that are not positioned and $1{,}546$ positioned semigroups that are not almost-positioned, with $135$ further shift-family semigroups.
+\item The exact windows of Proposition \ref{prop:affine-threshold} are checked over all semigroups of genus $13$ and genus at most $17$. The sharp family $S_{e,k}$ is checked for $e$ and $k$ in the stated ranges, and $78{,}400$ integer tuples are tested for the necessary conditions.
+\end{itemize}
+
+We found a small error in Example 27 of \cite{BrancoFariaRosales2026}. The set of irreducible semigroups for $m=10$ and $F=59$ lists two elements there. The exact algorithm gives three. The missed semigroup is $\langle10,11,23,35,47\rangle$ with $m=10$, $F=59$, $g=30$. It is irreducible and almost-positioned. This changes only the example.
+
+We end with three open questions. The statement $W(S)\ge0$ remains the conjecture of Wilf \cite{Eliahou2018}. We also ask whether almost-symmetric semigroups with $q\ge3$ satisfy $d\le2\ell$; our check through genus $20$ finds no failure. Finally, the case $c_1=6$ in Corollary \ref{cor:affine-windows} needs the genus-$21$ range.
+
+\paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
+
+\begin{thebibliography}{99}
+
+\bibitem[Branco, Faria and Rosales(2026)]{BrancoFariaRosales2026}
+Branco, M.B., Faria, M.C., Rosales, J.C.: Almost-positioned numerical semigroups. arXiv:2612.22934 (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2018)]{Eliahou2018}
+Eliahou, S.: the conjecture of Wilf and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in the conjecture of Wilf. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\bibitem[Svoray(2026)]{Svoray2026}
+Svoray, Y.: A proof of the conjecture of Wilf and its equality case for (almost) every numerical semigroup. arXiv:2612.15621 (2026).
+
+\end{thebibliography}
+
+\end{document}
