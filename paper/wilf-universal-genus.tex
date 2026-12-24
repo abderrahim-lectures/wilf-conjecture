@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-24) - first version: the universal genus bound g>=2m-e-1, its redundancy on the negative locus and frontier measurements
+% Version: v2 (2026-12-24) - second version: adds the integer vacuity theorem for q>=4, e>=3 and W<0
 % Search skipped: alphaxiv (the hybrid literature scan for this topic ran as job 454e9d54 on 2026-12-24; no new alphaXiv query was run for this note)
 % Search skipped: theoremsearch (the hybrid scan returned the recurring TheoremSearch leads for the programme; no new theorem query was run)
 % Search skipped: graphify (the paper proves statements from the audited source and exact computations; no graph query was run)
@@ -38,7 +38,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/24}
 
 \begin{document}
@@ -72,6 +72,7 @@ We show that the bound is implied on the negative locus of the auxiliary quantit
 Its slack there is at least six, and at least thirteen under the known bounds.
 We also show that the level and profile identities with depth at least four, at least five left primitives and negative Wilf number imply the bound.
 In this case the length is less than $(q-3)m+2$.
+We also show that every integer tuple with depth at least four, embedding dimension at least three and negative Wilf number has universal slack at least one.
 The exact checker checks the bound on all $2\,413$ numerical semigroups of genus at most $13$.
 Of these, $468$ give equality and $1\,750$ have a minimal generator at least twice the multiplicity.
 The minimum slack for depth at least three is one.
@@ -319,6 +320,20 @@ Since $L=q+\sum_{i=1}^{q-1}(q-i)\alpha_i\ge q$ and $p_q\ge0$, we get $A_0\ge A\g
 (q-3)m+2-\frac{qm-1}{5}=\frac{(4q-15)m+11}{5}>0.
 \]
 Thus $L<(q-3)m+2$. Finally, $m+e-1-\rho\ge m+5-1-(m-1)=5>0$, so $(q-3)m+2\le(q-2)m+e+1-\rho$.
+\end{proof}
+
+We next record an integer theorem that needs no level or profile identity.
+
+\begin{theorem}\label{thm:integer-vacuity}
+Let integers $q\ge4$, $m\ge1$, $0\le\rho\le m-1$, $e\ge3$ and $L\ge0$ satisfy $eL-(qm-\rho)<0$. Then $(q-2)m+e+1-\rho-L\ge1$.
+\end{theorem}
+
+\begin{proof}
+Put $c=qm-\rho$. Since $0\le\rho\le m-1$, we have $c\ge(q-1)m+1$. The inequality $W=eL-c<0$ gives $L<c/e$, so the universal slack satisfies
+\[
+\Delta_U=c-L-2m+e+1>c\frac{e-1}{e}-2m+e+1\ge m\Bigl(q-3-\frac{q-1}{e}\Bigr)+\frac{e-1}{e}+e+1.
+\]
+For $q\ge4$ and $e\ge3$, the coefficient of $m$ is at least $(2q-8)/3\ge0$, and the remaining terms are positive. Thus $\Delta_U>0$, and since $\Delta_U$ is an integer, $\Delta_U\ge1$. The hypothesis $q\ge4$ is sharp: $(q,m,e,\rho,L)=(3,200,5,198,80)$ has $W=-2$ and slack $-72$, and the formal row with $q=2$ and $(L,\alpha_1,n,\alpha_2,p_2,m,e,\rho)=(6,4,5,15,0,20,5,5)$ has $W=-5$ and slack $-5$. Compared with Theorem \ref{thm:search-redundancy}, this needs no level or profile identity. Hence the universal cut prunes no signature row in any top-heavy cell with $q\ge4$, $e\ge3$ and $W<0$, independently of any enumeration.
 \end{proof}
 
 \section{Exact verification at genus at most 13 and on named families}

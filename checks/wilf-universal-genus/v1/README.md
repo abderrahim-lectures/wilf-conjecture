@@ -2,7 +2,7 @@
 
 Exact checkers for Paper 31, "The universal genus bound $g\ge2m-e-1$:
 redundancy on the negative locus and frontier measurements for Wilf's
-conjecture" (`paper/wilf-universal-genus.tex`, v1).
+conjecture" (`paper/wilf-universal-genus.tex`, v2).
 
 ## One reproduction command
 
