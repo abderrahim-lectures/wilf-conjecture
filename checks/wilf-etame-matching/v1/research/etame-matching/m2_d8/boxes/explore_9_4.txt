@@ -1,0 +1,11 @@
+m=9 q=4 total=3446 badW=0 eqW=1 badStar=0 eqStar=702 minW=0 minStar=0
+ bestW e=9 D=0 tau=0 k=4,4,4,4,4,4,4,4,
+ bestStar e=9 D=0 vm=0 k=2,2,2,3,3,3,3,4,
+ (e,D): count minW minStar minTau maxTau sampleMinTauK
+  (3,6) cnt=4 minW=12 minStar=3 minTau=12 maxTau=14 k=1,1,2,2,3,3,4,4,
+  (4,5) cnt=56 minW=4 minStar=2 minTau=6 maxTau=14 k=2,4,2,2,4,4,4,4,
+  (5,4) cnt=222 minW=14 minStar=2 minTau=6 maxTau=14 k=2,2,4,2,4,4,4,4,
+  (6,3) cnt=585 minW=12 minStar=6 minTau=4 maxTau=14 k=2,4,2,4,4,4,4,4,
+  (7,2) cnt=888 minW=20 minStar=10 minTau=4 maxTau=13 k=2,2,4,4,4,4,4,4,
+  (8,1) cnt=989 minW=12 minStar=6 minTau=2 maxTau=14 k=2,4,4,4,4,4,4,4,
+  (9,0) cnt=702 minW=0 minStar=0 minTau=0 maxTau=10 k=4,4,4,4,4,4,4,4,

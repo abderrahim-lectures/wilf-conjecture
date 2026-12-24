@@ -1,0 +1,12 @@
+=== cell m q mode: 10 4 0
+orig: DONE mode 0 m 10 q 4 total 49614 bad 0 eq 9110 best_marg 0 at e,D,vm 5,5,2 exact_used 9127 best_k 1 2 3 2 3 2 3 3 4
+audit: AUDIT mode 0 m 10 q 4 total 49614 bad 0 eq 9110 errors 0 skipped 0,8443 D0 9094 Dpos 40520 V0 9094 allloop 6078 dp 34442 errs 0,0,0,0,0,0 min_marg 0 eqtypes [5,5,2:16] [10,0,0:9094]
+mutant_noloops: DONE mode 0 m 10 q 4 total 49614 bad 111 eq 2 best_marg -10 at e,D,vm 5,5,0 exact_used 122 best_k 2 4 2 2 4 4 4 4 2
+mutant_prune_ge: DONE mode 0 m 10 q 4 total 49614 bad 0 eq 1 best_marg 0 at e,D,vm 5,5,2 exact_used 9 best_k 1 2 3 2 3 2 3 3 4
+mutant_eps: DONE mode 0 m 10 q 4 total 26021 bad 0 eq 9103 best_marg 0 at e,D,vm 5,5,2 exact_used 9119 best_k 1 2 3 2 3 2 3 3 4
+=== cell m q mode: 10 4 1
+orig: DONE mode 1 m 10 q 4 total 11859 bad 0 eq 2424 best_marg 0 at e,D,vm 5,5,2 exact_used 2434 best_k 1 2 3 2 3 2 3 3 4
+audit: AUDIT mode 1 m 10 q 4 total 11859 bad 0 eq 2424 errors 0 skipped 6331,0 D0 2420 Dpos 9439 V0 2420 allloop 1137 dp 8302 errs 0,0,0,0,0,0 min_marg 0 eqtypes [5,5,2:4] [10,0,0:2420]
+mutant_noloops: DONE mode 1 m 10 q 4 total 11859 bad 29 eq 2 best_marg -10 at e,D,vm 5,5,0 exact_used 36 best_k 2 4 2 2 4 4 4 4 4
+mutant_prune_ge: DONE mode 1 m 10 q 4 total 11859 bad 0 eq 1 best_marg 0 at e,D,vm 5,5,2 exact_used 8 best_k 1 2 3 2 3 2 3 3 4
+mutant_eps: DONE mode 1 m 10 q 4 total 8500 bad 0 eq 2424 best_marg 0 at e,D,vm 5,5,2 exact_used 2434 best_k 1 2 3 2 3 2 3 3 4

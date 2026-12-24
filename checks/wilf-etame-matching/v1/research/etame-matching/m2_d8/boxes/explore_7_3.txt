@@ -1,0 +1,9 @@
+m=7 q=3 total=96 badW=0 eqW=1 badStar=0 eqStar=38 minW=0 minStar=0
+ bestW e=7 D=0 tau=0 k=3,3,3,3,3,3,
+ bestStar e=7 D=0 vm=0 k=2,2,2,2,2,3,
+ (e,D): count minW minStar minTau maxTau sampleMinTauK
+  (3,4) cnt=2 minW=6 minStar=4 minTau=6 maxTau=6 k=1,1,2,2,3,3,
+  (4,3) cnt=15 minW=7 minStar=2 minTau=4 maxTau=7 k=1,2,3,2,3,3,
+  (5,2) cnt=24 minW=9 minStar=6 minTau=3 maxTau=7 k=1,2,3,3,3,3,
+  (6,1) cnt=17 minW=9 minStar=4 minTau=2 maxTau=7 k=3,3,3,1,3,3,
+  (7,0) cnt=38 minW=0 minStar=0 minTau=0 maxTau=5 k=3,3,3,3,3,3,

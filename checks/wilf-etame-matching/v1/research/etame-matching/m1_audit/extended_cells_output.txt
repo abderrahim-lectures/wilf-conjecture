@@ -1,0 +1,30 @@
+=== cell m q mode: 16 2 1
+DONE mode 1 m 16 q 2 total 16384 bad 0 eq 200 best_marg 0 at e,D,vm 16,0,0 exact_used 349 best_k 2 1 2 1 2 1 2 1 2 1 2 1 2 1 2
+AUDIT mode 1 m 16 q 2 total 16384 bad 0 eq 200 errors 0 skipped 0,0 D0 200 Dpos 16184 V0 200 allloop 286 dp 15898 errs 0,0,0,0,0,0 min_marg 0 eqtypes [16,0,0:200]
+=== cell m q mode: 16 2 0
+DONE mode 0 m 16 q 2 total 32767 bad 0 eq 579 best_marg 0 at e,D,vm 16,0,0 exact_used 766 best_k 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+AUDIT mode 0 m 16 q 2 total 32767 bad 0 eq 579 errors 0 skipped 0,1 D0 579 Dpos 32188 V0 579 allloop 1021 dp 31167 errs 0,0,0,0,0,0 min_marg 0 eqtypes [16,0,0:579]
+=== cell m q mode: 11 6 0
+DONE mode 0 m 11 q 6 total 2860441 bad 0 eq 735000 best_marg 0 at e,D,vm 11,0,0 exact_used 735035 best_k 2 2 3 3 4 4 4 5 5 6
+AUDIT mode 0 m 11 q 6 total 2860441 bad 0 eq 735000 errors 0 skipped 0,905810 D0 735000 Dpos 2125441 V0 735000 allloop 447209 dp 1678232 errs 0,0,0,0,0,0 min_marg 0 eqtypes [11,0,0:735000]
+=== cell m q mode: 2 1 0
+DONE mode 0 m 2 q 1 total 1 bad 0 eq 1 best_marg 0 at e,D,vm 2,0,0 exact_used 1 best_k 1
+AUDIT mode 0 m 2 q 1 total 1 bad 0 eq 1 errors 0 skipped 0,0 D0 1 Dpos 0 V0 1 allloop 0 dp 0 errs 0,0,0,0,0,0 min_marg 0 eqtypes [2,0,0:1]
+=== cell m q mode: 2 1 1
+DONE mode 1 m 2 q 1 total 1 bad 0 eq 1 best_marg 0 at e,D,vm 2,0,0 exact_used 1 best_k 1
+AUDIT mode 1 m 2 q 1 total 1 bad 0 eq 1 errors 0 skipped 0,0 D0 1 Dpos 0 V0 1 allloop 0 dp 0 errs 0,0,0,0,0,0 min_marg 0 eqtypes [2,0,0:1]
+=== cell m q mode: 2 6 0
+DONE mode 0 m 2 q 6 total 1 bad 0 eq 1 best_marg 0 at e,D,vm 2,0,0 exact_used 1 best_k 6
+AUDIT mode 0 m 2 q 6 total 1 bad 0 eq 1 errors 0 skipped 0,5 D0 1 Dpos 0 V0 1 allloop 0 dp 0 errs 0,0,0,0,0,0 min_marg 0 eqtypes [2,0,0:1]
+=== cell m q mode: 2 6 1
+DONE mode 1 m 2 q 6 total 1 bad 0 eq 1 best_marg 0 at e,D,vm 2,0,0 exact_used 1 best_k 6
+AUDIT mode 1 m 2 q 6 total 1 bad 0 eq 1 errors 0 skipped 0,0 D0 1 Dpos 0 V0 1 allloop 0 dp 0 errs 0,0,0,0,0,0 min_marg 0 eqtypes [2,0,0:1]
+=== cell m q mode: 3 1 0
+DONE mode 0 m 3 q 1 total 1 bad 0 eq 1 best_marg 0 at e,D,vm 3,0,0 exact_used 1 best_k 1 1
+AUDIT mode 0 m 3 q 1 total 1 bad 0 eq 1 errors 0 skipped 0,0 D0 1 Dpos 0 V0 1 allloop 0 dp 0 errs 0,0,0,0,0,0 min_marg 0 eqtypes [3,0,0:1]
+=== cell m q mode: 3 1 1
+DONE mode 1 m 3 q 1 total 1 bad 0 eq 1 best_marg 0 at e,D,vm 3,0,0 exact_used 1 best_k 1 1
+AUDIT mode 1 m 3 q 1 total 1 bad 0 eq 1 errors 0 skipped 0,0 D0 1 Dpos 0 V0 1 allloop 0 dp 0 errs 0,0,0,0,0,0 min_marg 0 eqtypes [3,0,0:1]
+=== cell m q mode: 8 1 1
+DONE mode 1 m 8 q 1 total 1 bad 0 eq 1 best_marg 0 at e,D,vm 8,0,0 exact_used 1 best_k 1 1 1 1 1 1 1
+AUDIT mode 1 m 8 q 1 total 1 bad 0 eq 1 errors 0 skipped 0,0 D0 1 Dpos 0 V0 1 allloop 0 dp 0 errs 0,0,0,0,0,0 min_marg 0 eqtypes [8,0,0:1]

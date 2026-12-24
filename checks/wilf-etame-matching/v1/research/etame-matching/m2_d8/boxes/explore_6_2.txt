@@ -1,0 +1,7 @@
+m=6 q=2 total=16 badW=0 eqW=1 badStar=0 eqStar=5 minW=0 minStar=0
+ bestW e=6 D=0 tau=0 k=2,2,2,2,2,
+ bestStar e=6 D=0 vm=0 k=2,1,2,1,2,
+ (e,D): count minW minStar minTau maxTau sampleMinTauK
+  (4,2) cnt=7 minW=4 minStar=4 minTau=2 maxTau=3 k=1,1,2,2,2,
+  (5,1) cnt=4 minW=3 minStar=3 minTau=1 maxTau=4 k=1,2,2,2,2,
+  (6,0) cnt=5 minW=0 minStar=0 minTau=0 maxTau=2 k=2,2,2,2,2,

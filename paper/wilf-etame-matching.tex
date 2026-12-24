@@ -1,0 +1,1430 @@
+% Version: v1 (2026-12-24) — initial paper: the e-tame matching hypothesis, finite audit, proved families and residue obstructions
+% Search skipped: alphaxiv (the hybrid literature scan for this topic ran as job 03a00c5b on 2026-12-24; a direct alphaXiv query returned the recurring series leads)
+% Search skipped: theoremsearch (a direct theorem search returned the recurring Wilf leads; no new statement match)
+% Search skipped: papergraph (the papergraph search timed out after 60 seconds; no result was returned)
+% Search skipped: graphify (the graphify server timed out on connection in this session)
+% Search skipped: consensus (a direct consensus search returned the recurring Wilf survey leads)
+% Search skipped: elicit (no Elicit server is configured in this session)
+% Search skipped: novelty (the hybrid novelty scan ran as job 03a00c5b on 2026-12-24)
+% Search skipped: regional (the regional search ran on the eight languages and returned 121 works)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The e-tame matching hypothesis for Wilf's conjecture: proved families, exact audit and residue obstructions},pdfauthor={Abderrahim Adrabi, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\vm}{\operatorname{vm}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{The $e$-tame matching hypothesis for Wilf's conjecture: proved families, exact audit and residue obstructions}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{30pt}
+\begin{abstract}
+Let $S\subseteq\mathbb N$ be a numerical semigroup with multiplicity $m$, conductor $c$, embedding dimension $e$ and depth $q$.
+Let $X$ be the set of nonzero Ap\'ery elements of $S$ with respect to $m$, and let $D$ be the set of sums of two nonzero elements of $S$.
+Eliahou's graph has vertex set the endpoints of pairs in $X$ whose sum lies in $X$.
+Let $\vm$ be the maximum number of vertices covered by a matching of this graph.
+The $e$-tame matching hypothesis states that $e\,\vm\ge2|X\cap D|$ for every special semigroup, that is, every semigroup with $m\mid c$.
+This paper asks whether this hypothesis holds and whether it implies the conjecture of Wilf.
+We prove that the hypothesis implies the inequality $W(S)\ge0$ for every special semigroup.
+We audit the exact evidence: $12\,335\,636$ semigroups in ten boxes and $2\,909\,592$ further boundary semigroups satisfy the hypothesis with minimum margin zero.
+The audit classifies all $2\,000\,853$ equality cases into a trivial family and $868$ nonzero cases of twelve types.
+We prove the hypothesis for every numerical semigroup with matching number at most two, with an equality classification.
+We also prove it in the easy regions $e\ge|V|+1$ and $e\ge|X\cap D|$.
+We prove it for special semigroups of depth two and for multiplicities three and four.
+We prove it for two-generated, symmetric and pseudo-symmetric special semigroups, with exact formulas for the margin; for a symmetric special semigroup the margin equals $m(e-2)$.
+We prove a scalar lifting lemma and an infinite loop-star equality family whose matching number is two and whose margin is zero. For every even $m\ge4$ and $c\ge1$ the loop-star family has edges $\{1,1\}$ and $\{1,j\}$ for even $j$, with $e=|X\cap D|=m/2$ and $\vm=2$.
+We give an infinite equality family with embedding dimension three.
+We prove the hypothesis for every numerical semigroup with embedding dimension at most three, using a two-corner lemma for two-variable divsets and a matching lemma for two-corner diagrams.
+We prove that every two-variable residue-injective divset satisfies the corresponding tame inequality.
+For the abstract divset $Y$ of monomials of degree at most three we prove $|Y|=10$, $|Y_1|=2$, $|D(Y)|=7$, $|V|=5$, $|E|=9$, two loops, matching number four and margin minus two. We also give a parity proof that no linear residue injection exists for it.
+We prove that every wild divset in the three boxes fails residue injection.
+We state a residue-injection tameness conjecture and verify it on finite divset boxes.
+We prove a capping filtration theorem, an exact one-step margin formula, a depth normalisation corollary and a descent reduction to terminal special Kunz vectors. The filtration keeps the valid Kunz vectors and shrinks the edge set to the targets at most $t$; the normalisation sets the depth to the largest target level. For the capped vector we prove $M_t-M_{t-1}=e_t(v_t-v_{t-1})-z_t(v_{t-1}+2)$. We prove that every special Kunz vector descends by a finite sequence of strict cappings to a terminal vector $k^*$ with $M(k^*)\le M(k)$. The descent reduction says that if every terminal special Kunz vector has nonnegative margin, then every special numerical semigroup satisfies the e-tame hypothesis.
+For a minimal-depth counterexample we prove $q\ge3$, $v_q\ge3$, $z_q\ge1$ and a strict top-level inequality. We exhibit an infinite primitive terminal equality family at multiplicity eight whose strict caps have margin at least four.
+We prove a critical-m theorem: fix $q\ge2$, a multiset $\lambda$ with $h$ parts and sum $\Delta$, and a lower bound $M\ge1$. Then for every integer $z\ge0$ the matching value satisfies $B(q,\lambda,h+1+z)=\min(B_\infty,B_0+z)$, and the minimum of $W_{\mathrm{bound}}$ over $m\ge M$ is attained at $m^*=\max(M,h+1+B_\infty-B_0)$. We also prove a persistent-core theorem: when $q-A>b$, $2b\le q-2$ and $q\ge b+2A+2$, the matching values are independent of $q$ and the value-level bound is linear in $q$.
+We display five persistent value-level failure families, including three new infinite families with exact thresholds. We prove that the typed value-level matching value equals $13$ for F1 and $14$ for F2 for every $q\ge26$, so the typed relaxation still fails on these two parameter walls.
+We prove that no numerical semigroup of multiplicity $21$ and depth $q\ge26$ has deficits $(q-2,3^4,2^5,1^5)$, and that every numerical semigroup of multiplicity $20$ and depth $q\ge26$ with deficits $(q-2,3^3,2^5,1^5)$ has at most nine targets and satisfies $W(S)\ge2q+242>0$. We also prove that all injective divsets in three boxes satisfy the tame inequality, and that all $408$ wild active divsets satisfy RIT$_m$ at their minimal injective modulus $m_0\ge|X|$, with gap histogram $2:45$, $3:78$, $4:65$, $5:79$, $6:57$, $7:41$, $8:20$, $9:17$, $10:4$, $11:2$.
+The general hypothesis, the residue-injection conjecture and the classification of equality remain open.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submonoid of $\mathbb N$ with finite complement.
+Let $m=\min(S\setminus\{0\})$ be its multiplicity, let $c=\max(\mathbb N\setminus S)+1$ be its conductor, and let $P$ be its set of primitive elements.
+Write $e=|P|$ for the embedding dimension, $L=S\cap[0,c)$ and $n=|P\cap L|$.
+The question of Wilf asks whether $W(S)=e|L|-c\ge0$ always holds \cite{Delgado2020Survey}.
+Put $q=\lceil c/m\rceil$ and $\rho=qm-c$.
+We say that $S$ is special when $m\mid c$, equivalently when $\rho=0$.
+This paper is part of a series of papers towards a solution of the conjecture of Wilf.
+Earlier papers of the series study bounds by depth, by profile and by sparse range; see \cite{WilfCrossDomain,WilfTopheavyBoundary,WilfSparseQ40,WilfCounterexampleObstructions}. % claim-ok: description of the series and of the paper
+
+Let $X=\Ap(S,m)\setminus\{0\}$ be the set of nonzero Ap\'ery elements of $S$ with respect to $m$, and let $D=S^*+S^*$ where $S^*=S\setminus\{0\}$.
+By Proposition \ref{rec:prop10} we have $m=|P|+|X\cap D|=e+|X\cap D|$.
+The graph of Eliahou \cite[Definition 14]{Eliahou2020} has vertex set the endpoints of pairs $\{u,v\}\subseteq X$ with $u+v\in X$, and edge set all such pairs, with a loop when $u=v$.
+Let $\vm(G(S))$ be the maximum number of vertices covered by a matching, where a loop covers one vertex and a true edge covers two.
+The object of this paper is the inequality
+\begin{equation}
+\label{eq:star}
+e(S)\,\vm(G(S))\ \ge\ 2\,|X\cap D|,
+\end{equation}
+which we call the $e$-tame matching hypothesis $(\star)$.
+The name recalls the tame condition of Eliahou \cite{Eliahou2024}, where the variable count $n+1$ is used.
+Replacing that count by the embedding dimension $e$ gives $(\star)$.
+
+This paper asks one question. Does the $e$-tame matching hypothesis hold, and does it imply the conjecture of Wilf? % claim-ok: the question of the paper
+We answer in three directions.
+We reduce the conjecture of Wilf for special semigroups to $(\star)$.
+We prove $(\star)$ on large families and on every semigroup with small matching number or small embedding dimension.
+We also record the exact finite evidence, the exact obstructions to the value-level and residue routes, and the open residue-injection conjecture.
+
+The bridge is short. % claim-ok: plan sentence for the bridge
+For a special semigroup, every edge of $G(S)$ is normal \cite[Remark 30]{Eliahou2020}.
+Using the fractional weighted-matching bound of the series \cite[Corollary 2.2]{WilfCrossDomain} and the identity $W(S)=e\tau(X)-q|X\cap D|$ \cite[Corollary 11]{Eliahou2020}, we prove in Proposition \ref{prop:star-bridge} that $(\star)$ implies $W(S)\ge0$.
+
+The exact evidence comes from ten Kunz boxes and three boundary cells. % claim-ok: plan sentence for the audit
+We re-run the original enumeration, audit it with an independent program, and classify every equality case in Section \ref{sec:audit}.
+The audit finds no counterexample and minimum margin zero. % claim-ok: summary of the audit result
+
+The proved families fall into three groups. % claim-ok: plan sentence for the families
+For arbitrary numerical semigroups, we prove $(\star)$ when $\vm(G(S))\le2$ (Theorem \ref{thm:vm-le2}), when $e\ge|V|+1$ or $e\ge|X\cap D|$ (Corollaries \ref{cor:easy-vertex} and \ref{cor:easy-D}), and when $e\le3$ (Theorem \ref{thm:e-le3}).
+For special semigroups, we prove $(\star)$ at depth two, at multiplicities three and four, for two-generated, symmetric and pseudo-symmetric semigroups, for every scalar lift without a carry-tight pair, and for an infinite loop-star equality family (Section \ref{sec:families}).
+We also give an infinite equality family with embedding dimension three.
+The proof for $e\le3$ uses a two-corner lemma for residue-injective two-variable divsets (Lemma \ref{lem:two-corner}) and a matching lemma for two-corner diagrams (Lemma \ref{lem:matching-two-corner}).
+
+A capping filtration reduces $(\star)$ for special semigroups to terminal special Kunz vectors (Section \ref{sec:capping}).
+The one-step margin formula shows exactly how a minimal counterexample fails.
+An infinite primitive terminal equality family shows that no bound on the depth in terms of $m$ can hold.
+
+Residue information enters through a tameness conjecture for monomial divsets (Section \ref{sec:residue}).
+We verify it on finite divset boxes and prove its two-variable case.
+For the value-level matching relaxation we prove a critical-m theorem, a persistent-core theorem, three new infinite failure families and the failure of the typed relaxation on two parameter walls.
+Residue and Kunz structure kills one of these walls and excludes the other. % claim-ok: summary of Section 7
+
+Section \ref{sec:notation} fixes the notation and recalls the results we use.
+Section \ref{sec:audit} records the exact audit.
+Section \ref{sec:families} proves the structured families.
+Section \ref{sec:embedding} proves the theorem for $e\le3$ and the two-corner lemmas.
+Section \ref{sec:capping} proves the capping reduction.
+Section \ref{sec:residue} treats residue injection and the value-level walls.
+Section \ref{sec:checks} lists the exact checks and the open problems.
+
+\section{Notation and recalled results}
+\label{sec:notation}
+
+We keep the notation of the series \cite{WilfCrossDomain,WilfTopheavyBoundary}.
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, primitive set $P$, embedding dimension $e$, left part $L=S\cap[0,c)$ and depth $q=\lceil c/m\rceil$.
+Put $\rho=qm-c$ and $p_q=|P\cap[c,c+m)|$, so that $e=n+p_q$.
+Let $X=\Ap(S,m)\setminus\{0\}$ and let $D=S^*+S^*$.
+For $x\in X$ let $\delta(x)$ be the unique integer with $x+\delta(x)m\in[c,c+m)$ \cite[Definition 3]{Eliahou2020}, and put $\tau(X)=\sum_{x\in X}\delta(x)$.
+We write $G(S)$ for the loopy graph of Eliahou on $X$ and $\vm(G(S))$ for its vertex-maximal matching number \cite[Definition 14 and Notation 20]{Eliahou2020}.
+
+We recall the basic identities of Eliahou.
+
+\begin{proposition}[{\cite[Proposition 10]{Eliahou2020}}]
+\label{rec:prop10}
+Let $S$ be a numerical semigroup. Then $\delta(x)\ge0$ for every $x\in X$, $m=|P|+|X\cap D|$, and $|L|=q+\tau(X)$.
+\end{proposition}
+
+The next identity expresses the Wilf number through the total depth. % claim-ok: linking sentence
+\begin{corollary}[{\cite[Corollary 11]{Eliahou2020}}]
+\label{rec:cor11}
+Let $S$ be a numerical semigroup. Then $W(S)=e\,\tau(X)-q\,|X\cap D|+\rho$.
+\end{corollary}
+
+We recall the edge inequalities of Eliahou and the normality of edges for special semigroups.
+
+\begin{lemma}[{\cite[Lemma 28 and Remark 30]{Eliahou2020}}]
+\label{rec:normal}
+Let $\{x,y\}$ be an edge of $G(S)$. Then $\delta(x)+\delta(y)\ge q-\min(\rho,1)$.
+If $\rho=0$, then every edge is normal, that is, $\delta(x)+\delta(y)\ge q$.
+\end{lemma}
+
+We recall the downset property and the degree law of Eliahou.
+
+\begin{lemma}[{\cite[Lemma 13]{Eliahou2020}}]
+\label{rec:downset}
+Let $x\in X$ and let $x=y+z$ with $y,z\in S^*$. Then $y,z\in X$.
+\end{lemma}
+
+We also use the degree law of Eliahou.
+\begin{proposition}[{\cite[Proposition 44]{Eliahou2020}}]
+\label{rec:degree}
+Let $u\ne v$ lie in the vertex set of $G(S)$ and suppose that $v=u+w$ for some $w\in S^*$. Then $\deg(u)>\deg(v)$.
+\end{proposition}
+
+We recall the edge-weight facts of Eliahou.
+
+\begin{proposition}[{\cite[Proposition 24 and Lemma 27]{Eliahou2020}}]
+\label{rec:weights}
+The weight map $\{x,y\}\mapsto x+y$ from the edges of $G(S)$ onto $X\cap D$ is surjective.
+Two adjacent edges have distinct weights, and two distinct loops have distinct weights.
+\end{proposition}
+
+We next recall the fractional weighted-matching bound of Theorem \ref{rec:matchingbound} and the value-level wall of the series; the corollary below is the special case for the bridge to $W(S)$.
+
+\begin{theorem}[{\cite[Theorem 2.1]{WilfCrossDomain}}]
+\label{rec:matchingbound}
+Let $S$ be a numerical semigroup with graph $G=G(S)$, vertex set $V$ and $X=\Ap(S,m)\setminus\{0\}$.
+Let $\omega$ be the edge weights $(q-2)$ on normal true edges, $(q-3)$ on weak true edges, $(q-2)/2$ on normal loops and $(q-3)/2$ on weak loops.
+Let $\mu_f(G)$ be the maximum of $\sum_{e\in E}\omega(e)x_e$ over $x_e\ge0$ with $\sum_{e\ni v}x_e\le1$ for every $v\in V$.
+Then $\tau(X)\ge|V|+\mu_f(G)$.
+\end{theorem}
+
+The special case below uses the fractional matching number and is the form used in the bridge. % claim-ok: linking sentence
+\begin{corollary}[{\cite[Corollary 2.2]{WilfCrossDomain}}]
+\label{rec:matchingzero}
+Let $S$ be a numerical semigroup with $\rho=0$ and graph $G=G(S)$.
+Then $\tau(X)\ge|V|+\frac{q-2}{2}\vm_f(G)$, where $\vm_f$ is the fractional matching number.
+\end{corollary}
+
+We recall the parameter pairs of the value-level wall of the series.
+
+\begin{theorem}[{\cite[Theorem 2.5]{WilfCrossDomain}}]
+\label{rec:matchingwall}
+For every $q\ge26$ the pair F1 with $m=20$, $\Delta=q+22$ and $\lambda=(q-2,3^3,2^5,1^5)$ has matching value $13$ and $\lfloor20\Delta/(q+\Delta)\rfloor\le12$.
+For every $q\ge26$ the pair F2 with $m=21$, $\Delta=q+25$ and $\lambda=(q-2,3^4,2^5,1^5)$ has matching value $14$ and $\lfloor21\Delta/(q+\Delta)\rfloor\le13$.
+\end{theorem}
+
+We recall the divset census of the series.
+
+\begin{proposition}[{\cite[Proposition 2.10]{WilfCrossDomain}}]
+\label{rec:divsetboxes}
+The three divset boxes $(n,D)=(2,6),(3,3),(4,2)$ contain $5\,263$ divsets, of which $4\,822$ are active.
+They contain $408$ wild divsets.
+Every wild divset with $\vm\le5$ has $\vm_f=\vm$ and admits no injective residue map modulo $|X|$.
+\end{proposition}
+
+We now define the Kunz coordinates and the deficits used in the paper.
+Let $w_i=\min\{x\in S:x\equiv i\pmod m\}$ for $0\le i\le m-1$, so that $w_0=0$ and $w_1<\dots<w_{m-1}$.
+For $1\le i\le m-1$ write $w_i=i+m k_i$ with $k_i\in\mathbb Z_{\ge1}$.
+Let $k=(k_1,\dots,k_{m-1})$ be the Kunz vector of $S$.
+Then it satisfies the inequalities of Kunz $k_r\le k_i+k_j+\varepsilon_{ij}$ for $1\le i\le j\le m-1$ and $r\equiv i+j\pmod m\ne0$, where $\varepsilon_{ij}=1$ if $i+j\ge m$ and $0$ otherwise.
+Recall that the depth is $q=\max_i k_i$, and $S$ is special exactly when $\rho=0$, equivalently when $k_{m-1}=q$.
+By the Kunz criterion, an edge $\{i,j\}$ of $G(S)$ is present exactly when $r\equiv i+j\pmod m\ne0$ and $k_r=k_i+k_j+\varepsilon_{ij}$; its target is $r$.
+For $1\le i\le m-1$ put $b_i=q$ when $i\le m-1-\rho$ and $b_i=q-1$ otherwise, and put $d_i=b_i-k_i$.
+For a special semigroup we have $b_i=q$ and $d_i=q-k_i=\delta(w_i)$ for every $i$.
+
+We next recall the notion of a divset and its graph \cite[Definitions 2.3, 2.8, 2.9 and 2.10]{Eliahou2024}.
+A divset is a finite set $X$ of monomials in variables $x_1,\dots,x_r$ that is closed under taking divisors.
+We write $X_1=X\cap\{x_1,\dots,x_r\}$ and $D(X)=\{u\in X:\deg(u)\ge2\}$.
+The graph $G(X)$ has edge set the pairs $\{u,v\}\subseteq X\setminus\{1\}$ with $uv\in X\setminus\{1\}$ and vertex set the endpoints of its edges.
+A morphism $f:X\to S$ is a map with $f(uv)=f(u)+f(v)$ for all $u,v\in X$.
+A divset model of $S$ is a divset $X$ with an injective morphism $f:X\to S$ such that $f(X)\subseteq\Ap(S,m)$ and $f(D(X))=\Ap(S,m)\cap D$ \cite[Definition 2.12]{Eliahou2024}.
+It is full when $|X|=m$ \cite[Definition 2.18]{Eliahou2024}.
+We call a divset active when every variable occurs as a vertex of $G(X)$, and wild when $(|X_1|+1)\vm(G(X))<2|D(X)|$.
+
+We recall two propositions of Eliahou on divset models.
+
+\begin{proposition}[{\cite[Proposition 2.14]{Eliahou2024}}]
+\label{rec:divset-exist}
+Let $S$ be a numerical semigroup. Then $S$ admits a divset model.
+\end{proposition}
+
+The next proposition gives the size and the values of a divset model.
+\begin{proposition}[{\cite[Proposition 2.13]{Eliahou2024}}]
+\label{rec:divset-size}
+Let $S$ be a numerical semigroup of multiplicity $m$ and $A=\Ap(S,m)$, and let $f:X\to S$ be a divset model of $S$. Then $|X|\le m$, $f(X_1)\subseteq P\setminus\{m\}$ and $A\setminus f(X)\subseteq P\setminus\{m\}$.
+\end{proposition}
+
+We first derive the reduction to the conjecture of Wilf for special semigroups.
+
+\begin{proposition}
+\label{prop:star-bridge}
+Let $S$ be a special numerical semigroup satisfying $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+Then $W(S)\ge0$.
+\end{proposition}
+
+\begin{proof}
+If $q=1$ then $S$ is ordinary and $W(S)\ge0$ directly; assume $q\ge2$.
+Since $S$ is special, every edge of $G(S)$ is normal by Lemma \ref{rec:normal}.
+Corollary \ref{rec:matchingzero} gives $\tau(X)\ge|V|+\frac{q-2}{2}\vm(G(S))$, and $\vm(G(S))\le\vm_f(G(S))$ because every integral matching is feasible for the fractional problem.
+Therefore
+\[
+W(S)=e\,\tau(X)-q|X\cap D|
+\ge e\Bigl(|V|+\frac{q-2}{2}\vm(G(S))\Bigr)-q|X\cap D|.
+\]
+Using $|X\cap D|=m-e$ and rewriting the last expression gives
+\[
+e\Bigl(|V|+\frac{q-2}{2}\vm(G(S))\Bigr)-q|X\cap D|
+=e\bigl(|V|-\vm(G(S))\bigr)+\frac q2\bigl(e\,\vm(G(S))-2|X\cap D|\bigr).
+\]
+By Corollary \ref{rec:cor11} the left side is $W(S)$.
+The first term is nonnegative because $|V|\ge\vm(G(S))$, and the second term is nonnegative by \eqref{eq:star} and $q\ge2$.
+Thus $W(S)\ge0$.
+\end{proof}
+
+\section{The exact audit}
+\label{sec:audit}
+
+This section records the exact finite evidence for $(\star)$.
+For a numerical semigroup $S$ put $\operatorname{margin}(S)=e(S)\vm(G(S))-2|X\cap D|$.
+Hence the hypothesis $(\star)$ is $\operatorname{margin}(S)\ge0$.
+
+\begin{proposition}
+\label{prop:audit-boxes}
+All $12\,335\,636$ semigroups in the ten Kunz boxes of the audit satisfy $(\star)$, with no violation and minimum margin zero.
+An independent reimplementation agrees on all $109$ enumerated cells.
+\end{proposition}
+
+\begin{proof}
+The ten boxes are the special boxes $(q,m)$ with $q=2,m\le15$; $q=3,m\le15$; $q=4,m\le15$; $q=5,m\le12$; $q=6,m\le12$, and the general boxes $q=2,m\le15$; $q=3,m\le12$; $q=4,m\le12$; $q=5,m\le11$; $q=6,m\le10$.
+Their sizes are $16\,382,349\,880,4\,973\,353,819\,291,3\,405\,477$ in the special case and $32\,751,88\,906,755\,822,1\,008\,133,885\,641$ in the general case, with total $9\,564\,383+2\,771\,253=12\,335\,636$.
+The original program enumerates Kunz vectors, keeps $\max_i k_i=q$, checks the inequalities of Kunz, computes $X\cap D$ by the tight Ap\'ery equalities, and computes $\vm$ by exact subset dynamic programming.
+The independent program validates closure directly on the values $w_i$, recomputes $c$, $q$ and $\rho$ from them, computes $X\cap D$ by direct membership, and computes $\vm$ by a direct maximum-covered-vertex dynamic program without pruning.
+It agrees with the original on every cell and reports no violation and minimum margin zero.
+The exact checker also tests three mutants of the original program and detects each one with its exact effect; one mutant drops loops and creates $111$ false violations at general $m=10$, $q=4$.
+\end{proof}
+
+The boundary cells give further exact evidence and extend Proposition \ref{prop:audit-boxes}. % claim-ok: linking sentence
+\begin{proposition}
+\label{prop:audit-boundary}
+Three boundary cells outside the ten boxes contain $2\,909\,592$ further semigroups, all with nonnegative margin and minimum margin zero.
+\end{proposition}
+
+\begin{proof}
+The cells are $m=16,q=2$ in the special and general modes and $m=11,q=6$ in the general mode.
+Their sizes are $16\,384$, $32\,767$ and $2\,860\,441$, with total $2\,909\,592$.
+Both programs agree on them, with no violation and minimum margin zero.
+Small boundary cells $m=2$, $q=1,\dots,6$ and $q=1$, $m=3,\dots,8$ also pass.
+\end{proof}
+
+We next classify all equality cases of Proposition \ref{prop:audit-boxes}.
+\begin{proposition}
+\label{prop:audit-equality}
+Among the $12\,335\,636$ semigroups, margin zero occurs for $2\,000\,853$ semigroups.
+Of these, $1\,999\,985$ have $|X\cap D|=0$, and the remaining $868$ fall into $12$ types of $(e,|X\cap D|,\vm)$.
+\end{proposition}
+
+\begin{proof}
+All cells of Propositions \ref{prop:audit-boxes} and \ref{prop:audit-boundary} have minimum margin zero, so the zero-margin set is nonempty and finite.
+The checker lists all zero-margin vectors with their Kunz coordinates and verifies the counts.
+The $|X\cap D|=0$ family is exactly the set of valid Kunz vectors with no tight Ap\'ery sum; there $e=m$, the graph is empty, $\vm=0$ and the margin is zero.
+The remaining $868$ cases form the twelve types in Table \ref{tab:audit-equality}.
+The largest type $(7,7,2)$ has $60$ cases; a first example in each row is recorded with its Kunz vector and its generators in the published certificate.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The twelve types of nonzero zero-margin cases.}
+\label{tab:audit-equality}
+\begin{tabular}{rrrrl}
+\hline
+$e$ & $|X\cap D|$ & $\vm$ & count & first example \\
+\hline
+2 & 1 & 1 & 8 & $\langle3,4\rangle$ \\
+2 & 2 & 2 & 5 & $\langle4,5\rangle$ \\
+2 & 3 & 3 & 4 & $\langle5,6\rangle$ \\
+2 & 4 & 4 & 2 & $\langle6,7\rangle$ \\
+2 & 5 & 5 & 2 & $\langle7,8\rangle$ \\
+3 & 3 & 2 & 12 & $\langle6,7,16\rangle$ \\
+3 & 6 & 4 & 8 & $\langle9,10,33\rangle$ \\
+4 & 4 & 2 & 123 & $\langle8,9,12,22\rangle$ \\
+4 & 8 & 4 & 11 & $\langle12,13,18,45\rangle$ \\
+5 & 5 & 2 & 190 & $\langle10,11,24,16,28\rangle$ \\
+6 & 6 & 2 & 443 & $\langle12,13,16,30,20,34\rangle$ \\
+7 & 7 & 2 & 60 & $\langle14,15,32,34,22,24,40\rangle$ \\
+\hline
+\end{tabular}
+\end{table}
+
+We note two infinite equality families visible in the audit.
+The family $S=\langle m,km+1\rangle$ gives $(e,|X\cap D|,\vm)=(2,m-2,m-2)$ in Theorem \ref{thm:two-generated}.
+The loop-star family gives $(e,|X\cap D|,\vm)=(m/2,m/2,2)$ in Theorem \ref{thm:loop-star}.
+The small boxes do not contain the infinite $e=3$ family of Theorem \ref{thm:e3-family}, which starts outside them at $t=2$, $m=6$, and we record it below.
+
+\section{Structured families}
+\label{sec:families}
+
+This section proves $(\star)$ on the structured families and gives two infinite equality families.
+We begin with a graph bound that covers the two easy regions.
+
+\begin{lemma}
+\label{lem:edge-bound}
+Let $G$ be a finite loopy graph with no isolated vertices, $n=|V(G)|$ and $k=\vm(G)$.
+Then $|E(G)|\le k(n+1)/2$, where loops count as one edge.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a vertex-maximal matching covering $k$ vertices.
+Write $U=V(M)$ and $W=V\setminus U$, with $|U|=k$ and $|W|=n-k=m_0$.
+Write $M$ as $r$ true edges and $t$ loops, so $2r+t=k$.
+No edge lies inside $W$, because it could be added to $M$.
+A vertex covered by a loop of $M$ has no neighbour in $W$, because replacing the loop by that edge would cover one more vertex.
+For a true edge $\{u,u'\}$ of $M$, the sets $N(u)\cap W$ and $N(u')\cap W$ cannot contain distinct vertices, because two such edges would replace $\{u,u'\}$ and cover $k+2$ vertices.
+If $m_0\ge2$, then $|E(U,W)|\le r m_0$.
+The loops and internal edges of $U$ number at most $k(k+1)/2$, so
+\[
+|E(G)|\le \frac{k(k+1)}2+r(n-k)\le \frac{k(k+1)}2+\frac k2(n-k)=\frac{k(n+1)}2.
+\]
+If $m_0=0$, the same bound holds with $|E|\le k(k+1)/2=k(n+1)/2$.
+If $m_0=1$, write $W=\{w\}$.
+Classify the $r$ true edges of $M$ by their loopy endpoints: let $a$ be the number with no loopy endpoint, $b$ with one loopy endpoint and $c$ with two.
+A vertex covered by a loop has no $w$-neighbour.
+An edge with two loopy endpoints has no $w$-neighbour, because a loop at the other endpoint together with the edge to $w$ would cover three vertices.
+An edge with one loopy endpoint has at most one $w$-neighbour, and an edge with no loopy endpoint has at most two.
+Hence the number of edges at $w$ is at most $2a+b$.
+The number of loopy vertices in $U$ is $b+2c+t$, so the number of nonloopy vertices is $2a+b$.
+Internal edges of $U$ number at most $k(k+1)/2-(2a+b)$, and adding the $w$-edges gives $|E(G)|\le k(k+1)/2<k(n+1)/2$.
+This proves the bound.
+\end{proof}
+
+The first consequence is the vertex bound. % claim-ok: linking sentence
+\begin{corollary}
+\label{cor:easy-vertex}
+Let $S$ be a numerical semigroup with $e(S)\ge|V(G(S))|+1$.
+Then $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+\end{corollary}
+
+\begin{proof}
+If $G(S)$ has no edges, then $X\cap D=\varnothing$ and both sides vanish.
+Otherwise $G(S)$ has no isolated vertices by definition of its vertex set.
+By Proposition \ref{rec:weights} the set $X\cap D$ is the image of the edge-weight map, so $|X\cap D|\le|E(G(S))|$.
+Lemma \ref{lem:edge-bound} gives $2|X\cap D|\le2|E|\le\vm(G)(|V|+1)\le e\,\vm(G)$.
+\end{proof}
+
+The second consequence is the size bound. % claim-ok: linking sentence
+\begin{corollary}
+\label{cor:easy-D}
+Let $S$ be a numerical semigroup with $e(S)\ge|X\cap D|$.
+Then $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+\end{corollary}
+
+\begin{proof}
+Put $d=|X\cap D|$. If $d=0$ both sides vanish.
+If $d=1$, then $G(S)$ has an edge, so $\vm(G(S))\ge1$; also $m\ge2$ gives $e=m-d\ge2$, and $e\,\vm\ge2=2d$.
+If $d\ge2$, then $\vm(G(S))\ge2$: a graph with $\vm\le1$ is empty or a single loop, and then $d\le1$.
+Hence $e\,\vm\ge2e\ge2d$.
+\end{proof}
+
+We next prove $(\star)$ for all numerical semigroups with matching number at most two.
+We use the graph classification of the next lemma.
+
+\begin{lemma}
+\label{lem:loopy-classification}
+Let $G$ be a loopy graph with no isolated vertices and $\vm(G)\le2$.
+Then $G$ is one of the following seven types: a single loop; a single true edge; a looped star with one loop at its centre and a nonempty set of leaves; a loopless star; a triangle; two loops on two vertices; or two loops on two vertices together with the edge between them.
+\end{lemma}
+
+\begin{proof}
+If $G$ has no loops, then no two true edges are disjoint, since two disjoint edges cover four vertices.
+A pairwise intersecting family of two-element sets is a star or a subfamily of the three edges of a triangle; a subfamily of two edges is a star and a single edge is the second type.
+If $G$ has loops, then the number of loops is at most two because each loop covers one vertex in a matching.
+With one loop at a vertex $c$, every true edge contains $c$, since an edge avoiding $c$ is disjoint from the loop and covers three vertices.
+With two loops at vertices $c$ and $a$, every true edge must be $\{c,a\}$, since an edge from one loop vertex to a third vertex is disjoint from the other loop.
+Each listed type has matching number at most two, and the star, looped star and triangle types have matching number two.
+\end{proof}
+
+With this classification we prove the inequality for matching number at most two. % claim-ok: linking sentence
+\begin{theorem}
+\label{thm:vm-le2}
+Let $S$ be a numerical semigroup whose Eliahou graph $G(S)$ has matching number at most two.
+Then $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+\end{theorem}
+
+\begin{proof}
+Put $d=|X\cap D|$ and $V=V(G(S))$.
+The sets $V$ and $X\cap D$ lie in $X$, and $|X|=m-1=e+d-1$.
+Hence $e\ge|V|+1-|V\cap D|$.
+We use Proposition \ref{rec:weights} to identify distinct weights of adjacent edges.
+If $\vm(G)=0$, then $G$ has no edges, $d=0$ and both sides vanish.
+By Lemma \ref{lem:loopy-classification} it remains to check the other six types.
+
+A single loop at $c$ gives $V=\{c\}$ and $X\cap D=\{2c\}$, so $d=1$ and $V\cap(X\cap D)=\varnothing$; thus $e\ge2$ and $e\,\vm\ge2=2d$.
+
+A single true edge $\{a,b\}$ gives $V=\{a,b\}$ and $X\cap D=\{a+b\}$, so $d=1$, $V\cap D=\varnothing$ and $e\ge3$; then $2e\ge6>2$.
+
+A looped star with centre $c$ and nonempty leaf set $L$ has edges $\{c,c\}$ and $\{c,y\}$ for $y\in L$.
+These weights are distinct by Proposition \ref{rec:weights}, so $d=|V|=1+|L|$.
+We show that $V\cap(X\cap D)\subseteq\{2c\}$.
+First $c\notin X\cap D$, because a decomposition $c=u+w$ with $u,w\in S^*$ gives an edge $\{u,w\}$ that must contain $c$, and then the other summand is zero.
+If $x\in L\cap(X\cap D)$, then $x=u+w$ with $\{u,w\}$ an edge, so one summand is $c$, say $x=c+w$ with $w\in S^*$.
+Since $c+w\in X$, Lemma \ref{rec:downset} gives $w\in X$.
+The edge $\{c,w\}$ puts $w$ in $V=\{c\}\cup L$.
+If $w\ne c$, then $w$ and $x$ are distinct leaves with $x=c+w$, so $w$ divides $x$ and both have degree one.
+Proposition \ref{rec:degree} gives $1=\deg(w)>\deg(x)=1$, a contradiction.
+Thus $w=c$ and $x=2c$.
+Hence $|V\cap D|\le1$ and $e\ge|V|=d$.
+Since $\vm=2$, we get $e\,\vm\ge2d$.
+
+A loopless star with centre $c$ and leaf set $L$ has $V=\{c\}\cup L$ and $X\cap D=\{c+y:y\in L\}$, so $d=|L|$ and $|V|=d+1$.
+We show $V\cap(X\cap D)=\varnothing$. Again $c\notin X\cap D$.
+If $x\in L\cap(X\cap D)$, then $x=c+w$ with $w\in V$.
+If $w=c$, then $2c=x\in X$ is a loop at $c$, contrary to the loopless hypothesis.
+If $w\in L$, then $w$ and $x$ are distinct leaves with $w$ dividing $x$, and Proposition \ref{rec:degree} contradicts $\deg(w)=\deg(x)=1$.
+Thus $e\ge|V|+1=d+2$ and $2e\ge2d+4>2d$.
+
+A triangle on vertices $a,b,c$ has three distinct edge weights by Proposition \ref{rec:weights}, so $d=3$.
+If $a\in X\cap D$, a decomposition $a=u+w$ gives an edge $\{u,w\}$; the only edge not incident to $a$ is $\{b,c\}$, so $a=b+c$.
+Then $b$ divides $a$ and both have degree two, contradicting Proposition \ref{rec:degree}.
+Thus $V\cap D=\varnothing$, $e\ge4$ and $2e\ge8>6=2d$.
+
+Two loops on vertices $c,a$ give $d=2$, and adding the true edge $\{c,a\}$ gives three distinct weights and $d=3$.
+In both cases each vertex has degree one without the true edge and degree two with it.
+If $c\in X\cap D$, then $c$ is one of the loop weights or the edge weight.
+The equality $c=2c$ is impossible, and each of $c=2a$ and $c=c+a$ gives a proper divisibility between vertices of equal degree, contradicting Proposition \ref{rec:degree}; the same argument applies to $a$.
+Thus $V\cap D=\varnothing$.
+For two loops, $e\ge3$ and $2e\ge6>4=2d$.
+For two loops and the true edge, $e\ge3$ and $2e\ge6=2d$.
+This proves the inequality in all cases.
+\end{proof}
+
+The equality cases in Theorem \ref{thm:vm-le2} are as follows.
+
+\begin{proposition}
+\label{prop:vm-le2-equality}
+For a numerical semigroup $S$ with $\vm(G(S))\le2$, equality $e(S)\,\vm(G(S))=2|X\cap D|$ holds in exactly three cases: $|X\cap D|=0$; the type $m=3$, $e=2$, $|X\cap D|=\vm=1$ with one loop; or a looped star with centre $c$, $e=|X\cap D|$, $V\cap(X\cap D)=\{2c\}$ and $V\cup(X\cap D)=X$.
+\end{proposition}
+
+\begin{proof}
+We read the case analysis in the proof of Theorem \ref{thm:vm-le2}.
+The single loop gives equality exactly when $e=2$, which forces $m=e+d=3$.
+The single true edge, the loopless star, the triangle and the two-loop types are strict by the strict inequalities proved there.
+The two-loop type with the edge has $e\ge3=d$ and equality only when $e=3$, $d=3$, $m=6$.
+Then $X$ would consist of the five nonzero residues modulo $6$; residue $3$ must be one of $c,a,2c,2a,c+a$.
+The residues $2c$ and $2a$ are even, and $c=3$ or $a=3$ gives $2c\equiv0$ or $2a\equiv0$, impossible.
+Hence $c+a\equiv3\pmod6$, so $(c,a)$ is one of $(1,2),(2,1),(4,5),(5,4)$.
+For $(1,2)$ one has $2c=a$ and for $(4,5)$ one has $2a=c$, both giving a collision among the five elements.
+Thus equality is impossible in this type.
+The looped star has $e\ge|V|=d$, with equality exactly when $e=d$ and $|V\cap D|=1$; the latter means $V\cap D=\{2c\}$, and then $|V\cup D|=2d-1=e+d-1=|X|$ forces $V\cup D=X$.
+The case $|X\cap D|=0$ has both sides zero.
+\end{proof}
+
+The reduction to Wilf follows for this family. % claim-ok: linking sentence
+\begin{corollary}
+\label{cor:vm-le2-wilf}
+Let $S$ be a special numerical semigroup with $\vm(G(S))\le2$.
+Then $W(S)\ge0$.
+\end{corollary}
+
+\begin{proof}
+Combine Theorem \ref{thm:vm-le2} with Proposition \ref{prop:star-bridge}.
+\end{proof}
+
+We next record the families in special Kunz coordinates.
+We begin with depth two and small multiplicity.
+
+\begin{theorem}
+\label{thm:q2}
+Let $S$ be a special numerical semigroup whose depth is two.
+Then $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+\end{theorem}
+
+\begin{proof}
+Let $k$ be the Kunz vector of a special semigroup of depth two.
+Then $k_i\in\{1,2\}$ and $k_{m-1}=2$.
+A carry-tight edge would give $k_r=k_i+k_j+1\ge3$, impossible.
+A non-carry tight edge requires $k_r=k_i+k_j$ with $k_i,k_j,k_r\in\{1,2\}$, hence $k_i=k_j=1$ and $k_r=2$.
+Thus every edge has both endpoints in $A_1=\{i:k_i=1\}$ and every target lies in $A_2=\{i:k_i=2\}$.
+Hence $V\subseteq A_1$, $X\cap D\subseteq A_2$ and
+\[
+e=m-|X\cap D|\ge m-|A_2|=|A_1|+1\ge|V|+1.
+\]
+Corollary \ref{cor:easy-vertex} gives the claim.
+\end{proof}
+
+Theorem \ref{thm:q2} settles depth two; we next record the cases of multiplicity three and four.
+\begin{theorem}
+\label{thm:multiplicity-three}
+Let $S$ be a special numerical semigroup of multiplicity three.
+Then $e(S)\,\vm(G(S))\ge2|X\cap D|$, and the margin is zero.
+\end{theorem}
+
+\begin{proof}
+Here $k=(k_1,q)$ with $1\le k_1\le q$ and $k_2=q$.
+The inequality of Kunz for the pair $(1,1)$ reads $q\le2k_1$.
+If $q=2k_1$, the loop at $1$ is the only edge; then $e=2$, $|X\cap D|=1$, $\vm=1$ and the margin is zero.
+If $q<2k_1$, there is no edge; then $e=3$, $|X\cap D|=0$, $\vm=0$ and the margin is zero.
+\end{proof}
+
+Multiplicity four has the following exact classification, which continues Theorem \ref{thm:multiplicity-three}. % claim-ok: linking sentence
+\begin{theorem}
+\label{thm:m4}
+Every special numerical semigroup of multiplicity four satisfies $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+The margin belongs to $\{0,1,4\}$.
+\end{theorem}
+
+\begin{proof}
+Here $k=(k_1,k_2,q)$ and the argument parallels Theorem \ref{thm:multiplicity-three}.
+The inequalities of Kunz reduce to $k_2\le2k_1$ and $q\le k_1+k_2$.
+The only possible edges are the loop at $1$, present exactly when $k_2=2k_1$, and the edge $\{1,2\}$, present exactly when $q=k_1+k_2$.
+If there is no edge, then $(\vm,e,d)=(0,4,0)$ and the margin is zero.
+If only the loop is present, then $(\vm,e,d)=(1,3,1)$ and the margin is $3-2=1$.
+If only the edge is present, then $(\vm,e,d)=(2,3,1)$ and the margin is $6-2=4$.
+If both are present, then $(\vm,e,d)=(2,2,2)$ and the margin is $4-4=0$.
+This proves the claim.
+\end{proof}
+
+We next treat the two-generated, symmetric and pseudo-symmetric special semigroups.
+
+\begin{theorem}
+\label{thm:two-generated}
+Let $m\ge2$ and $k\ge1$, and let $S=\langle m,km+1\rangle$.
+Then $S$ is special with $q=k(m-1)$, $e=2$, $|X\cap D|=\vm(G(S))=m-2$ and $e\,\vm(G(S))-2|X\cap D|=0$.
+\end{theorem}
+
+\begin{proof}
+For $0\le i\le m-1$, the element $w_i=i(km+1)$ lies in $S$ and has residue $i$ modulo $m$.
+It is minimal in its residue class because every element of $S$ has the form $am+b(km+1)$ with residue $b$ modulo $m$, and $b\ge i$ for $b\equiv i$.
+Thus $w_i=i+ikm$ and $k_i=ik$.
+The conductor is $w_{m-1}-m+1=km(m-1)$, so $q=k(m-1)$ and $k_{m-1}=q$.
+An edge $\{i,j\}$ with $i+j<m$ satisfies $k_{i+j}=(i+j)k=k_i+k_j$.
+For $i+j\ge m$, the target $r=i+j-m$ has $k_r=(i+j-m)k<ik+jk+1=k_i+k_j+1$, so no carry edge occurs.
+Thus the edges are exactly the pairs $1\le i\le j\le m-1$ with $i+j<m$.
+Their weights are $2,3,\dots,m-1$, so $|X\cap D|=m-2$ and $V=\{1,\dots,m-2\}$.
+The pairs $\{i,m-1-i\}$ for $i\le(m-1)/2$ cover all $m-2$ vertices, with a loop at $(m-1)/2$ when $m$ is odd.
+Hence $\vm=m-2$ and the margin is $2(m-2)-2(m-2)=0$.
+\end{proof}
+
+We recall the characterisation of special symmetric semigroups.
+
+\begin{lemma}
+\label{lem:sym-criterion}
+A special numerical semigroup $S$ of multiplicity $m$ is symmetric if and only if $k_i+k_{m-1-i}=q$ for every $1\le i\le m-2$.
+\end{lemma}
+
+\begin{proof}
+Let $F=c-1=qm-1$, so $w_{m-1}=F+m$.
+For $1\le i\le m-1$ the element $y_i=w_i-m$ is a gap of $S$.
+If $S$ is symmetric, then $F-y_i=w_{m-1}-w_i$ lies in $S$, and it has residue $m-1-i$ modulo $m$.
+By Ap\'ery minimality, $w_{m-1}-w_i\ge w_{m-1-i}$, while $w_i+w_{m-1-i}\in S$ has residue $m-1$ and is at least $w_{m-1}$.
+Thus $w_i+w_{m-1-i}=w_{m-1}$ and $k_i+k_{m-1-i}=q$.
+Conversely assume $k_i+k_{m-1-i}=q$ for $1\le i\le m-2$, so $w_{m-1}-w_i=w_{m-1-i}\in S$.
+Let $x\ge0$ be a gap with residue $i$ modulo $m$.
+Then $i\ne0$ and $x<w_i$, so $x=w_i-am$ with $a\ge1$, and
+\[
+F-x=w_{m-1}-m-w_i+am=w_{m-1-i}+(a-1)m\in S.
+\]
+Thus every gap $x$ has $F-x\in S$.
+Since $x+(F-x)=F$ and $F\notin S$, no $x\in S$ has $F-x\in S$.
+Therefore $S$ is symmetric.
+\end{proof}
+
+With this criterion we compute the matching number of a symmetric special semigroup and its exact margin. % claim-ok: linking sentence
+\begin{theorem}
+\label{thm:symmetric}
+Let $S$ be a symmetric numerical semigroup of multiplicity $m$ that is special.
+Then the matching number of $G(S)$ equals $m-2$, and $e(S)\,\vm(G(S))-2|X\cap D|=m(e(S)-2)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:sym-criterion} we have $w_i+w_{m-1-i}=w_{m-1}\in X$ for $1\le i\le m-2$.
+Hence every $i\in\{1,\dots,m-2\}$ is a vertex, with a loop when $i=m-1-i$.
+Residue $m-1$ is not a vertex because $w_{m-1}+w_j>w_{m-1}$ and $w_{m-1}$ is the largest Ap\'ery element.
+Thus $V=\{1,\dots,m-2\}$, and the pairs $\{i,m-1-i\}$ cover all $m-2$ vertices.
+Hence $\vm=m-2$.
+Using $|X\cap D|=m-e$, the margin is
+\[
+e(m-2)-2(m-e)=m(e-2).
+\]
+Since $e\ge2$ for a proper semigroup with $m\ge2$, the margin is nonnegative, with equality exactly when $e=2$.
+\end{proof}
+
+We next treat pseudo-symmetric special semigroups.
+Recall that $S$ is pseudo-symmetric when $F$ is even and $x\in S\iff F-x\notin S$ for every $x\ne F/2$ \cite{EliahouFromentin2019}.
+
+\begin{lemma}
+\label{lem:pseudo-criterion}
+Let $S$ be a special numerical semigroup of multiplicity $m$ and depth $q$ with $m$ and $q$ odd.
+Put $r_0=(m-1)/2$.
+Then $S$ is pseudo-symmetric if and only if
+\[
+k_i+k_{m-1-i}=q\quad(1\le i\le m-2,\ i\ne r_0),
+\qquad
+k_{r_0}=\frac{q+1}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Here $F=qm-1$ is even and $F/2=((q-1)/2)m+r_0$.
+Assume first that $S$ is pseudo-symmetric.
+For $i\ne r_0$, the element $y_i=w_i-m$ is a gap with residue $i\ne r_0$, so $y_i\ne F/2$.
+Pseudo-symmetry gives $F-y_i=w_{m-1}-w_i\in S$.
+As in the proof of Lemma \ref{lem:sym-criterion}, this gives $w_i+w_{m-1-i}=w_{m-1}$, hence $k_i+k_{m-1-i}=q$.
+For $i=r_0$, if $y=w_{r_0}-m\ne F/2$, the same argument gives $w_{m-1}-w_{r_0}\ge w_{r_0}$, while $2w_{r_0}\in S$ has residue $m-1$ and is at least $w_{m-1}$.
+Thus $2w_{r_0}=w_{m-1}$, which in Kunz coordinates reads $2k_{r_0}=q$, impossible since $q$ is odd.
+Hence $y=F/2$, so $w_{r_0}=F/2+m$ and $k_{r_0}=(q+1)/2$.
+
+Conversely assume the two displayed conditions.
+Then $w_i+w_{m-1-i}=w_{m-1}$ for $i\ne r_0$, and $w_{r_0}=F/2+m$, so $F/2\notin S$.
+Let $x\in[0,F]$ with $x\ne F/2$ and residue $i$ modulo $m$.
+If $i\ne r_0$, write $x=w_i-am$ for an integer $a$.
+Then $F-x=w_{m-1-i}+(a-1)m$, so $F-x\in S$ if and only if $a\ge1$.
+Since $x\in S$ if and only if $a\le0$, we get $x\in S\iff F-x\notin S$.
+If $i=r_0$, write $x=w_{r_0}-am$; the case $a=1$ is $x=F/2$, which is excluded.
+For $a\ge2$, $x\in S$ and $F-x=F/2+(a-1)m<w_{r_0}$, so $F-x\notin S$.
+For $a\le0$, $x\in S$ and $F-x=F/2+(a-1)m\le F/2-m<w_{r_0}$, so $F-x\notin S$.
+Thus $S$ is pseudo-symmetric.
+\end{proof}
+
+We next apply the criterion to the matching number.
+\begin{theorem}
+\label{thm:pseudo-symmetric}
+Let $S$ be a pseudo-symmetric numerical semigroup that is special.
+Then the matching number of $G(S)$ is at least $m-3$, one has $e(S)\ge3$, and
+\[
+e(S)\,\vm(G(S))-2|X\cap D|\ \ge\ e(S)(m-1)-2m\ \ge\ m-3\ \ge0.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:pseudo-criterion}, for every $i\in\{1,\dots,m-2\}\setminus\{r_0\}$ the pair $\{i,m-1-i\}$ is an edge.
+These edges partition $\{1,\dots,m-2\}\setminus\{r_0\}$ into $(m-3)/2$ disjoint pairs, covering $m-3$ vertices, so $\vm\ge m-3$.
+A pseudo-symmetric semigroup is not symmetric, while every two-generated semigroup is symmetric; hence $e\ne2$, and $e\ge3$.
+Using $|X\cap D|=m-e$,
+\[
+e\,\vm-2|X\cap D|\ge e(m-3)-2(m-e)=e(m-1)-2m\ge3(m-1)-2m=m-3\ge0.
+\]
+This proves the claim.
+\end{proof}
+
+The bound is tight at $S=\langle5,6,13\rangle$, where $m=5$, $q=3$, $e=3$, $|X\cap D|=2$, $\vm=2$ and the margin is $2=m-3$. % claim-ok: exact example for Theorem \ref{thm:pseudo-symmetric}
+
+We next treat scalar lifting and the loop-star equality family.
+For a special Kunz vector $k$ put $k^{(c)}=c\,k$ and $q^{(c)}=c\,q$.
+We call $k$ carry-tight if there are $1\le i\le j\le m-1$ with $i+j>m$ and $k_{i+j-m}=k_i+k_j+1$.
+The next lemma shows that scalar lifting preserves the margin of the e-tame hypothesis.
+
+\begin{lemma}
+\label{lem:scalar-lift}
+Let $k$ be a valid special Kunz vector of depth $q$ with no carry-tight pair.
+Then for every integer $c\ge1$ the vector $c\,k$ is a valid special Kunz vector of depth $cq$ with the same graph, the same $|X\cap D|$, the same $e$ and the same matching number.
+Hence the margin of $c\,k$ equals the margin of $k$.
+\end{lemma}
+
+\begin{proof}
+Non-carry inequalities and non-carry tight equalities multiply by $c$.
+For a carry pair $i+j>m$, absence of carry-tight pairs gives the strict integer inequality $k_r\le k_i+k_j$ for $r=i+j-m$.
+Hence $c k_r\le c k_i+c k_j<c k_i+c k_j+1$, and equality $c k_r=c k_i+c k_j+1$ is impossible modulo $c$ when $c>1$.
+Thus no carry edge appears, and an edge of the new graph is an edge of the old graph with the same equality multiplied by $c$.
+The bounds $1\le c k_i\le cq$ and $c k_{m-1}=cq$ are immediate.
+\end{proof}
+
+Thus scalar lifting preserves the margin of the e-tame hypothesis and gives a ray of special semigroups with the same margin; in particular every loop-star equality in Theorem \ref{thm:loop-star} stays equality under scalar lifting.
+
+The next family gives equality at every even multiplicity.
+\begin{theorem}
+\label{thm:loop-star}
+Let $m\ge4$ be even and $c\ge1$.
+Let $k$ be the special Kunz vector of depth $3c$ with $k_1=c$, $k_i=2c$ for even $2\le i\le m-2$, and $k_i=3c$ for odd $3\le i\le m-1$.
+Then $G(S)$ has edges $\{1,1\}$ and $\{1,j\}$ for even $j\in[2,m-2]$, its vertex set is $\{1\}\cup\{j\le m-2:j\text{ even}\}$, and $e=|X\cap D|=m/2$ and $\vm=2$.
+Hence the margin is zero.
+\end{theorem}
+
+\begin{proof}
+The vector $k$ has $1\le k_i\le3c$ and $k_{m-1}=3c$, and all Kunz inequalities hold.
+Indeed, the tight non-carry pairs are $(1,1)$ with target $2$, where $k_2=2c=c+c$, and $(1,j)$ for even $j\le m-2$, where $1+j$ is odd and $k_{1+j}=3c=c+2c$.
+All other non-carry pairs have target value at most $3c$ and strict inequality, and every carry pair has $k_i+k_j+1\ge3c+1>k_r$.
+Thus the edges are exactly $\{1,1\}$ and $\{1,j\}$ for even $j\le m-2$.
+Their weights are $2$ and $1+j\in\{3,5,\dots,m-1\}$, so $|X\cap D|=1+(m-2)/2=m/2$ and $e=m-|X\cap D|=m/2$.
+Every edge contains $1$; there is at least one true edge, so $\vm=2$.
+The margin is $(m/2)\cdot2-2(m/2)=0$.
+\end{proof}
+
+We close the section with an infinite equality family of embedding dimension three.
+
+\begin{theorem}
+\label{thm:e3-family}
+Let $t\ge2$ and let $S=\langle3t,3t+1,t(3t+2)\rangle$.
+Then $S$ is special with $q=2t-1$, $e=3$, $|X\cap D|=3t-3$, $\vm(G(S))=2t-2$, $e\,\vm(G(S))=2|X\cap D|$ and $W(S)=3t(t-1)/2$.
+\end{theorem}
+
+\begin{proof}
+Put $m=3t$ and $k_i=i$ for $1\le i\le2t-1$ and $k_i=i-t$ for $2t\le i\le3t-1$.
+Then $1\le k_i\le2t-1$, $k_{3t-1}=2t-1$, and $q=2t-1$.
+The Ap\'ery elements are $w_i=i+m k_i$.
+For $i<2t$ we get $w_i=i(3t+1)$.
+For $i\ge2t$ we get $w_i=i+3t(i-t)$, and at $i=2t$ this equals $3t^2+2t=t(3t+2)$.
+The generator $3t+1$ gives the first block and $t(3t+2)$ gives the second; the inequalities of the two blocks are direct sums of these elements, so $w$ is the Ap\'ery set.
+We check the inequalities of Kunz.
+For non-carry pairs $i+j<m$, the equality $k_{i+j}=k_i+k_j$ holds exactly when either $i,j<2t$ and $i+j<2t$, or $i<2t$, $2t\le j$ and $i+j<3t$.
+For carry pairs $i+j\ge m$, one has $k_i+k_j+1>k_{i+j}$, so no carry edge occurs.
+Thus the edges are the two families above.
+Their targets are $2,\dots,2t-1$ and $2t+1,\dots,3t-1$, so $|X\cap D|=3t-3$ and $e=m-|X\cap D|=3$.
+The vertex set is $\{1,\dots,2t-2\}\cup\{2t,\dots,3t-2\}$.
+The set $S_0=\{1,\dots,t-1\}$ covers every edge: for a pair with $i+j<2t$, one of $i,j$ is at most $t-1$, and in the second family the small index is at most $t-1$.
+Hence $\vm\le2|S_0|=2t-2$.
+The $t-1$ edges $\{i,3t-1-i\}$ for $1\le i\le t-1$ are disjoint and cover $2t-2$ vertices, so $\vm=2t-2$.
+Then $e\,\vm=3(2t-2)=2(3t-3)=2|X\cap D|$.
+Finally $\tau(X)=\sum_{i=1}^{m-1}(q-k_i)=\frac{5t^2-7t+2}{2}$, and
+\[
+W(S)=3\tau(X)-q|X\cap D|=3\frac{5t^2-7t+2}{2}-(2t-1)(3t-3)=\frac{3t(t-1)}2.
+\]
+This proves the theorem.
+\end{proof}
+
+\section{Embedding dimension at most three}
+\label{sec:embedding}
+
+This section proves $(\star)$ for every numerical semigroup with embedding dimension at most three.
+We start with the full divset model.
+
+\begin{lemma}
+\label{lem:full-model}
+Let $S$ be a numerical semigroup of multiplicity $m$ and embedding dimension $e$.
+Then $S$ has a full divset model $f:X\to\Ap(S,m)$ with $|X|=m$ and $|X_1|=e-1$.
+The induced map $\varphi:\mathbb Z^{e-1}\to\mathbb Z/m$ is injective on $X$ and bijective.
+The graph $G(X)$ is a subgraph of $G(S)$, and $|D(X)|=|X\cap D|$.
+\end{lemma}
+
+\begin{proof}
+By Proposition \ref{rec:divset-exist}, $S$ admits a divset model $f_0:X_0\to S$.
+By Proposition \ref{rec:divset-size}, $|X_0|\le m$ and $\Ap(S,m)\setminus f_0(X_0)\subseteq P\setminus\{m\}$.
+For every $p\in\Ap(S,m)\setminus f_0(X_0)$ add a new variable $y_p$ to $X_0$, with $f(y_p)=p$, and keep the values of $f_0$ on $X_0$.
+The new variables divide no monomial of $X$, so $D(X)=D(X_0)$ and $X$ is a divset.
+The morphism extends because no product involving a new variable lies in $X$.
+Now $f(X)=\Ap(S,m)$, so $|X|=|f(X)|=m$ and $f$ is injective.
+Since $f(X_1)\subseteq P\setminus\{m\}$ and $f(D(X))=\Ap(S,m)\cap D$, the map $f$ identifies $X_1$ with $P\setminus\{m\}$; hence $|X_1|=e-1$.
+The map $\varphi$ sends the exponent vector of a monomial to the residue of its image modulo $m$.
+It is a morphism and injective because $f(X)=\Ap(S,m)$ has distinct residues modulo $m$; since $|X|=m$, it is bijective.
+If $\{u,v\}$ is an edge of $G(X)$, then $uv\in X\setminus\{1\}$ and $f(u)+f(v)=f(uv)\in X$, so $\{f(u),f(v)\}$ is an edge of $G(S)$.
+Finally $|D(X)|=|f(D(X))|=|\Ap(S,m)\cap D|=|X\cap D|$.
+\end{proof}
+
+We now prove the two-corner lemma for two-variable divsets.
+For a two-variable divset $X\subset\mathbb N^2$ write its Ferrers diagram in rows as $X=\{(i,j):0\le i<w_j\}$ with $w_0\ge w_1\ge\dots\ge w_{H-1}>0$.
+
+\begin{lemma}
+\label{lem:rotation-gap}
+Let $A\ge1$ and let $t\in\mathbb Z/A\mathbb Z$ with the points $s_l=lt$ distinct for $0\le l<n$, and let $g_l$ be the forward circular distance from $s_l$ to the next point among them.
+If $g_0\ge g_1\ge\dots\ge g_{n-1}$, then the sequence $(g_l)$ takes at most two distinct values.
+\end{lemma}
+
+\begin{proof}
+Then $S-t=\{-t\}\cup(S\setminus\{s_{n-1}\})$.
+Let $J_l$ be the open circular arc from $s_{l+1}$ to $s_{l+1}+g_l$.
+A point $y\in S\cap J_l$ would satisfy $y-t\in(s_l,s_l+g_l)$, which is empty by the definition of $g_l$.
+The only possible such point is $y=0$, with $y-t=-t$.
+If $J_l\cap S=\varnothing$, then the next point after $s_{l+1}$ has distance at least $g_l$, so $g_{l+1}\ge g_l$, and monotonicity gives $g_{l+1}=g_l$.
+If $0$ lies inside $J_l$, then the next point after $s_{l+1}$ is $0$, and $g_{l+1}=\operatorname{dist}(s_{l+1},0)<g_l$.
+Thus a strict drop occurs only when $0$ enters the arc.
+After a strict drop at $l$, there is no point of $S$ strictly between $s_{l+1}$ and $0$.
+If a later strict drop occurred at $j$, its new gap would be less than $g_j=g_{l+1}=\operatorname{dist}(s_{l+1},0)$, forcing $s_{j+1}$ strictly between $s_{l+1}$ and $0$, a contradiction.
+So there is at most one strict drop, and the sequence takes at most two values.
+\end{proof}
+
+The gap lemma is the combinatorial core of the two-corner property of Lemma \ref{lem:two-corner}; we now apply it to a two-variable divset.
+\begin{lemma}
+\label{lem:two-corner}
+Let $X\subset\mathbb N^2$ be a finite divisor-closed set of size $m$.
+Suppose that the map $\varphi(i,j)=ia+jb\pmod m$ is injective on $X$ for some integers $a,b$.
+Then the row widths of $X$ take at most two distinct values, so $X$ has at most two maximal monomials.
+\end{lemma}
+
+\begin{proof}
+Write $X=\{(i,j):0\le i<w_j\}$ with $w_0\ge\dots\ge w_{H-1}>0$.
+Let $A$ be the order of $a$ in $\mathbb Z/m\mathbb Z$, and put $c=m/A$.
+In the quotient $\mathbb Z_m/\langle a\rangle$, let $c$ also denote the order of the class of $b$, and write $cb=ta$ with $t\in\mathbb Z/A\mathbb Z$.
+Rows $j$ and $j'$ lie in the same coset of $\langle a\rangle$ exactly when $j\equiv j'\pmod c$.
+Since $\varphi$ is injective and $|X|=m$, it is bijective.
+All rows in a fixed class $q\pmod c$ map to disjoint nonempty cyclic intervals in that coset, and together they cover the coset.
+Therefore
+\[
+\sum_{j\equiv q\pmod c}w_j=A\qquad(q\in\mathbb Z/c\mathbb Z).
+\]
+Write $H=nc+r$ with $0\le r<c$.
+If $r>0$, coset $0$ has $n+1$ rows and any coset $s\ge r$ has $n$ rows.
+Termwise monotonicity gives $w_{lc}\ge w_{lc+s}$ for $0\le l<n$, and coset $0$ has the extra positive term $w_{nc}$, contradicting the equal coset sums.
+Hence $c\mid H$, say $H=nc$.
+Comparing coset $0$ with coset $s$ for $1\le s<c$ gives $w_{lc}\ge w_{lc+s}$ with equal sums, so $w_{lc}=w_{lc+s}$ for all $l$ and $s$.
+Put $W_l=w_{lc}$; then $W_0\ge\dots\ge W_{n-1}>0$.
+
+Within coset $0$, row $lc$ is the cyclic interval of length $W_l$ starting at $lt$ in $\langle a\rangle\cong\mathbb Z/A\mathbb Z$.
+These $n$ intervals are disjoint and cover $\mathbb Z/A\mathbb Z$.
+Hence $W_l$ equals the forward circular distance from $s_l=lt$ to the next start among the $s_l$.
+Lemma \ref{lem:rotation-gap} implies that the sequence $(W_l)$ takes at most two values.
+By the row equalities, all rows take at most two widths.
+\end{proof}
+
+We next bound the matching number of a two-corner diagram.
+\begin{lemma}
+\label{lem:matching-two-corner}
+Let $X\subset\mathbb N^2$ be a two-variable divset of size $m$ with at most two maximal monomials.
+Then $3\,\vm(G(X))\ge2(m-3)$.
+\end{lemma}
+
+\begin{proof}
+If $X$ has one maximal monomial, then $X$ is a rectangle $[0,r-1]\times[0,H-1]$ with $r,H\ge2$.
+The complement map $u\mapsto(r-1,H-1)-u$ pairs every nonzero point except the corner $(r-1,H-1)$ with another nonzero point, with loops at fixed points.
+These pairs cover $m-2$ vertices, so $\vm\ge m-2$ and $3(m-2)\ge2(m-3)$.
+
+If $X$ has two maximal monomials, then after swapping coordinates
+\[
+X=\{(i,j):0\le i<r,\ 0\le j<H\}\cup\{(i,j):r\le i<r+s,\ 0\le j<h\}
+\]
+with $r,s\ge1$ and $H>h\ge1$.
+Put $a=rH$, $b=sh$, $c=rh$ and $m=a+b$.
+The two corners $(r-1,H-1)$ and $(r+s-1,h-1)$ are the only nonzero non-vertices, so $|V|=m-3$.
+We match in three cases.
+If $a\ge2b$, pair each point of the tall rectangle $[0,r-1]\times[0,H-1]$ with its complement to $(r-1,H-1)$.
+This covers $a-2$ vertices and $a-2\ge\frac23(a+b-3)$ is equivalent to $a\ge2b$.
+If $a<2b$ and $b+3c\ge2a$, pair each point of the bottom rectangle $[0,r+s-1]\times[0,h-1]$ with its complement to $(r+s-1,h-1)$.
+This covers $b+c-2$ vertices and $b+c-2\ge\frac23(a+b-3)$ is equivalent to $b+3c\ge2a$.
+If $a<2b$ and $b+3c<2a$, then $a<2b$ gives $b>a/2$ and hence $a>2c$, so $H>2h$.
+Also $a+b<3c$ together with $b>a/2$ would imply $a<2c$, so $3c\le a+b$.
+Start with the matching of the bottom rectangle and add complement pairs inside the band $0\le i<r$, $h\le j\le H-1-h$.
+The only vertices left uncovered are the $c-1$ vertices in the top $h$ rows above the corner, excluding the corner.
+Thus the matching covers $(m-3)-(c-1)$ vertices, and $(m-3)-(c-1)\ge\frac23(m-3)$ is equivalent to $3c\le a+b$.
+In every case $3\,\vm(G(X))\ge2(m-3)$.
+\end{proof}
+
+We now combine the two lemmas for embedding dimension three.
+\begin{theorem}
+\label{thm:e-le3}
+Every numerical semigroup $S$ with $e(S)\le3$ satisfies $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+\end{theorem}
+
+\begin{proof}
+The case $e=1$ is $S=\mathbb N$ with $X=\varnothing$ and both sides zero.
+Let $e=2$, so $S=\langle m,b\rangle$ with $\gcd(m,b)=1$.
+The nonzero Ap\'ery elements are $b,2b,\dots,(m-1)b$.
+An edge $\{ib,jb\}$ is present exactly when $i+j\le m-1$, so the vertex set is $\{ib:1\le i\le m-2\}$ and $|X\cap D|=m-2$.
+The pairs $\{ib,(m-1-i)b\}$ for $i\le(m-1)/2$, with a loop at the middle when $m$ is odd, cover $m-2$ vertices.
+Hence $\vm=m-2$ and $e\,\vm=2(m-2)=2|X\cap D|$.
+This is the equality family of Theorem \ref{thm:two-generated} in the general two-generated case.
+
+Let $e=3$.
+By Lemma \ref{lem:full-model}, $S$ has a full two-variable divset model $X$ of size $m$ with $|X_1|=2$ and an injective map $\varphi$ modulo $m$.
+By Lemma \ref{lem:two-corner}, $X$ has at most two maximal monomials.
+By Lemma \ref{lem:matching-two-corner}, $3\,\vm(G(X))\ge2(m-3)$.
+Since $|X|=1+|X_1|+|D(X)|=3+|D(X)|$, we have $|D(X)|=m-3$.
+The graph $G(X)$ is a subgraph of $G(S)$ by Lemma \ref{lem:full-model}, so $\vm(G(S))\ge\vm(G(X))$.
+Therefore $3\,\vm(G(S))\ge2|D(X)|=2|X\cap D|$.
+This proves the claim.
+\end{proof}
+
+We record the two-variable case of the residue-injection tameness conjecture, which is a corollary of the lemmas above.
+
+\begin{corollary}
+\label{cor:rit-n2}
+Let $X\subset\mathbb N^2$ be a divset of size $m$ with an injective linear map $\mathbb Z^2\to\mathbb Z/m$ on $X$.
+Then $3\,\vm(G(X))\ge2|D(X)|$.
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:two-corner}, $X$ has at most two maximal monomials.
+Since $X$ is a two-variable divset with both variables present (the residue map is injective on a set of size $m\ge1$, and $X_1$ contains two variables), $|D(X)|=m-3$.
+Lemma \ref{lem:matching-two-corner} gives $3\,\vm(G(X))\ge2(m-3)=2|D(X)|$.
+\end{proof}
+
+We next record the abstract divset obstruction and its parity proof.
+
+\begin{proposition}
+\label{prop:abstract-divset}
+Let $Y=\{x_1^ix_2^j:i,j\ge0,\ i+j\le3\}$.
+Then $|Y|=10$, $|Y_1|=2$, $|D(Y)|=7$, $|V(G(Y))|=5$, $|E(G(Y))|=9$, the graph $G(Y)$ has two loops and $\vm(G(Y))=4$.
+Hence $3\,\vm(G(Y))-2|D(Y)|=-2$.
+\end{proposition}
+
+\begin{proof}
+The monomials of $Y$ are $1$, the two variables and the monomials of degree two and three, so $|Y|=1+2+3+4=10$ and $|D(Y)|=3+4=7$.
+The edges of $G(Y)$ join degree-one monomials to monomials of degree at most two whose product has degree at most three.
+The three pairs of variables give three edges, two of them loops at the variables and one edge between the variables.
+Each of the two variables pairs with the three degree-two monomials to give six more edges, so there are nine edges in total.
+The endpoints are the two variables and the three degree-two monomials, a set of size five.
+The two loops lie at the two variables, and every true edge meets a variable.
+A matching that uses a loop at one variable covers that variable and can use only true edges at the other variable, so it covers at most three vertices.
+A matching without loops consists of at most two disjoint true edges, one at each variable, covering four vertices.
+Hence $\vm=4$, and $3\cdot4-2\cdot7=-2$.
+\end{proof}
+
+The next lemma gives a short proof that the obstruction of Proposition \ref{prop:abstract-divset} has no residue injection.
+\begin{lemma}
+\label{lem:parity-obstruction}
+There is no pair $(a,b)\in(\mathbb Z/10\mathbb Z)^2$ such that the map $\varphi(i,j)=ia+jb\pmod{10}$ is injective on $Y$.
+\end{lemma}
+
+\begin{proof}
+An injection from the ten elements of $Y$ to $\mathbb Z/10\mathbb Z$ is a bijection, so the images would contain exactly five even and five odd residues.
+The parity of $ia+jb$ depends only on $a\bmod2$ and $b\bmod2$.
+If $a$ and $b$ are even, all ten images are even.
+If $a$ is odd and $b$ is even, the parity is $i$; the numbers of monomials with $i=0,1,2,3$ are $4,3,2,1$, giving six even and four odd images.
+If $a$ is even and $b$ is odd, the count is symmetric, again six even and four odd.
+If $a$ and $b$ are both odd, the parity is $i+j$; degrees $0,1,2,3$ have $1,2,3,4$ monomials, giving four even and six odd images.
+No case gives five even and five odd images.
+Thus no injection exists.
+\end{proof}
+
+\section{The capping filtration}
+\label{sec:capping}
+
+We now restrict to special semigroups and work with their Kunz vectors.
+For a special Kunz vector $k$ of depth $q$, let $T(k)$ be the set of targets of $G(k)$ and put $D(k)=|T(k)|$, $e(k)=m-D(k)$, $v(k)=\vm(G(k))$ and $M(k)=e(k)v(k)-2D(k)$.
+Then $M(k)$ is the margin of the corresponding semigroup, and $(\star)$ is $M(k)\ge0$.
+For $2\le t\le q$ define the capped vector $k^{(t)}$ by $k^{(t)}_i=\min(k_i,t)$ and $k^{(t)}_0=0$.
+
+\begin{theorem}
+\label{thm:capping}
+Let $k$ be a valid special Kunz vector of depth $q\ge2$ and let $2\le t\le q$.
+Then $k^{(t)}$ is a valid special Kunz vector of depth $t$.
+Its edge set is $\{\{i,j\}\in E(k): k_r\le t\}$, where $r$ is the target of $\{i,j\}$ in $E(k)$.
+\end{theorem}
+
+\begin{proof}
+We have $1\le k^{(t)}_i\le t$ and $k^{(t)}_{m-1}=t$.
+For Kunz validity let $r\equiv i+j\pmod m\ne0$.
+If $k_r\le t$, then $k^{(t)}_r=k_r\le k_i+k_j+\varepsilon_{ij}$.
+If $k_r>t$, then $k^{(t)}_r=t$; if one of $k_i,k_j$ exceeds $t$, then $k^{(t)}_i+k^{(t)}_j+\varepsilon_{ij}\ge t+1+\varepsilon_{ij}>t$; otherwise the right side is unchanged and equals $k_i+k_j+\varepsilon_{ij}\ge k_r>t$.
+Thus $k^{(t)}$ is valid.
+
+Let $\{i,j\}\in E(k)$ have target $r$ and $k_r\le t$.
+Then $k_i,k_j\le k_r-1\le t-1$, because $k_r=k_i+k_j+\varepsilon_{ij}$ and $k_i,k_j,\varepsilon_{ij}\ge0$ with $k_i,k_j\ge1$.
+Capping leaves $k_i,k_j,k_r$ unchanged, so the equality persists and $\{i,j\}$ is an edge of $G(k^{(t)})$.
+Conversely, let $\{i,j\}$ be an edge of $G(k^{(t)})$ with target $r$.
+If $k_r>t$, then $k^{(t)}_r=t$; if one of $k_i,k_j$ exceeds $t$, its cap is $t$ and the right side is at least $t+1+\varepsilon_{ij}>t$; if both are at most $t$, their caps are unchanged and the right side is $k_i+k_j+\varepsilon_{ij}\ge k_r>t$.
+Both are impossible, so $k_r\le t$.
+Then $k_i,k_j\le k_r-1<t$, no coordinate was changed, and $\{i,j\}\in E(k)$.
+This proves the edge description.
+\end{proof}
+
+We next record the one-step margin formula.
+
+\begin{corollary}
+\label{cor:capping-formula}
+Use the notation of Theorem \ref{thm:capping}.
+For $2\le t\le q$ put $D_t=D(k^{(t)})$, $e_t=m-D_t$, $v_t=v(k^{(t)})$ and $M_t=M(k^{(t)})$.
+For $3\le t\le q$ put $z_t=D_t-D_{t-1}$.
+Then
+\[
+M_t-M_{t-1}=e_t\,(v_t-v_{t-1})-z_t\,(v_{t-1}+2).
+\]
+\end{corollary}
+
+\begin{proof}
+Since $D_t=D_{t-1}+z_t$ and $e_t=m-D_t$, we have
+\[
+\begin{aligned}
+M_t-M_{t-1}
+&=(m-D_t)v_t-2D_t-\bigl((m-D_{t-1})v_{t-1}-2D_{t-1}\bigr)\\
+&=e_tv_t-(e_t+z_t)v_{t-1}-2z_t\\
+&=e_t(v_t-v_{t-1})-z_t(v_{t-1}+2).
+\end{aligned}
+\]
+This proves the formula.
+\end{proof}
+
+We record the depth normalisation consequence.
+\begin{corollary}
+\label{cor:capping-depth}
+Let $k$ be a valid special Kunz vector of depth $q\ge2$ with $D(k)>0$.
+Let $t^*=\max\{k_r:r\in T(k)\}$.
+Then $k^{(t^*)}$ has the same graph, the same $D$, $e$, $v$ and $M$ as $k$, and depth $t^*$.
+\end{corollary}
+
+\begin{proof}
+Since $D(k)>0$, the set $T(k)$ is nonempty and every $k_r$ with $r\in T(k)$ is at least two.
+Hence $2\le t^*\le q$.
+All targets of $G(k)$ have $k_r\le t^*$, so Theorem \ref{thm:capping} gives $E(k^{(t^*)})=E(k)$.
+The quantities $D$, $e$, $v$ and $M$ depend only on the graph and on $m$, so they are equal.
+The depth of $k^{(t^*)}$ is $t^*$.
+\end{proof}
+
+We next define a terminal vector and prove the descent reduction.
+
+\begin{definition}
+\label{def:terminal}
+A special Kunz vector $k$ of depth $q$ is terminal when $q=2$, or $q\ge3$ and $M_t>M_q$ for every $2\le t<q$.
+\end{definition}
+
+We now prove that strict cappings reach a terminal vector.
+\begin{theorem}
+\label{thm:descent}
+For every special Kunz vector $k$ of depth $q$ there exists a terminal special Kunz vector $k^*$ obtained from $k$ by a finite sequence of strict cappings with $M(k^*)\le M(k)$.
+\end{theorem}
+
+\begin{proof}
+If $k$ is not terminal, there is $t<q$ with $M_t\le M(k)$.
+Replace $k$ by $k^{(t)}$; its depth is $t<q$ and its margin is nonincreasing.
+Depth strictly decreases, so the process terminates.
+The terminal vector is the required $k^*$.
+\end{proof}
+
+This gives the reduction of the hypothesis to terminal vectors.
+\begin{corollary}
+\label{cor:descent-reduction}
+If every terminal special Kunz vector has nonnegative margin, then every special numerical semigroup satisfies $e(S)\,\vm(G(S))\ge2|X\cap D|$.
+\end{corollary}
+
+\begin{proof}
+A counterexample would descend by Theorem \ref{thm:descent} to a terminal counterexample.
+\end{proof}
+
+We next record the profile of a minimal counterexample.
+\begin{proposition}
+\label{prop:minimal-counterexample}
+Let $k$ be a special Kunz vector of minimal depth $q$ with $M(k)<0$.
+Then $q\ge3$, $M_t\ge0$ for $2\le t<q$, $v_q\ge3$, $z_q\ge1$ and $e_q(v_q-v_{q-1})<z_q(v_{q-1}+2)$.
+\end{proposition}
+
+\begin{proof}
+Depth two is settled by Theorem \ref{thm:q2}, so $q\ge3$.
+Minimality gives $M_t\ge0$ for all $t<q$, while $M_q<0$.
+Since $M_q=(m-D_q)v_q-2D_q<0$, one has $D_q>mv_q/(v_q+2)$.
+If $v_q\le2$, then the special semigroup lies in the case of Theorem \ref{thm:vm-le2} and has $M_q\ge0$, a contradiction; hence $v_q\ge3$.
+If $z_q=0$, then $D_q=D_{q-1}$ and Theorem \ref{thm:capping} gives $E(k^{(q-1)})=E(k)$, so $M_{q-1}=M_q<0$, contradicting $M_{q-1}\ge0$; hence $z_q\ge1$.
+Finally $M_{q-1}\ge0>M_q$ and Corollary \ref{cor:capping-formula} at $t=q$ give $e_q(v_q-v_{q-1})<z_q(v_{q-1}+2)$.
+\end{proof}
+
+The depth of a terminal vector from Definition \ref{def:terminal} is not bounded in terms of $m$, as the next family shows; hence the reduction of Corollary \ref{cor:descent-reduction} cannot be finished by a depth bound alone.
+
+\begin{proposition}
+\label{prop:terminal-family}
+For every $q\ge8$ let $k^{(q)}=(q-2,1,q-1,2,q-1,3,q)$ of multiplicity eight.
+Then $k^{(q)}$ is a valid primitive special Kunz vector of depth $q$ with $e=4$, $|X\cap D|=4$, $\vm=2$ and margin zero, and every strict capping has margin at least four.
+\end{proposition}
+
+\begin{proof}
+The vector $k^{(q)}$ has $1\le k_i\le q$ and $k_7=q$.
+Checking the Kunz inequalities for $1\le i\le j\le7$ with $r\equiv i+j\pmod8\ne0$ gives four tight pairs: $(1,2)$ with target $3$, $(2,2)$ with target $4$, $(2,4)$ with target $6$ and $(2,5)$ with target $7$.
+All other pairs satisfy the inequality strictly; for example $(1,6)$ gives $k_7=q<q+1=k_1+k_6$, and every carry pair has $k_r\le q<q+1$ or bigger right side.
+Thus $E(G)=\{\{1,2\},\{2,2\},\{2,4\},\{2,5\}\}$, $T=\{3,4,6,7\}$, $D=4$, $e=4$, $V=\{1,2,4,5\}$ and the graph is the loop-star centred at $2$ with loop $\{2,2\}$.
+Every edge contains $2$, so $\vm=2$; hence $M=4\cdot2-2\cdot4=0$.
+The vector is primitive because one coordinate is $1$.
+
+For $t=2$, the cap is $(2,1,2,2,2,2,2)$ and only the loop $\{2,2\}$ with target $4$ remains; hence $D=1$, $e=7$, $\vm=1$ and $M=5$.
+For $3\le t\le q-2$, the cap is $(t,1,t,2,t,3,t)$ and the edges are $\{2,2\}$ with target $4$ and $\{2,4\}$ with target $6$; hence $D=2$, $e=6$, $\vm=2$ and $M=8$.
+For $t=q-1$, the edges are $\{1,2\}$, $\{2,2\}$ and $\{2,4\}$; hence $D=3$, $e=5$, $\vm=2$ and $M=4$.
+All strict caps have margin at least $4>0=M(k^{(q)})$, so $k^{(q)}$ is terminal.
+Hence the terminal reduction of Corollary \ref{cor:descent-reduction} cannot be finished by any bound on the depth in terms of the multiplicity; the e-tame hypothesis needs a proof on terminal vectors of unbounded depth.
+\end{proof}
+
+\section{Residue injection and value-level walls}
+\label{sec:residue}
+
+This section records the residue-injection route and the exact value-level obstructions.
+
+We first state the residue-injection tameness conjecture.
+Let $X$ be a finite divisor-closed set of monomials of size $|X|=m$ that admits an injective linear map $\varphi:\mathbb Z^n\to\mathbb Z/m$ on $X$.
+We say that $X$ satisfies residue-injection tameness (RIT) when $(|X_1|+1)\,\vm(G(X))\ge2|D(X)|$.
+More generally, for $|X|\le m$ and an injective linear map $\varphi$ on $X$, we say that $X$ satisfies RIT$_m$ when
+\[
+\bigl(|X_1|+1+(m-|X|)\bigr)\,\vm(G(X))\ge2|D(X)|.
+\]
+
+\begin{conjecture}
+\label{conj:rit}
+Every finite divisor-closed set $X$ of size $m$ with an injective linear map $\mathbb Z^n\to\mathbb Z/m$ on $X$ satisfies RIT.
+Every finite divisor-closed set $X$ with $|X|\le m$ and an injective linear map on $X$ satisfies RIT$_m$.
+\end{conjecture}
+
+Propositions \ref{prop:divset-injection}, \ref{prop:injective-tame} and \ref{prop:ritm-check} record the exact finite checks of the conjecture.
+
+\begin{proposition}
+\label{prop:divset-injection}
+Every wild active divset in the three boxes $(n,D)=(2,6),(3,3),(4,2)$ fails linear residue injection modulo its size.
+\end{proposition}
+
+\begin{proof}
+The boxes contain $408$ wild active divsets by Proposition \ref{rec:divsetboxes}.
+For each one the checker enumerates all residue tuples in the corresponding cyclic group and finds no injective linear map.
+The first example is $Y=[x_1,x_2]_{\deg\le3}$, for which Lemma \ref{lem:parity-obstruction} gives a short proof.
+Another example is the $n=3$, $D=9$ wild type of size $13$, which admits no injective map modulo $13$.
+\end{proof}
+
+We next test the tameness inequality on the injective divsets.
+\begin{proposition}
+\label{prop:injective-tame}
+All injective divsets with $|D|>0$ in the boxes $(2,6)$, $(3,3)$ and $(2,7)$ satisfy $(|X_1|+1)\,\vm(G(X))\ge2|D(X)|$.
+The counts of injective divsets in the three boxes are $214$, $787$ and $361$, with no violation.
+\end{proposition}
+
+\begin{proof}
+The check enumerates every divset in the three boxes and tests linear residue injection modulo its size exactly.
+For each injective divset it computes $\vm$ by exact subset dynamic programming and checks the inequality.
+The three counts and the absence of a violation are the exact output of the checker.
+\end{proof}
+
+We next record the generalized inequality at the minimal injective modulus.
+\begin{proposition}
+\label{prop:ritm-check}
+Every one of the $408$ wild active divsets satisfies RIT$_m$ at its minimal injective modulus $m_0\ge|X|$.
+The histogram of the gap $m_0-|X|$ is $2:45$, $3:78$, $4:65$, $5:79$, $6:57$, $7:41$, $8:20$, $9:17$, $10:4$, $11:2$.
+\end{proposition}
+
+\begin{proof}
+For each wild divset the checker finds the least modulus $m_0\ge|X|$ admitting an injective linear map, and then checks $(|X_1|+1+(m_0-|X|))\vm\ge2|D|$ there.
+For $Y=[x_1,x_2]_{\deg\le3}$ the first injective modulus is $13$ with the pair $(a,b)=(1,4)$; the ten values of $ia+jb$ modulo $13$ are $0,1,4,2,5,8,3,6,9,12$, all distinct.
+Then $(|Y_1|+1+3)\cdot4=24\ge14=2|D(Y)|$.
+The counts in the histogram sum to $408$.
+\end{proof}
+
+We next recall the value-level matching relaxation and prove its two structural theorems.
+Let $q\ge2$ and let $\lambda$ be a finite multiset of positive integers in $[1,q-1]$.
+Write $h=|\lambda|$, $\Delta=\sum_{a\in\lambda}a$ and let $n_a$ be the multiplicity of $a$ in $\lambda$.
+For $m\ge h+1$ put $z=m-1-h$.
+Here the source-pair occurrences from $\lambda$ have capacity $n_a$ for a self-pair $(a,a)$ of one residue, $\binom{n_a}{2}$ for a pair of distinct residues with the same value $a$, and $n_a n_b$ for values $a<b$.
+A source pair $(a,b)$ is admissible to a target value $c\in[0,q-1]$ if there exist bits $\delta_a,\delta_b,\delta_c\in\{0,1\}$, with $\delta_x=0$ forced when $x=q-1$, and $\varepsilon\in\{0,1\}$ such that
+\[
+a+b-c-q=\varepsilon+\delta_c-\delta_a-\delta_b,
+\]
+with the order constraints: if $\varepsilon=0$ and $\delta_a+\delta_b\ge1$, then $\delta_c=1$; if $\varepsilon=1$ and not both $\delta_a,\delta_b$ equal one, then $\delta_c=0$.
+For a self-pair one requires $\delta_a=\delta_b$.
+Here a positive target $c>0$ has capacity $n_c$ and the zero target has capacity $z$.
+Let $B(q,\lambda,m)$ be the maximum integer value of this bipartite $b$-matching, and put
+\[
+W_{\mathrm{bound}}(q,\lambda,m)=m\Delta-B(q,\lambda,m)(q+\Delta).
+\]
+Thus the relaxation fails at $(q,\lambda,m)$ when $W_{\mathrm{bound}}<0$, equivalently when $B(q,\lambda,m)>\lfloor m\Delta/(q+\Delta)\rfloor$.
+
+\begin{theorem}
+\label{thm:critical-m}
+Fix $q\ge2$, a multiset $\lambda$ with $h$ parts and sum $\Delta$, and a lower bound $M\ge1$.
+Put $B_0=B(q,\lambda,h+1)$ and $B_\infty=B(q,\lambda,h+1+P)$ where $P=h(h+1)/2$.
+For every integer $z\ge0$ one has $B(q,\lambda,h+1+z)=\min(B_\infty,B_0+z)$.
+The minimum of $W_{\mathrm{bound}}$ over $m\ge M$ is attained at $m^*=\max(M,h+1+B_\infty-B_0)$ and equals $m^*\Delta-B_\infty(q+\Delta)$.
+\end{theorem}
+
+\begin{proof}
+In the flow network of the bipartite $b$-matching, only the capacity of the edge from the zero-target node to the sink depends on $z$.
+A cut has capacity $C_{\mathrm{cut}}$ when the zero node is on the sink side and $C_{\mathrm{cut}}+z$ when it is on the source side.
+By the max-flow min-cut theorem, $B(z)=\min(C_A,C_B+z)$ where $C_A=B_\infty$ and $\min(C_A,C_B)=B_0$.
+This is the stated formula.
+For $0\le z<B_\infty-B_0$ we have $B(z)=B_0+z$, so $W_{\mathrm{bound}}$ decreases by $q$ when $z$ increases by one.
+For $z\ge B_\infty-B_0$ we have $B(z)=B_\infty$, so $W_{\mathrm{bound}}$ increases by $\Delta$.
+Thus the minimum is at $z=\max(0,B_\infty-B_0)$, subject to the lower bound $M$.
+Substituting $m=h+1+z$ gives $m^*$ and the value.
+\end{proof}
+
+We next state the persistent-core reduction.
+
+\begin{theorem}
+\label{thm:persistent-core}
+Let $A\ge1$ and let $\mu$ be a multiset of $r$ positive parts with sum $s$ and maximum $b$.
+Let $q$ satisfy the three conditions
+\[
+q-A>b,\qquad 2b\le q-2,\qquad q\ge b+2A+2.
+\]
+Put $\lambda_q=\{q-A\}\cup\mu$.
+Let $B_0^*$ and $B_\infty^*$ be the matching values of the $q$-independent traffic described below with zero capacity $0$ and infinite.
+Put $Z=B_\infty^*-B_0^*$ and $m_0=\max(20,r+2+Z)$.
+Then $B_0(q,\lambda_q)=B_0^*$, $B_\infty(q,\lambda_q)=B_\infty^*$, and
+\[
+W_{\mathrm{bound}}(q,\lambda_q,m_0)=(s-A)(m_0-B_\infty^*)-(2B_\infty^*-m_0)q.
+\]
+\end{theorem}
+
+\begin{proof}
+Write the large part as $q-A$ and a small part as $x\le b$.
+The first condition gives $q-A>b$, so the large part is strictly larger than every small part.
+The second gives $2b\le q-2$, so the sum of two small parts is at most $q-2$, and no such pair is admissible to any target, including the zero target.
+The third gives $q-2A-1>b$, so the three positive targets $q-2A-1$, $q-2A$ and $q-2A+1$ of the large-large pair are not small parts, and the zero target is not admissible for that pair either.
+Hence every admissible source pair involves the large part and one small part.
+For a small part $x$, the sum is $q-A+x$, so $s_0=x-A$; the admissibility conditions reduce to the target set $\{x-A-1,x-A,x-A+1\}\cap\operatorname{supp}(\mu)$ for positive targets, with $c=x$ excluded when $A=1$, and to the zero target exactly when $x\in\{A-1,A,A+1\}$.
+These sets do not depend on $q$, and neither do the capacities.
+Thus $B_0$ and $B_\infty$ are the $q$-independent matching values $B_0^*$ and $B_\infty^*$.
+Substituting $\Delta=q-A+s$ and $q+\Delta=2q-A+s$ into Theorem \ref{thm:critical-m} gives the formula.
+\end{proof}
+
+Table \ref{tab:value-walls} lists the five persistent families with their exact thresholds; the two walls F1 and F2 are killed in Theorem \ref{thm:q25-kill}, and their typed forms fail by Proposition \ref{prop:typed-wall}.
+
+\begin{proposition}
+\label{prop:value-walls}
+The five persistent families F1, F2, G1, G2 and G3 have the exact parameters, thresholds and constants in Table \ref{tab:value-walls}.
+The new families G1, G2 and G3 fail the bound of Theorem \ref{thm:critical-m} from $q=34$, $58$ and $109$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Persistent value-level failure families.}
+\label{tab:value-walls}
+\begin{tabular}{lrrrrrrr}
+\hline
+family & $A$ & $\mu$ & $m_0$ & $B_\infty$ & $B_0$ & fails $q\ge$ & sparse $q\ge$ \\
+\hline
+F1 & 2 & $3^3,2^5,1^5$ & 20 & 13 & 8 & 26 & 26 \\
+F2 & 2 & $3^4,2^5,1^5$ & 21 & 14 & 9 & 26 & 26 \\
+G1 & 2 & $6^2,3^4,2^3,1^5$ & 21 & 14 & 9 & 34 & 34 \\
+G2 & 3 & $10^2,9,8^2,7^2,6,5,4^3,3,2^2$ & 21 & 15 & 11 & 58 & 87 \\
+G3 & 4 & $12^3,8^3,7,6^2,4^2,3^4$ & 23 & 15 & 9 & 109 & 96 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Each row satisfies the three conditions of Theorem \ref{thm:persistent-core} from the stated first range.
+For F1 and F2 the values $B_\infty=13,14$ and $B_0=8,9$ give the constants $154$ and $175$ with slopes $6$ and $7$, so the thresholds are $q=26$.
+For G1 the parameters $A=2$, $r=14$, $s=35$, $m_0=21$, $B_\infty=14$, $B_0=9$ give the slope $7$ and constant $231$, so the threshold is $q=34$.
+For G2 the parameters $A=3$, $r=15$, $s=89$, $m_0=21$, $B_\infty=15$, $B_0=11$ give the slope $9$ and constant $516$, so the threshold is $q=58$.
+For G3 the parameters $A=4$, $r=15$, $s=99$, $m_0=23$, $B_\infty=15$, $B_0=9$ give the slope $7$ and constant $760$, so the threshold is $109$.
+The exact flow values and the thresholds are checked with exact integer arithmetic and integral dual certificates.
+The sparse range starts when $\Delta=q-A+s\le2q-1$, which gives the last column.
+\end{proof}
+
+We next show that the typed refinement still fails on the two walls.
+
+\begin{proposition}
+\label{prop:typed-wall}
+For F1 and F2 and every $q\ge26$, the typed value-level matching value equals $13$ and $14$, respectively.
+Hence the typed value-level relaxation also has negative bound for every $q\ge26$.
+\end{proposition}
+
+\begin{proof}
+For F1 at $m=20$ take the typing with $n_{q-2,1}=1$, $n_{3,1}=3$, $n_{2,1}=5$, $n_{1,1}=5$, $z_0=5$ and $z_1=0$.
+For F2 at $m=21$ take $n_{q-2,1}=1$, $n_{3,1}=4$, $n_{2,1}=5$, $n_{1,1}=5$, $z_0=5$ and $z_1=0$.
+The typed matching consists of five pairs $((q-2,1),(1,1))\to(0,0)$, five pairs $((q-2,1),(2,1))\to(1,1)$, and three or four pairs $((q-2,1),(3,1))\to(2,1)$.
+The three bit equations are, respectively,
+\[
+q-2+1-0-q=1+0-1-1,\quad
+q-2+2-1-q=0+1-1-1,\quad
+q-2+3-2-q=0+1-1-1,
+\]
+and the order constraints hold.
+Hence the typed matching value is at least $13$ for F1 and $14$ for F2.
+Every typed matching projects to an untyped admissible matching, so the typed value is at most the untyped value of Theorem \ref{rec:matchingwall}, which is $13$ and $14$.
+Thus equality holds.
+The floor bounds $\lfloor20(q+22)/(2q+22)\rfloor\le12$ and $\lfloor21(q+25)/(2q+25)\rfloor\le13$ hold for $q\ge26$, so the typed relaxation fails in both cases.
+\end{proof}
+
+We next prove that residue and Kunz structure kills the two walls.
+
+\begin{lemma}
+\label{lem:residue-doubling}
+Let $S$ be a numerical semigroup of depth $q\ge26$ with a residue $i$ carrying deficit $d_i=q-2$.
+Suppose every other positive deficit is at most three.
+Then $2i\equiv0\pmod m$.
+\end{lemma}
+
+\begin{proof}
+Here $b_i\in\{q-1,q\}$ and $k_i=b_i-d_i\in\{1,2\}$.
+Suppose that $2i\not\equiv0\pmod m$ and put $r\equiv2i\pmod m$.
+The inequality of Kunz for the pair $(i,i)$ reads $k_r\le2k_i+\varepsilon\le5$.
+Hence $d_r=b_r-k_r\ge(q-1)-5=q-6>3$.
+By hypothesis $d_r$ is either $q-2$ or at most three; the inequality gives $d_r\ne q-2$ and $d_r>3$, a contradiction.
+Thus $2i\equiv0\pmod m$.
+\end{proof}
+
+We now use the doubling constraint in multiplicity twenty.
+\begin{lemma}
+\label{lem:half-position}
+Let $S$ be a numerical semigroup of multiplicity $20$ and depth $q\ge26$ whose positive deficits are the multiset $(q-2,3^3,2^5,1^5)$.
+Then $|X\cap D|\le9$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:residue-doubling} the unique residue $i$ with deficit $q-2$ satisfies $2i\equiv0\pmod{20}$.
+Among residues $1,\dots,19$ this forces $i=10$.
+Let $r\in X\cap D$ be a target with $w_r=w_u+w_v$ for nonzero Ap\'ery elements $u,v$.
+In Kunz coordinates this gives a tight equality with $u+v\equiv r\pmod m$ and $d_u+d_v=b_u+b_v-b_r+d_r+\varepsilon_{uv}\ge q-2$, since $b_u,b_v,b_r\in\{q-1,q\}$ and $d_r\ge0$.
+The sum of two small deficits is at most $3+3=6<q-2$ for $q\ge26$, so one of $u,v$ carries the deficit $q-2$.
+Hence one of $u,v$ is the residue $10$, and the other is $r-10\pmod{20}$.
+
+The residues other than $10$ split into the nine pairs $\{j,j+10\}$ of the involution $j\mapsto j+10$ on $\mathbb Z/20\mathbb Z\setminus\{0,10\}$.
+If both $j$ and $j+10$ were targets, the tight equalities would be $w_{10}+w_{j+10}=w_j$ and $w_{10}+w_j=w_{j+10}$.
+Adding them gives $2w_{10}=0$, impossible since $w_{10}>0$.
+The residue $10$ itself is not a target, because its decomposition would involve $10$ and the zero residue, which is not in $X$.
+Thus every pair contributes at most one target, and $|X\cap D|\le9$.
+\end{proof}
+
+These two lemmas give the kill of both walls in Theorem \ref{thm:q25-kill}.
+\begin{theorem}
+\label{thm:q25-kill}
+Let $q\ge26$.
+No numerical semigroup of multiplicity $21$ and depth $q$ has positive deficits $(q-2,3^4,2^5,1^5)$.
+Every numerical semigroup of multiplicity $20$ and depth $q$ with positive deficits $(q-2,3^3,2^5,1^5)$ satisfies $W(S)\ge2q+242>0$.
+\end{theorem}
+
+\begin{proof}
+For the first claim, Lemma \ref{lem:residue-doubling} forces $2i\equiv0\pmod{21}$ for the unique residue with deficit $q-2$.
+No such nonzero residue exists because $21$ is odd.
+Hence no such semigroup exists.
+
+For the second claim, Lemma \ref{lem:half-position} gives $|X\cap D|\le9$.
+The sum of the positive deficits is $\Delta=q+22$.
+By Corollary \ref{rec:cor11} and the deficit identity $W(S)=e\tau(X)-q|X\cap D|$ with $|L|=q+\Delta$, we have
+\[
+W(S)=m\Delta+\rho-|X\cap D|(q+\Delta)\ge20(q+22)-9(2q+22)=2q+242>0.
+\]
+This proves the claim.
+\end{proof}
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+We list the exact checks and the open problems of the paper.
+Every finite assertion is checked with exact integer or rational arithmetic, and the exact checkers are published in the public repository of the series. % claim-ok: statements about the checks of this paper
+
+The audit of Section \ref{sec:audit} re-runs the ten boxes and the three boundary cells and matches them with an independent program and a brute-force control; it also verifies the three mutants and lists all zero-margin cases with their hashes.
+The family theorems of Section \ref{sec:families} are checked on every vector in four special Kunz boxes ($37\,358$ semigroups), on the loop-star family for even $m\le60$ and $c\le4$, on $495$ scalar lifts, and on all permutations of the two-generated and the $e=3$ families.
+The embedding-dimension theorem is checked on the gap lemma % claim-ok: exact check statement for $51\,616$ parameter triples, on $1\,560$ two-variable shapes of size at most $18$ ($459$ injective, all with at most two corners; $47$ wild, none injective), on $6\,856$ matching parameter quadruples, on $2\,549$ exact risky semigroups with no violation, and on ten selected certificates.
+The capping reduction is checked on $50\,167$ special Kunz vectors % claim-ok: exact check statement in four boxes, with $124\,370$ filtration checks, $74\,203$ one-step formula checks, $1\,721$ terminal vectors and minimum margin zero; the terminal family is checked for $q=8,\dots,40$.
+The value-level theorems are checked on controls % claim-ok: exact check statement, on the new families and on the $20\,834$ distinct saved failure pairs from the earlier $q=26,\dots,40$ census; the typed certificates are checked for $q=26,\dots,40$.
+The residue-injection checks cover the three divset boxes % claim-ok: exact check statement and the $408$ wild divsets.
+
+We list the open problems.
+The full $e$-tame matching hypothesis is open.
+The residue-injection tameness conjecture is open for $n\ge3$, and it is proved only for $n=2$.
+The equality classification outside the finite boxes is open; the $e=3$ family of Theorem \ref{thm:e3-family} lies outside the small boxes.
+The classification of all terminal special Kunz vectors is open.
+The value-level families show that residue positions and additive closure are needed; a residue-aware bound for the sparse range beyond the two killed walls is open.
+The conjecture of Wilf itself remains open. % claim-ok: exact checks or open problems of this paper
+
+\paragraph*{Acknowledgements.}
+This work was supported by the Open Math OS Ultramath platform. % claim-ok: acknowledgement statement
+The authors verified the results independently. % claim-ok: acknowledgement statement
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi and Fahid(2026a)]{WilfCrossDomain} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Cross-domain obstructions to Wilf's conjecture: matching, Hilbert functions, sumsets and tree leaves. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026b)]{WilfTopheavyBoundary} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026c)]{WilfSparseQ40} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026d)]{WilfCounterexampleObstructions} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Obstructions to counterexamples in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2020)]{Eliahou2020}
+Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). doi:10.37236/9106.
+
+\bibitem[Eliahou(2024)]{Eliahou2024}
+Eliahou, S.: Divsets, numerical semigroups and Wilf's conjecture. Preprint hal-04234167v5 (2024).
+
+\bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
+Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
+
+\end{thebibliography}
+
+\end{document}

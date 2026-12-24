@@ -1,0 +1,236 @@
+{
+ "box": {
+  "eq_vm_gt2_count": 1,
+  "equalities": 4461,
+  "m_max": 10,
+  "min_margin": 0,
+  "q_max": 4,
+  "total": 20951,
+  "vm_le2_types": {
+   "('single_edge', 2, 1, 0)": 2268,
+   "('single_loop', 1, 1, 0)": 2017,
+   "('star_loop', 2, 2, 0)": 2311,
+   "('star_loop', 2, 2, 1)": 111,
+   "('star_loop', 3, 3, 0)": 680,
+   "('star_loop', 3, 3, 1)": 321,
+   "('star_loop', 4, 4, 0)": 78,
+   "('star_loop', 4, 4, 1)": 162,
+   "('star_loop', 5, 5, 1)": 8,
+   "('star_noloop', 3, 2, 0)": 1062,
+   "('star_noloop', 4, 3, 0)": 239,
+   "('star_noloop', 5, 4, 0)": 33,
+   "('triangle', 3, 3, 0)": 139,
+   "('two_loops', 2, 2, 0)": 164,
+   "('two_loops_edge', 2, 3, 0)": 152
+  }
+ },
+ "checks": [
+  {
+   "detail": "|V|=5 |E|=9 loops=2 D=7",
+   "name": "control_abstract_divset_vm",
+   "pass_": true
+  },
+  {
+   "detail": "n+1=3, D=7, margin -2",
+   "name": "control_abstract_divset_wild",
+   "pass_": true
+  },
+  {
+   "detail": "exhaustive over (a,b) mod 10",
+   "name": "control_abstract_divset_no_residue_injection",
+   "pass_": true
+  },
+  {
+   "detail": "e=6 d=8 vm=2 margin=-4",
+   "name": "control_residue_distinct_nonKunz_violation",
+   "pass_": true
+  },
+  {
+   "detail": "[(3, 3, 6, 1), (7, 9, 2, 2), (9, 9, 4, 2)]",
+   "name": "control_residue_distinct_nonKunz_violates_3_ineq",
+   "pass_": true
+  },
+  {
+   "detail": "c=56 q=4 e=7 d=7 vm=4 margin=14",
+   "name": "nearmiss_invariants",
+   "pass_": true
+  },
+  {
+   "detail": "[14, 22, 23, 57, 61, 62, 63]",
+   "name": "nearmiss_P",
+   "pass_": true
+  },
+  {
+   "detail": "all 13 nonzero Ap\u00e9ry elements have a unique factorization over P*",
+   "name": "nearmiss_unique_apery_factorizations",
+   "pass_": true
+  },
+  {
+   "detail": "e=2 d=6 vm=6 margin=0",
+   "name": "twogen_m8_b9",
+   "pass_": true
+  },
+  {
+   "detail": "e=2 d=6 vm=6 margin=0",
+   "name": "twogen_m8_b17",
+   "pass_": true
+  },
+  {
+   "detail": "e=2 d=8 vm=8 margin=0",
+   "name": "twogen_m10_b11",
+   "pass_": true
+  },
+  {
+   "detail": "e=2 d=8 vm=8 margin=0",
+   "name": "twogen_m10_b21",
+   "pass_": true
+  },
+  {
+   "detail": "",
+   "name": "star_kunz_valid_m8",
+   "pass_": true
+  },
+  {
+   "detail": "e=4 d=4 vm=2 shape=star_loop center=9",
+   "name": "star_tight_m8",
+   "pass_": true
+  },
+  {
+   "detail": "V\u2229D=[18] 2c=18",
+   "name": "star_tight_structure_m8",
+   "pass_": true
+  },
+  {
+   "detail": "",
+   "name": "star_kunz_valid_m10",
+   "pass_": true
+  },
+  {
+   "detail": "e=5 d=5 vm=2 shape=star_loop center=11",
+   "name": "star_tight_m10",
+   "pass_": true
+  },
+  {
+   "detail": "V\u2229D=[22] 2c=22",
+   "name": "star_tight_structure_m10",
+   "pass_": true
+  },
+  {
+   "detail": "e=2 d=1 vm=1",
+   "name": "eq_gens[3, 4]",
+   "pass_": true
+  },
+  {
+   "detail": "e=2 d=2 vm=2",
+   "name": "eq_gens[4, 5]",
+   "pass_": true
+  },
+  {
+   "detail": "e=3 d=11 vm=8 margin=2",
+   "name": "twochain_example",
+   "pass_": true
+  },
+  {
+   "detail": "all looped graphs n<=5, no isolated vertices, 1<=vm<=2 are single_loop/single_edge/star_loop/star_noloop/triangle/two_loops/two_loops_edge: [('single_edge', 1), ('single_loop', 1), ('star_loop', 14), ('star_noloop', 12), ('triangle', 1), ('two_loops', 1), ('two_loops_edge', 1)]",
+   "name": "vm_le2_graph_classification",
+   "pass_": true
+  },
+  {
+   "detail": "total=20951 bad=0 min_margin=0",
+   "name": "box_no_violation",
+   "pass_": true
+  },
+  {
+   "detail": "",
+   "name": "box_min_margin_zero",
+   "pass_": true
+  },
+  {
+   "detail": "checked 4434 comparable vertex pairs",
+   "name": "box_prop44_all",
+   "pass_": true
+  },
+  {
+   "detail": "equality cases with vm>2 all have e=2: count 1; all equality cases with vm<=2 have the classified form",
+   "name": "box_equality_structure",
+   "pass_": true
+  },
+  {
+   "detail": "exhaustive over c,a mod 6",
+   "name": "two_loops_edge_equality_impossible_mod6",
+   "pass_": true
+  }
+ ],
+ "direction": "d7",
+ "examples": {
+  "abstract_divset": {
+   "D": 7,
+   "E": 9,
+   "V": 5,
+   "loops": 2,
+   "margin_n_plus_1": -2,
+   "vm": 4
+  },
+  "near_miss": {
+   "P": [
+    14,
+    22,
+    23,
+    57,
+    61,
+    62,
+    63
+   ],
+   "c": 56,
+   "d": 7,
+   "e": 7,
+   "margin": 14,
+   "q": 4,
+   "tau": 9,
+   "vm": 4
+  },
+  "residue_distinct_nonKunz": {
+   "d": 8,
+   "e": 6,
+   "k": [
+    0,
+    4,
+    6,
+    1,
+    5,
+    2,
+    3,
+    2,
+    3,
+    1,
+    3,
+    4,
+    2,
+    4
+   ],
+   "kunz_violations": [
+    [
+     3,
+     3,
+     6,
+     1
+    ],
+    [
+     7,
+     9,
+     2,
+     2
+    ],
+    [
+     9,
+     9,
+     4,
+     2
+    ]
+   ],
+   "m": 14,
+   "margin": -4,
+   "vm": 2
+  }
+ }
+}
