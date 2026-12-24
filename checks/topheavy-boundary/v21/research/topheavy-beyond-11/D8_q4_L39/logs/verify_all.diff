@@ -1,0 +1,306 @@
+--- ../../../research/topheavy-beyond-9/D4_q4_L33/src/verify_all.py	2026-12-23 03:32:37.959656064 +0000
++++ src/verify_all.py	2026-12-24 11:07:04.149870750 +0000
+@@ -1,21 +1,26 @@
+ #!/usr/bin/env python3
+-"""Exact verifier for direction D4: exclusion of (q,|L|)=(4,33).
++"""Exact verifier for package D8_q4_L39: exclusion of (q,|L|)=(4,39).
+ 
+-Checks, using exact Python integers / Fractions only:
+-  1. the 1,874,601 canonical rows (gzip saved) hash and SHA-256;
+-  2. the exact partition by 21,572 LP Farkas certificates + 298 survivor keys
+-     = 21,870 distinct keys, and filters to 2,972 LP-survivor rows;
+-  3. all 1,471 sharpened-window Farkas certificates exactly and the
+-     partition 2,972 = 1,471 + 1,501;
+-  4. all 1,136 width Farkas certificates exactly and the partition
+-     1,817 = 1,136 + 681;
+-  5. exact row identities on the 681 width-feasible search rows;
+-  6. optional (default) byte-exact reproduction of the 1,874,601-row list by
+-     two independent enumerators, and of the 6,948 exhaustive q=4 controls;
+-  7. the sharded exact level-freezing search over all 681 rows
+-     (50,099,681 nodes, leaves=valid=found=0) and canonical log SHA;
+-  8. positive-control equality of pruned vs unpruned search on all 6,948
+-     exhaustive q=4 semigroup signatures (m=5..10).
++Adapted from the accepted D4_q4_L39 verifier (research/topheavy-beyond-9/
++D4_q4_L39/src/verify_all.py) with only exact constants, cell names and paths
++updated for (q,L)=(4,39), plus the repTab overflow check and width-fail
++nonemptiness check.  All exact-arithmetic checks are:
++
++  1. the 10,209,541 canonical rows (gzip saved) hash and SHA-256;
++  2. the exact partition by 83,093 LP Farkas certificates + 838 survivor keys
++     = 83,931 distinct keys, and filter to 11,881 LP-survivor rows;
++  3. all 5,179 sharpened-window Farkas certificates exactly and the
++     partition 11,881 = 5,179 + 6,702;
++  4. all 3,969 width Farkas certificates exactly and the partition
++     6,702 = 3,969 + 2,733; width-fail file empty;
++  5. exact row identities on the 2,733 width-feasible search rows;
++  6. repTab overflow check (29,396 entries, max 265 < 4e18);
++  7. optional (default) byte-exact reproduction of the 10,209,541-row list by
++     two independent enumerators, and of both q=4 control files;
++  8. the sharded exact level-freezing search over all 2,733 rows
++     (8,049,151,322 nodes, leaves=valid=found=0) and canonical log SHA;
++  9. positive-control equality of pruned vs unpruned search on the 6,948
++     exhaustive q=4 signatures (m=5..10) and 500 random m=11..40 signatures.
+ """
+ import argparse, gzip, hashlib, json, os, re, shutil, subprocess, sys, time
+ 
+@@ -31,21 +36,25 @@
+ import verify_sharp_ref as vsr
+ import indep_enum
+ 
+-EXPECTED_FULL_ROWS = 1874601
+-EXPECTED_FULL_SHA = '303528e2f0258b89b48a83d98f58c53e0e7c5812f2ff27e78e6db3a2a68eb130'
+-EXPECTED_KEYS = 27046
+-EXPECTED_LP_CERTS = 26700
+-EXPECTED_SURV_KEYS = 346
+-EXPECTED_LP_SURV_ROWS = 3642
+-EXPECTED_SHARP_CERTS = 1825
+-EXPECTED_SHARP_FEAS = 1817
+-EXPECTED_WIDTH_CERTS = 1136
+-EXPECTED_WIDTH_FEAS = 681
+-EXPECTED_SEARCH_ROWS = 681
+-EXPECTED_SEARCH_NODES = 102433430
+-EXPECTED_SEARCH_SHA = '409fb6bad720ea7156d94f3ddc140e68eafeff896a4927fbb7065a2f24ef7df1'
++EXPECTED_FULL_ROWS = 10209541
++EXPECTED_FULL_SHA = '9e0f8be50dd6669c68ea85d5666bc3f71630f0a0e7b3e889bf9637371f0245d8'
++EXPECTED_GZIP_SHA = '4d6e000b269f99959492d749c8fc011af14502e11a7e76cbe1716739a324b952'
++EXPECTED_KEYS = 83931
++EXPECTED_LP_CERTS = 83093
++EXPECTED_SURV_KEYS = 838
++EXPECTED_LP_SURV_ROWS = 11881
++EXPECTED_SHARP_CERTS = 5179
++EXPECTED_SHARP_FEAS = 6702
++EXPECTED_WIDTH_CERTS = 3969
++EXPECTED_WIDTH_FEAS = 2733
++EXPECTED_SEARCH_ROWS = 2733
++EXPECTED_SEARCH_NODES = 8049151322
++EXPECTED_SEARCH_SHA = 'eaea79d9be036db6c3d532d2624f7fd0b726132de419a10b06f7d9d0464a34d8'
++EXPECTED_SEARCH_SHARDS = 69
++EXPECTED_REP_CHECKED = 29396
++EXPECTED_REP_MAX = 265
+ EXPECTED_WIDTH_PQ = [0]
+-EXPECTED_WIDTH_W_RANGE = [-21, -1]
++EXPECTED_WIDTH_W_RANGE = [-34, -1]
+ EXPECTED_CONTROLS_ROWS = 6948
+ EXPECTED_CONTROLS_VALID = 69649
+ EXPECTED_CONTROLS_M0 = (1665616, 737921, 69649, 0)
+@@ -166,8 +175,10 @@
+ 
+ 
+ def step1_reduction():
+-    print('=== 1. full 1,874,601-row enumeration and exact certificate partitions ===', flush=True)
+-    path_full = os.path.join(DATA, 'q4_L33_sigs.txt.gz')
++    print('=== 1. full 10,209,541-row enumeration and exact certificate partitions ===', flush=True)
++    path_full = os.path.join(DATA, 'q4_L39_sigs.txt.gz')
++    if sha256_file(path_full) != EXPECTED_GZIP_SHA:
++        fail('full gzip sha')
+     h, nb = sha256_gzip_decompressed(path_full)
+     if h != EXPECTED_FULL_SHA:
+         fail(f'full list sha {h}')
+@@ -195,7 +206,7 @@
+     # LP Farkas certificates
+     cert_keys = set()
+     ncert = 0
+-    with gzip.open(os.path.join(DATA, 'q4_L33_farkas.jsonl.gz'), 'rt') as f:
++    with gzip.open(os.path.join(DATA, 'q4_L39_farkas.jsonl.gz'), 'rt') as f:
+         for ln in f:
+             if not ln.strip():
+                 continue
+@@ -215,7 +226,7 @@
+                 fail(f'LP cert bad key={k} info={info}')
+             cert_keys.add(k)
+     surv_keys = set()
+-    for ln in open(os.path.join(DATA, 'q4_L33_survkeys.jsonl')):
++    for ln in open(os.path.join(DATA, 'q4_L39_survkeys.jsonl')):
+         if not ln.strip():
+             continue
+         rec = json.loads(ln)
+@@ -238,7 +249,7 @@
+     print(f'LP_CERTS checked={ncert} bad=0 surv_keys={len(surv_keys)} partition=exact', flush=True)
+ 
+     # Recompute LP-survivor rows by filtering in canonical order
+-    lp_surv_path = os.path.join(DATA, 'q4_L33_lp_surv.txt')
++    lp_surv_path = os.path.join(DATA, 'q4_L39_lp_surv.txt')
+     lp_rows = [parse_int_line(ln) for ln in open(lp_surv_path) if ln.strip()]
+     if len(lp_rows) != EXPECTED_LP_SURV_ROWS:
+         fail(f'lp_surv rows {len(lp_rows)}')
+@@ -265,13 +276,13 @@
+     # Sharpened-window certificates and partition
+     sharp_cert_keys = set()
+     nsharp = 0
+-    with gzip.open(os.path.join(DATA, 'q4_L33_sharp_farkas.jsonl.gz'), 'rt') as f:
++    with gzip.open(os.path.join(DATA, 'q4_L39_sharp_farkas.jsonl.gz'), 'rt') as f:
+         for ln in f:
+             if not ln.strip():
+                 continue
+             rec = json.loads(ln)
+             nsharp += 1
+-            if rec.get('q') != 4 or rec.get('L') != 33:
++            if rec.get('q') != 4 or rec.get('L') != 39:
+                 fail('sharp cert q/L')
+             if len(rec['alpha']) != 3 or len(rec['p']) != 3:
+                 fail('sharp cert shape')
+@@ -284,7 +295,7 @@
+             if not ok:
+                 fail(f'sharp cert bad {k}: {info}')
+             sharp_cert_keys.add(k)
+-    sharp_feas_rows = [parse_int_line(ln) for ln in open(os.path.join(DATA, 'q4_L33_sharp_feasible.txt')) if ln.strip()]
++    sharp_feas_rows = [parse_int_line(ln) for ln in open(os.path.join(DATA, 'q4_L39_sharp_feasible.txt')) if ln.strip()]
+     if len(sharp_feas_rows) != EXPECTED_SHARP_FEAS:
+         fail(f'sharp feas rows {len(sharp_feas_rows)}')
+     if len(set(sharp_feas_rows)) != len(sharp_feas_rows):
+@@ -307,13 +318,13 @@
+     # Width certificates and partition
+     width_cert_keys = set()
+     nwidth = 0
+-    with gzip.open(os.path.join(DATA, 'q4_L33_width_farkas.jsonl.gz'), 'rt') as f:
++    with gzip.open(os.path.join(DATA, 'q4_L39_width_farkas.jsonl.gz'), 'rt') as f:
+         for ln in f:
+             if not ln.strip():
+                 continue
+             rec = json.loads(ln)
+             nwidth += 1
+-            if rec.get('q') != 4 or rec.get('L') != 33:
++            if rec.get('q') != 4 or rec.get('L') != 39:
+                 fail('width cert q/L')
+             if len(rec['alpha']) != 3 or len(rec['p']) != 3:
+                 fail('width cert shape')
+@@ -326,7 +337,7 @@
+             if not ok:
+                 fail(f'width cert bad {k}: {info}')
+             width_cert_keys.add(k)
+-    width_feas_rows = [parse_int_line(ln) for ln in open(os.path.join(DATA, 'q4_L33_width_feasible.txt')) if ln.strip()]
++    width_feas_rows = [parse_int_line(ln) for ln in open(os.path.join(DATA, 'q4_L39_width_feasible.txt')) if ln.strip()]
+     if len(width_feas_rows) != EXPECTED_WIDTH_FEAS:
+         fail(f'width feas rows {len(width_feas_rows)}')
+     if len(set(width_feas_rows)) != len(width_feas_rows):
+@@ -353,22 +364,44 @@
+         fail(f'width feasible pq values {pq_vals}')
+     if [w_lo, w_hi] != EXPECTED_WIDTH_W_RANGE:
+         fail(f'width feasible W range {[w_lo,w_hi]}')
++    wf = os.path.join(DATA, 'q4_L39_width_fail.txt')
++    if not os.path.exists(wf) or os.path.getsize(wf) != 0:
++        fail('width_fail missing or nonempty')
++    if sha256_file(wf) != 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855':
++        fail('width_fail sha')
+     print(f'WIDTH_CERTS checked={nwidth} bad=0 width_feas={len(width_feas_rows)} '
+           f'partition=exact pq_values={pq_vals} '
+           f'W_range=[{w_lo},{w_hi}]', flush=True)
+     return width_feas_rows
+ 
+ 
++def step_rep_bound():
++    print('=== 1b. repTab overflow check (exact Python integers) ===', flush=True)
++    p = subprocess.run([sys.executable, os.path.join(SRC, 'check_rep_bound.py'),
++                        os.path.join(DATA, 'q4_L39_width_feasible.txt')],
++                       capture_output=True, text=True)
++    if p.returncode != 0:
++        fail('check_rep_bound failed: ' + p.stdout[-500:] + p.stderr[-500:])
++    m = re.search(r'REP_BOUND checked=(\d+) rows=(\d+) max_entry=(\d+) cap=(\d+)', p.stdout)
++    if not m:
++        fail('rep bound output: ' + p.stdout)
++    if int(m.group(1)) != EXPECTED_REP_CHECKED or int(m.group(2)) != EXPECTED_WIDTH_FEAS or int(m.group(3)) != EXPECTED_REP_MAX:
++        fail('rep bound mismatch: ' + p.stdout)
++    if 'REP_BOUND_OK' not in p.stdout:
++        fail('rep bound not ok')
++    print(f'REP_BOUND checked={m.group(1)} rows={m.group(2)} max_entry={m.group(3)} ok=1', flush=True)
++
++
+ def step2_reproduce_enum():
+     print('=== 2. byte-exact re-enumeration and controls regeneration ===', flush=True)
+     shutil.rmtree(WORK, ignore_errors=True)
+     os.makedirs(WORK, exist_ok=True)
+     canon_out = os.path.join(WORK, 'canon_sigs.txt')
+     p = subprocess.run([sys.executable, os.path.join(SRC, 'enum_signatures.py'),
+-                        '4', '33', canon_out], capture_output=True, text=True)
++                        '4', '39', canon_out], capture_output=True, text=True)
+     if p.returncode != 0:
+         fail('canonical enumerator failed: ' + p.stderr[-1000:])
+-    m = re.search(r'q=4 L=33 rows=(\d+) sha256=([0-9a-f]{64})', p.stdout)
++    m = re.search(r'q=4 L=39 rows=(\d+) sha256=([0-9a-f]{64})', p.stdout)
+     if not m or int(m.group(1)) != EXPECTED_FULL_ROWS or m.group(2) != EXPECTED_FULL_SHA:
+         fail('canonical enum stdout mismatch: ' + p.stdout)
+     if sha256_file(canon_out) != EXPECTED_FULL_SHA:
+@@ -376,7 +409,7 @@
+     # byte-exact comparison against the saved gzip list
+     saved_raw = os.path.join(WORK, 'saved_sigs.txt')
+     h = hashlib.sha256()
+-    with gzip.open(os.path.join(DATA, 'q4_L33_sigs.txt.gz'), 'rb') as fi, open(saved_raw, 'wb') as fo:
++    with gzip.open(os.path.join(DATA, 'q4_L39_sigs.txt.gz'), 'rb') as fi, open(saved_raw, 'wb') as fo:
+         for b in iter(lambda: fi.read(1 << 20), b''):
+             fo.write(b); h.update(b)
+     if h.hexdigest() != EXPECTED_FULL_SHA:
+@@ -389,10 +422,10 @@
+     t0 = time.time()
+     indep_out = os.path.join(WORK, 'indep_sigs.txt')
+     p = subprocess.run([sys.executable, os.path.join(SRC, 'run_indep_enum.py'),
+-                        '4', '33', indep_out], capture_output=True, text=True)
++                        '4', '39', indep_out], capture_output=True, text=True)
+     if p.returncode != 0:
+         fail('independent enumerator failed: ' + p.stderr[-1000:])
+-    m = re.search(r'q=4 L=33 rows=(\d+) sorted_sha256=([0-9a-f]{64})', p.stdout)
++    m = re.search(r'q=4 L=39 rows=(\d+) sorted_sha256=([0-9a-f]{64})', p.stdout)
+     if not m or int(m.group(1)) != EXPECTED_FULL_ROWS or m.group(2) != EXPECTED_FULL_SHA:
+         fail('independent enum stdout mismatch: ' + p.stdout)
+     if subprocess.run(['cmp', '-s', indep_out, canon_out]).returncode != 0:
+@@ -457,10 +490,10 @@
+ 
+ 
+ def step_search(full_mode):
+-    print('=== 3. exact search over 681 width-feasible rows ===', flush=True)
++    print('=== 3. exact search over 2,733 width-feasible rows ===', flush=True)
+     if not os.path.exists(BIN):
+         fail(f'missing binary {BIN}')
+-    inp = os.path.join(DATA, 'q4_L33_width_feasible.txt')
++    inp = os.path.join(DATA, 'q4_L39_width_feasible.txt')
+     canon = os.path.join(RES, 'search_canonical.log')
+     shard_dir = os.path.join(RES, 'search_shards')
+     summ = os.path.join(RES, 'search_summary.json')
+@@ -487,10 +520,31 @@
+         sj = json.load(open(summ))
+         if sj['canonical_sha256'] != EXPECTED_SEARCH_SHA or sj['totals']['nodes'] != EXPECTED_SEARCH_NODES:
+             fail('search summary json mismatch')
++        if len(sj['shards']) != EXPECTED_SEARCH_SHARDS:
++            fail(f"search summary shards {len(sj['shards'])}")
++        cov = []
++        sums = {k: 0 for k in ('nodes', 'leaves', 'valid', 'found')}
+         for sh in sj['shards']:
+             p = os.path.join(shard_dir, sh['file'])
+             if not os.path.exists(p) or sha256_file(p) != sh['sha256']:
+                 fail('shard log hash mismatch')
++            rs, ds = parse_search_log_simple(p)
++            if sorted(rs.keys()) != list(range(sh['start'], sh['end'])):
++                fail('shard row coverage')
++            if ds['rows'] != sh['end'] - sh['start'] or ds['start'] != sh['start'] or ds['end'] != sh['end']:
++                fail('shard DONE range')
++            if ds['q'] != 4 or ds['mode'] != 1:
++                fail('shard DONE q/mode')
++            for k in sums:
++                if sum(v[k] for v in rs.values()) != ds[k] or ds[k] != sh[k]:
++                    fail(f'shard {k} mismatch')
++                sums[k] += ds[k]
++            cov.extend(range(sh['start'], sh['end']))
++        if sorted(cov) != list(range(EXPECTED_SEARCH_ROWS)):
++            fail('shard global coverage')
++        for k in sums:
++            if sums[k] != sj['totals'][k]:
++                fail(f'shard total {k}')
+     print(f'SEARCH rows={done["rows"]} nodes={done["nodes"]} leaves={done["leaves"]} '
+           f'valid={done["valid"]} found={done["found"]} sha256={h}', flush=True)
+ 
+@@ -594,6 +648,7 @@
+     args = ap.parse_args()
+     t0 = time.time()
+     step1_reduction()
++    step_rep_bound()
+     if not args.saved_only:
+         step2_reproduce_enum()
+     else:
+@@ -601,7 +656,7 @@
+     step_search(not args.saved_only)
+     step_controls(not args.saved_only)
+     check_manifest()
+-    print(f'D4_Q4_L33_VERIFY_PASSED time={time.time()-t0:.1f}s', flush=True)
++    print(f'D8_Q4_L39_VERIFY_PASSED time={time.time()-t0:.1f}s', flush=True)
+     return 0
+ 
+ 

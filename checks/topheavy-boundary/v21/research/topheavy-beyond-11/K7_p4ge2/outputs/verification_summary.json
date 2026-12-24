@@ -1,0 +1,62 @@
+{
+  "cases_per_p4": 28,
+  "direction": "D4/K7_p4ge2",
+  "found_by_p4": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "leaves_by_p4": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "nodes_by_p4": {
+    "1": 10886489,
+    "2": 11404330,
+    "3": 11946665,
+    "4": 12517895,
+    "5": 13105080
+  },
+  "p4_2_to_5_capped": 0,
+  "p4_2_to_5_complete_cases": 112,
+  "p4_2_to_5_found": 0,
+  "p4_2_to_5_leaves": 0,
+  "p4_2_to_5_total_cases": 112,
+  "p4_2_to_5_total_nodes": 48973970,
+  "p4_2_to_5_unique_cases": 112,
+  "p4_checked": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "signatures": [
+    [
+      0,
+      26,
+      71
+    ],
+    [
+      1,
+      25,
+      71
+    ],
+    [
+      2,
+      27,
+      76
+    ],
+    [
+      2,
+      27,
+      77
+    ]
+  ],
+  "wall": "p4>=6 remains open; no finite bound on p4 is proved"
+}

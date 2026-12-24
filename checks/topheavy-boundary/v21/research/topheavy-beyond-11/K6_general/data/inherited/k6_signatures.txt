@@ -1,0 +1,61 @@
+sig=(0,20,47) defect=33 rho_max=1 m_p4zero=74 minV=0 status=REALIZED witness_m=261 witness_rho=1 clean=1
+sig=(0,20,48) defect=29 rho_max=5 m_p4zero=75 minV=0 status=REALIZED witness_m=297 witness_rho=1 clean=1
+sig=(0,20,49) defect=25 rho_max=9 m_p4zero=76 minV=0 status=REALIZED witness_m=321 witness_rho=1 clean=1
+sig=(0,20,50) defect=21 rho_max=13 m_p4zero=77 minV=0 status=REALIZED witness_m=369 witness_rho=1 clean=1
+sig=(0,21,48) defect=32 rho_max=2 m_p4zero=76 minV=0 status=REALIZED witness_m=273 witness_rho=1 clean=1
+sig=(0,21,49) defect=28 rho_max=6 m_p4zero=77 minV=0 status=REALIZED witness_m=273 witness_rho=1 clean=1
+sig=(0,21,50) defect=24 rho_max=10 m_p4zero=78 minV=0 status=REALIZED witness_m=309 witness_rho=1 clean=1
+sig=(0,21,51) defect=20 rho_max=14 m_p4zero=79 minV=0 status=REALIZED witness_m=309 witness_rho=1 clean=1
+sig=(0,21,52) defect=16 rho_max=18 m_p4zero=80 minV=0 status=REALIZED witness_m=345 witness_rho=1 clean=1
+sig=(0,21,53) defect=12 rho_max=22 m_p4zero=81 minV=0 status=REALIZED witness_m=381 witness_rho=1 clean=1
+sig=(0,21,54) defect=8 rho_max=26 m_p4zero=82 minV=0 status=REALIZED witness_m=417 witness_rho=1 clean=1
+sig=(0,21,55) defect=4 rho_max=30 m_p4zero=83 minV=0 status=REALIZED witness_m=477 witness_rho=1 clean=1
+sig=(0,21,56) defect=0 rho_max=34 m_p4zero=84 minV=0 status=REALIZED witness_m=561 witness_rho=1 clean=1
+sig=(1,19,49) defect=32 rho_max=2 m_p4zero=76 minV=0 status=REALIZED witness_m=247 witness_rho=0 clean=0
+sig=(1,19,50) defect=28 rho_max=6 m_p4zero=77 minV=0 status=REALIZED witness_m=247 witness_rho=0 clean=0
+sig=(1,20,50) defect=31 rho_max=3 m_p4zero=78 minV=0 status=REALIZED witness_m=382 witness_rho=3 clean=0
+sig=(1,20,51) defect=27 rho_max=7 m_p4zero=79 minV=0 status=REALIZED witness_m=382 witness_rho=3 clean=0
+sig=(1,20,52) defect=23 rho_max=11 m_p4zero=80 minV=0 status=REALIZED witness_m=382 witness_rho=3 clean=0
+sig=(1,20,53) defect=19 rho_max=15 m_p4zero=81 minV=0 status=REALIZED witness_m=409 witness_rho=9 clean=0
+sig=(1,20,54) defect=15 rho_max=19 m_p4zero=82 minV=0 status=REALIZED witness_m=409 witness_rho=9 clean=0
+sig=(1,20,55) defect=11 rho_max=23 m_p4zero=83 minV=0 status=REALIZED witness_m=2692 witness_rho=0 clean=0
+sig=(1,20,56) defect=7 rho_max=27 m_p4zero=84 minV=0 status=REALIZED witness_m=27204 witness_rho=0 clean=0
+sig=(1,21,50) defect=34 rho_max=0 m_p4zero=79 minV=1 status=NO_NEARMISS_BOUND 
+sig=(1,21,51) defect=30 rho_max=4 m_p4zero=80 minV=1 status=NO_NEARMISS_BOUND 
+sig=(1,21,52) defect=26 rho_max=8 m_p4zero=81 minV=1 status=NO_NEARMISS_BOUND 
+sig=(1,21,53) defect=22 rho_max=12 m_p4zero=82 minV=1 status=NO_NEARMISS_BOUND 
+sig=(1,21,54) defect=18 rho_max=16 m_p4zero=83 minV=1 status=NO_NEARMISS_BOUND 
+sig=(1,21,55) defect=14 rho_max=20 m_p4zero=84 minV=1 status=NO_NEARMISS_BOUND 
+sig=(1,21,56) defect=10 rho_max=24 m_p4zero=85 minV=1 status=NO_NEARMISS_BOUND 
+sig=(2,19,51) defect=34 rho_max=0 m_p4zero=79 minV=0 status=REALIZED witness_m=214 witness_rho=0 clean=0
+sig=(2,19,52) defect=30 rho_max=4 m_p4zero=80 minV=0 status=REALIZED witness_m=333 witness_rho=1 clean=0
+sig=(2,19,53) defect=26 rho_max=8 m_p4zero=81 minV=0 status=REALIZED witness_m=333 witness_rho=1 clean=0
+sig=(2,19,54) defect=22 rho_max=12 m_p4zero=82 minV=0 status=REALIZED witness_m=409 witness_rho=9 clean=0
+sig=(2,19,55) defect=18 rho_max=16 m_p4zero=83 minV=0 status=REALIZED witness_m=2676 witness_rho=2 clean=0
+sig=(2,19,56) defect=14 rho_max=20 m_p4zero=84 minV=0 status=REALIZED witness_m=27404 witness_rho=0 clean=0
+sig=(2,20,52) defect=33 rho_max=1 m_p4zero=81 minV=1 status=NO_NEARMISS_BOUND 
+sig=(2,20,53) defect=29 rho_max=5 m_p4zero=82 minV=1 status=NO_NEARMISS_BOUND 
+sig=(2,20,54) defect=25 rho_max=9 m_p4zero=83 minV=1 status=NO_NEARMISS_BOUND 
+sig=(2,20,55) defect=21 rho_max=13 m_p4zero=84 minV=1 status=NO_NEARMISS_BOUND 
+sig=(2,20,56) defect=17 rho_max=17 m_p4zero=85 minV=1 status=NO_NEARMISS_BOUND 
+sig=(2,21,53) defect=32 rho_max=2 m_p4zero=83 minV=2 status=NO_NEARMISS_BOUND 
+sig=(2,21,54) defect=28 rho_max=6 m_p4zero=84 minV=2 status=NO_NEARMISS_BOUND 
+sig=(2,21,55) defect=24 rho_max=10 m_p4zero=85 minV=2 status=NO_NEARMISS_BOUND 
+sig=(2,21,56) defect=20 rho_max=14 m_p4zero=86 minV=2 status=NO_NEARMISS_BOUND 
+sig=(3,18,53) defect=33 rho_max=1 m_p4zero=81 minV=0 status=REALIZED witness_m=333 witness_rho=1 clean=0
+sig=(3,18,54) defect=29 rho_max=5 m_p4zero=82 minV=0 status=REALIZED witness_m=309 witness_rho=0 clean=0
+sig=(3,18,55) defect=25 rho_max=9 m_p4zero=83 minV=0 status=REALIZED witness_m=393 witness_rho=9 clean=0
+sig=(3,18,56) defect=21 rho_max=13 m_p4zero=84 minV=0 status=REALIZED witness_m=27604 witness_rho=0 clean=0
+sig=(3,19,54) defect=32 rho_max=2 m_p4zero=83 minV=1 status=NO_NEARMISS_BOUND 
+sig=(3,19,55) defect=28 rho_max=6 m_p4zero=84 minV=1 status=NO_NEARMISS_BOUND 
+sig=(3,19,56) defect=24 rho_max=10 m_p4zero=85 minV=1 status=NO_NEARMISS_EQUALITY 
+sig=(3,20,55) defect=31 rho_max=3 m_p4zero=85 minV=2 status=NO_NEARMISS_BOUND 
+sig=(3,20,56) defect=27 rho_max=7 m_p4zero=86 minV=2 status=NO_NEARMISS_BOUND 
+sig=(3,21,55) defect=34 rho_max=0 m_p4zero=86 minV=3 status=NO_NEARMISS_BOUND 
+sig=(3,21,56) defect=30 rho_max=4 m_p4zero=87 minV=3 status=NO_NEARMISS_BOUND 
+sig=(3,22,56) defect=33 rho_max=1 m_p4zero=88 minV=4 status=NO_NEARMISS_BOUND 
+sig=(3,22,57) defect=29 rho_max=5 m_p4zero=89 minV=4 status=NO_NEARMISS_BOUND 
+sig=(4,17,55) defect=32 rho_max=2 m_p4zero=83 minV=0 status=REALIZED witness_m=2388 witness_rho=0 clean=0
+sig=(4,17,56) defect=28 rho_max=6 m_p4zero=84 minV=0 status=REALIZED witness_m=28304 witness_rho=0 clean=0
+sig=(4,18,56) defect=31 rho_max=3 m_p4zero=85 minV=1 status=NO_NEARMISS_BOUND 
+sig=(4,19,56) defect=34 rho_max=0 m_p4zero=86 minV=2 status=NO_NEARMISS_BOUND 

@@ -1,0 +1,178 @@
+{
+  "canonical_file": "outputs/k8_189_canonical.txt",
+  "canonical_sha256": "b266af75d4c84aba3f867cebc1e6eac8c20cd3e9be0f09aa696004a65cef095c",
+  "capped": 0,
+  "found_total": 0,
+  "leaves_total": 0,
+  "max_nodes_case": 283,
+  "nshards": 32,
+  "p4_cases": {
+    "0": 3932,
+    "1": 36
+  },
+  "shard_stats": {
+    "shard_00_of_32.txt": {
+      "cases": 124,
+      "nodes": 1088,
+      "sha256": "deb50b4e85fee4e108bded1e16d249c6637336e7fd4e4b4c5fb02537b98b513c"
+    },
+    "shard_01_of_32.txt": {
+      "cases": 124,
+      "nodes": 1118,
+      "sha256": "15cf2777ac43e053bff7c412da2c3e9f593b477c8d0f8bb2dda0db3ed9767a85"
+    },
+    "shard_02_of_32.txt": {
+      "cases": 124,
+      "nodes": 1134,
+      "sha256": "d2e99a0f747c054da82bd527aad3c494cf89739835fb21db8a819c6f8ae52c1b"
+    },
+    "shard_03_of_32.txt": {
+      "cases": 124,
+      "nodes": 1058,
+      "sha256": "016f6fecdea1f79e282bb3dd7183f03faf19432f043974cfcf964cb2692ea2b5"
+    },
+    "shard_04_of_32.txt": {
+      "cases": 124,
+      "nodes": 997,
+      "sha256": "9b6b02fb1f1e1efda95356a4e26bfe9fbbb621a98840961d7e2a170018a78820"
+    },
+    "shard_05_of_32.txt": {
+      "cases": 124,
+      "nodes": 1059,
+      "sha256": "3652c3a7a9eae62828ac89b107afd86a77fbfdebe2e1df604a5a5931f341531b"
+    },
+    "shard_06_of_32.txt": {
+      "cases": 124,
+      "nodes": 1071,
+      "sha256": "d9d787dcb8ef1119a4ca49cbb64849b6632451a026b5f2e72a905d011ec24602"
+    },
+    "shard_07_of_32.txt": {
+      "cases": 124,
+      "nodes": 1132,
+      "sha256": "b6b82c6fd689ac86c55e5ebcbd259cc7fe6ffc4e170ff0f38f909a01d8166dde"
+    },
+    "shard_08_of_32.txt": {
+      "cases": 124,
+      "nodes": 1156,
+      "sha256": "75aef26a96b929e017e0c9e741027675082e34d429426982c6e36726e116f839"
+    },
+    "shard_09_of_32.txt": {
+      "cases": 124,
+      "nodes": 997,
+      "sha256": "17ba94478d4178375079f10db03e200152b3e2ba282cc59f24cccc4de6d19ed0"
+    },
+    "shard_10_of_32.txt": {
+      "cases": 124,
+      "nodes": 1034,
+      "sha256": "77d0e111af2548633e3ef7463559c6f9f1df9f206689eb9c8dd235c3f5539698"
+    },
+    "shard_11_of_32.txt": {
+      "cases": 124,
+      "nodes": 1000,
+      "sha256": "196d5390b887f61aa31f1da2a884947f662a12ab0c033e5fe0d8fc74d134aacd"
+    },
+    "shard_12_of_32.txt": {
+      "cases": 124,
+      "nodes": 1022,
+      "sha256": "e2a1d6fea2fefb39d252f034f3a3bed40cfb8ea829caa0e3c8f6fbdd95df07c6"
+    },
+    "shard_13_of_32.txt": {
+      "cases": 124,
+      "nodes": 1062,
+      "sha256": "6a4450024dc5e826bcfb3ca3972fb89a95791ec40e918364ce308d10e8541bd4"
+    },
+    "shard_14_of_32.txt": {
+      "cases": 124,
+      "nodes": 1046,
+      "sha256": "9987af4cb284c5c37a8aa525e2343cfed926f34d5a2183e532201c885d039cbb"
+    },
+    "shard_15_of_32.txt": {
+      "cases": 124,
+      "nodes": 1096,
+      "sha256": "83ccd2f3ae65eff99ad2a48429bccd0556de49585be0902f219384a5b8711889"
+    },
+    "shard_16_of_32.txt": {
+      "cases": 124,
+      "nodes": 987,
+      "sha256": "33955b992a638038dd7f57f65859b869d1ea04f9c5da01ac1345c08dc745844b"
+    },
+    "shard_17_of_32.txt": {
+      "cases": 124,
+      "nodes": 885,
+      "sha256": "a4bcded7c5308f8c7d562bd72324d56b3d656693f813cd2cf6cbeaa3798fe264"
+    },
+    "shard_18_of_32.txt": {
+      "cases": 124,
+      "nodes": 829,
+      "sha256": "749bd73f282d95040bf9463b12090d7e4ccd2a999f7969f86165ac5cc3e0f42b"
+    },
+    "shard_19_of_32.txt": {
+      "cases": 124,
+      "nodes": 883,
+      "sha256": "e440bf57159fbc56341255e837f1c24849d7cfb9820fdc49aebf38bae2a110d8"
+    },
+    "shard_20_of_32.txt": {
+      "cases": 124,
+      "nodes": 949,
+      "sha256": "e909e0321b10b2440b692e0c4e6b9f35251cca70e97afafcac7dcc493bcda807"
+    },
+    "shard_21_of_32.txt": {
+      "cases": 124,
+      "nodes": 986,
+      "sha256": "cbdb7f2647381879508c3c1df912d4fcc96e5d50345dd53529979e1123a5c240"
+    },
+    "shard_22_of_32.txt": {
+      "cases": 124,
+      "nodes": 958,
+      "sha256": "53e0bffa56e4294b28685d37139b95bf8a07fc34c8fc54606e606b55fab63abb"
+    },
+    "shard_23_of_32.txt": {
+      "cases": 124,
+      "nodes": 1016,
+      "sha256": "48af49c03be3609b48888fcc62ff3eac04a0ba22f7c5a1f749ace7ef4d9d34e6"
+    },
+    "shard_24_of_32.txt": {
+      "cases": 124,
+      "nodes": 990,
+      "sha256": "536f5160998778460fdd081963ba9f2ae6c32318353283b630a319650d12267f"
+    },
+    "shard_25_of_32.txt": {
+      "cases": 124,
+      "nodes": 975,
+      "sha256": "076a8ede388bda7fc91f8048fa1aa50df81d50c8fef15d17e62e57f086887970"
+    },
+    "shard_26_of_32.txt": {
+      "cases": 124,
+      "nodes": 995,
+      "sha256": "e5f4531d7098a79b05b06f1f7bddaa64d44ad50745f488ff3f4849c8899afef9"
+    },
+    "shard_27_of_32.txt": {
+      "cases": 124,
+      "nodes": 986,
+      "sha256": "ffe120850412443e9bed0d7f0510ac7b515f2ad102681603c0e0c71d53f677c0"
+    },
+    "shard_28_of_32.txt": {
+      "cases": 124,
+      "nodes": 1055,
+      "sha256": "40b5e743a8fb7c64771c4621956e6a15daa34e3559920b1400a00c84a8a6ac05"
+    },
+    "shard_29_of_32.txt": {
+      "cases": 124,
+      "nodes": 1201,
+      "sha256": "7097dc0788415be10f91d6c4784062d7f6a0be2a3277e5a55e12357413da7710"
+    },
+    "shard_30_of_32.txt": {
+      "cases": 124,
+      "nodes": 1227,
+      "sha256": "c9b7ace9e80ae8269a6091a9d62ae5b8c126e655dc5d9bc2012b1103eb1c8003"
+    },
+    "shard_31_of_32.txt": {
+      "cases": 124,
+      "nodes": 1203,
+      "sha256": "d64616d17f8935567047d342ae9d3d324dec4999f8053a531fbe1fc1b8921603"
+    }
+  },
+  "total_cases": 3968,
+  "total_nodes": 33195,
+  "unique_keys": 3968
+}

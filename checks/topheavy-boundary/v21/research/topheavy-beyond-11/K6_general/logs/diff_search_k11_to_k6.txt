@@ -1,0 +1,34 @@
+--- scripts/search_k11_gen.cpp	2026-12-24 06:20:55.845679532 +0000
++++ scripts/search_k6_gen.cpp	2026-12-24 06:22:21.494452891 +0000
+@@ -1,6 +1,6 @@
+ // General exact sequential branch-and-bound search for concentrated depth-4
+-// K=11 realizations (generalized from the K=10 engine search_k10_gen.cpp; same
+-// inherited pruning rules with K=11 constants) with prescribed signature
++// K=6 realizations (generalized from the accepted K=11 engine search_k11_gen.cpp; same
++// inherited pruning rules with K=6 constants) with prescribed signature
+ // (alpha2,alpha3,alpha4), rho, p4,
+ // allowing pair collisions / absorbed pair sums / bad high pair sums with
+ // exact pair-loss budget dmax. Exact integer arithmetic only.
+@@ -629,7 +629,7 @@
+             ifstream old(outfile);
+             string line;
+             while(getline(old,line)){
+-                if(line.rfind("CASE11 ",0)==0 && line.find("CAPPED")==string::npos){
++                if(line.rfind("CASE6 ",0)==0 && line.find("CAPPED")==string::npos){
+                     istringstream iss(line); string tag; int aa,bb,cc,de,rr,dd;
+                     iss>>tag>>aa>>bb>>cc>>de>>rr>>dd;
+                     done.insert(to_string(aa)+" "+to_string(bb)+" "+to_string(cc)+" "+to_string(de)+" "+to_string(rr)+" "+to_string(dd));
+@@ -652,10 +652,10 @@
+             auto kv=allowMap.find({cat,a2,a3,a4,rho,p4});
+             vector<array<int,3>> al;
+             if(kv!=allowMap.end()) al=kv->second;
+-            CaseResult r=run_case(11,a2,a3,a4,def,rho,p4,dmax,cap,al);
+-            out << "CASE11 " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
++            CaseResult r=run_case(6,a2,a3,a4,def,rho,p4,dmax,cap,al);
++            out << "CASE6 " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
+                 << " dmax=" << dmax << " nodes=" << r.nodes << " leaves=" << r.leaves << " found=" << r.found << " D=[";
+-            for(int i=0;i<=11;i++) out << (i?"," : "") << r.depth[i];
++            for(int i=0;i<=6;i++) out << (i?"," : "") << r.depth[i];
+             out << "]" << (r.capped?" CAPPED":"") << "\n";
+             out.flush();
+             processed++;

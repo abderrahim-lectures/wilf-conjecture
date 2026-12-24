@@ -1,0 +1,28 @@
+--- 
++++ 
+@@ -1,11 +1,11 @@
+-// Exhaustive/random exact check of K=10 analogues of D6 Lemmas 1-3
++// K=8 specialization (constants only) of D10 audit_k10_lemmas.cpp: exhaustive/random exact check of Lemmas 1-3
+ // against the exact set definitions. Uses the accepted exact D3(m,L) tables
+ // (byte-identical to prior packages) for m<=6; pure integer arithmetic.
+ #include <bits/stdc++.h>
+ using namespace std;
+ typedef long long ll;
+ static ll C(int n,int r){ if(n<r||r<0||n<0) return 0; ll s=1; for(int i=0;i<r;i++) s=s*(n-i)/(i+1); return s; }
+-static const int K=10, MAXA=55, C3TOT=220, SZ=2048;
++static const int K=8, MAXA=36, C3TOT=120, SZ=2048;
+ static int D3tab[16][256];
+ 
+ static void load_d3(const string& dir){
+@@ -64,9 +64,9 @@
+             else if(s>m && (inDelta[s-m]||inD2low[s-m])) badHigh++;
+             else U++;
+         }
+-        int loss=(55-pairDistinct)+inDlow+badHigh;
++        int loss=(MAXA-pairDistinct)+inDlow+badHigh;
+         int g=a2+U;
+-        if(loss!=55-g){ fprintf(stderr,"loss mismatch tau=%d rho=%d a2=%d U=%d pd=%d inD=%d bh=%d\n",tau,rho,a2,U,pairDistinct,inDlow,badHigh); exit(2); }
++        if(loss!=MAXA-g){ fprintf(stderr,"loss mismatch tau=%d rho=%d a2=%d U=%d pd=%d inD=%d bh=%d\n",tau,rho,a2,U,pairDistinct,inDlow,badHigh); exit(2); }
+         int W=0;
+         for(int s=tau; s<T && s<=lim; s++) if(triMark[s]){
+             if(inD2[s]||s==m) continue;

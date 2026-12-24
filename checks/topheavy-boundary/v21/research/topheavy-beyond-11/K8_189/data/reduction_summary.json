@@ -1,0 +1,40 @@
+{
+  "K": 8,
+  "d3gen": {
+    "cases": 4963,
+    "p4": {
+      "0": 4843,
+      "1": 120
+    },
+    "sigs": 189
+  },
+  "d3mode": "exact",
+  "distinct_all_tuples": 1612,
+  "eliminated": {
+    "cases": 995,
+    "d3_cases": 0,
+    "d3_sigs": 0,
+    "range_cases": 995,
+    "range_sigs": 18,
+    "sigs": 18
+  },
+  "nforced": 0,
+  "nnonforced": 189,
+  "nsigs": 189,
+  "range": {
+    "cases": 3968,
+    "p4": {
+      "0": 3932,
+      "1": 36
+    },
+    "sigs": 171
+  },
+  "raw": {
+    "cases": 4963,
+    "p4": {
+      "0": 4843,
+      "1": 120
+    },
+    "sigs": 189
+  }
+}

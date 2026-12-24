@@ -1,0 +1,34 @@
+--- research/topheavy-beyond-11/K8_189/src/inherited/search_k10_gen.cpp	2026-12-24 07:02:31.879140930 +0000
++++ research/topheavy-beyond-11/K8_189/src/search_k8_gen.cpp	2026-12-24 07:02:31.927850587 +0000
+@@ -1,5 +1,7 @@
++// K=8 specialization of the audited D10 search_k10_gen.cpp (identical pruning
++// rules and arrays; only K=8 run_case/tag/D-length changed, documented diff).
+ // General exact sequential branch-and-bound search for concentrated depth-4
+-// K=10 realizations (generalized from accepted D6 search_k9_gen.cpp) with prescribed signature (alpha2,alpha3,alpha4), rho, p4,
++// K=8 realizations with prescribed signature (alpha2,alpha3,alpha4), rho, p4,
+ // allowing pair collisions / absorbed pair sums / bad high pair sums with
+ // exact pair-loss budget dmax. Exact integer arithmetic only.
+ // State is incremental: pair multiplicities, triples, carry-corrected U,V,W,
+@@ -627,7 +629,7 @@
+             ifstream old(outfile);
+             string line;
+             while(getline(old,line)){
+-                if(line.rfind("CASE10 ",0)==0 && line.find("CAPPED")==string::npos){
++                if(line.rfind("CASE8 ",0)==0 && line.find("CAPPED")==string::npos){
+                     istringstream iss(line); string tag; int aa,bb,cc,de,rr,dd;
+                     iss>>tag>>aa>>bb>>cc>>de>>rr>>dd;
+                     done.insert(to_string(aa)+" "+to_string(bb)+" "+to_string(cc)+" "+to_string(de)+" "+to_string(rr)+" "+to_string(dd));
+@@ -650,10 +652,10 @@
+             auto kv=allowMap.find({cat,a2,a3,a4,rho,p4});
+             vector<array<int,3>> al;
+             if(kv!=allowMap.end()) al=kv->second;
+-            CaseResult r=run_case(10,a2,a3,a4,def,rho,p4,dmax,cap,al);
+-            out << "CASE10 " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
++            CaseResult r=run_case(8,a2,a3,a4,def,rho,p4,dmax,cap,al);
++            out << "CASE8 " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
+                 << " dmax=" << dmax << " nodes=" << r.nodes << " leaves=" << r.leaves << " found=" << r.found << " D=[";
+-            for(int i=0;i<=10;i++) out << (i?"," : "") << r.depth[i];
++            for(int i=0;i<=8;i++) out << (i?"," : "") << r.depth[i];
+             out << "]" << (r.capped?" CAPPED":"") << "\n";
+             out.flush();
+             processed++;

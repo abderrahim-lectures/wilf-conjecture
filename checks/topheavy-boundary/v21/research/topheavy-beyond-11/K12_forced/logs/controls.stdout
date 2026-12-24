@@ -1,0 +1,10 @@
+== K12 forced-both controls 1: K=11 regression brute (D10 data) ==
+k11_brute_none: groups=6 total_found=92 total_nodes=6299 byte_identical=YES
+k11_brute_tuple: groups=6 total_found=92 total_nodes=3793 dmax=MAXA-g OK byte_identical=YES
+== K12 forced-both controls 2: K=11 deterministic sample rerun ==
+k11_sample_rerun: 15/15 indices present, all byte_identical, nodes=151652
+== K12 forced-both controls 3: K=12 brute small m=14..24 rho<=4 ==
+k12_brute_small_m14_24_rho4: realizations=0 groups=0 engine_found=0 files_identical=YES
+== K12 forced-both controls 4: K12 deterministic sample rerun ==
+k12_sample_rerun: 14/15 indices present, all byte_identical, nodes=10582
+K12_FORCED_CONTROLS_PASSED

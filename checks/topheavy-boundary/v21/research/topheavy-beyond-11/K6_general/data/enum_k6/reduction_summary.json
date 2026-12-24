@@ -1,0 +1,37 @@
+{
+  "K": 6,
+  "d3gen": {
+    "cases": 433,
+    "p4": {
+      "0": 433
+    },
+    "sigs": 34
+  },
+  "d3mode": "exact",
+  "distinct_all_tuples": 237,
+  "eliminated": {
+    "cases": 161,
+    "d3_cases": 0,
+    "d3_sigs": 0,
+    "range_cases": 161,
+    "range_sigs": 6,
+    "sigs": 6
+  },
+  "nforced": 27,
+  "nnonforced": 34,
+  "nsigs": 61,
+  "range": {
+    "cases": 272,
+    "p4": {
+      "0": 272
+    },
+    "sigs": 28
+  },
+  "raw": {
+    "cases": 433,
+    "p4": {
+      "0": 433
+    },
+    "sigs": 34
+  }
+}

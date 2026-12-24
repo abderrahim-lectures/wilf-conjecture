@@ -1,0 +1,43 @@
+--- research/topheavy-beyond-10/K11/scripts/search_k11_gen.cpp	2026-12-23 11:25:49.179726215 +0000
++++ research/topheavy-beyond-11/K12_nonforced/scripts/search_k12_gen.cpp	2026-12-24 06:20:39.736518786 +0000
+@@ -1,6 +1,7 @@
+ // General exact sequential branch-and-bound search for concentrated depth-4
+-// K=11 realizations (generalized from the K=10 engine search_k10_gen.cpp; same
+-// inherited pruning rules with K=11 constants) with prescribed signature
++// K=12 realizations (generalized verbatim from the K=11 engine
++// search_k11_gen.cpp; same inherited pruning rules with K=12 constants;
++// K selectable via ENGINE_K env for K=11 regression control) with prescribed signature
+ // (alpha2,alpha3,alpha4), rho, p4,
+ // allowing pair collisions / absorbed pair sums / bad high pair sums with
+ // exact pair-loss budget dmax. Exact integer arithmetic only.
+@@ -624,12 +625,15 @@
+                 allowMap[{cat,aa,bb,cc,rr,dd}].push_back({uu,vv,ww});
+             }
+         }
++        int Kmain=12;
++        { const char* ek=getenv("ENGINE_K"); if(ek && *ek) Kmain=atoi(ek); }
++        string casetag="CASE"+to_string(Kmain);
+         set<string> done;
+         {
+             ifstream old(outfile);
+             string line;
+             while(getline(old,line)){
+-                if(line.rfind("CASE11 ",0)==0 && line.find("CAPPED")==string::npos){
++                if(line.rfind(casetag+" ",0)==0 && line.find("CAPPED")==string::npos){
+                     istringstream iss(line); string tag; int aa,bb,cc,de,rr,dd;
+                     iss>>tag>>aa>>bb>>cc>>de>>rr>>dd;
+                     done.insert(to_string(aa)+" "+to_string(bb)+" "+to_string(cc)+" "+to_string(de)+" "+to_string(rr)+" "+to_string(dd));
+@@ -652,10 +656,10 @@
+             auto kv=allowMap.find({cat,a2,a3,a4,rho,p4});
+             vector<array<int,3>> al;
+             if(kv!=allowMap.end()) al=kv->second;
+-            CaseResult r=run_case(11,a2,a3,a4,def,rho,p4,dmax,cap,al);
+-            out << "CASE11 " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
++            CaseResult r=run_case(Kmain,a2,a3,a4,def,rho,p4,dmax,cap,al);
++            out << casetag << " " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
+                 << " dmax=" << dmax << " nodes=" << r.nodes << " leaves=" << r.leaves << " found=" << r.found << " D=[";
+-            for(int i=0;i<=11;i++) out << (i?"," : "") << r.depth[i];
++            for(int i=0;i<=Kmain;i++) out << (i?"," : "") << r.depth[i];
+             out << "]" << (r.capped?" CAPPED":"") << "\n";
+             out.flush();
+             processed++;

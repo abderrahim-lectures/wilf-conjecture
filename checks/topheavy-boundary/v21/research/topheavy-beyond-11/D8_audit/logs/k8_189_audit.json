@@ -1,0 +1,300 @@
+{
+  "allowed_sha": "7e8d31ee6fd5db91411b7ec46bb3236bdf19ac8f648e529cd921da0e475ed34f",
+  "canonical_sha": "b266af75d4c84aba3f867cebc1e6eac8c20cd3e9be0f09aa696004a65cef095c",
+  "capped": 0,
+  "cases_sha": "d844705f2f684ed16d2bf83dc7fe2f0879a3dda6b62096b8f04181c0acf2f6f5",
+  "complete": true,
+  "d3gen": 4963,
+  "forced": 191,
+  "found": 0,
+  "inputs_sha": {
+    "allowed_k8.txt": "00fbd4ab3db8399ca376f259ad5a36a1b8379419a05c4d415b397606eca10cd6",
+    "cases_k8.txt": "3e329673f84995fc53cbf6706963713bca160397ca30c0c87b5abf4ee2581c54",
+    "k8_forced191.txt": "3c850a799508aa982e0cf59946cb0c5822b10c1cf24723052b767f2264be8140",
+    "k8_nonforced224.txt": "c1fa85002e6da60cd07eb6068f434d6d5cc66e9d28e084617c0f1df0e74486f1",
+    "k8_open_canonical.txt": "e8c4cf1ff1cf4e69dc9d1fe73a0185d08e592bb153f1298463f5188087951486",
+    "k8_remaining35_valid.txt": "3043a9e911c840ee443769c59e58cd871c67583ba8e88ce7239531e3828a3605",
+    "k8_trans_valid_all.out": "4da841f2fb8d020b0519b8579b5771e4f1bdba2f5cb5e2103007d67e7fe4dd7d",
+    "k8_witnesses_canonical.txt": "79e71c331ea4c5a7ef9b6711710843a8534751e167c5afe32497497a2e450788",
+    "sols_k8.txt": "a3c8174279895a49d33018b0de0f2b549dfc2ca6c1f41a32c05a4acc62686e2d"
+  },
+  "leaves": 0,
+  "nodes": 33195,
+  "nonforced": 224,
+  "nsol": 505407,
+  "p4_range": {
+    "0": 3932,
+    "1": 36
+  },
+  "p4_raw": {
+    "0": 4843,
+    "1": 120
+  },
+  "range_cases": 3968,
+  "range_sigs": 171,
+  "raw": 4963,
+  "residual": 0,
+  "search_cases": 3968,
+  "shards_detail": [
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1088,
+      "residual": 0,
+      "sha256": "deb50b4e85fee4e108bded1e16d249c6637336e7fd4e4b4c5fb02537b98b513c",
+      "shard": 0
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1118,
+      "residual": 0,
+      "sha256": "15cf2777ac43e053bff7c412da2c3e9f593b477c8d0f8bb2dda0db3ed9767a85",
+      "shard": 1
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1134,
+      "residual": 0,
+      "sha256": "d2e99a0f747c054da82bd527aad3c494cf89739835fb21db8a819c6f8ae52c1b",
+      "shard": 2
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1058,
+      "residual": 0,
+      "sha256": "016f6fecdea1f79e282bb3dd7183f03faf19432f043974cfcf964cb2692ea2b5",
+      "shard": 3
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 997,
+      "residual": 0,
+      "sha256": "9b6b02fb1f1e1efda95356a4e26bfe9fbbb621a98840961d7e2a170018a78820",
+      "shard": 4
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1059,
+      "residual": 0,
+      "sha256": "3652c3a7a9eae62828ac89b107afd86a77fbfdebe2e1df604a5a5931f341531b",
+      "shard": 5
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1071,
+      "residual": 0,
+      "sha256": "d9d787dcb8ef1119a4ca49cbb64849b6632451a026b5f2e72a905d011ec24602",
+      "shard": 6
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1132,
+      "residual": 0,
+      "sha256": "b6b82c6fd689ac86c55e5ebcbd259cc7fe6ffc4e170ff0f38f909a01d8166dde",
+      "shard": 7
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1156,
+      "residual": 0,
+      "sha256": "75aef26a96b929e017e0c9e741027675082e34d429426982c6e36726e116f839",
+      "shard": 8
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 997,
+      "residual": 0,
+      "sha256": "17ba94478d4178375079f10db03e200152b3e2ba282cc59f24cccc4de6d19ed0",
+      "shard": 9
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1034,
+      "residual": 0,
+      "sha256": "77d0e111af2548633e3ef7463559c6f9f1df9f206689eb9c8dd235c3f5539698",
+      "shard": 10
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1000,
+      "residual": 0,
+      "sha256": "196d5390b887f61aa31f1da2a884947f662a12ab0c033e5fe0d8fc74d134aacd",
+      "shard": 11
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1022,
+      "residual": 0,
+      "sha256": "e2a1d6fea2fefb39d252f034f3a3bed40cfb8ea829caa0e3c8f6fbdd95df07c6",
+      "shard": 12
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1062,
+      "residual": 0,
+      "sha256": "6a4450024dc5e826bcfb3ca3972fb89a95791ec40e918364ce308d10e8541bd4",
+      "shard": 13
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1046,
+      "residual": 0,
+      "sha256": "9987af4cb284c5c37a8aa525e2343cfed926f34d5a2183e532201c885d039cbb",
+      "shard": 14
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1096,
+      "residual": 0,
+      "sha256": "83ccd2f3ae65eff99ad2a48429bccd0556de49585be0902f219384a5b8711889",
+      "shard": 15
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 987,
+      "residual": 0,
+      "sha256": "33955b992a638038dd7f57f65859b869d1ea04f9c5da01ac1345c08dc745844b",
+      "shard": 16
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 885,
+      "residual": 0,
+      "sha256": "a4bcded7c5308f8c7d562bd72324d56b3d656693f813cd2cf6cbeaa3798fe264",
+      "shard": 17
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 829,
+      "residual": 0,
+      "sha256": "749bd73f282d95040bf9463b12090d7e4ccd2a999f7969f86165ac5cc3e0f42b",
+      "shard": 18
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 883,
+      "residual": 0,
+      "sha256": "e440bf57159fbc56341255e837f1c24849d7cfb9820fdc49aebf38bae2a110d8",
+      "shard": 19
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 949,
+      "residual": 0,
+      "sha256": "e909e0321b10b2440b692e0c4e6b9f35251cca70e97afafcac7dcc493bcda807",
+      "shard": 20
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 986,
+      "residual": 0,
+      "sha256": "cbdb7f2647381879508c3c1df912d4fcc96e5d50345dd53529979e1123a5c240",
+      "shard": 21
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 958,
+      "residual": 0,
+      "sha256": "53e0bffa56e4294b28685d37139b95bf8a07fc34c8fc54606e606b55fab63abb",
+      "shard": 22
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1016,
+      "residual": 0,
+      "sha256": "48af49c03be3609b48888fcc62ff3eac04a0ba22f7c5a1f749ace7ef4d9d34e6",
+      "shard": 23
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 990,
+      "residual": 0,
+      "sha256": "536f5160998778460fdd081963ba9f2ae6c32318353283b630a319650d12267f",
+      "shard": 24
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 975,
+      "residual": 0,
+      "sha256": "076a8ede388bda7fc91f8048fa1aa50df81d50c8fef15d17e62e57f086887970",
+      "shard": 25
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 995,
+      "residual": 0,
+      "sha256": "e5f4531d7098a79b05b06f1f7bddaa64d44ad50745f488ff3f4849c8899afef9",
+      "shard": 26
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 986,
+      "residual": 0,
+      "sha256": "ffe120850412443e9bed0d7f0510ac7b515f2ad102681603c0e0c71d53f677c0",
+      "shard": 27
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1055,
+      "residual": 0,
+      "sha256": "40b5e743a8fb7c64771c4621956e6a15daa34e3559920b1400a00c84a8a6ac05",
+      "shard": 28
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1201,
+      "residual": 0,
+      "sha256": "7097dc0788415be10f91d6c4784062d7f6a0be2a3277e5a55e12357413da7710",
+      "shard": 29
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1227,
+      "residual": 0,
+      "sha256": "c9b7ace9e80ae8269a6091a9d62ae5b8c126e655dc5d9bc2012b1103eb1c8003",
+      "shard": 30
+    },
+    {
+      "done": 124,
+      "expected": 124,
+      "nodes": 1203,
+      "residual": 0,
+      "sha256": "d64616d17f8935567047d342ae9d3d324dec4999f8053a531fbe1fc1b8921603",
+      "shard": 31
+    }
+  ],
+  "signatures_total": 415,
+  "status": "K8_189_D8_AUDIT_PASSED",
+  "target189": 189,
+  "unique_completed": 3968
+}

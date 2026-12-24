@@ -1,0 +1,21 @@
+# Exact commands executed (from research/topheavy-beyond-11/D8_q4_L35)
+g++ -O3 -std=c++17 -o build/search_q4 src/search_q4.cpp
+/usr/bin/time -p python3 src/enum_signatures.py 4 35 work/q4_L35_sigs.txt
+gzip -c work/q4_L35_sigs.txt > data/q4_L35_sigs.txt.gz
+/usr/bin/time -p python3 src/run_indep_enum.py 4 35 work/indep_sigs.txt
+cmp -s work/indep_sigs.txt work/q4_L35_sigs.txt
+/usr/bin/time -p python3 src/gen_farkas.py work/q4_L35_sigs.txt 4 data/q4_L35_farkas.jsonl.gz data/q4_L35_survkeys.jsonl
+python3 src/filter_surv.py 4 work/q4_L35_sigs.txt data/q4_L35_survkeys.jsonl data/q4_L35_lp_surv.txt
+/usr/bin/time -p python3 src/sharp_filter_cell.py 4 data/q4_L35_lp_surv.txt q4_L35
+/usr/bin/time -p python3 src/width_lp_q4.py --cells 4:35
+/usr/bin/time -p python3 src/run_search.py build/search_q4 4 1 data/q4_L35_width_feasible.txt results/search_shards results/search_canonical.log --shard-size 40 --summary-json results/search_summary.json
+/usr/bin/time -p python3 src/check_rep_bound.py data/q4_L35_width_feasible.txt
+./build/search_q4 4 0 0 6948 data/q4_controls_exhaustive_m5_m10.txt > results/controls_mode0.log
+./build/search_q4 4 1 0 6948 data/q4_controls_exhaustive_m5_m10.txt > results/controls_mode1.log
+./build/search_q4 4 0 0 500 data/q4_controls_random_m11_40.txt > results/controls_random_mode0.log
+./build/search_q4 4 1 0 500 data/q4_controls_random_m11_40.txt > results/controls_random_mode1.log
+bash run_all.sh --saved-only
+bash run_all.sh
+# Timings (wall, shared VM): enum 103.9s; indep enum 97.7s; LP gen 176.7s; filter 0.03s;
+# sharp 15.8s; width 8.6s; search 380.5s; rep bound 0.14s; controls 4x ~8s total;
+# saved-only verifier 52.5s; full verifier 577.3s.

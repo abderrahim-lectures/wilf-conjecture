@@ -1,0 +1,59 @@
+== K12 forced-both verifier A: source/binary audit ==
+source_sha=34734fa13b5f88e431fc68b7882f373e43b73f34cf6e0e30200b96c89c0f8c1c binary_sha=0a9764b4771850dfb3fe03e3ac3f062fe6a03b96c61ee103b6622396cc2adbc1 d10_src_sha=129806a2079b7b5511a6b5c7ee936f561e07890ff16a877de642fe70359e72a2 diff_sha=74637383eb584006bcb0cd7e42ceccaddfee0d443de01792f204d78bc7e84ca5
+== K12 forced-both verifier B: canonical data audit ==
+data hashes pinned and byte-identical to D10 originals: 8 files
+cases=116858 sigs=2037 allowed_lines=2122287 groups=116858 max_group=200 dmax=0 all
+canonical search-ready cases sha256=3b3f951bdd8b32686fe6439b4d1ed3c6bca33a035fd4b5f1bfe6920a644e5e18 (rebuilt byte-identical)
+== K12 forced-both verifier C: shard outputs ==
+shard 00: 2379/2435 residual=56 nodes=12379794 capped=0 complete=NO sha256=4d9c7c9dc6873c1fc78d22c2f90b632a27c39146f46a90a919d35afdee65c808
+shard 01: 2181/2435 residual=254 nodes=1135165 capped=0 complete=NO sha256=37e4a632c55e681050941d84e8f402c35c28df61a02e0f88435aeead09a7ec0c
+shard 02: 2181/2435 residual=254 nodes=1123202 capped=0 complete=NO sha256=7a6feb747dba41525b18088293286274914a8280477915c26f7e444fb0100caf
+shard 03: 2181/2435 residual=254 nodes=1135082 capped=0 complete=NO sha256=01061b123f540dfd564c3fcb942e1ac38e811f7cf5804d5a93371642c59659ba
+shard 04: 2181/2435 residual=254 nodes=1143696 capped=0 complete=NO sha256=709804747588dc2285ecd5b2ab7c44c5001916ae6c131a5e33acfa9226580997
+shard 05: 2181/2435 residual=254 nodes=1128312 capped=0 complete=NO sha256=2931dfc72a718846e6660f9032779989f39e0e70968e475571b3314b21af3d00
+shard 06: 2181/2435 residual=254 nodes=1119408 capped=0 complete=NO sha256=a3cf649f84f79b9946b13e8884e5647219588cdfaec944a3f01bf4bdb17c8ff6
+shard 07: 2180/2435 residual=255 nodes=1118068 capped=0 complete=NO sha256=917fcbd2a5d35e7037de8b49be338bab1edba38c6e74df70a734ed008472f99c
+shard 08: 2180/2435 residual=255 nodes=1109667 capped=0 complete=NO sha256=c1d8afca50e7d5afb65e77fb0c9e7d56c6018fef88e125393d7dbd3c07a9cc32
+shard 09: 2180/2435 residual=255 nodes=1118392 capped=0 complete=NO sha256=325d4bc6cbe4dcda22cf3b9701d3ce22a292891ef81d1b03e4ff001dec839f98
+shard 10: 2180/2435 residual=255 nodes=1120140 capped=0 complete=NO sha256=94517668ffb5d1c4842d984fd409abc17139f43a4b5a2b3b8c8cc198d2d2fed3
+shard 11: 2180/2435 residual=255 nodes=1109537 capped=0 complete=NO sha256=ecc55c4d6b5970b9b825ea8357ff5f52ffad54e10f2055c7fedbe1d426d52f82
+shard 12: 2180/2435 residual=255 nodes=1107949 capped=0 complete=NO sha256=dd938fea68a26ab7f81ad555a4156d7a5152b8d9c6b3c478355e7a5779bff538
+shard 13: 2180/2435 residual=255 nodes=1117856 capped=0 complete=NO sha256=18a66820d01ec3738cbc158b0c91c05335a3010043b3f0c2d7ed68f4dffa7b24
+shard 14: 2180/2435 residual=255 nodes=1123363 capped=0 complete=NO sha256=b359bd946a24b80c7c7758de75bcf05fc9f6a336370b546ac5b06c5cc7840f5b
+shard 15: 2180/2435 residual=255 nodes=1125281 capped=0 complete=NO sha256=35ab03437484cc1e92b78a90d77d95151188727a4bd4133d2337f8e5fce89be4
+shard 16: 2180/2435 residual=255 nodes=1129667 capped=0 complete=NO sha256=c9259c458eb90cf5a3027de954a81322f43d48031771e0449bb068a8bec0b77a
+shard 17: 2180/2435 residual=255 nodes=1137665 capped=0 complete=NO sha256=d05c31e20200ef75d20b166bd456194087fddccd2acc582d38e386015264789c
+shard 18: 2180/2435 residual=255 nodes=1144605 capped=0 complete=NO sha256=7da15097320579af71c6b5c114698b0cae0f982f18b2f9194d4d19172e9c3c58
+shard 19: 2180/2435 residual=255 nodes=1149842 capped=0 complete=NO sha256=1f6a6422f0f9438902d9f230c2e67f0b903900f0acb2b4ab6c8125a5144c26e5
+shard 20: 2180/2435 residual=255 nodes=1110429 capped=0 complete=NO sha256=1db3eec00933c08385622e955d805144381432489c9aa7b6a46ba34b4dab2773
+shard 21: 2180/2435 residual=255 nodes=1116097 capped=0 complete=NO sha256=af1fc48d5707ead4ec7eb58cdb7c7f7c7cd336c6d5d53300832be97ee9880d2d
+shard 22: 2180/2435 residual=255 nodes=1125660 capped=0 complete=NO sha256=572f79d5464ce2cf58723a4e34a7a711172377fa3eb68c5bb1e54ca1c29c936e
+shard 23: 2180/2435 residual=255 nodes=1113538 capped=0 complete=NO sha256=3d9476ef8c6c12ea688aaa87a787cf6972954fcfdbc761e01f4b0e66b55d8046
+shard 24: 2180/2435 residual=255 nodes=1098191 capped=0 complete=NO sha256=7ec3266b1f8332df51bfd4e2b474dc0aa9160042f00c819d84fce834b1917b44
+shard 25: 2180/2435 residual=255 nodes=1097128 capped=0 complete=NO sha256=c19b70c8f5bdff6e835e6d2c397f5d9ed71322d7a72c1e65a18aba20eb6706cd
+shard 26: 2180/2434 residual=254 nodes=1095378 capped=0 complete=NO sha256=25d9579554e55b07529bd3911cd208eab7628ad27d9d6fce884c5a58857ee260
+shard 27: 2180/2434 residual=254 nodes=1106617 capped=0 complete=NO sha256=bd4942fdaa8e43e020b8fcb12b1b07e82e4d17750ea110ab4069868f351ca274
+shard 28: 2180/2434 residual=254 nodes=1108095 capped=0 complete=NO sha256=3d6b047c7b35f0a0c1b63caef0fa1ed913f38ecd0dd33b0c3b972246365234ec
+shard 29: 2180/2434 residual=254 nodes=1108344 capped=0 complete=NO sha256=8ffa494566620dee06974e4becb6f4df2822b8ba2576cfda3b1f6e32cc43151f
+shard 30: 2180/2434 residual=254 nodes=1116704 capped=0 complete=NO sha256=08632a2ea99fe021c2b2accc30661099add1cf676c1612f24cd55d49868eff2c
+shard 31: 2180/2434 residual=254 nodes=1120710 capped=0 complete=NO sha256=98e6d8e6d3e48aa023f9604f27539c265f714d9f76afe9033df07da2928ce796
+shard 32: 2180/2434 residual=254 nodes=1083326 capped=0 complete=NO sha256=36cf41f1edcd78cf6453eef0d118b448a0ba89ef3fa3a0208b5e409b1fc9098f
+shard 33: 2180/2434 residual=254 nodes=1074227 capped=0 complete=NO sha256=7e9d748312380c7cc4c156fbe91526950517ff9dd55222202a2d54bb0cb32465
+shard 34: 2180/2434 residual=254 nodes=1084979 capped=0 complete=NO sha256=c794ed3aa366d1688640b1cb2e02dd12b31624f348d6a660bd602cdf59e2f3c3
+shard 35: 2180/2434 residual=254 nodes=1086400 capped=0 complete=NO sha256=69abcbaed60767a2559800be9900ad925ddfbfbc7e78ab676d42bdd694b074ae
+shard 36: 2180/2434 residual=254 nodes=1082198 capped=0 complete=NO sha256=496c1e22cd145c8d52841dfff7bd86196a69e45e704753892d344639c03adad2
+shard 37: 2180/2434 residual=254 nodes=1089438 capped=0 complete=NO sha256=f6405d4376931119ed4d0513ae3412e78e91100a0e0a4b0d4948352484a13fc0
+shard 38: 2180/2434 residual=254 nodes=1096772 capped=0 complete=NO sha256=8f6e1fe5bbb800bcae920c34a84c19546ff2e4a8951a1245afb9bc31fd93c1ba
+shard 39: 2180/2434 residual=254 nodes=1098442 capped=0 complete=NO sha256=a2c459538ae0eb28ffc3b8c4bde99153d6395539cfbcfce486610f545e713f68
+shard 40: 2180/2434 residual=254 nodes=1101585 capped=0 complete=NO sha256=246644c9b0787bb3933d1d18766a7eb5b8f750cd40799796dca717c95d93c6b7
+shard 41: 2180/2434 residual=254 nodes=1097189 capped=0 complete=NO sha256=021224cbf22b2483d5eb249551351b9eacd315a64e08cf381aec954b8e1ee855
+shard 42: 2180/2434 residual=254 nodes=1104986 capped=0 complete=NO sha256=a2b41ad598fb398f2871a1f2423745a8c2bf6143e2cb2016dc8b8e3ba26b36a8
+shard 43: 2180/2434 residual=254 nodes=1111148 capped=0 complete=NO sha256=9390a39f98d263102baf435e4864936957af8f9e54e70b5646275908f5a7ce88
+shard 44: 2180/2434 residual=254 nodes=1104751 capped=0 complete=NO sha256=4c2c229963e09b011ea2654d6154c91f518b923666431503440543031d86d73d
+shard 45: 2180/2434 residual=254 nodes=1110680 capped=0 complete=NO sha256=f168d65eb4b206ecdd1ccb8e3a88ee2ba0777b4c74fe79d778692539ff742d9a
+shard 46: 2180/2434 residual=254 nodes=1117741 capped=0 complete=NO sha256=1f9ce602ea8468564f53e7c2d1ee3c43e75edb1fce78d98adf1ab215039fccd3
+shard 47: 2180/2434 residual=254 nodes=1122596 capped=0 complete=NO sha256=88969696b4c2a72ebb2cb885841823a4c857da2d94b97b35c7a428fc328ff06e
+wall: unique_completed=104845 residual=12013 nodes=64660040 leaves=0 found=0 capped=0 duplicates=0 foreign=0
+shard_coverage: num_shards=48 complete_shards=0 partial_shards=48 untouched_shards=0
+canonical_case_order_sha256=ba7be51ba416e8ca012f91f2b2fc940ff734db31a615a2fcd8f8be9c8275f9b8 (completed lines in canonical case order)
+K12_FORCED_WALL

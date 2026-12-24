@@ -1,0 +1,26 @@
+# Exact commands executed (from research/topheavy-beyond-11/D8_q4_L39)
+g++ -O3 -std=c++17 -o build/search_q4 src/search_q4.cpp
+/usr/bin/time -p python3 src/enum_signatures.py 4 39 work/q4_L39_sigs.txt
+gzip -c work/q4_L39_sigs.txt > data/q4_L39_sigs.txt.gz
+/usr/bin/time -p python3 src/run_indep_enum.py 4 39 work/indep_sigs.txt
+cmp -s work/indep_sigs.txt work/q4_L39_sigs.txt
+/usr/bin/time -p python3 src/gen_farkas.py work/q4_L39_sigs.txt 4 data/q4_L39_farkas.jsonl.gz data/q4_L39_survkeys.jsonl
+python3 src/filter_surv.py 4 work/q4_L39_sigs.txt data/q4_L39_survkeys.jsonl data/q4_L39_lp_surv.txt
+/usr/bin/time -p python3 src/sharp_filter_cell.py 4 data/q4_L39_lp_surv.txt q4_L39
+/usr/bin/time -p python3 src/width_lp_q4.py --cells 4:39
+# resumable exact search: two 3480s calls completed shards 0-57 and 58-67; shard 68 run directly:
+/usr/bin/time -p python3 src/run_search.py build/search_q4 4 1 data/q4_L39_width_feasible.txt results/search_shards results/search_canonical.log --shard-size 40 --resume --summary-json results/search_summary.json
+/usr/bin/time -p ./build/search_q4 4 1 2720 2733 data/q4_L39_width_feasible.txt > logs/shard68_direct.log
+cp logs/shard68_direct.log results/search_shards/shard_68_2720_2733.log
+python3 src/run_search.py build/search_q4 4 1 data/q4_L39_width_feasible.txt results/search_shards results/search_canonical.log --shard-size 40 --resume --summary-json results/search_summary.json
+/usr/bin/time -p python3 src/check_rep_bound.py data/q4_L39_width_feasible.txt
+./build/search_q4 4 0 0 6948 data/q4_controls_exhaustive_m5_m10.txt > results/controls_mode0.log
+./build/search_q4 4 1 0 6948 data/q4_controls_exhaustive_m5_m10.txt > results/controls_mode1.log
+./build/search_q4 4 0 0 500 data/q4_controls_random_m11_40.txt > results/controls_random_mode0.log
+./build/search_q4 4 1 0 500 data/q4_controls_random_m11_40.txt > results/controls_random_mode1.log
+bash run_all.sh --saved-only
+# Node totals: shards 0-57 = 3,401,555,610; shards 58-67 = 3,995,925,939;
+# shard 68 = 651,669,773; total = 8,049,151,322. All leaves=valid=found=0.
+# Timings (wall, shared VM): enum 183.9s; indep enum 191.3s; LP gen 228.0s; sharp 22.2s;
+# width 15.2s; shard68 direct 1009.3s; search total ~7977s (two 3480s calls hit per-call
+# wall limit after saving 58 and 68 complete shards, resumed); saved-only verifier 154.7s.
