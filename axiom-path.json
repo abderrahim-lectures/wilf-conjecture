@@ -22331,7 +22331,7 @@
    "kind": "theorem",
    "status": "proved",
    "name": "Profile-forcing pruning lemma: p_1=1 and p_2...p_ceil(q/3)=0 forces a2>(c+m)/3",
-   "statement": "Let S be a proper numerical semigroup of depth q=ceil(c/m)>=2 and profile p_j=|P cap I_j| (1<=j<=q-1). Put K=ceil(q/3)=floor((q+2)/3). If p_1=1 and p_2=...=p_K=0, then a_2>(c+m)/3. Proof: m is the unique primitive in I_1, so every primitive other than m lies at level j>=K+1 and a_2>=(K+1)m-rho; since 3(K+1)>=q+3, 3a_2>=3(K+1)m-3rho>(q+1)m-rho=c+m because 2m>2rho. For q=1 every proper semigroup is {0} union [m,inf) and a_2=m+1>(c+m)/3. Consequently in the complementary branch a_2<=(c+m)/3 one has NOT(p_1=1 and p_2=...=p_K=0), the level lambda of a_2 satisfies 1<=lambda<=K, q>=3, and c>=2m+3. Exact verifier research/large-second-generator/verify_pruning_lemma.py (certificate_pruning.json): algebra q=2..400; 699 profile-forced genus<=13 semigroups, 0 violations; 344 complementary genus<=13 semigroups all satisfy q>=3, lambda<=K, c>=2m+3; identity c=n ell+q p_q-W_0 and completion inequality hold on all 2,413 proper genus<=13 semigroups (0 failures).",
+   "statement": "Let S be a proper numerical semigroup of depth q=ceil(c/m)>=2 and profile p_j=|P cap I_j| (1<=j<=q-1). Put K=ceil(q/3)=floor((q+2)/3). If p_1=1 and p_2=...=p_K=0, then a_2>(c+m)/3. Proof: m is the unique primitive in I_1, so every primitive other than m lies at level j>=K+1 and a_2>=(K+1)m-rho; since 3(K+1)>=q+3, 3a_2>=3(K+1)m-3rho>(q+1)m-rho=c+m because 2m>2rho. For q=1 every proper semigroup is {0} union [m,inf) and a_2=m+1>(c+m)/3. Generalized first-level criterion (accepted m1): if p_1=1 and k=min{j>=2:p_j>=1} then a_2>=km-rho, so (3k-q-1)m>2rho (or equality with rho=0) forces branch (L); if p_1>=2 and (5-q)m<=2rho (automatic for q>=5) then a_2<(c+m)/3. Consequently in branch (S), NOT(p_1=1,p_2=...=p_K=0), level(a_2)<=K, q>=3, c>=2m+3. Exact verifier research/large-second-generator/verify_pruning_lemma.py (certificate_pruning.json): algebra q=2..400; 699 profile-forced genus<=13 semigroups 0 violations; generalized m1 criterion 0 violations; 344 complementary genus<=13 semigroups all satisfy q>=3, lambda<=K, c>=2m+3; identities and completion on all 2,413 proper genus<=13. Accepted m1 verifier: 33,281 proper genus<=18 semigroups, 586,044 checks, 647-profile scan of 1,804 static JSONs, 0 failures.",
    "depends_on": [
     "def_W0",
     "conj_wilf"
@@ -22345,7 +22345,7 @@
    "kind": "proposition",
    "status": "proved",
    "name": "Complementary branch a2<=(c+m)/3: upper bound and completion relation",
-   "statement": "Under a_2<=(c+m)/3 one has a_2 <= ((q+1)m-rho)/3 = (c+m)/3. With c=n ell+q p_q-W_0 (since d_q=m-p_q) and m=d_q+p_q this upper bound equals (n ell+d_q+(q+1)p_q-W_0)/3. Since a_2>=m+1, the branch implies c>=2m+3 and q>=3. In a minimal counterexample W<0 in branch (S), W_0<0 and the completion inequality fails strictly: p_q(ell-q)<-W_0=c-n ell-q p_q, equivalently c>e ell. Exact identity checks c=n ell+q p_q-W_0 and W=W_0+p_q(ell-q), plus q>=3, lambda(a_2)<=ceil(q/3) and c>=2m+3 in branch (S), are verified on all genus<=13 semigroups and explicit witnesses in research/large-second-generator/verify_pruning_lemma.py and verify_branch_split.py.",
+   "statement": "Under a_2<=(c+m)/3 one has a_2 <= ((q+1)m-rho)/3 = (c+m)/3. With c=n ell+q p_q-W_0 (since d_q=m-p_q) and m=d_q+p_q this upper bound equals (n ell+d_q+(q+1)p_q-W_0)/3. Since a_2>=m+1, the branch implies c>=2m+3 and q>=3. In a minimal counterexample W<0 in branch (S), W_0<0 and the completion inequality fails strictly: p_q(ell-q)<-W_0=c-n ell-q p_q, equivalently c>e ell. Exact identity checks c=n ell+q p_q-W_0 and W=W_0+p_q(ell-q), plus q>=3, lambda(a_2)<=ceil(q/3) and c>=2m+3 in branch (S), are verified on all genus<=13 semigroups and explicit witnesses in research/large-second-generator/verify_pruning_lemma.py and verify_branch_split.py. Further exact consequences (accepted m1): n>=2, a2 in P cap L, a2>=m+1>=e+1, (q-2)m>=rho+3; failure W<0 gives ell>q, p_q<=P_max=floor((-W0-1)/(ell-q)) and 3a2<=((q+1)(n ell+rho-W0))/q+(q+1)P_max-rho; lower bounds a2>=c-m(ell-q) and ell>=q+ceil((2c-m)/(3m))>=q+ceil((2q-2)/3), with order>=3 refinement ell>=q+ceil(2(c-m)/(3m))+ceil((c-2m)/(3m))>=q+ceil((2q-3)/3)+ceil((q-2)/3).",
    "depends_on": [
     "thm_lsg_pruning_lemma",
     "def_W0"
@@ -22373,7 +22373,7 @@
    "kind": "proposition",
    "status": "proved",
    "name": "Sharpness of the quadratic threshold and equality classification for Prop 2.2(b)",
-   "statement": "Exact threshold and boundary examples (research/large-second-generator/verify_sharpness.py, certificate_sharpness.json). T(e)=(8/25)e^2+(1/5)e-5/4 is strictly increasing for e>=10; T(10)=131/4=32.75, T(11)=3967/100=39.67, T(12)=4723/100=47.23. Explicit additive-basis semigroups S(R)=<m> union {2m+r: r in R> (R+R=Z/mZ, 0 notin R) satisfy e=1+|R|, a2>=2m+1>(c+m)/3: (e,m)=(10,32) excess -3/4 W=228; (10,33) +1/4 W=164; (10,34) +5/4 W=182; (11,39) -67/100 W=323; (11,40) +33/100 W=194; (12,47) -23/100 W=427. Thus m=floor(T(e)) is attained at e=10,11,12 (hypothesis of Prop 4.6 saturated, W>0), and m=33 is the smallest integer multiplicity above T(e) for any e>=10 (attained at e=10). Boundary a2=(c+m)/3: smallest genus is 7 at <4,6,11> (m=4,c=14,q=4,rho=2,ell=7,W=7; Prop 2.1 fails, missing residue 1); smallest d=3a2-(c+m)=1 is genus 9 at <5,8,11,14> (a2=8,c=18); d=-1 at genus 6 <4,5>; d=2 at genus 6 <4,6,9>. Prop 2.2(b) equality m=e(e+1)/2 under a2>(c+m)/3 holds only for e=2: exhaustive residues for e=3..6 give 0 perfect A1 sets, and ordered-difference count (e-1)(e-2)<=m-1 fails for e>=7; actual equality family is all two-generated <3,a> with a>=4,3 not dividing a (e.g. <3,4>,<3,5>,<3,7>,..., W=0). Two-generated <m,a> satisfies a2>(c+m)/3 iff a(4-m)>1 (m=2 all; m=3 all a>=4; m>=4 complementary).",
+   "statement": "Exact threshold and boundary examples (research/large-second-generator/verify_sharpness.py, certificate_sharpness.json). T(e)=(8/25)e^2+(1/5)e-5/4 is strictly increasing for e>=10; T(10)=131/4=32.75, T(11)=3967/100=39.67, T(12)=4723/100=47.23. Explicit additive-basis semigroups S(R)=<m> union {2m+r: r in R> (R+R=Z/mZ, 0 notin R) satisfy e=1+|R|, a2>=2m+1>(c+m)/3: (e,m)=(10,32) excess -3/4 W=228; (10,33) +1/4 W=164; (10,34) +5/4 W=182; (11,39) -67/100 W=323; (11,40) +33/100 W=194; (12,47) -23/100 W=427. Thus m=floor(T(e)) is attained at e=10,11,12 (hypothesis of Prop 4.6 saturated, W>0), and m=33 is the smallest integer multiplicity above T(e) for any e>=10 (attained at e=10). Boundary a2=(c+m)/3: smallest genus is 7 at <4,6,11> (m=4,c=14,q=4,rho=2,ell=7,W=7; Prop 2.1 fails, missing residue 1); smallest d=3a2-(c+m)=1 is genus 9 at <5,8,11,14> (a2=8,c=18); d=-1 at genus 6 <4,5>; d=2 at genus 6 <4,6,9>. Prop 2.2(b) equality m=e(e+1)/2 under a2>(c+m)/3 holds only for e=2: exhaustive residues for e=3..6 give 0 perfect A1 sets, and ordered-difference count (e-1)(e-2)<=m-1 fails for e>=7; actual equality family is all two-generated <3,a> with a>=4,3 not dividing a (e.g. <3,4>,<3,5>,<3,7>,..., W=0). Two-generated <m,a> satisfies a2>(c+m)/3 iff a(4-m)>1 (m=2 all; m=3 all a>=4; m>=4 complementary). Extended Prop 2.2(b) (accepted m5): a2>=(c+m)/3 implies m<=e(e+1)/2 (proof: Ap minus {0} subset[0,c+m) and no summand m; at most two summands >=a2, count 1+(e-1)+C(e,2)=e(e+1)/2; holds on all 1,115 genus<=18 equality cases and fails at <4,5>). Boundary family S_k=<2k,3k> union [7k,inf) (k>=2, accepted m1): m=2k,c=7k,q=4,rho=k,ell=6,a2=3k=(c+m)/3,p=(1,1,0,2k-2),e=m,W0=k+4,W=5k, saturating a2=(c+m)/3 and ell=q+ceil((2c-m)/(3m)).",
    "depends_on": [
     "thm_lsg_branch_split",
     "check_lsg_s3_statements"
@@ -22387,13 +22387,28 @@
    "kind": "example",
    "status": "checked",
    "name": "Single-command exact verifier package for the large-second-generator campaign",
-   "statement": "bash research/large-second-generator/run_all.sh reruns verify_s3_statements.py, verify_branch_split.py, verify_pruning_lemma.py, verify_sharpness.py, verify_residual_map.py, verify_controls.py, checks all certificate JSON files and SHA256SUMS, and prints LSG_ALL_VERIFIERS_OK. All arithmetic is exact Python integer/Fraction; source SHA256 e03c460d6cff01f21373156d660ef976eb9ec0dd471aa0e72696dc9366c8819f.",
+   "statement": "bash research/large-second-generator/run_all.sh reruns verify_s3_statements.py (including errata/repair checks), verify_branch_split.py, verify_pruning_lemma.py, verify_sharpness.py, verify_residual_map.py, verify_controls.py, checks all certificate JSON files and SHA256SUMS, and prints LSG_ALL_VERIFIERS_OK. Accepted member verifiers (m1 verify_task3.py, m4 verify_matching.py, m5 verify_boundary.py, m7 verify_task1.py, m8 verify.py) were independently re-run by the coordinator with exit 0. All arithmetic is exact Python integer/Fraction; source SHA256 e03c460d6cff01f21373156d660ef976eb9ec0dd471aa0e72696dc9366c8819f.",
    "depends_on": [
     "check_lsg_s3_statements",
     "thm_lsg_branch_split",
     "thm_lsg_pruning_lemma",
     "thm_lsg_residual_exclusions",
-    "thm_lsg_sharpness"
+    "thm_lsg_sharpness",
+    "prop_lsg_s3_errata"
+   ],
+   "refs": [
+    "Spirito2017"
+   ]
+  },
+  {
+   "id": "prop_lsg_s3_errata",
+   "kind": "proposition",
+   "status": "proved",
+   "name": "Spirito S3 source errata and repaired Lemma 4.3 boundary",
+   "statement": "Exact source-slip checks (research/large-second-generator/verify_s3_statements.py, certificate_s3.json field errata; independently confirmed by accepted m7 verify_task1.py). (1) Lines 82-83 call c(S) the maximal gap; c=F+1 is in S and x<c+m for x in Ap(S,m) still holds. (2) Printed equality in formula (3), lines 280-281, fails at S=<4,6,7>, Apéry pair (6,7): |L_6|+|L_7|=2 while floor((c-6)/4)+1+floor((c-7)/4)+1=3 because c≡6 mod 4; the inequality |L_a|+|L_b|>=floor(c/m) and Prop 3.3 remain valid. (3) Lemma 4.3 proof's interior Lagrange point has y_0=-1/2 when beta_f=gamma_f (i=1,3,5, including worst case i=5); solving on the boundary y=0 gives f_min=alpha+b r, threshold constant C_boundary=-(1-alpha)(b+1-alpha)/(2b^2)=C_lemma+1/8, so the stated inequality with C_lemma holds with margin 1/8; the displayed fraction requires 2beta>gamma (satisfied in all six applications). (4) Equation (8) at mu=2nu equals nu^2[(2-zeta)^2-xi^2 nu], not (1-zeta)^2; values at nu=10 are negative for all six functions. (5) Printed l6 coefficients (q2 4/15, sigma 2/15) disagree with the source's own gamma bound at floor(theta)=5 (gamma>=1/3-2/(3*5)=1/5 -> q2 1/5, sigma 1/5); both sums equal 2/5 and give the same l'_6 and A=8/25; raw 2gamma(2beta-gamma) is 6/25 (or 64/225) <8/25, only the sigma-substitution gives 8/25. (6) Prop 4.9 literal 'lambda<45' is a PDF loss of lambda<4/5: the proof needs lambda^2<16/25 and 8/(25 lambda^2)>1/2 iff lambda<4/5, while lambda=45 gives 8/50625<1/2.",
+   "depends_on": [
+    "check_lsg_s3_statements",
+    "ref_Spirito2017"
    ],
    "refs": [
     "Spirito2017"
