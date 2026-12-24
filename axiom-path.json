@@ -21621,7 +21621,7 @@
    "kind": "example",
    "status": "checked",
    "name": "D8 independent verification of D10 saved-only and K11/K12 saved data",
-   "statement": "Coordinator/D8 ran bash research/topheavy-beyond-9/D10/run_all.sh --saved-only (exit 0, D10_RUN_ALL_PASSED; SHA256SUMS OK afterwards): K=10 43,906 cases / 5,087,243 nodes leaves=found=0 with 9/9 rerun byte-identical; K11 fresh-stream reproduction record 9a96d2f4... and six files byte-identical; K11 nonforced reduction re-derived 148,260->137,188->129,065 cases/2,586 sigs; K11 wall sample 101/101 cases 280,655 nodes zero; K12 internal consistency. D8 independent audit (research/topheavy-beyond-10/D8/scripts/audit_k11_k12.py, K11_K12_AUDIT_PASSED): all 14 K11/K12 data hashes + 7 D3 table hashes match; K11 4,015 sigs / 214,868 tuples / 55,857,478 raw solutions = 1,323 forced + 2,692 nonforced; K11 forced-both files 1,172 sigs / 46,687 p4=0 cases / 627,998 allowed lines (max 95), nonforced files 129,065 cases / 2,586 sigs / 2,016,823 allowed lines (max 169; p4 120,345/8,708/12); K11 independent Lemma 1-3 reduction matches D10 JSON. K12 7,824 sigs / 711,686 tuples / 234,358,112 raw solutions = 2,247 forced + 5,577 nonforced; saved K12 forced-both files 2,037 sigs / 116,858 cases (p4 0:116,345, 1:513) / 2,122,287 allowed lines (max 200); independent K12 nonforced reduction matches D10 JSON: raw 391,621 -> D3gen 362,823 -> range 348,219 cases / 5,421 sigs (p4 319,407/28,345/467). Recorded raw K12 stream SHA 70dd041b8436d0120351eac5b22d20458894e18f4088234b058bfe7e0d616b79 is audited as a claimed record only, NOT re-enumerated.",
+   "statement": "Coordinator/D8 ran bash research/topheavy-beyond-9/D10/run_all.sh --saved-only (exit 0, D10_RUN_ALL_PASSED; SHA256SUMS OK afterwards): K=10 43,906 cases / 5,087,243 nodes leaves=found=0 with 9/9 rerun byte-identical; K11 fresh-stream reproduction record 9a96d2f4... and six files byte-identical; K11 nonforced reduction re-derived 148,260->137,188->129,065 cases/2,586 sigs; K11 wall sample 101/101 cases 280,655 nodes zero; K12 internal consistency. D8 independent audit (research/topheavy-beyond-10/D8/scripts/audit_k11_k12.py, K11_K12_AUDIT_PASSED): all 14 K11/K12 data hashes + 7 D3 table hashes match; K11 4,015 sigs / 214,868 tuples / 55,857,478 raw solutions = 1,323 forced + 2,692 nonforced; K11 forced-both files 1,172 sigs / 46,687 p4=0 cases / 627,998 allowed lines (max 95), nonforced files 129,065 cases / 2,586 sigs / 2,016,823 allowed lines (max 169; p4 120,345/8,708/12); K11 independent Lemma 1-3 reduction matches D10 JSON. K12 7,824 sigs / 711,686 tuples / 234,358,112 raw solutions = 2,247 forced + 5,577 nonforced; saved K12 forced-both files 2,037 sigs / 116,858 cases (p4 0:116,345, 1:513) / 2,122,287 allowed lines (max 200); independent K12 nonforced reduction matches D10 JSON: raw 391,621 -> D3gen 362,823 -> range 348,219 cases / 5,421 sigs (p4 319,407/28,345/467). Recorded raw K12 stream SHA 70dd041b8436d0120351eac5b22d20458894e18f4088234b058bfe7e0d616b79 is audited as a claimed record only, NOT re-enumerated. Timeline note: at 2026-12-24 ~03:30 UTC two D10 data files (k11_nonforced_allowed.txt, k12_allowed_full.txt) were found absent after external cleanup; D8 restored both byte-identically to their pinned D10 SHA-256 values via D8/scripts/restore_d10_data.py (k11 copy from K11/data SHA f2572457...; k12_allowed_full re-derived from saved K12 data with exact SHA 3501a883...), after which D10 run_all.sh --saved-only and SHA256SUMS pass again.",
    "depends_on": [
     "check_tb9_d10_k11_k12_audit",
     "lem_tb9_k10_nonforced_bounds"
@@ -21734,6 +21734,76 @@
    ],
    "refs": [],
    "lean": "research/topheavy-beyond-10/K11/run_all.sh"
+  },
+  {
+   "id": "thm_tb10_K11_all4015_no_Wneg",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "All 4,015 K=11 concentrated depth-4 signatures admit no W<0 realization (m8/D5 + D8 audit)",
+   "statement": "K=11 concentrated depth-4 completely excluded for W<0. K=11 stream (stream SHA 9a96d2f4...): 55,857,478 SOL, 4,015 signatures = 1,323 forced-both + 2,692 nonforced, 214,868 tuples. Forced-both: bound A kills 141, sharp D3 kills 10 (D10 analyze_k D3_6 overestimate is a harmless superset; exact table additionally kills (5,68,270)), leaving 1,172 sigs / 46,687 p4=0 cases, all searched exactly in 16 shards: nodes=48,058,881, leaves=0, found=0, capped=0, canonical case-order SHA 50a3a3839d303b78b1b22604893371f6ba18b8812642e91de021f483542ea781. Nonforced: raw 148,260 cases / 2,692 sigs -> D3gen 137,188 / 2,641 -> range 129,065 cases / 2,586 sigs (19,195 cases / 106 sigs eliminated; p4 120,345/8,708/12; max allowed 169), all searched exactly in 32 shards: nodes=104,804,216, leaves=0, found=0, capped=0, canonical case-order SHA fcc049ac99346039aef1ab6022389c452cd6c8e9d166a2b1bfed586e382407b3. Total 175,752 cases, 152,863,097 nodes, zero leaves/found/capped, exact key coverage; audited engine source 129806a2... / binary 39655c20... byte-identical to D10. Controls: K=11 brute 6 groups/92 realizations nodes 6,299 (NONE) and 3,793 (tuple) byte-identical to D10; forced 15-case sample rerun 151,652 nodes exact; nonforced D10 101-case sample 280,655 nodes and 16-case sample rerun 326,532 nodes exact. D8 independent parsers confirm both complete. K=12 audit internal consistency only (raw stream NOT re-enumerated). Hence all 4,015 K=11 signatures admit no W<0 realization.",
+   "depends_on": [
+    "thm_tb10_K11_forced_no_Wneg",
+    "lem_tb9_k10_nonforced_bounds",
+    "check_tb10_d10_k11_k12_audit"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/K11/scripts/verify_k11_nonforced.py"
+  },
+  {
+   "id": "check_tb10_d5_k11_nonforced",
+   "kind": "example",
+   "status": "checked",
+   "name": "D8 exact verification of K=11 nonforced completion and full K11 package",
+   "statement": "D8 ran python3 research/topheavy-beyond-10/K11/scripts/verify_k11_nonforced.py --write-cert (exit 0, K11_NONFORCED_COMPLETE): 32 deterministic shards, 129,065/129,065 unique keys residual=0, nodes=104,804,216, leaves=0 found=0 capped=0; every CASE11 line checked for grammar/key-in-shard/def/rho/p4/dmax/D-array length 12 D0=1 sum=nodes; canonical case-order SHA fcc049ac99346039aef1ab6022389c452cd6c8e9d166a2b1bfed586e382407b3. D8 independent output audit (D8/scripts/audit_k11_outputs.py) independently confirms K11_FORCED_INDEPENDENT COMPLETE (46,687 keys, 48,058,881 nodes, canonical 50a3a383...) and K11_NONFORCED_INDEPENDENT COMPLETE (129,065 keys, 104,804,216 nodes, canonical fcc049ac...). Ran bash research/topheavy-beyond-10/K11/run_all.sh --saved-only (exit 0, K11_RUN_ALL_PASSED): forced/nonforced verifiers, D10 K11/K12 equivalence re-derivations, saved controls, manifest 292 entries (refreshed after verification logs for restored D10 data). Controls: K11_FORCED_CONTROLS_PASSED (brute 6/92 nodes 6,299/3,793 byte-identical to D10; 15-case rerun 151,652 nodes), K11_NONFORCED_CONTROLS_PASSED (sample101 280,655 nodes; 16-case rerun 326,532 nodes).",
+   "depends_on": [
+    "thm_tb10_K11_all4015_no_Wneg"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/K11/run_all.sh"
+  },
+  {
+   "id": "thm_tb10_K9_all941_no_Wneg",
+   "kind": "theorem",
+   "status": "proved",
+   "name": "All 941 K=9 concentrated depth-4 signatures admit no W<0 realization (m1/D1 + D8)",
+   "statement": "K=9 concentrated depth-4 completely excluded for W<0. All 13,434/13,434 unique reduced nonforced p4=0 cases (canonical cases SHA 35e2e9e6..., allowed SHA f959195c...) are complete in the 16 deterministic idx%16 shards (840 keys shards 0..10; 839 shards 11..15), with total nodes=12,625,360,209, leaves=0, found=0, capped=0, raw CASE9 lines=13,434, identical duplicate lines removed=0, all 16 shards complete; initial accepted snapshot 3,354 keys / 2,492,701,919 nodes (shard 11 complete), this campaign added 10,080 keys / 10,132,658,290 nodes with zero leaves/found throughout. Fixed exact driver search_k9_gen_resume.cpp SHA 9ad9c5b102d9805e9eb5d44b1a7a94a31ea67a5781a0f49963851e920604b6a7 (exact two-line parser fix vs pristine search_k9_gen.cpp SHA 0dc48b90...), binary SHA fa299d44...; crash-safe atomic prefix-preserving commits; controls deterministic recompile byte-identical, fixed-vs-pristine resume control (pristine appends duplicates, fixed processed=0 skipped=2), 5 saved-line sample reruns exact. Mandated verifier research/topheavy-beyond-9/K9_final/verify_k9_final.py gives K9_FINAL_VERIFY_PASSED (cert SHA 8abb083f4f5360d32149b4bd6a737c1f3ccd5d4033a026cf8c201d2e2ad7d059; log SHA 803a640f...); wrapper K9/run_all.sh --saved-only gives K9_VERIFY_PASSED COMPLETE + K9_SHA256SUMS_OK + K9_RUN_ALL_PASSED (wrapper cert SHA 5d122012f8e9fdd9f3f80ad0c9af7328313e4499c1e8f743507af764033fdb58; full log SHA 28eb71b0...). Combined with accepted K=9 forced-both exclusion and accepted 395-case p4>=1 exact exclusion (beyond-VII D6), every K=9 concentrated depth-4 signature (all 941: 403 forced + 538 nonforced) admits no W<0 realization.",
+   "depends_on": [
+    "thm_tb7_K9_nonforced_p4ge1_no_Wneg",
+    "check_tb9_d10_k11_k12_audit",
+    "lem_tb7_k9_nonforced_bounds"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/K9/run_all.sh"
+  },
+  {
+   "id": "check_tb10_d1_k9_complete",
+   "kind": "example",
+   "status": "checked",
+   "name": "D8 exact verification of K=9 p4=0 residual completion package",
+   "statement": "D8 ran bash research/topheavy-beyond-10/K9/run_all.sh --saved-only (exit 0): logs K9_VERIFY_PASSED COMPLETE (exclusion claimed), K9_SHA256SUMS_OK, K9_RUN_ALL_PASSED complete=13434/13434 exclusion_claimed=true; COMPLETED 13,434 unique keys, residual 0, nodes 12,625,360,209, leaves=0 found=0, complete shards 0..15, per-shard unique/nodes/SHA listed; mandated K9_final verifier rerun passes K9_FINAL_VERIFY_PASSED; wrapper independently reparses every canonical CASE9 line, compares K9_final certificate and 16 dedup files byte-exactly, checks control certificate and initial-prefix preservation for all 9 pre-existing shard files (prefix preservation cert SHA 8c88b2f8...). D8 independently checked live canonical shards reach 13,434 keys and zero residual.",
+   "depends_on": [
+    "thm_tb10_K9_all941_no_Wneg"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/K9/REPORT.md"
+  },
+  {
+   "id": "check_tb10_d8_integration",
+   "kind": "example",
+   "status": "checked",
+   "name": "D8 integration verifier, independent audits, positive controls and manifest",
+   "statement": "bash research/topheavy-beyond-10/run_all.sh --saved-only exits 0 with BEYOND10_RUN_ALL_PASSED. Steps: restore_d10_data restores two externally missing D10 files byte-identically (pinned SHAs f2572457... and 3501a883...); D10 run_all.sh --saved-only passes D10_RUN_ALL_PASSED and D10 SHA256SUMS checks OK; D8 independent K11/K12 audit passes K11_K12_AUDIT_PASSED (all 14 K11/K12 hashes + 7 D3 tables; K11 4015 sigs/214868 tuples/55857478 SOL = 1323 forced + 2692 nonforced; forced files 1172 sigs/46687 cases/627998 allowed lines max 95; nonforced files 129065 cases/2586 sigs/2016823 allowed lines max 169; K12 7824 sigs/711686 tuples/234358112 SOL = 2247 forced + 5577 nonforced; forced files 2037 sigs/116858 cases p4 116345/513/2122287 allowed lines max 200; independent Lemma 1-3 reductions match D10 JSON; K12 stream SHA 70dd041b... recorded not re-enumerated); D8 positive controls pass D8_POSITIVE_CONTROLS_PASSED (fresh g++ -O2 -std=c++17 rebuild of K11 search_k11_gen/audit_k11_brute byte-identical 39655c20.../895ccb75...; K11 brute 6 groups/92 nodes 6299 NONE and 3793 tuple; D5 live 50-row sample nodes 58,871 zeros; D9 live 25-row genuine q10 nodes 8,236 leaves 140 valid 61 found 0 row lines exact); D8 independent K11 outputs audit passes K11_OUTPUTS_AUDIT_PASSED (forced COMPLETE 46,687 keys 48,058,881 nodes canonical 50a3a383...; nonforced COMPLETE 129,065 keys 104,804,216 nodes canonical fcc049ac...); D8 aggregate D8_AGGREGATE_OK complete_d5=True complete_d9=True (D5 929/929 chunks 30,425 rows 4,296,202,453 nodes zeros canonical 8797543c...; D9 280/280 shards 139,661,324 rows 22,293,588,212 nodes zeros canonical 962da854...; K9 summary complete); D5 prior run_all --saved-only passes D5_Q5_L38_VERIFY_PASSED/RUN_ALL_PASSED; D9 prior run_all --saved-only passes VERIFY_D9_ALL_PASSED; K9_final passes and K9 run_all --saved-only passes K9_VERIFY_PASSED COMPLETE/K9_SHA256SUMS_OK/K9_RUN_ALL_PASSED (13,434 keys, 12,625,360,209 nodes zeros); D5D9 independent verifier passes D5D9_INDEPENDENT_VERIFY_PASSED complete both; engine_audit passes ENGINE_AUDIT_PASSED/ENGINE_AUDIT_MANIFEST_OK; K11 run_all --saved-only passes K11_RUN_ALL_PASSED; D9 beyond-10 verifier passes VERIFY_BEYOND10_D9_ALL_PASSED; D5_38 completion passes D5_38_COMPLETION_PASSED; D5_reduce passes D5_REDUCE_RUN_ALL_PASSED; local manifests refreshed; top-level research/topheavy-beyond-10/SHA256SUMS regenerated and checked D8_TOP_MANIFEST_OK; results/topheavy-beyond-10.md records all exact results/hashes and commands.",
+   "depends_on": [
+    "thm_tb10_q5_L_ge_39",
+    "thm_tb10_direct_kunz_m37_q10",
+    "thm_tb10_K11_all4015_no_Wneg",
+    "thm_tb10_K9_all941_no_Wneg",
+    "check_tb10_d10_k11_k12_audit",
+    "check_tb10_engine_audit",
+    "check_tb10_d5_reduce"
+   ],
+   "refs": [],
+   "lean": "research/topheavy-beyond-10/run_all.sh"
   }
  ]
 }
