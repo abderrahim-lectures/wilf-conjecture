@@ -432,8 +432,8 @@ CONJECTURES = [
      r"Complementary direction: the series works by depth $q$ rather than multiplicity $m$."),
 ]
 
-BIBTEX = """@misc{AdrabiBennisFahidWilf,
-  author    = {Adrabi, Abderrahim and Bennis, Driss and Fahid, Brahim},
+BIBTEX = """@misc{AdrabiFahidWilf,
+  author    = {Adrabi, Abderrahim and Fahid, Brahim},
   title     = {Wilf's conjecture: corrected Ap\\'ery bounds, near-miss structure and sparse ranges},
   publisher = {GitHub},
   year      = {2026},
@@ -923,7 +923,7 @@ footer .omm b{color:var(--ink)}
     <span class="eyebrow">Research series · 2026</span>
     <h1>__TITLE__</h1>
     <p class="sub">Twenty-seven self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, exact refutations, near-miss structure, and sparse ranges up to depth forty — with an interactive axiom path, Lean checks and exact certificates.</p>
-    <div class="authors">Abderrahim Adrabi, Driss Bennis, Brahim Fahid <span>· Mohammed V University in Rabat</span></div>
+    <div class="authors">Abderrahim Adrabi, Brahim Fahid <span>· Mohammed V University in Rabat</span></div>
     <div class="hero-actions">
       <a class="btn primary" href="#results">Results in simple terms</a>
       <a class="btn" href="#timeline">Timeline of discoveries</a>

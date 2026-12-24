@@ -1,6 +1,6 @@
 # Wilf's conjecture: corrected Apéry bounds, near-miss structure and sparse ranges
 
-Authors: Abderrahim Adrabi, Driss Bennis, Brahim Fahid.
+Authors: Abderrahim Adrabi, Brahim Fahid.
 Year: 2026.
 
 Website: <https://abderrahim-lectures.github.io/wilf-conjecture/> · Interactive axiom path: <https://abderrahim-lectures.github.io/wilf-conjecture/axiom-path.html>
@@ -319,8 +319,8 @@ See [CONTRIBUTORS.md](CONTRIBUTORS.md): Abderrahim Adrabi ([abderrahim-lectures]
 ## Citing this work
 
 ```bibtex
-@misc{AdrabiBennisFahidWilf,
-  author    = {Adrabi, Abderrahim and Bennis, Driss and Fahid, Brahim},
+@misc{AdrabiFahidWilf,
+  author    = {Adrabi, Abderrahim and Fahid, Brahim},
   title     = {Wilf's conjecture: corrected Ap\'ery bounds, near-miss structure and sparse ranges},
   publisher = {GitHub},
   year      = {2026},
