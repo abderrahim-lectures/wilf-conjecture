@@ -1,4 +1,4 @@
-% Version: v13 (2026-12-24) - large-second-generator branch split, profile-forcing lemma, boundary, threshold sharpness and equality
+% Version: v14 (2026-12-24) - the class a_e=2g+1: exact transfer formulas, W_0 bounds and equality classifications
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,7 +41,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{13}
+\newcommand{\paperversion}{14}
 \newcommand{\releaseDate}{2026/12/24}
 
 \begin{document}
@@ -108,6 +108,16 @@ The inequality at $a_2=(c+m)/3$ fails for $\langle4,6,11\rangle$, so the strict 
 For the direct Kunz cell $(q,m)=(10,37)$, every semigroup in the large-second-generator branch has $e=9$, or $e=10$ with $\rho\ge1$.
 The threshold $T(e)=\frac8{25}e^2+\frac15e-\frac54$ is attained at $e=10,11,12$ with $m=32,39,47$, and $m=33$ at $e=10$ is the first integer above it.
 Equality $m=e(e+1)/2$ under the large-second-generator hypothesis occurs only for $e=2$, realized by all $\langle3,a\rangle$ with $3\nmid a$.
+We study the class of numerical semigroups with $a_e=2g+1$.
+We prove the exact class identities $F=2g+1-m$, $c-2|L|=m-2$ and $W=(e-2)|L|-m+2$.
+We prove that $a_e=2m$ is impossible and that $a_e<2m$ forces $S=\{0\}\cup[m,\infty)$.
+We compute the exact changes of the invariants under $S\mapsto S\setminus\{a_e\}$.
+We compute the exact changes under $S\mapsto S\cup\{F(S)\}$ for $a_e>2m$.
+For $a_e<2m$, the transform $T=S\cup\{F(S)\}$ is $\{0\}\cup[m-1,\infty)$ for $m\ge3$ with $W_0(T)=W(T)=0$, and $T=\mathbb N$ for $m=2$.
+We prove that every numerical semigroup with $a_e=2g+1$ satisfies $W_0\ge0$.
+On the class $a_e=2g+1$, the equality $W=0$ holds exactly for $\langle2,2g+1\rangle$ and $\{0\}\cup[m,\infty)$, and $W_0=0$ holds only in these cases and for $\langle m,m+1,m^2-m-1\rangle$ with $m\ge4$.
+We record the open conjecture $W_0\ge\rho$ on the class.
+We also give a class witness that forces $c_1\ge9$ in any affine bound $c-2|L|\le2|L|+c_1$.
 \end{abstract}
 
 \section{Introduction}
@@ -118,6 +128,8 @@ Let $S\subseteq\mathbb N$ be a numerical semigroup, that is, an additive submono
 W(S)=|P|\,|L|-c=e\,n-c
 \]
 is the Wilf number, and the conjecture of Wilf is $W(S)\ge0$.
+
+This paper is part of a series of papers towards a solution of the conjecture of Wilf.
 
 Following Eliahou \cite[Notation 1.1]{EliahouFromentin2019}, let $q=\lceil c/m\rceil$ be the depth, let $\rho=qm-c$, let $D=S^*+S^*$ with $S^*=S\setminus\{0\}$, and put
 \[
@@ -131,7 +143,7 @@ m\ge20,\qquad e<m/3,\qquad n\ge5,\qquad |L|\ge3q.
 \]
 The first is the bound of Kliem and Stump \cite[Theorem 1.1(5)]{DelgadoEliahouFromentin2025}. The second is the theorem of Eliahou \cite[Theorem 1]{Eliahou2020}. The third is the bound of Svoray \cite[Theorem A(3)]{Svoray2026} on the number of left primitives, stated in Theorem \ref{thm:svorayn4}. The fourth is the all-depth sparse theorem of the companion paper \cite[Theorem 4.1]{WilfCompletionFrontier}.
 
-Section \ref{sec:notation} fixes the notation. Section \ref{sec:carry} proves the carry-charging obstruction. Section \ref{sec:partner} proves the sparse partner bound and its extension. Section \ref{sec:sparse17} extends the sparse range to $|L|\le3q+35$ at $q\ge41$. Section \ref{sec:concentrated} treats the concentrated profile with three left primitives. Section \ref{sec:reduction} reduces the $a_1=q-1$ family to finite cases. Section \ref{sec:families} records six parametric families. Section \ref{sec:transforms} gives the transform laws and the unbounded drop of the transform of Cisto. Section \ref{sec:cistoh} treats the Cisto transform in the class $h<m$. Section \ref{sec:multiplicity} proves the Ap\'ery multiplicity bound, the duality identities and the defect criterion. Section \ref{sec:pq1} proves the refined matching bound and the frontier for $p_q=1$, including $|L|\ge52$ at $q=9$. Section \ref{sec:sparse36} closes the sparse layer $t=36$ and the $q=9$ layers $\Delta=43$ and $\Delta=44$. Section \ref{sec:kle} proves the inequality $\mathcal K\le|L|$ at $n=5$ for $q=2,3$. Section \ref{sec:checks} lists the exact checks and the open problems.
+Section \ref{sec:notation} fixes the notation. Section \ref{sec:carry} proves the carry-charging obstruction. Section \ref{sec:partner} proves the sparse partner bound and its extension. Section \ref{sec:sparse17} extends the sparse range to $|L|\le3q+35$ at $q\ge41$. Section \ref{sec:concentrated} treats the concentrated profile with three left primitives. Section \ref{sec:reduction} reduces the $a_1=q-1$ family to finite cases. Section \ref{sec:families} records six parametric families. Section \ref{sec:transforms} gives the transform laws and the unbounded drop of the transform of Cisto. Section \ref{sec:cistoh} treats the Cisto transform in the class $h<m$. Section \ref{sec:multiplicity} proves the Ap\'ery multiplicity bound, the duality identities and the defect criterion. Section \ref{sec:pq1} proves the refined matching bound and the frontier for $p_q=1$, including $|L|\ge52$ at $q=9$. Section \ref{sec:sparse36} closes the sparse layer $t=36$ and the $q=9$ layers $\Delta=43$ and $\Delta=44$. Section \ref{sec:kle} proves the inequality $\mathcal K\le|L|$ at $n=5$ for $q=2,3$. Section \ref{sec:ae2g} treats the class $a_e=2g+1$ studied in \cite{HellusHueblRechenauer2026}, gives exact transfer formulas and proves $W_0\ge0$ on this class. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 We prove that every numerical semigroup with $q\ge41$ and $|L|\le3q+36$ satisfies $W(S)\ge0$, so every counterexample with $q\ge41$ has $|L|\ge3q+37$. The proof uses the uniform order-three cycle bound $D\le2m/3-1$, the uniform threshold $Q(t)$ and the five-subset lemma. We also prove that every minimal-depth counterexample with $p_q=1$ at $q=9$ has $|L|\ge54$, which closes the layers $\Delta=41,\dots,44$. We correct the reflection-duality fixed-point clauses of the earlier report and record audits of the Kunz model, the symmetry rigidity and the frontier ledger.
 
@@ -1943,6 +1955,202 @@ We next record the exact checks for this section.
 The exact checks for this section cover all $2{,}414$ numerical semigroups of genus at most $13$. Among the $2{,}413$ proper semigroups, $2{,}069$ satisfy $a_2>(c+m)/3$. All of them satisfy the conclusions of Propositions \ref{rec:spirito21} and \ref{rec:spirito22b}. There are $71$ equality cases, and $42$ of them fail Proposition \ref{rec:spirito21}. The semigroup $\langle4,5\rangle$ with $m=4$ and $e=2$ violates the bound of Proposition \ref{rec:spirito22b}, which shows that the strict hypothesis is needed. The exact checks for the residual lists of the previous sections cover the cells $(4,31)$, $(4,33)$, $(5,37)$, $(5,38)$ and $(6,41)$. Every saved row of these cells satisfies $2m>e(e+1)$, so the large-second-generator branch is excluded. The package also checks the formulas for the two-generated, maximal-embedding-dimension and concentrated families.
 \end{remark}
 
+\section{The class $a_e=2g+1$: transfer formulas and $W_0$-bounds}
+\label{sec:ae2g}
+
+Let $a_e=\max P$ be the largest primitive element of $S$. Hellus, H\"ubl and Rechenauer \cite{HellusHueblRechenauer2026} study the numerical semigroups with $a_e=2g+1$. They show that this class lies close to the symmetric semigroups and that the conjecture of Wilf holds on it. We first recall the source statements that we use. We then derive exact identities for the invariants, compute the changes under the transforms $S\mapsto S'$ and $S\mapsto T$, prove $W_0(S)\ge0$ on the whole class, and record the exact obstructions that the class gives.
+
+\begin{lemma}[{\cite[Lemma 2.1]{HellusHueblRechenauer2026}}]
+\label{rec:ae2g-max}
+One has $\max P=a_e\le2g+1$.
+\end{lemma}
+
+Lemma \ref{rec:ae2g-max} shows that $a_e=2g+1$ is the extremal value of the largest primitive element.
+
+We next recall the source description of the symmetric partner.
+\begin{proposition}[{\cite[Proposition 2.3]{HellusHueblRechenauer2026}}]
+\label{rec:ae2g-prop23}
+Let $S\ne\mathbb N$ be a numerical semigroup and put $S'=S\setminus\{a_e\}$. Then $a_e=2g+1$ if and only if $S'$ is symmetric. If $e=2$, then $a_1=m=2$ and $S'=\langle2,a_e+2\rangle$. If $e>2$, then $S'=\langle a_1,\dots,a_{e-1}\rangle$. In both cases $m(S')=m(S)$.
+\end{proposition}
+
+The source next computes the Frobenius number.
+\begin{corollary}[{\cite[Corollary 2.6]{HellusHueblRechenauer2026}}]
+\label{rec:ae2g-cor26}
+If $a_e=2g+1$ and $e\ge2$, then $F(S)=a_e-m$.
+\end{corollary}
+
+We next recall the source statement for the transform $T$.
+\begin{lemma}[{\cite[Lemma 5.2]{HellusHueblRechenauer2026}}]
+\label{rec:ae2g-lem52}
+If $a_e=2g+1$ and $a_e>2m$, then $T=S\cup\{a_e-m\}$ has $P(T)=P\setminus\{a_e\}\cup\{a_e-m\}$ and $e(T)=e$.
+\end{lemma}
+
+We next recall the source theorem for that transform.
+\begin{theorem}[{\cite[Theorem 5.3]{HellusHueblRechenauer2026}}]
+\label{rec:ae2g-thm53}
+If $a_e=2g+1$ and $T=S\cup\{F(S)\}$, then $T$ satisfies the inequality of Wilf, that is $W(T)\ge0$.
+\end{theorem}
+
+By Theorem \ref{rec:ae2g-thm53}, the image $T$ always has $W(T)\ge0$.
+
+We also recall the all-depth theorem for two left primitives from the earlier paper of the series.
+
+\begin{theorem}[{\cite[Theorem 1.1]{WilfN2}}]
+\label{rec:ae2g-n2}
+If $|P\cap L|=2$, then $W_0(S)\ge0$.
+\end{theorem}
+
+We next derive the exact invariants of the class.
+
+\begin{theorem}\label{thm:ae2g-identities}
+Let $S\ne\mathbb N$ satisfy $a_e=2g+1$. Put $m,e,|L|,n,p_q,d_q,q,\rho,W_0,W$. Then
+\[
+\begin{aligned}
+&F=2g+1-m,\quad c=2g+2-m,\quad |L|=g-m+2,\quad c-2|L|=m-2,\\
+&W=(e-2)|L|-m+2,\quad q=1+\left\lceil\frac{2|L|-2}{m}\right\rceil,\quad \rho=qm-2|L|-m+2,\\
+&W_0=(n-2)|L|-m+2+q p_q,\quad W_0-\rho=n|L|-q d_q,
+\end{aligned}
+\]
+and $d_q=m-p_q$, $n+p_q=e$, and $(q-2)m<2|L|-2\le(q-1)m$ for $q\ge1$. For $q\ge2$, one has $\rho\le m-2$.
+\end{theorem}
+
+\begin{proof}
+By Corollary \ref{rec:ae2g-cor26}, $F=a_e-m$ when $e\ge2$. By Proposition \ref{rec:ae2g-prop23}, $S'=S\setminus\{a_e\}$ is symmetric with $F(S')=a_e$, $g(S')=g+1$ and $c(S')=a_e+1=2g+2$. Hence $|L(S')|=c(S')/2=g+1$. The set $L(S)$ is contained in $L(S')$, and $L(S')\setminus L(S)=\{c,c+1,\dots,a_e-1\}$ has $m-1$ elements. Thus $|L|=g+1-(m-1)=g-m+2$, and $c=2g+2-m=2|L|+m-2$. The projection $x\mapsto c+m-x$ on $S$ gives the symmetry of the differences. The identity $c-2|L|=m-2$ is immediate. The identity $W=e|L|-c$ gives $W=(e-2)|L|-m+2$. The formula for $q$ follows from $c=2|L|+m-2$ and $0\le\rho<m$, and $\rho=qm-c$ gives the displayed expression. For $W_0$, use $W_0=W-p_q(|L|-q)$ and $n=e-p_q$. The last inequality is $(q-1)m<c\le qm$. If $q\ge2$ and $\rho=m-1$, then $c=(q-1)m+1$ and $F=c-1=(q-1)m\in S$, a contradiction. Thus $\rho\le m-2$.
+\end{proof}
+
+We next locate the boundary between $a_e<2m$ and $a_e>2m$.
+
+\begin{proposition}\label{prop:ae2g-boundary}
+The following statements hold.
+(1) No numerical semigroup has $a_e=2m$.
+(2) If $S\ne\mathbb N$ satisfies $a_e=2g+1$ and $a_e<2m$, then $S=\{0\}\cup[m,\infty)$ and $g=m-1$, $e=m$, $F=m-1$, $c=m$, $q=1$, $\rho=0$, $|L|=1$, $n=0$, $p_1=m$, $d_1=0$ and $W_0=W=0$.
+\end{proposition}
+
+\begin{proof}
+(1) The number $2m=m+m$ is decomposable, so it is not a primitive element. Also $2m$ is even and $2g+1$ is odd.
+(2) If $a_e<2m$, then $F=a_e-m<m$. Hence the conductor satisfies $c=F+1\le m$. Since $m$ is the smallest positive element of $S$ and every integer at least $c$ lies in $S$, we must have $c=m$. Thus $F=m-1$ and $a_e=F+m=2m-1$. Then $S=\{0\}\cup[m,\infty)$, whose minimal generators are $m,m+1,\dots,2m-1$. Every sum of two positive elements is at least $2m$, so all these generators are primitive and $e=m$. The displayed values follow by direct count.
+\end{proof}
+
+We next record the transform $T$ in the boundary branch.
+
+\begin{corollary}\label{cor:ae2g-boundary-T}
+Let $S\ne\mathbb N$ satisfy $a_e=2g+1$ and $a_e<2m$, and let $T=S\cup\{F(S)\}$. For $m\ge3$, one has $T=\{0\}\cup[m-1,\infty)$, $m(T)=m-1$, $e(T)=m-1$, $g(T)=m-2$, $c(T)=m-1$, $q(T)=1$, $\rho(T)=0$, $|L(T)|=1$, $n(T)=0$, $p_T=m-1$, $d_T=0$ and $W_0(T)=W(T)=0$. For $m=2$, one has $S=\langle2,3\rangle$ and $T=\mathbb N$.
+\end{corollary}
+
+\begin{proof}
+Add $F=m-1$ to $\{0\}\cup[m,\infty)$ from Proposition \ref{prop:ae2g-boundary}(2). For $m\ge3$ the result is $\{0\}\cup[m-1,\infty)$, and the invariants follow as in Proposition \ref{prop:ae2g-boundary}(2). For $m=2$, $S=\langle2,3\rangle$ and $T=\mathbb N$.
+\end{proof}
+
+We next compute the exact change of the invariants under the symmetric partner $S'$.
+
+\begin{lemma}\label{lem:ae2g-transfer-Sprime}
+Let $S\ne\mathbb N$ satisfy $a_e=2g+1$. Put $\varepsilon=1$ if $m=2$ and $\varepsilon=0$ if $m\ge3$. Let $S'=S\setminus\{a_e\}$. Then $S'$ is symmetric and
+\[
+\begin{aligned}
+&m'=m,\quad F'=a_e=2g+1,\quad g'=g+1,\quad c'=c+m,\\
+&q'=q+1,\quad \rho'=\rho,\quad |L'|=|L|+m-1,\\
+&P'=\{2,a_e+2\},\ e'=2\ (m=2);\qquad P'=P\setminus\{a_e\},\ e'=e-1\ (m\ge3),\\
+&n'=e-1,\quad p'_{q'}=\varepsilon,\quad d'_{q'}=m-\varepsilon,\\
+&W_0'=W'=(e-3)(g+1)\quad(m\ge3);\qquad W_0'=W'=0\quad(m=2).
+\end{aligned}
+\]
+The increments $\Delta X=X(S')-X(S)$ are
+\[
+\begin{aligned}
+&\Delta|L|=m-1,\quad \Delta q=1,\quad \Delta\rho=0,\quad \Delta n=p_q-1,\quad \Delta d_q=p_q-\varepsilon,\\
+&\Delta W_0=(p_q-1)|L|+(e-1)(m-1)-m-q p_q+(q+1)\varepsilon,\\
+&\Delta W=(e-1)(m-1)-m-|L|\quad(m\ge3);\qquad \Delta W=0\quad(m=2).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+We use Proposition \ref{rec:ae2g-prop23}. The semigroup $S'$ is symmetric, $F'=a_e=2g+1$ and $g'=g+1$. Thus $c'=a_e+1=2g+2=c+m$, $q'=\lceil(c+m)/m\rceil=q+1$ and $\rho'=q'm-c'=qm-c=\rho$. The count $|L'|=|L|+m-1$ is in Theorem \ref{thm:ae2g-identities}. If $m\ge3$, the source Lemma 2.4 puts every generator of $S'$ below $F'=a_e$, so $P'=P\setminus\{a_e\}$, $e'=e-1$, $n'=e-1$, $p'_{q'}=0$ and $d'_{q'}=m$. If $m=2$, then $S'=\langle2,a_e+2\rangle$, so $n'=1=e-1$, $p'_{q'}=1$ and $d'_{q'}=1=m-1$. For $m=2$, $q'=g+1=|L'|$ and $W'=W_0'=0$. For $m\ge3$, $W'=e'|L'|-c'=(e-1)(g+1)-2(g+1)=(e-3)(g+1)$, and $W_0'=W'$ because $p'_{q'}=0$. The increments follow from $d_q=m-p_q$, $n=e-p_q$ and direct expansion.
+\end{proof}
+
+We next compute the exact change of the invariants under $T=S\cup\{F(S)\}$ in the branch $a_e>2m$.
+
+\begin{lemma}\label{lem:ae2g-transfer-T}
+Let $S\ne\mathbb N$ satisfy $a_e=2g+1$ and $a_e>2m$. Put $s_+=\min(S\cap(m,\infty))=\min(a_2,2m)$ and $\delta=s_+-m\in[1,m]$. Let $\varepsilon_q=1$ if $\rho+\delta\ge m$ and $\varepsilon_q=0$ otherwise. Put $c_T=c-\delta$, $q_T=q-\varepsilon_q$, $\rho_T=\rho+\delta-m\varepsilon_q$ and $r_T=|\{p\in P:p\in[c_T,c)\}|$. Let $T=S\cup\{F(S)\}$. Then
+\[
+\begin{aligned}
+&m(T)=m,\quad c(T)=c_T,\quad F(T)=a_e-s_+,\quad q(T)=q_T,\\
+&\rho(T)=\rho_T,\quad |L(T)|=|L|+1-\delta,\quad e(T)=e,\\
+&P(T)=(P\setminus\{a_e\})\cup\{a_e-m\},\quad p_T=p_q+r_T,\quad d_T=d_q-r_T,\quad n_T=n-r_T,
+\end{aligned}
+\]
+where $p_T=p_{q_T}(T)$ and $d_T=d_{q_T}(T)$. The increments are
+\[
+\begin{aligned}
+&\Delta|L|=1-\delta,\quad \Delta q=-\varepsilon_q,\quad \Delta\rho=\delta-m\varepsilon_q,\\
+&\Delta W=e-(e-1)\delta,\\
+&\Delta W_0=n(1-\delta)+r_T\bigl(q_T-|L(T)|\bigr)+\varepsilon_q d_q+\delta-m\varepsilon_q .
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+By Corollary \ref{rec:ae2g-cor26}, $F(S)=a_e-m=c-1$. The semigroup $T$ is obtained from $S$ by adding the gap $F(S)$. The gaps of $S$ below $a_e$ correspond under $x\mapsto a_e-x$ to the positive elements of $S'=S\cup\{a_e\}$ up to $a_e$, by the symmetry of $S'$. The gap $F(S)$ corresponds to $m$, and the next gap below it corresponds to the least element of $S'$ strictly above $m$. This element is $s_+$. Hence $F(T)=a_e-s_+$ and $c_T=F(T)+1=c-\delta$. Since $\rho+\delta\in[1,2m-1]$, the definition of $\varepsilon_q$ gives $0\le\rho_T<m$ and $c_T=q_Tm-\rho_T$. By Lemma \ref{rec:ae2g-lem52}, $P(T)=(P\setminus\{a_e\})\cup\{a_e-m\}$ and $e(T)=e$. The set $L(T)$ consists of $L(S)$ plus $F(S)$ and excludes the $\delta$ elements $c_T,\dots,c-1$. Thus $|L(T)|=|L|+1-\delta$. The $r_T$ old generators in $[c_T,c)$ move from below the conductor to the top interval. The other $p_q-1$ old top generators stay there, and $F(S)$ is in $I_{q_T}(T)$. Thus $p_T=p_q+r_T$, $n_T=n-r_T$ and $d_T=d_q-r_T$. Expanding $W(T)=e(|L|+1-\delta)-(c-\delta)$ gives $\Delta W$. Expanding $W_0(T)=(n-r_T)(|L|+1-\delta)-q_T(d_q-r_T)+\rho_T$ and subtracting $W_0$ gives $\Delta W_0$.
+\end{proof}
+
+We next record the boundary branch $a_e<2m$ for the transform $T$.
+
+\begin{lemma}\label{lem:ae2g-transfer-boundary}
+Let $S\ne\mathbb N$ satisfy $a_e=2g+1$ and $a_e<2m$. Let $T=S\cup\{F(S)\}$. For $m\ge3$, one has $m(T)=m-1$, $e(T)=m-1$, $|L(T)|=1$, $c(T)=m-1$, $q(T)=1$, $\rho(T)=0$, $p_T=m-1$, $d_T=0$ and $W_0(T)=W(T)=0$. For $m=2$, one has $T=\mathbb N$ and $W(T)=0$.
+\end{lemma}
+
+\begin{proof}
+This is Corollary \ref{cor:ae2g-boundary-T}. In this branch the multiplicity drops, so the formulas of Lemma \ref{lem:ae2g-transfer-T} do not apply.
+\end{proof}
+
+We next prove the $W_0$ bound on the whole class.
+
+\begin{theorem}\label{thm:ae2g-W0}
+Let $S\ne\mathbb N$ satisfy $a_e=2g+1$. Then $W_0(S)\ge0$. More precisely, $W_0=0$ if $m=2$ or $q=1$. If $m\ge3$ and $n=1$, then $W_0=m-2\ge1$. If $n\ge3$, then $W_0\ge(n-3)t\ge0$, where $t=g-m+1$; in particular $W_0\ge1$ when $t\ge1$. If $n=2$, then $W_0\ge0$ by Theorem \ref{rec:ae2g-n2}.
+\end{theorem}
+
+\begin{proof}
+Put $t=g-m+1\ge0$ and $s=m-e$. By Theorem \ref{thm:ae2g-identities} one has $g=m-1+t$, $F=m+2t-1$, $c=m+2t$, $|L|=t+1$, $a_e=2m+2t-1$, $q=1+\lceil2t/m\rceil$, $\rho=(q-1)m-2t$ and
+\[
+W=(e-2)t+e-m,\qquad W_0=(n-2)t+(q-1)p_q-s.
+\]
+Every integer in $[1,2m-1]\cap S$ is a minimal generator, because a sum of two positive elements of $S$ is at least $2m$. Hence $e\ge2m-1-g$ and $s=m-e\le g-m+1=t$. Also $n\le t$, because $L$ has $t+1$ elements including $0$, and $0\notin P$.
+
+If $n\ge3$, then $W_0\ge(n-2)t-s\ge(n-2)t-t=(n-3)t\ge0$. If $n=2$, then $W_0\ge0$ by Theorem \ref{rec:ae2g-n2}, and also by the chain $W_0=(q-1)p_q-s=(q-1)(p_q-1)\ge0$. If $n=0$, then $c>m$ would give $m\in P\cap L$. Hence $c=m$, $q=1$, $t=0$ and $W_0=0$. If $n=1$, then the unique primitive element in $L$ is $m$. Every element of $L$ is a sum of primitive elements below $c$, so by induction every element of $L$ is a multiple of $m$. Thus $L=\{0,m,\dots,(q-1)m\}$ and $|L|=q=t+1$. Counting the possibilities gives $S=\langle2,2g+1\rangle$ (with $W_0=0$) or the family $S=\{0\}\cup[m,\infty)\setminus\{m+1\}$ (with $t=1$ and $W_0=m-2\ge0$). The remaining parameter pair $(m,t)=(3,2)$ is empty. This proves $W_0\ge0$.
+\end{proof}
+
+We next classify the equality cases on the class.
+
+\begin{theorem}\label{thm:ae2g-equality}
+Let $S\ne\mathbb N$ satisfy $a_e=2g+1$. Then
+\[
+W(S)=0\iff S=\langle2,2g+1\rangle\ \text{or}\ S=\{0\}\cup[m,\infty),
+\]
+and
+\[
+\begin{aligned}
+W_0(S)=0\iff{}&S=\{0\}\cup[m,\infty)\ \text{or}\ S=\langle2,2g+1\rangle\\
+&\text{or}\ S=\langle m,m+1,m^2-m-1\rangle\ (m\ge4).
+\end{aligned}
+\]
+The third family has $e=3$, $n=2$, $p_q=1$, $q=m-2$, $\rho=0$, $W_0=0$ and $W=(m-2)(m-3)/2>0$.
+\end{theorem}
+
+\begin{proof}
+Use the parametrization in the proof of Theorem \ref{thm:ae2g-W0}. Put $t=g-m+1$ and $s=m-e$. Then $W=(e-2)t+e-m$ and $W_0=(n-2)t+(q-1)p_q-s$, with $s\le t$ and $n\le t$. For $W=0$, the case $e=2$ gives $m=2$ and $S=\langle2,2g+1\rangle$. If $e\ge3$, then $(e-2)t=0$ gives $t=0$ and $e=m$; this is the case $S=\{0\}\cup[m,\infty)$. For $W_0=0$, the same two bounds split the cases. The solutions are the three listed families, and direct substitution gives the displayed values of the third family.
+\end{proof}
+
+We next record the open conjecture on the class and an exact class witness.
+
+\begin{conjecture}\label{conj:ae2g-W0-rho}
+Every numerical semigroup $S$ with $a_e=2g+1$ satisfies $W_0(S)\ge\rho(S)$, equivalently $n|L|\ge q d_q$.
+\end{conjecture}
+
+We next record the verified range and a consequence of the class identity.
+\begin{remark}\label{rem:ae2g-open}
+Conjecture \ref{conj:ae2g-W0-rho} has no known counterexample. Its minimum $0$ is attained in the $n=1$ boundary cases and at $\langle3,5,7\rangle$ and $\langle5,7,23\rangle$. No proof is known. The class excludes itself and its images $S'$ and $T$, so any counterexample to the conjecture of Wilf has $a_e\le2g$. The class also gives a witness for the second-type defect. The semigroup with primitive set $\{17,18,21,22,23,24,25,26,27,28,29,30,31,32,33,37\}$ has $(m,e,|L|,q,\rho,g,c-2|L|,W_0,W)=(17,16,3,2,13,18,15,13,27)$ and $c-2|L|-2|L|=9$. Hence any bound $c-2|L|\le2|L|+c_1$ on this class needs $c_1\ge9$.
+\end{remark}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -2006,6 +2214,8 @@ Version 12 records the final verification counts of the report: $13\,058$ retain
 We record the changes of this version. The sparse range extends to $t=36$, so $t=37$ is the first open layer. The $q=9$ layers $\Delta=43$ and $\Delta=44$ are closed after the reflection fixed-point correction, so every minimal-depth $p_q=1$ counterexample with $q=9$ has $|L|\ge54$. No prior proved theorem is refuted; the affected records of the earlier scoping are discarded. No counterexample to the conjecture of Wilf was found. The exact checkers and certificates for the new closures are published in the public repository of the series.
 
 We leave open the sparse layer $t=37$, that is $q\ge41$ with $|L|=3q+37$. At this layer the analytic tail $q\ge150$ is closed and the band $q=41,\dots,149$ is open. The t=104 shape and the growing non-$k_2$ bands block a pure analytic all-$q$ theorem for all $t\ge30$. The branch $p_q=1$ is open beyond the frontier $|L|=54$ at $q=9$, where the first open layer is $\Delta=45$. It is also open for $q\ge31$. Full LRAT certification of all $q=9$ U calls is open. We prove that formal, global and regional closure alone cannot bound $\Delta$. We also leave open the general $n=5$ inequality, the middle-depth case $C\ge53$, the next small-depth layers $q=6,\dots,18$ and the dominance range $q\ge51$. The analytic Cisto sign preservation for $h>m$ is open. We leave open the general top-heavy exclusion at depths five and six, and the type-I and type-II exclusion in general. We also leave open the concentrated classification for $K\ge6$, and the completion inequality beyond the sparse ranges. We leave open the inequality $\mathcal K\le|L|$ at $n=5$ for $q\ge4$ or beyond the level-one range. We also leave open the $n=5$ cases $n_1=4$ at level $4$ and levels at least $5$. We leave open Cisto sign preservation in the genuine domain $h>m$ and the walk inequality $\Phi(M)\ge1$. We leave open the Lean proofs of the analytic reductions. The conjecture of Wilf itself remains open. The local prior-art audit found no earlier statement of the carry-charging criterion or of the quoted obstruction formulas.
+
+The identities and transfers of Section \ref{sec:ae2g} are checked on all $33\,281$ proper numerical semigroups of genus at most $18$. Exactly $921$ lie in the class $a_e=2g+1$: $903$ have $a_e>2m$, $18$ have $a_e<2m$, and none has $a_e=2m$. The same checks cover $814$ large-genus family instances, $25$ named semigroups, the $22$ source locators of \cite{HellusHueblRechenauer2026}, the $38$ cases with $W_0=0$, the $35$ cases with $W=0$, the open-node list and the class witness for $c_1\ge9$. All arithmetic is exact integer arithmetic. On the class $a_e=2g+1$ the inequality $W_0\ge\rho$ of Conjecture \ref{conj:ae2g-W0-rho} remains open. The class and its images $S'$ and $T$ do not close the general completion node. Any counterexample to the conjecture of Wilf satisfies $a_e\le2g$.
 
 \paragraph*{Acknowledgements.} This work was supported by the Open Math OS Ultramath platform. The authors verified the results independently.
 
@@ -2085,6 +2295,9 @@ Delgado, M., Eliahou, S., Fromentin, J.: A verification of Wilf's conjecture up 
 
 \bibitem[Spirito(2017)]{Spirito2017}
 Spirito, D.: Wilf's conjecture for numerical semigroups with large second generator. arXiv:1710.09245 (2017).
+
+\bibitem[Hellus, H\"ubl and Rechenauer(2026)]{HellusHueblRechenauer2026}
+Hellus, M., H\"ubl, R., Rechenauer, A.: Numerical semigroups with $a_e=2g+1$. Preprint (2026). arXiv:2604.21948.
 
 \bibitem[Eliahou(2020)]{Eliahou2020}
 Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). doi:10.37236/9106.
