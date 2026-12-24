@@ -1,0 +1,613 @@
+{
+ "algebra": [
+  {
+   "A": "4/9",
+   "B": "1/3",
+   "C": "-1/4",
+   "alpha": "5/6",
+   "beta": "1/2",
+   "gamma": "1/3",
+   "gamma_lemma": "1/3",
+   "i": 0,
+   "lam": "3",
+   "lam3xi2": "12"
+  },
+  {
+   "A": "18/49",
+   "B": "2/7",
+   "C": "-25/72",
+   "alpha": "6/7",
+   "beta": "3/7",
+   "gamma": "2/7",
+   "gamma_lemma": "3/7",
+   "i": 1,
+   "lam": "35/9",
+   "lam3xi2": "1750/81"
+  },
+  {
+   "A": "15/32",
+   "B": "3/8",
+   "C": "-5/24",
+   "alpha": "7/8",
+   "beta": "1/2",
+   "gamma": "1/4",
+   "gamma_lemma": "3/8",
+   "i": 2,
+   "lam": "8/3",
+   "lam3xi2": "80/9"
+  },
+  {
+   "A": "32/81",
+   "B": "1/3",
+   "C": "-9/32",
+   "alpha": "8/9",
+   "beta": "4/9",
+   "gamma": "1/3",
+   "gamma_lemma": "4/9",
+   "i": 3,
+   "lam": "27/8",
+   "lam3xi2": "243/16"
+  },
+  {
+   "A": "3/8",
+   "B": "1/4",
+   "C": "-3/8",
+   "alpha": "3/4",
+   "beta": "1/2",
+   "gamma": "1/4",
+   "gamma_lemma": "1/4",
+   "i": 4,
+   "lam": "4",
+   "lam3xi2": "24"
+  },
+  {
+   "A": "8/25",
+   "B": "1/5",
+   "C": "-1/2",
+   "alpha": "4/5",
+   "beta": "2/5",
+   "gamma": "1/5",
+   "gamma_lemma": "2/5",
+   "i": 5,
+   "lam": "5",
+   "lam3xi2": "40"
+  }
+ ],
+ "enumeration": {
+  "below": 273,
+  "boundary_2_1_fail_examples": [
+   {
+    "P1": [],
+    "P2": [
+     11
+    ],
+    "P3": [],
+    "W": 7,
+    "a2": 6,
+    "c": 14,
+    "ell": 7,
+    "gens": [
+     4,
+     6,
+     11
+    ],
+    "m": 4,
+    "missing_residues": [
+     1
+    ],
+    "q": 4,
+    "rho": 2
+   },
+   {
+    "P1": [],
+    "P2": [
+     19
+    ],
+    "P3": [],
+    "W": 13,
+    "a2": 10,
+    "c": 26,
+    "ell": 13,
+    "gens": [
+     4,
+     10,
+     19
+    ],
+    "m": 4,
+    "missing_residues": [
+     1
+    ],
+    "q": 7,
+    "rho": 2
+   },
+   {
+    "P1": [],
+    "P2": [
+     17
+    ],
+    "P3": [],
+    "W": 8,
+    "a2": 9,
+    "c": 22,
+    "ell": 10,
+    "gens": [
+     5,
+     9,
+     17
+    ],
+    "m": 5,
+    "missing_residues": [
+     1,
+     3
+    ],
+    "q": 5,
+    "rho": 3
+   },
+   {
+    "P1": [
+     13
+    ],
+    "P2": [],
+    "P3": [],
+    "W": 8,
+    "a2": 9,
+    "c": 22,
+    "ell": 10,
+    "gens": [
+     5,
+     9,
+     13
+    ],
+    "m": 5,
+    "missing_residues": [
+     2
+    ],
+    "q": 5,
+    "rho": 3
+   },
+   {
+    "P1": [],
+    "P2": [],
+    "P3": [
+     22,
+     26
+    ],
+    "W": 14,
+    "a2": 9,
+    "c": 22,
+    "ell": 9,
+    "gens": [
+     5,
+     9,
+     22,
+     26
+    ],
+    "m": 5,
+    "missing_residues": [
+     3
+    ],
+    "q": 5,
+    "rho": 3
+   },
+   {
+    "P1": [],
+    "P2": [
+     13,
+     15
+    ],
+    "P3": [],
+    "W": 14,
+    "a2": 8,
+    "c": 18,
+    "ell": 8,
+    "gens": [
+     6,
+     8,
+     13,
+     15
+    ],
+    "m": 6,
+    "missing_residues": [
+     4,
+     5
+    ],
+    "q": 3,
+    "rho": 0
+   },
+   {
+    "P1": [
+     10
+    ],
+    "P2": [
+     13
+    ],
+    "P3": [],
+    "W": 14,
+    "a2": 8,
+    "c": 18,
+    "ell": 8,
+    "gens": [
+     6,
+     8,
+     10,
+     13
+    ],
+    "m": 6,
+    "missing_residues": [
+     3
+    ],
+    "q": 3,
+    "rho": 0
+   },
+   {
+    "P1": [],
+    "P2": [
+     13
+    ],
+    "P3": [
+     23
+    ],
+    "W": 10,
+    "a2": 8,
+    "c": 18,
+    "ell": 7,
+    "gens": [
+     6,
+     8,
+     13,
+     23
+    ],
+    "m": 6,
+    "missing_residues": [
+     3,
+     4
+    ],
+    "q": 3,
+    "rho": 0
+   },
+   {
+    "P1": [
+     13
+    ],
+    "P2": [
+     17
+    ],
+    "P3": [],
+    "W": 15,
+    "a2": 9,
+    "c": 21,
+    "ell": 9,
+    "gens": [
+     6,
+     9,
+     13,
+     17
+    ],
+    "m": 6,
+    "missing_residues": [
+     4
+    ],
+    "q": 4,
+    "rho": 3
+   },
+   {
+    "P1": [
+     13
+    ],
+    "P2": [],
+    "P3": [
+     23
+    ],
+    "W": 11,
+    "a2": 9,
+    "c": 21,
+    "ell": 8,
+    "gens": [
+     6,
+     9,
+     13,
+     23
+    ],
+    "m": 6,
+    "missing_residues": [
+     4
+    ],
+    "q": 4,
+    "rho": 3
+   },
+   {
+    "P1": [
+     10
+    ],
+    "P2": [
+     15
+    ],
+    "P3": [
+     19
+    ],
+    "W": 22,
+    "a2": 8,
+    "c": 18,
+    "ell": 8,
+    "gens": [
+     6,
+     8,
+     10,
+     15,
+     19
+    ],
+    "m": 6,
+    "missing_residues": [
+     5
+    ],
+    "q": 3,
+    "rho": 0
+   },
+   {
+    "P1": [],
+    "P2": [
+     15
+    ],
+    "P3": [
+     19
+    ],
+    "W": 10,
+    "a2": 8,
+    "c": 18,
+    "ell": 7,
+    "gens": [
+     6,
+     8,
+     15,
+     19
+    ],
+    "m": 6,
+    "missing_residues": [
+     4,
+     5
+    ],
+    "q": 3,
+    "rho": 0
+   }
+  ],
+  "boundary_eq": 71,
+  "boundary_eq_2_1_fail": 42,
+  "proper": 2413,
+  "strict_all_ok": 2069,
+  "strict_e_dist": {
+   "10": 93,
+   "11": 28,
+   "12": 15,
+   "13": 2,
+   "14": 1,
+   "2": 21,
+   "3": 73,
+   "4": 207,
+   "5": 344,
+   "6": 454,
+   "7": 379,
+   "8": 301,
+   "9": 151
+  },
+  "strict_hyp": 2069,
+  "total": 2414
+ },
+ "errata": {
+  "eq8_at_mu_2e": {
+   "0": "-800/3",
+   "1": "-8975/49",
+   "2": "-18975/64",
+   "3": "-17600/81",
+   "4": "-2975/16",
+   "5": "-124"
+  },
+  "formula3_counterexample": {
+   "S": [
+    4,
+    6,
+    7
+   ],
+   "a": 6,
+   "b": 7,
+   "c": 10,
+   "floor_c_over_m": 2,
+   "lhs": 2,
+   "m": 4,
+   "printed_rhs": 3
+  },
+  "l6_coefficients": {
+   "A_raw_bound": "6/25",
+   "A_raw_printed": "64/225",
+   "A_substituted": "8/25",
+   "alpha": "4/5",
+   "beta": "2/5",
+   "gamma_bound": "1/5",
+   "gamma_printed": "4/15",
+   "sigma_bound": "1/5",
+   "sigma_printed": "2/15"
+  },
+  "lemma43_boundary": [
+   {
+    "A": "18/49",
+    "B": "2/7",
+    "C": "-25/72",
+    "C_boundary": "-2/9",
+    "T_cases": 6704,
+    "alpha": "6/7",
+    "beta": "3/7",
+    "i": 1
+   },
+   {
+    "A": "32/81",
+    "B": "1/3",
+    "C": "-9/32",
+    "C_boundary": "-5/32",
+    "T_cases": 7346,
+    "alpha": "8/9",
+    "beta": "4/9",
+    "i": 3
+   },
+   {
+    "A": "8/25",
+    "B": "1/5",
+    "C": "-1/2",
+    "C_boundary": "-3/8",
+    "T_cases": 5599,
+    "alpha": "4/5",
+    "beta": "2/5",
+    "i": 5
+   }
+  ]
+ },
+ "explicit": {
+  "boundary_eq_2_1_pass": {
+   "W": 10,
+   "a2": 6,
+   "all_s3_conclusions": {
+    "2.1": true,
+    "2.2a": true,
+    "2.2b": true,
+    "2.2c": true,
+    "3.2": true,
+    "3.3": true,
+    "4.1": true,
+    "4.2": true,
+    "partition_complete": false
+   },
+   "c": 14,
+   "d3a2_minus_c_plus_m": 0,
+   "e": 4,
+   "ell": 6,
+   "gens": [
+    4,
+    6,
+    15,
+    17
+   ],
+   "genus": 8,
+   "m": 4,
+   "prop21_holds": true,
+   "q": 4,
+   "rho": 2
+  },
+  "boundary_eq_min_genus": {
+   "W": 7,
+   "a2": 6,
+   "all_s3_conclusions": {
+    "2.1": false,
+    "2.2a": false,
+    "2.2b": true,
+    "2.2c": false,
+    "3.2": true,
+    "3.3": true,
+    "4.1": true,
+    "4.2": false,
+    "partition_complete": false
+   },
+   "c": 14,
+   "d3a2_minus_c_plus_m": 0,
+   "e": 3,
+   "ell": 7,
+   "gens": [
+    4,
+    6,
+    11
+   ],
+   "genus": 7,
+   "m": 4,
+   "prop21_holds": false,
+   "q": 4,
+   "rho": 2
+  },
+  "near_above_d1": {
+   "W": 6,
+   "a2": 8,
+   "all_s3_conclusions": {
+    "2.1": true,
+    "2.2a": true,
+    "2.2b": true,
+    "2.2c": true,
+    "3.2": true,
+    "3.3": true,
+    "4.1": true,
+    "4.2": true,
+    "partition_complete": true
+   },
+   "c": 18,
+   "d3a2_minus_c_plus_m": 1,
+   "e": 3,
+   "ell": 8,
+   "gens": [
+    5,
+    8,
+    11
+   ],
+   "genus": 10,
+   "m": 5,
+   "prop21_holds": true,
+   "q": 4,
+   "rho": 2
+  },
+  "near_below_dneg1": {
+   "W": 0,
+   "a2": 5,
+   "all_s3_conclusions": {
+    "2.1": false,
+    "2.2a": false,
+    "2.2b": false,
+    "2.2c": false,
+    "3.2": true,
+    "3.3": true,
+    "4.1": true,
+    "4.2": false,
+    "partition_complete": false
+   },
+   "c": 12,
+   "d3a2_minus_c_plus_m": -1,
+   "e": 2,
+   "ell": 6,
+   "gens": [
+    4,
+    5
+   ],
+   "genus": 6,
+   "m": 4,
+   "prop21_holds": false,
+   "q": 3,
+   "rho": 0
+  },
+  "strict_min_genus": {
+   "W": 0,
+   "a2": 3,
+   "all_s3_conclusions": {
+    "2.1": true,
+    "2.2a": true,
+    "2.2b": true,
+    "2.2c": true,
+    "3.2": true,
+    "3.3": true,
+    "4.1": true,
+    "4.2": true,
+    "partition_complete": true
+   },
+   "c": 2,
+   "d3a2_minus_c_plus_m": 5,
+   "e": 2,
+   "ell": 1,
+   "gens": [
+    2,
+    3
+   ],
+   "genus": 1,
+   "m": 2,
+   "prop21_holds": true,
+   "q": 1,
+   "rho": 0
+  }
+ },
+ "genus_limit": 13,
+ "lemma31_checks": 12285,
+ "locators_ok": 26,
+ "locators_total": 26,
+ "source_sha256": "e03c460d6cff01f21373156d660ef976eb9ec0dd471aa0e72696dc9366c8819f"
+}

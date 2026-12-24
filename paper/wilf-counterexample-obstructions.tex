@@ -1,4 +1,4 @@
-% Version: v12 (2026-12-23) - sparse frontier to |L|<=3q+36, q=9 layers Delta=43 and 44 closed, reflection fixed-point correction, final verification counts
+% Version: v13 (2026-12-24) - large-second-generator branch split, profile-forcing lemma, boundary, threshold sharpness and equality
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (semantic statement search done; no prior statement of these obstructions)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -41,8 +41,8 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\PF}{\operatorname{PF}}
-\newcommand{\paperversion}{12}
-\newcommand{\releaseDate}{2026/12/23}
+\newcommand{\paperversion}{13}
+\newcommand{\releaseDate}{2026/12/24}
 
 \begin{document}
 \title{Obstructions to counterexamples in Wilf's conjecture}
@@ -98,11 +98,16 @@ We prove that a minimal-depth counterexample with $p_q=1$ at $q=9$ satisfies $|L
 We give two explicit infinite families of formal profiles that satisfy global and regional closure. These families show that formal, global and regional closure alone cannot bound $\Delta$.
 We prove that every numerical semigroup with $n=5$ and $q=2$ has $\mathcal K=0$ and $|L|=6$, and that every one with $q=3$ has $\mathcal K\le6<7\le|L|$.
 We give two dilation families with $n=5$ and $\mathcal K=|L|-1$.
-We refute $\delta\le(e-2)q$ at the semigroup $\langle8,15,27\rangle$ and $u\le2t$ at the semigroup $\langle17,29,53\rangle$.
-For every nonzero box word $x$ with injective residues we prove the local marginal inequality $\sum_{0\ne z\le x}(\lfloor(w(z)-1)/m\rfloor-\kappa(x-z))\ge\kappa(x)+1$.
+For every nonzero box word $x$ with injective residues we prove the local marginal inequality $-\sum_{0\ne z\le x}(\lfloor(w(z)-1)/m\rfloor-\kappa(x-z))\ge\kappa(x)+1$.
 We prove that if all Ap\'ery levels are at most $3$, then $\mathcal K\le|L|-1$, and if $q\le4$ and $n_1\le3$, then the level-$4$ ballot inequality holds and $\mathcal K\le|L|-1$.
 We prove that the aggregate strengthening $\delta_k=\Phi_{k-1}-K_{B_k}\ge0$ is false at $k=4$.
 We give a capacity model on the Boolean cube with $\kappa=1$ on pairs and $\kappa=2$ on the triple. In this model the boundary and capacity inequalities hold, but $\sum\kappa=5>3=\sum D$, so full Hall fails. We prove that every admissible down-set of rank at most three satisfies the boundary, capacity and Hall inequalities.
+The large-second-generator condition $a_2>(c+m)/3$ of Spirito splits every counterexample into a branch with $e\ge10$, $\rho\ge1$ and $T(e)<m\le e(e+1)/2$, or a branch with $e\le9$ and $m\le45$.
+We prove that $p_1=1$ and $p_2=\cdots=p_K=0$ with $K=\lceil q/3\rceil$ force $a_2\ge(K+1)m-\rho>(c+m)/3$.
+The inequality at $a_2=(c+m)/3$ fails for $\langle4,6,11\rangle$, so the strict large-second-generator hypothesis is necessary.
+For the direct Kunz cell $(q,m)=(10,37)$, every semigroup in the large-second-generator branch has $e=9$, or $e=10$ with $\rho\ge1$.
+The threshold $T(e)=\frac8{25}e^2+\frac15e-\frac54$ is attained at $e=10,11,12$ with $m=32,39,47$, and $m=33$ at $e=10$ is the first integer above it.
+Equality $m=e(e+1)/2$ under the large-second-generator hypothesis occurs only for $e=2$, realized by all $\langle3,a\rangle$ with $3\nmid a$.
 \end{abstract}
 
 \section{Introduction}
@@ -1829,6 +1834,115 @@ We next record the Lean audit.
 The arithmetic of the $t=36$ closure is formalized in Lean 4. The file \texttt{T36Audit} has $43$ declarations, proves $K(36)=18$, $Q(36)=146$, the branch range bounds and the analytic margin inequalities, and uses only the standard axioms, with no \texttt{sorry} and no \texttt{native\_decide}.
 \end{remark}
 
+
+\section{The large-second-generator branch split}
+\label{sec:lsg}
+
+Let $a_2$ be the second smallest primitive element of $S$. Spirito \cite[Section 1]{Spirito2017} studies the condition $a_2>(c+m)/3$. We next recall the source statements that we need, and then derive their consequences for counterexamples.
+
+\begin{proposition}[{\cite[Proposition 2.1]{Spirito2017}}]
+\label{rec:spirito21}
+If $a_2>(c(S)+m(S))/3$, then $\mathbb Z/m\mathbb Z=A\cup(A_1+A_1)\cup(A_1+A_2)$ with the source sets $A=\pi(P)$ and $A_i=\pi(P_i)$.
+\end{proposition}
+
+The source records the following bound on the multiplicity in the same branch.
+
+\begin{proposition}[{\cite[Proposition 2.2(b)]{Spirito2017}}]
+\label{rec:spirito22b}
+If $a_2>(c(S)+m(S))/3$, then $m(S)\le e(S)(e(S)+1)/2$.
+\end{proposition}
+
+We next recall the two Wilf criteria of the source at large embedding dimension.
+
+\begin{proposition}[{\cite[Proposition 4.6]{Spirito2017}}]
+\label{rec:spirito46}
+Let $e\ge10$. If $a_2>(c+m)/3$ and $m\le\frac8{25}e^2+\frac15e-\frac54$, then $W(S)\ge0$.
+\end{proposition}
+
+We next recall the second criterion of the source.
+\begin{proposition}[{\cite[Proposition 4.7]{Spirito2017}}]
+\label{rec:spirito47}
+Let $e\ge10$. If $a_2>(c+m)/3$ and $c\equiv0\pmod m$, then $W(S)\ge0$.
+\end{proposition}
+
+We next derive the branch split for counterexamples.
+\begin{theorem}\label{thm:lsg-branch}
+Let $S$ be a proper numerical semigroup and let $a_2=a_2(S)$. Then exactly one of $a_2>(c+m)/3$ and $a_2\le(c+m)/3$ holds. If $S$ is a counterexample to the conjecture of Wilf with $a_2>(c+m)/3$, then either $e\le9$ and $m\le45$, or $e\ge10$, $\rho\ge1$ and $T(e)<m\le e(e+1)/2$, where $T(e)=\frac8{25}e^2+\frac15e-\frac54$.
+\end{theorem}
+
+\begin{proof}
+The two conditions are complementary. Suppose $W(S)<0$ and $a_2>(c+m)/3$. Proposition \ref{rec:spirito22b} gives $m\le e(e+1)/2$. If $e\le9$, then $m\le45$. If $e\ge10$, Proposition \ref{rec:spirito46} rules out $m\le T(e)$, so $m>T(e)$. Proposition \ref{rec:spirito47} rules out $\rho=0$, because $\rho=0$ is $c=qm$ and $c\equiv0\pmod m$. Since $0\le\rho<m$, we have $\rho\ge1$.
+\end{proof}
+
+We next prove a condition on the profile that forces the large-second-generator branch. The level sets are $I_j=[jm-\rho,(j+1)m-\rho)$ and $p_j=|P\cap I_j|$.
+
+\begin{theorem}\label{thm:profile-forcing}
+Suppose $S$ is a proper semigroup of depth $q\ge2$, with $K=\lceil q/3\rceil$ and level counts $p_j=|P\cap I_j|$. If $p_1=1$ and $p_2=\cdots=p_K=0$, then $a_2\ge(K+1)m-\rho>(c+m)/3$.
+\end{theorem}
+
+\begin{proof}
+The multiplicity $m$ lies in $I_1$: $m\ge m-\rho$ and $m<2m-\rho$ because $\rho\le m-1$. Thus $m\in P\cap I_1$ and $p_1\ge1$. The assumption $p_1=1$ says that no primitive element other than $m$ lies in $I_1$. Together with $p_2=\cdots=p_K=0$, every primitive element other than $m$ lies in $\bigcup_{j\ge K+1}I_j$. Hence $a_2\ge(K+1)m-\rho$.
+
+For $K=\lceil q/3\rceil$ we have $3(K+1)\ge q+3$. Therefore
+\[
+3a_2\ge3(K+1)m-3\rho\ge(q+3)m-3\rho=(q+1)m-\rho+(2m-2\rho)=c+m+2(m-\rho).
+\]
+Since $m-\rho>0$, this is greater than $c+m$. Thus a profile with $p_1=1$ and $p_2=\cdots=p_K=0$ lies in branch (L) of Theorem \ref{thm:lsg-branch}.
+\end{proof}
+
+We next test the boundary of the large-second-generator hypothesis.
+\begin{proposition}\label{prop:lsg-boundary}
+The strict inequality in Proposition \ref{rec:spirito21} cannot be relaxed to $a_2\ge(c+m)/3$: the semigroup $\langle4,6,11\rangle$ has $m=4$, $c=14$, $q=4$, $\rho=2$, $a_2=6=(c+m)/3$, $\ell=7$ and $W=7$; its set $A\cup(A_1+A_1)\cup(A_1+A_2)$ misses the residue $1$.
+\end{proposition}
+
+\begin{proof}
+For $S=\langle4,6,11\rangle$ we have $c=14$ and $m=4$. The primitive set is $P=\{4,6,11\}$. The partition of $P\setminus\{4\}$ by the source intervals has $P_1=\varnothing$, $P_2=\{11\}$ and $P_3=\varnothing$. Hence $A=\{0,2,3\}$, $A_1=\varnothing$ and $A_2=\{3\}$ in $\mathbb Z/4\mathbb Z$. The union $A\cup(A_1+A_1)\cup(A_1+A_2)=\{0,2,3\}$ misses $1$. The values $\ell=7$ and $W=4\cdot7-14=7$ follow by direct count of $S\cap[0,14)$.
+\end{proof}
+
+We next record the exact window of the large-second-generator branch for the direct Kunz cell $(q,m)=(10,37)$.
+
+\begin{proposition}\label{prop:lsg-residual}
+Let $S$ have $q=10$ and $m=37$. If $a_2>(c+m)/3$, then either $e=9$, or $e=10$ and $\rho\ge1$.
+\end{proposition}
+
+\begin{proof}
+Let $e$ be the embedding dimension. Proposition \ref{rec:spirito22b} gives $e(e+1)/2\ge m=37$, so $e\ge9$. If $e\ge11$, then $T(e)\ge T(11)=39.67>37$ because $T$ is increasing for $e\ge10$; Proposition \ref{rec:spirito46} gives $W(S)\ge0$, which is impossible for a semigroup in the large-second-generator branch with $W<0$. If $e=10$ and $\rho=0$, then $c\equiv0\pmod m$ and Proposition \ref{rec:spirito47} gives $W(S)\ge0$, again impossible. The only remaining cases are $e=9$, or $e=10$ with $\rho\ge1$.
+\end{proof}
+
+We next test the sharpness of the threshold $T(e)$ and the equality case of Proposition \ref{rec:spirito22b}.
+
+\begin{proposition}\label{prop:lsg-threshold}
+For $e=10,11,12$ there are numerical semigroups with $a_2>(c+m)/3$ and $m=\lfloor T(e)\rfloor$, namely $m=32,39,47$, where $T$ is the threshold of Proposition \ref{rec:spirito46}. At $e=10$ the value $m=33$ is the smallest integer with $m>T(e)$ over all $e\ge10$.
+\end{proposition}
+
+\begin{proof}
+The semigroups are
+\[
+\begin{aligned}
+S_{10}&=\langle32,66,67,73,79,80,83,88,90,95\rangle,\\
+S_{11}&=\langle39,81,84,91,99,100,101,104,105,113,116\rangle,\\
+S_{12}&=\langle47,105,106,108,110,112,114,115,128,129,139,140\rangle.
+\end{aligned}
+\]
+Direct exact enumeration gives $(e,m,c,q,\rho,a_2)=(10,32,152,5,8,66)$, $(11,39,194,5,1,81)$ and $(12,47,233,5,2,105)$, with $W=228,323,427$. In each case $3a_2>c+m$, $m=\lfloor T(e)\rfloor$ and $W>0$. Since $T(e)$ increases for $e\ge10$ and $T(10)=32.75$, the smallest integer above $T(e)$ is $m=33$ at $e=10$. The same generators give a semigroup with $m=33$ and $a_2=69>(c+m)/3$: $S_{10}'=\langle33,69,71,72,77,81,82,84,88,90\rangle$ has $c=146$, $q=5$, $\rho=19$, $W=164$.
+\end{proof}
+
+We next settle the equality case of the multiplicity bound.
+\begin{proposition}\label{prop:lsg-equality}
+Assume $a_2>(c+m)/3$. Equality $m=e(e+1)/2$ in Proposition \ref{rec:spirito22b} occurs only for $e=2$. For $e=2$ it is realized by every two-generated semigroup $\langle3,a\rangle$ with $a\ge4$ and $3\nmid a$.
+\end{proposition}
+
+\begin{proof}
+Suppose $m=e(e+1)/2$ and $a_2>(c+m)/3$. Equality in the count of Proposition \ref{rec:spirito22b} forces $q_1=e-1$ and $q_2=q_3=0$. It also forces the $e$ residues of $P$ to be distinct and the $q_1(q_1+1)/2$ unordered pair sums in $A_1+A_1$ to be distinct and disjoint from $A$. Then all $q_1(q_1-1)=(e-1)(e-2)$ ordered differences of distinct elements of $A_1$ are distinct nonzero residues modulo $m$. Hence $(e-1)(e-2)\le m-1=e(e+1)/2-1$, which gives $e^2-7e+6\le0$ and $e\le6$.
+
+For $e=3,4,5,6$ the exact search over all $(e-1)$-subsets of $\mathbb Z/m\mathbb Z\setminus\{0\}$ finds no set with all pair sums distinct and disjoint from $A$. For $e=2$ and $m=3$ the subsets $A_1=\{1\}$ and $A_1=\{2\}$ work. They give the two-generated semigroups $\langle3,a\rangle$ with $a\ge4$ and $3\nmid a$. Such a semigroup has $m=3$, $e=2$, $c=2a-2$ and $a_2=a$, so $3a_2=3a>2a+1=c+m$ and $m=3=e(e+1)/2$.
+\end{proof}
+
+We next record the exact checks for this section.
+\begin{remark}\label{rem:lsg-checks}
+The exact checks for this section cover all $2{,}414$ numerical semigroups of genus at most $13$. Among the $2{,}413$ proper semigroups, $2{,}069$ satisfy $a_2>(c+m)/3$. All of them satisfy the conclusions of Propositions \ref{rec:spirito21} and \ref{rec:spirito22b}. There are $71$ equality cases, and $42$ of them fail Proposition \ref{rec:spirito21}. The semigroup $\langle4,5\rangle$ with $m=4$ and $e=2$ violates the bound of Proposition \ref{rec:spirito22b}, which shows that the strict hypothesis is needed. The exact checks for the residual lists of the previous sections cover the cells $(4,31)$, $(4,33)$, $(5,37)$, $(5,38)$ and $(6,41)$. Every saved row of these cells satisfies $2m>e(e+1)$, so the large-second-generator branch is excluded. The package also checks the formulas for the two-generated, maximal-embedding-dimension and concentrated families.
+\end{remark}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1968,6 +2082,9 @@ Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer IN
 
 \bibitem[Delgado, Eliahou and Fromentin(2025)]{DelgadoEliahouFromentin2025}
 Delgado, M., Eliahou, S., Fromentin, J.: A verification of Wilf's conjecture up to genus 100. arXiv:2310.07742 (2023).
+
+\bibitem[Spirito(2017)]{Spirito2017}
+Spirito, D.: Wilf's conjecture for numerical semigroups with large second generator. arXiv:1710.09245 (2017).
 
 \bibitem[Eliahou(2020)]{Eliahou2020}
 Eliahou, S.: A graph-theoretic approach to Wilf's conjecture. Electron. J. Combin. 27(2), Paper No. P2.15 (2020). doi:10.37236/9106.
