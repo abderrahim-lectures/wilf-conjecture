@@ -26,7 +26,7 @@ FORMALIZATION_STATUS = {
     "wilf-monomial-apery": ("partial", "partial (5/10)", "5 fully proved, 5 partial with recalled-input hypotheses and certificates"),
     "wilf-universal-genus": ("partial", "partial (12/20)", "12 fully proved, 8 partial with recalled-input hypotheses and exact certificate bridges"),
     "wilf-etame-matching": ("partial", "partial (28/35)", "all 47 labels delivered in 39 modules: 35 own and 12 supporting lemmas; 28 own and 11 lemmas unconditional, 7 own and 1 lemma conditional only on explicit bridge hypotheses or the recalled RecEliahouDivset record; 3,734 declarations"),
-    "wilf-etame-rit-n3": ("open", "open", "open formalization task"),
+    "wilf-etame-rit-n3": ("partial", "partial (23/49)", "all 61 labels delivered in 52 modules: 49 own and 12 lemmas; 23 own and all 12 lemmas unconditional (lem:degreematching corrected), 25 own conditional only on explicit bridge hypotheses and 1 own on the recalled TwoVarRITOnP3; 4,884 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
