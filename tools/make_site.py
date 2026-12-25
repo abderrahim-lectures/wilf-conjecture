@@ -543,11 +543,16 @@ def tex_text(s: str) -> str:
     return s
 
 
+def fix_math(tex: str) -> str:
+    return tex.replace("\\vm", "\\operatorname{vm}").replace("\\PF", "\\operatorname{PF}")
+
+
 def collect_math(texts):
     out = []
     for t in texts:
         for m in MATH_RE.finditer(t):
-            out.append([m.group(1) if m.group(1) is not None else m.group(2), m.group(1) is not None])
+            tex = m.group(1) if m.group(1) is not None else m.group(2)
+            out.append([fix_math(tex), m.group(1) is not None])
     return out
 
 
@@ -561,7 +566,7 @@ process.stdin.on('data', c => data += c);
 process.stdin.on('end', () => {
   const items = JSON.parse(data);
   const out = items.map(([tex, display]) => {
-    try { return katex.renderToString(tex, {displayMode: display, throwOnError: false, strict: 'ignore', trust: false}); }
+    try { return katex.renderToString(tex, {displayMode: display, throwOnError: false, strict: 'ignore', trust: false, macros: {'\\vm': '\\operatorname{vm}', '\\PF': '\\operatorname{PF}'}}); }
     catch (e) { return '<code>' + String(tex).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])) + '</code>'; }
   });
   process.stdout.write(JSON.stringify(out));
@@ -615,7 +620,7 @@ def render_mixed(text: str, cache) -> str:
     state = {"bold": False, "code": False}
     for m in MATH_RE.finditer(text):
         out.append(md_text(text[last:m.start()], state))
-        tex = m.group(1) if m.group(1) is not None else m.group(2)
+        tex = fix_math(m.group(1) if m.group(1) is not None else m.group(2))
         disp = m.group(1) is not None
         h = cache.get((tex, disp))
         if h is None:
@@ -1172,9 +1177,10 @@ def main():
     # Guard (owner directive 2026-12-21): a raw Python string with \\command
     # reaches KaTeX as a line break (\\) and drops the command; fail the build
     # instead of publishing broken formulas.
-    bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
+    bad = (page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
+           + page.count('mathcolor="#cc0000"'))
     if bad:
-        raise SystemExit(f"make_site: {bad} KaTeX error/newline artifact(s) in docs/index.html; check double backslashes in math strings")
+        raise SystemExit(f"make_site: {bad} KaTeX error/newline/unknown-macro artifact(s) in docs/index.html; check math macros and backslashes")
 
 
 if __name__ == "__main__":
