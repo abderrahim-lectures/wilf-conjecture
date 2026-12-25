@@ -1,4 +1,4 @@
-% Version: v9 (2026-12-22) - h=4 slice, D=q-2 boundary, T=0 slice, LB2, equality layers, diagonal complement and E_0 shape (1,2,2)
+% Version: v10 (2026-12-25) - principal S4, S4 criterion, depth-two S5 margin, E_0 shapes (1,1,2) and (1,2,2)
 % Search skipped: alphaxiv (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: theoremsearch (consolidation of proved project results; prior-art sweep recorded in the project ledger)
 % Search skipped: papergraph (consolidation of proved project results; prior-art sweep recorded in the project ledger)
@@ -40,8 +40,8 @@
 \allowdisplaybreaks
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
-\newcommand{\paperversion}{9}
-\newcommand{\releaseDate}{2026/12/22}
+\newcommand{\paperversion}{10}
+\newcommand{\releaseDate}{2026/12/25}
 
 \begin{document}
 \title{The shallow target $W_0(S)\ge -p_q(S)$ in Wilf's conjecture: structural reductions, logical relations and the gap to Wilf}
@@ -53,8 +53,8 @@
 \maketitle
 \enlargethispage{6pt}
 \begin{abstract}
-Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q=\lceil c/m\rceil$, remainder $\rho=qm-c$, primitive set $P$ and $L=S\cap[0,c)$. Write $n=|P\cap L|$, $e=|P|$, $p_q=|P\cap[c,c+m)|$, $W_0(S)=n|L|-q\,d_q+\rho$ and $W(S)=e|L|-c$. The shallow target is the inequality $W_0(S)\ge -p_q(S)$ for every numerical semigroup. We study what this target reduces to and how it relates to three open inequalities. For every semigroup with $q\ge2$ and $|L|=q$ we prove $W_0=W=\rho$, $n=1$, $p_q=m-1$, $d_q=1$ and positive target slack. We prove that every semigroup with $|L|\le q+1$ satisfies the target and $W(S)\ge0$. Along the tree edge from a parent $R$ to $S=R\setminus\{x\}$ we prove an exact formula for $\sigma_T(S)-\sigma_T(R)$. We bound its decrease by $1$ when $r=1$ and by $q+2$ when $r=0$. We deduce a dichotomy for a minimal-genus target counterexample. In type (I) one has $r=1$, $\sigma_T(R)=0$, $\sigma_T(S)=-1$ and zero nonnegative edge terms. In type (II) one has $r=0$, $0\le\sigma_T(R)\le q+1$ and an explicit bound on the edge terms. Along conductor truncation $T$ we prove an exact formula for $\sigma_T(T)-\sigma_T(S)$. We prove that a minimal-depth target counterexample satisfies $q\,p_{q-1}+(q+1)\alpha_q\ge1+(n-1)H+p_{q-1}|L(T)|$. If $p_{q-1}=0$, then $\alpha_q\ge1$ and $(n-1)H\le(q+1)\alpha_q-1$. We prove a multi-step truncation formula for $\sigma_T(U_Q)$ at every intermediate depth $Q$. A proper gluing $S=k_1S_1+k_2S_2$ preserves target failures downwards. If $\sigma_T(S)<0$, then $\sigma_T(S_i)<0$ for some $i$ and $|L(S_i)|<|L(S)|$. No target counterexample minimal in $|L|$ is a proper gluing. For the shifted family we prove the exact Ap\'ery profile $\alpha_0=1$, $\alpha_1=n-1$, $\alpha_2=0$, $\alpha_{r+1}=|rB|$ and $d_q=n+\sum_{r=2}^{q-1}|rB|$. We evaluate $\sigma_T(S)=2(m-K)-\mathcal R(B)$ on the shifted family. We prove that the target holds for every shifted semigroup with $|B|=2$ at depth at least four. We prove that it also holds when $n\ge q+1$ at depth at least five. We define three slacks that compare the target with the inequalities $eD_q\ge qs$, criterion (C), and a downset inequality for proper ideals. For $q\ge2$, we prove that $\sigma_T(S)\ge0$ implies $\sigma_1(S)\ge0$, that is, $eD_q\ge qs$. We prove that $eD_q\ge qs$ implies the target when $\kappa=p_q(D_q-1)+(n-1)\rho\le0$. For $q\ge4$ with $\eta\ge0$, we prove that $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ implies $W_0(S)+p_q(S)\ge0$. For $q\ge4$ with $\eta\le0$, we prove that $W_0(S)+p_q(S)\ge0$ implies $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $q\ge4$ with $\eta=0$, we prove that $W_0(S)+p_q(S)\ge0$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ are equivalent. For $q\ge4$, if $e\ge q$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$, then $eD_q\ge qs$. For $q\ge4$, if $(q-e)\Sigma\ge(e-1)\rho$ and $eD_q\ge qs$, then $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $S_1=\langle4,10,11,17\rangle$ we prove $\sigma_T=9$, $\tau=1$ and $\beta_E\le0$ for every proper $S_1$-ideal $E$. For $S_2=\langle6,14,15,16,17,25\rangle$ we prove $\sigma_T=25$, $\tau=3$, and $\beta_E=4$ for the ideal with minimal generator $C=\{6,25\}$. For a proper $S$-ideal $E$, if $2\tau\ge(e-r)\ell-(e+r-2)\alpha_E$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. For (C3) we prove that if $r\ge e$ and $|L|\ge q+1$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. For a proper $S$-ideal $E$, we prove that $\beta_E\ge\tau$ and (C3) for $E$ imply $\sigma_T(S)\ge0$. We state three sharpened inequalities that each imply the target. We prove that (C1), (C2) and a downset inequality for $E$ with $\max(-(e-1)\rho,(e-q)\Sigma,\beta_E)\ge\tau$ imply the target. We prove that $\sigma_T(S)\ge0$ implies $W(S)\ge0$ for every numerical semigroup. We prove that every target counterexample satisfies $q\ge4$, $n\ge3$, $W_0<0$ and $|W_0|>p_q$, with $|L|\ge2q+1$ when $q\in\{4,5\}$ and $|L|\ge2q+2$ when $q\ge6$. For $q\ge4$ and $n\ge3$ we prove the target when $\Delta=|L|-q\le q$, and for $q\ge6$ when $\Delta\le q+1$. We extend this to $\Delta\le q+2$, and we prove that equality $W_0=-p_q$ is impossible in this range. We classify equality $W_0=-p_q$ on $|L|=q+1$: it occurs only for $\langle3,4\rangle\cup[6,\infty)$ and $\langle3,5\rangle\cup[8,\infty)$. For symmetric, pseudo-symmetric or almost symmetric $S$ of depth $q\ge2$, we prove $\sigma_T(S)\ge0$. For these classes, equality $W_0(S)=-p_q(S)$ holds if and only if $e=2$ and $p_q=0$. Writing $D_q=|L|-q+\rho$ and $s=m-e$, for every numerical semigroup of depth $q\ge2$ we prove $D_q\ge0$ if $s=0$, $2D_q\ge q$ if $s=1$, $D_q\ge q+\rho-1$ if $s\ge2$, and $(s+1)D_q\ge sq$ if $s\ge1$. Hence (C1) holds when $e\ge s$, and $D_q<q$ forces $s\le1$. For $s\ge2$ and $\rho\ge1$ we prove that $e(q-1+\rho)\ge sq$ implies $eD_q\ge sq$. We prove that $D_q=q$ forces (C1), with equality only for $\langle4,4t+1\rangle$, and we prove the equality trichotomy for $eD_q=sq$. We prove that $s\ge2$ and $e^2\ge s(2q+3)$ imply $eD_q\ge sq$. For criterion (C) we prove it when $\alpha_q\le1$, hence when $n\le2$, and when $e\ge q$ and $\alpha_q\le D_\alpha+n-1+\lfloor\rho/q\rfloor$. We refute criterion (C) at the semigroup $S_{65}=\langle65,131,133,134,139,141,146,151,153,158,159,161,162\rangle$. For the downset inequality we prove it when $r\ge e$ and $W(S)\ge0$, and when $r=1$ and $W(S)\ge0$. For symmetric and pseudo-symmetric $S$ we prove the downset inequality for every proper $S$-ideal, with the equality cases. We prove that the sharp form $\operatorname{slack}\ge F(e,r)$ is false, that the unrestricted $H$ inequality is false, and that the restricted $H$ inequality has sharp constant $2$. Under numerical duplication, the downset inequality is equivalent to $W(S')\ge(e+r-2)(t-1)$. We prove that every shifted-family semigroup with $n\ge4$ at depth $q\ge4$ satisfies $W_0(S)+p_q(S)>0$, and we deduce that the shallow target holds for every shifted-family semigroup. We prove that every numerical semigroup with $4\le e<m$ and either $n\le3$ or $p_q>0$ satisfies $W(S)\ge1$. Hence every Wilf-equality semigroup with $e<m$ has $e=n=4$ and $p_q=0$, with $q\ge4$, $\Delta\ge q+3$, $s\ge5$ and $m\ge9$. We prove that every proper $S$-ideal with $r$ minimal generators and $E_0=1$ satisfies $m-r\le(e-1)E_0$. When $e<m$ and $r<e$, we prove that the $H$-margin is at least $4$ at $q\ge3$, and at least $2$ at $q=2$ with equality exactly for $a=s=\rho=1$. We also prove that the $G$-margin and the slack are at least $2$, and that the slack is at least $4(e-1)$ when $r=e-1$. For $E_0=1$, $r<e$ and $q\ge3$ we prove $\operatorname{slack}\ge4(e-1)+1$. For $q=2$ we prove an exact formula for the excess of the slack over $4(e-1)$ when $L_0=m$. For $r=1$ we prove the exact slack formula and $S4$ when $s\le2$. We prove that the target holds for every semigroup with $s\le1$, and for every semigroup with $s\ge2$ and $n\ge s$. In this range equality holds only for $\langle3,a\rangle$ and $\langle4,a\rangle$. We prove that $q\le\Delta+1$ when $s\ge2$. We show that equality $W_0=-p_q$ is impossible on the layers $\Delta\le q+4$, on $\Delta\le q+5$ for $q\ge6$, and on $\Delta\le q+6$ for $q\ge7$. We prove that equality $W_0=-p_q$ is impossible when $q\ge4$, $n\ge3$ and $\Delta\le q+7$. For $n\ge3$ we prove the strict inequality $q s<n\Delta$ when $\Delta-q+1\ge5$ and $q\ge2(\Delta-q+1)+2$. Together with the earlier layers this gives the target on every diagonal with $\Delta-q+1\ge4$ and $q\ge2(\Delta-q+1)+2$. We prove a weighted witness-degree inequality for the positive deficits, which bounds the number of decomposable Ap\'ery elements from the deficit partition. We prove $W_0(S)+p_q(S)>0$ when $\sum_{d_r>0}(d_r-1)=q-3$, $q\ge4$, $s\ge2$ and $n\ge3$. We prove $W_0(S)+p_q(S)=(h+1)\Delta-qs+p_q\ge p_q\ge0$ when $\rho=0$ and every decomposable nonzero Ap\'ery element has zero deficit, where $h$ counts the nonzero deficits. We prove the target when $q=4$ and $n=3$, with equality only possibly when $p_q=1$ and $W_0=-1$. We prove the target when $p_q=0$ and $n\le4$, with equality only possibly when $e=n=4$ or $e=2$. We prove that on the four-parameter family of Delgado one has $W_0(S)+p_q(S)=p-1+\tau(p+2)/2+jp/2\ge1$. We prove that on the $B_3$ family of Eliahou and Fromentin one has $W_0(S)+p_q(S)\ge3^n-4-(n^3+2n)/3>0$. We prove that the target holds when $h\le3$ in the remaining range $q\ge4$, $n\ge3$, $s\ge2$, $n<s$. For $q\in\{4,5,6,7\}$ and $n\in\{3,4\}$ we prove the target when $p_q=0$ or $p_q\ge-\Phi_q(n)$, and strict inequality when $p_q\ge1-\Phi_q(n)$, where $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$. We prove that every numerical semigroup with $4\le e<m$ and $W=0$ has type at least $4$. For (C1) we prove the witness-pair bound $8(q-1)s\le(2D_q+1)^2$ for every $q\ge2$ and $s\ge1$. For $q\ge4$ and $s\ge2$ we prove that $e^2\ge s(q-1)$ implies $eD_q\ge sq$, and that $e^2\ge sq$ implies $eD_q>sq$. At equality $eD_q=sq$ with $q\ge4$ and $s\ge2$, we prove $e^2<sq$. For $q\ge4$ and $s\ge2$, we prove that $8(q-1)se^2>(2sq+e-2)^2$ implies $eD_q\ge sq$. For $q\ge4$ and $s\ge2$, we put $c_0=\lceil q/2\rceil$ and prove the bound $s\le(2c_0D_q+q-1)^2/(8(q-1)(2c_0^2-q+1))$. We prove that $Q_1e^2s>(2c_0qs+e(q-1)-2c_0)^2$ implies $eD_q\ge sq$, where $Q_1=8(q-1)(2c_0^2-q+1)$ and $c_0=\lceil q/2\rceil$. We prove the refined witness-pair bound $s\le\max\{2D^2/q^2+D/q,\,(2D+1)^2/(16q-24)\}$ for $q\ge4$. We prove two explicit inequalities in $s,e,q$ that imply $eD_q\ge sq$. For $4\le q\le6$ we prove that $e(e-1)\ge2s$ implies $eD_q\ge sq$, with strict inequality when $e(e-1)>2s$. We prove that $e(e-1)\ge2s$ and $(2sq+e-2)^2<se^2(16q-24)$ imply $eD_q\ge sq$. For $q\ge4$ and $s\ge2$, if $eD_q<sq$ then $8(q-1)se^2<(2sq+e-2)^2$. If $q\ge4$, $s\ge2$ and $eD_q=sq$, then $e(e-1)\le2s$ or $(2sq+e)^2\ge se^2(16q-24)$. We prove that $D_q=q+1$ with $q\ge4$ and $s\ge2$ forces $e\ge s$. We prove that $D_q=q+2$ forces $e\ge s$ when $e\ge5$. We prove $D_q\ge q+2$ when $q\ge4$, $s\ge2$ and $e<s$, and $D_q\ge q+3$ when also $e\ge5$. If $q(s-e)\le2e$ or $q(s-e)\le3e$, then $eD_q\ge sq$. For $q=2$ we prove $eD_q-sq=(m-s)u-2s\ge0$, with equality exactly when $A$ is empty or when $m=3$ and $A=\{1\}$. For proper ideals we prove $\delta\ge e-r+1$ and $E_0\ge1$. When $r=m$, we prove $\operatorname{slack}=C(S)+(m+e)E_0+(m+e-2)\alpha_E$ with $C(S)=(m+e)\ell-2c$. We prove $C(S)\ge0$ for every numerical semigroup, with equality exactly for the ordinary semigroup $T_{m,q}$. We prove that the $G$-margin exceeds the $H$-margin by $(r-1)(\ell+E_0)$, and that the slack exceeds the $G$-margin by $(e+r-2)\alpha_E$. We prove the $G$-margin is at least $4$ when $E_0=1$ and $r\ge e$, with no assumption on $W$. For a proper $S$-ideal with $r$ minimal generators, $E_0\ge1$ and $s\ge2$, we prove $G_{\mathrm{margin}}\ge2(r-s)q+(e+r)(E_0-1)+2\rho$ and $G_{\mathrm{margin}}\ge2(r-s)q+(e+r)E_0-(e+r-2)\rho$. We deduce $G\ge0$ when $s\ge2$, $E_0\ge1$ and $r\ge\max\{e,s\}$, when $s=0$ and $r=m$, and when $e=2$ and $r\ge2$. For pseudo-symmetric $S$ we prove the downset inequality for every proper $S$-ideal, with equality exactly when $S=\langle3,4,5\rangle$ and $E=[3,\infty)$. For almost symmetric $S$ we prove the downset inequality and the $G$-margin for every proper $S$-ideal, with the equality cases classified. For all $q=2$ semigroups with $u>s$, where $u$ is the number of residues with $k_r=1$, we prove $(e+1)E_0+2W-(e-1)\ell\ge2$ for every proper $S$-ideal with $r<e$. On the slice $E_0=1$ and $\delta=2$, we classify all pairs $(S,E)$ and prove $\operatorname{slack}\ge4(e-1)$. For $r<e$, $\delta=2$ and $E_0=1$ we prove $S=\{0,m,p\}\cup[c_T,\infty)$ and $E=\{m\}\cup[c_T,\infty)$, with $m+2\le c_T\le2m$ and $\lceil(c_T+m)/2\rceil\le p<c_T$. On this slice equality $\operatorname{slack}=4(e-1)$ holds exactly when $c_T=2m=2e$, and the $G$-margin is at least $2$. We prove (C3) strictly for every $\delta=2$ pair with $W\ge0$.
-We prove that the target holds strictly on the slice $h=4$ in the open range. We prove the target on the whole slice $T=0$ and classify its equality case. We prove that $(h+1)(W_0+p_q)\ge n h(h+1)+nV_T-s(Tq+2n)+T\rho+(h+1)p_q$. We prove that $s(Tq+2n)\le n(h(h+1)+T)$ implies $W_0(S)+p_q(S)\ge0$. We prove that every semigroup with $q\ge4$, $s\ge2$, $n\ge3$ and $D=\Delta-h=q-2$ satisfies $W_0+p_q\ge1$. We prove that equality $W_0=-p_q$ is impossible for $q=4$, $n=3$ and on eighteen further exact layers. For every numerical semigroup with $q\ge2$, we prove $W_0(S)+p_q(S)\ge V_T-T\Delta+p_q(S)\ge p_q(S)-T(\Delta-1)$, and target (T) holds when $p_q(S)\ge T(\Delta-1)$. On $u=\Delta-q+1\ge4$ and $4\le q\le2u+1$, we prove $W_0+p_q\ge0$ when $\delta=s-n=1$, with equality only possibly at $(3,4,9,0,0)$. We prove the target on this diagonal complement whenever $q\delta\le n(u-1)$, in particular when $\delta\le\lfloor n/3\rfloor$. We exhibit an infinite $h=5$ family with $q=3t$, $m=13$, $\rho=0$ and constant slack $W_0+p_q=3$. We prove that a target violation with $s\ge2$ forces $q(s-n)\ge n(h-3)+1$. For a full-support corner $z=(1,2,2)$ of the Ap\'ery diagram in $E_0$, we prove that $K_1$ is the three-point shape with depths $(1,0,0)$ or the six-point shape with depths $(2,1,0,1,0,0)$.
+Let $S$ be a numerical semigroup with multiplicity $m$, conductor $c$, depth $q=\lceil c/m\rceil$, remainder $\rho=qm-c$, primitive set $P$ and $L=S\cap[0,c)$. Write $n=|P\cap L|$, $e=|P|$, $p_q=|P\cap[c,c+m)|$, $W_0(S)=n|L|-q\,d_q+\rho$ and $W(S)=e|L|-c$. The shallow target is the inequality $W_0(S)\ge -p_q(S)$ for every numerical semigroup. We study what this target reduces to and how it relates to three open inequalities. For every semigroup with $q\ge2$ and $|L|=q$ we prove $W_0=W=\rho$, $n=1$, $p_q=m-1$, $d_q=1$ and positive target slack. We prove that every semigroup with $|L|\le q+1$ satisfies the target and $W(S)\ge0$. Along the tree edge from a parent $R$ to $S=R\setminus\{x\}$ we prove an exact formula for $\sigma_T(S)-\sigma_T(R)$. We bound its decrease by $1$ when $r=1$ and by $q+2$ when $r=0$. We deduce a dichotomy for a minimal-genus target counterexample. In type (I) one has $r=1$, $\sigma_T(R)=0$, $\sigma_T(S)=-1$ and zero nonnegative edge terms. In type (II) one has $r=0$, $0\le\sigma_T(R)\le q+1$ and an explicit bound on the edge terms. Along conductor truncation $T$ we prove an exact formula for $\sigma_T(T)-\sigma_T(S)$. We prove that a minimal-depth target counterexample has $q\ge4$, $\sigma_T(T)\ge0$ and $q\,p_{q-1}+(q+1)\alpha_q\ge1+(n-1)H+p_{q-1}\ell(T)$. If $p_{q-1}=0$, then $\alpha_q\ge1$ and $(n-1)H\le(q+1)\alpha_q-1$. We prove a multi-step truncation formula for $\sigma_T(U_Q)$ at every intermediate depth $Q$. A proper gluing $S=k_1S_1+k_2S_2$ preserves target failures downwards. If $\sigma_T(S)<0$, then $\sigma_T(S_i)<0$ for some $i$ and $|L(S_i)|<|L(S)|$. No target counterexample minimal in $|L|$ is a proper gluing. For the shifted family we prove the exact Ap\'ery profile $\alpha_0=1$, $\alpha_1=n-1$, $\alpha_2=0$, $\alpha_{r+1}=|rB|$ and $d_q=n+\sum_{r=2}^{q-1}|rB|$. We evaluate $\sigma_T(S)=2(m-K)-\mathcal R(B)$ on the shifted family. We prove that the target holds for every shifted semigroup with $|B|=2$ at depth at least four. We prove that it also holds when $n\ge q+1$ at depth at least five. We define three slacks that compare the target with the inequalities $eD_q\ge qs$, criterion (C), and a downset inequality for proper ideals. For $q\ge2$, we prove that $\sigma_T(S)\ge0$ implies $\sigma_1(S)\ge0$, that is, $eD_q\ge qs$. We prove that $eD_q\ge qs$ implies the target when $\kappa=p_q(D_q-1)+(n-1)\rho\le0$. For $q\ge4$ with $\eta\ge0$, we prove that $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ implies $W_0(S)+p_q(S)\ge0$. For $q\ge4$ with $\eta\le0$, we prove that $W_0(S)+p_q(S)\ge0$ implies $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $q\ge4$ with $\eta=0$, we prove that $W_0(S)+p_q(S)\ge0$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$ are equivalent. For $q\ge4$, if $e\ge q$ and $q\alpha_q\le eD_\alpha+q(n-1)+\rho$, then $eD_q\ge qs$. For $q\ge4$, if $(q-e)\Sigma\ge(e-1)\rho$ and $eD_q\ge qs$, then $q\alpha_q\le eD_\alpha+q(n-1)+\rho$. For $S_1=\langle4,10,11,17\rangle$ we prove $\sigma_T=9$, $\tau=1$ and $\beta_E\le0$ for every proper $S_1$-ideal $E$. For $S_2=\langle6,14,15,16,17,25\rangle$ we prove $\sigma_T=25$, $\tau=3$, and $\beta_E=4$ for the ideal with minimal generator $C=\{6,25\}$. For a proper $S$-ideal $E$, if $2\tau\ge(e-r)\ell-(e+r-2)\alpha_E$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. For (C3) we prove that if $r\ge e$ and $|L|\ge q+1$, then $\sigma_T(S)\ge0$ implies (C3) for $E$. For a proper $S$-ideal $E$, we prove that $\beta_E\ge\tau$ and (C3) for $E$ imply $\sigma_T(S)\ge0$. We state three sharpened inequalities that each imply the target. We prove that (C1), (C2) and a downset inequality for $E$ with $\max(-(e-1)\rho,(e-q)\Sigma,\beta_E)\ge\tau$ imply the target. We prove that $\sigma_T(S)\ge0$ implies $W(S)\ge0$ for every numerical semigroup. We prove that every target counterexample satisfies $q\ge4$, $n\ge3$, $W_0<0$ and $|W_0|>p_q$, with $|L|\ge2q+1$ when $q\in\{4,5\}$ and $|L|\ge2q+2$ when $q\ge6$. For $q\ge4$ and $n\ge3$ we prove the target when $\Delta=|L|-q\le q$, and for $q\ge6$ when $\Delta\le q+1$. We extend this to $\Delta\le q+2$, and we prove that equality $W_0=-p_q$ is impossible in this range. We classify equality $W_0=-p_q$ on $|L|=q+1$: it occurs only for $\langle3,4\rangle\cup[6,\infty)$ and $\langle3,5\rangle\cup[8,\infty)$. For symmetric, pseudo-symmetric or almost symmetric $S$ of depth $q\ge2$, we prove $\sigma_T(S)\ge0$. For these classes, equality $W_0(S)=-p_q(S)$ holds if and only if $e=2$ and $p_q=0$. Writing $D_q=|L|-q+\rho$ and $s=m-e$, for every numerical semigroup of depth $q\ge2$ we prove $D_q\ge0$ if $s=0$, $2D_q\ge q$ if $s=1$, $D_q\ge q+\rho-1$ if $s\ge2$, and $(s+1)D_q\ge sq$ if $s\ge1$. Hence (C1) holds when $e\ge s$, and $D_q<q$ forces $s\le1$. For $s\ge2$ and $\rho\ge1$ we prove that $e(q-1+\rho)\ge sq$ implies $eD_q\ge sq$. We prove that $D_q=q$ forces (C1), with equality only for $\langle4,4t+1\rangle$, and we prove the equality trichotomy for $eD_q=sq$. We prove that $s\ge2$ and $e^2\ge s(2q+3)$ imply $eD_q\ge sq$. For criterion (C) we prove it when $\alpha_q\le1$, hence when $n\le2$, and when $e\ge q$ and $\alpha_q\le D_\alpha+n-1+\lfloor\rho/q\rfloor$. We refute criterion (C) at the semigroup $S_{65}=\langle65,131,133,134,139,141,146,151,153,158,159,161,162\rangle$. For the downset inequality we prove it when $r\ge e$ and $W(S)\ge0$, and when $r=1$ and $W(S)\ge0$. For symmetric and pseudo-symmetric $S$ we prove the downset inequality for every proper $S$-ideal, with the equality cases. We prove that the sharp form $\operatorname{slack}\ge F(e,r)$ is false, that the unrestricted $H$ inequality is false, and that the restricted $H$ inequality has sharp constant $2$. Under numerical duplication, the downset inequality is equivalent to $W(S')\ge(e+r-2)(t-1)$. We prove that every shifted-family semigroup with $n\ge4$ at depth $q\ge4$ satisfies $W_0(S)+p_q(S)>0$, and we deduce that the shallow target holds for every shifted-family semigroup. We prove that every numerical semigroup with $4\le e<m$ and either $n\le3$ or $p_q>0$ satisfies $W(S)\ge1$. Hence every Wilf-equality semigroup with $e<m$ has $e=n=4$ and $p_q=0$, with $q\ge4$, $\Delta\ge q+3$, $s\ge5$ and $m\ge9$. We prove that every proper $S$-ideal with $r$ minimal generators and $E_0=1$ satisfies $m-r\le(e-1)E_0$. When $e<m$ and $r<e$, we prove that the $H$-margin is at least $4$ at $q\ge3$, and at least $2$ at $q=2$ with equality exactly for $a=s=\rho=1$. We also prove that the $G$-margin and the slack are at least $2$, and that the slack is at least $4(e-1)$ when $r=e-1$. For $E_0=1$, $r<e$ and $q\ge3$ we prove $\operatorname{slack}\ge4(e-1)+1$. For $q=2$ we prove an exact formula for the excess of the slack over $4(e-1)$ when $L_0=m$. For $r=1$ we prove the exact slack formula and $S4$ when $s\le2$. We prove that the target holds for every semigroup with $s\le1$, and for every semigroup with $s\ge2$ and $n\ge s$. In this range equality holds only for $\langle3,a\rangle$ and $\langle4,a\rangle$. We prove that $q\le\Delta+1$ when $s\ge2$. We show that equality $W_0=-p_q$ is impossible on the layers $\Delta\le q+4$, on $\Delta\le q+5$ for $q\ge6$, and on $\Delta\le q+6$ for $q\ge7$. We prove that equality $W_0=-p_q$ is impossible when $q\ge4$, $n\ge3$ and $\Delta\le q+7$. For $n\ge3$ we prove the strict inequality $q s<n\Delta$ when $\Delta-q+1\ge5$ and $q\ge2(\Delta-q+1)+2$. Together with the earlier layers this gives the target on every diagonal with $\Delta-q+1\ge4$ and $q\ge2(\Delta-q+1)+2$. We prove a weighted witness-degree inequality for the positive deficits, which bounds the number of decomposable Ap\'ery elements from the deficit partition. We prove $W_0(S)+p_q(S)>0$ when $\sum_{d_r>0}(d_r-1)=q-3$, $q\ge4$, $s\ge2$ and $n\ge3$. We prove $W_0(S)+p_q(S)=(h+1)\Delta-qs+p_q\ge p_q\ge0$ when $\rho=0$ and every decomposable nonzero Ap\'ery element has zero deficit, where $h$ counts the nonzero deficits. We prove the target when $q=4$ and $n=3$, with equality only possibly when $p_q=1$ and $W_0=-1$. We prove the target when $p_q=0$ and $n\le4$, with equality only possibly when $e=n=4$ or $e=2$. We prove that on the four-parameter family of Delgado one has $W_0(S)+p_q(S)=p-1+\tau(p+2)/2+jp/2\ge1$. We prove that on the $B_3$ family of Eliahou and Fromentin one has $W_0(S)+p_q(S)\ge3^n-4-(n^3+2n)/3>0$. We prove that the target holds when $h\le3$ in the remaining range $q\ge4$, $n\ge3$, $s\ge2$, $n<s$. For $q\in\{4,5,6,7\}$ and $n\in\{3,4\}$ we prove the target when $p_q=0$ or $p_q\ge-\Phi_q(n)$, and strict inequality when $p_q\ge1-\Phi_q(n)$, where $\Phi_q(n)=n^2-\binom{n+q-2}{q-1}$. We prove that every numerical semigroup with $4\le e<m$ and $W=0$ has type at least $4$. For (C1) we prove the witness-pair bound $8(q-1)s\le(2D_q+1)^2$ for every $q\ge2$ and $s\ge1$. For $q\ge4$ and $s\ge2$ we prove that $e^2\ge s(q-1)$ implies $eD_q\ge sq$, and that $e^2\ge sq$ implies $eD_q>sq$. At equality $eD_q=sq$ with $q\ge4$ and $s\ge2$, we prove $e^2<sq$. For $q\ge4$ and $s\ge2$, we prove that $8(q-1)se^2>(2sq+e-2)^2$ implies $eD_q\ge sq$. For $q\ge4$ and $s\ge2$, we put $c_0=\lceil q/2\rceil$ and prove the bound $s\le(2c_0D_q+q-1)^2/(8(q-1)(2c_0^2-q+1))$. We prove that $Q_1e^2s>(2c_0qs+e(q-1)-2c_0)^2$ implies $eD_q\ge sq$, where $Q_1=8(q-1)(2c_0^2-q+1)$ and $c_0=\lceil q/2\rceil$. We prove the refined witness-pair bound $s\le\max\{2D^2/q^2+D/q,\,(2D+1)^2/(16q-24)\}$ for $q\ge4$. We prove two explicit inequalities in $s,e,q$ that imply $eD_q\ge sq$. For $4\le q\le6$ we prove that $e(e-1)\ge2s$ implies $eD_q\ge sq$, with strict inequality when $e(e-1)>2s$. We prove that $e(e-1)\ge2s$ and $(2sq+e-2)^2<se^2(16q-24)$ imply $eD_q\ge sq$. For $q\ge4$ and $s\ge2$, if $eD_q<sq$ then $8(q-1)se^2<(2sq+e-2)^2$. If $q\ge4$, $s\ge2$ and $eD_q=sq$, then $e(e-1)\le2s$ or $(2sq+e)^2\ge se^2(16q-24)$. We prove that $D_q=q+1$ with $q\ge4$ and $s\ge2$ forces $e\ge s$. We prove that $D_q=q+2$ forces $e\ge s$ when $e\ge5$. We prove $D_q\ge q+2$ when $q\ge4$, $s\ge2$ and $e<s$, and $D_q\ge q+3$ when also $e\ge5$. If $q(s-e)\le2e$ or $q(s-e)\le3e$, then $eD_q\ge sq$. For $q=2$ we prove $eD_q-sq=(m-s)u-2s\ge0$, with equality exactly when $A$ is empty or when $m=3$ and $A=\{1\}$. For proper ideals we prove $\delta\ge e-r+1$ and $E_0\ge1$. When $r=m$, we prove $\operatorname{slack}=C(S)+(m+e)E_0+(m+e-2)\alpha_E$ with $C(S)=(m+e)\ell-2c$. We prove $C(S)\ge0$ for every numerical semigroup, with equality exactly for the ordinary semigroup $T_{m,q}$. We prove that the $G$-margin exceeds the $H$-margin by $(r-1)(\ell+E_0)$, and that the slack exceeds the $G$-margin by $(e+r-2)\alpha_E$. We prove the $G$-margin is at least $4$ when $E_0=1$ and $r\ge e$, with no assumption on $W$. For a proper $S$-ideal with $r$ minimal generators, $E_0\ge1$ and $s\ge2$, we prove $G_{\mathrm{margin}}\ge2(r-s)q+(e+r)(E_0-1)+2\rho$ and $G_{\mathrm{margin}}\ge2(r-s)q+(e+r)E_0-(e+r-2)\rho$. We deduce $G\ge0$ when $s\ge2$, $E_0\ge1$ and $r\ge\max\{e,s\}$, when $s=0$ and $r=m$, and when $e=2$ and $r\ge2$. For pseudo-symmetric $S$ we prove the downset inequality for every proper $S$-ideal, with equality exactly when $S=\langle3,4,5\rangle$ and $E=[3,\infty)$. For almost symmetric $S$ we prove the downset inequality and the $G$-margin for every proper $S$-ideal, with the equality cases classified. For all $q=2$ semigroups with $u>s$, where $u$ is the number of residues with $k_r=1$, we prove $(e+1)E_0+2W-(e-1)\ell\ge2$ for every proper $S$-ideal with $r<e$. On the slice $E_0=1$ and $\delta=2$, we classify all pairs $(S,E)$ and prove $\operatorname{slack}\ge4(e-1)$. For $r<e$, $\delta=2$ and $E_0=1$ we prove $S=\{0,m,p\}\cup[c_T,\infty)$ and $E=\{m\}\cup[c_T,\infty)$, with $m+2\le c_T\le2m$ and $\lceil(c_T+m)/2\rceil\le p<c_T$. On this slice equality $\operatorname{slack}=4(e-1)$ holds exactly when $c_T=2m=2e$, and the $G$-margin is at least $2$. We prove (C3) strictly for every $\delta=2$ pair with $W\ge0$.
+We prove that the target holds strictly on the slice $h=4$ in the open range. We prove the target on the whole slice $T=0$ and classify its equality case. We prove that $(h+1)(W_0+p_q)\ge n h(h+1)+nV_T-s(Tq+2n)+T\rho+(h+1)p_q$. We prove that $s(Tq+2n)\le n(h(h+1)+T)$ implies $W_0(S)+p_q(S)\ge0$. We prove that every semigroup with $q\ge4$, $s\ge2$, $n\ge3$ and $D=\Delta-h=q-2$ satisfies $W_0+p_q\ge1$. We prove that equality $W_0=-p_q$ is impossible for $q=4$, $n=3$ and on eighteen further exact layers. For every numerical semigroup with $q\ge2$, we prove $W_0(S)+p_q(S)\ge V_T-T\Delta+p_q(S)\ge p_q(S)-T(\Delta-1)$, and target (T) holds when $p_q(S)\ge T(\Delta-1)$. On $u=\Delta-q+1\ge4$ and $4\le q\le2u+1$, we prove $W_0+p_q\ge0$ when $\delta=s-n=1$, with equality only possibly at $(3,4,9,0,0)$. We prove the target on this diagonal complement whenever $q\delta\le n(u-1)$, in particular when $\delta\le\lfloor n/3\rfloor$. We exhibit an infinite $h=5$ family with $q=3t$, $m=13$, $\rho=0$ and constant slack $W_0+p_q=3$. We prove that a target violation with $s\ge2$ forces $q(s-n)\ge n(h-3)+1$.  For a full-support corner $z=(1,2,2)$ of the Ap\'ery diagram in $E_0$, we prove that $K_1$ is the three-point shape with depths $(1,0,0)$ or the six-point shape with depths $(2,1,0,1,0,0)$. We prove that every principal proper ideal satisfies $\operatorname{slack}\ge4(e-1)$, with the strict bound $\operatorname{slack}\ge4(e-1)+1$ when $e<m$, and equality only for two listed semigroups.  We prove a deficit counting bound $m-r\le\sum_{x=1}^{m-1}\lfloor E_0/k_x\rfloor$ and an explicit criterion $\Phi(S,r)\ge0$ which implies $\operatorname{slack}\ge4(e-1)$ for every proper ideal with $r$ minimal generators.  We exhibit a depth-two numerical semigroup $S_5$ with a proper ideal such that $r<e$, $E_0=2$ and the $H$-margin is $2$, and an infinite family of such ideals.  For the class $E_0$ with full-support corner $(1,1,2)$, we prove that the support-one contributions vanish, that the two corner blocks have one of sixteen planar shapes of size at most $10$, that $q\le142$ and $m\le2966$, and that no such semigroup has $m\le40$ and $q\le50$.  We prove that no semigroup in the class $E_0$ has a full-support corner of shape $(1,2,2)$.
 \end{abstract}
 
 \section{Introduction}
@@ -94,7 +94,7 @@ We call these statements (C1), (C2) and (C3). We leave all three open. We determ
 
 We also prove the target for small deficit when $q\ge4$, $n\ge3$ and $|L|-q\le q$, and when $q\ge6$ and $|L|-q\le q+1$ (Theorem \ref{thm:smallDelta}). We classify equality on $|L|=q+1$ (Theorem \ref{thm:equalityq1}) and treat the symmetric, pseudo-symmetric and almost symmetric classes (Proposition \ref{prop:targetclasses}). We record partial results for (C1), (C2) and (C3) (Section \ref{sec:targetmore}).
 
-Section \ref{sec:notation} fixes the notation and recalls the results of the series that later sections use. Section \ref{sec:boundary} proves the target for $|L|=q$ and $|L|\le q+1$, and proves the tree-edge and truncation formulas. Section \ref{sec:gluing} proves the gluing descent and treats the shifted family. Section \ref{sec:logical} proves the relations between the target and (C1), (C2), (C3), the two witnesses and the combined criterion. Section \ref{sec:targetmore} proves the small-deficit case, classifies equality on $|L|=q+1$, treats the structured classes and records partial results for the three open inequalities. Section \ref{sec:further} proves the target for $s\le1$, for $n\ge s$, on the diagonal, on two slices, on two special families and for $h\le3$. It also excludes equality on all layers $\Delta\le q+7$ and proves sharper bounds for (C1). It treats new classes of the downset inequality via unconditional $G$-margin and $S4$ bounds. Section \ref{sec:checks} lists the exact checks and the open problems.
+Section \ref{sec:notation} fixes the notation and recalls the results of the series that later sections use. Section \ref{sec:boundary} proves the target for $|L|=q$ and $|L|\le q+1$, and proves the tree-edge and truncation formulas. Section \ref{sec:gluing} proves the gluing descent and treats the shifted family. Section \ref{sec:logical} proves the relations between the target and (C1), (C2), (C3), the two witnesses and the combined criterion. Section \ref{sec:targetmore} proves the small-deficit case, classifies equality on $|L|=q+1$, treats the structured classes and records partial results for the three open inequalities. Section \ref{sec:further} proves the target for $s\le1$, for $n\ge s$, on the diagonal, on two slices, on two special families and for $h\le3$. It also excludes equality on all layers $\Delta\le q+7$ and proves sharper bounds for (C1). It treats new classes of the downset inequality via unconditional $G$-margin and $S4$ bounds. Section \ref{sec:newmargin} proves the principal $S4$ bound, the depth-two margin example and the remaining shape reductions for $E_0$. Section \ref{sec:checks} lists the exact checks and the open problems.
 
 \section{Notation and recalled results}
 \label{sec:notation}
@@ -658,7 +658,10 @@ Also $14D+6\ge(14C+4)/3$. Thus $\mathcal R(B)<T(4,D)$ in both cases.
 
 Put $y:=b_k$. The Macaulay bound gives $b_r\ge(B_r/B_k)y$ for $2\le r<k$. Also $b_r\le\min((B_r/B_k)y,rD+1)$ for $k\le r\le q-1$. Using the signs of $c_r$ in the expansion of $\mathcal R(B)$, we get
 \[
-\mathcal R(B)\le U(y):=C_0+y\sum_{r=2}^{k-1}c_r\frac{B_r}{B_k}+\sum_{r=k}^{q-1}c_r\min\Bigl(y\frac{B_r}{B_k},rD+1\Bigr).
+\begin{aligned}
+\mathcal R(B)\le U(y):={}&C_0+y\sum_{r=2}^{k-1}c_r\frac{B_r}{B_k}\\
+&+\sum_{r=k}^{q-1}c_r\min\Bigl(y\frac{B_r}{B_k},rD+1\Bigr).
+\end{aligned}
 \]
 Here $y=b_k\in[0,\min(B_k,kD+1)]$. Put
 \[
@@ -1219,7 +1222,10 @@ First, every $x\in I$ with $|\operatorname{supp}x|\ge2$ has $\operatorname{supp}
 
 Next, let $y\in I\setminus\{0\}$ with $\operatorname{supp}y\subseteq B$ and let $j\in A$. Then $y_j=0$, and $w(y)+p_j\ge(m+1)+c>M$. Hence the $j$-line through $y$ is $\{y\}$, and Theorem \ref{thm:svoray} gives $C_j(y)=D_y$. Selecting these terms in the identity of Theorem \ref{thm:svoray} gives
 \[
-W(S)\ge a\sum_{\substack{y\in I\setminus\{0\}\\ \operatorname{supp}y\subseteq B}}D_y-\sum_{x\in I}\kappa(x).
+\begin{aligned}
+W(S)\ge{}&a\sum_{\substack{y\in I\setminus\{0\}\\ \operatorname{supp}y\subseteq B}}D_y\\
+&-\sum_{x\in I}\kappa(x).
+\end{aligned}
 \]
 Now $\kappa(x)=0$ when $|\operatorname{supp}x|\le1$. Let $x\in I$ have support size $r+1\ge2$. Then $r+1\le b$, and $\kappa(x)\le r$ because it is the floor of a sum of $r+1$ residues below $m$. We distribute $\kappa(x)$ equally among the $r+1$ words $y\in I$ obtained by setting one positive coordinate of $x$ to zero.
 
@@ -1692,7 +1698,10 @@ Let $q\ge4$ and $n\ge3$. Put $t=q-1$ and $\Delta=t+u$. Then equality $W_0=-p_q$ 
 \begin{proof}
 For $u\le3$ the assertion is Theorem \ref{thm:equalitylayer3}. For $u\in\{4,5,6,7\}$, let $\lambda$ be the partition of $t+u$ formed by the positive $d_r$. For a partition $\lambda$ of $t+u$ with parts at most $t$, let $N_t(\lambda)$ count unordered pairs of part occurrences, loops allowed, with sum at least $t$. For $u\ge2$ and $t\ge2u+1$, one has $N_t(\lambda)\ge4$ exactly when
 \[
-\lambda=(t-d)\cup\mu,\qquad 0\le d\le\lfloor u/2\rfloor,\quad \mu\vdash u+d,\quad \#\{i:\mu_i\ge d\}\ge3.
+\begin{aligned}
+\lambda&=(t-d)\cup\mu,\qquad 0\le d\le\lfloor u/2\rfloor,\\
+&\mu\vdash u+d,\qquad \#\{i:\mu_i\ge d\}\ge3.
+\end{aligned}
 \]
 Then $N_t(\lambda)=1+\#\{i:\mu_i\ge d\}$, and all parts of $\mu$ are below $t/2$. This follows by counting the pairs that meet a part at least $t/2$; the total sum $t+u$ with $t\ge2u+1$ forces a largest part $t-d$ with $d\le u/2$.
 
@@ -1836,7 +1845,10 @@ qs\le3q<3\Delta\le n\Delta.
 \]
 Suppose now that $N_t(\lambda)\ge4$. By Lemma \ref{lem:largestpart}, $\lambda_1=t-\iota$ with $\iota\le\lfloor\xi/2\rfloor$. Since $t\ge2\xi+1$ and $\xi\ge5$,
 \[
-\lambda_1\ge2\xi+1-\lfloor\xi/2\rfloor=\xi+3+\Bigl(\Bigl\lceil\frac\xi2\Bigr\rceil-2\Bigr)>\xi+3.
+\begin{aligned}
+\lambda_1&\ge2\xi+1-\lfloor\xi/2\rfloor\\
+&=\xi+3+\Bigl(\Bigl\lceil\frac\xi2\Bigr\rceil-2\Bigr)>\xi+3.
+\end{aligned}
 \]
 Thus Lemma \ref{lem:dominantcount} applies and gives $s\le n-2$. Then
 \[
@@ -1874,7 +1886,10 @@ y_a+y_b=d_a+d_b-2\ge d_r+q-3+\delta_0.
 \]
 Summing over all $s$ decomposable nonzero Ap\'ery elements gives
 \[
-\sum_{i\in H_S}\deg_i y_i\ge s(q-3+\delta_0)+\sum_{r\text{ decomposable}}d_r=s(q-3+\delta_0)+V_T,
+\begin{aligned}
+\sum_{i\in H_S}\deg_i y_i&\ge s(q-3+\delta_0)+\sum_{r\text{ decomposable}}d_r\\
+&=s(q-3+\delta_0)+V_T,
+\end{aligned}
 \]
 because the zero-deficit targets contribute $d_r=0$. Distinct decomposable residues have distinct unordered witness pairs. For fixed $i\in H_S$, a pair involving $i$ is either a cross pair $(i,j)$ with $j\ne i$, of which there are at most $h-1$, or the loop $(i,i)$. Hence $\deg_i\le h+1$. Since $y_i\ge0$,
 \[
@@ -2019,7 +2034,10 @@ For an even integer $p\ge2$ and integers $i,j,\tau\ge0$, put
 m_0=\mu+\tau\frac p2,\qquad g_0=\gamma+\tau(p-1),\qquad c_0=pm_0-\tau,
 \]
 \[
-m_{i,j}=m_0+j\frac p2,\quad g_{i,j}=g_0+j(p-1)+i m_{i,j},\quad c_{i,j}=c_0+j\frac{p^2}2+i\Bigl(\frac p2+1\Bigr)m_{i,j}.
+\begin{aligned}
+m_{i,j}&=m_0+j\frac p2,\quad g_{i,j}=g_0+j(p-1)+i m_{i,j},\\
+c_{i,j}&=c_0+j\frac{p^2}2+i\Bigl(\frac p2+1\Bigr)m_{i,j}.
+\end{aligned}
 \]
 Delgado defines the semigroup $S^{(i,j)}(p,\tau)=\langle m_{i,j},g_{i,j},g_{i,j}+1\rangle\cup[c_{i,j},\infty)$ \cite[\S5.1]{Delgado2017}. We recall its invariants.
 
@@ -2063,7 +2081,11 @@ p_q=\frac{p^2}{8}+\frac{(3+2\tau)p}{4}-1+j\frac p2.
 \]
 Adding Theorem \ref{thm:recDW} yields
 \[
-W_0+p_q=\Bigl(\frac p4-\frac{p^2}{8}+\tau\Bigr)+\Bigl(\frac{p^2}{8}+\frac{(3+2\tau)p}{4}-1+j\frac p2\Bigr)=p-1+\tau\frac{p+2}{2}+j\frac p2.
+\begin{aligned}
+W_0+p_q&=\Bigl(\frac p4-\frac{p^2}{8}+\tau\Bigr)\\
+&\quad+\Bigl(\frac{p^2}{8}+\frac{(3+2\tau)p}{4}-1+j\frac p2\Bigr)\\
+&=p-1+\tau\frac{p+2}{2}+j\frac p2.
+\end{aligned}
 \]
 For $p\ge2$ even and $\tau,j\ge0$ this is at least $p-1\ge1$.
 \end{proof}
@@ -2158,7 +2180,10 @@ Put $H'=\{x:\delta_x\ge q/2\}$ with $h=|H'|$, and $L'=\{x:0<\delta_x<q/2\}$. Sin
 
 Also $\sum_{x\in H'}\delta_x\ge hq/2$, and every element of $L'$ has weight at least $1$. Thus $|L'|\le D-hq/2$. Therefore
 \[
-s\le-\frac{q-1}{2}h^2+\Bigl(D+\frac12\Bigr)h\le\frac{(D+1/2)^2}{2(q-1)}=\frac{(2D+1)^2}{8(q-1)}.
+\begin{aligned}
+s&\le-\frac{q-1}{2}h^2+\Bigl(D+\frac12\Bigr)h\\
+&\le\frac{(D+1/2)^2}{2(q-1)}=\frac{(2D+1)^2}{8(q-1)}.
+\end{aligned}
 \]
 \end{proof}
 
@@ -2279,7 +2304,10 @@ F(n,h)=\frac{n^2+n}{2}+h\Bigl(D-\frac q2n-c_1h\Bigr),
 \]
 on the region $n\ge0$, $0\le h\le n$, $\frac q2n+c_1h\le D$. The Hessian of $F$ has negative determinant, so the maximum lies on the boundary. On $h=0$ we have $n\le2D/q$ and $F\le2D^2/q^2+D/q$. On $h=n$,
 \[
-F=nD-\Bigl(q-\frac32\Bigr)n^2+\frac n2\le\frac{(D+\frac12)^2}{4(q-\frac32)}=\frac{(2D+1)^2}{16q-24}.
+\begin{aligned}
+F&=nD-\Bigl(q-\frac32\Bigr)n^2+\frac n2\\
+&\le\frac{(D+\frac12)^2}{4(q-\frac32)}=\frac{(2D+1)^2}{16q-24}.
+\end{aligned}
 \]
 On $\ell_0=0$ we have $D=\frac q2n+c_1h$ and $F=(n^2+n)/2$ with $n\le2D/q$, which is bounded by the first case; $n=0$ gives zero.
 \end{proof}
@@ -3007,6 +3035,427 @@ By Lemma \ref{lem:blockbudget}, $\sum_{x\in K_1}(\Theta(x)+D_x)=-2\ge-|K_1|+\sum
 
 The shape $(1,1,2)$ and the elimination of the two local shapes remain open.
 
+\section{The principal $S4$ bound, the depth-two margin and the remaining shapes of $E_0$}
+\label{sec:newmargin}
+
+This section proves three groups of results. First, the $S4$ inequality for every principal proper ideal, and an explicit criterion for ideals with $r\ge2$ generators. Second, a depth-two semigroup that attains the $H$-margin $2$ with $E_0=2$. Third, a reduction and partial elimination of the remaining support shapes of the class $E_0$.
+
+\subsection{Principal ideals and the $S4$ inequality}
+
+We first recall the bound of Zhai as quoted in the source.
+
+\begin{proposition}[{\cite[(1.3)]{Svoray2026}}]
+\label{prop:zhai}
+For every numerical semigroup $S$ with embedding dimension $e$ and multiplicity $m$,
+\[
+W(S)\ge-\frac{(e-2)(m-1)}{2}.
+\]
+\end{proposition}
+
+We next record an elementary algebra lemma.
+
+\begin{lemma}
+\label{lem:algebraAB}
+Let $e\ge2$, $s\ge0$ and $\ell\ge1$ be integers, and put $m=e+s$,
+\[
+A=(2-s)\ell+(e-1)(m-4),\qquad B=m+2\ell-3e+2.
+\]
+Then $\max\{A,B\}\ge1$ when $s\ge1$, and $\max\{A,B\}\ge0$ when $s=0$. In the case $s=0$, equality holds exactly for $(e,\ell)=(2,1)$ and $(3,1)$.
+\end{lemma}
+\begin{proof}
+First let $s=0$. Then $A=2\ell+(e-1)(e-4)$ and $B=2\ell-2e+2$. For $e=2$ we get $A=B=2\ell-2$, which is at least $0$ and vanishes only when $\ell=1$. For $e=3$ we get $A=2\ell-2$ and $B=2\ell-4$, so again $\max\{A,B\}\ge0$ with equality only when $\ell=1$. For $e=4$ we have $A=2\ell\ge2$. For $e\ge5$ we have $A\ge2\ell+(e-1)>0$. This proves the case $s=0$ and its equality cases.
+
+Now let $s=1$. Then $A=\ell+(e-1)(e-3)$ and $B=2\ell-2e+3$. If $e=2$, then $B=2\ell-1\ge1$. If $e\ge3$, then $A\ge\ell\ge1$.
+
+Finally let $s\ge2$. If $e=2$, then $B=s+2\ell-2\ge2$. Now let $e\ge3$. If $s=2$, then $A=(e-1)(e-2)\ge2$. Let $s\ge3$ and suppose $B\le0$. Then $s+2\ell-2e+2\le0$, so $\ell\le e-(s+2)/2$. Since $2-s<0$, substituting this bound into $A$ gives
+\[
+A\ge(2-s)\Bigl(e-\frac{s+2}{2}\Bigr)+(e-1)(e+s-4)
+=e^2-3e+\frac{s^2-2s+4}{2}>0
+\]
+for $e\ge3$. This contradicts $A\le\max\{A,B\}\le0$ and $B\le0$. Thus $A>0$ or $B\ge1$, and in both cases $\max\{A,B\}\ge1$.
+\end{proof}
+
+We next extend the principal case of the $S4$ inequality to every $s$.
+
+\begin{theorem}
+\label{thm:S4principal}
+Let $S$ be a proper numerical semigroup and let $E=b+S$ be a proper nonempty principal $S$-ideal. Then
+\[
+\operatorname{slack}\ge4(e-1).
+\]
+If $e<m$, then $\operatorname{slack}\ge4(e-1)+1$. Equality $\operatorname{slack}=4(e-1)$ holds exactly for $(S,E)=(\langle2,3\rangle,2+S)$ and $(S,E)=(\{0\}\cup[3,\infty),3+S)$.
+\end{theorem}
+\begin{proof}
+Put $D=\operatorname{slack}-4(e-1)$. By Theorem \ref{thm:r1slack}, $E=b+S$, $\delta=b$, $\alpha_E=b$, and
+\[
+D=2W+2\ell+(e-1)(b-4).
+\]
+Since $b$ is a positive element of $S$ and $m$ is the least positive element of $S$, we have $b\ge m$. Hence
+\[
+D\ge2W+2\ell+(e-1)(m-4).
+\]
+By Theorem \ref{thm:C3rmC}, $C(S)=2W+s\ell\ge0$, so $2W\ge-s\ell$. Substitution gives $D\ge A$ with $A$ as in Lemma \ref{lem:algebraAB}. By Proposition \ref{prop:zhai}, $2W\ge-(e-2)(m-1)$. Substitution gives
+\[
+D\ge-(e-2)(m-1)+2\ell+(e-1)(m-4)=m+2\ell-3e+2=B.
+\]
+Hence $D\ge\max\{A,B\}$. Lemma \ref{lem:algebraAB} gives $D\ge0$, and it gives $D\ge1$ when $s\ge1$.
+
+Now suppose $D=0$. Then $s=0$. By Lemma \ref{lem:algebraAB}, $(e,\ell)=(2,1)$ or $(3,1)$, and all inequalities above are equalities. In particular $b=m$ and $C(S)=0$. If $m=e=2$ and $\ell=1$, then the only proper numerical semigroup with conductor $2$ is $S=\langle2,3\rangle$, and $b=2$. If $m=e=3$ and $\ell=1$, then $S=\{0\}\cup[3,\infty)$ and $b=3$. Direct substitution gives $D=0$ for these two pairs. This proves the equality cases.
+\end{proof}
+
+We next prove a deficit counting bound for general ideals.
+
+\begin{lemma}
+\label{lem:deficitcount}
+Let $E$ be a proper nonempty $S$-ideal with $r$ minimal generators, and let $E_0=|E\cap[0,c+\alpha_E)|$. Write $w_i=k_i m+i$ for the Ap\'ery element of $S$ in residue $i$, and write $c_i=w_i+\lambda_i m$ for the least element of $E$ in residue $i$. Then
+\[
+m-r\le\sum_{x=1}^{m-1}\left\lfloor\frac{E_0}{k_x}\right\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+Put $M=\max_i w_i+\alpha_E=c+m-1+\alpha_E$ and write $M=Qm+R$ with $0\le R<m$. Put $\varepsilon_0=0$ and $\varepsilon_i=1$ for $1\le i<m$ when $i>R$, and $\varepsilon_i=0$ otherwise. For every $i$ put
+\[
+\operatorname{cap}_i=\Bigl\lfloor\frac{M-w_i}{m}\Bigr\rfloor=Q-k_i-\varepsilon_i\ge\lambda_i,
+\]
+\[
+d_i=\operatorname{cap}_i-\lambda_i\ge0.
+\]
+All integers in $[c,M]$ lie in $S$, so $S\cap[0,M]$ has $\ell+\alpha_E+m$ elements. Each residue contributes $\operatorname{cap}_i+1$ Ap\'ery elements. Hence $\sum_i\operatorname{cap}_i=\ell+\alpha_E$, and so $\sum_i d_i=\ell+\alpha_E-\delta=E_0$.
+
+A boundary value $c_i$ is not a minimal generator of $E$ exactly when $c_i-c_j\in S\setminus\{0\}$ for some $j\ne i$. Choose one such $j$ for each nonminimal $i$. Put $x=(i-j)\bmod m\in\{1,\dots,m-1\}$ and choose $\sigma\in\{0,1\}$ with $j+x=i+\sigma m$. Minimality of $c_i$ in its residue and $c_j+w_x\in E$ force $c_i=c_j+w_x$. Comparing the coefficients of $m$ gives $\lambda_i-\lambda_j=k_j+k_x+\sigma-k_i$. Comparing the definitions of $d_i$ and $d_j$ gives
+\[
+d_j-d_i=k_x+\sigma+\varepsilon_i-\varepsilon_j\ge k_x\ge1.
+\]
+The case $\sigma=0$ and $\varepsilon_j=1$ is impossible unless $\varepsilon_i=1$, because $j>R$ and $i=j+x>j$. Hence $d_j\ge d_i+k_x\ge k_x$ in all cases.
+
+For fixed $j$, an index $i$ determines $x$ uniquely, and $i\equiv j+x\pmod m$ is determined by $(j,x)$. So the number of nonminimal $i$ attached to $j$ is at most $\#\{x\in\{1,\dots,m-1\}:k_x\le d_j\}$. Summing over $j$ and using $\sum_j d_j=E_0$ gives
+\[
+m-r\le\sum_{j=0}^{m-1}\#\{x:k_x\le d_j\}
+=\sum_{x=1}^{m-1}\#\{j:d_j\ge k_x\}
+\le\sum_{x=1}^{m-1}\left\lfloor\frac{E_0}{k_x}\right\rfloor.
+\]
+\end{proof}
+
+For a semigroup $S$ and an integer $r$ with $2\le r<e$, let $\eta_*(S,r)$ be the least integer $\eta\ge1$ such that
+\[
+(e-1)\eta\ge m-r,\qquad \sum_{x=1}^{m-1}\left\lfloor\frac{\eta}{k_x}\right\rfloor\ge m-r.
+\]
+Put
+\[
+\Phi(S,r)=2W-(e-r)\ell+(e+r)\eta_*+(e+r-2)\max(0,e-r+1+\eta_*-\ell)-4(e-1),
+\]
+with $\eta_*=\eta_*(S,r)$.
+
+\begin{theorem}
+\label{thm:S4criterion}
+Let $2\le r<e$ and let $E$ be a proper $S$-ideal with $r$ minimal generators. Then $\operatorname{slack}-4(e-1)\ge\Phi(S,r)$, and $\Phi(S,r)\ge0$ yields $\operatorname{slack}\ge4(e-1)$ for every proper $S$-ideal of $S$ with $r$ generators. If $\Phi(S,r)\ge1$, then $\operatorname{slack}\ge4(e-1)+1$.
+\end{theorem}
+\begin{proof}
+By Definition \ref{def:open}, $E_0=\ell+\alpha_E-\delta$, so $\delta=\ell+\alpha_E-E_0$. Substitution into the slack formula gives
+\[
+\operatorname{slack}-4(e-1)=2W-(e-r)\ell+(e+r)E_0+(e+r-2)\alpha_E-4(e-1).
+\]
+By Lemma \ref{lem:deficitcount} and Theorem \ref{thm:idealap}, we have $E_0\ge\eta_*$. By Lemma \ref{lem:deltabound}, $\delta\ge e-r+1$. Hence $\alpha_E\ge\max(0,e-r+1+E_0-\ell)$. The right side is nondecreasing in $E_0$, and $(e+r)E_0$ also increases with $E_0$. Substituting $E_0\ge\eta_*$ therefore gives $\operatorname{slack}-4(e-1)\ge\Phi(S,r)$. The consequences are immediate.
+\end{proof}
+
+\subsection{The depth-two margin at $E_0=2$}
+
+We next record a depth-two semigroup that attains the $H$-margin $2$ with $E_0=2$.
+
+\begin{theorem}
+\label{thm:S5margin}
+Let $S_5$ have multiplicity $m=10$, Kunz vector $k=(0,1,2,1,1,2,2,2,2,2)$ and Ap\'ery set $w=(0,11,22,13,14,25,26,27,28,29)$. Let $\lambda=(2,2,1,2,2,0,1,1,1,1)$ and $E=\bigcup_{i=0}^{9}(w_i+\lambda_i m+m\mathbb N_0)$. Then:
+\begin{enumerate}
+\item $S_5=\langle10,11,13,14,29\rangle$, $c=20$, $q=2$, $\rho=0$, $e=5$, $s=5$, $\ell=5$ and $W=5$. Also $E$ is proper with minimal generators $\{20,25,32,37\}$, $r=4<e$, $\delta=13$, $\alpha_E=10$, $E_0=2$, $H_{\rm margin}=2$ and $\operatorname{slack}=93$.
+\item Every proper $S_5$-ideal $E'$ satisfies $H_{\rm margin}(E')=6E_0(E')-10$.
+\item For every $t\ge0$, $\lambda+t(1,\dots,1)$ gives a proper $S_5$-ideal $E_t$ with $r=4$, $E_0=2$ and $H_{\rm margin}=2$. The ideals $E_t$ are distinct. So $S_5$ has infinitely many such ideals at $q=2$, $e<m$, $r<e$ and $E_0=2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The vector $k$ satisfies the Kunz inequalities $k_{(i+j)\bmod 10}\le k_i+k_j+\mathbf 1_{i+j\ge10}$. Direct evaluation of $w_i=k_i m+i$ gives the listed Ap\'ery set, so $M=29$, $c=M-m+1=20$, $q=2$, $\rho=0$ and $e=5$. The primitive elements are $P=\{10,11,13,14,29\}$, so $s=5$, $\ell=5$ and $W=5$.
+
+For $E$, the boundary values are $c_i=w_i+\lambda_i m=(20,31,32,33,34,25,26,37,38,39)$. The inequalities $\lambda_0\ge1$, $\lambda_i\ge0$, and $c_i+w_j\ge c_{(i+j)\bmod 10}$ for all $i,j$ hold by exact integer computation. Hence $E$ is a proper $S_5$-ideal. Minimality of each of $20,25,32,37$ and nonminimality of the remaining boundary values follow from the inequalities $c_i-w_j<c_{(i-j)\bmod 10}$. These finite checks are recorded in the exact certificate published with the paper. We obtain $r=4$, $\delta=\sum_i\lambda_i=13$, $\alpha_E=39-29=10$, and
+\[
+E_0=\ell+\alpha_E-\delta=5+10-13=2.
+\]
+Then
+\[
+H_{\rm margin}=(e+1)(\ell+E_0)-2c=6\cdot7-40=2,\qquad
+G_{\rm margin}=9\cdot7-40=23,
+\]
+and $\operatorname{slack}=G_{\rm margin}+(e+r-2)\alpha_E=23+7\cdot10=93$. This proves item 1.
+
+Item 2 follows directly from Definition \ref{def:open}: $H_{\rm margin}=(e+1)(\ell+E_0)-2c=6(5+E_0)-40=6E_0-10$.
+
+For item 3, put $c_i(t)=c_i+tm$. Then $c_i(t)+w_j\ge c_{(i+j)\bmod 10}(t)$ is the same inequality as before. Also $c_i(t)-w_j<c_{(i-j)\bmod 10}(t)$ is unchanged. So $E_t$ is a proper $S_5$-ideal with the same minimal generator count $r=4$. Its invariants are $\delta(t)=\delta+10t$ and $\alpha_E(t)=\alpha_E+10t$, so $E_0(t)=\ell+\alpha_E(t)-\delta(t)=2$. Item 2 gives $H_{\rm margin}(E_t)=2$. The values of $\lambda_0+t$ and $\alpha_E(t)$ grow with $t$, so the ideals are distinct.
+\end{proof}
+
+Thus equality $H_{\rm margin}=2$ occurs at depth two with $E_0=2$, $e<m$ and $r<e$. The restricted bound $H_{\rm margin}\ge2$ is not violated by this example.
+
+\subsection{The remaining shapes of the class $E_0$}
+
+Let $S$ be in the class $E_0$, so that $e=4$, $m>4$, $p_q=0$, $n=4$ and $W=0$. Write $P=\{m,p_1,p_2,p_3\}$ with $m<p_1,p_2,p_3<c$, put $c=4L$ and $M=c+m-1$, and let $I\subset\mathbb N^3$ be the Ap\'ery diagram of Theorem \ref{thm:svoray}. We use the functions $w(x)$, $r_j(x)$, $\kappa(x)$, $D_x$ and $C_j(x)$ of that theorem. Write $H_i=\max\{t\ge0:te_i\in I\}$.
+
+We first recall the pointwise estimates for the diagram.
+
+\begin{proposition}[{\cite[Section 4.3]{Svoray2026}}]
+\label{prop:svoraypoint}
+Let $d=3$, let $x\in I$, and let $J(x)$ be the set of directions whose associated corner has full support. For $j\notin J(x)$ let $A_j(x)$ be the average over the zero coordinates of the associated corner as in \cite[(4.10)]{Svoray2026}, and put $\Theta(x)=\sum_{j\notin J(x)}A_j(x)-\kappa(x)$. Then
+\[
+W(S)\ge\sum_{x\in I}\Bigl(\Theta(x)+\sum_{j\in J(x)}C_j(x)\Bigr).
+\]
+\end{proposition}
+
+We next state the pointwise bounds.
+
+\begin{proposition}[{\cite[Section 4.3]{Svoray2026}}]
+\label{prop:svoraypointbounds}
+For every $x\in I$ one has:
+\begin{enumerate}
+\item $\Theta(x)\ge0$ when $x$ has at most one positive coordinate.
+\item $\Theta(x)\ge1$ when all three coordinates are positive, and $\Theta(x)\ge2$ when no direction is omitted.
+\item $\Theta(x)\ge-1$ when exactly two coordinates are positive. A negative value requires that the remaining direction be omitted, that $\kappa(x)=1$, and that the corners in the two positive directions have support two.
+\end{enumerate}
+\end{proposition}
+
+We next recall the block estimate for the corner $(1,1,h)$.
+
+\begin{proposition}[{\cite[Lemma 4.10]{Svoray2026}}]
+\label{prop:svoray410}
+Suppose the unique full-support corner is $z=(1,1,h)$ with $h\ge2$, and put $K_j=\{x\in I:x_j=0,\ x_i\ge z_i\text{ for }i\ne j\}$. Then $\sum_{x\in K_j}(\Theta(x)+D_x)\ge-1$ for $j=1,2$. A negative contribution is possible only when $K_j$ is a single point with $\kappa=1$ and the corners in its two occupied directions have support two.
+\end{proposition}
+
+For $x\in I$, put $F(x)=\Theta(x)+\sum_{j\in J(x)}C_j(x)$.
+
+We next prove a planar size bound.
+
+\begin{lemma}
+\label{lem:planarsize}
+Let $K\subset\mathbb N^2$ be a nonempty finite down-set and let $h(v)=\max_{u\in K,\ u\ge v}|u-v|_1$. If $\sum_{v\in K}h(v)\le|K|$, then $|K|\le10$, and $K$ is one of the sixteen down-sets with row-width partitions
+\[
+(1),(2),(1,1),(3),(2,1),(1,1,1),(3,1),(2,2),(2,1,1),
+\]
+\[
+(3,2),(3,1,1),(2,2,1),(3,2,1),(4,2,1),(3,2,1,1),(4,3,2,1).
+\]
+\end{lemma}
+\begin{proof}
+Let $t$ be the number of maximal elements of $K$. The proof of Lemma \ref{lem:planarequality} gives
+\[
+\sum_{v\in K}h(v)\ge|K|-t+\binom t3.
+\]
+With $\sum h(v)\le|K|$ we deduce $\binom t3\le t$, so $t\le4$.
+
+Call $v$ near-maximal when $h(v)=1$. Such a point is an immediate predecessor of a maximal point, so there are at most $2t$ near-maximal points. Every other nonmaximal point has $h(v)\ge2$, and every maximal point has $h(v)=0$. If $n_1$ is the number of near-maximal points, then
+\[
+\sum_{v\in K}h(v)\ge n_1+2(|K|-t-n_1)=2|K|-2t-n_1\ge2|K|-4t.
+\]
+Hence $|K|\le4t\le16$. An exact enumeration of all partitions of every $n\le16$ computes $h$ and finds exactly the sixteen list shapes, with maximum size $10$. The checker is published with the paper.
+\end{proof}
+
+We next prove the reduction and bounds for the shape $(1,1,2)$.
+
+\begin{theorem}
+\label{thm:E0shape112}
+Let $S\in E_0$ and let $I$ be its Ap\'ery diagram. Suppose $I$ has a full-support corner $z=(1,1,2)$, up to permuting coordinates with $z_i=1$. Then:
+\begin{enumerate}
+\item For $1\le t\le H_i$ and $i=1,2,3$, one has $F(te_i)=\Theta(te_i)=\sum_{j=1}^3 A_j(te_i)=0$. Hence
+\[
+\left\lfloor\frac{H_ip_i}{m}\right\rfloor=q,\qquad H_ie_i+e_j\notin I,\qquad 2\le H_i\le q.
+\]
+\item Put $K_1=\{x\in I:x_1=0,\ x_2\ge1,\ x_3\ge2\}$ and $K_2=\{x\in I:x_2=0,\ x_1\ge1,\ x_3\ge2\}$. After translation by $(0,1,2)$ and $(1,0,2)$, each $K_j$ is a down-set of one of the sixteen shapes of Lemma \ref{lem:planarsize}. Thus $|K_1|,|K_2|\le10$ and $D_{(0,1,2)},D_{(1,0,2)}\le10$.
+\item One has $H_3\ge3$. The triples $(H_1,H_2,H_3)=(2,2,4)$ and $(3,3,3)$ do not occur. In every other case,
+\[
+q\le142,\qquad m\le2966.
+\]
+\item There is no such $S$ with $m\le40$ and $q\le50$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The corner $z$ is unique and has residue $0$ modulo $m$. Its immediate predecessors $(0,1,2)$, $(1,0,2)$ and $(1,1,1)$ lie in $I$.
+
+For (1), the union of the $z$-associated $1$-lines is $K_1$, and the union of the $2$-lines is $K_2$. At a point of $K_j$ the line is a singleton, so $J(x)=\{j\}$ and $C_j(x)=D_x$. By Proposition \ref{prop:svoray410},
+\[
+S_j=\sum_{x\in K_j}(\Theta(x)+D_x)\ge-1,\qquad j=1,2.
+\]
+Each $z$-associated $3$-line has a support-two base and a support-three top. Its base contributes at least $-1$, its top at least $1$, and $C_3\ge0$. So each such line contributes at least $0$. Every point of support $0$ or $1$, and every support-two point outside $K_1,K_2$, has $F(x)\ge0$ by Proposition \ref{prop:svoraypointbounds}. Since $W=0$, the inequality of Proposition \ref{prop:svoraypoint} is an equality:
+\[
+\begin{aligned}
+0=\sum_{x\in I}F(x)&=S_1+S_2+\sum_{z\text{-}3\text{-lines}}(\text{base}+\text{top})\\
+&\quad+\sum_{\text{other }x}F(x).
+\end{aligned}
+\]
+All terms except possibly $S_1,S_2$ are nonnegative.
+
+Suppose first that neither $S_1$ nor $S_2$ is negative. Then $S_1,S_2\ge0$, so equality forces every other term to vanish. In particular $F(x)=0$ for every support-one point.
+
+Suppose now that some $S_j$ is negative. By Proposition \ref{prop:svoraypointbounds}, a negative value of $\Theta+D_x$ occurs only when the block is the single point $z-e_j$, with $\Theta=-1$ and $D=0$; hence $S_j=-1$. Write $\rho_i=p_i\bmod m$ and $R_3=[2p_3]_m$. Since $z$ has residue $0$, $\rho_1+\rho_2+R_3\in\{m,2m\}$. If $S_1=-1$, the carry at $(0,1,2)$ is $1$, so $\rho_2+R_3>m$; the other case is symmetric. Together with the residue condition this forces $\rho_1+\rho_2+R_3=2m$.
+
+Put $x^{(0)}=(1,1,0)$, $x^{(1)}=(1,1,1)$ and $a=M-p_1-p_2-p_3\ge0$. If $2\rho_3<m$, then $R_3=2\rho_3$ and $\rho_1+\rho_2+2\rho_3=2m$. Exactly one of $\rho_1+\rho_3,\rho_2+\rho_3$ exceeds $m$. Proposition \ref{prop:svoraypointbounds} gives $F(x^{(0)})\ge-1$ and $\Theta(x^{(1)})\ge2$. For the index $i$ with $\rho_i+\rho_3<m$, the point $e_i+e_3$ lies outside $K_1,K_2$ and the $3$-line, and contributes at least $1$. Hence
+\[
+S_1+S_2+F(x^{(0)})+F(x^{(1)})+F(e_i+e_3)\ge-2-1+2+1=0.
+\]
+If $2\rho_3>m$, then $R_3=2\rho_3-m$ and $\rho_1+\rho_2+2\rho_3=3m$. The carry at $x^{(1)}$ is $2$, so $\Theta(x^{(1)})\ge2$. If both $S_1,S_2$ were negative and $a<m-\rho_3$, the argument of \cite[Proposition 4.11]{Svoray2026} gives $m\le4H_i+4$, $14\le m\le16$, $H_1=H_2=H_3=3$ and $40\rho_2\equiv0\pmod m$, a contradiction. In all remaining cases the sum is at least $0$ by the same estimates. So the non-support-one terms are at least $0$. In both cases equality in the displayed sum forces $F(x)=0$ for every support-one point.
+
+Since $F(te_i)=0$ and $\Theta(te_i)=\sum_{j=1}^3A_j(te_i)$, every $A_j(te_i)$ vanishes. At a direction-$j$ line through $te_i$ with $i\ne j$, the associated corner cannot be $z$. If $i$ belonged to its zero set, then $A_j(te_i)\ge\frac1{|Z|}\lfloor tp_i/m\rfloor>0$. Hence each coordinate plane has a corner with one coordinate $1$, which gives $H_ie_i+e_j\notin I$. Equality in \cite[Lemma 4.8]{Svoray2026} at the axis corner $(H_i+1)e_i$ gives $\lfloor H_ip_i/m\rfloor=q$. Since $m<p_i<c\le qm$, we get $2\le H_i\le q$. This proves (1).
+
+For (2), since $W=0$ and all other terms are nonnegative, $S_j\le0$ for $j=1,2$. At each $x\in K_j$ we have $\Theta(x)\ge-1$, so
+\[
+\sum_{x\in K_j}D_x\le-\sum_{x\in K_j}\Theta(x)\le|K_j|.
+\]
+For $x\ge y$ in $K_j$, the weight difference is at least $|x-y|_1 m$, because $p_2,p_3>m$. Hence $D_x\ge0$ implies $D_y\ge h(y)$ after translation. So $\sum h(y)\le|K_j|$, and Lemma \ref{lem:planarsize} gives $|K_j|\le10$ and the sixteen shapes.
+
+For (3), the point $e_2+2e_3=(0,1,2)$ lies in $I$. If $H_3=2$, then $H_3e_3+e_2=e_2+2e_3\in I$, contradicting (1). Hence $H_3\ge3$.
+
+From $\lfloor H_ip_i/m\rfloor=q$ we have
+\[
+\frac{qm}{H_i}\le p_i<\frac{(q+1)m}{H_i}.
+\]
+Put $w_1=p_2+2p_3$, $w_2=p_1+2p_3$, $S_2=1/H_2+2/H_3$ and $S_1=1/H_1+2/H_3$. Since $D_{z-e_j}\le10$, we have $w_j>M-11m>qm-11m$. Also $w_j\le M<(q+1)m$. Then
+\[
+qS_2\le\frac{w_1}{m}<q+1,\qquad q-11<\frac{w_1}{m}<(q+1)S_2,
+\]
+and similarly for $S_1$. So if $S_2\ne1$, then $q<1/(S_2-1)$ when $S_2>1$, and $q<(11+S_2)/(1-S_2)$ when $S_2<1$. The same holds for $S_1$.
+
+The equation $S_2=1$ is $(H_2-1)(H_3-2)=2$, with $H_2\ge2$ and $H_3\ge3$. Its solutions are $(H_2,H_3)=(2,4)$ and $(3,3)$. Exact rational evaluation over all integer pairs gives the largest bound at $(H_2,H_3)=(4,3)$, where $S_2=11/12$ and $q<143$. If both $S_1$ and $S_2$ equal $1$, then the common value $H_3$ forces $(H_1,H_2,H_3)=(2,2,4)$ or $(3,3,3)$.
+
+The triple $(2,2,4)$ is impossible, because $(1,1,1)=z-e_3\in I$ gives $p_1+p_2+p_3\le M<(q+1)m$, while the bound on each $p_i$ gives $p_1+p_2+p_3\ge\frac54 qm$. Hence $\frac54q<q+1$, so $q<4$, contradicting $q\ge4$.
+
+Now let $(H_1,H_2,H_3)=(3,3,3)$. Then $p_i\ge qm/3>m$, and every lattice point of rank at least $4$ has weight at least $4qm/3>(q+1)m>M$. So every point of $I$ has rank at most $3$. Of the nineteen nonzero points of rank at most $3$, sixteen are forced into $I$ by the down-set property, the corner predecessors $(0,1,2),(1,0,2)$ and the axis points $3e_i$. The only optional points are $(2,1,0),(1,2,0),(2,0,1),(0,2,1)$, so $16\le m\le20$. Since all rank-three points have weight in $[qm,M]$, their depth is $0$. Writing $p_i=(qm+r_i)/3$, the depth sum $L$ is an explicit function of $(m,\delta,q\bmod3,r_1,r_2,r_3)$, and replacing $q$ by $q+3$ adds $15$ to $L$. Requiring $W=0$, that is $4L=c=qm-m+1+\delta$, with $16\le m\le20$ and $1\le\delta\le m-1$, leaves exactly $25$ local candidates: $2$ at $m=18$, $2$ at $m=19$ and $21$ at $m=20$. For each candidate and each subset of the four optional points of the right size, the verifier checks distinct residues of the $m$ weights modulo $m$. It finds no such subset. Distinct residues are necessary by \cite[Lemma 2.3]{Svoray2026}. Thus $(3,3,3)$ is impossible.
+
+For the bound on $m$, in the remaining cases $H_i\le q\le142$. Any axis point has the form $te_i$ with $0\le t\le H_i$. A support-two point $(a,b,0)$ has $1\le a\le H_1-1$ and $1\le b\le H_2-1$, and similarly in the other two planes. A support-three point has $c=1$ and $1\le a\le H_1-1$, $1\le b\le H_2-1$, because it cannot dominate the corner $z$. Hence
+\[
+|I|\le1+\sum_{i=1}^3H_i+2(H_1-1)(H_2-1)+(H_1-1)(H_3-1)+(H_2-1)(H_3-1).
+\]
+Evaluating this finite inequality over the admissible integer triples with $2\le H_1,H_2\le142$ and $3\le H_3\le142$, and $q\ge\max(4,H_1,H_2,H_3)$, gives maximum $m=2966$ and maximum $q=142$. The exact checker is published with the paper.
+
+Item (4) follows from (1) and the exact search recorded in Section \ref{sec:checks} over all generator triples with $9\le m\le40$ and $2\le q\le50$, which retains $13\,541$ candidates and finds no row with $W=0$ or $W=1$.
+\end{proof}
+
+We next treat the shape $(1,2,2)$. Let $S\in E_0$ have a full-support corner $z=(1,2,2)$. Put
+\[
+K_1=\{x\in I:x_1=0,\ x_2\ge2,\ x_3\ge2\}.
+\]
+By Theorem \ref{thm:E0shape}, $K_1$ is one of the two shapes
+\[
+\text{(S21)}\quad\{(0,2,2),(0,2,3),(0,3,2)\},
+\]
+\[
+\text{(S321)}\quad\{(0,2,2),(0,2,3),(0,2,4),(0,3,2),(0,3,3),(0,4,2)\}.
+\]
+We next prove the structural collapse for this shape.
+
+\begin{lemma}
+\label{lem:collapse122}
+Assume $S\in E_0$ and $I$ has the full-support corner $z=(1,2,2)$. Then:
+\begin{enumerate}
+\item The only points of $I$ on $z$-associated $2$-lines are $(1,0,2)$ and $(1,1,2)$, and the only points on $z$-associated $3$-lines are $(1,2,0)$ and $(1,2,1)$. On each line the base has depth $1$ and the top has depth $0$.
+\item The support-three points of $I$ are $(1,1,1)$, $(1,1,2)$ and $(1,2,1)$.
+\item Every support-two point of $I$ outside $K_1$ and the two lines of part 1 has at least one occupied coordinate equal to $1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part 1, a $z$-associated $2$-line has a top $v$ with $v_2=1$, $v_1\ge1$, $v_3\ge2$, and base $v-e_2$. By Lemma \ref{lem:blockbudget}, $C_2(\mathrm{base})=C_2(\mathrm{top})=0$. Since $r_2(\mathrm{base})=0$, we get
+\[
+0=C_2(\mathrm{base})=\Bigl\lfloor\frac{M-w(\mathrm{top})}{m}\Bigr\rfloor=D_{\mathrm{top}}.
+\]
+So every top has depth $0$. Since $0=C_2(\mathrm{top})$ and $p_2<2m$, the base has depth $1$.
+
+Let $T_2=\{(a,c):a\ge1,\ c\ge2,\ (a,1,c)\in I\}$. All weights $w(a,1,c)$ lie in $[c,M]$, an interval of length at most $m-1$. If $(a,c)$ and $(a',c)$ lie in $T_2$ with $a\ne a'$, their weights differ by a nonzero multiple of $p_1>m$. This is impossible in an interval of length $m-1$. Hence at most one $a$ occurs for each $c$, and similarly at most one $c$ for each $a$. Also $(1,2)\in T_2$, because $z-e_2=(1,1,2)\in I$. If $(a,c)\in T_2$ is another pair, then $a\ge2$ and $c\ge3$. Down-set closure gives $(a,1,2)\in I$, so $(a,2)\in T_2$. This shares $c=2$ with $(1,2)$, a contradiction. Hence $(1,1,2)$ is the unique $z$-$2$-line top, with base $(1,0,2)$. Interchanging coordinates $2$ and $3$ gives the claim for $3$-lines.
+
+For part 2, let $x\in I$ be a support-three point which is not on a $z$-line and differs from $q_0=(1,1,1)$. By Lemma \ref{lem:blockbudget}, $J(x)=\varnothing$ and $\Theta(x)=0$. Proposition \ref{prop:svoraypointbounds} gives $\Theta(x)\ge2$ when all three coordinates are positive and no direction is omitted, a contradiction. So every support-three point is $q_0$, $z-e_2$ or $z-e_3$, and all three lie in $I$.
+
+For part 3, let $x=(a,b,0)\in I$ with $a,b\ge1$, outside $K_1$ and the fixed $z$-lines. The direction-$3$ corner $z'$ of $x$ is not full, with a nonempty zero set $Z$. The line-corner property gives $z'\le v+e_3$ and $x_i\ge z'_i$ for $i=1,2$, so $Z\subseteq\{1,2\}$ and every coordinate in $Z$ is positive in $x$. Thus
+\[
+A_3(x)=\frac1{|Z|}\sum_{i\in Z}\Bigl\lfloor\frac{x_ip_i}{m}\Bigr\rfloor\ge1.
+\]
+By Lemma \ref{lem:blockbudget}, $\Theta(x)=A_1(x)+A_2(x)+A_3(x)-\kappa(x)=0$. Since $A_1,A_2\ge0$, $A_3\ge1$ and $\kappa(x)\le1$, equality forces $A_3(x)=1$, $A_1(x)=A_2(x)=0$ and $\kappa(x)=1$. Every summand in $|Z|A_3(x)$ is an integer at least $1$, and the average is $1$. Hence every summand is $1$. For $i\in Z$, $x_i\ge1$ and $p_i>m$ give $\lfloor x_ip_i/m\rfloor\ge x_i\ge1$, so equality forces $x_i=1$. Thus $a=1$ or $b=1$. The other two coordinate planes give the rest of part 3.
+
+\end{proof}
+
+We next record the complete parametrization of $I$ for shape $(1,2,2)$.
+
+\begin{lemma}
+\label{lem:param122}
+Under the hypotheses of Lemma \ref{lem:collapse122}, there are integers $H_1,H_2,H_3,U,V,W,C,R_2,C_3$ with
+\[
+1\le U,V\le H_1-1,\qquad 2\le W,R_2\le H_2-1,\qquad 2\le C,C_3\le H_3-1
+\]
+such that $k=3$ in (S21) and $k=6$ in (S321), and
+\[
+\begin{aligned}
+I=\{&(a,0,0):0\le a\le H_1\}\cup\{(0,b,0):1\le b\le H_2\}\cup\{(0,0,c):1\le c\le H_3\}\\
+&\cup\{(0,b,1):1\le b\le R_2\}\cup\{(0,1,c):2\le c\le C_3\}\cup K_1\\
+&\cup\{(a,1,0):1\le a\le U\}\cup\{(1,b,0):2\le b\le W\}\\
+&\cup\{(a,0,1):1\le a\le V\}\cup\{(1,0,c):2\le c\le C\}\\
+&\cup\{(1,1,1),(1,1,2),(1,2,1)\}.
+\end{aligned}
+\]
+The union is disjoint except for the common origin, and $m=|I|=H_1+H_2+H_3+U+W+V+C+R_2+C_3+k+1$.
+\end{lemma}
+\begin{proof}
+The claim follows from Lemma \ref{lem:collapse122} and the down-set property, exactly as in the partition of $I$ by the $z$-lines. The three pieces (axes, the plane $x_1=0$, and the region $x_1\ge1$) are disjoint, and counting gives the size formula.
+\end{proof}
+
+We next eliminate the shape $(1,2,2)$.
+
+\begin{theorem}
+\label{thm:E0shape122}
+There is no $S\in E_0$ whose Ap\'ery diagram has a full-support corner of shape $(1,2,2)$.
+\end{theorem}
+\begin{proof}
+Let $S\in E_0$ have shape $(1,2,2)$. By Lemmas \ref{lem:collapse122} and \ref{lem:param122}, $I$ is described by the eight parameters of Lemma \ref{lem:param122} and by $p_1,p_2,p_3$. Put $m=H_1+H_2+H_3+U+W+V+C+R_2+C_3+k+1$.
+
+The depth bounds of Section \ref{sec:logical} give $5\le q\le9$ and $p_2,p_3<2m$ in (S21), and $6\le q\le8$ and $2p_2,2p_3\le3m-1$ in (S321). Write $p_i=m+a_i$ with $1\le a_i<m$ for $i=2,3$. By the rigidity condition of part 1,
+\[
+\left\lfloor\frac{H_ia_i}{m}\right\rfloor=q-H_i\qquad(i=2,3),
+\]
+because $H_i\le q<2H_i$. Hence
+\[
+\begin{aligned}
+a_i\in\Bigl[&\Bigl\lceil\frac{(q-H_i)m}{H_i}\Bigr\rceil,\\
+&\Bigl\lceil\frac{(q-H_i+1)m}{H_i}\Bigr\rceil-1\Bigr]\cap[1,m-1].
+\end{aligned}
+\]
+For $i=1$, write $p_1=T_1m+a_1$ with $T_1=\lfloor q/H_1\rfloor$ and $1\le a_1<m$. Then
+\[
+\begin{aligned}
+a_1\in\Bigl[&\Bigl\lceil\frac{(q-H_1T_1)m}{H_1}\Bigr\rceil,\\
+&\Bigl\lceil\frac{(q-H_1T_1+1)m}{H_1}\Bigr\rceil-1\Bigr]\cap[1,m-1].
+\end{aligned}
+\]
+The corner $z=(1,2,2)$ has residue $0$, so $p_1+2p_2+2p_3\equiv0\pmod m$. Thus $a_1$ is determined by $(a_2,a_3)$ modulo $m$, and must lie in the displayed interval.
+
+The verifier enumerates all parameter tuples exactly:
+\begin{itemize}
+\item $q$ in the stated ranges, $2\le H_1\le q$, and $4\le H_2,H_3\le q$ in (S21) or $5\le H_2,H_3\le q$ in (S321);
+\item $m=H_1+H_2+H_3+S+k+1$ for $10\le S\le2(H_1-1)+2(H_2-1)+2(H_3-1)$;
+\item $a_2,a_3$ in the displayed intervals, with $a_1\equiv-2(a_2+a_3)\pmod m$ and $a_1$ in its interval.
+\end{itemize}
+There are $15\,566$ skeletons and $522\,823$ checked pairs. A core residue filter keeps $28$ pairs, all in (S21). For these it enumerates all strips with the required sum $S$, giving $370$ strip candidates. For each candidate it builds the exact diagram and checks size, distinct residues modulo $m$, $\lfloor M/m\rfloor=q$, $0\le\rho\le m-2$, $m<p_i<c$, $W=4L-c=0$, the $K_1$ depth vectors, the fixed $z$-line depths, Ap\'ery closure and minimality of the three generators. All $370$ candidates fail distinct residues modulo $m$. Hence no candidate gives a semigroup in $E_0$.
+
+The per-$(\text{shape},q)$ counts are the following.
+\begin{center}
+\begin{tabular}{c|r|r|r|r|r}
+shape & $q$ & skeletons & pairs & core passes & strip candidates\\
+\hline
+(S21) & 5 & 160 & 7\,127 & 6 & 36\\
+(S21) & 6 & 585 & 27\,301 & 2 & 12\\
+(S21) & 7 & 1\,536 & 69\,886 & 10 & 46\\
+(S21) & 8 & 3\,325 & 100\,725 & 4 & 24\\
+(S21) & 9 & 6\,336 & 205\,835 & 6 & 252\\
+(S321) & 6 & 300 & 14\,515 & 0 & 0\\
+(S321) & 7 & 972 & 32\,401 & 0 & 0\\
+(S321) & 8 & 2\,352 & 65\,033 & 0 & 0\\
+\hline
+total & & 15\,566 & 522\,823 & 28 & 370
+\end{tabular}
+\end{center}
+Every one of the $370$ strip candidates fails the distinct residue condition, and the full-pass count is $0$. The exact certificate and checker are published with the paper, and an independent C++ implementation reproduces the five totals.
+\end{proof}
+
+After Theorem \ref{thm:E0shape112} and Theorem \ref{thm:E0shape122}, the class $E_0$ remains open only in three places. If a full-support corner $(1,1,2)$ exists, then $q\le142$ and $41\le m\le2966$, or $51\le q\le142$ and $m\le40$. If a full-support corner $(1,2,2)$ exists, then Theorem \ref{thm:E0shape122} excludes it. If no full-support corner exists, the exact box $m\le40$, $q\le50$ is excluded, and the remaining cases are open.
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -3042,9 +3491,11 @@ We check the special families and the type bound by exact integer computation. T
 
 We check the refined witness-pair bound and the new $S4$ bounds by exact integer computation. The verifier for the vertex reduction checks $6\,310$ weight-multiset rows and $211\,866$ valid Kunz rows. Here $74\,240$ rows have $q\ge4$ and $s\ge2$. No failure occurs. The $597$ rows in the residual box have no strict violation, and the minimum node-1 slack is $0$. The verifier for the strict $S4$ theorem checks $1\,359\,288$ inequality rows, $9\,501$ restricted-$H$ checks, $421$ rows for Theorem \ref{thm:S4strict} with minimum excess $2$, and $72$ principal ideals. The $h\le3$ theorem is checked by exact arithmetic on $102\,756\,465$ profile rows in the box $4\le m\le21$, $4\le q\le9$, together with the rational pattern counts in its proof. The $19$ equality layers of Theorem \ref{thm:equalityq7} are checked by the complete residue-placement search described in its proof.
 
-Further exact counts support the open problems. Five node-1 boxes up to $m=15$, $Q=8$ check $256\,284\,248$ valid Kunz rows. They contain $98\,988$ rows in the residual box and no strict negative. The minimum positive slack for $e>2$ is $5$. Six ideal boxes up to $26\,975\,420$ ideals show no violation of $G_{\mathrm{margin}}\ge0$, of $H_{\mathrm{margin}}\ge2$ on $e<m$, $r<e$, of $S4$, of $\delta\ge e-r+1$ or of $m-r\le(e-1)E_0$. The bound $H_{\mathrm{margin}}\ge4$ fails at $m=8$, $k=(0,3,3,1,1,1,2,2)$, $\lambda=(3,0,0,0,1,0,0,0)$, where $q=3$, $E_0=2$, $H_{\mathrm{margin}}=2$ and $\operatorname{slack}=18$. In the four-generated class $E_0$ with $e=4$, $m>4$, $p_q=0$ and $W=0$, an exact search over all $140\,109\,904$ generator triples with $9\le m\le40$, $2\le q\le50$ uses the stated conditions. It retains $13\,541$ candidates and finds no row with $W=0$ or $W=1$ (minimum $W=2$). The exact checkers and certificates are published with the paper.
+For Theorems \ref{thm:S4principal} and \ref{thm:S4criterion} the verifier checks the algebra lemma on $383\,940$ rows for $e\le80$, $s\le80$ and $\ell\le60$. It checks every valid Kunz vector with $2\le m\le7$ and $k_r\le4$ ($2\,348$ semigroups) and $48\,839$ principal ideals. It checks the deficit counting bound and the criterion on $9\,537$ ideals in the exact box $m\le5$, $q\le4$, $\alpha\le3$, of which $2\,461$ have $2\le r<e$; the minimum of $D-\Phi$ is $0$, and $2\,457$ ideals satisfy $\Phi\ge0$. For Theorem \ref{thm:S5margin} the verifier checks the Kunz inequalities, the closure and minimality inequalities of the ideal $E$, all invariants, and the two shifted ideals of item 3 by exact integer arithmetic. For Theorem \ref{thm:E0shape112} and Lemma \ref{lem:planarsize} the verifier checks all partitions up to size $16$ and finds the sixteen list shapes with maximum size $10$. It evaluates the rational bounds for $q$ and $m$ and finds $q\le142$, $m\le2966$ and the crude bound $m\le79\,951$. It checks the exclusion of $(2,2,4)$ and the $25$ local candidates for $(3,3,3)$, with zero residue-coverage subsets. For Theorem \ref{thm:E0shape122} the verifier enumerates $15\,566$ skeletons and $522\,823$ pairs, keeps $28$ core passes and $370$ strip candidates, and finds $370$ residue collisions and $0$ full passes. An independent C++ implementation reproduces the five totals. All exact checkers and certificates are published with the paper.
 
-We leave open the shallow target for every numerical semigroup. After Theorem \ref{thm:targetsmall}, the remaining cases have $q\ge4$, $n\ge3$, $s\ge2$, $n<s$ and $h\ge4$, and lie outside the diagonal, the two slices and the special families proved above. We leave open Conjecture \ref{conj:equality}. After Theorem \ref{thm:equalityq7}, the smallest open equality layers are $(q,\Delta)=(4,12)$, $(5,13)$, $(6,14)$, $(7,15)$ and $q\ge8$ with $\Delta\ge q+8$, outside the diagonal case $\Delta-q+1\ge5$ and $q\ge2(\Delta-q+1)+2$. In the slice $p_q=0$, the four-generated class $E_0$ with $e=4$, $m>4$ and $W=0$ remains open. For (C1), the open region is $q\ge4$, $s\ge2$, $e<s$, with $e^2<s(q-1)$ and $8(q-1)se^2\le(2sq+e-2)^2$. For (C3), the general case $2\le r\le e-1$ remains open, as does the case $r\ge e$ without $W\ge0$. The restricted $H$ inequality remains open for $E_0\ge2$ with $q\ge3$, and for $q=2$ with $u\le s$. The $S4$ inequality remains open for $E_0\ge2$ and for $r=1$ with $s\ge3$. We leave open the universal implication from (C1) to the target when $\kappa>0$. We also leave open the comparison of the target and (C2) outside the set $\eta=0$. We leave open both directions between the target and (C3). The witnesses of Proposition \ref{prop:witnesses} show that the scalar values of $W$ alone do not decide those directions. We leave open the general form of the conjecture of Wilf.
+Further exact counts support the open problems.Further exact counts support the open problems. Five node-1 boxes up to $m=15$, $Q=8$ check $256\,284\,248$ valid Kunz rows. They contain $98\,988$ rows in the residual box and no strict negative. The minimum positive slack for $e>2$ is $5$. Six ideal boxes up to $26\,975\,420$ ideals show no violation of $G_{\mathrm{margin}}\ge0$, of $H_{\mathrm{margin}}\ge2$ on $e<m$, $r<e$, of $S4$, of $\delta\ge e-r+1$ or of $m-r\le(e-1)E_0$. The bound $H_{\mathrm{margin}}\ge4$ fails at $m=8$, $k=(0,3,3,1,1,1,2,2)$, $\lambda=(3,0,0,0,1,0,0,0)$, where $q=3$, $E_0=2$, $H_{\mathrm{margin}}=2$ and $\operatorname{slack}=18$. In the four-generated class $E_0$ with $e=4$, $m>4$, $p_q=0$ and $W=0$, an exact search over all $140\,109\,904$ generator triples with $9\le m\le40$, $2\le q\le50$ uses the stated conditions. It retains $13\,541$ candidates and finds no row with $W=0$ or $W=1$ (minimum $W=2$). The exact checkers and certificates are published with the paper.
+
+We leave open the shallow target for every numerical semigroup. After Theorem \ref{thm:targetsmall}, the remaining cases have $q\ge4$, $n\ge3$, $s\ge2$, $n<s$ and $h\ge4$, and lie outside the diagonal, the two slices and the special families proved above. We leave open Conjecture \ref{conj:equality}. After Theorem \ref{thm:equalityq7}, the smallest open equality layers are $(q,\Delta)=(4,12)$, $(5,13)$, $(6,14)$, $(7,15)$ and $q\ge8$ with $\Delta\ge q+8$, outside the diagonal case $\Delta-q+1\ge5$ and $q\ge2(\Delta-q+1)+2$. In the slice $p_q=0$, the four-generated class $E_0$ with $e=4$, $m>4$ and $W=0$ is narrowed as follows. Theorem \ref{thm:E0shape122} excludes every full-support corner of shape $(1,2,2)$. If a full-support corner $(1,1,2)$ exists, Theorem \ref{thm:E0shape112} reduces it to the finite box $q\le142$, $41\le m\le2966$, or to $51\le q\le142$, $m\le40$. The no-full-corner case is excluded in the exact box $m\le40$, $q\le50$ and remains open outside it. The existence of $S\in E_0$ itself, equivalently $E_0=\varnothing$, remains open. For (C1), the open region is $q\ge4$, $s\ge2$, $e<s$, with $e^2<s(q-1)$ and $8(q-1)se^2\le(2sq+e-2)^2$. For (C3), the general case $2\le r\le e-1$ remains open, as does the case $r\ge e$ without $W\ge0$. The restricted $H$ inequality remains open for $E_0\ge2$ with $q\ge3$, and for $q=2$ with $u\le s$. Theorem \ref{thm:S5margin} shows that equality $H_{\rm margin}=2$ occurs at $q=2$, $E_0=2$ with $u=3\le s=5$, so the depth-two equality case is not confined to the earlier family. The $S4$ inequality is now proved for every principal ideal by Theorem \ref{thm:S4principal}; it remains open for $E_0\ge2$ and for $r\ge2$. Theorem \ref{thm:S4criterion} gives an explicit sufficient criterion for the remaining $r\ge2$ case, but the region $\Phi(S,r)<0$ is open. We leave open the universal implication from (C1) to the target when $\kappa>0$. We also leave open the comparison of the target and (C2) outside the set $\eta=0$. We leave open both directions between the target and (C3). The witnesses of Proposition \ref{prop:witnesses} show that the scalar values of $W$ alone do not decide those directions. We leave open the general form of the conjecture of Wilf.
 
 \begin{thebibliography}{99}
 
@@ -3095,7 +3546,7 @@ Delgado, M.: On a question of Eliahou and a conjecture of Wilf. Math. Z. 288, 59
 Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
 
 \bibitem[Eliahou(2018)]{Eliahou2018}
-Eliahou, S.: Wilf's conjecture and the theorem of Macaulay. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
+Eliahou, S.: Wilf's conjecture and Macaulay's theorem. J. Eur. Math. Soc. 20, 2105--2129 (2018). arXiv:1703.01761.
 
 \bibitem[Eliahou and Fromentin(2019)]{EliahouFromentin2019}
 Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.

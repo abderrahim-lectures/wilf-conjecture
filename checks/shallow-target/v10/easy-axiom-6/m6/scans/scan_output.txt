@@ -1,0 +1,54 @@
+=== eta=2 exhaustive q-vector check, Q=3, m=4..14 ===
+m=4 Q=3 nsg=23 H2lt=1 H2eq=1 viol=0 eqhits=0
+m=5 Q=3 nsg=60 H2lt=0 H2eq=3 viol=0 eqhits=0
+m=6 Q=3 nsg=170 H2lt=1 H2eq=2 viol=0 eqhits=0
+m=7 Q=3 nsg=436 H2lt=2 H2eq=5 viol=0 eqhits=0
+m=8 Q=3 nsg=1215 H2lt=4 H2eq=6 viol=0 eqhits=1
+EQ m=8 k=[3,3,1,1,1,2,2] e=4 s=4 ell=6 c=19 q=3 H2=2 bestred=5 type=2 a=5 d=2
+m=9 Q=3 nsg=3097 H2lt=8 H2eq=6 viol=0 eqhits=0
+m=10 Q=3 nsg=8443 H2lt=6 H2eq=7 viol=0 eqhits=1
+EQ m=10 k=[1,2,1,1,2,2,2,2,2] e=5 s=5 ell=5 c=20 q=2 H2=2 bestred=6 type=2 a=4 d=5
+m=11 Q=3 nsg=21399 H2lt=9 H2eq=8 viol=0 eqhits=1
+EQ m=11 k=[3,3,3,1,1,1,1,2,2,2] e=5 s=6 ell=7 c=26 q=3 H2=2 bestred=7 type=2 a=7 d=3
+m=12 Q=3 nsg=58147 H2lt=5 H2eq=6 viol=0 eqhits=0
+m=13 Q=3 nsg=145191 H2lt=21 H2eq=13 viol=0 eqhits=0
+m=14 Q=3 nsg=390807 H2lt=11 H2eq=7 viol=0 eqhits=0
+=== eta=2 exhaustive q-vector check, Q=2, m=4..22 ===
+m=4 Q=2 nsg=8 H2lt=0 H2eq=0 viol=0 eqhits=0
+m=5 Q=2 nsg=16 H2lt=0 H2eq=0 viol=0 eqhits=0
+m=6 Q=2 nsg=32 H2lt=0 H2eq=0 viol=0 eqhits=0
+m=7 Q=2 nsg=64 H2lt=0 H2eq=2 viol=0 eqhits=0
+m=8 Q=2 nsg=128 H2lt=0 H2eq=0 viol=0 eqhits=0
+m=9 Q=2 nsg=256 H2lt=1 H2eq=0 viol=0 eqhits=0
+m=10 Q=2 nsg=512 H2lt=0 H2eq=1 viol=0 eqhits=1
+EQ m=10 k=[1,2,1,1,2,2,2,2,2] e=5 s=5 ell=5 c=20 q=2 H2=2 bestred=6 type=2 a=4 d=5
+m=11 Q=2 nsg=1024 H2lt=0 H2eq=0 viol=0 eqhits=0
+m=12 Q=2 nsg=2048 H2lt=1 H2eq=0 viol=0 eqhits=0
+m=13 Q=2 nsg=4096 H2lt=1 H2eq=0 viol=0 eqhits=0
+m=14 Q=2 nsg=8192 H2lt=2 H2eq=1 viol=0 eqhits=0
+m=15 Q=2 nsg=16384 H2lt=0 H2eq=0 viol=0 eqhits=0
+m=16 Q=2 nsg=32768 H2lt=2 H2eq=0 viol=0 eqhits=0
+m=17 Q=2 nsg=65536 H2lt=1 H2eq=0 viol=0 eqhits=0
+m=18 Q=2 nsg=131072 H2lt=2 H2eq=1 viol=0 eqhits=0
+m=19 Q=2 nsg=262144 H2lt=1 H2eq=0 viol=0 eqhits=0
+m=20 Q=2 nsg=524288 H2lt=11 H2eq=0 viol=0 eqhits=0
+m=22 Q=2 nsg=2097152 H2lt=0 H2eq=26 viol=0 eqhits=0
+=== eta=2 exhaustive q-vector check, Q=4, m=7..11 ===
+m=7 Q=4 nsg=1596 H2lt=17 H2eq=13 viol=0 eqhits=0
+m=8 Q=4 nsg=5678 H2lt=23 H2eq=16 viol=0 eqhits=1
+EQ m=8 k=[3,3,1,1,1,2,2] e=4 s=4 ell=6 c=19 q=3 H2=2 bestred=5 type=2 a=5 d=2
+m=9 Q=4 nsg=17052 H2lt=41 H2eq=21 viol=0 eqhits=0
+m=10 Q=4 nsg=58057 H2lt=29 H2eq=20 viol=0 eqhits=1
+EQ m=10 k=[1,2,1,1,2,2,2,2,2] e=5 s=5 ell=5 c=20 q=2 H2=2 bestred=6 type=2 a=4 d=5
+m=11 Q=4 nsg=171451 H2lt=78 H2eq=42 viol=0 eqhits=1
+EQ m=11 k=[3,3,3,1,1,1,1,2,2,2] e=5 s=6 ell=7 c=26 q=3 H2=2 bestred=7 type=2 a=7 d=3
+=== eta=3 exhaustive q-vector check, Q=3, m=6..14 ===
+m=6 Q=3 nsg=170 H3lt=0 H3eq=0 viol=0 eqhits=0
+m=7 Q=3 nsg=436 H3lt=0 H3eq=0 viol=0 eqhits=0
+m=8 Q=3 nsg=1215 H3lt=0 H3eq=0 viol=0 eqhits=0
+m=9 Q=3 nsg=3097 H3lt=0 H3eq=1 viol=0 eqhits=0
+m=10 Q=3 nsg=8443 H3lt=1 H3eq=0 viol=0 eqhits=0
+m=11 Q=3 nsg=21399 H3lt=0 H3eq=0 viol=0 eqhits=0
+m=12 Q=3 nsg=58147 H3lt=1 H3eq=1 viol=0 eqhits=0
+m=13 Q=3 nsg=145191 H3lt=1 H3eq=5 viol=0 eqhits=0
+m=14 Q=3 nsg=390807 H3lt=2 H3eq=0 viol=0 eqhits=0
