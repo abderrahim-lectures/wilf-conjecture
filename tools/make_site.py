@@ -25,7 +25,7 @@ FORMALIZATION_STATUS = {
     "wilf-positioned-semigroups": ("partial", "partial (5/8)", "5 fully proved, 3 partial with recalled-input hypotheses"),
     "wilf-monomial-apery": ("partial", "partial (5/10)", "5 fully proved, 5 partial with recalled-input hypotheses and certificates"),
     "wilf-universal-genus": ("partial", "partial (12/20)", "12 fully proved, 8 partial with recalled-input hypotheses and exact certificate bridges"),
-    "wilf-etame-matching": ("partial", "partial (in progress)", "in progress; 11 own labels and 2 supporting lemmas delivered"),
+    "wilf-etame-matching": ("partial", "partial (28/35)", "all 47 labels delivered in 39 modules: 35 own and 12 supporting lemmas; 28 own and 11 lemmas unconditional, 7 own and 1 lemma conditional only on explicit bridge hypotheses or the recalled RecEliahouDivset record; 3,734 declarations"),
     "wilf-etame-rit-n3": ("open", "open", "open formalization task"),
 }
 
