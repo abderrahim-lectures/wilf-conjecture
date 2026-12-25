@@ -28,12 +28,12 @@ The default target `NumericalSemigroup` imports every module in `NumericalSemigr
   - Paper 29 `wilf-positioned-semigroups`: `Paper29*.lean`.
   - Paper 30 `wilf-monomial-apery`: `Paper30*.lean`.
   - Paper 31 `wilf-universal-genus`: `Paper30Census*.lean` dependencies and `Paper31*.lean`.
-  - Paper 32 `wilf-etame-matching` (partial formalization): `Paper32Core.lean`, `Paper32Residue.lean`, `Paper32DivsetEasy.lean`, `Paper32Audit.lean`, `Paper32AuditMore.lean`, `Paper32Capping.lean`.
+  - Paper 32 `wilf-etame-matching`: 39 root modules `Paper32*.lean`, namely `Paper32Audit`, `Paper32AuditDivset`, `Paper32AuditDivsetDefs`, `Paper32AuditMore`, `Paper32BipFlow`, `Paper32Bridge`, `Paper32BridgeVM`, `Paper32Capping`, `Paper32Core`, `Paper32Critical`, `Paper32Divset`, `Paper32DivsetData`, `Paper32DivsetEasy`, `Paper32EasyCore`, `Paper32FamiliesAux`, `Paper32FamiliesB`, `Paper32FamiliesBase`, `Paper32FamiliesCriteria`, `Paper32FamiliesE3`, `Paper32FamiliesMain`, `Paper32FamiliesPseudo`, `Paper32FamiliesQ2`, `Paper32FamiliesSmall`, `Paper32FamiliesSummary`, `Paper32FamiliesTwoGen`, `Paper32Graph`, `Paper32GraphBridge`, `Paper32GraphClass`, `Paper32GraphDefs`, `Paper32Kill`, `Paper32KunzRealize`, `Paper32Persistent`, `Paper32Residue`, `Paper32TypedLower`, `Paper32TypedWall`, `Paper32ValueCerts`, `Paper32ValueDefs`, `Paper32ValueWalls` and `Paper32ValueWallsFinal`.
   - Standalone `NSFormal` API (Formalization III): `NumericalSemigroup/NSFormal/{Core,Basic,Levels,Identities,AperyKunz,Duality,Gap,SpecialCases}.lean`; `SpecialCases.lean` carries 18 public theorems on the standalone API.
 - `CheckAxioms.lean`, `CheckAxiomsFull.lean`, `CheckGeneralQ4.lean`: axiom checks for named theorems.
 - Lean certificate files cited in `axiom-path.json` under `research/` and `.ultramath/` are kept at the cited paths in the repository root. These standalone files are an archive, not part of the `lake build`. The Lean band-table files cited by Paper 11 are in this archive, not in the library.
 
-Paper 32 `wilf-etame-matching` is partially formalized: six root modules above compile with 738 declarations and 14 of 48 labels delivered; the remaining labels are pending in the OMM formalization project.
+Paper 32 `wilf-etame-matching` is formalized completely: the 39 root modules above compile with the OMM system Lean 4.37.0, with 3,734 declarations (3,017 theorems) covering all 47 paper labels (35 own theorem/proposition/corollary and 12 supporting lemmas). The one reproduction command in the OMM formalization project is `bash research/formalization-paper32/verify.sh`.
 
 The paper modules listed above are root files: each is compiled directly by its formalization verifier in the OMM project (`bash research/formalization-paper<N>/verify.sh`), and only `Depth4Concentrated`, `Depth5Formal` and `N2Paper4` are imported by `NumericalSemigroup.lean`. This keeps the default `lake build` bounded while every module of every completed formalization is published.
 

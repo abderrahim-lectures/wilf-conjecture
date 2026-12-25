@@ -798,6 +798,10 @@ theorem eqTypeTable_all_good : eqTypeTable.all eqTypeRowGood = true := by decide
 theorem eqTypeTable_count_sum :
     (eqTypeTable.map (fun t => t.count)).sum = 868 := by decide
 
+/-- The twelve listed equality types have pairwise distinct `(e,D,vm)` data. -/
+theorem eqTypeTable_types_nodup :
+    (eqTypeTable.map (fun t => (t.e, t.D, t.vm))).Nodup := by decide
+
 theorem tenBoxCells_first_mem : (⟨true, 2, 3⟩ : CellSpec) ∈ tenBoxCells := by decide
 
 /-! ## Bridge predicates and statements -/
