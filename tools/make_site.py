@@ -15,6 +15,20 @@ REPO = Path(__file__).resolve().parent.parent
 KATEX_JS = REPO / "tools" / "vendor" / "katex.min.js"
 
 TITLE = "Wilf's conjecture: corrected Apéry bounds, near-miss structure and sparse ranges"
+FORMALIZATION_STATUS = {
+    "wilf-depth4-concentrated": ("proved", "proved", "proved in Lean"),
+    "wilf-depth4-examples": ("proved", "proved", "proved in Lean"),
+    "wilf-depth5": ("proved", "proved", "proved in Lean"),
+    "wilf-n2": ("proved", "proved", "proved in Lean"),
+    "wilf-general-profiles": ("partial", "proved (31/32)", "31 of 32 own statements proved; 1 partial"),
+    "wilf-cross-domain-obstructions": ("partial", "partial (26/40)", "26 fully proved, 11 partial, 3 not yet proved"),
+    "wilf-positioned-semigroups": ("partial", "partial (5/8)", "5 fully proved, 3 partial with recalled-input hypotheses"),
+    "wilf-monomial-apery": ("partial", "partial (5/10)", "5 fully proved, 5 partial with recalled-input hypotheses and certificates"),
+    "wilf-universal-genus": ("partial", "partial (12/20)", "12 fully proved, 8 partial with recalled-input hypotheses and exact certificate bridges"),
+    "wilf-etame-matching": ("partial", "partial (in progress)", "in progress; 11 own labels and 2 supporting lemmas delivered"),
+    "wilf-etame-rit-n3": ("open", "open", "open formalization task"),
+}
+
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
 SITE_URL = "https://abderrahim-lectures.github.io/wilf-conjecture/"
 
@@ -791,6 +805,7 @@ tr:last-child td{border-bottom:0}
 .badge.proved{background:none;color:var(--ok)}
 .badge.refuted{background:none;color:var(--bad)}
 .badge.partial{background:none;color:var(--warn)}
+.badge.not-started{background:none;color:var(--muted)}
 .conc-who{color:var(--muted);font-size:12.5px}
 .conc-stmt{font-weight:600;color:var(--ink-strong)}
 .conc-ours{color:var(--muted);font-size:12.5px}
@@ -900,13 +915,22 @@ def main():
     refuted_cards = result_list(SIMPLE_REFUTED, "refuted")
     open_cards = result_list(SIMPLE_OPEN, "open")
 
+    status_counts = {"proved": 0, "partial": 0, "open": 0, "not-started": 0}
     paper_items = []
     for p in papers:
+        status_cls, status_label, status_detail = FORMALIZATION_STATUS.get(
+            p["slug"], ("not-started", "not started", "no formalization status row yet"))
+        status_counts[status_cls] += 1
         paper_items.append(
             f'<li><strong>{render_mixed(p["title"], cache)}</strong> — {esc(p["tag"])}. '
+            f'<span class="badge {status_cls}" title="{esc(status_detail)}">Lean: {esc(status_label)}</span> '
             f'<a href="pdf/{esc(p["pdf"])}">PDF</a> · '
             f'<a href="paper/{esc(p["slug"])}.tex">source</a></li>')
     papers_html = '<ul class="paper-list">' + "".join(paper_items) + '</ul>'
+    formalization_summary = (
+        f'<p class="sec-sub">Lean formalization status: '
+        f'{status_counts["proved"]} proved · {status_counts["partial"]} partial · '
+        f'{status_counts["open"]} open · {status_counts["not-started"]} not started.</p>')
 
     defs_html = table(["Symbol", "Meaning"],
                       [(render_mixed(a, cache), render_mixed(b, cache)) for a, b in DEFS],
@@ -1072,7 +1096,8 @@ def main():
 <section id="papers">
   <div class="wrap">
     <h2>Papers</h2>
-    <p class="sec-sub">The series papers in order, with PDF and source links.</p>
+    <p class="sec-sub">The series papers in order, with PDF and source links and Lean formalization status.</p>
+    __FORM_SUMMARY__
     __PAPERS__
   </div>
 </section>
@@ -1207,6 +1232,7 @@ def main():
                 .replace("__REFUTED__", str(n_refuted))
                 .replace("__OPENC__", str(n_open)).replace("__MISSING__", str(n_missing))
                 .replace("__PAPERS__", papers_html)
+                .replace("__FORM_SUMMARY__", formalization_summary)
                 .replace("__NREFS__", str(len(REFERENCES)))
                 .replace("__CSS__", CSS)
                 .replace("__ADRABI_AFFIL__", html.escape(ADRABI_AFFILIATION))
