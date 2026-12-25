@@ -1,0 +1,10 @@
+m=9 q=2 total=128 badW=0 eqW=1 badStar=0 eqStar=10 minW=0 minStar=0
+ bestW e=9 D=0 tau=0 k=2,2,2,2,2,2,2,2,
+ bestStar e=9 D=0 vm=0 k=2,2,1,2,2,1,1,2,
+ (e,D): count minW minStar minTau maxTau sampleMinTauK
+  (4,5) cnt=1 minW=2 minStar=2 minTau=3 maxTau=3 k=1,2,1,1,2,2,2,2,
+  (5,4) cnt=22 minW=7 minStar=7 minTau=3 maxTau=4 k=1,1,2,1,2,2,2,2,
+  (6,3) cnt=40 minW=6 minStar=6 minTau=2 maxTau=5 k=1,2,1,2,2,2,2,2,
+  (7,2) cnt=32 minW=10 minStar=10 minTau=2 maxTau=6 k=1,1,2,2,2,2,2,2,
+  (8,1) cnt=23 minW=6 minStar=6 minTau=1 maxTau=7 k=1,2,2,2,2,2,2,2,
+  (9,0) cnt=10 minW=0 minStar=0 minTau=0 maxTau=3 k=2,2,2,2,2,2,2,2,

@@ -1,0 +1,32 @@
+counts {0: 1, 1: 8, 2: 95, 3: 2497}
+brute-force 2^19 subset scan: exactly 2497 downsets, identical to recursive generator
+selftest: pruned injection tester == naive; vm DP == brute matching on all D<=2 shapes
+D<=3: D>0=2489 injective_at_|X|=787 wild=182
+wild_by_n1 {2: 3, 3: 179}
+wild_min_m0_delta_histogram {2: 33, 3: 57, 4: 30, 5: 33, 6: 21, 7: 3, 9: 3, 10: 1, 11: 1}
+control X10 (abstract n=2 deg<=3): m=10,n1=2,D=7,vm=4,margin=-2, m0=13
+control deg<=2 simplex: m=10,n1=3,D=6,vm=3,margin=0, no inj mod10, m0=13
+control cube {0,1}^3: m=8,n1=3,D=4,vm=6,margin=16, injection (1,2,4)
+smallest wild n1=3 shape: m=13,n1=3,D=9,vm=4,margin=-2, no inj mod13
+book family r=2..8: all sizes r^2, injections (1,r,r+1); exact vm/margin verified r<=5
+book rows [(2, 4, 3, 0, 0, 0), (3, 9, 3, 5, 3, 3), (4, 16, 3, 12, 8, 3), (5, 25, 3, 21, 15, 8), (6, 36, 3, 32, 24, 8), (7, 49, 3, 45, 35, 15), (8, 64, 3, 60, 48, 15)]
+SUMMARY {"controls": {"X10": {"D": 7, "m0": 13, "margin": -2, "n1": 2, "size": 10, "vm": 4}, "X13": {"D": 9, "margin": -2, "n1": 3, "size": 13, "vm": 4}, "book4": {"D": 12, "corners": 7, "margin": 0, "n1": 3, "size": 16, "vm": 6}, "cube": {"D": 4, "margin": 16, "n1": 3, "size": 8, "vm": 6}, "deg2Simplex": {"D": 6, "m0": 13, "margin": 0, "n1": 3, "size": 10, "vm": 3}}, "counts": {"0": 1, "1": 8, "2": 95, "3": 2497}, "d3_D_positive": 2489, "d3_injective_at_size": 787, "d3_injective_min_margin": 0, "d3_wild": 182, "d3_wild_by_n1": {"2": 3, "3": 179}, "d3_wild_min_m0_delta": {"10": 1, "11": 1, "2": 33, "3": 57, "4": 30, "5": 33, "6": 21, "7": 3, "9": 3}, "ritm_wild_checked": 182}
+D<=4 shapes=161421 D>0=161413 wild=12521 canonical_wild=2241 time=113.0s
+canonical injection tests done in 58.7s; bad_RIT=0 bad_RITm=0
+SUMMARY {"ritm_violations": 0, "shapes_D_positive": 161413, "total_shapes": 161421, "total_wild_margins": [-14, -12, -10, -8, -6, -4, -3, -2, -1], "wild_canonical": 2241, "wild_canonical_by_n1": {"2": 6, "3": 2235}, "wild_injective_at_size": 0, "wild_total": 12521}
+wrote d4_wild_canon.txt sha256 372f6f53ac98322a6c44ca87a81f70d09fedf47594d32514748e4b1d4fa98e91
+1
+8
+95
+2497
+true
+true
+1924221f0d11c3386422deb0b4f846d2cdeef0a016f5d11ed874449f6672c56b  lib_audit.py
+3eab9a2a02f7c31fefa8da09d1ad66818cf9375e844b62c187aee3524168e263  verify_small.py
+cb13e4388ca3fb13b01e724ef16e1bca7bdbce1e5afc60fbf7c6802a2319a4ee  verify_d4.py
+a14c4bd9d355f292a24576874bf60d51ce5b16ebdeabc20f4eee82145522007f  small_summary.json
+62483434d237d0da4bc56dd1857c40cd64b59619416967d7eb8778d2c45e070d  d4_summary.json
+372f6f53ac98322a6c44ca87a81f70d09fedf47594d32514748e4b1d4fa98e91  d4_wild_canon.txt
+2f4815958ae8f4aaf745124dba9d7feb5170c0009d48bbfe6d14cab0dabcd924  lean/RIT3.lean
+de1deb81166995e38ba716c3be8c07d1e8b7c6c3240107c4f0b0742240158903  run_all.sh
+e996506a28a72283b0cdc4ba95e96b3397c989f3ba3600a801ec70e5b367e632  REPORT.md

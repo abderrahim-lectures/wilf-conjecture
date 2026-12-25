@@ -1,0 +1,7 @@
+m=5 q=3 total=14 badW=0 eqW=1 badStar=0 eqStar=8 minW=0 minStar=0
+ bestW e=5 D=0 tau=0 k=3,3,3,3,
+ bestStar e=5 D=0 vm=0 k=2,2,2,3,
+ (e,D): count minW minStar minTau maxTau sampleMinTauK
+  (3,2) cnt=2 minW=3 minStar=2 minTau=3 maxTau=4 k=1,2,3,3,
+  (4,1) cnt=4 minW=5 minStar=2 minTau=2 maxTau=4 k=3,3,1,3,
+  (5,0) cnt=8 minW=0 minStar=0 minTau=0 maxTau=3 k=3,3,3,3,

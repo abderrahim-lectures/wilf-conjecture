@@ -1,0 +1,24 @@
+{
+  "d4_wild_canon_sha256": "372f6f53ac98322a6c44ca87a81f70d09fedf47594d32514748e4b1d4fa98e91",
+  "ritm_violations": 0,
+  "shapes_D_positive": 161413,
+  "total_shapes": 161421,
+  "total_wild_margins": [
+    -14,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4,
+    -3,
+    -2,
+    -1
+  ],
+  "wild_canonical": 2241,
+  "wild_canonical_by_n1": {
+    "2": 6,
+    "3": 2235
+  },
+  "wild_injective_at_size": 0,
+  "wild_total": 12521
+}

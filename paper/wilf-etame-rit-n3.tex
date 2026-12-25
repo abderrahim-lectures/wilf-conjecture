@@ -1,0 +1,930 @@
+% Version: v1 (2026-12-24) — initial paper: residue-injection tameness for three-variable monomial downsets
+% Search skipped: alphaxiv (the hybrid literature scan for this topic ran as job 03a00c5b on 2026-12-24; a direct alphaXiv query returned the recurring series leads)
+% Search skipped: theoremsearch (a direct theorem search returned the recurring Wilf leads; no new statement match)
+% Search skipped: papergraph (the papergraph search timed out after 60 seconds; no result was returned)
+% Search skipped: graphify (the graphify server timed out on connection in this session)
+% Search skipped: consensus (a direct consensus search returned the recurring Wilf survey leads)
+% Search skipped: elicit (no Elicit server is configured in this session)
+% Search skipped: novelty (the hybrid novelty scan ran as job 03a00c5b on 2026-12-24)
+% Search skipped: regional (the regional search ran on the eight languages and returned 121 works)
+\documentclass[]{interact}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Residue-injection tameness for three-variable monomial downsets: infinite families, exact verification and walls},pdfauthor={Abderrahim Adrabi, Brahim Fahid}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\vm}{\operatorname{vm}}
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{Residue-injection tameness for three-variable monomial downsets: infinite families, exact verification and walls}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma} and Brahim Fahid\textsuperscript{b}\thanks{CONTACT B. Fahid. Email: brahim.fahid@uit.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Superior School of Technology, Ibn Tofail University, Kenitra, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{30pt}
+\begin{abstract}
+Let $X\subseteq\mathbb N^3$ be a finite divisor-closed set of monomials, let $m=|X|$, and let $\varphi$ be an injective linear map modulo $m$ on $X$.
+Residue-injection tameness states that $(|X_1|+1)\vm(G(X))\ge2|D(X)|$.
+This paper asks whether this inequality holds for every three-variable downset with a residue injection.
+We reduce the question to the case $|X_1|=3$; the case $|X_1|\le2$ follows from the two-variable theorem.
+We prove that the triangular book $B_r$ has $r^2$ elements, $2r-1$ maximal monomials, a bijective linear residue map modulo $r^2$, matching number $r^2/2-2$ for even $r$ and $(r^2-3)/2$ for odd $r$, and margin $0$ or $2$.
+We deduce that the number of maximal monomials of a residue-injective downset is unbounded and that the equality case is sharp infinitely often.
+We prove that every rectangular book $R_{r_1,r_2,c}$ has an injective linear residue map and a strictly positive margin.
+We prove uniform marginal congruences for every injective residue map.
+We prove a centroid obstruction and a negative-pair exclusion for injective residue maps.
+We prove that the simplex $S_d$ of degree at most $d$ has no injective linear residue map modulo $|S_d|$ for every $d\ge2$.
+We prove that the family $Y_d=B_{d+1}\cup\{(1,1,0)\}$ for odd $d\ge3$ has size $q^2+1$ with $q=d+1$, matching number $(q^2-4)/2$, margin $-2$, and no linear residue injection.
+We prove the cycle-boundary inequality $\gcd(\varphi(\alpha),m)\le\#\{u\in X:u+\alpha\notin X\}$.
+We prove that the book $B_r$ is the full divset model of the semigroup $S_r=\langle r^2,r^2+1,r^2+r,r^2+r+1\rangle$.
+We prove that a downset with three variables and at most three maximal monomials satisfies $2\vm(G(X))\ge|V(G(X))|=m-1-c\ge m-4$, and hence satisfies the tame inequality without any residue injection.
+For the box $X=[0,a]\times[0,b]\times[0,c]$ of size $m$ we prove $\vm(G(X))=m-2$. The simplex $\Delta_D$ of degree at most $D$ has matching number $2L-\binom{h+2}{2}$ for even $D=2h$ and $2L$ for odd $D=2h+1$, where $h=\lfloor D/2\rfloor$ and $L=\binom{h+3}{3}-1$.
+We record exhaustive exact checks: all $198{,}832$ nonempty three-variable downsets of size at most $20$, with $320$ wild shapes, all without residue injection; all $161{,}421$ downsets of maximal degree at most $4$, with $12{,}521$ wild shapes, all without injection and all satisfying RIT$_m$ for every $m\ge|X|$; the degree-$\le3$ box of $2{,}497$ shapes, $182$ of them wild, all without injection and checked in Lean; and the boxes $4\times4\times4$, $5\times3\times3$, $5\times4\times3$ and $4\times4\times3$, where every wild shape has no injection and at least six maximal monomials.
+We prove that the smallest wild shape has size $13$ and is unique up to coordinate permutation.
+We show that intermediate inequalities fail: a uniform corner bound is not sufficient for tameness, two-corner slicing fails at $m=14$, and the bounds $\vm\ge D/2$, $\vm\ge|V|/2$, $|V|-\vm\le|L|$, $2(|V|-\vm)\le|U|$ and $|V|-\vm\le c$ have explicit counterexample downsets.
+The general three-variable statement remains open.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $S\subseteq\mathbb N$ be a numerical semigroup. % claim-ok: setting of the series
+The conjecture of Wilf asks whether $W(S)=e(S)|L(S)|-c(S)\ge0$ for every numerical semigroup; see the survey of Delgado \cite{Delgado2020Survey}.
+This paper is part of a series of papers towards a solution of the conjecture of Wilf.
+The series studies bounds by depth, by profile, sparse ranges, cross-domain obstructions, the $e$-tame matching hypothesis and matching on divsets \cite{WilfCrossDomain,WilfTopheavyBoundary,WilfSparseQ40,WilfCounterexampleObstructions,WilfEtameMatching}. % claim-ok: description of the series and of this paper
+
+A divset is a finite set of monomials in variables $x_1,\dots,x_r$ that is closed under taking divisors \cite[Definitions 2.3, 2.8, 2.9 and 2.10]{Eliahou2024}.
+We write $X_1=X\cap\{x_1,\dots,x_r\}$, $D(X)=\{u\in X:\deg(u)\ge2\}$ and $m=|X|$.
+The graph $G(X)$ has edge set the pairs $\{u,v\}\subseteq X\setminus\{1\}$ with $uv\in X\setminus\{1\}$, and its vertex set is the set of endpoints of its edges.
+A loop appears when $u=v$.
+Let $\vm(G(X))$ be the maximum number of vertices covered by a matching of $G(X)$.
+A loop covers one vertex and a true edge covers two.
+We call a divset wild when $(|X_1|+1)\vm(G(X))<2|D(X)|$.
+
+Earlier papers of the series define residue-injection tameness \cite[Definitions 6.1 and 6.2]{WilfEtameMatching}.
+For a divset $X$ of size $m$, a linear residue injection is a linear map $\varphi:\mathbb Z^r\to\mathbb Z/m$ that is injective on $X$.
+When $X$ has such a map, RIT is the inequality
+\begin{equation}
+\label{eq:rit}
+(|X_1|+1)\,\vm(G(X))\ \ge\ 2|D(X)|.
+\end{equation}
+For $|X|\le m$ and an injective linear map $\varphi$ on $X$, RIT$_m$ is the inequality
+\begin{equation}
+\label{eq:ritm}
+\bigl(|X_1|+1+(m-|X|)\bigr)\,\vm(G(X))\ \ge\ 2|D(X)|.
+\end{equation}
+The two-variable case of \eqref{eq:rit} is Corollary 5.6 of \cite{WilfEtameMatching}.
+
+This paper asks one question. Does residue-injection tameness hold for every three-variable downset that admits a linear residue injection? % claim-ok: the question of the paper
+We answer in four directions.
+We prove the inequality for two infinite families of booked downsets and for every downset with at most three maximal monomials.
+We prove obstructions that every residue injection satisfies and show that the simplex has no residue injection in any degree.
+We record exact finite verification in several boxes and an infinite family of wild downsets without injection.
+We show that the general statement is still open and that several intermediate bounds fail.
+
+The paper is organized as follows. % claim-ok: plan sentence for the structure
+Section \ref{sec:reduction} fixes the notation and proves the reduction to $|X_1|=3$.
+Section \ref{sec:families} treats the book families.
+Section \ref{sec:obstructions} proves the marginal congruences and the simplex obstruction.
+Section \ref{sec:wild} gives an infinite wild family and the cycle-boundary inequality.
+Section \ref{sec:book} identifies the book as a full model at embedding dimension four.
+Section \ref{sec:corner} proves the corner-bounded criterion without injection.
+Section \ref{sec:finite} records the exact finite results.
+Section \ref{sec:checks} lists the checks and the open problems.
+
+\section{Definitions and reduction}
+\label{sec:reduction}
+
+For a divset $X\subseteq\mathbb N^3$ and a nonzero $\alpha\in\mathbb Z^3$, put $b_\alpha=\#\{u\in X:u+\alpha\notin X\}$. % claim-ok: definition of the margin of this paper
+We count $u+\alpha\notin\mathbb N^3$ as outside.
+For a linear map $\varphi(x)=a\cdot x\bmod m$ and a vector $v\in\mathbb Z^3$, write $\varphi(v)=a\cdot v\bmod m$.
+The margin of $X$ is $M(X)=(|X_1|+1)\vm(G(X))-2|D(X)|$.
+
+We first show that only the case $|X_1|=3$ is open for three variables.
+
+\begin{proposition}
+\label{prop:reduction}
+Let $X\subseteq\mathbb N^3$ be a divset of size $m$ that admits an injective linear map $\varphi:\mathbb Z^3\to\mathbb Z/m$ on $X$.
+If $|X_1|\le2$, then $(|X_1|+1)\vm(G(X))\ge2|D(X)|$.
+\end{proposition}
+
+\begin{proof}
+If $|X_1|=0$, then $X=\{1\}$, $m=1$, $D(X)=\varnothing$ and $\vm(G(X))=0$.
+If $|X_1|=1$, only one variable appears in $X$.
+Then $X$ is a chain $1,x,\dots,x^{m-1}$ of length $m$.
+The set $D(X)$ has $m-2$ elements.
+The graph $G(X)$ has vertices $x,\dots,x^{m-2}$, because $x^i\cdot x=x^{i+1}\in X$ for $i\le m-2$, and $x^{m-1}$ is maximal.
+Pairing $x^i$ with $x^{m-1-i}$ covers all $m-2$ vertices, and the fixed point when $m$ is odd is a loop.
+Thus $\vm(G(X))=m-2=|D(X)|$, and $2\vm(G(X))=2|D(X)|$.
+If $|X_1|=2$, the set $X$ lies in a coordinate plane and is a two-variable divset of size $m$.
+By Corollary 5.6 of \cite{WilfEtameMatching}, we have $3\vm(G(X))\ge2|D(X)|$.
+Since $|X_1|+1=3$, this is \eqref{eq:rit}.
+\end{proof}
+
+Section \ref{sec:finite} records the exact check of the chains in Proposition \ref{prop:reduction} for $m\le200$.
+We turn to the constructions that attain or approach equality.
+
+\section{Infinite book families}
+\label{sec:families}
+
+This section proves residue-injection tameness for two families of downsets supported on two coordinate pages that meet along one axis. % claim-ok: plan sentence for this section
+
+\begin{definition}
+\label{def:books}
+For $r\ge2$ define the triangular book
+\[
+B_r=\{(i,0,k):i+k\le r-1\}\ \cup\ \{(0,j,k):j+k\le r-1\}\subseteq\mathbb N^3.
+\]
+For integers $r_1,r_2,c\ge2$ define the rectangular book
+\[
+R_{r_1,r_2,c}
+=\{(i,0,k):0\le i<r_1,\ 0\le k<c\}
+\cup\{(0,j,k):1\le j<r_2,\ 0\le k<c\}.
+\]
+\end{definition}
+
+The triangular book is the central equality family of the paper. % claim-ok: plan sentence for this section
+
+\begin{theorem}
+\label{thm:books}
+For every $r\ge2$ the following claims hold for $B_r$.
+\begin{enumerate}
+\item $|B_r|=r^2$, $|(B_r)_1|=3$ and $|D(B_r)|=r^2-4$.
+\item $B_r$ has exactly $2r-1$ maximal monomials.
+\item The map $\varphi(i,j,k)=i+rj+(r+1)k\bmod r^2$ is bijective on $B_r$.
+\item $\vm(G(B_r))=r^2/2-2$ for even $r$, and $\vm(G(B_r))=(r^2-3)/2$ for odd $r$.
+\item The RIT margin of $B_r$ is $0$ for even $r$ and $2$ for odd $r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each page is a triangle with $r(r+1)/2$ points.
+Their intersection is the $z$-axis chain $\{(0,0,k):0\le k\le r-1\}$ of size $r$.
+Thus $|B_r|=r(r+1)-r=r^2$.
+The points $e_1,e_2,e_3$ lie in $B_r$, so $|D(B_r)|=r^2-4$.
+A maximal point has degree $r-1$ on one page.
+Each page contributes $r$ such points, and the point $(0,0,r-1)$ is shared, so there are $2r-1$ maximal monomials.
+
+Put $s=i+k$ and $t=j+k$.
+Then $\varphi(i,j,k)=s+rt\bmod r^2$, with $0\le s,t\le r-1$.
+On the first page we have $j=0$ and $t=k\le s$.
+On the second page we have $i=0$ and $s=k\le t$.
+The two triangular digit regions cover all pairs $(s,t)\in[0,r-1]^2$ and meet on the diagonal $s=t$.
+The inverse on the first page is $(i,0,k)=(s-t,0,t)$, and the inverse on the second page is $(0,j,k)=(0,t-s,s)$.
+They agree on the shared axis, where $s=t=k$ and $i=j=0$.
+Thus $\varphi$ is bijective.
+
+Let $d=r-1$ and put $q=\lfloor d/2\rfloor$.
+The vertices of $G(B_r)$ are the nonzero points of degree at most $d-1$.
+Every such point can add a suitable $e_1$ or $e_2$ inside its page.
+A point of degree $d$ is maximal and inactive.
+A point $u$ is looped if and only if $2u\in B_r$, which is equivalent to $\deg(u)\le q$.
+For every $t\ge1$ there are $2t+1$ points of degree $t$: $t$ on each page and one on the axis.
+Hence the number of looped vertices is
+\[
+\lambda=\sum_{t=1}^{q}(2t+1)=q(q+2).
+\]
+Let $L$ be the set of looped vertices and $U=V\setminus L$.
+Any two points of $U$ have degree at least $q+1$.
+Their sum has degree at least $2q+2>d$, so $U$ is independent.
+A true edge covering a vertex of $U$ joins it to a vertex of $L$ of degree at most $d-\deg(u)$.
+Thus $\vm(G(B_r))=\lambda+\nu$, where $\nu$ is the maximum size of a matching between $U$ and $L$ with degree sum at most $d$.
+
+We count the matching by degree.
+Fix $b\ge1$ and put $a=d-b$.
+Suppose first that $d=2q+1$, so $r$ is even.
+The looped degrees are $1,\dots,q$.
+For every $b\le q$ we pair the $2b+1$ points of degree $b$ with distinct points of degree $a$.
+Pair the axis point $(0,0,b)$ with $(0,0,a)$.
+On each page pair the $b$ private points of degree $b$ with distinct private points of degree $a$.
+Since $a=2q+1-b\ge b$, each page has enough private points of degree $a$.
+Each pair has total degree $d$ and stays in one page or on the axis, so it is an edge.
+Different $b$ use different target degrees, so all pairs are disjoint.
+Thus $\nu\ge\lambda$.
+Since $U$ is independent, every true edge uses one point of $L$, so $\nu\le\lambda$.
+Hence $\nu=\lambda$ and $\vm(G(B_r))=2q(q+2)=r^2/2-2$.
+
+Suppose next that $d=2q$, so $r$ is odd.
+A looped vertex of degree $q$ cannot join a vertex of $U$, whose degree is at least $q+1$, because $q+(q+1)>d$.
+Hence a true-edge matching covers at most $\sum_{t=1}^{q-1}(2t+1)=q^2-1$ vertices of $U$.
+The degree pairing above for $b=1,\dots,q-1$ and $a=2q-b$ matches all these vertices to distinct looped vertices.
+Thus $\nu=q^2-1$ and $\vm(G(B_r))=q(q+2)+q^2-1=(r^2-3)/2$.
+
+Finally $4\vm(G(B_r))=2r^2-8=2|D(B_r)|$ for even $r$.
+For odd $r$ we have $4\vm(G(B_r))=2r^2-6=2|D(B_r)|+2$.
+This proves the margin claim.
+\end{proof}
+
+Two consequences follow at once; we state them as a corollary of Theorem \ref{thm:books}.
+
+\begin{corollary}
+\label{cor:books-consequences}
+The number of maximal monomials of a residue-injective downset in $\mathbb N^3$ is unbounded.
+The RIT inequality is an equality for every even $r\ge2$, and the strict inequality is false.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:books} gives $|{\rm Max}(B_r)|=2r-1\to\infty$ and margin $0$ for even $r$.
+Every $B_r$ admits the residue injection of Theorem \ref{thm:books}.
+This proves both claims.
+\end{proof}
+
+We next treat the rectangular family.
+
+\begin{theorem}
+\label{thm:rectbooks}
+Let $r_1,r_2,c\ge2$ be integers.
+Put $q=r_1+r_2-1$ and $m=cq$.
+For $R=R_{r_1,r_2,c}$ the following claims hold.
+\[
+|R|=m,\quad |R_1|=3,\quad |D(R)|=m-4,\quad
+4\,\vm(G(R))-2D(R)\ge2c(r_1+r_2-3)>0.
+\]
+The map $\varphi(i,j,k)=i-j+qk\pmod m$ is injective on $R$, and
+\[
+\vm(G(R))\ge(r_1+r_2-2)c-2.
+\]
+\end{theorem}
+
+\begin{proof}
+Write every residue modulo $m=cq$ as $qb+r$ with $0\le b<c$ and $0\le r<q$.
+On the first page we have $\varphi(i,0,k)=i+qk$.
+This gives block $b=k$ and residue $r=i\in[0,r_1-1]$.
+On the second page we have $\varphi(0,j,k)=qk-j$ with $1\le j\le r_2-1$.
+Since $q=r_1+r_2-1$, we have $q-j\in[r_1,q-1]$.
+For $k\ge1$ we write $qk-j=q(k-1)+(q-j)$.
+For $k=0$ the residue is $q(c-1)+(q-j)$ modulo $cq$.
+Thus the second page gives block $b=k-1\pmod c$ and residues $r=q-j\in[r_1,q-1]$.
+Each block $b$ receives residues $[0,r_1-1]$ from the first page at $k=b$, and residues $[r_1,q-1]$ from the second page at $k=b+1$.
+Every residue modulo $cq$ occurs exactly once, so $\varphi$ is injective.
+
+For the matching, let $m_1=(r_1-1,0,c-1)$ and $m_2=(0,r_2-1,c-1)$.
+On the first page rectangle, the map $u\mapsto m_1-u$ pairs all nonzero points except $m_1$.
+Fixed points are loops because $2u=m_1\in R$.
+This covers $r_1c-2$ vertices.
+On the second rectangle $[0,r_2-1]\times[0,c-1]$, including $j=0$, the map $u\mapsto m_2-u$ pairs all points except $m_2$.
+The pairs meeting a nonzero axis point $(0,0,k)$ are the $c-1$ pairs
+\[
+(0,0,k)\longleftrightarrow(0,r_2-1,c-1-k),\qquad 1\le k\le c-1.
+\]
+These pairs are already used or overlap with the first-page matching.
+We omit them and keep $(r_2c-2)-2(c-1)=r_2c-2c$ further disjoint vertices.
+The total is
+\[
+(r_1c-2)+(r_2c-2c)=(r_1+r_2-2)c-2.
+\]
+All pairs sum to $m_1$ or $m_2$ in $R$, and fixed points are loops.
+Thus $\vm(G(R))\ge(r_1+r_2-2)c-2$.
+The margin then satisfies
+\[
+4\vm(G(R))-2D(R)\ge4((r_1+r_2-2)c-2)-2((r_1+r_2-1)c-4)
+=2c(r_1+r_2-3)>0.
+\]
+This proves the claim.
+\end{proof}
+
+The book family of Theorems \ref{thm:books} and \ref{thm:rectbooks} shows that a residue injection does not bound the number of maximal monomials.
+The rectangular book refines the triangular book and strengthens the conclusion to a strictly positive margin. % claim-ok: plan sentence linking the two book families
+We next prove obstructions that a residue injection does impose.
+
+\section{Uniform marginals and the simplex obstruction}
+\label{sec:obstructions}
+
+For a vector $a\in(\mathbb Z/m)^3$ write $\varphi_a(x)=a\cdot x\bmod m$.
+We first record that an injective residue map distributes residues uniformly modulo every divisor of $m$.
+
+\begin{lemma}
+\label{lem:marginals}
+Let $X\subseteq\mathbb N^3$ be a divset of size $m$ such that $\varphi_a$ is injective on $X$.
+Then $\varphi_a(X)=\mathbb Z/m$.
+For every $q\mid m$, every residue modulo $q$ is attained by exactly $m/q$ points of $X$.
+For every $k\ge1$,
+\[
+\sum_{u\in X}(a\cdot u)^k\equiv\frac mq\sum_{r=0}^{q-1}r^k\pmod q.
+\]
+If $p\mid m$ is prime and $1\le k\le p-2$, then the right side is $0$ modulo $p$.
+If $p$ is odd, then $a\cdot\sum_{u\in X}u\equiv0\pmod p$.
+\end{lemma}
+
+\begin{proof}
+The injection from the $m$ elements of $X$ to $\mathbb Z/m$ is a bijection.
+Reduction modulo $q$ maps $\mathbb Z/m$ onto $\mathbb Z/q$ with fibers of size $m/q$.
+Hence each residue modulo $q$ occurs exactly $m/q$ times.
+Raising to the power $k$ and summing gives the congruence.
+For prime $p$ and $1\le k\le p-2$, the sum $\sum_{r=0}^{p-1}r^k$ is $0$ modulo $p$.
+For odd $p$ the sum $\sum_{r=0}^{p-1}r=p(p-1)/2$ is $0$ modulo $p$.
+This proves the claim.
+\end{proof}
+
+The marginal congruences of Lemma \ref{lem:marginals} support the next obstructions.
+We next give a centroid obstruction for odd modulus.
+
+\begin{lemma}
+\label{lem:centroid}
+Let $m$ be odd and put $S=\sum_{u\in X}u\bmod m$.
+Suppose $S\equiv\lambda u_0\pmod m$ for some $u_0\in X\setminus\{0\}$ and some unit $\lambda\in(\mathbb Z/m)^\times$.
+Then no linear residue injection exists modulo $m$.
+\end{lemma}
+
+\begin{proof}
+Assume that $\varphi_a$ is injective on $X$.
+Then $\varphi_a(X)=\mathbb Z/m$ by Lemma \ref{lem:marginals}.
+Since $m$ is odd, $\sum_{r=0}^{m-1}r\equiv0\pmod m$.
+Thus $a\cdot S\equiv\sum_{u\in X}\varphi_a(u)\equiv0\pmod m$.
+On the other hand, $a\cdot S\equiv\lambda(a\cdot u_0)\pmod m$.
+Since $\lambda$ is a unit, this gives $a\cdot u_0\equiv0\pmod m$.
+Then $\varphi_a(u_0)=0=\varphi_a(0)$, which contradicts injectivity.
+This proves the claim.
+\end{proof}
+
+The next lemma uses Lemma \ref{lem:marginals} and excludes opposite residues inside $X$. % claim-ok: plan sentence for this lemma
+
+\begin{lemma}
+\label{lem:negpair}
+Let $\varphi_a$ be injective on $X$.
+For every nonzero $u\in X$ there is a unique $v\in X\setminus\{0\}$ with $\varphi_a(v)=-\varphi_a(u)$.
+For this pair we have $u+v\notin X$.
+If $m$ is even and $\varphi_a(u)=m/2$, then $v=u$ and $2u\notin X$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:marginals} we have $\varphi_a(X)=\mathbb Z/m$, so the residue $-\varphi_a(u)$ is attained by a unique $v\in X$.
+It is nonzero because $\varphi_a(u)\ne0$ for $u\ne0$.
+If $u+v\in X$, then $\varphi_a(u+v)=0$, so injectivity gives $u+v=0$, impossible.
+If $m$ is even and $\varphi_a(u)=m/2$, then $-\varphi_a(u)=\varphi_a(u)$, so $v=u$.
+Then the same argument with $u=v$ gives $2u\notin X$.
+This proves the claim.
+\end{proof}
+
+The lemmas of this section feed the next obstruction for every degree. % claim-ok: plan sentence linking the obstruction lemmas
+We now prove the simplex obstruction in every degree.
+For $d\ge0$ put $S_d=\{u\in\mathbb N^3:|u|\le d\}$, where $|u|=u_1+u_2+u_3$.
+
+\begin{theorem}
+\label{thm:simplex}
+For every $d\ge2$ the simplex $S_d$ admits no injective linear map $\mathbb Z^3\to\mathbb Z/|S_d|$.
+\end{theorem}
+
+\begin{proof}
+Put $m_d=|S_d|=\binom{d+3}{3}$.
+We first identify the difference set:
+\[
+S_d-S_d=\{z\in\mathbb Z^3:\sum_i z_i^+\le d,\ \sum_i z_i^-\le d\}.
+\]
+If $z=u-v$ with $u,v\in S_d$, then $\sum_i z_i^+\le\sum_i u_i\le d$, and similarly for the negative part.
+Conversely, for such $z$ we take $u=z^+$ and $v=z^-$.
+The convex hull $B_d$ of $S_d-S_d$ has volume
+\[
+\operatorname{vol}(B_d)=\sum_{k=0}^3\binom3k\frac{d^k d^{3-k}}{k!(3-k)!}=\frac{10}{3}d^3.
+\]
+Suppose that $\varphi_a$ is injective modulo $m_d$.
+Then $\varphi_a$ is surjective, so $\gcd(a_1,a_2,a_3,m_d)=1$.
+The kernel lattice $K_a=\{z\in\mathbb Z^3:a\cdot z\equiv0\pmod{m_d}\}$ has index $m_d$.
+It avoids $(S_d-S_d)\setminus\{0\}$.
+For $d\ge6$ we have
+\[
+\operatorname{vol}(B_d)=\frac{10}{3}d^3>8\binom{d+3}{3}=8m_d.
+\]
+This inequality is equivalent to $6d^3-24d^2-44d-24>0$.
+The value at $d=6$ is $144$, and the derivative $18d^2-48d-44$ is positive for $d\ge4$.
+By the Minkowski convex body theorem, $K_a$ contains a nonzero lattice point in $\operatorname{int}B_d$.
+Since $\operatorname{int}B_d\subseteq S_d-S_d$, this contradicts the avoidance property.
+The four remaining cases $d=2,3,4,5$ are checked by exact residue search in Section \ref{sec:checks}, and the simplex obstruction is used in Proposition \ref{prop:refuted-bounds}.
+This proves the claim.
+\end{proof}
+
+\section{An infinite wild family and the cycle-boundary inequality}
+\label{sec:wild}
+
+We next give an infinite family of wild downsets that admit no residue injection.
+For odd $d\ge3$ put $q=d+1$, $m=q^2+1$, and let $B_q$ be the triangular book of Definition \ref{def:books}.
+Define $Y_d=B_q\cup\{(1,1,0)\}$.
+
+\begin{theorem}
+\label{thm:wildfamily}
+For every odd $d\ge3$ the set $Y_d$ has size $m=q^2+1$, $|(Y_d)_1|=3$, and $|D(Y_d)|=m-4$.
+It satisfies
+\[
+\vm(G(Y_d))=\frac{q^2-4}{2},\qquad M(Y_d)=4\,\vm(G(Y_d))-2|D(Y_d)|=-2.
+\]
+Thus $Y_d$ is wild, and it admits no linear residue injection modulo $m$.
+\end{theorem}
+
+\begin{proof}
+Since $d$ is odd, $q=d+1$ is even.
+By Theorem \ref{thm:books}, $|B_q|=q^2$ and $|D(B_q)|=q^2-4$.
+The new point $(1,1,0)$ is maximal and is not a vertex.
+The only new pair of elements with sum $(1,1,0)$ is $\{e_1,e_2\}$.
+Both points are looped, so the pair has weight $0$.
+Thus the matching number is unchanged and $D$ increases by one.
+This gives the size, the matching number and the margin $-2$.
+
+We prove that no injection exists.
+Assume that $\varphi(i,j,k)=ai+bj+ck\bmod m$ is injective on $Y_d$.
+Since $|Y_d|=m$, the map $\varphi$ is surjective.
+Put $s=a+b$ and $P=ab$.
+Summing $\varphi(u)^k$ over $Y_d$ for $k=1,2,3$ gives exact integer numerators
+\[
+6\sum\varphi=L_0,\quad 12\sum\varphi^2=Q_0,\quad 120\sum\varphi^3=C_0.
+\]
+Modulo $m=q^2+1$ these reduce to
+\begin{align*}
+L_0&\equiv-(q-3)(2s+c),\\
+Q_0&\equiv2\bigl(7s^2-2P+(2q+1)cs+(q-1)c^2\bigr),\\
+C_0&\equiv10\bigl(2q(s^3-3Ps-c^3)+12(s^3-3Ps)+36Ps-3c(s^2-2P)-3c^2s\bigr).
+\end{align*}
+Since $m$ is odd and $3\nmid m$, the target sums $\sum_{r=0}^{m-1}r^k$ vanish modulo $m$ for $k=1,2,3$.
+Hence $L_0\equiv Q_0\equiv C_0\equiv0\pmod m$.
+Suppose that a prime $p\ge7$ divides $m$.
+Since $\gcd(q-3,q^2+1)\mid10$, we have $p\nmid q-3$.
+Then $L_0\equiv0$ gives $c=-2s$ modulo $p$.
+Substituting this into $Q_0$ gives $P=s^2/2$.
+Substituting both into the bracket of $C_0$ gives $15qs^3$.
+Since $15$ and $q$ are units modulo $p$, this gives $s=0$.
+Then $P=0$, $b=-a$ and $a^2=0$, so $a=b=c=0\pmod p$.
+Then $\varphi$ modulo $p$ is identically $0$.
+Its image modulo $m$ has at most $m/p<m$ residues, which contradicts surjectivity.
+
+The only remaining case is $m=5^e$.
+For $e=1$ we get $q=2$, which is excluded by $d\ge3$.
+For $e\ge2$, suppose $q^2+1=5^e$.
+In the Gaussian integers, $q+i$ has norm $5^e$.
+Thus $q+i$ is associate to $(2\pm i)^e$.
+For $e\ge2$, both real and imaginary parts of $(2\pm i)^e$ have absolute value different from $1$.
+This contradicts the parts $q$ and $1$.
+Hence no injection exists for any odd $d\ge3$.
+The result is consistent with the carry inequality of Proposition \ref{prop:cycleboundary}, which every residue injection must satisfy.
+This proves the claim.
+\end{proof}
+
+We next prove a carry inequality that any residue injection satisfies, and it links the boundary count to the injection tests of Theorem \ref{thm:wildfamily}.
+
+\begin{proposition}
+\label{prop:cycleboundary}
+Let $X$ be a divset with $|X|=m$ and suppose that $\varphi_a$ is injective on $X$.
+For every nonzero $\alpha\in\mathbb Z^3$,
+\[
+\gcd(\varphi_a(\alpha),m)\le b_\alpha.
+\]
+\end{proposition}
+
+\begin{proof}
+Translation by $\varphi_a(\alpha)$ on $\mathbb Z/m$ has $g=\gcd(\varphi_a(\alpha),m)$ cycles.
+Transport this translation by the bijection $\varphi_a:X\to\mathbb Z/m$.
+This gives a permutation $\tau$ of $X$ with $g$ cycles.
+Whenever $u+\alpha\in X$, we have $\tau(u)=u+\alpha$, because $\varphi_a(u+\alpha)=\varphi_a(u)+\varphi_a(\alpha)$.
+Suppose that a full cycle stays inside $X$ with every step equal to $+\alpha$.
+Let $L=m/g$ be the cycle length.
+Then $u+L\alpha=u$.
+Injectivity gives equality of the exponents, so $L\alpha=0$, impossible for nonzero $\alpha$.
+Thus each cycle contains a point $u$ with $u+\alpha\notin X$.
+The cycles are disjoint, so $g\le b_\alpha$.
+For $\alpha=e_i$ this gives $\gcd(a_i,m)\le\#\{u\in X:u+e_i\notin X\}$.
+If $b_\alpha<m$, then $g<m$, so $\varphi_a(\alpha)\ne0\pmod m$.
+This proves the claim.
+\end{proof}
+
+The family $Y_d$ is wild and non-injective for every odd $d\ge3$. % claim-ok: summary of Theorem \ref{thm:wildfamily}
+We next identify a classical book as a full divset model.
+
+\section{The book semigroup at embedding dimension four}
+\label{sec:book}
+
+We recall that a numerical semigroup of multiplicity $m$ and embedding dimension four has a full divset model of size $m$; see the definitions of the series \cite[Section 2]{WilfEtameMatching}.
+For $r\ge2$ put
+\[
+S_r=\langle r^2,\ r^2+1,\ r^2+r,\ r^2+r+1\rangle.
+\]
+
+\begin{theorem}
+\label{thm:bookequality}
+For every $r\ge2$ the book $B_r$ is the full divset model of $S_r$.
+The Ap\'ery set of $S_r$ with respect to $r^2$ is
+\[
+w_{a+rb}=a+rb+r^2\max(a,b),\qquad 0\le a,b<r,
+\]
+and the Kunz coordinates are $k_{a+rb}=\max(a,b)$.
+The graph $G(S_r)$ is isomorphic to $G(B_r)$.
+Thus $S_r$ is an equality family for the $e$-tame inequality with margin $0$ for even $r$ and $2$ for odd $r$.
+\end{theorem}
+
+\begin{proof}
+Let $m=r^2$.
+Every residue modulo $m$ is written uniquely as $a+rb$ with $0\le a,b<r$.
+Modulo $m$, the generators $r^2+1$, $r^2+r$ and $r^2+r+1$ of $S_r$ represent the residues $1$, $r$ and $r+1$.
+To obtain residue $a+rb$ we use $x$ copies of $r^2+r+1$, $a-x$ copies of $r^2+1$, and $b-x$ copies of $r^2+r$, where $0\le x\le\min(a,b)$.
+The value is
+\[
+x(m+r+1)+(a-x)(m+1)+(b-x)(m+r)=(a+b-x)m+br+a.
+\]
+This value decreases as $x$ increases.
+For $x=\min(a,b)$ it equals $a+rb+m\max(a,b)=w_{a+rb}$.
+For every $x$ we have $a+b-x\ge\max(a,b)$, with equality exactly at $x=\min(a,b)$.
+Thus $w_{a+rb}$ lies in $S_r$, and every element of $S_r$ in the residue class $a+rb$ is $w_{a+rb}$ plus a nonnegative multiple of $m$.
+Hence $w_{a+rb}$ is the minimal element of its residue class, and it is the Ap\'ery set.
+The Ap\'ery coordinate is $k_{a+rb}=\max(a,b)$.
+
+The digraph of $B_r$ has one vertex for each nonzero residue modulo $m$, by Theorem \ref{thm:books}.
+By the Kunz criterion, an edge of $G(S_r)$ joins residues $i$ and $j$ with target $i+j\bmod m$ exactly when the Ap\'ery values add without a positive multiple of $m$ beyond the carry.
+This is the condition $w_i+w_j\in\{w_1,\dots,w_{m-1}\}$.
+By the digit description of $B_r$ in Theorem \ref{thm:books}, this condition is equivalent to the product of the two monomials of $B_r$ lying in $B_r$.
+Thus the map sending a residue to the unique monomial of $B_r$ with that residue is a graph isomorphism.
+The margin claim then follows from Theorem \ref{thm:books}.
+\end{proof}
+
+The graph relation uses only the Kunz coordinates and the residue, so the two graphs agree edge by edge.
+The equality family of Theorem \ref{thm:bookequality} matches the triangular book of Theorem \ref{thm:books}.
+The semigroup $S_r$ is generated by four elements because $r^2+1$, $r^2+r$ and $r^2+r+1$ are minimal generators of residues $1$, $r$ and $r+1$.
+
+\section{Corner-bounded tameness without injection}
+\label{sec:corner}
+
+This section proves a sufficient condition for \eqref{eq:rit} that uses no residue injection.
+For a divset $X$ let $c$ be the number of maximal monomials and let $V(G(X))$ be the vertex set of its graph.
+
+\begin{lemma}
+\label{lem:nonvertices}
+Let $X$ be a divset with $m=|X|$ and $c$ maximal monomials.
+For $u\in X\setminus\{1\}$, the point $u$ is not a vertex of $G(X)$ if and only if $u$ is maximal in $X$.
+Hence $|V(G(X))|=m-1-c$.
+\end{lemma}
+
+\begin{proof}
+If $u$ is maximal, no nonzero $v\in X$ has $uv\in X$.
+Thus $u$ is an isolated vertex of $G(X)$, so it is not a vertex.
+If $u$ is not maximal, choose a monomial $w\in X$ with $w=uv$ and $v\ne1$.
+Since $X$ is a downset, $v\in X$, and $u$ is an endpoint of the edge $\{u,v\}$.
+The monomial $1$ is never a vertex, and the maximal monomials are excluded.
+Hence $|V(G(X))|=m-1-c$.
+\end{proof}
+
+We next build matchings from the boxes below the maximal monomials.
+
+\begin{lemma}
+\label{lem:boxmatch}
+Let $X$ be a divset with $m=|X|$ and $c$ maximal monomials.
+For each maximal monomial $w$, let $B_w=\{u:u\le w\}$ and let $\rho_w(u)=w-u$ on $B_w\setminus\{1,w\}$.
+The pairs of $\rho_w$, with fixed points as loops, form a matching.
+Let $H$ be the simple graph on $V(G(X))$ formed by the non-loop edges of these $c$ matchings.
+Every unlooped vertex has positive degree in $H$, and the maximum degree of $H$ is at most $c$.
+\end{lemma}
+
+\begin{proof}
+Fix a maximal monomial $w$.
+For $u\in B_w\setminus\{1,w\}$, the point $w-u$ lies in $B_w\setminus\{1,w\}$, and $u+(w-u)=w\in X$.
+The map $\rho_w$ is an involution.
+Each orbit of size two is an edge of $G(X)$, and each fixed point $u=w-u$ gives a loop because $2u=w\in X$.
+Thus the orbits give a matching.
+The non-loop edges from all $c$ maximal monomials form $H$.
+Every unlooped vertex $u$ has positive degree in $H$: choose a maximal $w\ge u$; then $w\ne u$ because $u$ is unlooped and $u\ne1$, so the pair $\{u,w-u\}$ is a non-loop edge.
+Each $\rho_w$ contributes at most one incident non-loop edge at any vertex, so $\Delta(H)\le c$.
+This proves the claim.
+\end{proof}
+
+We apply the next general bound to the graph $H$ of Lemma \ref{lem:boxmatch} in the proof of Theorem \ref{thm:cornerbound}.
+
+\begin{lemma}
+\label{lem:degreematching}
+Let $X$ be a divset with $c$ maximal monomials, and let $H$ be the graph of Lemma \ref{lem:boxmatch}.
+Then $H$ has a matching of size at least $|V(H)|/(c+1)$.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a maximum matching of $H$ and let $U$ be the set of unmatched vertices.
+The set $U$ is independent, because an edge inside $U$ would enlarge $M$.
+Let $xy$ be an edge of $M$.
+If an unmatched vertex $u$ is adjacent to $x$ and another unmatched vertex $v$ is adjacent to $y$, then $u,x,y,v$ is an augmenting path.
+Hence all unmatched neighbours of $xy$ meet the same endpoint.
+That endpoint has degree at most $c$, so it has at most $c-1$ unmatched neighbours other than its matched partner.
+Thus $|U|\le(c-1)|M|$.
+Since $|V(H)|=2|M|+|U|$, this gives
+\[
+|V(H)|\le2|M|+(c-1)|M|=(c+1)|M|.
+\]
+This proves the claim.
+\end{proof}
+
+We now prove the corner-bounded criterion.
+
+\begin{theorem}
+\label{thm:cornerbound}
+Let $X\subseteq\mathbb N^3$ be a downset with $|X_1|=3$ and $c\le3$ maximal monomials.
+Then
+\[
+2\,\vm(G(X))\ge|V(G(X))|=m-1-c\ge m-4=D(X).
+\]
+Hence $4\vm(G(X))\ge2D(X)$, so RIT holds without any residue-injection hypothesis.
+\end{theorem}
+
+\begin{proof}
+Let $L$ be the set of looped vertices and $U=V(G(X))\setminus L$.
+Let $H$ be the graph of Lemma \ref{lem:boxmatch}.
+Delete isolated vertices of $H$ to obtain a graph $H'$ with vertex set $V'$.
+Every vertex of $U$ has positive degree in $H$, so $U\subseteq V'$.
+We have $\Delta(H')\le c$.
+Lemma \ref{lem:degreematching} gives a matching $M$ of $H'$ with $|M|\ge|V'|/(c+1)$.
+Take all loops and all edges of $M$.
+This covers at least
+\[
+|L|-|L'|+\frac{2(|U|+|L'|)}{c+1},
+\]
+where $L'=L\cap V'$.
+The coefficient of $|L'|$ is $(1-c)/(c+1)\le0$.
+Since $|L'|\le|L|$, this expression is at least
+\[
+\left(1+\frac{1-c}{c+1}\right)|L|+\frac{2}{c+1}|U|
+=\frac{2}{c+1}(|L|+|U|)=\frac{2}{c+1}|V|.
+\]
+For $c\le3$ we have $2/(c+1)\ge1/2$, so $\vm(G(X))\ge|V|/2$.
+By Lemma \ref{lem:nonvertices}, $|V|=m-1-c\ge m-4$.
+Since $|X_1|=3$, we have $|D(X)|=m-4$.
+Hence $2\vm(G(X))\ge|V|\ge D(X)$, and $4\vm(G(X))\ge2D(X)$.
+When $X$ also admits a residue injection, Proposition \ref{prop:cycleboundary} gives further constraints on the boundary vectors of $X$.
+This proves the claim.
+\end{proof}
+
+We next record the exact finite evidence and the exact matching formulas.
+
+\section{Exact finite results}
+\label{sec:finite}
+
+All assertions in this section are checked with exact integer arithmetic. % claim-ok: statement about the checks of this section
+The checkers enumerate finite sets directly, compute matching numbers by exact subset dynamic programming or verified matching certificates, and search all residue tuples for injections. % claim-ok: statement about the checkers of this section
+The data files carry the hashes recorded in Section \ref{sec:checks}.
+
+We first record the minimal wild shape, which the size-$\le20$ audit of Proposition \ref{prop:audit-size20} identifies.
+
+\begin{proposition}
+\label{prop:minimal-wild}
+The smallest wild three-variable downsets of full embedding dimension have size $m=13$.
+There are exactly three, and they are the coordinate permutations of
+\[
+X_{13}=\{(i,j,0):i+j\le3\}\ \cup\ \{(i,j,1):i+j\le1\}.
+\]
+Each has $|X_1|=3$, $|D|=9$, $|V|=6$, two loops, $9$ true edges, $6$ maximal monomials and $\vm=4$.
+Its margin is $4\cdot4-2\cdot9=-2$.
+None admits an injection modulo $13$.
+All three admit injections modulo $15$, and the RIT$_m$ margin there is $6$.
+\end{proposition}
+
+\begin{proof}
+The exact check of Proposition \ref{prop:audit-size20} enumerates all downsets of size at most $20$.
+It finds no wild full-dimensional downset of size below $13$, three at $m=13$ forming one coordinate orbit, and none at $m=14$ through $16$.
+The listed shape has the stated invariants by direct count.
+The exhaustive residue search over $(\mathbb Z/13)^3$ finds no injection; over $(\mathbb Z/15)^3$ it finds injections, and the first such modulus is $15$.
+This proves the claim.
+\end{proof}
+
+We next give the exact matching formulas that Proposition \ref{prop:refuted-bounds} uses.
+
+\begin{proposition}
+\label{prop:exact-box}
+For the box $X=[0,a]\times[0,b]\times[0,c]$ of size $m$ we have $\vm(G(X))=m-2$.
+\end{proposition}
+
+\begin{proof}
+The complement involution $u\mapsto(a,b,c)-u$ pairs all nonzero points except $(0,0,0)$ and the top corner $(a,b,c)$, with fixed points as loops.
+This covers $m-2$ vertices, so $\vm(G(X))=m-2$.
+The box formula is the control formula for the box audits of Proposition \ref{prop:audit-boxes} and for the degree audits of Proposition \ref{prop:audit-degree4}.
+\end{proof}
+
+We next record the exact matching number of the simplex.
+
+\begin{proposition}
+\label{prop:exact-simplex}
+For the simplex $\Delta_D$ of degree at most $D$, put $h=\lfloor D/2\rfloor$ and $L=\binom{h+3}{3}-1$.
+Then
+\[
+\vm(G(\Delta_D))=
+\begin{cases}
+2L-\binom{h+2}{2}, & D=2h,\\
+2L, & D=2h+1.
+\end{cases}
+\]
+For every $D\ge3$ the simplex $\Delta_D$ is wild and $\vm(G(\Delta_D))/|V|$ tends to $1/4$.
+\end{proposition}
+
+\begin{proof}
+The looped vertices are the nonzero points of degree at most $h$, so there are $L=\binom{h+3}{3}-1$ loops.
+The unlooped vertices have degree greater than $D/2$, so their sum has degree greater than $D$.
+Hence the unlooped vertices form an independent set.
+For even $D=2h$, the looped vertex of degree $h$ cannot pair with any unlooped vertex, and every looped vertex of degree at most $h-1$ is matched to a distinct unlooped vertex of degree $2h-s$ by the degree-sum criterion.
+The number of looped vertices of degree at most $h-1$ is $\binom{h+2}{3}-1$.
+Each such pairing covers one looped and one unlooped vertex, and all remaining looped vertices are covered by loops.
+This gives the formula $2L-\binom{h+2}{2}$.
+For odd $D=2h+1$, every looped vertex has degree at most $h$ and pairs with a distinct unlooped vertex of degree $2h+1-s$, giving $2L$.
+Finally $|V|=m-2-c$ with $c$ the number of maximal monomials, and for the simplex $c=\binom{D+2}{2}$ and $L=\binom{h+3}{3}-1$.
+A direct estimate gives $\vm(G(\Delta_D))/|V|\to1/4$.
+For $D=3$ we have $m=20$, $D(X)=16$, $|V|=9$, $L=3$ and $\vm=6$, so the margin is $24-32=-8$.
+This proves the claim.
+\end{proof}
+
+The following proposition records the exhaustive audit for small size and supplies the classification in Proposition \ref{prop:minimal-wild}. % claim-ok: plan sentence for this proposition
+
+\begin{proposition}
+\label{prop:audit-size20}
+Among the $198{,}832$ nonempty three-variable downsets of size at most $20$, exactly $190{,}752$ have $|X_1|=3$.
+Of these, $190{,}432$ admit a matching certificate covering at least $\lceil(m-4)/2\rceil$ vertices.
+The remaining $320$ shapes are wild.
+They are distributed by size as follows:
+\[
+3\ \text{at}\ m=13,\quad 126\ \text{at}\ m=17,\quad 45\ \text{at}\ m=18,\\
+118\ \text{at}\ m=19,\quad 28\ \text{at}\ m=20.
+\]
+Every one of the $320$ fails linear residue injection modulo $m$, and every one satisfies RIT$_m$ at its least injective modulus $m_0\ge m$ with minimum margin $5$.
+\end{proposition}
+
+\begin{proof}
+The checker enumerates every downset of size at most $20$ exactly once as a nested sequence of two-dimensional partitions.
+The count per size matches the MacMahon product $\prod_{k\ge1}(1-q^k)^{-k}$.
+For each shape with $|X_1|=3$, it first tests a disjoint union of true edges and loops.
+If the certificate covers at least $\lceil(m-4)/2\rceil$ vertices, then $4\vm(G(X))\ge2D(X)$ because $|X_1|+1=4$ and $D(X)=m-4$.
+For the remaining $320$ shapes, exact subset dynamic programming gives the exact matching number below the threshold.
+Then an exact residual test over $(\mathbb Z/m)^3$ finds no injection for any of them.
+For each wild shape the checker finds the least modulus $m_0\ge m$ that admits an injection, and then checks \eqref{eq:ritm}; the minimum margin is $5$.
+The sorted data of the $320$ records has the asserted hash in the published checker.
+This proves the claim.
+\end{proof}
+
+We next record the degree-bounded audit, which extends the size audit of Proposition \ref{prop:audit-size20} to larger size and bounded degree.
+
+\begin{proposition}
+\label{prop:audit-degree4}
+Among all $161{,}421$ three-variable downsets of maximal degree at most $4$, there are $12{,}521$ wild shapes.
+They fall into $2{,}241$ coordinate-permutation orbits.
+Every orbit representative fails linear residue injection modulo $|X|$.
+Every degree-$\le4$ wild shape satisfies RIT$_m$ for every $m\ge|X|$.
+\end{proposition}
+
+\begin{proof}
+The exact Python scan enumerates all downsets of maximal degree at most $4$ by their slices and computes the graph and exact matching number.
+It finds $12{,}521$ wild shapes and reduces them to $2{,}241$ canonical coordinate-permutation orbits.
+For each canonical wild representative it tests all residue maps modulo $|X|$ and finds no injection.
+It also tests every modulus up to $|X|+\lceil(-M)/\vm(G(X))\rceil-1$ and finds no injection, which gives \eqref{eq:ritm} for all larger moduli.
+The degree-$\le3$ core is checked independently in Proposition \ref{prop:audit-degree3}.
+This proves the claim.
+\end{proof}
+
+We next record the degree-$\le3$ box of Proposition \ref{prop:audit-degree4} and its Lean check.
+
+\begin{proposition}
+\label{prop:audit-degree3}
+The degree-$\le3$ box contains $2{,}497$ downsets, $787$ residue-injective shapes modulo $|X|$, and $182$ wild shapes.
+All $182$ wild shapes fail residue injection modulo $|X|$.
+A Lean check with compiled evaluation verifies this box and compares its generated list with a brute-force scan of all $2^{19}$ subsets.
+\end{proposition}
+
+\begin{proof}
+The exact Python scan and the independent Lean file count the downsets of maximal degree at most $3$.
+Both find $2{,}497$ shapes and $182$ wild shapes.
+The Lean file searches all residue maps for the wild shapes and finds no injection.
+It also compares the generated list with a brute-force scan of all subsets of the $19$ nonzero degree-$\le3$ monomials.
+Proposition \ref{prop:audit-degree4} counts the same box inside the degree-$\le4$ scan.
+This proves the claim.
+\end{proof}
+
+We next record the box audits, which test the three-corner theorem of Theorem \ref{thm:cornerbound} outside its proved range.
+
+\begin{proposition}
+\label{prop:audit-boxes}
+In the box $4\times4\times4$ there are $232{,}847$ three-variable downsets, $930$ wild shapes and no wild shape with a linear residue injection.
+In the box $5\times3\times3$ there are $14{,}111$ downsets, $11$ wild shapes and no injection.
+In the box $5\times4\times3$ there are $116{,}423$ downsets, $130$ wild shapes and no injection.
+In the box $4\times4\times3$ there are $24{,}696$ downsets, $52$ wild shapes and no injection.
+Every wild shape in these boxes has at least $6$ maximal monomials.
+The $4\times4\times4$ count has an independent MacMahon product check.
+\end{proposition}
+
+\begin{proof}
+Each checker enumerates all plane partitions in the box and counts the three-variable downsets.
+It verifies the total against the MacMahon box product.
+For the wild shapes it tests all linear maps modulo $|X|$ by exact residue enumeration.
+No injection is found in any of the four boxes.
+The recorded wild counts and the corner lower bound $c\ge6$ are read from the same exact scan, consistent with Theorem \ref{thm:cornerbound}.
+The boxes of Proposition \ref{prop:audit-boxes} extend the small-size audit of Proposition \ref{prop:audit-size20}.
+This proves the claim.
+\end{proof}
+
+We finally record the failure of several intermediate bounds used by the shrinking argument of Theorem \ref{thm:cornerbound}.
+
+\begin{proposition}
+\label{prop:refuted-slicing}
+Two-corner slicing along a coordinate axis fails at $m=14$.
+The shape with slice sequence $((4,2,1),(3,2),(1),(1))$ has size $14$, admits the injection $(1,11,9)\bmod14$, and has a slice with $3$ corners in every coordinate direction.
+The corner bound $C\le\lfloor2\sqrt m-1\rfloor$ is not sufficient for RIT: the wild shapes of size $13$ have $C=6$ and margin $-2$.
+\end{proposition}
+
+\begin{proof}
+The checker computes the slice sequence, the injection and the corner counts of the first witness.
+The second claim follows from Proposition \ref{prop:minimal-wild}, because $\lfloor2\sqrt{13}-1\rfloor=6$.
+This proves the claim.
+\end{proof}
+
+We next list the matching bounds that fail.
+
+\begin{proposition}
+\label{prop:refuted-bounds}
+The following inequalities have explicit counterexample downsets:
+\[
+\vm(G(X))\ge D(X)/2,\quad \vm(G(X))\ge|V(G(X))|/2,
+\]
+\[
+|V|-\vm\le|L|,\quad 2(|V|-\vm)\le|U|,\quad |V|-\vm\le c.
+\]
+\end{proposition}
+
+\begin{proof}
+For $\vm\ge D/2$, use the minimal wild shape of size $13$ from Proposition \ref{prop:minimal-wild} and the simplex $\Delta_D$ with $D\ge3$ from Proposition \ref{prop:exact-simplex}.
+For $\vm\ge|V|/2$, use $\Delta_7$ of Proposition \ref{prop:exact-simplex}, where $|V|=83$ and $\vm=38$.
+For $|V|-\vm\le|L|$, use $m=6$, where $|V|=3$, $L=0$ and $\vm=2$.
+For $2(|V|-\vm)\le|U|$, use $m=8$, where $|V|=4$, $L=1$, $U=3$ and $\vm=2$.
+For $|V|-\vm\le c$, use $m=12$, where $|V|=9$, $\vm=6$ and $c=2$.
+The checker verifies each witness by direct enumeration of the graph, its loops and its matching number.
+This proves the claim.
+\end{proof}
+
+\section{Checks and open problems}
+\label{sec:checks}
+
+We list the exact checks and the open problems of the paper.
+Every finite assertion is checked with exact integer arithmetic, and the exact checkers are published in the public repository of the series. % claim-ok: statements about the checks of this paper
+
+The checker suite contains the following parts. % claim-ok: plan sentence for the checks
+It checks the univariate chains up to $m=200$ and the two-variable controls for Proposition \ref{prop:reduction}.
+It checks the book formulas for $r\le120$, the Hall inequalities for $r\le500$, and the exact matching numbers for $r\le10$; it also checks all $100$ rectangular parameter triples with $2\le r_1,r_2\le6$ and $2\le c\le5$.
+It verifies the simplex obstruction for $d=2,3,4,5$ by exhaustive residue search.
+It verifies the wild family $Y_d$ and its moment identities for odd $d\le29$.
+It checks the cycle-boundary inequality on the divsets of the boxes.
+It checks the corner-bounded theorem on the degree-$\le4$ scan and on the boxes.
+It runs the exhaustive size-$\le20$ scan and verifies the wild data hash and the $m=19$ to $m=20$ completion wall.
+It runs the degree-$\le4$ Python scan and the degree-$\le3$ Lean check.
+It checks the corner bound on all residue-injective shapes through $m=17$ and the two-corner refutation at $m=14$.
+It re-runs the matching formulas and the intermediate counterexamples.
+
+We list the open problems.
+The general RIT and RIT$_m$ statements for three-variable downsets remain open. % claim-ok: open problem of this paper
+So does the corner bound $C\le\lfloor2\sqrt m-1\rfloor$ for residue-injective shapes beyond $m=17$.
+Injection-free tameness is open for a general downset with $4$ or $5$ maximal monomials.
+The classification of equality cases and of residue-injective shapes beyond finite boxes is open.
+The four-variable case and higher dimensions are open.
+The analytic layer of this paper is not yet formalized in Lean; the degree-$\le3$ finite Lean check uses compiled evaluation.
+The conjecture of Wilf itself remains open. % claim-ok: open problems of this paper
+
+\paragraph*{Acknowledgements.}
+This work was supported by the Open Math OS Ultramath platform. % claim-ok: acknowledgement statement
+The authors verified the results independently. % claim-ok: acknowledgement statement
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi and Fahid(2026a)]{WilfCrossDomain} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Cross-domain obstructions to Wilf's conjecture: matching, Hilbert functions, sumsets and tree leaves. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026b)]{WilfTopheavyBoundary} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Top-heavy exclusion at depths five and six in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026c)]{WilfSparseQ40} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Sparse ranges in Wilf's conjecture up to depth forty and the limit of the matching relaxation. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026d)]{WilfCounterexampleObstructions} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: Obstructions to counterexamples in Wilf's conjecture. Preprint (2026).
+
+\bibitem[Adrabi and Fahid(2026e)]{WilfEtameMatching} % ours: earlier paper of the series
+Adrabi, A., Fahid, B.: The $e$-tame matching hypothesis for Wilf's conjecture: proved families, exact audit and residue obstructions. Preprint (2026).
+
+\bibitem[Delgado(2020)]{Delgado2020Survey}
+Delgado, M.: Conjecture of Wilf: a survey. In: Numerical Semigroups, Springer INdAM Ser. 40, pp. 39--62. Springer (2020).
+
+\bibitem[Eliahou(2024)]{Eliahou2024}
+Eliahou, S.: Divsets, numerical semigroups and Wilf's conjecture. Preprint hal-04234167v5 (2024).
+
+\end{thebibliography}
+
+\end{document}

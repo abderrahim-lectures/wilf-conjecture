@@ -1,0 +1,12 @@
+m=10 q=5 total=45180 badW=0 eqW=1 badStar=0 eqStar=12103 minW=0 minStar=0
+ bestW e=10 D=0 tau=0 k=5,5,5,5,5,5,5,5,5,
+ bestStar e=5 D=5 vm=2 k=1,2,3,3,4,3,4,4,5,
+ (e,D): count minW minStar minTau maxTau sampleMinTauK
+  (3,7) cnt=4 minW=13 minStar=4 minTau=16 maxTau=20 k=1,2,3,2,3,4,5,4,5,
+  (4,6) cnt=76 minW=18 minStar=4 minTau=12 maxTau=20 k=1,2,3,4,5,4,5,4,5,
+  (5,5) cnt=561 minW=25 minStar=0 minTau=10 maxTau=20 k=3,5,3,2,5,5,5,2,5,
+  (6,4) cnt=2645 minW=28 minStar=4 minTau=8 maxTau=20 k=3,5,5,2,5,5,5,2,5,
+  (7,3) cnt=6687 minW=27 minStar=8 minTau=6 maxTau=20 k=5,5,5,5,5,2,2,5,5,
+  (8,2) cnt=11210 minW=30 minStar=12 minTau=5 maxTau=19 k=3,5,5,5,5,2,5,5,5,
+  (9,1) cnt=11901 minW=22 minStar=7 minTau=3 maxTau=20 k=5,5,5,5,5,2,5,5,5,
+  (10,0) cnt=12096 minW=0 minStar=0 minTau=0 maxTau=16 k=5,5,5,5,5,5,5,5,5,

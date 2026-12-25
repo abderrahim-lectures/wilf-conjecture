@@ -1,0 +1,68 @@
+{
+  "controls": {
+    "X10": {
+      "D": 7,
+      "m0": 13,
+      "margin": -2,
+      "n1": 2,
+      "size": 10,
+      "vm": 4
+    },
+    "X13": {
+      "D": 9,
+      "margin": -2,
+      "n1": 3,
+      "size": 13,
+      "vm": 4
+    },
+    "book4": {
+      "D": 12,
+      "corners": 7,
+      "margin": 0,
+      "n1": 3,
+      "size": 16,
+      "vm": 6
+    },
+    "cube": {
+      "D": 4,
+      "margin": 16,
+      "n1": 3,
+      "size": 8,
+      "vm": 6
+    },
+    "deg2Simplex": {
+      "D": 6,
+      "m0": 13,
+      "margin": 0,
+      "n1": 3,
+      "size": 10,
+      "vm": 3
+    }
+  },
+  "counts": {
+    "0": 1,
+    "1": 8,
+    "2": 95,
+    "3": 2497
+  },
+  "d3_D_positive": 2489,
+  "d3_injective_at_size": 787,
+  "d3_injective_min_margin": 0,
+  "d3_wild": 182,
+  "d3_wild_by_n1": {
+    "2": 3,
+    "3": 179
+  },
+  "d3_wild_min_m0_delta": {
+    "10": 1,
+    "11": 1,
+    "2": 33,
+    "3": 57,
+    "4": 30,
+    "5": 33,
+    "6": 21,
+    "7": 3,
+    "9": 3
+  },
+  "ritm_wild_checked": 182
+}

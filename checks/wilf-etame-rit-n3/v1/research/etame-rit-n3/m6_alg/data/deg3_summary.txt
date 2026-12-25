@@ -1,0 +1,10 @@
+# Exact degree <= 3 summary (computed by verify_all.py, self-contained)
+downset_counts_deg_0_to_3: 1 8 95 2497
+deg_le_3_wild_shapes: 182
+deg_le_3_wild_all_fail_injection_mod_absX: yes
+deg_le_3_injective_shapes_D_gt_0: 787
+deg_le_3_injective_all_satisfy_RIT: yes
+deg_le_3_min_margin_injective: 0
+injective_by_m: 3:3 4:12 5:21 6:36 7:55 8:82 9:102 10:126 11:108 12:87 13:68 14:33 15:51 16:3
+wild_by_m: 10:3 13:3 17:120 18:45 19:10 20:1
+sha256_canonical_injective_deg3_shapes: 91aa91693716cd9e0fc64c59b4b45ce6ce41e08c8187b0f2f11c37346c2d2390
