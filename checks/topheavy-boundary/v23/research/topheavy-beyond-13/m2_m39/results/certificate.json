@@ -1,0 +1,275 @@
+{
+  "swarm": "smy29yzus",
+  "member": "m2",
+  "direction": "d3 / D2 Direct Kunz m=39 at q=7,8,9",
+  "exact_arithmetic": true,
+  "floating_point_in_certificate_or_assertion": false,
+  "prior_package": ".ultramath/smy1s4cae/m2",
+  "own_package": ".ultramath/smy29yzus/m2",
+  "prior_artifact_hashes": {
+    "bin": {
+      "fast_search": "72f4d068f54381e6eeae7d8fb9f928259b66527d0128f2005c751618319d52bb",
+      "fast_search_noblev": "e827a893aeec8e516e9dd26805f46f006d27aa2ab45187139451c625a49ed894",
+      "verify_rows": "ce7c4463a8c6d2311898a01f4b93aafe3f513a9ad187c09e5bdaaf49aa96e7fc",
+      "gen_rows_stream": "e85f5562d5a4247d0c5fec70f9b893b7068dfb905e4160b6eb336e68bb6af0e8"
+    },
+    "src": {
+      "fast_search.cpp": "3ae1605fecdc36c863966b286081335f56fd64b1303c8fea5eedd165f7aa4f3a",
+      "fast_search_noblev.cpp": "773a0506c02f6633e5a10d29e2faff2aa6ba6b8796d6e0044570f49976129143",
+      "verify_rows.cpp": "28444c869e4faab6dddc575d424e4bbe48da8d138715500944300e18fc96853b",
+      "gen_rows_stream.cpp": "bc9152f1f3e7cecaab810439f519c00ef92d70bcd2ea7cd7f9246bc33185c14a",
+      "gen_positive2.py": "399b5d8873b66adb0f0f4b9932baa55ee50e57ab6c7e6139252cd33da874dbec",
+      "gen_positive_highq.py": "601f405f003cefde9adab33d41f5b8c89d0ecc6b2a19419a3865210aee843eaf"
+    }
+  },
+  "own_artifact_hashes": {
+    "bin/fast_search": "72f4d068f54381e6eeae7d8fb9f928259b66527d0128f2005c751618319d52bb",
+    "bin/fast_search_noblev": "e827a893aeec8e516e9dd26805f46f006d27aa2ab45187139451c625a49ed894",
+    "bin/indep_check_rows": "42e86beccdf0832af8f2fb3f95e2a21098567288044a563c5357ed066761c3fd",
+    "bin/indep_enum": "1ccd9eecbe4f09bd8e31b4028c909f45ec5c1f5cfac660a7d014b87386784c2a",
+    "bin/prior_verify_rows_for_audit": "ce7c4463a8c6d2311898a01f4b93aafe3f513a9ad187c09e5bdaaf49aa96e7fc",
+    "src/indep_check_rows.cpp": "2e1abe93047f907df0e9c51d6fd599681e44abeb99ef3108318187f571c3f449",
+    "src/indep_enum.cpp": "618617a2f16cb636f8e277a8a0f9086f4a0a084e6e01bc6b0b52601d6dedfb07",
+    "scripts/verify_all.py": "838655bd0d28f53ba312af9e69ca40e46f6a2e6a607c13fff1e929a81b418db1",
+    "scripts/run_q9_shard.py": "cd6aef6d8494e6ec572d2d75fc98868e2a674eb82651e235e70b7bdaad15bc21",
+    "scripts/run_q9_batch.py": "30f4d55ca4164b72d7cc3194254da3a86f75f9e8dbe1628d5119749fc8fec3e6",
+    "logs/verify_all_full.log": "5864946cc65bd4eb94e75d8f2d3e670424fcffd97e9fabffef6b8aea2d4907f5",
+    "logs/enum_q7.log": "ded8be3481c8e9906b4d8e4db3dbd657f9150d6945b587f77e48691ee21bafc9",
+    "logs/enum_q8.log": "2cf19383c553a9f6af09ae58a24c2a0bc4b22334c0ae73fab5c80c633cc05426",
+    "logs/enum_q9.log": "5005c96a83dd86bcaa05ccef7a729485c618f12f06dfe7ddbc917f7470a86b20"
+  },
+  "cells": {
+    "q7": {
+      "m": 39,
+      "minL": 21,
+      "rows": 4361364,
+      "bytes": 215742260,
+      "shards": 9,
+      "last_shard_rows": 361364,
+      "meta_sha256": "df6d4b9949ce47c2f50a846eafe139fb5f5b8732026367aaec14404d63cd60b0",
+      "row_list_sha256": "86c36c9a3559ff51073dfda1dd9a2cf3e19eb49966b10ca9cb14040013ad00da",
+      "prior_verify_rows_log_sha256": "b909648ac6cd0c4750fa90b7df3c056e058cb759cbc5f01d3dc46d9df9624696",
+      "independent_row_check": "INDEP_CHECK_ROWS PASS q=7 m=39 minL=21 rows=4361364",
+      "independent_enumerator_byte_identical": "INDEP_ENUM_MATCH q=7 m=39 minL=21 rows=4361364 files=9",
+      "search": {
+        "shards_complete": 9,
+        "shards_total": 9,
+        "rows": 4361364,
+        "nodes": 2123649935,
+        "leaves": 0,
+        "valid": 0,
+        "found": 0,
+        "canonical_log_sha256": "343791616a040e67f8c68ff111438a9805d18e229dae7cb05fef48a0f3987c7b",
+        "canonical_norm_sha256": "e61933226da3fc01ad9847eb11cbb1c2133bd2854a011549ac4a6508a81c7871",
+        "log_manifest_sha256": "0a580267cbad03a75028d2e6636ea02c17ce422cf988ae9fa28fd9743f8452da",
+        "summary_sha256": "e17edef51503d55dd2aad6851a66da3a519d8903b500c3cc0a08a46f1a0184eb"
+      },
+      "status": "complete exact exclusion conditional on the accepted Kunz necessary-condition reduction and audited fast_search"
+    },
+    "q8": {
+      "m": 39,
+      "minL": 24,
+      "rows": 18686322,
+      "bytes": 1002897411,
+      "shards": 38,
+      "last_shard_rows": 186322,
+      "meta_sha256": "e20c4baf52cbe8abea9ac9cf77b386946722f884373272c9352a188aeb606819",
+      "row_list_sha256": "7cc3ca72a8b6464fd451f7c72c304e8314acb9cf53fde09d51ccd9547c6a0f8a",
+      "prior_verify_rows_log_sha256": "711986ad1fb291f9b20c2a07a573281defafc1f1385a14e2a6751aa5e6f75747",
+      "independent_row_check": "INDEP_CHECK_ROWS PASS q=8 m=39 minL=24 rows=18686322",
+      "independent_enumerator_byte_identical": "INDEP_ENUM_MATCH q=8 m=39 minL=24 rows=18686322 files=38",
+      "search": {
+        "shards_complete": 38,
+        "shards_total": 38,
+        "rows": 18686322,
+        "nodes": 6235129936,
+        "leaves": 0,
+        "valid": 0,
+        "found": 0,
+        "canonical_log_sha256": "11312ac85d5943404d3a5119a791d5505b86423fb6c69ef1adbb08d8116ca453",
+        "canonical_norm_sha256": "2bd53fe667d6ba01c0ea39ab95acfbaed762c8686ba7e7b8c09738140aa547e5",
+        "log_manifest_sha256": "017083eaa7250baeeea4f5731362764e47f7a7d4a7d27d096384e0b8c6a72dc4",
+        "summary_sha256": "effad18b324907ca55861ffd066df21ecc9bb8a74fb222aa41f45ef95704946e"
+      },
+      "status": "complete exact exclusion conditional on the accepted Kunz necessary-condition reduction and audited fast_search"
+    },
+    "q9": {
+      "m": 39,
+      "minL": 27,
+      "rows": 77300080,
+      "bytes": 4463507532,
+      "shards": 155,
+      "last_shard_rows": 300080,
+      "meta_sha256": "02c8ea2afb81b6820a4b698e083e434b12fd06a22e26f3435b0c44307b68a3f8",
+      "row_list_sha256": "bec96e8e7146454894daf8f759188094b865922091da2db8fcfbc6b04b1ff643",
+      "prior_verify_rows_log_sha256": "dfc0feaee52858869a193fa5fe3c0db9cbe1678d3b0e564198b3eb89576cd8aa",
+      "independent_row_check": "INDEP_CHECK_ROWS PASS q=9 m=39 minL=27 rows=77300080",
+      "independent_enumerator_byte_identical": "INDEP_ENUM_MATCH q=9 m=39 minL=27 rows=77300080 files=155",
+      "prior_status_snapshot": {
+        "status_sha256": "3a2c18d4386bc60621a95ea92a234cd4fb9728bb7144afe51137b2a8c454dca7",
+        "shards_done": 53,
+        "shards_total": 155,
+        "rows": 26500000,
+        "nodes": 3133606402,
+        "leaves": 0,
+        "valid": 0,
+        "found": 0,
+        "residual_shards": 102,
+        "residual_rows": 50800080,
+        "residual_first_shard": 53,
+        "residual_last_shard": 154,
+        "canonical_log_sha256": "ba32c06c8b0b3cd758d88ca6487ffae3ffd460fc33206639456206ecd94d5919",
+        "canonical_norm_sha256": "fc9f48a5d83636ede2f9c8681fe932e5029a16e83386eac5efb0a52f95e1b6b1",
+        "log_manifest_sha256": "b97bcc160beeb1e378fd5bde55f2d08775e0c9472d589d87dd96e1c3186ed79a",
+        "completed_rows_sha256": "729a253914075a23fd7574da3090b58d6ea722dc9c5ee57fc208bc63dd242094"
+      },
+      "prior_observed_state": {
+        "finding": "prior status.txt was stale at session handoff",
+        "log_indices": "s_0000..s_0067 contiguous plus isolated s_0069 (s_0068 missing; zero-byte .s_0068.tmp and .s_0070.tmp present)",
+        "contiguous_shards": 68,
+        "contiguous_rows": 34000000,
+        "contiguous_nodes": 4191919112,
+        "contiguous_canonical_log_sha256": "5b8af2a0e078248e06f41cd92a93e038eb90ae7bd643c7f9ed69c44314564c9b",
+        "contiguous_norm_sha256": "52fa8fd35e72ba3b5614518f3052fba95cb9f86c050d6b446cb262bf143b5a1b",
+        "contiguous_manifest_sha256": "a705ce9d9f961e308ba95b7b762dac92da40bb8e47a9d3c10d0569afb39051a2",
+        "contiguous_completed_rows_sha256": "b9bd3c69cf363c9a6a45549e66e20a89ce568180aad2255d1776def54c24a673",
+        "isolated_s0069_nodes": 62714495,
+        "isolated_s0069_raw_sha256": "c2f9244a42f9789ad3f0189fc03bacff9303c90cf2f42d0b789ae349f1c05881",
+        "all_69_logs_rows": 34500000,
+        "all_69_logs_nodes": 4254633607,
+        "all_69_logs_canonical_sha256": "51db428aef2dd387cc284c1e0d633e4a3e703b0ba1559b082ce77f9e9a43b7fb",
+        "all_69_logs_norm_sha256": "9363f571836c98ebd99913afecce618ea2a175942e9bfe260f1d9d5d90499610",
+        "all_69_logs_manifest_sha256": "7823dd53272b077f15a9750d99f9215e03c43cfd44d508f3f98a363388ab37de"
+      },
+      "final_exact_wall": {
+        "contiguous_shards": 79,
+        "shards_total": 155,
+        "rows": 39500000,
+        "nodes": 5208416373,
+        "leaves": 0,
+        "valid": 0,
+        "found": 0,
+        "canonical_log_sha256": "0d30f64141492d8f048ae4655609ea28ca8c2d14105aa074a890700597f0e5ee",
+        "canonical_norm_sha256": "c0a42ab7dcc54f390c05f204d11f5641543cd8e5a6aecc082abe2851f7bfe761",
+        "log_manifest_sha256": "3a2c0f668230c806c4ecee3c29ef27c816279c5fb2af7819a4733c4f643b5a91",
+        "completed_rows_sha256": "1ecfac9e1a8bbf23ff7b94007ff56a73fe9d183f0de42b1c2e426869e6a3a58c",
+        "residual_shards": 76,
+        "residual_rows": 37800080,
+        "residual_first_shard": 79,
+        "residual_last_shard": 154,
+        "extension_logs": {
+          "68": {
+            "rows": 500000,
+            "nodes": 111206369,
+            "raw_sha256": "c7ec6588642553b998507a5ad3ee02eb4cc787719bef53cafaeed4499f47c6a1"
+          },
+          "70": {
+            "rows": 500000,
+            "nodes": 30484277,
+            "raw_sha256": "7c6350f932268ff55149e4c5c42253d76389a6a300e8d7d85b3e90dc2ecd3700"
+          },
+          "71": {
+            "rows": 500000,
+            "nodes": 153462502,
+            "raw_sha256": "a81916c89b69dcb1ea7b6f51fad759ca4ea4f99a632fb5db7626df4f7e581368"
+          },
+          "72": {
+            "rows": 500000,
+            "nodes": 225764661,
+            "raw_sha256": "be3490c249c37c27ec368bdc6fc5ed9f5127ccf6ac003c7ed15e424bbe9be415"
+          },
+          "73": {
+            "rows": 500000,
+            "nodes": 105151146,
+            "raw_sha256": "ff8d6d1310365e068fab3a83fb7c2dbb2a49abc8be023a0bd725498cd29cc85a"
+          },
+          "74": {
+            "rows": 500000,
+            "nodes": 34649258,
+            "raw_sha256": "546908ba1bf56df6e8c8961c648f2cb63b3117bf0f39eb01789ed7a4209b05a6"
+          },
+          "75": {
+            "rows": 500000,
+            "nodes": 36338051,
+            "raw_sha256": "682e41192979f515f272fa32d2558d86d37a155684f159b558b2f6cebd928c03"
+          },
+          "76": {
+            "rows": 500000,
+            "nodes": 36923362,
+            "raw_sha256": "5a2aa61184baa55697cd83a82dc4151b53f860c92f1595a0cee1adf4592aed4a"
+          },
+          "77": {
+            "rows": 500000,
+            "nodes": 99605612,
+            "raw_sha256": "d103d457257f14489e6182c98508368bab6d5724bf21fd6a565ea387b6056b95"
+          },
+          "78": {
+            "rows": 500000,
+            "nodes": 120197528,
+            "raw_sha256": "0f65019d5f491e1f87f70f44d19faafd239822f9af8225958163e41c8b6f0b5e"
+          }
+        }
+      },
+      "status": "NOT an exclusion; exact partial wall over 79/155 contiguous shards, 76 shards / 37,800,080 rows residual open"
+    }
+  },
+  "controls": {
+    "positive2_rows": {
+      "2": 57,
+      "3": 202,
+      "4": 488,
+      "5": 977,
+      "6": 1766
+    },
+    "positive2_valid": {
+      "2": 89,
+      "3": 410,
+      "4": 1502,
+      "5": 3715,
+      "6": 8534
+    },
+    "highq_rows": {
+      "7": 25,
+      "8": 25,
+      "9": 25,
+      "10": 25
+    },
+    "highq_valid": {
+      "7": 58,
+      "8": 83,
+      "9": 82,
+      "10": 61
+    },
+    "total_semigroups": 3590,
+    "modes": [
+      "mode0",
+      "mode1",
+      "noblev"
+    ],
+    "all_rows_realized": true,
+    "modes_agree_leaves_valid_found": true,
+    "found_total": 0,
+    "live_rerun": true
+  },
+  "checks": {
+    "verifier_command": "python3 .ultramath/smy29yzus/m2/scripts/verify_all.py",
+    "verifier_exit_code": 0,
+    "verifier_full_log": "logs/verify_all_full.log",
+    "independent_enumerator_commands": [
+      "./bin/indep_enum 7 39 21 --compare ../../smy1s4cae/m2/work/q7/shards 9",
+      "./bin/indep_enum 8 39 24 --compare ../../smy1s4cae/m2/work/q8/shards 38",
+      "./bin/indep_enum 9 39 27 --compare ../../smy1s4cae/m2/work/q9/shards 155"
+    ]
+  },
+  "not_claimed": [
+    "No exclusion of (q,m)=(9,39): residual 76 shards (79..154), 37,800,080 rows unsearched."
+  ],
+  "reproduction": [
+    "cd <repo-root>",
+    "python3 .ultramath/smy29yzus/m2/scripts/verify_all.py",
+    "# optional full independent enumerator byte-comparison (slow, especially q=9):",
+    "python3 .ultramath/smy29yzus/m2/scripts/verify_all.py --enum",
+    "# optional resumed exact q9 extension in our own directory:",
+    "python3 .ultramath/smy29yzus/m2/scripts/run_q9_batch.py --budget 600 --workers 2 --per-shard-timeout 700"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "controls_m0": [
+    1665616,
+    737921,
+    69649,
+    0
+  ],
+  "controls_m1": [
+    1443341,
+    435707,
+    69649,
+    0
+  ],
+  "controls_rows": 6948,
+  "controls_valid": 69649,
+  "full_rows": 13221060,
+  "full_sha": "af914bddbb51a99c2c60022a96bc0593ad731000d9c3c9d1d9478e913f3785a2",
+  "gzip_sha": "2b01b57424317a6444c79536a5a8518e96e23b08806e3506ad4c9abc69c21bf2",
+  "keys": 99576,
+  "lp_certs": 98651,
+  "lp_surv_rows": 14132,
+  "random_m0": [
+    6258344,
+    132028,
+    7981,
+    0
+  ],
+  "random_m1": [
+    6209839,
+    40638,
+    7981,
+    0
+  ],
+  "random_rows": 500,
+  "random_valid": 7981,
+  "rep_checked": 36495,
+  "rep_max": 315,
+  "search_completed_rows": 3303,
+  "search_completed_shards": 83,
+  "search_nodes": 15383778308,
+  "search_partial_sha": "95e9ee10ee10455a7242f3509298ff9de0703108a35edbddc8b30f0eb5ed0435",
+  "search_rows": 3343,
+  "search_shards_total": 84,
+  "search_state": "partial",
+  "sharp_certs": 6066,
+  "sharp_feas": 8066,
+  "surv_keys": 925,
+  "width_certs": 4723,
+  "width_feas": 3343,
+  "width_pq": [
+    0
+  ],
+  "width_w_range": [
+    -35,
+    -1
+  ]
+}

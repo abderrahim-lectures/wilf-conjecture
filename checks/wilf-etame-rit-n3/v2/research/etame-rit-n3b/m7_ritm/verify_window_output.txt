@@ -1,0 +1,8 @@
+WINDOW REDUCTION CHECK PASSED
+  320 wild shapes size<=20 recomputed exactly from canonical records
+  forbidden-window length histogram t: {1: 319, 2: 1}
+  unique t=2 shape: degree<=3 simplex Delta_3 (m=20,D=16,vm=6)
+  window moduli checked (no injection): 321
+  minimal-injective-modulus checks: all 320 m0 minimal, witnesses verified
+  min RIT_m margin at m0: 5
+  elapsed 10.80s

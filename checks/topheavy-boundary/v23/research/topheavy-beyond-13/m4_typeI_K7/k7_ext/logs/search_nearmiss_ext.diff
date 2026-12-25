@@ -1,0 +1,48 @@
+--- k7/scripts/search_nearmiss.cpp	2026-12-24 16:37:05.867394855 +0000
++++ k7/scripts/search_nearmiss_ext.cpp	2026-12-24 16:39:19.614403231 +0000
+@@ -1,3 +1,8 @@
++// Extended exact branch-and-bound search for concentrated depth-4 K=7
++// realizations, prescribed (alpha2,alpha3,alpha4), p_4 in [p4lo,p4hi].
++// Identical search/pruning/leaf_eval to accepted search_nearmiss.cpp; only
++// adds optional p4 range CLI args (argv 6,7) and logs p4lo/p4hi in RESULT.
++// All arithmetic exact C++ integers.
+ // Exact branch-and-bound search for concentrated depth-4 K=7 realizations
+ // with prescribed signature (alpha_2,alpha_3,alpha_4) and p_4 = p4target,
+ // conductor c=4m-rho, m=m0+p4target, rho in [0, min(rmax,55-defect-p4*Lm4)].
+@@ -14,6 +19,7 @@
+ typedef long long ll;
+ static const int K = 7;
+ int tau_, T_, m_, rho_, a2_, a3_, a4_, p4t_;
++int g_p4lo=1, g_p4hi=1000000;
+ int cur[8];
+ ll nodes_cnt = 0, leaves_cnt = 0, found_cnt = 0;
+ 
+@@ -184,6 +190,8 @@
+     string outfile = argc > 3 ? argv[3] : "k7_search_results.txt";
+     int start = argc > 4 ? atoi(argv[4]) : 0;
+     int end = argc > 5 ? atoi(argv[5]) : 1000000;
++    if (argc > 6) g_p4lo = atoi(argv[6]);
++    if (argc > 7) g_p4hi = atoi(argv[7]);
+     omp_set_num_threads(nth);
+     vector<Rec> recs;
+     { ifstream f(listfile); Rec r; while (f >> r.a2 >> r.a3 >> r.a4 >> r.de >> r.m0 >> r.rmax >> r.pmax) recs.push_back(r); }
+@@ -196,7 +204,7 @@
+         a2_ = r.a2; a3_ = r.a3; a4_ = r.a4;
+         ll s_nodes = 0, s_leaves = 0, s_found = 0; int s_cases = 0;
+         auto t0 = chrono::steady_clock::now();
+-        for (int ps = 1; ps <= r.pmax; ps++) {
++        for (int ps = g_p4lo; ps <= r.pmax && ps <= g_p4hi; ps++) {
+             int m0p = r.m0 + ps;
+             int Lm4 = 21 + 2 * r.a2 + r.a3;
+             int rho_hi = r.rmax; // near-miss W0<0: rho <= 55-defect = rmax
+@@ -221,8 +229,8 @@
+         auto t1 = chrono::steady_clock::now();
+         double sec = chrono::duration<double>(t1 - t0).count();
+         char buf[512];
+-        snprintf(buf, sizeof(buf), "RESULT (%d,%d,%d) def=%d m0=%d rmax=%d cases=%d nodes=%lld leaves=%lld found=%lld time=%.2f",
+-                 r.a2, r.a3, r.a4, r.de, r.m0, r.rmax, s_cases, s_nodes, s_leaves, s_found, sec);
++        snprintf(buf, sizeof(buf), "RESULT (%d,%d,%d) def=%d m0=%d rmax=%d p4lo=%d p4hi=%d cases=%d nodes=%lld leaves=%lld found=%lld time=%.2f",
++                 r.a2, r.a3, r.a4, r.de, r.m0, r.rmax, g_p4lo, g_p4hi, s_cases, s_nodes, s_leaves, s_found, sec);
+         #pragma omp critical
+         { fprintf(fo, "%s\n", buf); fflush(fo); printf("%s\n", buf); fflush(stdout); }
+         grand_nodes += s_nodes; grand_leaves += s_leaves; grand_found += s_found; grand_cases += s_cases;

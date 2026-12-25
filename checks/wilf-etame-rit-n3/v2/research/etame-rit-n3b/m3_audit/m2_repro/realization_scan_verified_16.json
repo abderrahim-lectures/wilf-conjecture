@@ -1,0 +1,405 @@
+{
+ "Nmax": 16,
+ "counts": {
+  "1": {
+   "total": 1,
+   "with3": 0,
+   "injective": 0,
+   "feasible": 0,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": null
+  },
+  "2": {
+   "total": 3,
+   "with3": 0,
+   "injective": 0,
+   "feasible": 0,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": null
+  },
+  "3": {
+   "total": 6,
+   "with3": 0,
+   "injective": 0,
+   "feasible": 0,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": null
+  },
+  "4": {
+   "total": 13,
+   "with3": 1,
+   "injective": 1,
+   "feasible": 1,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 0
+  },
+  "5": {
+   "total": 24,
+   "with3": 6,
+   "injective": 6,
+   "feasible": 6,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 2
+  },
+  "6": {
+   "total": 48,
+   "with3": 18,
+   "injective": 18,
+   "feasible": 18,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 4
+  },
+  "7": {
+   "total": 86,
+   "with3": 44,
+   "injective": 43,
+   "feasible": 43,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 2
+  },
+  "8": {
+   "total": 160,
+   "with3": 97,
+   "injective": 91,
+   "feasible": 91,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 0
+  },
+  "9": {
+   "total": 282,
+   "with3": 195,
+   "injective": 165,
+   "feasible": 165,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 2
+  },
+  "10": {
+   "total": 500,
+   "with3": 377,
+   "injective": 273,
+   "feasible": 273,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 4
+  },
+  "11": {
+   "total": 859,
+   "with3": 694,
+   "injective": 426,
+   "feasible": 426,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 2
+  },
+  "12": {
+   "total": 1479,
+   "with3": 1251,
+   "injective": 630,
+   "feasible": 630,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 0
+  },
+  "13": {
+   "total": 2485,
+   "with3": 2185,
+   "injective": 890,
+   "feasible": 890,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 2
+  },
+  "14": {
+   "total": 4167,
+   "with3": 3765,
+   "injective": 1269,
+   "feasible": 1266,
+   "infeasible": 3,
+   "wild_injective": 0,
+   "min_injective_margin": 4
+  },
+  "15": {
+   "total": 6879,
+   "with3": 6354,
+   "injective": 1584,
+   "feasible": 1584,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 2
+  },
+  "16": {
+   "total": 11297,
+   "with3": 10607,
+   "injective": 2142,
+   "feasible": 2142,
+   "infeasible": 0,
+   "wild_injective": 0,
+   "min_injective_margin": 0
+  }
+ },
+ "total_with3": 25594,
+ "total_injective": 7538,
+ "total_feasible": 7535,
+ "total_infeasible": 3,
+ "wild_injective": 0,
+ "infeasible": [
+  {
+   "m": 14,
+   "margin": 4,
+   "vm": 6,
+   "D": 10,
+   "phi": [
+    1,
+    9,
+    11
+   ],
+   "X": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "m": 14,
+   "margin": 4,
+   "vm": 6,
+   "D": 10,
+   "phi": [
+    1,
+    11,
+    9
+   ],
+   "X": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "m": 14,
+   "margin": 4,
+   "vm": 6,
+   "D": 10,
+   "phi": [
+    1,
+    9,
+    11
+   ],
+   "X": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     3,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ]
+   ]
+  }
+ ]
+}

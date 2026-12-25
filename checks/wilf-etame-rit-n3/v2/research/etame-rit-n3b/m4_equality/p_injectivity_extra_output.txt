@@ -1,0 +1,14 @@
+NEG p=(2, 2, 2) m=32: no injection
+NEG p=(2, 2, 4) m=64: no injection
+NEG p=(2, 2, 6) m=96: no injection
+NEG p=(2, 2, 8) m=128: no injection
+NEG p=(2, 4, 4) m=128: no injection
+POS p=(2, 2, 3) m=48: injection (3, 12, 10)
+POS p=(2, 2, 5) m=80: injection (5, 20, 26)
+POS p=(2, 2, 7) m=112: injection (7, 28, 10)
+POS p=(2, 3, 6) m=144: injection (3, 26, 12)
+POS p=(2, 5, 6) m=240: injection (5, 26, 20)
+POS p=(3, 3, 5) m=180: injection (5, 30, 21)
+POS p=(3, 3, 7) m=252: injection (7, 42, 57)
+POS p=(3, 5, 5) m=300: injection (5, 30, 33)
+EVEN-P INJECTIVITY CHECKS PASSED (elapsed 38.90s)

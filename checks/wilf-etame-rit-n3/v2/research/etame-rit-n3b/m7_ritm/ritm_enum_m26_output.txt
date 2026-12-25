@@ -1,0 +1,7 @@
+MAXM=26 shapes=3010856 (MacMahon sum=3010856)
+MacMahon counts match: YES
+n1=3 counts: 1:0 2:0 3:0 4:1 5:6 6:18 7:44 8:97 9:195 10:377 11:694 12:1251 13:2185 14:3765 15:6354 16:10607 17:17446 18:28449 19:45863 20:73400 21:116421 22:183472 23:287021 24:446472 25:690162 26:1061440
+wild total=5595 by m: 13:3 17:126 18:45 19:118 20:28 21:525 22:153 23:775 24:171 25:2853 26:798
+wild margin histogram (absolute negative margin): -2:4339 -4:1191 -6:61 -8:4
+wild forbidden-window length t histogram: 1:5594 2:1
+dpCalls=33742 maxVdp=21 windowChecks=5596 violations=0

@@ -1,0 +1,44 @@
+{
+ "added": 1708,
+ "added_by_shard": {
+  "25": 363,
+  "26": 635,
+  "27": 651,
+  "28": 59
+ },
+ "allowed_sha256": "36c5fcb3f42354f76a093b051c85bf808dc28a8a1f4c8726088e41950848bb2c",
+ "budget_s": 900,
+ "cap": 150,
+ "capped_after": 24859,
+ "capped_by_shard": {
+  "25": 765,
+  "26": 1744,
+  "27": 1676,
+  "28": 335
+ },
+ "completed_after": 272320,
+ "engine_sha256": "1ee8192fb2165b08566c8820b139cb6f48f971e7715a0fe56cff402e04ca31a1",
+ "input_count": 21715,
+ "input_list_sha256": "13a84420148d855612bec152dade477effc53160e37f7ddc83062441f4c6fa2e",
+ "jobs": 2,
+ "newly_capped": 4520,
+ "nodes_added": 196801,
+ "nodes_capped": 678000,
+ "processed": 6228,
+ "slices": [
+  {
+   "input": 10858,
+   "job": 0,
+   "rc": 124,
+   "wall_ms": 900103
+  },
+  {
+   "input": 10857,
+   "job": 1,
+   "rc": 124,
+   "wall_ms": 901179
+  }
+ ],
+ "tag": "run03_b01_cap150",
+ "total_elapsed_ms": 902707
+}

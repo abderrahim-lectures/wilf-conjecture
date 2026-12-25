@@ -1,4 +1,4 @@
-% Version: v1 (2026-12-24) — initial paper: residue-injection tameness for three-variable monomial downsets
+% Version: v2 (2026-12-25) — corner bound, cylinders, equality family P_d, minimal wild shapes and RIT_m walls
 % Search skipped: alphaxiv (the hybrid literature scan for this topic ran as job 03a00c5b on 2026-12-24; a direct alphaXiv query returned the recurring series leads)
 % Search skipped: theoremsearch (a direct theorem search returned the recurring Wilf leads; no new statement match)
 % Search skipped: papergraph (the papergraph search timed out after 60 seconds; no result was returned)
@@ -39,8 +39,8 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\vm}{\operatorname{vm}}
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/24}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/25}
 
 \begin{document}
 \title{Residue-injection tameness for three-variable monomial downsets: infinite families, exact verification and walls}
@@ -50,7 +50,7 @@
 }
 \history{Preprint version \paperversion, compiled \releaseDate}
 \maketitle
-\enlargethispage{30pt}
+\enlargethispage{45pt}
 \begin{abstract}
 Let $X\subseteq\mathbb N^3$ be a finite divisor-closed set of monomials, let $m=|X|$, and let $\varphi$ be an injective linear map modulo $m$ on $X$.
 Residue-injection tameness states that $(|X_1|+1)\vm(G(X))\ge2|D(X)|$.
@@ -66,10 +66,25 @@ We prove that the family $Y_d=B_{d+1}\cup\{(1,1,0)\}$ for odd $d\ge3$ has size $
 We prove the cycle-boundary inequality $\gcd(\varphi(\alpha),m)\le\#\{u\in X:u+\alpha\notin X\}$.
 We prove that the book $B_r$ is the full divset model of the semigroup $S_r=\langle r^2,r^2+1,r^2+r,r^2+r+1\rangle$.
 We prove that a downset with three variables and at most three maximal monomials satisfies $2\vm(G(X))\ge|V(G(X))|=m-1-c\ge m-4$, and hence satisfies the tame inequality without any residue injection.
-For the box $X=[0,a]\times[0,b]\times[0,c]$ of size $m$ we prove $\vm(G(X))=m-2$. The simplex $\Delta_D$ of degree at most $D$ has matching number $2L-\binom{h+2}{2}$ for even $D=2h$ and $2L$ for odd $D=2h+1$, where $h=\lfloor D/2\rfloor$ and $L=\binom{h+3}{3}-1$.
+For the box $X=[0,a]\times[0,b]\times[0,c]$ of size $m$ we prove $\vm(G(X))=m-2$. We prove the exact matching number of the simplex $\Delta_D$ of degree at most $D$: it is $2L-\binom{h+2}{2}$ for even $D=2h$ and $2L$ for odd $D=2h+1$, where $h=\lfloor D/2\rfloor$ and $L=\binom{h+3}{3}-1$.
 We record exhaustive exact checks: all $198{,}832$ nonempty three-variable downsets of size at most $20$, with $320$ wild shapes, all without residue injection; all $161{,}421$ downsets of maximal degree at most $4$, with $12{,}521$ wild shapes, all without injection and all satisfying RIT$_m$ for every $m\ge|X|$; the degree-$\le3$ box of $2{,}497$ shapes, $182$ of them wild, all without injection and checked in Lean; and the boxes $4\times4\times4$, $5\times3\times3$, $5\times4\times3$ and $4\times4\times3$, where every wild shape has no injection and at least six maximal monomials.
 We prove that the smallest wild shape has size $13$ and is unique up to coordinate permutation.
 We show that intermediate inequalities fail: a uniform corner bound is not sufficient for tameness, two-corner slicing fails at $m=14$, and the bounds $\vm\ge D/2$, $\vm\ge|V|/2$, $|V|-\vm\le|L|$, $2(|V|-\vm)\le|U|$ and $|V|-\vm\le c$ have explicit counterexample downsets.
+We prove the two-page corner bound $C(X)\le\lfloor2\sqrt m-1\rfloor$ for downsets supported on two coordinate planes.
+We construct the sharp families $P_r$ and $P_r^+$ with $2r$ corners, sizes $r^2+r+1$ and $r^2+r+2$, and bijective residue maps.
+For $c=4,5$ maximal monomials we prove the two-box complement matching bound $\mathrm{LB2}(i,j)$ and the criterion that implies RIT.
+We certify all $422{,}119$ shapes with $|X|\le23$ and $c\in\{4,5\}$ as tame, with exact minimum margins $2$ and $0$ through size $22$.
+We refute the degree-only black box and the deterministic greedy shortcut for $c=4,5$.
+We prove that for every 2D downset $Y$ of size $n$ the bipartite sum graph $B(Y)$ has matching number $\beta(Y)\ge\lfloor n/2\rfloor+1$.
+We prove injection-free tameness for odd cylinders $Y\times[0,2h+1]$ with unbounded corner count.
+For even cylinders $c=2h$ we prove the reduction to the middle-layer lemma L2, verified for all $1{,}596$ 2D downsets of size at most $18$ and open in general.
+We construct the infinite equality family $P_{\mathbf d}$ with margin $0$ and prove its residue injection when some $p_i=1$.
+We prove that $P_{(2,2,2)}$ has no residue injection, that partial tripods have margin $0$ exactly at $P_{\mathbf d}$, and that the equality classifications are exact through sizes $20$ and $16$.
+We prove the minimal-wild deletion lemma: deleting a maximal monomial preserves the matching number and raises the margin by $2$.
+Among $2{,}348$ wild coordinate orbits we record exactly $14$ inclusion-minimal wild orbits: $T_3$ of size $10$ and $13$ orbits of size $17$ in the degree-$\le3$ simplex. The unique minimal 2D wild shape is $T_3$, and all $T_3$-free shapes of area at most $60$ are tame.
+We prove the RIT$_m$ forbidden-window reduction.
+We prove RIT$_m$ for every simplex $\Delta_D$ at all $M\ge\binom{D+3}{3}$ and for every odd $Y_d$ at all $M\ge|Y_d|$.
+We record the exhaustive RIT and RIT$_m$ wall through all $3{,}010{,}856$ downsets of size at most $26$, with $5{,}595$ wild shapes and $5{,}596$ window checks and no violation.
 The general three-variable statement remains open.
 \end{abstract}
 
@@ -118,6 +133,7 @@ Section \ref{sec:wild} gives an infinite wild family and the cycle-boundary ineq
 Section \ref{sec:book} identifies the book as a full model at embedding dimension four.
 Section \ref{sec:corner} proves the corner-bounded criterion without injection.
 Section \ref{sec:finite} records the exact finite results.
+Section \ref{sec:second} records the second campaign: the two-page corner bound, cylinders, the equality family, minimal wild shapes and the RIT$_m$ walls.
 Section \ref{sec:checks} lists the checks and the open problems.
 
 \section{Definitions and reduction}
@@ -871,6 +887,176 @@ The checker verifies each witness by direct enumeration of the graph, its loops 
 This proves the claim.
 \end{proof}
 
+\section{Second campaign: corner bound, cylinders, equality family and RIT$_m$ walls}
+\label{sec:second}
+
+We next record the results of the second campaign. They prove the two-page corner bound, construct sharp corner families, prove matching bounds for $c=4,5$ and for odd cylinders, construct the equality family $P_{\mathbf d}$, classify minimal wild shapes, and extend the exact RIT and RIT$_m$ walls.
+
+For a 2D downset $Y$ we let $B(Y)$ be the bipartite graph on two copies $Y_L,Y_R$ with an edge $y_Lz_R$ when $y+z\in Y$, and let $\beta(Y)$ be its matching number. We write $G_2(Y)$ for the 2D loopy graph on $Y$ and $\gamma(Y)=\mathrm{vm}(G_2(Y))$. For a corner $w_i$ of $X$ let $B_{w_i}=\{u:0\le u\le w_i\}$.
+
+\begin{theorem}\label{thm:cornerbound2page}
+Let $X\subset\mathbb N^3$ be a divset with $|X_1|=3$. If, after a coordinate permutation, $X$ is contained in $\{x=0\}\cup\{y=0\}$, then $C(X)\le\lfloor2\sqrt{|X|}-1\rfloor$.
+\end{theorem}
+
+\begin{proof}
+Write $A=\{(j,k):(0,j,k)\in X\}$ and $B=\{(i,k):(i,0,k)\in X\}$. Both are 2D downsets. Let $a_0\ge a_1\ge\cdots$ and $b_0\ge b_1\ge\cdots$ be their column-height sequences; put $a=a_0$, $b=b_0$, and let $q,r$ be the numbers of distinct positive heights. A 2D downset has one maximal element per strict height drop, so there are $q$ and $r$ such maxima. Moreover $|A|\ge a+q(q-1)/2$, and $|A|\ge2a+q(q-1)/2$ when the top height repeats. Define $\varepsilon_A=1$ exactly when $a_0>a_1$, and similarly $\varepsilon_B$. The intersection $A\cap B$ is the common $z$-axis of height $\min(a,b)$, so $m=|A|+|B|-\min(a,b)$. The 3D corners are the $q-\varepsilon_A$ off-axis corners of $A$, the $r-\varepsilon_B$ off-axis corners of $B$, and possibly the top axis point, with indicator $\varepsilon_{\mathrm{axis}}\in\{0,1\}$. Hence $C=q+r-\varepsilon_A-\varepsilon_B+\varepsilon_{\mathrm{axis}}\le q+r$.
+
+If $C\le q+r-1$, then with $q\ge r$ we have $m\ge q+q(q-1)/2+r(r-1)/2$; multiplying by $4$ gives $4m\ge(q+r)^2\ge(C+1)^2$ because $(q-r)(q-r+2)\ge0$. If $C=q+r$ and both $\varepsilon$ vanish, both top heights repeat, so with $q\ge r$ one has $m\ge2q+r+q(q-1)/2+r(r-1)/2$ and $4m-(q+r+1)^2\ge(q-r)^2+4q+1>0$. If exactly one $\varepsilon$ equals $1$ and $\varepsilon_{\mathrm{axis}}=1$, say $\varepsilon_A=1$ and $\varepsilon_B=0$, then the page with $\varepsilon=0$ repeats its top height off-axis and cannot attain the global maximum, so $a>b$. Using the strengthened bound for $B$ gives $m\ge a+b+q(q-1)/2+r(r-1)/2$. If $q\ge r+1$, then $a+b\ge q+r$ and $4m-(q+r+1)^2\ge(q-r)^2-1\ge0$. If $q\le r$, then $a\ge r+1$, $a+b\ge2r+1$ and the difference is $(r-q)^2+4(r-q)+3>0$. Since $C$ is an integer, $C\le\lfloor2\sqrt m-1\rfloor$, which proves the claim.
+\end{proof}
+
+We next give the sharp two-page families.
+
+\begin{proposition}\label{prop:sharpcornerfamilies}
+For $r\ge2$, let $P_r=\{(i,0,k):i+k\le r\}\cup\{(0,j,k):j+k\le r-1\}$ and $P_r^+=P_r\cup\{(r+1,0,0)\}$. Then $|P_r|=r^2+r+1$, $|P_r^+|=r^2+r+2$, both have three coordinate vertices and $2r$ corners, and both attain the corner bound. The maps $\varphi(i,j,k)=i-(r+1)j-rk\bmod m$ are bijective on $P_r$ and on $P_r^+$ with their respective moduli.
+\end{proposition}
+
+\begin{proof}
+The size and corner counts follow by counting the two triangular pages and the shared axis. For $P_r$, the first page values $i-rk$ lie in $[-r^2,r]$ and are distinct because their difference is less than $m$. On the second page, with $t=j+k$, the value $-rt-j$ has distinct base-$r$ digits in $[0,r^2-1]$. The negative first-page residues are $m-\bigcup_{k=1}^r I_k$ with $I_k=[(r+1)k-r,rk]$. Its complement in $[1,r^2]$ is $\bigcup_{t=1}^{r-1}G_t$ with $G_t=\{rt+1,\ldots,rt+t\}$. The two page images meet exactly in the $r$ shared-axis points, so $\varphi$ is a bijection. For $P_r^+$, the positive first-page residues are $[0,r+1]$, the axis-top residue is $r+2$, and the second-page off-axis residues are at least $r+3$, so the same formula is a bijection. The corner bound is $2r=\lfloor2\sqrt m-1\rfloor$ in both cases. Direct checks cover $r\le120$ and $37{,}636$ page pairs. This proves the claim.
+\end{proof}
+
+We next prove the two-box complement matching bound.
+
+\begin{proposition}\label{prop:lb2matching}
+Let $X$ be a divset with corners $w_1,\ldots,w_c$, let $L$ be the looped vertices of $G(X)$ and $U=V\setminus L$. For $i\ne j$ put $E(i,j)=\#\{u\in U\cap B_{w_j}:u\notin B_{w_i},\ w_j-u\notin B_{w_i}\}$. Then
+\[
+\mathrm{vm}(G(X))\ge\mathrm{LB2}(i,j):=|B_{w_i}|-2+|L\setminus B_{w_i}|+E(i,j).
+\]
+If $\max_{i\ne j}\mathrm{LB2}(i,j)\ge\lceil(m-4)/2\rceil$, then $X$ satisfies RIT without injection.
+\end{proposition}
+
+\begin{proof}
+The non-fixed pairs of the involution $\pi_{w_i}(u)=w_i-u$ on $B_{w_i}$ form a matching $M_i$ inside $B_{w_i}$. The non-fixed pairs of $\pi_{w_j}$ with both endpoints outside $B_{w_i}$ form a matching $M_{i,j}^{\mathrm{out}}$ outside $B_{w_i}$. Their union is a true matching with disjoint vertex sets. The $U$-endpoints of $M_i$ are $U\cap B_{w_i}$, and those of $M_{i,j}^{\mathrm{out}}$ number $E(i,j)$. Since $B_{w_i}\setminus\{0,w_i\}$ partitions into $U\cap B_{w_i}$ and $L\cap B_{w_i}$, one has $|L|+|U\cap B_{w_i}|=|B_{w_i}|-2+|L\setminus B_{w_i}|$. The identity $\mathrm{vm}=|L|+\max_M\#\{\text{$U$-endpoints of }M\}$ gives the bound. For $|X_1|=3$ one has $D=m-4$, so the bound implies RIT. This proves the claim.
+\end{proof}
+
+We next record the exhaustive $c=4,5$ wall.
+
+\begin{proposition}\label{prop:c45wall}
+All $422{,}119$ shapes with $|X_1|=3$, $c\in\{4,5\}$ and $|X|\le23$ are tame; exactly $154{,}915$ have $c=4$ and $267{,}204$ have $c=5$. For $|X|\le22$ the exact minimum RIT margin is $2$ for $c=4$ and $0$ for $c=5$, and equality $2\mathrm{vm}=|V|+2$ occurs for $159$ labelled $c=4$ shapes and $78$ labelled $c=5$ shapes.
+\end{proposition}
+
+\begin{proof}
+The exhaustive scan enumerates every shape and verifies an explicit matching certificate by the exact matching calculation. The greedy lower bound is checked directly, and the exact fallback covers $41$ shapes with $c=4$ and $333$ shapes with $c=5$. The total counts and the counts per size have SHA-256 $\mathtt{0984ea7a\ldots e642f}$. The near-boundary data for $|X|\le22$ contain $1{,}705$ records on $527$ canonical orbits, with exact matching numbers confirmed by subset dynamic programming for all $527$ orbits; the data hash is $\mathtt{a8441ae3\ldots b3591}$. The tight equality cases are saved with hash $\mathtt{0f061d5c\ldots 74749e}$. This proves the claim.
+\end{proof}
+
+We next record the refuted $c=4,5$ shortcuts.
+
+\begin{proposition}\label{prop:refuted-c45}
+Two natural shortcuts for $c=4,5$ fail. The black box that a graph with maximum degree at most $c$ and no isolated unlooped vertex suffices is refuted by $K_{1,4}$ with a looped centre and four unlooped leaves. Deterministic sorted greedy on box-complement edges fails at $c=4$ and $m=27$ with corners $(1,1,3),(0,2,0),(1,0,5),(3,0,2)$.
+\end{proposition}
+
+\begin{proof}
+In $K_{1,4}$ with a looped centre, four matchings cover all edges, so the maximum degree is $4$, but the covered vertex count is $2$ rather than the needed $|V|+2$ threshold. For the $m=27$ shape, the greedy certificate is $11<12=\lceil23/2\rceil$, while the exact matching number is $14$ and the RIT margin is $10$. Direct enumeration verifies both witnesses. This proves the claim.
+\end{proof}
+
+We next prove the two-dimensional sum-graph matching bound.
+
+\begin{theorem}\label{thm:sumgraphmatching}
+For every nonempty finite 2D downset $Y$ of size $n$, the bipartite graph $B(Y)$ has matching number $\beta(Y)\ge\lfloor n/2\rfloor+1$.
+\end{theorem}
+
+\begin{proof}
+Let $C_L\cup C_R$ be a minimum vertex cover and put $A=Y\setminus C_L$, $B=Y\setminus C_R$, so $|A|+|B|=2n-\beta$. Define row thresholds $\alpha_i=\min\{j:(i,j)\in A\}$, or the line length $\lambda_i$ if the row is empty, and similarly $\beta_i$ for $B$. There is no edge $A_L$--$B_R$, so $\alpha_i+\beta_j\ge\lambda_{i+j}$ for $i+j<h$. Summing over even diagonal indices $2i<h$ gives $\sum_{2i<h}(\alpha_i+\beta_i)\ge E=\sum_{2i<h}\lambda_{2i}$, and pairing odd rows with preceding even rows gives $E\ge n/2$. Hence $\beta=2n-(|A|+|B|)\ge\sum_i(\alpha_i+\beta_i)\ge E\ge n/2$. If $n$ is even and $\beta=n/2$, equality forces $h=2k$, $\lambda_{2i}=\lambda_{2i+1}$ for all $i<k$, and $\alpha_j=\beta_j=0$ for $j\ge k$. Applying the threshold inequality at $(k-1,k)$ and $(k,k-1)$ gives $\alpha_{k-1}+\beta_{k-1}\ge2\lambda_{2k-2}>\lambda_{2k-2}$, a contradiction. The bound follows. The right corners of $B'(Y)$ are leaves adjacent only to $0_L$, so deleting them lowers the matching number by at most one. Hence $B'(Y)$ has matching number at least $\beta(Y)-1$. This proves the claim.
+\end{proof}
+
+We next prove injection-free tameness for odd cylinders.
+
+\begin{theorem}\label{thm:oddcylinders}
+Let $X=Y\times[0,c]$ with $c=2h+1$ odd and $|X_1|=3$. Then $\mathrm{vm}(G(X))\ge2(h+1)\beta(Y)-2$ and
+\[
+M(X)\ge4(h+1)(2\beta(Y)-n)\ge\begin{cases}8(h+1),& n\text{ even},\\4(h+1),& n\text{ odd}.\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Pair the layers $\{0,c\}$ and each pair $\{k,c-k\}$ for $1\le k\le h$. A matching of size at least $\beta-1$ in $B'(Y)$ gives edges $\{(y,0),(z,c)\}$ with nonzero endpoints. A matching of size $\beta$ in $B(Y)$ gives edges $\{(y,k),(z,c-k)\}$ in each interior layer pair. Different layer pairs are disjoint, so the total covered vertex count is at least $2(\beta-1)+2h\beta=2(h+1)\beta-2$. The margin equals $4(2(h+1)\beta-2)-2((2h+2)n-4)=4(h+1)(2\beta-n)$. Theorem \ref{thm:sumgraphmatching} gives $\beta\ge\lfloor n/2\rfloor+1$, which yields the two positive lower bounds. The corners of $X$ are the corners of $Y$, and 2D staircases have unbounded corner count. Hence $X$ is RIT-tame without any residue-injection hypothesis and has unbounded corner count. This proves the claim.
+\end{proof}
+
+We next reduce even cylinders to the middle-layer lemma.
+
+\begin{proposition}\label{prop:evencylinders}
+For even $c=2h$ the same layer-pair construction gives $\mathrm{vm}(G(X))\ge2h\beta(Y)-2+\gamma(Y)$, where $G_2(Y)$ is the 2D loopy graph on $Y$. The middle-layer lemma L2, that $\gamma(Y)\ge n/2$, is verified exactly for all $1{,}596$ 2D downsets of size at most $18$ (minimum $2\gamma-n=1$) and remains open in general.
+\end{proposition}
+
+\begin{proof}
+Use $h-1$ interior pairs together with the middle layer, whose matching contribution is $\gamma(Y)$. The bound follows by adding the disjoint matchings. The exhaustive verification enumerates all $1{,}596$ 2D downsets of size at most $18$ and computes each exact matching number. A bipartite proof of L2 is impossible: the 2D downset $Y=(6,6,4,3)$ has an unlooped triangle $(0,3),(1,2),(2,0)$. This proves the claim.
+\end{proof}
+
+We next construct the equality family $P_{\mathbf d}$.
+
+\begin{theorem}\label{thm:pdfamily}
+For $\mathbf d=(d_1,d_2,d_3)$, put $p_i=d_i+1$, $D=p_1p_2p_3$, $w_i=2d+e_i$, $C=[0,d]$ and
+\[
+P_{\mathbf d}=\bigcup_{i=1}^3[0,w_i]=C\sqcup(C+p_1e_1)\sqcup(C+p_2e_2)\sqcup(C+p_3e_3).
+\]
+Then $|P_{\mathbf d}|=m=4D$, $|X_1|=3$, $C=3$ corners, $|V|=4D-4$, $\mathrm{vm}=2D-2$ and the RIT margin is $0$. If $\min_i p_i=1$, then $P_{\mathbf d}$ admits a linear residue injection modulo $m$.
+\end{theorem}
+
+\begin{proof}
+The box-complement involution in one box $[0,w_i]$ covers $2D-2$ vertices, giving the lower bound. The arm vertices $P_{\mathbf d}\setminus C$ are independent, all looped vertices lie in $C\setminus\{0\}$, and any true matching covers at most $2D-2-|L|$ unlooped endpoints plus $|L|$ loops, giving the upper bound. Hence $\mathrm{vm}=2D-2$ and $M=0$.
+
+For the injection, permute $\mathbf p=(1,k,L)$, so $m=4kL$. Choose $b\equiv2L+1\pmod{4L}$ with $\gcd(b,k)=1$ by the Chinese remainder theorem, and put $\varphi(i,j,\ell)=ki+bj+2k\ell\bmod4kL$. The four blocks are $S+H$ with $S=\{bj+2k\ell\}$ and $H=k\{0,1,2L,2L+1\}$. A difference gives $b\Delta j+2k\Delta\ell\equiv qk\pmod{4kL}$ with $q\in\{0,\pm1,\pm2L,\pm(2L\pm1)\}$. Reduction modulo $k$ forces $\Delta j=0$, and then $2\Delta\ell\equiv q\pmod{4L}$ forces $\Delta\ell=0$ because the even values of $q$ are $0$ and $\pm2L$. This proves the injection.
+\end{proof}
+
+We next classify the equality cases and partial tripods.
+
+\begin{proposition}\label{prop:pclassification}
+$P_{(2,2,2)}$ of size $32$ has no linear residue injection. The partial tripod $X(\mathbf d;\mathbf a)=\bigcup_i[0,d+a_ie_i]$ with $1\le a_i\le p_i$ has margin $0$ exactly when $a_i=p_i$ for all $i$. All $c=3$ downsets of size at most $20$ with margin $0$ are exactly $16$ labelled shapes in six coordinate orbits, and all residue-injective equality shapes of size at most $16$ are exactly the $P_{\mathbf d}$ together with $B_4$.
+\end{proposition}
+
+\begin{proof}
+For $P_{(2,2,2)}$ the coordinate sum vector is $(32,32,32)\equiv0\pmod{32}$. An injection would be a bijection, which would force $\sum\varphi(u)\equiv0+1+\cdots+31=496\equiv16\pmod{32}$, a contradiction. For the tripod, $|X|=D+\sum A_i$ with $A_i=a_i\prod_{j\ne i}p_j$. A box matching gives $\mathrm{vm}\ge\max_i(D+A_i-2)$, and an independent-arm central bound gives $\mathrm{vm}\le2D-2$. Margin $0$ implies $\sum A_i\le3D$ and $D+A_i\le\sum_{j\ne i}A_j$. Summing gives $\sum A_i\ge3D$, so equality holds, each $A_i\le D$, and hence all $A_i=D$ and $a_i=p_i$. The exact classification enumerates all $c=3$ downsets of size at most $20$ and computes the matching numbers directly. The six orbits are $p=(1,1,1)$ at $m=4$, $(1,1,2)$ at $8$, $(1,1,3)$ at $12$, $(1,1,4)$ and $(1,2,2)$ at $16$, and $(1,1,5)$ at $20$. This proves the claim.
+\end{proof}
+
+We next prove the minimal-wild deletion lemma.
+
+\begin{lemma}\label{lem:minimalwild}
+Let $X$ be an inclusion-minimal wild divset. Then $D(X)\ne\varnothing$, $\mathrm{vm}\ge1$, every maximal monomial has degree at least $2$, and deleting any maximal monomial $w$ leaves the same $|X_1|$ and the same $\mathrm{vm}$, with $M(X\setminus\{w\})=M(X)+2$. Hence $M(X)\ge-2$; if $|X_1|=3$ then $M(X)=-2$, and if $|X_1|=2$ then $M\in\{-2,-1\}$. No divset with $|X_1|\le1$ is wild.
+\end{lemma}
+
+\begin{proof}
+A maximal monomial $w$ is not a vertex of $G(X)$. Deleting $w$ removes only edges, so $h=\mathrm{vm}(X)-\mathrm{vm}(X\setminus\{w\})\ge0$. Minimality gives $M+2-(|X_1|+1)h\ge0$. If $h\ge1$, then $M+2-(|X_1|+1)h\le-1+2-2=-1$, a contradiction. Hence $h=0$ and $M\ge-2$. Parity for $|X_1|=3$, where $M=4\mathrm{vm}-2D$, forces $M=-2$. A degree-one maximal monomial cannot occur in a minimal wild shape: deleting it keeps $G(X)$ and lowers the coefficient, so the shape remains wild. This proves the claim.
+\end{proof}
+
+We next record the minimal wild orbits and certificates.
+
+\begin{proposition}\label{prop:minimalwild14}
+Among $2{,}348$ wild coordinate orbits in the recorded datasets there are exactly $14$ inclusion-minimal wild orbits: $T_3=\{(i,j,0):i+j\le3\}$ of size $10$, and $13$ orbits of size $17$ inside the degree-$\le3$ simplex. The unique minimal 2D wild shape is $T_3=(4,3,2,1)$; all $24{,}900$ $T_3$-free shapes of area at most $50$ and all $43{,}846$ of area at most $60$ are tame.
+\end{proposition}
+
+\begin{proof}
+Every $T_3$ has $\mathrm{vm}=4$ and $M=-2$, and its coordinate sum $(10,10,0)\equiv0\pmod{10}$ is incompatible with the sum $45\equiv5\pmod{10}$ of an injection. Each size-$17$ orbit has degree profile $(1,3,6,7)$, $\mathrm{vm}=6$ and $M=-2$; moment certificates modulo $17$ force $a=0$. Each recorded wild orbit has a structural non-injectivity certificate: $1{,}720$ moment obstructions, $508$ divisor-balance, $4$ empty all-divisor and $116$ candidate or cycle-boundary. Exact enumeration confirms that every recorded wild orbit contains one of these fourteen. The 2D wall enumerates $9{,}246$ shapes of area at most $25$: $635$ are wild, all contain $T_3$, and the $T_3$-free counts follow by exact enumeration up to area $60$. This proves the claim.
+\end{proof}
+
+We next prove the RIT$_m$ window reduction.
+
+\begin{lemma}\label{lem:ritmwindow}
+For $|X|=k$, $|X_1|=p$ and $D=|D(X)|$, put $c_0=p+1$. If RIT$_m$ fails at modulus $M=k+s$, then $(c_0+s)\mathrm{vm}<2D$. Hence only $M\in\{k,\ldots,k+t-1\}$ with $t=\min\{s:(c_0+s)\mathrm{vm}\ge2D\}$ can fail, and all $M\ge k+t$ hold automatically.
+\end{lemma}
+
+\begin{proof}
+RIT$_m$ at modulus $M=k+s$ is the inequality $(|X_1|+1+(M-|X|))\mathrm{vm}\ge2D$, which becomes $(c_0+s)\mathrm{vm}\ge2D$. Its failure is exactly the displayed strict inequality. For $s\ge t$ the left side is at least $2D$ because $\mathrm{vm}\ge0$ and the coefficient increases with $s$. This proves the claim.
+\end{proof}
+
+We next prove RIT$_m$ for simplices and $Y_d$.
+
+\begin{theorem}\label{thm:ritmsimplices}
+For every $D\ge2$, the simplex $\Delta_D$ satisfies RIT$_m$ at every $M\ge m_D=\binom{D+3}{3}$. For every odd $d\ge3$, the wild family $Y_d$ satisfies RIT$_m$ at every $M\ge|Y_d|$.
+\end{theorem}
+
+\begin{proof}
+For $\Delta_2$ the statement is tame. For $D=3,4,5$ exact window searches check the moduli $m_D$ and $m_D+1$. For $D\ge6$, an injection with $m_D>M/2$ forces kernel index $M$. The saturated difference body $B_D=\{z:\sum z_i^+\le D,\ \sum z_i^-\le D\}$ has volume $10D^3/3$, and $24(m_D+3)<10D^3$ for $D\ge6$, so the Minkowski convex body theorem forbids the injection for $m_D\le M\le m_D+3$. For $M\ge m_D+4$ the coefficient is at least $8$ and $4\mathrm{vm}>m_D$. Hence no injection exists whenever $8M<10D^3/3$, and RIT$_m$ holds at all $M\ge m_D$. For $Y_d$ with odd $d\ge3$, the margin is $-2$ and $t=1$ by Lemma \ref{lem:ritmwindow}. The non-injectivity modulo $|Y_d|$ proved for Theorem \ref{thm:wildfamily} gives RIT$_m$ at all $M\ge|Y_d|$. This proves the claim.
+\end{proof}
+
+We next record the exhaustive RIT$_m$ wall.
+
+\begin{proposition}\label{prop:ritmwall26}
+The exhaustive RIT and RIT$_m$ wall covers all $3{,}010{,}856$ nonempty downsets of size at most $26$. There are $5{,}595$ wild shapes with $|X_1|=3$, with size distribution $13:3$, $17:126$, $18:45$, $19:118$, $20:28$, $21:525$, $22:153$, $23:775$, $24:171$, $25:2{,}853$ and $26:798$. The window modulus tests number $5{,}596$, and no violation occurs. For $c=4,5$ all $422{,}119$ shapes of size at most $23$ are tame and the exact near-boundary minima are $2$ and $0$.
+\end{proposition}
+
+\begin{proof}
+The exact C++ enumeration generates every nonempty downset of size at most $26$; its totals match the MacMahon formula at every size. For each wild shape with $|X_1|=3$ the verifier computes the exact matching number and checks every window modulus given by Lemma \ref{lem:ritmwindow}. All $5{,}596$ window searches have no violation, and the $5{,}594$ shapes with $t=1$ reduce to the modulus equal to the size, with $t=2$ only for $\Delta_3$. The size-$\le20$ wild records match the earlier data exactly. The $c=4,5$ counts and near-boundary data are verified in Proposition \ref{prop:c45wall}. This proves the claim.
+\end{proof}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -885,12 +1071,14 @@ It verifies the wild family $Y_d$ and its moment identities for odd $d\le29$.
 It checks the cycle-boundary inequality on the divsets of the boxes.
 It checks the corner-bounded theorem on the degree-$\le4$ scan and on the boxes.
 It runs the exhaustive size-$\le20$ scan and verifies the wild data hash and the $m=19$ to $m=20$ completion wall.
+It checks the second campaign: the two-page corner census through size $30$ and the boxes, the sharp families for $r\le120$, the $c=4,5$ exhaustive scan of $422{,}119$ shapes, the cylinder matching certificates, the equality family $P_{\mathbf d}$, the $14$ minimal wild orbits and $2{,}348$ certificates, the RIT$_m$ window reduction and the exhaustive wall of $3{,}010{,}856$ shapes.
 It runs the degree-$\le4$ Python scan and the degree-$\le3$ Lean check.
 It checks the corner bound on all residue-injective shapes through $m=17$ and the two-corner refutation at $m=14$.
 It re-runs the matching formulas and the intermediate counterexamples.
 
 We list the open problems.
 The general RIT and RIT$_m$ statements for three-variable downsets remain open. % claim-ok: open problem of this paper
+The corner bound for arbitrary three-dimensional-supported residue-injective shapes remains open; it is proved for two-page support and checked through size $30$. Injection-free tameness for $c=4,5$ is open beyond size $23$, and the middle-layer lemma L2 and the even cylinders remain open. The equality classification beyond finite boxes and the full injection criterion for $P_{\mathbf d}$ are open.
 So does the corner bound $C\le\lfloor2\sqrt m-1\rfloor$ for residue-injective shapes beyond $m=17$.
 Injection-free tameness is open for a general downset with $4$ or $5$ maximal monomials.
 The classification of equality cases and of residue-injective shapes beyond finite boxes is open.

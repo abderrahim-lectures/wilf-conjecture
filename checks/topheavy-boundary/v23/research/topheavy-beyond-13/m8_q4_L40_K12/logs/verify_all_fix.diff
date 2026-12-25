@@ -1,0 +1,20 @@
+--- logs/verify_all_py.orig	2026-12-25 00:52:52.493021441 +0000
++++ src/verify_all.py	2026-12-25 00:52:52.529619649 +0000
+@@ -315,7 +315,7 @@
+                 continue
+             rec = json.loads(ln)
+             nsharp += 1
+-            if rec.get('q') != 4 or rec.get('L') != 39:
++            if rec.get('q') != 4 or rec.get('L') != 40:
+                 fail('sharp cert q/L')
+             if len(rec['alpha']) != 3 or len(rec['p']) != 3:
+                 fail('sharp cert shape')
+@@ -357,7 +357,7 @@
+                 continue
+             rec = json.loads(ln)
+             nwidth += 1
+-            if rec.get('q') != 4 or rec.get('L') != 39:
++            if rec.get('q') != 4 or rec.get('L') != 40:
+                 fail('width cert q/L')
+             if len(rec['alpha']) != 3 or len(rec['p']) != 3:
+                 fail('width cert shape')

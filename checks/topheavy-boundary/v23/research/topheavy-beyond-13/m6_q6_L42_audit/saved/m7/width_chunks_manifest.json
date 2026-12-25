@@ -1,0 +1,99 @@
+{
+  "q": 6,
+  "L": 42,
+  "source_rows": 103729,
+  "chunk_rows": 8000,
+  "chunks": [
+    {
+      "chunk": 0,
+      "lo": 0,
+      "hi": 8000,
+      "rows": 8000,
+      "input_sha256": "b43b86db02fe3863452b0a21b8c17f7ae780a30f9448c5d3f74d2c5a50949f1a"
+    },
+    {
+      "chunk": 1,
+      "lo": 8000,
+      "hi": 16000,
+      "rows": 8000,
+      "input_sha256": "7895e5749b0dc5a7cacdf9a7bb857971dd7c7826f5025ebf3e8caa4ab13ed5ea"
+    },
+    {
+      "chunk": 2,
+      "lo": 16000,
+      "hi": 24000,
+      "rows": 8000,
+      "input_sha256": "d55bfac742dadcd8d4bc82a5812f692f772daa168c477dc3eb3bc595f562e478"
+    },
+    {
+      "chunk": 3,
+      "lo": 24000,
+      "hi": 32000,
+      "rows": 8000,
+      "input_sha256": "7a5ecb100b88051b25c1fe4f2681db3adaddebe1fecbb86580ecdb4f001c626b"
+    },
+    {
+      "chunk": 4,
+      "lo": 32000,
+      "hi": 40000,
+      "rows": 8000,
+      "input_sha256": "1f63e0beb8eac338a263b5e9f7032d23f65898bef43e75e6152a1ac4f543a5b0"
+    },
+    {
+      "chunk": 5,
+      "lo": 40000,
+      "hi": 48000,
+      "rows": 8000,
+      "input_sha256": "bae274088fa235247a2fdfc754d74497723c194eaeb2b034b3f4c6f4348f9f42"
+    },
+    {
+      "chunk": 6,
+      "lo": 48000,
+      "hi": 56000,
+      "rows": 8000,
+      "input_sha256": "85aff967c644772cf3a038abdd8584e98f805812261ab545dea028b17e3fbbf6"
+    },
+    {
+      "chunk": 7,
+      "lo": 56000,
+      "hi": 64000,
+      "rows": 8000,
+      "input_sha256": "242a298eb909cdf59488ad5449a56d172ee5908bfd4953f72462d1fe257b1185"
+    },
+    {
+      "chunk": 8,
+      "lo": 64000,
+      "hi": 72000,
+      "rows": 8000,
+      "input_sha256": "84e88b9205283677d9cc37f5eae03be984b490e6b468ff862c2489c0f79600e2"
+    },
+    {
+      "chunk": 9,
+      "lo": 72000,
+      "hi": 80000,
+      "rows": 8000,
+      "input_sha256": "e65c0249d8c9d5e0c95d175f46df8682a943de8cc9c5a4147e6a518c84615634"
+    },
+    {
+      "chunk": 10,
+      "lo": 80000,
+      "hi": 88000,
+      "rows": 8000,
+      "input_sha256": "1d6e32a49c5a004744e191360e5536144fa99d3ece2877888d133691957853c9"
+    },
+    {
+      "chunk": 11,
+      "lo": 88000,
+      "hi": 96000,
+      "rows": 8000,
+      "input_sha256": "e473163f57302f63caaa29740e4286ef32c48b68b3638a1b2cbcd006aece88b8"
+    },
+    {
+      "chunk": 12,
+      "lo": 96000,
+      "hi": 103729,
+      "rows": 7729,
+      "input_sha256": "63b4c93ed291d92343bf3e0ab6e176afc724822442a2aa7d2555cc9ccd9e0327"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+EXHAUSTIVE RIT/RIT_m CHECK PASSED (sizes <= 26)
+  total nonempty 3-var downsets: 3010856
+  wild by m: {13: 3, 17: 126, 18: 45, 19: 118, 20: 28, 21: 525, 22: 153, 23: 775, 24: 171, 25: 2853, 26: 798}
+  wild |M| histogram: {2: 4339, 4: 1191, 6: 61, 8: 4}
+  forbidden-window t histogram: {1: 5594, 2: 1}
+  all 320 wild size<=20 records match published canonical JSON exactly
+  dump sha256: 783926c408779c81891ee039eabd854e6db2ac8d0ffa3d6f820e5410602c9026
+  output sha256: a44537e03d3df9390154809e1f0c1b699f877e1415220f4bded4c734efd7ea1d

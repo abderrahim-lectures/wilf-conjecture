@@ -1,0 +1,5 @@
+2D MATCHING CHECK PASSED
+  all 2-variable downsets size<=30 with |X_1|=2: 28569 (D>0: 28568)
+  max(M_box,M_row,M_col) >= ceil((m-3)/2) for every shape (no exception)
+  sharpness at m=32 (8,8,4,4,2,2,2,2): B=R=C=14 < 15 but verified matching covers 22
+  elapsed 5.20s
