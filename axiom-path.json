@@ -23540,6 +23540,386 @@
    "refs": [],
    "statement": "Boxes [0,a]x[0,b]x[0,c] have |V|=m-2 and vm=m-2 (complement involution to the corner; fixed points loops), RIT margins 0,m,2m for k=1,2,3. For the full simplex Delta_D, with h=floor(D/2) and L=C(h+3,3)-1 looped vertices, vm=2L-C(h+2,2) for D=2h even and vm=2L for D=2h+1 odd: unlooped vertices (degree>D/2) are independent and all allowed looped vertices match to distinct unlooped vertices of degree D-s. Delta_D is wild for all D>=3 and vm/|V| -> 1/4. Explicit counterexamples: vm>=D/2 fails m13 and Delta_D; vm>=|V|/2 fails Delta_7 (V=83,vm=38); delta<=|L| fails m6; 2delta<=|U| fails m8; vm>=2|L| fails B_3; delta<=corners fails m12 and two-box X_R (t=2, delta 11..89 for R=3..9). Exact D<=4: 12494 k=3 wild all fail injection mod |X| and satisfy RIT_m with delta=m0-|X| in 1..24 (zero violations).",
    "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_tb9_q4_L_ge_34",
+    "thm_m6_hilbert_macaulay_lp_obstruction",
+    "lem_tb3_offset_window",
+    "lem_tb3_level_width_bound",
+    "lem_level_freezing_exact_search"
+   ],
+   "id": "thm_tb12_q6_L42_excluded",
+   "kind": "theorem",
+   "lean": "research/topheavy-beyond-12/recovered/q6_L42_REPORT.md",
+   "name": "Cell (q,|L|)=(6,42) excluded: every minimal-depth q=6 counterexample has |L|>=43",
+   "refs": [],
+   "statement": "Exact chain (m7, .ultramath/smy1s4cae/m7): 20,073,441 necessary-condition rows SHA 63140b379505f2504c4be3b283984383600d595dbdaafeaa223ad8965159e031; 339,768 keys = 329,917 coarse LP Farkas certificates + 9,851 survivors -> 178,846 LP-survivor rows SHA 07919513f300bd7efe693816f94012e7bced048a18f92067cb7abfd204b8b61c = 75,117 sharpened-window certificates + 103,729 sharp-feasible SHA 388d0db6819797185f36a7bb817214e335d327d62dec2449798830a0f90ef3f1 = 15,065 width certificates + 88,664 width-feasible search rows SHA eeff2d9e75d42ee6962fbc19b2c6f7bde4b5ffae0b4cc8ad055e9c7f2b3c7774; width-fail empty; all 420,099 exact Fraction certificates bad=0; exact complete search over 88,664 rows: 926,330,914 nodes, leaves=valid=found=0, canonical SHA 26274477a0c21541c677c8c4c322f0eb536d851ab3a685fada17d690abf2569c; independent row verifier all 20,073,441 rows bad=0; positive controls pruned/unpruned row-equal on 5,109 rows and split control 400 rows; saved verifier D6_Q6_L42_ALL_CHECKS_PASSED. Combined with accepted q=6 |L|<=41 exclusions (D2_q6_L40 / D6): every minimal-depth q=6 counterexample satisfies |L|>=43.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_tb12_q6_L42_excluded"
+   ],
+   "id": "check_tb12_q6_L42_verification",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/run_all.sh",
+   "name": "Coordinator full saved verification of the (6,42) exclusion (m7)",
+   "refs": [],
+   "statement": "Coordinator ran bash .ultramath/smy1s4cae/m7/run_all.sh --saved-only: SOURCE_AUDIT_PASSED; verify_rows_q6 q=6 rows=20,073,441 bad=0; exact Farkas 329,917 bad=0 (109.7 s); sharp 75,117 bad=0 and width 15,065 bad=0; audit full rows=20,073,441 keys=339,768, LP partition 329,917+9,851, LP survivor rows=178,846, sharp partition 75,117+103,729, width partition 15,065+88,664, width chunks 13 ranges_ok, search part slices exact, search v7 rows=88,664 nodes=926,330,914 leaves=valid=found=0 SHA 9a3f34daf0975d3a70f2cd4250e22084caece956cc5ea42a306af9bfff85c109, canonical SHA 26274477...; SHA-256 manifest check; final line D6_Q6_L42_ALL_CHECKS_PASSED (log research/topheavy-beyond-12/recovered/m7_saved_verify.log).",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "lem_level_freezing_exact_search"
+   ],
+   "id": "thm_tb12_q7_q8_m39_excluded",
+   "kind": "theorem",
+   "lean": "research/topheavy-beyond-12/recovered/verify_recovered.py",
+   "name": "Direct Kunz cells (q,m)=(7,39) and (8,39) completely excluded",
+   "refs": [],
+   "statement": "m2 package (.ultramath/smy1s4cae/m2): q=7,m=39: 4,361,364 rows in 9 shards, row-list SHA 86c36c9a3559ff51073dfda1dd9a2cf3e19eb49966b10ca9cb14040013ad00da, verify_rows PASS all rows, complete level-freezing search 2,123,649,935 nodes, leaves=valid=found=0, canonical log SHA 343791616a040e67f8c68ff111438a9805d18e229dae7cb05fef48a0f3987c7b; q=8,m=39: 18,686,322 rows in 38 shards, row-list SHA 7cc3ca72a8b6464fd451f7c72c304e8314acb9cf53fde09d51ccd9547c6a0f8a, verify_rows PASS all rows, complete search 6,235,129,936 nodes, zero leaves/valid/found, canonical SHA 11312ac85d5943404d3a5119a791d5505b86423fb6c69ef1adbb08d8116ca453. Re-verified exactly by research/topheavy-beyond-12/recovered/verify_recovered.py. Hence the direct Kunz box has no W<0 semigroup at m=39, q=7 or q=8.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_tb11_K8_all415_no_Wneg"
+   ],
+   "id": "check_tb12_general_topheavy",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/D_general_topheavy/run_all.sh",
+   "name": "General top-heavy exact audit (m4): controls, families, refutations, witnesses",
+   "refs": [],
+   "statement": "Package research/topheavy-beyond-12/D_general_topheavy passes GENERAL_TOPHEAVY_SAVED_ONLY_PASSED: 106,985 valid Kunz vectors in boxes A+B (106,978 q>=2; 50,578 top-heavy q>=4; 98 criterion-positive, all top-heavy, none (N1)); deterministic 1,200-semigroup sample (829 N1, 88 criterion-positive, 0 intersection); delta>=floor(q/2)-1 DP exact for q=4..30 with equality witnesses q=4..8; formal families S5,S6,P62 exact polynomial certificates and scalar checks t=1..40, A=4..30; P62(q,4) exhaustive non-realisability q=4,5,6 (0 realizations among 46,376 / 864,501 / 9,691,375 subsets; SHAs 827b1e9d..., 56029ec5..., 6cfff8ff...); five candidate strengthenings refuted with exact smallest box witnesses (D0>=1: m=3 k=(0,2,4); alpha_q<=alpha_1 and p_q>=1 same witness; delta>=q-3: m=3 k=(0,5,2); criterion-positive => W0<0: m=3 k=(0,5,2)). No general top-heavy exclusion is proved by this package.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "check_tb11_K7_p4ge2_wall"
+   ],
+   "id": "check_tb12_K7_p4_6_25_wall",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/D_m6_K7_K13/k7/scripts/verify_p4_ext.py",
+   "name": "K=7 four near-miss signatures: p4=6..25 complete found=0; residual p4>=26",
+   "refs": [],
+   "statement": "Package research/topheavy-beyond-12/D_m6_K7_K13: K7 p4=6..25 complete, 560/560 cases, 439,353,165 nodes, leaves=found=0, all 560 PROG lines and 40 RESULT lines verified; control p4=5 reproduces accepted 28 cases/13,105,080 nodes exactly; pruning cross-check byte-identical; definition-level witness (1,26,72) m=860 rho=2 Delta=(428,438,452,456,502,503,506) p4=753 W0=-2 W=36895; no finite p4 bound proved; p4>=26 open/unbounded; exact wall not an all-p4 exclusion. Verifier verify_p4_ext.py passes.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "lem_tb9_k10_nonforced_bounds"
+   ],
+   "id": "check_tb12_K13_walls",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/D_m6_K7_K13/k13_search/scripts/verify_k13.py",
+   "name": "K=13 concentrated depth-4: complete stream/reduction and exact partial search walls",
+   "refs": [],
+   "statement": "Package research/topheavy-beyond-12/D_m6_K7_K13: stream SHA cdaf4684028c4ae1c323c30fda6724ebf252293d1044fd0e30fa34da74ad1171, nsol=867,105,546, signatures=14,087 (3,514 forced + 10,573 non-forced); forced 266,204 cases/3,240 sigs/6,186,562 allowed lines/max group 374; nonforced raw 966,502 -> D3gen 895,153 -> range 869,973 cases/10,353 sigs (p4 783,547/82,818/3,608), allowed reduced 58,285,883 lines (full scan optional --scan-allowed). Exact partial search walls: forced unique_completed=95,622 residual=170,582 nodes=2,606,555 leaves=found=capped=0 canonical a8441b769d5c85849d372551fd9a95b59d7f559d7c1d561bf2f1594d7be52449; nonforced unique_completed=1,882 residual=868,091 nodes=610,057 zero canonical ea6e514621e89314c75cca3718d2c2dfa77ed3892aa02c4b75ddea196a653b2f. Controls: K12 regression byte-identical (5,584 and 3,057 nodes), K13 positive witness found=290 in both modes, K13 brute m=15..22 rho<=4 zero realizations. Verifier verify_k13.py passes; walls are not exclusions.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "thm_tb11_q4_L_ge_40"
+   ],
+   "id": "check_tb12_q4_L40_wall",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/D_q4_L40/src/verify_all.py",
+   "name": "q=4 |L|=40 cell: full exact reduction chain and exact partial search wall 3303/3343",
+   "refs": [],
+   "statement": "Package research/topheavy-beyond-12/D_q4_L40: 13,221,060 rows SHA af914bddbb51a99c2c60022a96bc0593ad731000d9c3c9d1d9478e913f3785a2; 99,576 keys = 98,651 LP certs + 925 surv keys; 14,132 LP-survivor rows = 6,066 sharp certs + 8,066 feasible; 8,066 = 4,723 width certs + 3,343 width-feasible; width-fail empty; pq=0, W in [-35,-1]; repTab 36,495 entries max 315; controls 6,948+500 rows row-equal; exact search over 3,343 rows: 3,303 complete in 83/84 shards (residual 40 rows = shard 00), nodes=15,383,778,308, leaves=valid=found=0, canonical partial SHA 95e9ee10ee10455a7242f3509298ff9de0703108a35edbddc8b30f0eb5ed0435. Verifier repaired (two stale L=39 checks -> L=40; expected.json current wall) and run_all.sh --saved-only prints D8_Q4_L40_PARTIAL_WALL_VERIFIED in 25.0 s. Not an exclusion.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "thm_tb11_q4_L_ge_40"
+   ],
+   "id": "check_tb12_typeI_n16",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/D_typeI_n16/scripts/verify_n16.cpp",
+   "name": "Type-I q=4 n=16 complete exact screen and obstruction partition (82 residual rows)",
+   "refs": [],
+   "statement": "Package research/topheavy-beyond-12/D_typeI_n16: complete exact screen orig=495,300,413 rows -> 15,668 survivors (merged SHA 03b8ab758f8162fdcecb04924628f9dba32b829bfd07fffa66bff919e2a35c22; alpha2_timeouts=0); exact disjoint partition P1=4,865 + P2=10,659 + P3=62 + P4=82 = 15,668 (37,969 feasible boxes); residual 82-row file SHA 8762fda6b02fe808c487ae91209c642e4fa8e23c3eaaf5c74793aefc440cc060; smallest residual by m: p=(13,3,0), alpha=(12,4,114,615), P=2, L=162, m=748, rho=75, W(T)=17454, W0(T)=178, refined_min=-1. Positive controls: n=12 screen reproduces 18-row SHA f9e2327f...; 20,066 actual depth-4 semigroups m<=9 (5,573 basic + 498 refined) zero failures; independent Python verifier VERIFY_N16_PY PASSED (492.6 s). The 82 residual rows are not excluded; n>=17 open.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "check_tb11_K12_nonforced_wall"
+   ],
+   "id": "check_tb12_K12_nonforced_wall",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/K12_nonforced_resume/scripts/verify_k12_nonforced.py",
+   "name": "K=12 non-forced updated exact search wall: 267,455/348,219 completed, 80,764 residual",
+   "refs": [],
+   "statement": "Package research/topheavy-beyond-12/K12_nonforced_resume: prior 256,713/348,219 wall byte-verified as prefix; new unique_completed=267,455/348,219 (+10,742), residual=80,764, nodes=58,924,788, leaves=found=capped=0, canonical case-order SHA 153a6f19e7e311779cab824387488f1af9d6f743d973e0c8051108ea9ce1a206, residual keys SHA 5a0029a38fc1b428d7b56ec7d674f40cf4814980f0e3d31c2e0f7d16f19e39ea; shards 00-02 complete, 03-31 partial; 14,791 capped keys recorded residual. Verifier passes K12_NONFORCED_RESUME_VERIFY_PASSED (SHA256SUMS manifest entry for generated __pycache__ removed 251->250). Not an exclusion.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "thm_tb12_q7_q8_m39_excluded",
+    "check_tb11_K12_forced_wall"
+   ],
+   "id": "check_tb12_recovered_walls",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/recovered/verify_recovered.py",
+   "name": "Recovered m1/m2/m3/m8/m10 exact walls and m2 complete q7/q8 exclusions",
+   "refs": [],
+   "statement": "Recovered packages under .ultramath/smy1s4cae re-verified by research/topheavy-beyond-12/recovered/verify_recovered.py (exact int/SHA-256, no floating point). m2: q7,m39 complete 4,361,364 rows 9 shards nodes 2,123,649,935 found=0 log SHA 34379161...; q8,m39 complete 18,686,322 rows 38 shards nodes 6,235,129,936 found=0 SHA 11312ac8...; q9,m39 partial prefix 68/155 shards, 34,000,000 rows, nodes 4,191,919,112, residual 43,300,080, canonical 5b8af2a0..., extra shard 69 500,000 rows/62,714,495 nodes. m1 (7,43): 14,104,928 rows SHA 586f4dd0..., verify_rows PASS, rep bound PASS, wall 109/283 shards, 5,469,000 rows, residual 8,635,928, nodes 7,641,181,126, state_rows_sha256 448368aa..., completed_shards_log_sha256 38211368..., saved control output logs absent. m3 (5,39): 17,931,541 rows SHA 7734698c..., 209,522 keys=205,271+4,251, 71,262 rows, sharp 23,238+48,024, width 8,812+39,212; search 629/26,372 chunks, 13,469 rows, nodes 6,505,200,560, residual 25,743, canonical 214b2db5... . m10 (10,38): 194,586,675 rows SHA 7fe73ed5..., 390 shards verify_rows PASS, search 223/390 shards, 111,500,000 rows, nodes 11,448,121,728, residual 83,086,675, canonical d8e34413..., manifest ea041b33..., rows prefix 63630023.... m8 K12 forced: 106,675/116,858 completed, residual 10,183, nodes 75,898,331, canonical 8f200f77..., verify_k12_forced.py passes. All are exact walls unless stated complete.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "thm_tb12_q6_L42_excluded",
+    "thm_tb12_q7_q8_m39_excluded",
+    "check_tb12_general_topheavy",
+    "check_tb12_K7_p4_6_25_wall",
+    "check_tb12_K13_walls",
+    "check_tb12_q4_L40_wall",
+    "check_tb12_typeI_n16",
+    "check_tb12_K12_nonforced_wall",
+    "check_tb12_recovered_walls"
+   ],
+   "id": "check_tb12_integration",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-12/run_all.sh",
+   "name": "Beyond-XII integration: five in-package verifiers plus recovered compact verifier",
+   "refs": [],
+   "statement": "research/topheavy-beyond-12/run_all.sh --saved-only runs: D_general_topheavy saved-only (GENERAL_TOPHEAVY_SAVED_ONLY_PASSED), D_m6_K7_K13 run_all.sh (M6_D9_RUN_ALL_PASSED: K7_P4_EXT_VERIFY_PASSED + K13_SEARCH_VERIFY_PASSED), D_q4_L40 saved-only (D8_Q4_L40_PARTIAL_WALL_VERIFIED 25.0 s), D_typeI_n16 run_all.sh (ALL N16 TYPE-I CHECKS PASSED), K12_nonforced_resume saved-only (K12_NONFORCED_RESUME_VERIFY_PASSED), recovered/verify_recovered.py (VERIFY_RECOVERED_PASSED; m2 q7/q8 complete exclusions and m1/m3/m8/m10 exact walls), and m7 run_all.sh --saved-only (D6_Q6_L42_ALL_CHECKS_PASSED; log recovered/m7_saved_verify.log); final line BEYOND12_RUN_ALL_PASSED. Repairs: D_q4_L40 verify_all.py stale L=39 checks fixed to 40 and expected.json updated to 3,303/3,343 wall; K12_nonforced_resume generated __pycache__ entry removed from SHA256SUMS.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_RIT_n3_corner_le_3"
+   ],
+   "id": "thm_etame_rit_n3b_Pd_equality",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m4_equality/verify_m4_classification.py",
+   "name": "Infinite sharp equality family P_d (c=3, m=4D, vm=2D-2, margin 0) and injection when min p_i=1",
+   "refs": [],
+   "statement": "For d=(d1,d2,d3) in N^3, p_i=d_i+1, D=p1p2p3, w_i=2d+e_i, P_d = union_{i=1}^3 [0,w_i] = C disjoint-union (C+p1 e1) disjoint-union (C+p2 e2) disjoint-union (C+p3 e3), C=[0,d]. Then |P_d|=m=4D, |X1|=3, exactly 3 corners w_i, |V|=4D-4, vm=2D-2, RIT margin 0. Proof: box complement involution covers 2D-2 vertices in [0,w_i]; arm vertices are independent, looped vertices lie in C\\{0}, and any true matching covers at most 2D-2.|L|+|L| unlooped endpoints. If min_i p_i=1, permute p=(1,k,L), m=4kL; choose b=2L+1 mod 4L with gcd(b,k)=1 (CRT), then phi(i,j,l)=k i+b j+2k l mod 4kL is bijective (four blocks S+H with H={0,k,2kL,2kL+k}; difference set q in {0,+-1,+-2L,+-2L+-1}; mod k forces Delta j=0, then 2 Delta l=q mod 4L forces Delta l=0). P_(2,2,2) (m=32) is non-injective by coordinate-sum 32,32,32 =0 mod 32 versus sum residues 16 mod 32. Partial tripod classification X(d;a)=union_i [0,d+a_i e_i] with a_i<=p_i: M=0 iff a_i=p_i for all i. Exact: all c=3 equality shapes m<=20 are 16 labeled P_d shapes (6 S3-orbits); all residue-injective equality shapes m<=16 are 16 labeled P_d plus B_4 (6 orbits).",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_Pd_equality"
+   ],
+   "id": "prop_etame_rit_n3b_Pd_injectivity_tests",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3b/m4_equality/verify_p_injectivity_extra.py",
+   "name": "Exact P_p injectivity controls beyond min(p)=1",
+   "refs": [],
+   "statement": "Exact bitmask searches on P_p: no linear residue injection for (2,2,2),(2,2,4),(2,2,6),(2,2,8),(2,4,4),(3,3,3); explicit verified injections for (2,2,3),(2,2,5),(2,2,7),(2,3,6),(2,5,6),(3,3,5),(3,3,7),(3,5,5). Conjecture (open): P_p injective iff some p_i=1 or p is neither constant >=2 nor all-even.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_RIT_n3_Yd_family"
+   ],
+   "id": "thm_etame_rit_n3b_RITm_window_simplex_Yd",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m7_ritm/verify_simplices.py",
+   "name": "RIT_m forbidden-window lemma; RIT_m for all full simplices and for Y_d",
+   "refs": [],
+   "statement": "Window lemma: for |X|=k, |X1|=p, D=|D(X)|, vm>0, put c0=p+1. If RIT_m fails at modulus M=k+s then (c0+s)vm<2D; hence only M=k,...,k+t-1 with t=min{s:(c0+s)vm>=2D} can fail and all M>=k+t hold automatically. For p=3 wild, t=ceil(|M|/vm); t=1 makes RIT_m equivalent to non-injectivity mod k. Theorem: Delta_D satisfies RIT_m for every D>=2 and every M>=m_D. D=2 is tame; D=3,4,5 have t=2 and exhaustive exact searches at m_D,m_D+1 show no injection; D>=6: injection with m_D>M/2 forces kernel index M, B_D={z: sum z_i^+<=D, sum z_i^-<=D} has volume 10D^3/3 and 24(m_D+3)<10D^3, so Minkowski's convex-body theorem forbids injection for m_D<=M<=m_D+3; M>=m_D+4 is automatic since 4vm>m_D. Theorem: for every odd d>=3, Y_d=B_{d+1} union {(1,1,0)} has margin -2, t=1, and RIT_m for all M>=m using non-injectivity mod m (Theorem 9).",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_RITm_window_simplex_Yd",
+    "thm_etame_RIT_n3_size_le_20"
+   ],
+   "id": "prop_etame_rit_n3b_RITm_wall_m26",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3b/m7_ritm/verify_exhaustive.py",
+   "name": "Exhaustive RIT/RIT_m wall through |X|<=26 and 2D matching partial result",
+   "refs": [],
+   "statement": "Exact C++ enumeration of all 3,010,856 nonempty 3-variable downsets of size <=26 (MacMahon counts matched 1..26): 5,595 wild |X1|=3 shapes; sizes 13:3,17:126,18:45,19:118,20:28,21:525,22:153,23:775,24:171,25:2853,26:798; |margin| in {2:4339,4:1191,6:61,8:4}; t=1 for 5,594, t=2 only Delta_3; 5,596 window modulus injection searches, 0 violations; size<=20 records match wild_m20.json exactly. 2D partial: explicit box/row/column matchings prove 2 vm >= m-3 except balanced 2x2 dilations; verified all 28,569 two-variable downsets |X1|=2 size<=30; three-family sufficiency refuted at m=32 by X=(8,8,4,4,2,2,2,2) (B=R=C=14<15, verified matching covers 22). Gap: (2D-matching) for balanced dilations and general RIT_m.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_RIT_n3_corner_le_3"
+   ],
+   "id": "thm_etame_rit_n3b_2D_sumgraph_cylinders",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m2_cyl/verify_cyl.py",
+   "name": "2D sum-graph matching theorem and injection-free RIT for odd cylinders",
+   "refs": [],
+   "statement": "Theorem A: for every nonempty finite 2D downset Y of size n, the bipartite sum graph B(Y) (two copies, y_L--z_R iff y+z in Y) has matching number beta >= floor(n/2)+1. Proof via min vertex cover A=Y\\C_L, B=Y\\C_R with row thresholds alpha_i+beta_j>=lambda_{i+j}, diagonal sum E>=n/2, and exclusion of even-n equality using lambda_{2i}=lambda_{2i+1}, alpha_j=beta_j=0 for j>=k, and (3) at (k-1,k),(k,k-1) contradicting alpha_{k-1}+beta_{k-1}=lambda_{2k-2}. Corollary B: B'(Y) (left Y\\{0}, right Y\\Corners) has matching number >=beta-1. Theorem C: for c=2h+1 odd and X=Y x [0,c] with |X1|=3, explicit layer-pair matchings give vm(G(X))>=2(h+1)beta-2 and RIT margin M(X)>=4(h+1)(2 beta-n), which is >=8(h+1) (n even) or >=4(h+1) (n odd), so X is RIT-tame with no injection hypothesis; corners(X)=corners(Y) is unbounded on staircases. Even c: identical reduction with middle layer G_2(Y) and gamma=vm(G_2(Y)), giving M>=4h(2 beta-n) conditional on Lemma L2 (gamma>=n/2).",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_2D_sumgraph_cylinders"
+   ],
+   "id": "conj_etame_rit_n3b_L2",
+   "kind": "conjecture",
+   "lean": "research/etame-rit-n3b/m2_cyl/verify_cyl.py",
+   "name": "Middle-layer lemma L2: vm(G_2(Y)) >= n/2 for every finite 2D downset Y",
+   "refs": [],
+   "statement": "Open: for every nonempty finite 2D downset Y of size n, the loopy graph G_2(Y) on vertex set Y (loop at y iff 2y in Y, true edge {y,z} iff y+z in Y) has vm >= n/2. Verified exactly for all 1,596 2D downsets of size <=18 (min 2 gamma-n =1); the unlooped subgraph need not be bipartite: Y=(6,6,4,3) has unlooped triangle (0,3),(1,2),(2,0).",
+   "status": "open"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "prop_etame_RIT_n3_carry_inequality"
+   ],
+   "id": "prop_etame_rit_n3b_minimal_wild_delete",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3b/m5_minimal/verify_all.py",
+   "name": "Minimal-wild deletion lemma: every inclusion-minimal wild divset has margin -2 for |X1|>=2; 14 minimal orbits in recorded data",
+   "refs": [],
+   "statement": "Lemma: let X be an inclusion-minimal wild divset. Then D(X) nonempty, vm>=1, every maximal monomial w has deg>=2, and deleting w keeps |X1|, decreases D by 1, keeps vm (h=0), and raises M by 2. Proof: maximal w is not a vertex; deleting it only deletes edges, vm decreases by h>=0; minimality gives M+2-(|X1|+1)h>=0; if h>=1 then <=M+1-(|X1|+1)<=-1 contradiction; hence M>=-2. For |X1|=3 M is even negative so M=-2; for |X1|=2 M in {-2,-1}; |X1|<=1 is never wild. Exact: among 2,348 wild S3-orbits in the union of source datasets (size<=20, degree<=4, boxes 4x4x4/5x4x3/5x3x3/4x4x3) there are exactly 14 inclusion-minimal wild orbits: T3={(i,j,0):i+j<=3} at m=10 (vm=4,M=-2, killed mod10 by coordinate sum (10,10,0)=0 vs 45=5 mod10), and 13 orbits at m=17 inside the degree<=3 simplex with degree profile (1,3,6,7), vm=6, M=-2 (killed by moment certificates mod17). Every recorded wild orbit contains one. All 2,348 orbits have moment/divisor-balance/cycle-boundary non-injectivity certificates: 1720 moment, 508 divbal, 4 divbal_all, 116 cand_cb. 2D: all 9,246 n1=2 downsets area<=25: 635 wild all contain T3, unique minimal T3; all 24,900 T3-free n1=2 shapes area<=50 and 43,846 area<=60 are tame.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_RIT_n3_book_families"
+   ],
+   "id": "thm_etame_rit_n3b_two_page_corner_bound",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m1_corner/sharp_families.py",
+   "name": "Unconditional two-page corner bound and new sharp families P_r, P_r^+",
+   "refs": [],
+   "statement": "Theorem: if X (|X1|=3) is contained in the union of two coordinate planes through 0, then C(X)<=floor(2 sqrt(m)-1), with no residue-injection hypothesis. Proof: 2D page column heights a_j,b_i with a=a0,b=b0, distinct height counts q,r, eps_A=1 iff a0>a1, eps_B similarly; |A|>=a+q(q-1)/2 and |A|>=2a+q(q-1)/2 when eps_A=0; m=|A|+|B|-min(a,b); C=q+r-eps_A-eps_B+eps_axis<=q+r; integer case split (C<=q+r-1; eps_A=eps_B=0; exactly one eps=1 with eps_axis=1) gives 4m>=(C+1)^2. Sharp families: B_r (m=r^2,C=2r-1, injection (1,r,r+1)), P_r with corners m=r^2+r+1,C=2r, injection (1,-(r+1),-r) mod m, and P_r^+=P_r union {(r+1,0,0)} with m=r^2+r+2,C=2r, same map formula; all r>=2. Gap: general 3D-supported residue-injective corner bound remains open.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_two_page_corner_bound"
+   ],
+   "id": "prop_etame_rit_n3b_corner_wall_m30",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3b/m1_corner/corner_ext.cpp",
+   "name": "Exact corner-bound wall through m=30 and larger-box controls",
+   "refs": [],
+   "statement": "Exact exhaustive enumeration (MacMahon totals matched for all m<=30): m=4..20 all |X1|=3 shapes tested for exact residue injection; injective counts 1,6,18,43,91,165,273,426,630,890,1269,1584,2142,2643,3615,4042,5181 for m=4..20, max corners 3,3,3,4,4,5,5,5,5,6,6,6,7,7,7,7,7; m=21..30 all shapes with C>floor(2sqrt(m)-1) tested and none injective (counts 111,328,985,2547,375,1095,3051,8043,20857,49695). Box controls: 4x4x3 (24,695 nonempty; 30 high-corner, none injective) and 5x4x3 (116,423; 89 high-corner, none injective). No counterexample to the corner bound.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_RIT_n3_corner_le_3"
+   ],
+   "id": "thm_etame_rit_n3b_c45_two_box_matching",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m8_c45/verify_lb2_and_targets.py",
+   "name": "Two-box complement matching lemma LB2 for c=4,5 and exact c=4,5 tameness wall",
+   "refs": [],
+   "statement": "Lemma 1: for corners w_i != w_j of a divset X and L the looped vertices, U=V\\L, there is a true matching in G(X) with #U-endpoints |U cap B_{w_i}| + E(i,j), E(i,j)=#{u in U cap B_{w_j}: u notin B_{w_i}, w_j-u notin B_{w_i}}, so vm(G(X))>=LB2(i,j)=|B_{w_i}|-2+|L\\B_{w_i}|+E(i,j). Proof: union of the nonfixed parts of the involutions pi_{w_i} (inside B_{w_i}) and pi_{w_j} (outside B_{w_i}); endpoint sets disjoint, U-endpoint counts exact. Corollary: max_{i!=j} LB2(i,j)>=ceil((m-4)/2) implies injection-free RIT. Exact: all 422,119 |X1|=3 shapes with c in {4,5} and |X|<=23 are tamely certified by explicit matching certificates (154,915 c=4; 267,204 c=5; 41+333 exact fallbacks; counts SHA-256 0984ea7a...). For |X|<=22 every c=4,5 shape satisfies 2vm>=|V|+2; exact min RIT margins 2 (c=4) and 0 (c=5); 2vm=|V|+2 for 159 labeled c=4 (30 corner types) and 78 c=5 (13 types). Greedy shortcut refuted at c=4 m=27 witness [(1,1,3),(0,2,0),(1,0,5),(3,0,2)] (greedy 11<12 needed, exact vm=14, margin 10); Delta<=c alone fails by abstract K_{1,4} with looped centre. General c=4,5 RIT remains open via LB2-geo.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_c45_two_box_matching"
+   ],
+   "id": "conj_etame_rit_n3b_LB2_geo",
+   "kind": "conjecture",
+   "lean": "research/etame-rit-n3b/m8_c45/verify_lb2_and_targets.py",
+   "name": "LB2-geo: for c=4,5 some ordered pair of corners has LB2(i,j)>=ceil((m-4)/2)",
+   "refs": [],
+   "statement": "Open: for every divset X in N^3 with |X1|=3 and c in {4,5} maximal monomials there exist distinct corners w_i,w_j with LB2(i,j)>=ceil((m-4)/2) (equivalently max LB2>=...). Verified exhaustively for all c=4,5 shapes |X|<=18 (49,679 shapes, min LB2-need 0), scaled staircases t<=30, five-permutation families N<=30, and 400 deterministic random antichains (coords<=15); for |X|<=23 RIT is certified directly without it.",
+   "status": "open"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_RIT_n3_size_le_20",
+    "thm_etame_RIT_n3_degree_le_4",
+    "thm_etame_RIT_n3_Yd_family"
+   ],
+   "id": "prop_etame_rit_n3b_audit_errata",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3b/m3_audit/audit_census.py",
+   "name": "Independent audit: no false theorem in etame-rit-n3; listed errata and gaps",
+   "refs": [],
+   "statement": "Independent audit of results/etame-rit-n3.md and member packages, with from-scratch enumerators/DP/bitset injection and a separate C degree<=4 RIT_m checker: all central finite claims match (198,832 downsets, 320 wild, all 320 wild_m20.json records, corner table m<=17, m=19->20 wall 336 maps 48x8+288x12, 161,421 degree<=4 / 12,521 wild / 2,241 orbits, 4x4x3 24,696/52 wild, degree<=3 2497/787/182, Y_d symbolic moment identities, m2 24 integrality certificates). Errata: (1) copied m2_e4 lacks verify_realization_scan.py and gen_by_size.py, so its advertised run_all.sh fails; restored copy passes (7538 injective, 7535 realizable, 3 exceptions; 374 S/458 models); (2) B values in m2 integrality certs are in {+-1,+-4,+-5}, not {4,5} (8 of 24 have |B|=1); (3) stale sentence 'Y_d non-injectivity not proved' contradicts Theorem 9; (4) m5 tested 14 values d=3..29, not 16; (5) X14 has 6 border monomials (3 suffice); (6) m7 RIT3.lean native_decide adds an auxiliary axiom, not clean #print axioms; (7) verify_walls.py did not assert exact 336 and 48/288; (8) two-corner lemma quotient-order sentence; (9) Y_d proof uses Lebesgue's theorem x^2+1=y^n as an external classical input.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "prop_etame_RIT_n3_carry_inequality",
+    "thm_etame_RIT_n3_corner_le_3",
+    "thm_etame_RIT_n3_book_families"
+   ],
+   "id": "thm_etame_rit_n3b_lean_m6",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m6_lean/RITAnalytic.lean:cycle_boundary_ineq",
+   "name": "Lean 4 formalization (m6 base): cycle-boundary, degree-bounded matching, c<=3 RIT, book B_r basics",
+   "refs": [],
+   "statement": "Lean 4.37.0 file RITAnalytic.lean (1669 lines, no sorry/admit, no native_decide, imports Mathlib only) proves with clean #print axioms [propext, Classical.choice, Quot.sound]: cycle_boundary_ineq (gcd(m,a.alpha)<=#{u in X:u+alpha notin X}); degree_bounded_matching_card (matching size >= |V|/(Delta+1) for finite simple graphs with no isolated vertices); c_le_3_RIT and c_le_3_margin_nonneg (injection-free RIT for 3-variable divsets with |X1|=3 and <=3 maximal monomials); bookP_card, bookP_injective, bookP_isDivset, bookP_corners (2r-1), bookP_n1 (=3), bookP_Dcount (=r^2-4) for the triangular book B_r (r>=2), with injection i+r j+(r+1)k mod r^2. Not in this file: exact vm(B_r), wild Y_d, simplex Minkowski obstruction.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3"
+   ],
+   "id": "check_etame_rit_n3b_package",
+   "kind": "example",
+   "lean": "research/etame-rit-n3b/run_all.sh",
+   "name": "Single-command reproduction package for etame-rit-n3b",
+   "refs": [],
+   "statement": "bash research/etame-rit-n3b/run_all.sh runs every integrated exact verifier package (m4 equality, m7 RIT_m, m2 cylinders, m5 minimal wild, m1 corner bound, m8 c=4,5, m3 audit core, m6 Lean compile) and checks saved counts/hashes/certificates; exact integer/rational arithmetic only in every certificate assertion; prints ALL ETAME-RIT-N3B CHECKS PASSED.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_two_page_corner_bound",
+    "thm_etame_rit_n3b_lean_m6"
+   ],
+   "id": "thm_etame_rit_n3b_lean_pr",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m1_lean_pr/PFamily.lean:PFam_card",
+   "name": "Lean 4 formalization of the unbalanced two-page family P_r: counts, injection, matching lower bound, margin >= 2",
+   "refs": [],
+   "statement": "Lean 4.37.0 files PFamily.lean and PFamMatching.lean on top of the m6 RITBase prove with clean #print axioms [propext, Classical.choice, Quot.sound] and no sorry/admit/native_decide: PFam_card (r^2+r+1), PFam_isDivset, PFam_n1=3, PFam_Dcount=r^2+r-3, PFam_corners=2r, PFam_injective for phi(i,j,k)=i-(r+1)j-rk mod r^2+r+1 (r>=2); explicit reflection matchings on weighted triangles: SMatch_card=(r^2+r-2)/2, exists_PFam_matching, PFam_vm_ge ((r^2+r-2)/2 <= vm(P_r)), PFam_margin_ge_two (margin>=2). Gap: exact vm upper bound / exact margin=2 not formalized; P_r^+ not formalized.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_RITm_window_simplex_Yd",
+    "thm_etame_rit_n3b_lean_m6"
+   ],
+   "id": "thm_etame_rit_n3b_lean_yd",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3b/m2_lean_yd/RITY.lean:Yd_vm",
+   "name": "Lean 4 formalization of wild family Y_d: exact vm=(q^2-4)/2 (q even), margin -2, moment sums",
+   "refs": [],
+   "statement": "Lean 4.37.0 file RITY.lean (salvaged from m2 of smy2bui35) proves with clean #print axioms [propext, Classical.choice, Quot.sound] and no sorry/admit/native_decide: Yd_card (q^2+1), Yd_isDivset, Yd_n1=3, Yd_Dcount=q^2-3, Yd_lower_matching, Yd_upper_bound, Yd_vm (vm(Y_d)=(q^2-4)/2 for q=2k, k>=2), Yd_margin=-2, and exact moment sum identities triSum_one, triSum_two, triSum_three. Gap: non-injectivity mod q^2+1 (moment elimination + Lebesgue x^2+1=y^n) not formalized; exact vm(B_r) in both parities not separately stated.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_RIT_n3_cyclic_obstructions",
+    "thm_etame_rit_n3b_lean_m6"
+   ],
+   "id": "prop_etame_rit_n3b_lean_simplex_partial",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3b/m3_lean_simplex_partial/Dev.lean:BD_convex",
+   "name": "Lean simplex ground: B_D convex and symmetric, cell volume/disjointness; Minkowski route not completed",
+   "refs": [],
+   "statement": "Lean 4.37.0 partial file Dev.lean proves BD_symm and BD_convex for the saturated difference body B_D={z in R^3: sum z_i^+<=D, sum z_i^-<=D}, measurableSet_cell, volume_cell_real, cell_disjoint, and multiset counting lemmas. The attempted cell-index injectivity file Dev3.lean does not compile (11 errors) and is not integrated. Not formalized: vol(B_D)=10D^3/3, the Minkowski inclusion/inequality, and finite D=2..5 non-injectivity; Mathlib has Minkowski's convex-body theorem in Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "conj_etame_RIT_n3_open",
+    "conj_etame_rit_n3b_L2",
+    "conj_etame_rit_n3b_LB2_geo",
+    "conj_etame_RIT_n3_corner_bound"
+   ],
+   "id": "conj_etame_rit_n3b_open",
+   "kind": "conjecture",
+   "lean": "research/etame-rit-n3b/run_all.sh",
+   "name": "Open problems after etame-rit-n3b",
+   "refs": [],
+   "statement": "Still open: general RIT/RIT_m for 3-variable downsets; corner bound C<=floor(2sqrt(m)-1) for residue-injective 3D-supported downsets (proved only for two-page support; exact through m=30); injection-free RIT for c=4,5 (proved c<=3; LB2-geo open; exact through m=23); Lemma L2 and even-cylinder RIT; equality classification beyond finite boxes (P_d and B_r infinite families known; c=3 equality m<=20, injective equality m<=16, c=4,5 near data m<=22); full Lean formalization of exact vm(B_r) in both parities, Y_d non-injectivity, the simplex Minkowski obstruction, and exact margin upper bounds for P_r; general minimal-wild classification (14 orbits in recorded data) and T3-free 2D tameness.",
+   "status": "open"
   }
  ]
 }
