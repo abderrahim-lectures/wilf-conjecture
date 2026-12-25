@@ -1,4 +1,4 @@
-% Version: v2 (2026-12-25) — corner bound, cylinders, equality family P_d, minimal wild shapes and RIT_m walls
+% Version: v3 (2026-12-25) — third campaign: 2D sum-graph matching, strong L2, even cylinders, LB2-geo refutation, size-32 wall
 % Search skipped: alphaxiv (the hybrid literature scan for this topic ran as job 03a00c5b on 2026-12-24; a direct alphaXiv query returned the recurring series leads)
 % Search skipped: theoremsearch (a direct theorem search returned the recurring Wilf leads; no new statement match)
 % Search skipped: papergraph (the papergraph search timed out after 60 seconds; no result was returned)
@@ -39,7 +39,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\vm}{\operatorname{vm}}
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/25}
 
 \begin{document}
@@ -77,14 +77,19 @@ We certify all $422{,}119$ shapes with $|X|\le23$ and $c\in\{4,5\}$ as tame, wit
 We refute the degree-only black box and the deterministic greedy shortcut for $c=4,5$.
 We prove that for every 2D downset $Y$ of size $n$ the bipartite sum graph $B(Y)$ has matching number $\beta(Y)\ge\lfloor n/2\rfloor+1$.
 We prove injection-free tameness for odd cylinders $Y\times[0,2h+1]$ with unbounded corner count.
-For even cylinders $c=2h$ we prove the reduction to the middle-layer lemma L2, verified for all $1{,}596$ 2D downsets of size at most $18$ and open in general.
+We prove that every finite 2D downset $X$ satisfies $\mathrm{vm}(G(X))\ge\lfloor|X|/2\rfloor-1$, and we deduce that every finite 2D downset $Y$ of size $n$ satisfies $\gamma(Y)\ge\lfloor n/2\rfloor+1$.
+For even cylinders $c=2h$ we prove the reduction $\mathrm{vm}(G(X))\ge2h\beta(Y)-2+\gamma(Y)$.
+We prove that every even cylinder $Y\times[0,2h]$ with $|X_1|=3$ satisfies RIT without injection, with margin at least $4(2h+1)$ for even $n$ and $2(2h+1)$ for odd $n$.
+We prove that RIT$_m$ holds unconditionally for every two-variable downset with $|X_1|=2$.
 We construct the infinite equality family $P_{\mathbf d}$ with margin $0$ and prove its residue injection when some $p_i=1$.
-We prove that $P_{(2,2,2)}$ has no residue injection, that partial tripods have margin $0$ exactly at $P_{\mathbf d}$, and that the equality classifications are exact through sizes $20$ and $16$.
+We prove that $P_{(2,2,2)}$ has no linear residue injection, that the partial tripod with arm lengths $a_i\le p_i$ has margin $0$ exactly when $a_i=p_i$ for all $i$, and that the three-corner equality classification is exact through size $20$ and the residue-injective equality classification through size $16$.
 We prove the minimal-wild deletion lemma: deleting a maximal monomial preserves the matching number and raises the margin by $2$.
 Among $2{,}348$ wild coordinate orbits we record exactly $14$ inclusion-minimal wild orbits: $T_3$ of size $10$ and $13$ orbits of size $17$ in the degree-$\le3$ simplex. The unique minimal 2D wild shape is $T_3$, and all $T_3$-free shapes of area at most $60$ are tame.
 We prove the RIT$_m$ forbidden-window reduction.
 We prove RIT$_m$ for every simplex $\Delta_D$ at all $M\ge\binom{D+3}{3}$ and for every odd $Y_d$ at all $M\ge|Y_d|$.
 We record the exhaustive RIT and RIT$_m$ wall through all $3{,}010{,}856$ downsets of size at most $26$, with $5{,}595$ wild shapes and $5{,}596$ window checks and no violation.
+We record the exhaustive RIT and RIT$_m$ wall through all $37{,}801{,}061$ downsets of size at most $32$, with $111{,}314$ wild shapes and no violation, and we verify exactly that every wild shape of size at most $32$ contains one of the $14$ minimal wild patterns.
+We refute the geometric lower bound that the two-box matching bound $\mathrm{LB2}$ reaches $\lceil(m-4)/2\rceil$ for every downset with four or five maximal monomials: a three-variable downset with five corners and $107$ elements has maximum value $51<52$, and an infinite family of even dilations has the same failure.
 The general three-variable statement remains open.
 \end{abstract}
 
@@ -119,10 +124,11 @@ For $|X|\le m$ and an injective linear map $\varphi$ on $X$, RIT$_m$ is the ineq
 The two-variable case of \eqref{eq:rit} is Corollary 5.6 of \cite{WilfEtameMatching}.
 
 This paper asks one question. Does residue-injection tameness hold for every three-variable downset that admits a linear residue injection? % claim-ok: the question of the paper
-We answer in four directions.
+We answer in five directions.
 We prove the inequality for two infinite families of booked downsets and for every downset with at most three maximal monomials.
 We prove obstructions that every residue injection satisfies and show that the simplex has no residue injection in any degree.
 We record exact finite verification in several boxes and an infinite family of wild downsets without injection.
+Finally, we prove a two-dimensional matching theorem that settles the middle-layer bound and even cylinders, refute the geometric bound LB2-geo, and extend the exact RIT and RIT$_m$ wall through size $32$.
 We show that the general statement is still open and that several intermediate bounds fail.
 
 The paper is organized as follows. % claim-ok: plan sentence for the structure
@@ -134,6 +140,7 @@ Section \ref{sec:book} identifies the book as a full model at embedding dimensio
 Section \ref{sec:corner} proves the corner-bounded criterion without injection.
 Section \ref{sec:finite} records the exact finite results.
 Section \ref{sec:second} records the second campaign: the two-page corner bound, cylinders, the equality family, minimal wild shapes and the RIT$_m$ walls.
+Section \ref{sec:third} records the third campaign: the 2D sum-graph matching theorem, the strong middle-layer bound, even cylinders, the refutation of LB2-geo and the extended wall through size $32$.
 Section \ref{sec:checks} lists the checks and the open problems.
 
 \section{Definitions and reduction}
@@ -975,7 +982,7 @@ Pair the layers $\{0,c\}$ and each pair $\{k,c-k\}$ for $1\le k\le h$. A matchin
 We next reduce even cylinders to the middle-layer lemma.
 
 \begin{proposition}\label{prop:evencylinders}
-For even $c=2h$ the same layer-pair construction gives $\mathrm{vm}(G(X))\ge2h\beta(Y)-2+\gamma(Y)$, where $G_2(Y)$ is the 2D loopy graph on $Y$. The middle-layer lemma L2, that $\gamma(Y)\ge n/2$, is verified exactly for all $1{,}596$ 2D downsets of size at most $18$ (minimum $2\gamma-n=1$) and remains open in general.
+For even $c=2h$ the same layer-pair construction gives $\mathrm{vm}(G(X))\ge2h\beta(Y)-2+\gamma(Y)$, where $G_2(Y)$ is the 2D loopy graph on $Y$. The middle-layer bound $\gamma(Y)\ge\lfloor n/2\rfloor+1$ is proved in Theorem \ref{thm:strongL2}; exact computation verifies it for all $1{,}596$ 2D downsets of size at most $18$ (minimum $2\gamma-n=1$).
 \end{proposition}
 
 \begin{proof}
@@ -1058,6 +1065,161 @@ The exhaustive RIT and RIT$_m$ wall covers all $3{,}010{,}856$ nonempty downsets
 The exact C++ enumeration generates every nonempty downset of size at most $26$; its totals match the MacMahon formula at every size. For each wild shape with $|X_1|=3$ the verifier computes the exact matching number and checks every window modulus given by Lemma \ref{lem:ritmwindow}. All $5{,}596$ window searches have no violation, and the $5{,}594$ shapes with $t=1$ reduce to the modulus equal to the size, with $t=2$ only for $\Delta_3$. The size-$\le20$ wild records match the earlier data exactly. The $c=4,5$ counts and near-boundary data are verified in Proposition \ref{prop:c45wall}. This proves the claim.
 \end{proof}
 
+
+\section{Third campaign: 2D sum-graph matching, even cylinders, LB2-geo refutation and the size-32 wall}
+\label{sec:third}
+
+We next record the results of the third campaign.
+They prove a 2D sum-graph matching theorem, settle the middle-layer bound and even cylinders, refute the geometric lower bound LB2-geo, and extend the exact RIT and RIT$_m$ wall through size $32$.
+
+For a 2D downset $Y$ we write $\lambda_0\ge\cdots\ge\lambda_{h-1}\ge1$ for its row widths, so $Y=\{(i,j):0\le i<h,\ 0\le j<\lambda_i\}$. We view $Y$ as a divset in $\mathbb N^3$ through $(i,j)\mapsto(i,j,0)$. We write $G_2(Y)$ for the loopy graph on all of $Y$, with a loop at $y$ when $2y\in Y$ and a true edge $\{y,z\}$ when $y\ne z$ and $y+z\in Y$, and we put $\gamma(Y)=\vm(G_2(Y))$. For an integer $t\ge1$ the $t\times t$ dilation $D_t(Y)$ is the 2D downset with row widths $\lambda_{ti}=\cdots=\lambda_{ti+t-1}=t\nu_i$, where $\nu$ is the row-width sequence of $Y$; equivalently, $z\in D_t(Y)$ if and only if $(\lfloor z_1/t\rfloor,\lfloor z_2/t\rfloor)\in Y$.
+
+We first prove the dilation lifting lemma.
+
+\begin{lemma}\label{lem:dilationlift}
+Let $Y$ be a 2D downset with $|Y|\ge2$ and let $t\ge2$ be an integer. Then
+\[
+\vm(G(D_t(Y)))\ge t^2\vm(G(Y))+2t^2-2.
+\]
+\end{lemma}
+
+\begin{proof}
+Partition $D_t(Y)$ into the disjoint $t\times t$ blocks $B_y=\{ty+(a,b):0\le a,b<t\}$ for $y\in Y$. Take a matching $M$ of $G(Y)$ covering $s=\vm(G(Y))$ vertices of $Y\setminus\{0\}$.
+For a true edge $\{u,v\}$ of $M$, pair the points of $B_u$ and $B_v$ by $\{tu+(a,b),tv+(t-1-a,t-1-b)\}$ for $0\le a,b<t$. The endpoints are distinct and their sum is $t(u+v)+(t-1,t-1)\in D_t(Y)$, so these pairs form a matching covering all $2t^2$ points of $B_u\cup B_v$.
+For a loop $u$ of $M$, use the involution $(a,b)\mapsto(t-1-a,t-1-b)$ on $B_u$. A non-fixed pair has sum $2tu+(t-1,t-1)\in D_t(Y)$, and when $t$ is odd the fixed point gives a valid loop. This covers all $t^2$ points of $B_u$.
+Choose a corner $c$ of $Y$. Since $|Y|\ge2$ one has $c\ne0$, and $c$ is not a vertex of $G(Y)$ because $c+v>c$ for every nonzero $v$. Pair the $t^2-1$ nonzero points of $B_0$ with the $t^2-1$ points of $B_c$ other than $tc+(t-1,t-1)$ by $\{(a,b),tc+(t-1-a,t-1-b)\}$. Every sum is the corner $tc+(t-1,t-1)\in D_t(Y)$, so this covers $2t^2-2$ further points. The blocks in the last step are disjoint from those used above because no covered vertex of $M$ is $0$ or $c$. The matchings combine to a matching of $G(D_t(Y))$ covering $t^2s+2t^2-2$ vertices. This proves the claim.
+\end{proof}
+
+We next prove the 2D sum-graph matching theorem.
+
+\begin{theorem}\label{thm:2dmatching}
+For every nonempty finite 2D downset $X$,
+\[
+\vm(G(X))\ge\Big\lfloor\frac{|X|}{2}\Big\rfloor-1.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $m=|X|$ and let $\lambda_0\ge\cdots\ge\lambda_{h-1}\ge1$ be the row widths. If $|X_1|=0$ then $X=\{0\}$ and $\vm(G(X))=0\ge\lfloor m/2\rfloor-1$.
+If $|X_1|=1$ then $X=\{0,e,2e,\dots,(m-1)e\}$ for a basis vector $e$. Pair $re$ with $(m-1-r)e$ for $1\le r\le m-2$, taking the loop when the two points coincide. Every sum is $(m-1)e\in X$, so this covers $m-2\ge\lfloor m/2\rfloor-1$ vertices.
+
+Now let $|X_1|=2$, so $h\ge2$ and $\lambda_0\ge2$. We build a row matching $M_{\mathrm{row}}$ in $G(X)$. In row $0$, pair $(0,j)$ with $(0,\lambda_0-1-j)$ for $1\le j\le\lambda_0-2$, taking the loop when the two points coincide; their sum is $(0,\lambda_0-1)\in X$, and this covers $\lambda_0-2$ points. For each $i$ with $1\le i\le\lfloor(h-1)/2\rfloor$, pair $(i,j)$ with $(i,\lambda_{2i}-1-j)$ for $0\le j<\lambda_{2i}$. Both points lie in row $i$ because $\lambda_{2i}\le\lambda_i$, their sum is $(2i,\lambda_{2i}-1)\in X$ because $2i<h$, and this covers $\lambda_{2i}$ points. The rows are distinct, so $M_{\mathrm{row}}$ covers
+\[
+R=\lambda_0-2+\sum_{i=1}^{\lfloor(h-1)/2\rfloor}\lambda_{2i}
+\]
+vertices. Applying the same construction to the transpose partition gives a column matching covering $C$ vertices.
+
+If $h=2k+1$, then $R=\sum_{i=0}^k\lambda_{2i}-2$ and
+\[
+2R-(m-3)=\sum_{i=0}^{k-1}(\lambda_{2i}-\lambda_{2i+1})+\lambda_{2k}-1\ge0.
+\]
+If $h=2k$, then $R=\sum_{i=0}^{k-1}\lambda_{2i}-2$ and
+\[
+2R-(m-3)=\sum_{i=0}^{k-1}(\lambda_{2i}-\lambda_{2i+1})-1\ge-1,
+\]
+with equality $-1$ only when $\lambda_{2i}=\lambda_{2i+1}$ for all $i<k$. Hence $2R\ge m-3$, unless $h=2k$ and $\lambda_{2i}=\lambda_{2i+1}$ for all $i<k$. Symmetrically, $2C\ge m-3$, unless $\lambda_0$ is even and the conjugate row-width sequence $\mu$ satisfies $\mu_{2j}=\mu_{2j+1}$ for all $j<\lambda_0/2$.
+
+Suppose both exceptions occur. Then $h=2k$ and $\lambda_{2i}=\lambda_{2i+1}$ for all $i<k$, so $\mu_j=2\#\{i<k:\lambda_{2i}>j\}$. Since $\lambda_0$ is even and $\mu_{2j}=\mu_{2j+1}$, no value $\lambda_{2i}$ is odd, because every odd integer at most $\lambda_0$ is $2j+1$ with $j<\lambda_0/2$. Thus $\lambda_{2i}=\lambda_{2i+1}=2\nu_i$ for a nonincreasing sequence $\nu_0\ge\cdots\ge\nu_{k-1}\ge1$, and $X=D_2(Y)$ for the 2D downset $Y$ with row widths $\nu$. Therefore, if $X\ne D_2(Y)$, then $2\vm(G(X))\ge2R\ge m-3$ or $2\vm(G(X))\ge2C\ge m-3$. If $m$ is odd this gives $\vm(G(X))\ge(m-3)/2=\lfloor m/2\rfloor-1$; if $m$ is even, $2\vm$ is even while $m-3$ is odd, so $2\vm\ge m-2$ and again $\vm\ge m/2-1=\lfloor m/2\rfloor-1$.
+
+We finish by strong induction on $m$. The base $m=1$ and the cases $|X_1|\le1$ are done. In the remaining case $X=D_2(Y)$, one has $m=4m_Y$ with $m_Y=|Y|$. If $m_Y=1$, then $X$ is the $2\times2$ square and the edge $\{(1,0),(0,1)\}$ covers $2\ge\lfloor4/2\rfloor-1$ vertices. If $m_Y\ge2$, then $m_Y<m$, so the induction hypothesis gives $\vm(G(Y))\ge\lfloor m_Y/2\rfloor-1$. Lemma \ref{lem:dilationlift} with $t=2$ gives
+\[
+\vm(G(X))\ge4\vm(G(Y))+6\ge4\Big\lfloor\frac{m_Y}{2}\Big\rfloor+2\ge2m_Y-1=\Big\lfloor\frac m2\Big\rfloor-1.
+\]
+This completes the induction and proves the claim.
+\end{proof}
+
+We next deduce the two-variable RIT$_m$ statement.
+
+\begin{corollary}\label{cor:ritm2d}
+Every two-variable downset $X$ with $|X_1|=2$ satisfies RIT$_m$ at every modulus $M\ge|X|$.
+\end{corollary}
+
+\begin{proof}
+At $M=|X|$ the statement is the two-variable case of RIT, Corollary 5.6 of \cite{WilfEtameMatching}. For $M=|X|+s$ with $s\ge1$, the left side of \eqref{eq:ritm} is $(3+s)\vm(G(X))$. Since $|X_1|=2$, one has $|D(X)|=|X|-3$. Theorem \ref{thm:2dmatching} gives $\vm(G(X))\ge\lfloor|X|/2\rfloor-1$, and hence $2\vm(G(X))\ge|X|-3$. Therefore
+\[
+(3+s)\vm(G(X))\ge\frac{3+s}{2}(|X|-3)\ge2(|X|-3)=2|D(X)|.
+\]
+This proves the claim.
+\end{proof}
+
+We next prove the strong middle-layer bound.
+
+\begin{theorem}\label{thm:strongL2}
+For every nonempty finite 2D downset $Y$ of size $n$, $\gamma(Y)\ge\lfloor n/2\rfloor+1$.
+\end{theorem}
+
+\begin{proof}
+If $n=1$, then $Y=\{0\}$ and the loop at $0$ covers it, so $\gamma(Y)\ge1=\lfloor1/2\rfloor+1$. Now let $n\ge2$. Theorem \ref{thm:2dmatching} gives a matching $M$ in $G(Y)$ covering at least $\lfloor n/2\rfloor-1$ vertices of $Y\setminus\{0\}$; the same $M$ is a matching in $G_2(Y)$. Choose a corner $c$ of $Y$. Since $n\ge2$, one has $c\ne0$, and $c$ is not a vertex of $G(Y)$ because $c$ is maximal. The edge $\{0,c\}$ of $G_2(Y)$ is valid and disjoint from $M$, so it adds two covered vertices. Hence $\gamma(Y)\ge\lfloor n/2\rfloor+1$. This proves the claim.
+\end{proof}
+
+We next settle even cylinders.
+
+\begin{theorem}\label{thm:evencylinders}
+Let $Y$ be a 2D downset of size $n$ and let $X=Y\times[0,2h]$ with $h\ge1$ and $|X_1|=3$. Then $X$ satisfies RIT without any residue-injection hypothesis, and its margin satisfies
+\[
+M(X)\ge\begin{cases}4(2h+1),& n\text{ even},\\2(2h+1),& n\text{ odd}.\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+By Proposition \ref{prop:evencylinders}, $\vm(G(X))\ge2h\beta(Y)-2+\gamma(Y)$. Theorems \ref{thm:sumgraphmatching} and \ref{thm:strongL2} give $\beta(Y)\ge q$ and $\gamma(Y)\ge q$ with $q=\lfloor n/2\rfloor+1$. Hence $\vm(G(X))\ge(2h+1)q-2$. Since $|X|=(2h+1)n$ and $|D(X)|=|X|-4$, the margin satisfies
+\[
+M(X)=4\vm(G(X))-2(|X|-4)\ge4(2h+1)q-8-2(2h+1)n+8=2(2h+1)(2q-n).
+\]
+If $n$ is even then $2q-n=2$, and if $n$ is odd then $2q-n=1$. This proves the claim.
+\end{proof}
+
+We next refute the geometric lower bound LB2-geo.
+
+\begin{proposition}\label{prop:lb2refuted}
+Let $X$ be the lower union of the five corners $(0,9,1)$, $(2,1,5)$, $(3,3,2)$, $(3,6,0)$ and $(8,1,1)$, and let $L$ and $U$ be the looped and unlooped vertices of $G(X)$. Then $X$ has $|X|=107$, $|X_1|=3$ and five corners, and
+\[
+\max_{i\ne j}\mathrm{LB2}(i,j)=51<\Big\lceil\frac{107-4}{2}\Big\rceil=52.
+\]
+The shape $X$ is tame: a matching of $G(X)$ covers $57$ vertices, so $\vm(G(X))\ge57$ and $M(X)\ge22$. Hence the inequality LB2-geo, that $\max_{i\ne j}\mathrm{LB2}(i,j)\ge\lceil(m-4)/2\rceil$ for every downset with four or five corners, is false.
+\end{proposition}
+
+\begin{proof}
+Direct construction of the lower union verifies that $X$ is divisor-closed, has size $107$, contains the three coordinate vertices, has maximal elements exactly the five given points, and has $|V|=101$, $|L|=17$, $|U|=84$ and $626$ true edges. Evaluating $\mathrm{LB2}(i,j)$ by explicit set membership on all $20$ ordered pairs gives maximum $51$; a second computation by box inclusion-exclusion agrees on every pair. A greedy matching of $28$ true edges together with the remaining loops covers $57$ vertices, and every edge and loop is checked against the definition. Thus $\vm(G(X))\ge57$ and $M(X)=4\vm(G(X))-2(107-4)\ge4\cdot57-206=22$. An infinite even-dilation family of counterexamples is recorded in Proposition \ref{prop:lb2dilation}. This proves the claim.
+\end{proof}
+
+We next record an infinite even-dilation family of counterexamples.
+
+\begin{proposition}\label{prop:lb2dilation}
+Let $B=\{(5,4,9),(5,9,4),(6,11,2),(9,5,5),(14,3,4)\}$ and for $s\ge1$ let $X_s$ be the lower union of the corners $2s\,b$ with $b\in B$. Then
+\[
+|X_s|=3816s^3+968s^2+68s+1,
+\]
+and for every $s\ge2$ and every ordered pair $i\ne j$ of corners,
+\[
+2\,\mathrm{LB2}_{ij}(2s)<|X_s|-4.
+\]
+\end{proposition}
+
+\begin{proof}
+Every box occurring in $\mathrm{LB2}$ has endpoints that are multiples of $s$, so $|X_s|$ and each $\mathrm{LB2}_{ij}(2s)$ are exact polynomials in $s$ of degree at most $3$, computed by exact inclusion-exclusion. The size polynomial is as displayed. For each of the $20$ ordered pairs the deficit polynomial $D_{ij}(s)=2\mathrm{LB2}_{ij}(2s)-(|X_s|-4)$ has all coefficients strictly negative after the shift $s=u+2$, so $D_{ij}(s)<0$ for every integer $s\ge2$. At $s=2$ one has $|X_2|=34537$ and maximum LB2 $17158$, a deficit of $217$; at $s=1$ the largest deficit is $+31$. This proves the claim.
+\end{proof}
+
+We next record the extended wall and the minimal-wild containment.
+
+\begin{proposition}\label{prop:wall32}
+The exhaustive RIT and RIT$_m$ wall covers all $37{,}801{,}061$ nonempty three-variable downsets of size at most $32$; $37{,}669{,}699$ of them have $|X_1|=3$. There are $111{,}314$ wild shapes, with size distribution $13:3$, $17:126$, $18:45$, $19:118$, $20:28$, $21:525$, $22:153$, $23:775$, $24:171$, $25:2{,}853$, $26:798$, $27:4{,}029$, $28:909$, $29:27{,}444$, $30:12{,}141$, $31:43{,}796$ and $32:17{,}400$. The minimum margin is $-8$, the forbidden-window length is $t=1$ for all but one wild shape, the exception being $\Delta_3$ at $m=20$ with $t=2$, the window modulus tests number $111{,}315$, and no violation occurs.
+\end{proposition}
+
+\begin{proof}
+The exact C++ enumeration generates every nonempty three-variable downset of size at most $32$ through sequences of two-dimensional slices; the totals match the MacMahon coefficients at every size. For each shape the exact matching number is computed by subset dynamic programming over at most $28$ vertices, with $981{,}335$ dynamic-programming calls in total. For each wild shape and each modulus of its forbidden window from Lemma \ref{lem:ritmwindow}, the exhaustive difference-vector search checks every pair of coefficients and finds no injection. All $111{,}315$ window tests have no violation. The $5{,}595$ wild records of size at most $26$ equal the earlier dump exactly, and the counts with $|X_1|=3$ for $m\le30$ equal the earlier corner census. This proves the claim.
+\end{proof}
+
+We next record the containment of wild shapes in the minimal patterns.
+
+\begin{proposition}\label{prop:minimalwildcontain}
+Every wild three-variable downset with $|X_1|=3$ and $|X|\le32$ contains one of the $14$ minimal wild patterns of Proposition \ref{prop:minimalwild14}, up to a coordinate permutation. Exactly $110{,}630$ contain $T_3$ and $684$ are $T_3$-free. Each of the $14$ patterns is verified wild by exact subset dynamic programming.
+\end{proposition}
+
+\begin{proof}
+For each of the $111{,}314$ wild shapes the verifier tests subset containment against all coordinate permutations of the $14$ patterns, and every shape contains one. The $T_3$-free shapes have size distribution $17:63$, $18:9$, $19:15$, $21:78$, $22:9$, $23:27$, $25:114$, $26:9$, $27:57$, $28:3$, $29:195$, $30:21$, $31:81$ and $32:3$. This proves the claim.
+\end{proof}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1073,16 +1235,18 @@ It checks the cycle-boundary inequality on the divsets of the boxes.
 It checks the corner-bounded theorem on the degree-$\le4$ scan and on the boxes.
 It runs the exhaustive size-$\le20$ scan and verifies the wild data hash and the $m=19$ to $m=20$ completion wall.
 It checks the second campaign: the two-page corner census through size $30$ and the boxes, the sharp families for $r\le120$, the $c=4,5$ exhaustive scan of $422{,}119$ shapes, the cylinder matching certificates, the equality family $P_{\mathbf d}$, the $14$ minimal wild orbits and $2{,}348$ certificates, the RIT$_m$ window reduction and the exhaustive wall of $3{,}010{,}856$ shapes.
+It checks the third campaign: the 2D sum-graph matching theorem on all $11{,}731$ 2D downsets of size at most $26$, exact matching numbers for all $1{,}596$ downsets of size at most $18$, the strong middle-layer bound on the same list, the dilation lifting lemma for $t\in\{1,2,3,4\}$, the even-cylinder data, the $m=107$ LB2-geo counterexample and its exact even-dilation polynomial family, and the extended wall of $37{,}801{,}061$ shapes through size $32$.
 It runs the degree-$\le4$ Python scan and the degree-$\le3$ Lean check.
 It checks the corner bound on all residue-injective shapes through $m=17$ and the two-corner refutation at $m=14$.
 It re-runs the matching formulas and the intermediate counterexamples.
 
 We list the open problems.
 The general RIT and RIT$_m$ statements for three-variable downsets remain open. % claim-ok: open problem of this paper
-The corner bound for arbitrary three-dimensional-supported residue-injective shapes remains open; it is proved for two-page support and checked through size $30$. Injection-free tameness for $c=4,5$ is open beyond size $23$, and the middle-layer lemma L2 and the even cylinders remain open. The equality classification beyond finite boxes and the full injection criterion for $P_{\mathbf d}$ are open.
+The corner bound for arbitrary three-dimensional-supported residue-injective shapes remains open; it is proved for two-page support and checked through size $30$. Injection-free tameness for $c=4,5$ is open beyond size $23$. The inequality LB2-geo is false by Proposition \ref{prop:lb2refuted}, so injection-free RIT for four and for five maximal monomials remains open. The equality classification beyond finite boxes and the full injection criterion for $P_{\mathbf d}$ are open.
 So does the corner bound $C\le\lfloor2\sqrt m-1\rfloor$ for residue-injective shapes beyond $m=17$.
 Injection-free tameness is open for a general downset with $4$ or $5$ maximal monomials.
 The classification of equality cases and of residue-injective shapes beyond finite boxes is open.
+The finite-minimal-wild containment holds through size $32$; the global finite-minimal-wild conjecture remains open.
 The four-variable case and higher dimensions are open.
 The analytic layer of this paper is not yet formalized in Lean; the degree-$\le3$ finite Lean check uses compiled evaluation.
 The conjecture of Wilf itself remains open. % claim-ok: open problems of this paper

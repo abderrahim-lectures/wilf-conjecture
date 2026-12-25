@@ -50,3 +50,4 @@ Standalone checkers for the finite computations recorded in the papers: exact ra
 - `wilf-etame-rit-n3/v1/`: Paper 33 v1. Residue-injection tameness for three-variable downsets: `bash research/etame-rit-n3/run_all.sh` from the directory (prints `ALL ETAME-RIT-N3 CHECKS PASSED`), covering the book families, obstructions, exhaustive size-`<=20` and degree-`<=4` scans, four boxes, and supplementary member packages.
 
 - `wilf-etame-rit-n3/v2/`: Paper 33 v2. Second campaign with exact certificates and verifiers (`bash verify.sh` from the directory, prints `V2_VERIFY_PASSED`).
+- `wilf-etame-rit-n3/v3/`: Paper 33 v3. Third campaign: 2D sum-graph matching, strong middle-layer bound, even cylinders, LB2-geo refutation and the size-32 wall (`bash verify.sh` from the directory, prints `V3_VERIFY_PASSED`; `RUN_M4_SCAN=1 bash verify.sh` also reruns the full C++ scan).
