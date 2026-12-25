@@ -1,27 +1,44 @@
 # Lean library for Wilf's conjecture
 
-This directory holds the Lean 4 library `NumericalSemigroup` that formalizes the definitions and the finite and algebraic steps of the series. It builds with Lean v4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0; the pins are in `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`. The standalone native Lean checks (no Mathlib) are under `lean/native/`.
+This directory holds the Lean 4 library `NumericalSemigroup` that formalizes the definitions and the finite and algebraic steps of the series. It builds with Lean v4.37.0, Mathlib v4.37.0 and TauCeti v4.37.0; the pins are in `lakefile.toml`, `lean-toolchain` and `lake-manifest.json`. The standalone native Lean checks (no Mathlib) are under `lean/native/`.
 
 ## Build
 
 ```
 cd lean
-lake exe cache get   # downloads the Mathlib oleans for v4.36.0
+lake exe cache get   # downloads the Mathlib oleans for v4.37.0
+ulimit -s unlimited  # recommended for the large Depth5Formal.lean file
 lake build
 ```
 
-The default target `NumericalSemigroup` imports every module in `NumericalSemigroup.lean`, including the `MacaulayReal/` files. The full build completes with exit status 0.
+The default target `NumericalSemigroup` imports every module in `NumericalSemigroup.lean`, including the `MacaulayReal/` files. A fresh `lake build` compiles the library and the imported paper modules from source with Lean v4.37.0.
 
 ## Files
 
-- `NumericalSemigroup.lean`: the root module; it imports all library files.
-- `NumericalSemigroup/*.lean`: the library, including the `MacaulayReal/` directory, `Kunz.lean` and `K9Reduction.lean` (the K = 9 non-forced reduction lemmas of Paper 15).
+- `NumericalSemigroup.lean`: the root module; it imports the base library and the formalized paper modules that are part of the default target.
+- `NumericalSemigroup/*.lean`: the base library, including the `MacaulayReal/` directory, `Kunz.lean` and `K9Reduction.lean` (the K = 9 non-forced reduction lemmas of Paper 15).
 - `NumericalSemigroup/Kunz.lean`: Kunz coordinates built on TauCeti's `aperySet` and `IsNumericalSemigroup`: `aperyElem_eq`, `mem_iff_kunz_le` (reconstruction), `kunz_zero`, `one_le_kunz`, the two Kunz inequalities `kunz_add_le` and `kunz_add_carry`, and `kunz_injective`.
+- Formalized paper modules, all under `NumericalSemigroup/`:
+  - Paper 1 `wilf-depth4-concentrated`: `Depth4Concentrated.lean`.
+  - Paper 2 `wilf-depth4-examples`: `EF43.lean`.
+  - Paper 3 `wilf-depth5`: `Depth5Formal.lean`.
+  - Paper 4 `wilf-n2`: `N2Paper4.lean`.
+  - Paper 5 `wilf-general-profiles`: `Paper5*.lean`, `Q6*.lean`, `Q7*.lean`, `M3*.lean`, `M4*.lean`, and the auxiliary `GeneralProfile*.lean` modules. The generated arrays `Q7Block_000.lean` to `Q7Block_335.lean`, `Q7Assembly.lean`, `Q7Coverage.lean` and `Q7Checker.lean` sit at this directory's top level (`lean/`).
+  - Paper 28 `wilf-cross-domain-obstructions`: `Paper28*.lean`.
+  - Paper 29 `wilf-positioned-semigroups`: `Paper29*.lean`.
+  - Paper 30 `wilf-monomial-apery`: `Paper30*.lean`.
+  - Paper 31 `wilf-universal-genus`: `Paper30Census*.lean` dependencies and `Paper31*.lean`.
+  - Paper 32 `wilf-etame-matching` (partial formalization): `Paper32Core.lean`, `Paper32Residue.lean`, `Paper32DivsetEasy.lean`, `Paper32Audit.lean`, `Paper32AuditMore.lean`, `Paper32Capping.lean`.
+  - Standalone `NSFormal` API (Formalization III): `NumericalSemigroup/NSFormal/{Core,Basic,Levels,Identities,AperyKunz,Duality,Gap,SpecialCases}.lean`; `SpecialCases.lean` carries 18 public theorems on the standalone API.
 - `CheckAxioms.lean`, `CheckAxiomsFull.lean`, `CheckGeneralQ4.lean`: axiom checks for named theorems.
-- Lean certificate files cited in `axiom-path.json` under `research/` and `.ultramath/` are kept at the cited paths in the repository root. These 89 standalone files are an archive, not part of the `lake build`: 57 compile on their own; 26 import sibling files with no project set up for them; 3 were not ported to Lean v4.36; 3 re-declare names already in the library. The Lean band-table files cited by Paper 11 are in this archive, not in the library.
+- Lean certificate files cited in `axiom-path.json` under `research/` and `.ultramath/` are kept at the cited paths in the repository root. These standalone files are an archive, not part of the `lake build`. The Lean band-table files cited by Paper 11 are in this archive, not in the library.
+
+Paper 32 `wilf-etame-matching` is partially formalized: six root modules above compile with 738 declarations and 14 of 48 labels delivered; the remaining labels are pending in the OMM formalization project.
+
+The paper modules listed above are root files: each is compiled directly by its formalization verifier in the OMM project (`bash research/formalization-paper<N>/verify.sh`), and only `Depth4Concentrated`, `Depth5Formal` and `N2Paper4` are imported by `NumericalSemigroup.lean`. This keeps the default `lake build` bounded while every module of every completed formalization is published.
 
 ## Reading the proofs
 
 The axiom checks report only `propext`, `Classical.choice` and `Quot.sound`; no declaration depends on `sorryAx`.
 
-The library was written for Lean v4.35.0. The port to v4.36.0 changes: carriers are written `{n | ...}` because `Set` is a structure from Mathlib v4.36.0; the case name of `Nat.strong_induction_on` is `ind`; `Finsupp.finset_sum_apply` becomes `Finset.sum_apply'`; `high_rho_H_pos` has a heartbeat budget; and one set argument in `MvPolynomialMacaulay.lean` is explicit.
+The library was written for Lean v4.35.0 and has been ported forward to v4.37.0. The port changes: carriers are written `{n | ...}` because `Set` is a structure from Mathlib v4.36.0; the case name of `Nat.strong_induction_on` is `ind`; `Finsupp.finset_sum_apply` becomes `Finset.sum_apply'`; in `ValueBand.lean` the condition of `Finsupp.single_apply` is written in the Mathlib v4.37.0 argument order; `high_rho_H_pos` has a heartbeat budget; and one set argument in `MvPolynomialMacaulay.lean` is explicit.

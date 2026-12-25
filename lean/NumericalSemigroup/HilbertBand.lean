@@ -179,7 +179,7 @@ theorem finrank_eq_card_leadSet (W : Submodule K (ι →₀ K)) :
       rfl
     have hcoeff := Finsupp.ext_iff.mp hsum' jmax.1
     have hcoeff_sum : (∑ j : S, g j * ((v j : W) : ι →₀ K) jmax.1) = 0 := by
-      simpa [Finset.sum_apply'] using hcoeff
+      simpa [Finset.sum_apply, Finsupp.smul_apply] using hcoeff
     have hsingle : (∑ j : S, g j * ((v j : W) : ι →₀ K) jmax.1) =
         g jmax * ((v jmax : W) : ι →₀ K) jmax.1 := by
       apply Finset.sum_eq_single jmax

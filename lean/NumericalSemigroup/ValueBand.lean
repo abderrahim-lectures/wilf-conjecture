@@ -97,10 +97,10 @@ lemma evalGood_apply {s : ℕ} (gen : Fin s → ℕ) (Good : ℕ → Finset ℕ)
           · simp
           · intro b hb hba
             rw [Finsupp.single_apply]
-            exact if_neg (Ne.symm hba)
+            exact if_neg hba
           · intro hnot
             exact absurd (by simp) hnot
-        · rw [Finsupp.single_apply, if_neg hν]
+        · rw [Finsupp.single_apply, if_neg (Ne.symm hν)]
           symm
           apply Finset.sum_eq_zero
           intro b hb
@@ -108,7 +108,7 @@ lemma evalGood_apply {s : ℕ} (gen : Fin s → ℕ) (Good : ℕ → Finset ℕ)
           have hba : b ≠ a := by
             intro hba; subst hba; exact hν hb.2
           rw [Finsupp.single_apply]
-          exact if_neg (Ne.symm hba)
+          exact if_neg hba
       · simp only [h, hνg, if_true, if_false]
         rw [Finsupp.single_apply]
         exact if_neg (by intro hν; exact hνg (hν ▸ h))
@@ -120,7 +120,7 @@ lemma evalGood_apply {s : ℕ} (gen : Fin s → ℕ) (Good : ℕ → Finset ℕ)
         have hba : b ≠ a := by
           intro hba; subst hba; exact h (hb.2 ▸ hνg)
         rw [Finsupp.single_apply]
-        exact if_neg (Ne.symm hba)
+        exact if_neg hba
       · simp [h, hνg]
 
 lemma mulVar_apply_addUnit {s d : ℕ} (i : Fin s) (f : V K s d) (a : MonD s d) :
@@ -237,7 +237,7 @@ lemma range_evalGood {s : ℕ} (gen : Fin s → ℕ) (Good : ℕ → Finset ℕ)
       · rw [Finset.sum_eq_single ν]
         · simp
         · intro b hb hne
-          exact if_neg hne
+          exact if_neg (Ne.symm hne)
         · intro hnot
           exact absurd hν hnot
       · have hzero : x ν = 0 := by
@@ -250,7 +250,7 @@ lemma range_evalGood {s : ℕ} (gen : Fin s → ℕ) (Good : ℕ → Finset ℕ)
         intro b hb
         have hnb : b ≠ ν := by
           intro h; subst h; exact hν hb
-        exact if_neg hnb
+        exact if_neg (Ne.symm hnb)
     rw [hxsum]
     apply Submodule.sum_mem
     intro ν hν

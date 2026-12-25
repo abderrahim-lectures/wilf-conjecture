@@ -111,3 +111,6 @@ import NumericalSemigroup.BoolTruncationArchive
 
 import NumericalSemigroup.K9Reduction
 import NumericalSemigroup.T35Audit
+import NumericalSemigroup.Depth4Concentrated
+import NumericalSemigroup.Depth5Formal
+import NumericalSemigroup.N2Paper4
