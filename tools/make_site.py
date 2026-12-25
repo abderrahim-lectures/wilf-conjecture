@@ -314,7 +314,7 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    r"**Wilf's conjecture itself — what is needed and how close we are:** no proof and no counterexample. The axiom path has 1,687 nodes (970 proved, 572 checked, 49 refuted, 61 cited, 34 open, 1 missing), and 1,428 nodes carry a Lean reference; the repository holds 118 Lean files. What is needed: a proof, or an exact counterexample, for Wilf's conjecture itself. The axiom path marks one missing node, the completion inequality $p_q(S)(|L(S)|-q(S))\ge-W_0(S)$ for every numerical semigroup with $W_0(S)<0$. The identity $qW=|L|W_0-(|L|-q)(n|L|-c)$ makes this inequality equivalent to $W\ge0$, so it is the conjecture. Every other input is a Lean declaration in the final conditional theorem. How close: any counterexample must have $n\ge5$, $q\ge26$ or $|L|\ge3q$, $p_q\ge1$ and $a_e\le2g$; the proved ranges cover $|L|\le3q-1$ for every $q\ge2$, $|L|\le19$ at every depth, the direct Kunz box $7\le q\le8$, $m\le39$ and $7\le q\le9$, $m\le38$ or $q=10$, $m\le37$, $|L|\le3q+36$ for $q\ge41$, the combined frontier through depth 18, $W_0\ge B_q(n)$ through depth 28 for every profile, $94$ of the $148$ Farey exception profiles, with $|L|\ge2q+53$ at $19\le q\le25$, the class $a_e=2g+1$ is excluded, and every minimal-depth counterexample has $|L|\ge41,40,43,43$ at $q=4,5,6,7$, $|L|\ge46,49,53$ at $q=8,9,10$ and $|L|\ge54$ for $q=9$ with $p_q=1$ (Papers 12 v20, 15 v22, 20 v11, 21 v14).",
+    r"**Wilf's conjecture itself — what is needed and how close we are:** no proof and no counterexample. The series records 1,687 statements (970 proved, 572 checked, 49 refuted, 61 cited, 34 open, 1 missing), and 1,428 carry a Lean reference; the repository holds 118 Lean files. What is needed: a proof, or an exact counterexample, for Wilf's conjecture itself. The one missing statement is the completion inequality $p_q(S)(|L(S)|-q(S))\ge-W_0(S)$ for every numerical semigroup with $W_0(S)<0$. The identity $qW=|L|W_0-(|L|-q)(n|L|-c)$ makes this inequality equivalent to $W\ge0$, so it is the conjecture. Every other input is a Lean declaration in the final conditional theorem. How close: any counterexample must have $n\ge5$, $q\ge26$ or $|L|\ge3q$, $p_q\ge1$ and $a_e\le2g$; the proved ranges cover $|L|\le3q-1$ for every $q\ge2$, $|L|\le19$ at every depth, the direct Kunz box $7\le q\le8$, $m\le39$ and $7\le q\le9$, $m\le38$ or $q=10$, $m\le37$, $|L|\le3q+36$ for $q\ge41$, the combined frontier through depth 18, $W_0\ge B_q(n)$ through depth 28 for every profile, $94$ of the $148$ Farey exception profiles, with $|L|\ge2q+53$ at $19\le q\le25$, the class $a_e=2g+1$ is excluded, and every minimal-depth counterexample has $|L|\ge41,40,43,43$ at $q=4,5,6,7$, $|L|\ge46,49,53$ at $q=8,9,10$ and $|L|\ge54$ for $q=9$ with $p_q=1$ (Papers 12 v20, 15 v22, 20 v11, 21 v14).",
     r"**The shallow target $W_0(S)\ge -p_q(S)$ and three open inequalities (Paper 27 v9):** the remaining target cases have $q\ge4$, $n\ge3$, $s\ge2$, $n<s$, $W_0<0$ and $|W_0|>p_q$, with $h\ge4$, and lie outside the diagonal, the two slices, the special families and the $h\le3$ slice; version 9 closes the $h=4$ slice, the whole $T=0$ slice, the boundary $D=q-2$ and the diagonal complement threshold, and leaves $h\ge5$ with $T>0$, $D\ge q-1$ and the shape $(1,1,2)$ of $E_0$ open; the equality $W_0=-p_q$ is conjectured to occur exactly when $e=2$ and $p_q=0$; the shifted family is settled; and Wilf equality with $e<m$ is reduced to $e=n=4$, $p_q=0$, $q\ge4$, $\Delta\ge q+3$, $s\ge5$ and $m\ge9$. The three open inequalities are $eD_q\ge qs$, the criterion $q\alpha_q\le eD_\alpha+q(n-1)+\rho$, and the downset inequality for proper ideals; the cases $E_0=1$, $r=m$ and almost symmetric $S$ are proved, and the $\delta=2$ pairs with $W\ge0$ are settled. Version 8 proves $C(S)\ge0$, unconditional $G$-margin ranges, the refined witness-pair bound, equality exclusion through $\Delta\le q+7$ and the strict $S4$ bound for $E_0=1$. Paper 27 proves the exact logical implications, partial cases and the scalar corrections that make each implication hold.",
     r"**Corrected general-profile bound beyond depth twenty-eight:** proved for every profile at every depth at most $28$ (Paper 12 v20); all depths $q\ge29$ are open. The Boolean truncation-defect condition is classified for every $q\ge4$ and every $n\ge2$ (Paper 12 v20): for $n\ge5$ it holds exactly as in Theorem thm:boolclass, and it fails for $n=2,3,4$ at every $q\ge4$. At $q=9$ the profile $(1,2,0^6)$ has exact all-$m$ minimum $-1$; at $q=4$, $n=4$ the profile $(3,1,0)$ has minimum $4$; all depth-3 profiles with $n=4,5,6$ are settled; 94 of the 148 Farey exception profiles are proved, leaving 54. Still open: the all-$m$ support minima at $q=4,5,7$ for $n=3$, at $q=5,6,7$ for $n=4$, the $q=10$ profiles with $n=4$ (exact LP lower bounds only); the support-$\{1,2\}$ minima for $n\ge5$ and the $n=3$ minima at $q\ge11$; the remaining 54 non-concentrated Farey exception profiles; the inequality $W_0-\rho\ge H(q,n)$ for $q\ge13$; the nonattainment of $B_q(n)$ for $q>150$; and the support-$\{1,2\}$ conjecture with $p_2\ge1$.",
     r"**Sharp profile-dependent constant and realisability:** the sharp constant for general profiles at $q\ge10$, the residual type-I signatures at $q=4$ with $n\ge13$ (the exact $n=16$ screen leaves $82$ residual rows), the surviving $q=5$ ($|L|\ge40$) and $q=6$ ($|L|\ge43$) rows, the fixed-profile minimum of $W_0$ on support-$\{1,2\}$, and the support-$\{1,2\}$ sharp constant.",
@@ -374,7 +374,7 @@ RANGES = [
 MILESTONES = [
     r"**December 19–20, 2026.** Depth four: Paper 1 (concentrated bound) and Paper 2 (Conjecture 4.3 refuted).",
     r"**December 20, 2026.** Papers 3–11 added: depth-five sharp bound, the $n=2$ theorem, depths 5–7 for all profiles, depth 8 for all profiles and the corrected concentrated bound, near-miss truncation, the band bound, top-heavy near-misses and the sparse range $4\le q\le25$, the depth-four classification and Region-B family, the strict band bound and the sparse range $q\ge12$, $|L|\le2q+12$.",
-    r"**December 21, 2026.** Papers 12–15 added: depth ten for every $n$ and the strong-failure threshold $\rho_{\min}=1$; the sparse range to depth 40; the depth-four bound for every profile; top-heavy exclusion at $q=5$ and $q=6$. Papers 16–18 added: incidence algebras of the Apéry poset, homology and tangent cones, and realisability of Apéry levels. Paper 16 updated to v2 with cycle-rank bounds, Möbius moments, realisability and the refutation of the Möbius-defect conjecture. Later updates: the corrected bound at depths 13–15 (Paper 12 v7); $|L|\ge27$ at $q=5$ and $|L|\ge31$ at $q=6$ with the Kneser-screen correction and infinite formal top-heavy signatures (Paper 15 v3); $|L|\le2q+37$ at $q\ge26$ and $|L|\le3q+6$ at $q\ge41$ (Paper 20 v2); the exact band minimum and strict non-attainment at depths 11–12 (Paper 11 v4); asymptotic sharpness of $B_q(n)$ on support-$\{1,2\}$ profiles (Paper 18 v3); depth-13 non-compression, duplications and symmetric classes (Paper 17 v3); and the sharp clean-allocation bound $p_4\ge3K-3$ (Paper 10 v2). Latest: $|L|\ge31$ at $q=5$ and $|L|\ge33$ at $q=6$ by the Hilbert--Macaulay LP obstruction and ten excluded cells (Paper 15 v4); the sharpened $e<m$ type bound and Wilf for $|L|\le19$ (Paper 19 v2); the unbounded Cisto drop, Ap\'ery multiplicity bound, Frobenius duality, defect criterion and corrected $p_q=1$ frontier (Paper 21 v2). Latest: the large-$C$ frontier $|L|\le2q+50$ at $q\ge26$, $|L|\le19$ at every depth, the middle-depth bound $|L|\le3q+6$ for $q\ge26$, the dominance-failing bound $|L|\le\lfloor(7q-7)/2\rfloor$ at $q\ge41$, the finite bounds at $q=41$ and $42\le q\le50$, and the sharper positive-target bound with the $p_q=1$ frontier exclusion (Paper 20 v3). The axiom path stands at __NODES__ nodes. Latest: the boundary theorem and the corrected bound at depth 16 and at depth 17 except $n=9$, with the depth-17 support-$\{1,2\}$ boundary $n=16,17$ closed and the depth-18 boundary $n=17,18$ (Paper 12 v9). Latest: $|L|\ge32$ at $q=5$ and $|L|\ge35$ at $q=6$ with type-I $n\le12$, the $K=7$ classification, the direct Kunz search through depth ten and the additive exclusion of the formal signatures (Paper 15 v5); the strict $e<m$ type bound, Conjecture 4.9 for $q\le2$, sumsets and the cases $K=5,6,7$ (Paper 19 v3); and $|L|\le3q+7$ at $q\ge41$, the sharp defect inequality, the almost-symmetric theorems and $|L|\ge40$ at $q=9$ (Paper 21 v4). Latest: the exact calculus of the band-polytope bound with non-attainment of $L_q(3)$ (Paper 23 v1) and the classification of realisable mechanical Ap\'ery tables (Paper 24 v1); the published exact checkers for Remark 11.8 of Paper 21 and for Papers 23 and 24. Latest: $W\ge0$ for $19\le q\le25$, $|L|\le2q+44$ and the non-realisability of the concentrated formal-signature family (Paper 20 v5); the refutation of the Cohen–Macaulay tangent-cone conjecture (Paper 17 v5); the Q1 classification in the Bacher class and the corrected formulas (Paper 22 v2); depth-two equality, the Delgado genus minima and the gluing and dilation laws (Paper 19 v5); and Paper 25 on Conjecture L at $(7,3)$ and $(10,3)$ with equality outside the band regime, the integrality obstruction and the AMED class. Latest: the frontiers $|L|\ge36$ at $q=6$ and $|L|\ge37,42,45,49$ at $q=7,8,9,10$, the optimal additive constant $3$, the non-realisability of the LP family and the perfect-basis obstruction (Paper 15 v8); $|L|\le3q+17$ at $q\ge41$ and the Cisto $h<m$ class (Paper 21 v5); $|L|\le2q+47$ at $19\le q\le25$ and 14 small-depth layers (Paper 20 v6); depth 17 closed for every $n$ (Paper 12 v10); the sharp $n=2$ bound and the refutation of the prediction for every $q\ge9$ (Paper 25 v2); the graph census through genus 29 and the fixed-genus bound (Paper 19 v6); the new Paper 26 on codimension-stratified bounds; Paper 26 v2 with the gluing bound, all-depth near-attainment, exact $W_0$ minima and the equality and defect-one classifications; and Paper 15 v10 with the depth-four frontier $|L|\ge30$ and the direct box $m\le33$; Paper 18 v7 with the support-$\{1,2\}$ $n=3$ minima at $q=4..7$ and the non-concentrated Farey minima; and Paper 26 v3 with the tail-constant envelope, the $n=3$ layers at $D=4,5,6,7$ and the level-gap bound. Paper 15 v13 raises the top-heavy frontiers to $|L|\ge31$ at $q=4$, $|L|\ge37$ at $q=5$, $|L|\ge40$ at $q=6$ and $|L|\ge41,46,49,53$ at $q=7,8,9,10$, the direct Kunz box to $m\le35$ and $m=36$ at $q=7,8,9$, excludes all forced-both $K=9$ signatures, reduces $K=10$ and proves exact inequalities under actual $W<0$.",
+    r"**December 21, 2026.** Papers 12–15 added: depth ten for every $n$ and the strong-failure threshold $\rho_{\min}=1$; the sparse range to depth 40; the depth-four bound for every profile; top-heavy exclusion at $q=5$ and $q=6$. Papers 16–18 added: incidence algebras of the Apéry poset, homology and tangent cones, and realisability of Apéry levels. Paper 16 updated to v2 with cycle-rank bounds, Möbius moments, realisability and the refutation of the Möbius-defect conjecture. Later updates: the corrected bound at depths 13–15 (Paper 12 v7); $|L|\ge27$ at $q=5$ and $|L|\ge31$ at $q=6$ with the Kneser-screen correction and infinite formal top-heavy signatures (Paper 15 v3); $|L|\le2q+37$ at $q\ge26$ and $|L|\le3q+6$ at $q\ge41$ (Paper 20 v2); the exact band minimum and strict non-attainment at depths 11–12 (Paper 11 v4); asymptotic sharpness of $B_q(n)$ on support-$\{1,2\}$ profiles (Paper 18 v3); depth-13 non-compression, duplications and symmetric classes (Paper 17 v3); and the sharp clean-allocation bound $p_4\ge3K-3$ (Paper 10 v2). Latest: $|L|\ge31$ at $q=5$ and $|L|\ge33$ at $q=6$ by the Hilbert--Macaulay LP obstruction and ten excluded cells (Paper 15 v4); the sharpened $e<m$ type bound and Wilf for $|L|\le19$ (Paper 19 v2); the unbounded Cisto drop, Ap\'ery multiplicity bound, Frobenius duality, defect criterion and corrected $p_q=1$ frontier (Paper 21 v2). Latest: the large-$C$ frontier $|L|\le2q+50$ at $q\ge26$, $|L|\le19$ at every depth, the middle-depth bound $|L|\le3q+6$ for $q\ge26$, the dominance-failing bound $|L|\le\lfloor(7q-7)/2\rfloor$ at $q\ge41$, the finite bounds at $q=41$ and $42\le q\le50$, and the sharper positive-target bound with the $p_q=1$ frontier exclusion (Paper 20 v3). Latest: the boundary theorem and the corrected bound at depth 16 and at depth 17 except $n=9$, with the depth-17 support-$\{1,2\}$ boundary $n=16,17$ closed and the depth-18 boundary $n=17,18$ (Paper 12 v9). Latest: $|L|\ge32$ at $q=5$ and $|L|\ge35$ at $q=6$ with type-I $n\le12$, the $K=7$ classification, the direct Kunz search through depth ten and the additive exclusion of the formal signatures (Paper 15 v5); the strict $e<m$ type bound, Conjecture 4.9 for $q\le2$, sumsets and the cases $K=5,6,7$ (Paper 19 v3); and $|L|\le3q+7$ at $q\ge41$, the sharp defect inequality, the almost-symmetric theorems and $|L|\ge40$ at $q=9$ (Paper 21 v4). Latest: the exact calculus of the band-polytope bound with non-attainment of $L_q(3)$ (Paper 23 v1) and the classification of realisable mechanical Ap\'ery tables (Paper 24 v1); the published exact checkers for Remark 11.8 of Paper 21 and for Papers 23 and 24. Latest: $W\ge0$ for $19\le q\le25$, $|L|\le2q+44$ and the non-realisability of the concentrated formal-signature family (Paper 20 v5); the refutation of the Cohen–Macaulay tangent-cone conjecture (Paper 17 v5); the Q1 classification in the Bacher class and the corrected formulas (Paper 22 v2); depth-two equality, the Delgado genus minima and the gluing and dilation laws (Paper 19 v5); and Paper 25 on Conjecture L at $(7,3)$ and $(10,3)$ with equality outside the band regime, the integrality obstruction and the AMED class. Latest: the frontiers $|L|\ge36$ at $q=6$ and $|L|\ge37,42,45,49$ at $q=7,8,9,10$, the optimal additive constant $3$, the non-realisability of the LP family and the perfect-basis obstruction (Paper 15 v8); $|L|\le3q+17$ at $q\ge41$ and the Cisto $h<m$ class (Paper 21 v5); $|L|\le2q+47$ at $19\le q\le25$ and 14 small-depth layers (Paper 20 v6); depth 17 closed for every $n$ (Paper 12 v10); the sharp $n=2$ bound and the refutation of the prediction for every $q\ge9$ (Paper 25 v2); the graph census through genus 29 and the fixed-genus bound (Paper 19 v6); the new Paper 26 on codimension-stratified bounds; Paper 26 v2 with the gluing bound, all-depth near-attainment, exact $W_0$ minima and the equality and defect-one classifications; and Paper 15 v10 with the depth-four frontier $|L|\ge30$ and the direct box $m\le33$; Paper 18 v7 with the support-$\{1,2\}$ $n=3$ minima at $q=4..7$ and the non-concentrated Farey minima; and Paper 26 v3 with the tail-constant envelope, the $n=3$ layers at $D=4,5,6,7$ and the level-gap bound. Paper 15 v13 raises the top-heavy frontiers to $|L|\ge31$ at $q=4$, $|L|\ge37$ at $q=5$, $|L|\ge40$ at $q=6$ and $|L|\ge41,46,49,53$ at $q=7,8,9,10$, the direct Kunz box to $m\le35$ and $m=36$ at $q=7,8,9$, excludes all forced-both $K=9$ signatures, reduces $K=10$ and proves exact inequalities under actual $W<0$.",
     r"**December 23, 2026.** Second wave from the stopped swarms: sparse layer $t=35$ closed (Paper 21 v10); $q=9$ $\Delta=43$ filter reduction to $46\,898$ calls; two $q=9$ support minima settled, coarse boundary cells, Boolean $n=3,4$ failure and the centroid-query erratum (Paper 12 v16, Paper 18 v7).",
     r"**December 23, 2026 (wave 16).** Paper 15 v16 excludes $(4,33)$, $(6,41)$ and $(7,42)$ (giving $|L|\ge34,42,43$ at $q=4,6,7$), completes the concentrated depth-four $K=10$ classification, extends the direct Kunz box to $m\le38$ at $q=7,8,9$, and records the partial walls at $(5,38)$ and $(10,37)$ and the $K=9$ and $K=11$ residuals.",
     r"**December 23, 2026 (wave 17).** Paper 15 v17 excludes $(5,38)$ in 929 shards over 4,296,202,453 nodes, giving $|L|\ge39$ at $q=5$, audits the saved $K=11$ and $K=12$ data and the search engines, and leaves the partial wall at $(10,37)$.",
@@ -464,7 +464,7 @@ TIMELINE = [
 ]
 CONJECTURES = [
     (r"**Wilf's conjecture:** $W(S)=e|L|-c\ge0$ for every numerical semigroup $S$.", r"[[wilf1978]]", "open",
-     r"Thirty-three papers: bounds through depth $28$, sparse ranges $|L|\le3q-1$ for all $q\ge2$, $q\ge12$ with $|L|\le2q+18$, $q\ge10$ with $|L|\le2q+13$, $q\ge26$ with $|L|\le2q+50$ and with $|L|\le3q+6$, $q=41$ with $|L|\le141$, $42\le q\le50$ with $|L|\le3q+17$, dominance-failing $q\ge41$ with $|L|\le\lfloor(7q-7)/2\rfloor$, $|L|\le19$ at every depth, $|L|\ge2q+53$ at $19\le q\le25$, top-heavy exclusion $|L|\ge41$ at $q=4$, $|L|\ge40$ at $q=5$, $|L|\ge43$ at $q=6$, $|L|\ge43$ at $q=7$ and $|L|\ge46,49,53$ at $q=8,9,10$, the sparse range $|L|\le3q+36$ at $q\ge41$, the $q=9$ $p_q=1$ frontier $|L|\ge54$, refutations of stronger bounds, and an axiom path whose one missing node is the conjecture itself, written as the completion inequality (equivalent to $W\ge0$ by the identity $qW=|L|W_0-(|L|-q)(n|L|-c)$). Paper 15 v23 excludes $(4,40)$ and $(5,39)$, giving $|L|\ge41$ at $q=4$ and $|L|\ge40$ at $q=5$, and excludes type-I signatures at $q=4$ through $n=16$; it extends $K=7$ through $p_4=36$ and records the updated $K=12$ walls ($10\,183$ forced-both and $69\,141$ non-forced residual cases) and $K=13$ walls ($170\,582$ forced-both and $868\,091$ non-forced cases). Paper 27 proves that the shallow target $W_0(S)\ge -p_q(S)$ implies Wilf's conjecture, settles it on every shifted-family semigroup, gives its boundary cases, reduces Wilf equality with $e<m$ to $e=n=4$ and $p_q=0$, and localizes every counterexample to $q\ge4$, $n\ge3$, $|L|\ge q+2$, $W_0<0$ and $|W_0|>p_q$. Version 6 extends the target to $s\le1$ and $n\ge s$, excludes equality through four more layers, sharpens the C1 pair bounds and proves new downset classes. Version 7 proves the conductor inequality $C(S)\ge0$ and the $G$-margin ranges, the diagonal, boundary and slice targets, the Delgado and $B_3$ families, the all-profile ranges and the type bound $t\ge4$ for $4\le e<m$, $W=0$. Version 8 proves the refined witness-pair bound $s\le\max\{2D^2/q^2+D/q,\,(2D+1)^2/(16q-24)\}$ for $q\ge4$ with its clean ranges and equality restriction, excludes equality on every layer $\Delta\le q+7$, proves the target on the slice $h\le3$, and proves the strict bound $\operatorname{slack}\ge4(e-1)+1$ for $E_0=1$, $r<e$, $q\ge3$, together with the $q=2$ and $r=1$ $S4$ formulas. Paper 29 proves the conjecture of Wilf for every positioned numerical semigroup and, when $F\ge2m$, the second-type gap bound $d\le2|L|$; the affine windows $c_0=2$, $c_1=4,5$ are excluded by exact checks. Paper 30 shows that the monomial-ideal route through the cumulative Ap\'ery quotient gives no new bound on the original embedding dimension. Paper 31 shows that the universal genus bound $g\ge2m-e-1$ is redundant on the formal searches and leaves the completion inequality open. Paper 32 proves the e-tame matching hypothesis $e(S)\vm(G(S))\ge2|X\cap D|$ for matching number at most two, embedding dimension at most three, depth two, multiplicity at most four, symmetric and pseudo-symmetric special semigroups, scalar lifts and two infinite equality families, and shows that it implies Wilf's inequality for special semigroups; the general hypothesis is open. Paper 33 proves residue-injection tameness for three-variable downsets with $|X_1|\le2$, for book families and for at most three maximal monomials, audits all downsets of size at most $20$ and degree at most $4$, and leaves the general three-variable case open."),
+     r"Thirty-three papers: bounds through depth $28$, sparse ranges $|L|\le3q-1$ for all $q\ge2$, $q\ge12$ with $|L|\le2q+18$, $q\ge10$ with $|L|\le2q+13$, $q\ge26$ with $|L|\le2q+50$ and with $|L|\le3q+6$, $q=41$ with $|L|\le141$, $42\le q\le50$ with $|L|\le3q+17$, dominance-failing $q\ge41$ with $|L|\le\lfloor(7q-7)/2\rfloor$, $|L|\le19$ at every depth, $|L|\ge2q+53$ at $19\le q\le25$, top-heavy exclusion $|L|\ge41$ at $q=4$, $|L|\ge40$ at $q=5$, $|L|\ge43$ at $q=6$, $|L|\ge43$ at $q=7$ and $|L|\ge46,49,53$ at $q=8,9,10$, the sparse range $|L|\le3q+36$ at $q\ge41$, the $q=9$ $p_q=1$ frontier $|L|\ge54$, refutations of stronger bounds, and one missing statement, the conjecture itself written as the completion inequality (equivalent to $W\ge0$ by the identity $qW=|L|W_0-(|L|-q)(n|L|-c)$). Paper 15 v23 excludes $(4,40)$ and $(5,39)$, giving $|L|\ge41$ at $q=4$ and $|L|\ge40$ at $q=5$, and excludes type-I signatures at $q=4$ through $n=16$; it extends $K=7$ through $p_4=36$ and records the updated $K=12$ walls ($10\,183$ forced-both and $69\,141$ non-forced residual cases) and $K=13$ walls ($170\,582$ forced-both and $868\,091$ non-forced cases). Paper 27 proves that the shallow target $W_0(S)\ge -p_q(S)$ implies Wilf's conjecture, settles it on every shifted-family semigroup, gives its boundary cases, reduces Wilf equality with $e<m$ to $e=n=4$ and $p_q=0$, and localizes every counterexample to $q\ge4$, $n\ge3$, $|L|\ge q+2$, $W_0<0$ and $|W_0|>p_q$. Version 6 extends the target to $s\le1$ and $n\ge s$, excludes equality through four more layers, sharpens the C1 pair bounds and proves new downset classes. Version 7 proves the conductor inequality $C(S)\ge0$ and the $G$-margin ranges, the diagonal, boundary and slice targets, the Delgado and $B_3$ families, the all-profile ranges and the type bound $t\ge4$ for $4\le e<m$, $W=0$. Version 8 proves the refined witness-pair bound $s\le\max\{2D^2/q^2+D/q,\,(2D+1)^2/(16q-24)\}$ for $q\ge4$ with its clean ranges and equality restriction, excludes equality on every layer $\Delta\le q+7$, proves the target on the slice $h\le3$, and proves the strict bound $\operatorname{slack}\ge4(e-1)+1$ for $E_0=1$, $r<e$, $q\ge3$, together with the $q=2$ and $r=1$ $S4$ formulas. Paper 29 proves the conjecture of Wilf for every positioned numerical semigroup and, when $F\ge2m$, the second-type gap bound $d\le2|L|$; the affine windows $c_0=2$, $c_1=4,5$ are excluded by exact checks. Paper 30 shows that the monomial-ideal route through the cumulative Ap\'ery quotient gives no new bound on the original embedding dimension. Paper 31 shows that the universal genus bound $g\ge2m-e-1$ is redundant on the formal searches and leaves the completion inequality open. Paper 32 proves the e-tame matching hypothesis $e(S)\vm(G(S))\ge2|X\cap D|$ for matching number at most two, embedding dimension at most three, depth two, multiplicity at most four, symmetric and pseudo-symmetric special semigroups, scalar lifts and two infinite equality families, and shows that it implies Wilf's inequality for special semigroups; the general hypothesis is open. Paper 33 proves residue-injection tameness for three-variable downsets with $|X_1|\le2$, for book families and for at most three maximal monomials, audits all downsets of size at most $20$ and degree at most $4$, and leaves the general three-variable case open."),
     (r"**Eliahou–Fromentin Conjecture 4.2:** at depth $q=4$, $W_0(S)\ge-\binom n3$ for every profile.", r"[[ef2019]]", "proved",
      r"Concentrated profiles in Paper 1; all profiles in Paper 14."),
     (r"**Eliahou–Fromentin Conjecture 4.3:** the description of the semigroups where the minimum of $W_0-\rho$ is attained [[ef2019]].", r"[[ef2019]]", "refuted",
@@ -644,6 +644,13 @@ def extract(tex_name):
     return a
 
 
+def extract_title(tex_name):
+    s = (REPO / "paper" / f"{tex_name}.tex").read_text(encoding="utf-8")
+    m = re.search(r"\\title\{(.+?)\}\s*(?:\n|$)", s)
+    t = m.group(1).strip() if m else tex_name
+    return t.replace("\\'e", "é").replace("\\'E", "É").replace("--", "–")
+
+
 def latest_pdf(slug):
     cands = []
     for p in (REPO / "pdf").glob(f"{slug}-v*.pdf"):
@@ -667,16 +674,23 @@ CSS = r"""
   --bg:#fbfdfb;--bg-2:#f4f8f5;--surface:#ffffff;--ink:#26332d;--ink-strong:#0d1a14;
   --muted:#5d6e65;--faint:#8a9a92;--line:#e0e8e3;--line-2:#c8d6ce;
   --accent:#1a6b43;--accent-2:#1d5db3;--ok:#1b7a45;--bad:#b42318;--open:#1d5db3;--ref:#6b3fc6;--warn:#a15c07;
+  --bg-glow:rgba(26,107,67,.06);--nav-bg:rgba(251,253,251,.92);--sel-bg:rgba(26,107,67,.18);--code-bg:#eef3ef;--bib-bg:#f4f8f5;
   --mono:"JetBrains Mono","IBM Plex Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
 }
+:root[data-theme="dark"]{
+  --bg:#080c0a;--bg-2:#0b110e;--surface:#0e1512;--ink:#c8d6ce;--ink-strong:#f0f7f3;
+  --muted:#7f9087;--faint:#52635a;--line:#1a2721;--line-2:#26372f;
+  --accent:#7ee787;--accent-2:#79c0ff;--ok:#7ee787;--bad:#ff7b72;--open:#79c0ff;--ref:#d2a8ff;--warn:#e3b341;
+  --bg-glow:rgba(126,231,135,.07);--nav-bg:rgba(8,12,10,.86);--sel-bg:rgba(126,231,135,.25);--code-bg:#101815;--bib-bg:#050807;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:light}
-body{margin:0;font:14.5px/1.72 var(--mono);background:var(--bg);background-image:radial-gradient(1000px 500px at 50% -180px,rgba(26,107,67,.06),transparent 65%);color:var(--ink);-webkit-font-smoothing:antialiased}
-::selection{background:rgba(26,107,67,.18);color:var(--ink-strong)}
+html{scroll-behavior:smooth;color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+body{margin:0;font:14.5px/1.72 var(--mono);background:var(--bg);background-image:radial-gradient(1000px 500px at 50% -180px,var(--bg-glow),transparent 65%);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel-bg);color:var(--ink-strong)}
 a{color:var(--accent);text-decoration:none}
 a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
-nav{position:sticky;top:0;z-index:20;background:rgba(251,253,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:7px;font-weight:650;color:var(--ink-strong);white-space:nowrap;letter-spacing:-.01em}
 .brand .prompt{color:var(--accent)}
@@ -685,6 +699,8 @@ nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px;padding-top:8
 .navlinks a{color:var(--muted);font-weight:500}
 .navlinks a:hover{color:var(--accent);text-decoration:none}
 .navlinks a.gh{color:var(--accent-2);border-left:1px solid var(--line-2);padding-left:12px}
+.theme-toggle{border:0;background:none;color:var(--accent-2);font:inherit;font-size:12px;cursor:pointer;padding:0;border-left:1px solid var(--line-2);padding-left:12px}
+.theme-toggle:hover{color:var(--accent)}
 .hero{padding:82px 0 56px}
 .eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"// ";color:var(--faint)}
@@ -777,13 +793,13 @@ tr:last-child td{border-bottom:0}
 .bullet-list li::marker{color:var(--accent)}
 .bullet-list strong{color:var(--ink-strong);font-weight:600}
 .paper-list{list-style:disc;padding-left:20px;margin:0 0 18px}.paper-list li{margin:0 0 10px;font-size:13.8px;color:var(--ink);line-height:1.65}.paper-list li::marker{color:var(--accent)}.paper-list strong{color:var(--ink-strong);font-weight:600}
-code{overflow-wrap:anywhere;color:var(--ink-strong);background:#eef3ef;padding:1px 4px;border-radius:2px}
+code{overflow-wrap:anywhere;color:var(--ink-strong);background:var(--code-bg);padding:1px 4px;border-radius:2px}
 .refs{list-style:none;margin:0;padding:0}
 .ref-item{border-bottom:1px solid var(--line);padding:12px 0;scroll-margin-top:74px}
 .ref-num{font:500 11.5px var(--mono);color:var(--faint);margin-right:4px}
 .ref-cite{font-size:13.8px;color:var(--ink)}
 .ref-simple{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.65}
-pre.bib{position:relative;background:#f4f8f5;color:var(--ink);border:1px solid var(--line-2);border-radius:0;padding:18px;overflow-x:auto;font:12px/1.65 var(--mono)}
+pre.bib{position:relative;background:var(--bib-bg);color:var(--ink);border:1px solid var(--line-2);border-radius:0;padding:18px;overflow-x:auto;font:12px/1.65 var(--mono)}
 pre.bib code{white-space:pre;background:none;padding:0;color:inherit}
 .copy{position:absolute;right:10px;top:10px;background:transparent;color:var(--muted);border:1px solid var(--line-2);border-radius:0;padding:3px 8px;font:11px var(--mono);cursor:pointer}
 .copy:hover{color:var(--accent);border-color:var(--accent)}
@@ -800,8 +816,6 @@ table.tbl td .katex{font-size:0.96em}
 .cellstate.yes{color:var(--ok)}.cellstate.no{color:var(--warn)}.cellstate.part{color:var(--muted)}
 a.cite{font-size:0.92em;white-space:nowrap}
 a.plink{white-space:nowrap}
-.preview{border:1px solid var(--line);background:var(--surface);padding:6px;margin:18px 0}
-.preview img{display:block;width:100%;height:auto}
 @media(max-width:900px){.hero{padding:56px 0 44px}}
 @media(max-width:640px){.wrap{padding:0 18px}.navlinks{gap:10px;font-size:11.5px}.hero{padding:44px 0 36px}section{padding:40px 0}h1{font-size:30px}}
 """
@@ -824,10 +838,11 @@ def main():
     n_refuted = by_status.get("refuted", 0)
     n_lean_files = len([p for p in (REPO / "lean").rglob("*.lean") if "native" not in p.parts])
 
-    papers = [{"slug": s, "tag": t, "kicker": k, "simple": sm, "abstract": extract(s), "pdf": latest_pdf(s)}
+    papers = [{"slug": s, "tag": t, "kicker": k, "simple": sm, "title": extract_title(s),
+               "abstract": extract(s), "pdf": latest_pdf(s)}
               for s, t, k, sm in PAPERS]
 
-    texts = [p["abstract"] for p in papers] + [p["simple"] for p in papers] + [IDEA, FORMAL, METHODS]
+    texts = [p["abstract"] for p in papers] + [p["simple"] for p in papers] + [p["title"] for p in papers] + [IDEA, FORMAL, METHODS]
     texts += SIMPLE_PROVED + SIMPLE_REFUTED + SIMPLE_OPEN + MILESTONES
     texts += [f'{d} {t} {x}' for (_, d, t, x) in TIMELINE]
     texts += [c[0] + " " + c[3] for c in CONJECTURES]
@@ -873,6 +888,14 @@ def main():
     proved_cards = result_list(SIMPLE_PROVED, "proved")
     refuted_cards = result_list(SIMPLE_REFUTED, "refuted")
     open_cards = result_list(SIMPLE_OPEN, "open")
+
+    paper_items = []
+    for p in papers:
+        paper_items.append(
+            f'<li><strong>{render_mixed(p["title"], cache)}</strong> — {esc(p["tag"])}. '
+            f'<a href="pdf/{esc(p["pdf"])}">PDF</a> · '
+            f'<a href="paper/{esc(p["slug"])}.tex">source</a></li>')
+    papers_html = '<ul class="paper-list">' + "".join(paper_items) + '</ul>'
 
     defs_html = table(["Symbol", "Meaning"],
                       [(render_mixed(a, cache), render_mixed(b, cache)) for a, b in DEFS],
@@ -939,12 +962,12 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfdfb">
 <title>__TITLE__</title>
-<meta name="description" content="Thirty-one self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.">
+<meta name="description" content="__NPAPERS__ self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, refutations, near-miss structure, sparse ranges up to depth forty, and exact Lean checks.">
 <meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="__NPAPERS__ papers, a timeline of discoveries, an interactive axiom path, progress tables and Lean checks for Wilf's conjecture.">
+<meta property="og:description" content="__NPAPERS__ papers, a timeline of discoveries, progress tables and Lean checks for Wilf's conjecture.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>__CSS__</style>
@@ -955,13 +978,14 @@ def main():
     <a class="brand" href="#top"><span class="prompt">❯</span> wilf <span class="brand-dim">/ conjecture series</span></a>
     <div class="navlinks">
       <a href="#problem">Problem</a>
+      <a href="#papers">Papers</a>
       <a href="#timeline">Timeline</a>
       <a href="#results">Results</a>
       <a href="#conjectures">Conjectures</a>
       <a href="#progress">Progress</a>
-      <a href="#axiom-path">Axiom path</a>
       <a href="#lean">Lean</a>
       <a href="#references">References</a>
+      <button class="theme-toggle" type="button" aria-label="Change color scheme" title="Change color scheme">theme: light</button>
       <a class="gh" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -971,24 +995,22 @@ def main():
   <div class="wrap">
     <span class="eyebrow">Research series · 2026</span>
     <h1>__TITLE__</h1>
-    <p class="sub">__NPAPERS__ self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, exact refutations, near-miss structure, and sparse ranges up to depth forty, with an interactive axiom path, Lean checks and exact certificates.</p>
+    <p class="sub">__NPAPERS__ self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, exact refutations, near-miss structure, and sparse ranges up to depth forty, with Lean checks and exact certificates.</p>
     <div class="authors">
       <div>Abderrahim Adrabi <span>· __ADRABI_AFFIL__</span></div>
       <div>Brahim Fahid <span>· __FAHID_AFFIL__</span></div>
     </div>
     <div class="hero-actions">
       <a class="btn primary" href="#results">Results in simple terms</a>
-      <a class="btn" href="#timeline">Timeline of discoveries</a>
-      <a class="btn" href="axiom-path.html">Open the interactive axiom path</a>
+      <a class="btn" href="#papers">Papers</a>
+      <a class="btn" href="#timeline">Timeline</a>
       <a class="btn" href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
     <ul class="status-list">
       <li><strong>Wilf's conjecture is open.</strong> The series proves the results below; the general conjecture is not proved.</li>
       <li><strong>__NPAPERS__</strong> self-contained papers.</li>
-      <li><strong>__NODES__</strong> nodes in the axiom path.</li>
-      <li><strong>__LEAN__</strong> nodes with a Lean reference.</li>
-      <li><strong>__REFUTED__</strong> refuted statements.</li>
-      <li><strong>__MISSING__</strong> missing task on the path.</li>
+      <li><strong>__NREFS__</strong> references.</li>
+      <li><strong>__LEAN__</strong> statements with a Lean reference.</li>
     </ul>
   </div>
 </header>
@@ -1000,6 +1022,14 @@ def main():
     <div class="prose">__IDEA__</div>
     __DEFS__
     <div class="prose"><p>__FORMAL__</p><p>__METHODS__</p></div>
+  </div>
+</section>
+
+<section id="papers">
+  <div class="wrap">
+    <h2>Papers</h2>
+    <p class="sec-sub">The series papers in order, with PDF and source links.</p>
+    __PAPERS__
   </div>
 </section>
 
@@ -1040,43 +1070,24 @@ def main():
 <section id="progress">
   <div class="wrap">
     <h2>Progress</h2>
-    <p class="sec-sub">Where the bounds stand and how far the verification reaches. The bar shows the status of every node of the axiom path.</p>
+    <p class="sec-sub">Where the bounds stand and how far the verification reaches. The bar shows the status of every statement.</p>
     __STATUSBAR__
     <h3>Depth map</h3>
     __PROGRESS_TABLE__
     <h3>Verified ranges</h3>
     __RANGES_TABLE__
-    <h3>Latest gains</h3>
+    <h3 id="log">Log</h3>
     <ul class="progress-list">__MILESTONES__</ul>
-  </div>
-</section>
-
-<section id="axiom-path">
-  <div class="wrap">
-    <h2>Interactive axiom path</h2>
-    <p class="sec-sub">From the axioms, through the definitions and lemmas, to the conjectures: __NODES__ nodes, __DEPS__ dependency links and __CITES__ citation links, typeset with KaTeX.</p>
-    <div class="preview"><a href="axiom-path.html"><img src="assets/axiom-path-graph.png" alt="Axiom path graph view with the node Wilf's conjecture selected and its dependencies highlighted"></a></div>
-    <ul class="bullet-list">
-      <li><strong>Search and facet filters.</strong> Full-text search with suggestions, and filters by kind, status, Lean reference and literature reference, with result cards and five sort orders.</li>
-      <li><strong>Graph navigation.</strong> A layered map of the whole path plus force, dagre, breadth-first and concentric layouts, minimap, semantic zoom, neighbour focus, and toggles for labels, citations and references.</li>
-      <li><strong>Linked references.</strong> Each result is linked to its literature references; each reference lists the results that cite it, with citation edges on the graph.</li>
-      <li><strong>Debugger and Lean.</strong> Step through the path with grouped steps, breakpoints, run-to-breakpoint and a neighbourhood mini-graph; every statement is typeset with KaTeX and every Lean reference links to the repository.</li>
-    </ul>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn primary" href="axiom-path.html">Open the axiom path</a>
-      <a class="btn" href="axiom-path.html#status=open">See the __OPENC__ open nodes</a>
-      <a class="btn" href="axiom-path.html#status=missing">See the missing task</a>
-    </div>
   </div>
 </section>
 
 <section id="lean">
   <div class="wrap">
     <h2>Lean checks and computations</h2>
-    <p class="sec-sub">The repository holds native Lean 4 checks with no Mathlib, the Lean 4 + Mathlib files of the programme, and the axiom path.</p>
+    <p class="sec-sub">The repository holds native Lean 4 checks with no Mathlib and the Lean 4 + Mathlib files of the programme.</p>
     <ul class="bullet-list">
       <li><strong>Native Lean searches.</strong> <code>lean/native/keylemma_search.lean</code> is exhaustive over all subsets B ⊆ [1, m−1] for m ≤ 20: 1,048,574 subsets and 41,380 concentrated configurations with q ≥ 4, with 0 violations and 759 equality cases. <code>lean/native/completion.lean</code> checks 13,767 Kunz semigroups.</li>
-      <li><strong>OMM Lean files.</strong> __LEANFILES__ files under <code>lean/</code> formalize the band, quotient, Macaulay and level-additivity steps over Mathlib and TauCeti; __LEAN__ nodes of the axiom path carry a Lean reference and many link to a file in the repository.</li>
+      <li><strong>OMM Lean files.</strong> __LEANFILES__ files under <code>lean/</code> formalize the band, quotient, Macaulay and level-additivity steps over Mathlib and TauCeti; __LEAN__ statements carry a Lean reference and many link to a file in the repository.</li>
       <li><strong>Exact arithmetic.</strong> Every rational LP certificate and every finite search is checked in exact integer or rational arithmetic; the depth-8 theorem rests on three independent certificate packages, the depth-10 bound on 720,216 exact dual certificates, and the sparse range up to depth 40 on the residue-aware cycle DP.</li>
     </ul>
     <a class="btn" href="https://github.com/abderrahim-lectures/wilf-conjecture/tree/main/lean" target="_blank" rel="noopener">Browse the Lean checks</a>
@@ -1102,9 +1113,28 @@ def main():
 <footer>
   <div class="wrap">
     <div class="omm">Supported by <b>Open Math Model (OMM)</b> · team <b>1337_M4th</b></div>
-    <div><a href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">github.com/abderrahim-lectures/wilf-conjecture</a> · <a href="axiom-path.html">Axiom path</a></div>
+    <div><a href="https://github.com/abderrahim-lectures/wilf-conjecture" target="_blank" rel="noopener">github.com/abderrahim-lectures/wilf-conjecture</a></div>
   </div>
 </footer>
+<script>
+(function () {
+  var root = document.documentElement, key = 'wilf-theme';
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    var b = document.querySelector('.theme-toggle');
+    if (b) b.textContent = 'theme: ' + t;
+  }
+  var saved = 'light';
+  try { saved = localStorage.getItem(key) || 'light'; } catch (e) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.theme-toggle')) return;
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(t);
+    try { localStorage.setItem(key, t); } catch (err) {}
+  });
+})();
+</script>
 </body>
 </html>
 """
@@ -1128,6 +1158,8 @@ def main():
                 .replace("__LEANFILES__", str(n_lean_files))
                 .replace("__REFUTED__", str(n_refuted))
                 .replace("__OPENC__", str(n_open)).replace("__MISSING__", str(n_missing))
+                .replace("__PAPERS__", papers_html)
+                .replace("__NREFS__", str(len(REFERENCES)))
                 .replace("__CSS__", CSS)
                 .replace("__ADRABI_AFFIL__", html.escape(ADRABI_AFFILIATION))
                 .replace("__FAHID_AFFIL__", html.escape(FAHID_AFFILIATION)))
