@@ -8,12 +8,15 @@ import html
 import json
 import re
 import subprocess
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 KATEX_JS = REPO / "tools" / "vendor" / "katex.min.js"
 
 TITLE = "Wilf's conjecture: corrected Apéry bounds, near-miss structure and sparse ranges"
+SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
+SITE_URL = "https://abderrahim-lectures.github.io/wilf-conjecture/"
 
 PAPERS = [
     ("wilf-depth4-concentrated", "Paper 1", "Depth-four bound · concentrated profiles",
@@ -961,6 +964,28 @@ def main():
         legend_parts.append(f'<span><i style="background:{col}"></i>{s} {c}</span>')
     status_bar = '<div class="statusbar">' + "".join(bar_parts) + '</div><div class="legend">' + "".join(legend_parts) + "</div>"
 
+    seo_description = f"{len(papers)} papers on Wilf's conjecture: Apéry bounds through depth 28, counterexamples, sparse ranges and exact Lean formalizations."
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": TITLE,
+        "description": seo_description,
+        "url": SITE_URL,
+        "inLanguage": "en",
+        "author": [
+            {"@type": "Person", "name": "Abderrahim Adrabi",
+             "affiliation": [{"@type": "CollegeOrUniversity", "name": "Mohammed V University in Rabat, Morocco"}]},
+            {"@type": "Person", "name": "Brahim Fahid",
+             "affiliation": [{"@type": "CollegeOrUniversity", "name": "Higher School of Technology, Ibn Tofail University, Kenitra, Morocco"}]}
+        ],
+        "about": {"@type": "Thing", "name": "Wilf's conjecture"},
+        "hasPart": [
+            {"@type": "ScholarlyArticle", "name": p["title"], "url": f"{SITE_URL}pdf/{p['pdf']}"}
+            for p in papers
+        ]
+    }
+    jsonld_text = json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
     idea_html = render_mixed(IDEA, cache)
     formal_html = render_mixed(FORMAL, cache)
     methods_html = render_mixed(METHODS, cache)
@@ -972,11 +997,22 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfdfb">
-<title>__TITLE__</title>
-<meta name="description" content="__NPAPERS__ self-contained papers on Wilf's conjecture: explicit Apéry bounds through depth twenty-eight, refutations, near-miss structure, sparse ranges up to depth forty, and exact Lean checks.">
-<meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="__NPAPERS__ papers, a timeline of discoveries, progress tables and Lean checks for Wilf's conjecture.">
+<title>__SEOTITLE__</title>
+<meta name="description" content="__SEODESC__">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Abderrahim Adrabi, Brahim Fahid">
+<meta name="keywords" content="Wilf's conjecture, numerical semigroups, Apéry set, Eliahou number, Lean 4, formalized mathematics">
+<link rel="canonical" href="__SITEURL__">
+<meta property="og:title" content="__SEOTITLE__">
+<meta property="og:description" content="__SEODESC__">
 <meta property="og:type" content="website">
+<meta property="og:url" content="__SITEURL__">
+<meta property="og:site_name" content="Wilf's conjecture series">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="__SEOTITLE__">
+<meta name="twitter:description" content="__SEODESC__">
+<script type="application/ld+json">__JSONLD__</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>__CSS__</style>
 </head>
@@ -1147,6 +1183,10 @@ def main():
 </html>
 """
     page = (page.replace("__TITLE__", html.escape(TITLE))
+                .replace("__SEOTITLE__", html.escape(SEO_TITLE))
+                .replace("__SEODESC__", html.escape(seo_description))
+                .replace("__SITEURL__", html.escape(SITE_URL))
+                .replace("__JSONLD__", jsonld_text)
                 .replace("__IDEA__", idea_html).replace("__DEFS__", defs_html)
                 .replace("__FORMAL__", formal_html).replace("__METHODS__", methods_html)
                 .replace("__SIMPLE_PROVED__", proved_cards).replace("__SIMPLE_REFUTED__", refuted_cards)
@@ -1173,6 +1213,16 @@ def main():
                 .replace("__FAHID_AFFIL__", html.escape(FAHID_AFFILIATION)))
     out = REPO / "docs" / "index.html"
     out.write_text(page, encoding="utf-8")
+
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    sitemap_urls = [SITE_URL] + [SITE_URL + "pdf/" + p["pdf"] for p in papers]
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               + "".join(f"  <url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in sitemap_urls)
+               + "</urlset>\n")
+    (REPO / "docs" / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (REPO / "docs" / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "sitemap.xml\n", encoding="utf-8")
     print("wrote", out, f"{out.stat().st_size/1024:.0f} KB", "formulas", len(formulas),
           "papers", len(papers), "refs", len(REFERENCES), "nodes", n_nodes, "deps", n_deps,
           "cites", n_cites, "lean", n_lean, "leanfiles", n_lean_files, "open", n_open,

@@ -71,7 +71,7 @@ python3 -I "$REPO/tools/make_site.py"
 # 4. Commit and push only when something changed.
 cd "$REPO"
 if [ -n "$(git status --porcelain)" ]; then
-  git add README.md axiom-path.json axiom-path.html docs/index.html docs/axiom-path.html docs/pdf tools/make_site.py tools/update_site.sh tools/vendor/katex.min.js
+  git add README.md axiom-path.json axiom-path.html docs/index.html docs/axiom-path.html docs/robots.txt docs/sitemap.xml docs/pdf tools/make_site.py tools/update_site.sh tools/vendor/katex.min.js
   git -c user.name='Abderrahim Adrabi' \
       -c user.email='184391033+abderrahim-lectures@users.noreply.github.com' \
       commit -m "wilf-conjecture: update GitHub Pages content, progress and axiom path"
