@@ -1,0 +1,4 @@
+VERIFY_N16 row_identities=15668 screen_orig=495300413 screen_strict=490091427 screen_stage=110622626 screen_a2=110622626 screen_Rside=110413667 screen_profile=11021089 screen_pre=5406746 screen_survivors=15668 alpha2_timeouts=0
+PARTITION P1_nosol=4865 P2_basic_killed=10659 P3_refined_killed=62 P4_candidates=82 total=15668 total_boxes=37969
+RESIDUAL_CANDIDATES 82 file_sha_note=see_sha256sums smallest_by_m: idx=5608 p=(13,3,0) al1=12 al2=4 al3=114 A=615 P=2 H=131 delta=28 LT=31 L=162 m=748 e=18 rho=75 WT=17454 W0T=178 cap4=1685 refined_min=-1 worst_p=6 worst_case=zero worst_margin=-1
+VERIFY_N16 PASSED

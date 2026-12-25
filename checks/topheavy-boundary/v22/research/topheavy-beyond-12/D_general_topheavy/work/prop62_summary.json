@@ -1,0 +1,40 @@
+{
+ "runs": {
+  "q4_A4_all": {
+   "cmd": [
+    4,
+    4,
+    0
+   ],
+   "line": "PROP62_EXHAUST q=4 A=4 m=35 mode=0 lo=1 hi=34 subsets=46376 qmatch=89 realizations=0",
+   "sha256": "827b1e9d94e1dd2c0ed1025470420c41d10f5611dbdc4778e017e6f5d97c4d23"
+  },
+  "q5_A4_all": {
+   "cmd": [
+    5,
+    4,
+    0
+   ],
+   "line": "PROP62_EXHAUST q=5 A=4 m=70 mode=0 lo=1 hi=69 subsets=864501 qmatch=7 realizations=0",
+   "sha256": "56029ec53c89ab13bf874f5cf4f5fa13f880736a0f9e62b4483b994ae2968d19"
+  },
+  "q6_A4_all": {
+   "cmd": [
+    6,
+    4,
+    0
+   ],
+   "line": "PROP62_EXHAUST q=6 A=4 m=126 mode=0 lo=1 hi=125 subsets=9691375 qmatch=0 realizations=0",
+   "sha256": "6cfff8ffb2a2981b14a489cc31ac5d2bd727a6713c7ea597203f2da1e952ea89"
+  },
+  "q6_A4_restricted": {
+   "cmd": [
+    6,
+    4,
+    1
+   ],
+   "line": "PROP62_EXHAUST q=6 A=4 m=126 mode=1 lo=63 hi=125 subsets=595665 qmatch=0 realizations=0",
+   "sha256": "5f0801afe572a18c8168acba0c4579d50d60289c50085ba9d43bd7cd5d6d1f4c"
+  }
+ }
+}

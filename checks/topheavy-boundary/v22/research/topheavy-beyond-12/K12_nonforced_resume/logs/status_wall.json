@@ -1,0 +1,267 @@
+{
+ "canonical_sha256": "153a6f19e7e311779cab824387488f1af9d6f743d973e0c8051108ea9ce1a206",
+ "capped": 0,
+ "completed": 267455,
+ "found": 0,
+ "leaves": 0,
+ "nodes": 58924788,
+ "residual": 80764,
+ "shards": [
+  {
+   "capped": 0,
+   "done": 10882,
+   "expected": 10882,
+   "nodes": 169846,
+   "residual": 0,
+   "shard": 0
+  },
+  {
+   "capped": 0,
+   "done": 10882,
+   "expected": 10882,
+   "nodes": 7968452,
+   "residual": 0,
+   "shard": 1
+  },
+  {
+   "capped": 0,
+   "done": 10882,
+   "expected": 10882,
+   "nodes": 21736147,
+   "residual": 0,
+   "shard": 2
+  },
+  {
+   "capped": 0,
+   "done": 10538,
+   "expected": 10882,
+   "nodes": 23061779,
+   "residual": 344,
+   "shard": 3
+  },
+  {
+   "capped": 0,
+   "done": 9255,
+   "expected": 10882,
+   "nodes": 220677,
+   "residual": 1627,
+   "shard": 4
+  },
+  {
+   "capped": 0,
+   "done": 8811,
+   "expected": 10882,
+   "nodes": 194507,
+   "residual": 2071,
+   "shard": 5
+  },
+  {
+   "capped": 0,
+   "done": 8433,
+   "expected": 10882,
+   "nodes": 187654,
+   "residual": 2449,
+   "shard": 6
+  },
+  {
+   "capped": 0,
+   "done": 8024,
+   "expected": 10882,
+   "nodes": 195047,
+   "residual": 2858,
+   "shard": 7
+  },
+  {
+   "capped": 0,
+   "done": 8122,
+   "expected": 10882,
+   "nodes": 212424,
+   "residual": 2760,
+   "shard": 8
+  },
+  {
+   "capped": 0,
+   "done": 8023,
+   "expected": 10882,
+   "nodes": 254079,
+   "residual": 2859,
+   "shard": 9
+  },
+  {
+   "capped": 0,
+   "done": 8475,
+   "expected": 10882,
+   "nodes": 333131,
+   "residual": 2407,
+   "shard": 10
+  },
+  {
+   "capped": 0,
+   "done": 8696,
+   "expected": 10882,
+   "nodes": 349422,
+   "residual": 2186,
+   "shard": 11
+  },
+  {
+   "capped": 0,
+   "done": 8432,
+   "expected": 10882,
+   "nodes": 248033,
+   "residual": 2450,
+   "shard": 12
+  },
+  {
+   "capped": 0,
+   "done": 9018,
+   "expected": 10882,
+   "nodes": 308659,
+   "residual": 1864,
+   "shard": 13
+  },
+  {
+   "capped": 0,
+   "done": 8821,
+   "expected": 10882,
+   "nodes": 314249,
+   "residual": 2061,
+   "shard": 14
+  },
+  {
+   "capped": 0,
+   "done": 9155,
+   "expected": 10882,
+   "nodes": 302024,
+   "residual": 1727,
+   "shard": 15
+  },
+  {
+   "capped": 0,
+   "done": 9033,
+   "expected": 10882,
+   "nodes": 335182,
+   "residual": 1849,
+   "shard": 16
+  },
+  {
+   "capped": 0,
+   "done": 9201,
+   "expected": 10882,
+   "nodes": 293275,
+   "residual": 1681,
+   "shard": 17
+  },
+  {
+   "capped": 0,
+   "done": 8503,
+   "expected": 10882,
+   "nodes": 261542,
+   "residual": 2379,
+   "shard": 18
+  },
+  {
+   "capped": 0,
+   "done": 8580,
+   "expected": 10882,
+   "nodes": 253963,
+   "residual": 2302,
+   "shard": 19
+  },
+  {
+   "capped": 0,
+   "done": 8293,
+   "expected": 10882,
+   "nodes": 199418,
+   "residual": 2589,
+   "shard": 20
+  },
+  {
+   "capped": 0,
+   "done": 7967,
+   "expected": 10882,
+   "nodes": 206276,
+   "residual": 2915,
+   "shard": 21
+  },
+  {
+   "capped": 0,
+   "done": 8042,
+   "expected": 10882,
+   "nodes": 187045,
+   "residual": 2840,
+   "shard": 22
+  },
+  {
+   "capped": 0,
+   "done": 7313,
+   "expected": 10882,
+   "nodes": 148931,
+   "residual": 3569,
+   "shard": 23
+  },
+  {
+   "capped": 0,
+   "done": 7598,
+   "expected": 10882,
+   "nodes": 146386,
+   "residual": 3284,
+   "shard": 24
+  },
+  {
+   "capped": 0,
+   "done": 6887,
+   "expected": 10882,
+   "nodes": 131118,
+   "residual": 3995,
+   "shard": 25
+  },
+  {
+   "capped": 0,
+   "done": 7088,
+   "expected": 10882,
+   "nodes": 105431,
+   "residual": 3794,
+   "shard": 26
+  },
+  {
+   "capped": 0,
+   "done": 6910,
+   "expected": 10881,
+   "nodes": 123646,
+   "residual": 3971,
+   "shard": 27
+  },
+  {
+   "capped": 0,
+   "done": 6901,
+   "expected": 10881,
+   "nodes": 118210,
+   "residual": 3980,
+   "shard": 28
+  },
+  {
+   "capped": 0,
+   "done": 6482,
+   "expected": 10881,
+   "nodes": 130957,
+   "residual": 4399,
+   "shard": 29
+  },
+  {
+   "capped": 0,
+   "done": 6261,
+   "expected": 10881,
+   "nodes": 107154,
+   "residual": 4620,
+   "shard": 30
+  },
+  {
+   "capped": 0,
+   "done": 5947,
+   "expected": 10881,
+   "nodes": 120124,
+   "residual": 4934,
+   "shard": 31
+  }
+ ]
+}

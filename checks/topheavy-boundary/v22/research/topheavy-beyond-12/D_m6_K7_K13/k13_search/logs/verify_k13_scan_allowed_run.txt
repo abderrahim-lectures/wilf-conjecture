@@ -1,0 +1,17 @@
+pinned SHA-256 OK for 29 files
+stream SHA cdaf4684028c4ae1c323c30fda6724ebf252293d1044fd0e30fa34da74ad1171 nsol=867105546 signatures=14087 forced=3514 nonforced=10573
+forced cases=266204 sigs=3240 allowed_lines=6186562 max_group=374 p4={0: 257528, 1: 8676}
+nonforced cases=869973 sigs=10353 p4={0: 783547, 1: 82818, 2: 3608} raw=966502 range=869973
+forced search-ready cases byte-identical rebuild OK
+nonforced allowed_lines=58285883 groups=869973 max_group=754 dmax=MAXA-min_g OK
+control K12 forced dmax=0 nontrivial: 5 cases nodes=5584 byte-identical prior==mine
+control K12 nonforced dmax=1 nontrivial: 4 cases nodes=3057 byte-identical prior==mine
+control K13 positive witness: sig=(0,15,1,0) m=30 rho=0; engine found=290 in NONE and ALLOW modes
+control K13 brute m=15..22 rho<=4: 0 realizations (agrees with engine zero-found expectation)
+== forced search outputs ==
+FORCED: unique_completed=95622 residual=170582 nodes=2606555 leaves=0 found=0 capped=0 shards_complete=0 partial=64 untouched=0
+FORCED canonical_case_order_sha256=a8441b769d5c85849d372551fd9a95b59d7f559d7c1d561bf2f1594d7be52449
+== nonforced search outputs ==
+NONFORCED: unique_completed=1882 residual=868091 nodes=610057 leaves=0 found=0 capped=0 shards_complete=0 partial=2 untouched=62
+NONFORCED canonical_case_order_sha256=ea6e514621e89314c75cca3718d2c2dfa77ed3892aa02c4b75ddea196a653b2f
+K13_SEARCH_VERIFY_PASSED

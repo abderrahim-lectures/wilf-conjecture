@@ -1,0 +1,65 @@
+--- a/D10/scripts/search_k11_gen.cpp
++++ b/K12_forced/scripts/search_k12_gen.cpp
+@@ -595,6 +595,7 @@
+     Vcur=Wcur=0;
+     m_=K_+1+a2_+a3_+a4_+p4t_;
+     rho_=rho; tau_=m_-rho; T_=2*m_-rho;
++    if(K_<1 || K_>MAXK || tau_<1 || T_>=MAXS || 2*tau_>=MAXS){ fprintf(stderr,"bounds abort K=%d m=%d rho=%d tau=%d T=%d MAXS=%d\n",K_,m_,rho_,tau_,T_,MAXS); exit(9); }
+     nodes_cnt=leaves_cnt=found_cnt=0; capped=false;
+     for(int i=0;i<=MAXK+1;i++) depth_nodes[i]=0;
+     auto t0=chrono::steady_clock::now();
+@@ -609,11 +610,17 @@
+ 
+ int main(int argc,char**argv){
+     build_tables();
+-    if(argc>=5 && string(argv[1])=="--batch"){
+-        string casesfile=argv[2], allowfile=argv[3], outfile=argv[4];
++    int ai=1, Krun=12;
++    if(argc>=2 && string(argv[1])=="--batchK"){
++        if(argc<3){ fprintf(stderr,"usage: %s [--batchK K] --batch casesfile allowfile outfile [shard_idx num_shards] [nodecap]\n",argv[0]); return 1; }
++        Krun=atoi(argv[2]); ai=3;
++    }
++    if(Krun<2 || Krun>MAXK){ fprintf(stderr,"invalid K=%d (supported 2..%d)\n",Krun,MAXK); return 1; }
++    if(argc>=ai+4 && string(argv[ai])=="--batch"){
++        string casesfile=argv[ai+1], allowfile=argv[ai+2], outfile=argv[ai+3];
+         int shard_idx=0,num_shards=1; ll cap=-1;
+-        if(argc>=7){ shard_idx=atoi(argv[5]); num_shards=atoi(argv[6]); }
+-        if(argc>=8){ cap=atoll(argv[7]); }
++        if(argc>=ai+6){ shard_idx=atoi(argv[ai+4]); num_shards=atoi(argv[ai+5]); }
++        if(argc>=ai+7){ cap=atoll(argv[ai+6]); }
+         if(allowfile=="NONE") IGNORE_ALLOW=true;
+         // load allowed by key (cat,a2,a3,a4,rho,p4) -- cat distinguishes control groups
+         map<tuple<string,int,int,int,int,int>, vector<array<int,3>>> allowMap;
+@@ -628,8 +635,9 @@
+         {
+             ifstream old(outfile);
+             string line;
++            string tagpre="CASE"+to_string(Krun)+" ";
+             while(getline(old,line)){
+-                if(line.rfind("CASE11 ",0)==0 && line.find("CAPPED")==string::npos){
++                if(line.rfind(tagpre,0)==0 && line.find("CAPPED")==string::npos){
+                     istringstream iss(line); string tag; int aa,bb,cc,de,rr,dd;
+                     iss>>tag>>aa>>bb>>cc>>de>>rr>>dd;
+                     done.insert(to_string(aa)+" "+to_string(bb)+" "+to_string(cc)+" "+to_string(de)+" "+to_string(rr)+" "+to_string(dd));
+@@ -652,10 +660,10 @@
+             auto kv=allowMap.find({cat,a2,a3,a4,rho,p4});
+             vector<array<int,3>> al;
+             if(kv!=allowMap.end()) al=kv->second;
+-            CaseResult r=run_case(11,a2,a3,a4,def,rho,p4,dmax,cap,al);
+-            out << "CASE11 " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
++            CaseResult r=run_case(Krun,a2,a3,a4,def,rho,p4,dmax,cap,al);
++            out << "CASE" << Krun << " " << a2 << " " << a3 << " " << a4 << " " << def << " " << rho << " " << p4
+                 << " dmax=" << dmax << " nodes=" << r.nodes << " leaves=" << r.leaves << " found=" << r.found << " D=[";
+-            for(int i=0;i<=11;i++) out << (i?"," : "") << r.depth[i];
++            for(int i=0;i<=Krun;i++) out << (i?"," : "") << r.depth[i];
+             out << "]" << (r.capped?" CAPPED":"") << "\n";
+             out.flush();
+             processed++;
+@@ -664,6 +672,6 @@
+         fprintf(stderr,"shard %d done: processed=%d skipped=%d\n",shard_idx,processed,skipped);
+         return 0;
+     }
+-    fprintf(stderr,"usage: %s --batch casesfile allowfile outfile [shard_idx num_shards] [nodecap]\n",argv[0]);
++    fprintf(stderr,"usage: %s [--batchK K] --batch casesfile allowfile outfile [shard_idx num_shards] [nodecap]\n",argv[0]);
+     return 1;
+ }

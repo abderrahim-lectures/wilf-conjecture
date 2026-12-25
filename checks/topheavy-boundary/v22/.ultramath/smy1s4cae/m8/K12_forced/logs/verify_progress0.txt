@@ -1,0 +1,59 @@
+== K12 forced-both verifier A: source/binary audit ==
+source_sha=34734fa13b5f88e431fc68b7882f373e43b73f34cf6e0e30200b96c89c0f8c1c binary_sha=0a9764b4771850dfb3fe03e3ac3f062fe6a03b96c61ee103b6622396cc2adbc1 d10_src_sha=129806a2079b7b5511a6b5c7ee936f561e07890ff16a877de642fe70359e72a2 diff_sha=74637383eb584006bcb0cd7e42ceccaddfee0d443de01792f204d78bc7e84ca5
+== K12 forced-both verifier B: canonical data audit ==
+data hashes pinned and byte-identical to D10 originals: 8 files
+cases=116858 sigs=2037 allowed_lines=2122287 groups=116858 max_group=200 dmax=0 all
+canonical search-ready cases sha256=3b3f951bdd8b32686fe6439b4d1ed3c6bca33a035fd4b5f1bfe6920a644e5e18 (rebuilt byte-identical)
+== K12 forced-both verifier C: shard outputs ==
+shard 00: 2300/2435 residual=135 nodes=3957665 capped=0 complete=NO sha256=a9a4d1724b81569e8e05ee86b11bf110ae04fc29d74e4126df87365fdc1d07b6
+shard 01: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 02: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 03: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 04: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 05: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 06: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 07: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 08: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 09: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 10: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 11: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 12: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 13: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 14: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 15: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 16: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 17: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 18: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 19: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 20: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 21: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 22: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 23: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 24: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 25: 0/2435 residual=2435 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 26: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 27: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 28: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 29: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 30: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 31: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 32: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 33: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 34: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 35: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 36: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 37: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 38: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 39: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 40: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 41: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 42: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 43: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 44: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 45: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 46: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+shard 47: 0/2434 residual=2434 nodes=0 capped=0 complete=NO sha256=ABSENT
+wall: unique_completed=2300 residual=114558 nodes=3957665 leaves=0 found=0 capped=0 duplicates=0 foreign=0
+shard_coverage: num_shards=48 complete_shards=0 partial_shards=1 untouched_shards=47
+canonical_case_order_sha256=a9a4d1724b81569e8e05ee86b11bf110ae04fc29d74e4126df87365fdc1d07b6 (completed lines in canonical case order)
+K12_FORCED_WALL

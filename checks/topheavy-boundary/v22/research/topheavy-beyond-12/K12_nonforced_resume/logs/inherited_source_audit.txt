@@ -1,0 +1,13 @@
+IDENTICAL bin/search_k12_gen
+IDENTICAL bin/brute_k12_control
+IDENTICAL scripts/search_k12_gen.cpp
+IDENTICAL scripts/brute_k12_control.cpp
+IDENTICAL scripts/make_cases.py
+IDENTICAL scripts/reduce_nonforced.py
+IDENTICAL scripts/repair_shard.py
+IDENTICAL scripts/split_shards.py
+IDENTICAL scripts/make_proc_order.py
+IDENTICAL scripts/run_shards_chunk.sh
+IDENTICAL scripts/run_cap_pass.sh
+DIFF scripts/verify_k12_nonforced.py
+DIFF scripts/run_controls.py

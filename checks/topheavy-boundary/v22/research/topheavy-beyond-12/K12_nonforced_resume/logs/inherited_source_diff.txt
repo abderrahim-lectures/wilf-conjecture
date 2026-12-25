@@ -1,0 +1,30 @@
+=== verify_k12_nonforced.py diff ===
+--- /workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/research/topheavy-beyond-11/K12_nonforced/scripts/verify_k12_nonforced.py	2026-12-24 06:37:01.484804900 +0000
++++ scripts/verify_k12_nonforced.py	2026-12-24 19:20:19.132622863 +0000
+@@ -26,7 +26,10 @@
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ PKG = os.path.abspath(os.path.join(HERE, ".."))
+-REPO = os.path.abspath(os.path.join(PKG, "..", "..", ".."))
++import sys as _sys
++_sys.path.insert(0, os.path.join(PKG, "scripts"))
++from find_repo import find_repo as _find_repo
++REPO = _find_repo(PKG)
+ D10 = os.path.join(REPO, "research", "topheavy-beyond-9", "D10")
+ K = 12
+ MAXA = 78
+=== run_controls.py diff ===
+--- /workspace/nucleus/work/projects/p-590e6c644d0a4aeea51d2cfd34553141/repo/research/topheavy-beyond-11/K12_nonforced/scripts/run_controls.py	2026-12-24 06:39:01.534524123 +0000
++++ scripts/run_controls.py	2026-12-24 19:20:19.135269315 +0000
+@@ -19,7 +19,10 @@
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ PKG = os.path.abspath(os.path.join(HERE, ".."))
+-REPO = os.path.abspath(os.path.join(PKG, "..", "..", ".."))
++import sys as _sys
++_sys.path.insert(0, os.path.join(PKG, "scripts"))
++from find_repo import find_repo as _find_repo
++REPO = _find_repo(PKG)
+ K11 = os.path.join(REPO, "research", "topheavy-beyond-10", "K11")
+ D10 = os.path.join(REPO, "research", "topheavy-beyond-9", "D10")
+ BIN = os.path.join(PKG, "bin", "search_k12_gen")

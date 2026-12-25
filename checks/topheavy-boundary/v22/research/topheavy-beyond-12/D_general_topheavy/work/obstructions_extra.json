@@ -1,0 +1,107 @@
+{
+ "cap24_violations": 0,
+ "criterion_positive_topheavy_tested": 98,
+ "formal_family_tests": [
+  {
+   "cap24": true,
+   "family": "S5",
+   "m": 658047511081,
+   "n5": true,
+   "t": 1
+  },
+  {
+   "cap24": true,
+   "family": "S5",
+   "m": 20896385114161,
+   "n5": true,
+   "t": 2
+  },
+  {
+   "cap24": true,
+   "family": "S6",
+   "m": 2425885356440101801,
+   "n5": true,
+   "t": 1
+  },
+  {
+   "cap24": true,
+   "family": "S6",
+   "m": 155024781113485194001,
+   "n5": true,
+   "t": 2
+  },
+  {
+   "A": 4,
+   "cap24": true,
+   "family": "P62",
+   "m": 35,
+   "n5": true,
+   "q": 4
+  },
+  {
+   "A": 5,
+   "cap24": true,
+   "family": "P62",
+   "m": 56,
+   "n5": true,
+   "q": 4
+  },
+  {
+   "A": 6,
+   "cap24": true,
+   "family": "P62",
+   "m": 84,
+   "n5": true,
+   "q": 4
+  },
+  {
+   "A": 4,
+   "cap24": true,
+   "family": "P62",
+   "m": 70,
+   "n5": true,
+   "q": 5
+  },
+  {
+   "A": 5,
+   "cap24": true,
+   "family": "P62",
+   "m": 126,
+   "n5": true,
+   "q": 5
+  },
+  {
+   "A": 6,
+   "cap24": true,
+   "family": "P62",
+   "m": 210,
+   "n5": true,
+   "q": 5
+  },
+  {
+   "A": 4,
+   "cap24": true,
+   "family": "P62",
+   "m": 126,
+   "n5": true,
+   "q": 6
+  },
+  {
+   "A": 5,
+   "cap24": true,
+   "family": "P62",
+   "m": 252,
+   "n5": true,
+   "q": 6
+  },
+  {
+   "A": 6,
+   "cap24": true,
+   "family": "P62",
+   "m": 462,
+   "n5": true,
+   "q": 6
+  }
+ ],
+ "n5_violations": 0
+}
