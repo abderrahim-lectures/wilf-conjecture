@@ -1,0 +1,102 @@
+{
+  "row_matching_exhaustive": {
+    "max_n": 22,
+    "total_downsets": 4507,
+    "cumulative_through_18": 1596,
+    "counts_by_n": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 5,
+      "5": 7,
+      "6": 11,
+      "7": 15,
+      "8": 22,
+      "9": 30,
+      "10": 42,
+      "11": 56,
+      "12": 77,
+      "13": 101,
+      "14": 135,
+      "15": 176,
+      "16": 231,
+      "17": 297,
+      "18": 385,
+      "19": 490,
+      "20": 627,
+      "21": 792,
+      "22": 1002
+    },
+    "min_2S_minus_n": 0,
+    "min_slack_example": {
+      "n": 2,
+      "lambda": [
+        1,
+        1
+      ],
+      "S": 1
+    },
+    "triangle_control_Y_6_6_4_3": {
+      "n": 19,
+      "lambda": [
+        6,
+        6,
+        4,
+        3
+      ],
+      "S": 10,
+      "2S_minus_n": 1
+    }
+  },
+  "margin_identity_checks": 113750,
+  "even_cylinder_certificates": {
+    "n_max": 10,
+    "heights": [
+      2,
+      4,
+      6
+    ],
+    "count": 357,
+    "min_margin": 6,
+    "min_margin_example": {
+      "lambda": [
+        2,
+        1
+      ],
+      "c": 2,
+      "covered": 4,
+      "beta": 2,
+      "S": 2,
+      "margin": 6,
+      "m": 9
+    }
+  },
+  "sharp_examples": [
+    {
+      "lambda": [
+        2,
+        1
+      ],
+      "c": 2,
+      "m": 9,
+      "exact_vm": 4,
+      "beta": 2,
+      "S": 2,
+      "margin": 6,
+      "lower_bound_margin": 6
+    },
+    {
+      "lambda": [
+        2,
+        1
+      ],
+      "c": 4,
+      "m": 15,
+      "exact_vm": 8,
+      "beta": 2,
+      "S": 2,
+      "margin": 10,
+      "lower_bound_margin": 10
+    }
+  ]
+}

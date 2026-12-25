@@ -1,0 +1,89 @@
+{
+  "construction_controls": {
+    "cube_1_to_7_positive": 307,
+    "min_p_1_labeled": 1219
+  },
+  "exact_grid_sorted_2_to_6": {
+    "count": 35,
+    "predicate": "injective iff some pair coprime"
+  },
+  "exact_negatives": [
+    {
+      "m": 216,
+      "p": [
+        3,
+        3,
+        6
+      ]
+    },
+    {
+      "m": 432,
+      "p": [
+        3,
+        6,
+        6
+      ]
+    },
+    {
+      "m": 324,
+      "p": [
+        3,
+        3,
+        9
+      ]
+    },
+    {
+      "m": 648,
+      "p": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "m": 1000,
+      "p": [
+        5,
+        5,
+        10
+      ]
+    },
+    {
+      "m": 3600,
+      "p": [
+        6,
+        10,
+        15
+      ]
+    },
+    {
+      "m": 7056,
+      "p": [
+        6,
+        14,
+        21
+      ]
+    }
+  ],
+  "refutation_m4_conjecture": {
+    "all_even": false,
+    "constant": false,
+    "m": 216,
+    "result": "NONE",
+    "witness": [
+      3,
+      3,
+      6
+    ]
+  },
+  "theorem": "P_p admits a linear residue injection mod 4D whenever some pair p_i,p_j is coprime (explicit lifted construction).",
+  "witness_10_14_15": {
+    "g": 210,
+    "lift_t": 1,
+    "map": [
+      420,
+      15,
+      854
+    ]
+  }
+}

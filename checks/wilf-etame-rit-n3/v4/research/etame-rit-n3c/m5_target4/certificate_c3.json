@@ -1,0 +1,30 @@
+{
+  "N": 80,
+  "c3_equality_payload_sha256": "377c01bd805600b217a9c3238d1c3a1e5b92333c73474d14babeca688bce625d",
+  "equality_Pd_count": 152,
+  "equality_m_counts": {
+    "4": 1,
+    "8": 3,
+    "12": 3,
+    "16": 6,
+    "20": 3,
+    "24": 9,
+    "28": 3,
+    "32": 10,
+    "36": 6,
+    "40": 9,
+    "44": 3,
+    "48": 18,
+    "52": 3,
+    "56": 9,
+    "60": 9,
+    "64": 15,
+    "68": 3,
+    "72": 18,
+    "76": 3,
+    "80": 18
+  },
+  "note": "Every non-P_d unresolved shape has a directly verified disjoint matching covering >= (m-4)/2+1 vertices; every discarded shape has a direct matching certificate in c3_scan.cpp.",
+  "strict_matching_certificates": 10,
+  "unresolved_parsed": 162
+}

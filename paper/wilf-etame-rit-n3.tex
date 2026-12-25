@@ -1,4 +1,4 @@
-% Version: v3 (2026-12-25) — third campaign: 2D sum-graph matching, strong L2, even cylinders, LB2-geo refutation, size-32 wall
+% Version: v4 (2026-12-25) — fourth campaign: equality classification, coprime-pair injection, box matching, corner wall through 40
 % Search skipped: alphaxiv (the hybrid literature scan for this topic ran as job 03a00c5b on 2026-12-24; a direct alphaXiv query returned the recurring series leads)
 % Search skipped: theoremsearch (a direct theorem search returned the recurring Wilf leads; no new statement match)
 % Search skipped: papergraph (the papergraph search timed out after 60 seconds; no result was returned)
@@ -39,7 +39,7 @@
 \raggedbottom
 \newcommand{\Ap}{\operatorname{Ap}}
 \newcommand{\vm}{\operatorname{vm}}
-\newcommand{\paperversion}{3}
+\newcommand{\paperversion}{4}
 \newcommand{\releaseDate}{2026/12/25}
 
 \begin{document}
@@ -56,7 +56,9 @@ Let $X\subseteq\mathbb N^3$ be a finite divisor-closed set of monomials, let $m=
 Residue-injection tameness states that $(|X_1|+1)\vm(G(X))\ge2|D(X)|$.
 This paper asks whether this inequality holds for every three-variable downset with a residue injection.
 We reduce the question to the case $|X_1|=3$; the case $|X_1|\le2$ follows from the two-variable theorem.
-We prove that the triangular book $B_r$ has $r^2$ elements, $2r-1$ maximal monomials, a bijective linear residue map modulo $r^2$, matching number $r^2/2-2$ for even $r$ and $(r^2-3)/2$ for odd $r$, and margin $0$ or $2$.
+We prove that the triangular book $B_r$ has $r^2$ elements and $2r-1$ maximal monomials.
+It has a bijective linear residue map modulo $r^2$.
+Its matching number is $r^2/2-2$ for even $r$ and $(r^2-3)/2$ for odd $r$, and its margin is $0$ or $2$.
 We deduce that the number of maximal monomials of a residue-injective downset is unbounded and that the equality case is sharp infinitely often.
 We prove that every rectangular book $R_{r_1,r_2,c}$ has an injective linear residue map and a strictly positive margin.
 We prove uniform marginal congruences for every injective residue map.
@@ -67,9 +69,19 @@ We prove the cycle-boundary inequality $\gcd(\varphi(\alpha),m)\le\#\{u\in X:u+\
 We prove that the book $B_r$ is the full divset model of the semigroup $S_r=\langle r^2,r^2+1,r^2+r,r^2+r+1\rangle$.
 We prove that a downset with three variables and at most three maximal monomials satisfies $2\vm(G(X))\ge|V(G(X))|=m-1-c\ge m-4$, and hence satisfies the tame inequality without any residue injection.
 For the box $X=[0,a]\times[0,b]\times[0,c]$ of size $m$ we prove $\vm(G(X))=m-2$. We prove the exact matching number of the simplex $\Delta_D$ of degree at most $D$: it is $2L-\binom{h+2}{2}$ for even $D=2h$ and $2L$ for odd $D=2h+1$, where $h=\lfloor D/2\rfloor$ and $L=\binom{h+3}{3}-1$.
-We record exhaustive exact checks: all $198{,}832$ nonempty three-variable downsets of size at most $20$, with $320$ wild shapes, all without residue injection; all $161{,}421$ downsets of maximal degree at most $4$, with $12{,}521$ wild shapes, all without injection and all satisfying RIT$_m$ for every $m\ge|X|$; the degree-$\le3$ box of $2{,}497$ shapes, $182$ of them wild, all without injection and checked in Lean; and the boxes $4\times4\times4$, $5\times3\times3$, $5\times4\times3$ and $4\times4\times3$, where every wild shape has no injection and at least six maximal monomials.
+We record exhaustive exact checks.
+All $198{,}832$ nonempty three-variable downsets of size at most $20$ are checked.
+Among them $320$ are wild, and none has a residue injection.
+All $161{,}421$ downsets of maximal degree at most $4$ are checked.
+Among them $12{,}521$ are wild, none has an injection, and all satisfy RIT$_m$ for every $m\ge|X|$.
+The degree-$\le3$ box has $2{,}497$ shapes, with $182$ wild shapes.
+None of these has an injection, and all are checked in Lean.
+The boxes $4\times4\times4$, $5\times3\times3$, $5\times4\times3$ and $4\times4\times3$ are also checked.
+In these boxes every wild shape has no injection and at least six maximal monomials.
 We prove that the smallest wild shape has size $13$ and is unique up to coordinate permutation.
-We show that intermediate inequalities fail: a uniform corner bound is not sufficient for tameness, two-corner slicing fails at $m=14$, and the bounds $\vm\ge D/2$, $\vm\ge|V|/2$, $|V|-\vm\le|L|$, $2(|V|-\vm)\le|U|$ and $|V|-\vm\le c$ have explicit counterexample downsets.
+We show that intermediate inequalities fail.
+A uniform corner bound is not sufficient for tameness, and two-corner slicing fails at $m=14$.
+The bounds $\vm\ge D/2$, $\vm\ge|V|/2$, $|V|-\vm\le|L|$, $2(|V|-\vm)\le|U|$ and $|V|-\vm\le c$ have explicit counterexample downsets.
 We prove the two-page corner bound $C(X)\le\lfloor2\sqrt m-1\rfloor$ for downsets supported on two coordinate planes.
 We construct the sharp families $P_r$ and $P_r^+$ with $2r$ corners, sizes $r^2+r+1$ and $r^2+r+2$, and bijective residue maps.
 For $c=4,5$ maximal monomials we prove the two-box complement matching bound $\mathrm{LB2}(i,j)$ and the criterion that implies RIT.
@@ -82,14 +94,42 @@ For even cylinders $c=2h$ we prove the reduction $\mathrm{vm}(G(X))\ge2h\beta(Y)
 We prove that every even cylinder $Y\times[0,2h]$ with $|X_1|=3$ satisfies RIT without injection, with margin at least $4(2h+1)$ for even $n$ and $2(2h+1)$ for odd $n$.
 We prove that RIT$_m$ holds unconditionally for every two-variable downset with $|X_1|=2$.
 We construct the infinite equality family $P_{\mathbf d}$ with margin $0$ and prove its residue injection when some $p_i=1$.
-We prove that $P_{(2,2,2)}$ has no linear residue injection, that the partial tripod with arm lengths $a_i\le p_i$ has margin $0$ exactly when $a_i=p_i$ for all $i$, and that the three-corner equality classification is exact through size $20$ and the residue-injective equality classification through size $16$.
+We prove that $P_{(2,2,2)}$ has no linear residue injection.
+The partial tripod with arm lengths $a_i\le p_i$ has margin $0$ exactly when $a_i=p_i$ for all $i$.
+The three-corner equality classification is exact through size $20$, and the residue-injective equality classification is exact through size $16$.
 We prove the minimal-wild deletion lemma: deleting a maximal monomial preserves the matching number and raises the margin by $2$.
 Among $2{,}348$ wild coordinate orbits we record exactly $14$ inclusion-minimal wild orbits: $T_3$ of size $10$ and $13$ orbits of size $17$ in the degree-$\le3$ simplex. The unique minimal 2D wild shape is $T_3$, and all $T_3$-free shapes of area at most $60$ are tame.
 We prove the RIT$_m$ forbidden-window reduction.
 We prove RIT$_m$ for every simplex $\Delta_D$ at all $M\ge\binom{D+3}{3}$ and for every odd $Y_d$ at all $M\ge|Y_d|$.
-We record the exhaustive RIT and RIT$_m$ wall through all $3{,}010{,}856$ downsets of size at most $26$, with $5{,}595$ wild shapes and $5{,}596$ window checks and no violation.
-We record the exhaustive RIT and RIT$_m$ wall through all $37{,}801{,}061$ downsets of size at most $32$, with $111{,}314$ wild shapes and no violation, and we verify exactly that every wild shape of size at most $32$ contains one of the $14$ minimal wild patterns.
-We refute the geometric lower bound that the two-box matching bound $\mathrm{LB2}$ reaches $\lceil(m-4)/2\rceil$ for every downset with four or five maximal monomials: a three-variable downset with five corners and $107$ elements has maximum value $51<52$, and an infinite family of even dilations has the same failure.
+We record the exhaustive RIT and RIT$_m$ wall through all $3{,}010{,}856$ downsets of size at most $26$.
+It has $5{,}595$ wild shapes and $5{,}596$ window checks, with no violation.
+We record the exhaustive RIT and RIT$_m$ wall through all $37{,}801{,}061$ downsets of size at most $32$.
+It has $111{,}314$ wild shapes and no violation.
+We verify exactly that every wild shape of size at most $32$ contains one of the $14$ minimal wild patterns.
+We refute the geometric lower bound that the two-box matching bound $\mathrm{LB2}$ reaches $\lceil(m-4)/2\rceil$ for every downset with four or five maximal monomials.
+A three-variable downset with five corners and $107$ elements has maximum value $51<52$.
+An infinite family of even dilations has the same failure.
+We give a row-reflection proof that every nonempty 2D downset $Y$ of size $n$ satisfies $\gamma(Y)\ge\sum_{2i<r}\lambda_{2i}\ge n/2$.
+We prove a sequential multi-box reflection matching lemma whose coverage dominates the two-box bound when the first two corners are ordered.
+We verify the box-reflection matching value against the exact matching number on all $16{,}992$ three-variable downsets of size at most $15$.
+We also verify it on all $1{,}596$ two-dimensional downsets of size at most $18$.
+For the $m=107$ counterexample we improve the certificate to $64$ covered vertices and margin $50$.
+We verify the combined inequality $|X|\le4(|Y|+\nu_U)$ on all $9{,}814$ shapes with four or five corners and size at most $15$.
+We refute the standalone inequality $|U_+|\le4\nu_U$ with a four-corner downset of size $26$.
+We prove that a downset with $|X_1|=3$ and exactly three maximal monomials has margin $0$ if and only if it is a coordinate permutation of $P_{\mathbf d}$.
+We prove that $P_{\mathbf d}$ admits a linear residue injection modulo $4D$ whenever two numbers $p_i=d_i+1$ are coprime.
+We refute the earlier injection test at $\mathbf p=(3,3,6)$ with $m=216$.
+We list seven exact non-injection certificates.
+The revised test that some pair is coprime matches all $35$ sorted triples $2\le p_1\le p_2\le p_3\le6$.
+An independent exact wall through $m=80$ finds $152$ labelled $P_{\mathbf d}$ equality shapes and $10$ strict matching certificates.
+We extend the exact corner-bound wall through all $885{,}638{,}397$ downsets with $|X_1|=3$ and $|X|\le40$; all $3{,}833{,}050$ high-corner shapes fail residue injection.
+We prove a saturation lemma for the boundary simplex when $a+b+c\equiv0\pmod M$.
+We prove by exact verification for $2\le d\le13$ that no downset $X$ with $B_d\subseteq X\subseteq S_d$ admits a linear residue injection modulo $|X|$.
+We prove that $B_d$ admits no injective linear map modulo $m_d$ when $m_d$ has a prime factor at least $7$.
+We record the exact moment sums $S_1$, $S_2$, $S_{xy}$, $S_3$ and $S_{21}$ on the boundary simplex $B_d$.
+We reduce the injectivity of $B_d$ to the equation $3(2d+1)^2+5=2^A5^B$.
+We solve the branch $B\ge1$, where only $d=2$ appears and $B_2$ is non-injective.
+In the branch $B=0$ the exact search $3\le A\le300$ gives only $d=0,1,6$, and $B_6$ is non-injective; the branch remains open.
 The general three-variable statement remains open.
 \end{abstract}
 
@@ -124,11 +164,13 @@ For $|X|\le m$ and an injective linear map $\varphi$ on $X$, RIT$_m$ is the ineq
 The two-variable case of \eqref{eq:rit} is Corollary 5.6 of \cite{WilfEtameMatching}.
 
 This paper asks one question. Does residue-injection tameness hold for every three-variable downset that admits a linear residue injection? % claim-ok: the question of the paper
-We answer in five directions.
+We answer in six directions.
 We prove the inequality for two infinite families of booked downsets and for every downset with at most three maximal monomials.
 We prove obstructions that every residue injection satisfies and show that the simplex has no residue injection in any degree.
 We record exact finite verification in several boxes and an infinite family of wild downsets without injection.
-Finally, we prove a two-dimensional matching theorem that settles the middle-layer bound and even cylinders, refute the geometric bound LB2-geo, and extend the exact RIT and RIT$_m$ wall through size $32$.
+We prove a two-dimensional matching theorem that settles the middle-layer bound and even cylinders.
+We refute the geometric bound LB2-geo and extend the exact RIT and RIT$_m$ wall through size $32$.
+We classify the three-corner equality cases in all sizes, prove a coprime-pair injection test for $P_{\mathbf d}$, give a sequential box matching lemma, and extend the corner-bound wall through size $40$.
 We show that the general statement is still open and that several intermediate bounds fail.
 
 The paper is organized as follows. % claim-ok: plan sentence for the structure
@@ -141,6 +183,7 @@ Section \ref{sec:corner} proves the corner-bounded criterion without injection.
 Section \ref{sec:finite} records the exact finite results.
 Section \ref{sec:second} records the second campaign: the two-page corner bound, cylinders, the equality family, minimal wild shapes and the RIT$_m$ walls.
 Section \ref{sec:third} records the third campaign: the 2D sum-graph matching theorem, the strong middle-layer bound, even cylinders, the refutation of LB2-geo and the extended wall through size $32$.
+Section \ref{sec:fourth} records the fourth campaign: the equality classification, the coprime-pair injection test, the sequential box matching engine, and the corner wall through size $40$.
 Section \ref{sec:checks} lists the checks and the open problems.
 
 \section{Definitions and reduction}
@@ -576,7 +619,8 @@ Hence $w_{a+rb}$ is the minimal element of its residue class, and it is the Ap\'
 The Ap\'ery coordinate is $k_{a+rb}=\max(a,b)$.
 
 The digraph of $B_r$ has one vertex for each nonzero residue modulo $m$, by Theorem \ref{thm:books}.
-By the Kunz criterion, an edge of $G(S_r)$ joins residues $i$ and $j$ with target $i+j\bmod m$ exactly when the Ap\'ery values add without a positive multiple of $m$ beyond the carry.
+By the Kunz criterion, an edge of $G(S_r)$ joins residues $i$ and $j$ with target $i+j\bmod m$.
+This happens exactly when the Ap\'ery values add without a positive multiple of $m$ beyond the carry.
 This is the condition $w_i+w_j\in\{w_1,\dots,w_{m-1}\}$.
 By the digit description of $B_r$ in Theorem \ref{thm:books}, this condition is equivalent to the product of the two monomials of $B_r$ lying in $B_r$.
 Thus the map sending a residue to the unique monomial of $B_r$ with that residue is a graph isomorphism.
@@ -759,7 +803,8 @@ For every $D\ge3$ the simplex $\Delta_D$ is wild and $\vm(G(\Delta_D))/|V|$ tend
 The looped vertices are the nonzero points of degree at most $h$, so there are $L=\binom{h+3}{3}-1$ loops.
 The unlooped vertices have degree greater than $D/2$, so their sum has degree greater than $D$.
 Hence the unlooped vertices form an independent set.
-For even $D=2h$, the looped vertex of degree $h$ cannot pair with any unlooped vertex, and every looped vertex of degree at most $h-1$ is matched to a distinct unlooped vertex of degree $2h-s$ by the degree-sum criterion.
+For even $D=2h$, the looped vertex of degree $h$ cannot pair with any unlooped vertex.
+Every looped vertex of degree at most $h-1$ is matched to a distinct unlooped vertex of degree $2h-s$ by the degree-sum criterion.
 The number of looped vertices of degree at most $h-1$ is $\binom{h+2}{3}-1$.
 Each such pairing covers one looped and one unlooped vertex, and all remaining looped vertices are covered by loops.
 This gives the formula $2L-\binom{h+2}{2}$.
@@ -897,7 +942,11 @@ This proves the claim.
 \section{Second campaign: corner bound, cylinders, equality family and RIT$_m$ walls}
 \label{sec:second}
 
-We next record the results of the second campaign. They prove the two-page corner bound, construct sharp corner families, prove matching bounds for $c=4,5$ and for odd cylinders, construct the equality family $P_{\mathbf d}$, classify minimal wild shapes, and extend the exact RIT and RIT$_m$ walls.
+We next record the results of the second campaign.
+They prove the two-page corner bound and construct sharp corner families.
+They prove matching bounds for $c=4,5$ and for odd cylinders.
+They construct the equality family $P_{\mathbf d}$ and classify minimal wild shapes.
+They extend the exact RIT and RIT$_m$ walls.
 
 For a 2D downset $Y$ we let $B(Y)$ be the bipartite graph on two copies $Y_L,Y_R$ with an edge $y_Lz_R$ when $y+z\in Y$, and let $\beta(Y)$ be its matching number. We write $G_2(Y)$ for the 2D loopy graph on $Y$ and $\gamma(Y)=\mathrm{vm}(G_2(Y))$. For a corner $w_i$ of $X$ let $B_{w_i}=\{u:0\le u\le w_i\}$.
 The results of this section connect as follows. Theorem \ref{thm:cornerbound2page} and Proposition \ref{prop:sharpcornerfamilies} treat corner bounds. Proposition \ref{prop:lb2matching}, Proposition \ref{prop:refuted-c45} and Proposition \ref{prop:evencylinders} treat the matching criteria. Theorem \ref{thm:pdfamily} and Proposition \ref{prop:pclassification} treat equality. Lemma \ref{lem:minimalwild} and Proposition \ref{prop:minimalwild14} treat minimal wild shapes.
@@ -1070,9 +1119,17 @@ The exact C++ enumeration generates every nonempty downset of size at most $26$;
 \label{sec:third}
 
 We next record the results of the third campaign.
-They prove a 2D sum-graph matching theorem, settle the middle-layer bound and even cylinders, refute the geometric lower bound LB2-geo, and extend the exact RIT and RIT$_m$ wall through size $32$.
+They prove a 2D sum-graph matching theorem.
+They settle the middle-layer bound and even cylinders.
+They refute the geometric lower bound LB2-geo.
+They extend the exact RIT and RIT$_m$ wall through size $32$.
 
-For a 2D downset $Y$ we write $\lambda_0\ge\cdots\ge\lambda_{h-1}\ge1$ for its row widths, so $Y=\{(i,j):0\le i<h,\ 0\le j<\lambda_i\}$. We view $Y$ as a divset in $\mathbb N^3$ through $(i,j)\mapsto(i,j,0)$. We write $G_2(Y)$ for the loopy graph on all of $Y$, with a loop at $y$ when $2y\in Y$ and a true edge $\{y,z\}$ when $y\ne z$ and $y+z\in Y$, and we put $\gamma(Y)=\vm(G_2(Y))$. For an integer $t\ge1$ the $t\times t$ dilation $D_t(Y)$ is the 2D downset with row widths $\lambda_{ti}=\cdots=\lambda_{ti+t-1}=t\nu_i$, where $\nu$ is the row-width sequence of $Y$; equivalently, $z\in D_t(Y)$ if and only if $(\lfloor z_1/t\rfloor,\lfloor z_2/t\rfloor)\in Y$.
+For a 2D downset $Y$ we write $\lambda_0\ge\cdots\ge\lambda_{h-1}\ge1$ for its row widths, so $Y=\{(i,j):0\le i<h,\ 0\le j<\lambda_i\}$. We view $Y$ as a divset in $\mathbb N^3$ through $(i,j)\mapsto(i,j,0)$. We write $G_2(Y)$ for the loopy graph on all of $Y$.
+It has a loop at $y$ when $2y\in Y$, and a true edge $\{y,z\}$ when $y\ne z$ and $y+z\in Y$.
+We put $\gamma(Y)=\vm(G_2(Y))$.
+For an integer $t\ge1$ the $t\times t$ dilation $D_t(Y)$ is the 2D downset with row widths $\lambda_{ti}=\cdots=\lambda_{ti+t-1}=t\nu_i$.
+Here $\nu$ is the row-width sequence of $Y$.
+Equivalently, $z\in D_t(Y)$ if and only if $(\lfloor z_1/t\rfloor,\lfloor z_2/t\rfloor)\in Y$.
 
 We first prove the dilation lifting lemma.
 
@@ -1123,7 +1180,10 @@ Suppose both exceptions occur. Then $h=2k$ and $\lambda_{2i}=\lambda_{2i+1}$ for
 
 We finish by strong induction on $m$. The base $m=1$ and the cases $|X_1|\le1$ are done. In the remaining case $X=D_2(Y)$, one has $m=4m_Y$ with $m_Y=|Y|$. If $m_Y=1$, then $X$ is the $2\times2$ square and the edge $\{(1,0),(0,1)\}$ covers $2\ge\lfloor4/2\rfloor-1$ vertices. If $m_Y\ge2$, then $m_Y<m$, so the induction hypothesis gives $\vm(G(Y))\ge\lfloor m_Y/2\rfloor-1$. Lemma \ref{lem:dilationlift} with $t=2$ gives
 \[
-\vm(G(X))\ge4\vm(G(Y))+6\ge4\Big\lfloor\frac{m_Y}{2}\Big\rfloor+2\ge2m_Y-1=\Big\lfloor\frac m2\Big\rfloor-1.
+\begin{aligned}
+\vm(G(X))&\ge4\vm(G(Y))+6\ge4\Big\lfloor\frac{m_Y}{2}\Big\rfloor+2\\
+&\ge2m_Y-1=\Big\lfloor\frac m2\Big\rfloor-1.
+\end{aligned}
 \]
 This completes the induction and proves the claim.
 \end{proof}
@@ -1180,7 +1240,9 @@ The shape $X$ is tame: a matching of $G(X)$ covers $57$ vertices, so $\vm(G(X))\
 \end{proposition}
 
 \begin{proof}
-Direct construction of the lower union verifies that $X$ is divisor-closed, has size $107$, contains the three coordinate vertices, has maximal elements exactly the five given points, and has $|V|=101$, $|L|=17$, $|U|=84$ and $626$ true edges. Evaluating $\mathrm{LB2}(i,j)$ by explicit set membership on all $20$ ordered pairs gives maximum $51$; a second computation by box inclusion-exclusion agrees on every pair. A greedy matching of $28$ true edges together with the remaining loops covers $57$ vertices, and every edge and loop is checked against the definition. Thus $\vm(G(X))\ge57$ and $M(X)=4\vm(G(X))-2(107-4)\ge4\cdot57-206=22$. An infinite even-dilation family of counterexamples is recorded in Proposition \ref{prop:lb2dilation}. This proves the claim.
+Direct construction of the lower union verifies that $X$ is divisor-closed and has size $107$.
+It contains the three coordinate vertices and has maximal elements exactly the five given points.
+It has $|V|=101$, $|L|=17$, $|U|=84$ and $626$ true edges. Evaluating $\mathrm{LB2}(i,j)$ by explicit set membership on all $20$ ordered pairs gives maximum $51$; a second computation by box inclusion-exclusion agrees on every pair. A greedy matching of $28$ true edges together with the remaining loops covers $57$ vertices, and every edge and loop is checked against the definition. Thus $\vm(G(X))\ge57$ and $M(X)=4\vm(G(X))-2(107-4)\ge4\cdot57-206=22$. An infinite even-dilation family of counterexamples is recorded in Proposition \ref{prop:lb2dilation}. This proves the claim.
 \end{proof}
 
 We next record an infinite even-dilation family of counterexamples.
@@ -1197,7 +1259,9 @@ and for every $s\ge2$ and every ordered pair $i\ne j$ of corners,
 \end{proposition}
 
 \begin{proof}
-Every box occurring in $\mathrm{LB2}$ has endpoints that are multiples of $s$, so $|X_s|$ and each $\mathrm{LB2}_{ij}(2s)$ are exact polynomials in $s$ of degree at most $3$, computed by exact inclusion-exclusion. The size polynomial is as displayed. For each of the $20$ ordered pairs the deficit polynomial $D_{ij}(s)=2\mathrm{LB2}_{ij}(2s)-(|X_s|-4)$ has all coefficients strictly negative after the shift $s=u+2$, so $D_{ij}(s)<0$ for every integer $s\ge2$. At $s=2$ one has $|X_2|=34537$ and maximum LB2 $17158$, a deficit of $217$; at $s=1$ the largest deficit is $+31$. This proves the claim.
+Every box occurring in $\mathrm{LB2}$ has endpoints that are multiples of $s$.
+So $|X_s|$ and each $\mathrm{LB2}_{ij}(2s)$ are exact polynomials in $s$ of degree at most $3$.
+They are computed by exact inclusion-exclusion. The size polynomial is as displayed. For each of the $20$ ordered pairs the deficit polynomial $D_{ij}(s)=2\mathrm{LB2}_{ij}(2s)-(|X_s|-4)$ has all coefficients strictly negative after the shift $s=u+2$, so $D_{ij}(s)<0$ for every integer $s\ge2$. At $s=2$ one has $|X_2|=34537$ and maximum LB2 $17158$, a deficit of $217$; at $s=1$ the largest deficit is $+31$. This proves the claim.
 \end{proof}
 
 We next record the extended wall and the minimal-wild containment.
@@ -1220,6 +1284,495 @@ Every wild three-variable downset with $|X_1|=3$ and $|X|\le32$ contains one of 
 For each of the $111{,}314$ wild shapes the verifier tests subset containment against all coordinate permutations of the $14$ patterns, and every shape contains one. The $T_3$-free shapes have size distribution $17:63$, $18:9$, $19:15$, $21:78$, $22:9$, $23:27$, $25:114$, $26:9$, $27:57$, $28:3$, $29:195$, $30:21$, $31:81$ and $32:3$. This proves the claim.
 \end{proof}
 
+\section{Fourth campaign: equality classification, coprime-pair injection, box matching and the corner wall through forty}
+\label{sec:fourth}
+
+We next record the results of the fourth campaign.
+They classify the three-corner equality cases in all sizes.
+They prove a sufficient injection test for the family $P_{\mathbf d}$ and refute the earlier test.
+They extend the equality wall through size $80$.
+They give a sequential box matching lemma.
+They extend the corner-bound wall through size $40$ with an analytic obstruction on the boundary simplex.
+
+We first give a short row-reflection proof of the middle-layer bound of Theorem \ref{thm:strongL2}.
+
+\begin{lemma}\label{lem:L2row}
+Let $Y\subset\mathbb N^2$ be a nonempty downset of size $n$ with row widths $\lambda_0\ge\cdots\ge\lambda_{r-1}\ge1$, and put
+\[
+E(Y)=\sum_{2i<r}\lambda_{2i}.
+\]
+Then $\gamma(Y)\ge E(Y)\ge n/2$.
+\end{lemma}
+
+\begin{proof}
+Fix $i$ with $2i<r$ and put $m_i=\lambda_{2i}$.
+Since $\lambda_i\ge\lambda_{2i}=m_i$, the row $i$ contains the points $(i,j)$ with $0\le j<m_i$.
+Pair $(i,j)$ with $(i,m_i-1-j)$.
+For a non-fixed pair, the sum is $(2i,m_i-1)\in Y$ because row $2i$ has width $m_i$.
+For a fixed point, the double is $(2i,m_i-1)\in Y$, so the point gives a loop.
+Thus these pairs and loops form a matching in $G_2(Y)$ covering $m_i$ points.
+Different values of $i$ use different rows.
+Hence the union covers $E(Y)$ points and $\gamma(Y)\ge E(Y)$.
+Finally, $n-E(Y)=\sum_{2i+1<r}\lambda_{2i+1}\le\sum_{2i<r}\lambda_{2i}=E(Y)$, because the row widths decrease.
+Thus $2E(Y)\ge n$.
+This proves the claim.
+\end{proof}
+
+Thus Lemma \ref{lem:L2row} follows directly from the row sum $E(Y)$, while Theorem \ref{thm:strongL2} gives the sharper bound $\lfloor n/2\rfloor+1$.
+
+We next give a sequential multi-box matching engine that strengthens Proposition \ref{prop:lb2matching}.
+
+\begin{lemma}\label{lem:boxengine}
+Let $X$ be a divset with corners $w_1,\ldots,w_c$, looped vertices $L$ and unlooped vertices $U$.
+For an order $\pi$ of the corners, scan each corner $w$ and add every disjoint non-fixed pair $\{u,w-u\}$ with $u\in B_w\setminus\{0,w\}$ and one endpoint in $U$.
+Loop every unused vertex of $L$.
+This matching covers
+\[
+\mathrm{LBS}(\pi)=|L|+\#\{\text{$U$-endpoints of the pairs}\}.
+\]
+If $\pi$ starts with $w_i,w_j$, then $\mathrm{LBS}(\pi)\ge\mathrm{LB2}(i,j)$.
+\end{lemma}
+
+\begin{proof}
+Every pair $\{u,w-u\}$ is a true edge of $G(X)$.
+Both endpoints lie in $B_w$ and they are nonzero.
+They are not maximal: a corner at most $w$ and different from $w$ would be comparable with $w$.
+The sum of the pair is $w\in X$.
+Pairs of one involution are disjoint, because $\{u,w-u\}$ is an orbit of $u\mapsto w-u$.
+The used-check makes pairs from different corners disjoint.
+The loops at unused vertices of $L$ are valid.
+Hence the chosen pairs and loops form a matching.
+The number of $U$-vertices in a true pair is one or two, and a loop covers one vertex.
+The formula for the coverage follows.
+
+Now suppose that the first two corners are $w_i$ and $w_j$.
+At the first step, no vertex is used.
+Thus every vertex of $U\cap B_{w_i}$ is covered.
+Take a vertex $u\in U\cap B_{w_j}$ counted by $E(i,j)$.
+Then $u\notin B_{w_i}$ and $w_j-u\notin B_{w_i}$.
+Both vertices are nonzero and not in $B_{w_i}$, so both are unused after the first step.
+The pairs $\{u,w_j-u\}$ for different such $u$ are disjoint.
+Thus the $w_j$-step covers all these $E(i,j)$ unlooped endpoints.
+Later corners add disjoint pairs with nonnegative gain.
+Hence
+\[
+\begin{aligned}
+\mathrm{LBS}(\pi)&\ge|L|+|U\cap B_{w_i}|+E(i,j)\\
+&=|B_{w_i}|-2+|L\setminus B_{w_i}|+E(i,j)\\
+&=\mathrm{LB2}(i,j).
+\end{aligned}
+\]
+This proves the claim.
+\end{proof}
+
+We next record the exact checks of the box engine.
+
+\begin{proposition}\label{prop:boxenginechecks}
+The box-reflection matching value equals $\vm(G(X))$ for all $16{,}992$ nonempty three-variable downsets of size at most $15$ and for all $1{,}596$ two-dimensional downsets of size at most $18$, with no mismatch.
+For the $m=107$ counterexample of Proposition \ref{prop:lb2refuted}, the order $(2,1,5),(0,9,1),(3,3,2),(3,6,0),(8,1,1)$ gives a matching covering $64$ vertices and margin $50$.
+All $9{,}814$ shapes with $|X_1|=3$, $c\in\{4,5\}$ and $|X|\le15$ satisfy $|X|\le4(|Y|+\nu_U)$, where $Y=\{x\in X:2x\in X\}$ and $\nu_U$ is the matching number of the unlooped box graph, with minimum slack $0$.
+\end{proposition}
+
+\begin{proof}
+Lemma \ref{lem:boxengine} supplies the box-reflection matching.
+The exact verifier enumerates every downset in pure integer arithmetic.
+For each shape it computes the exact matching number by subset dynamic programming.
+It checks every proposed edge directly.
+In the two-dimensional case the matching is checked in $G_2(Y)$.
+The lower and upper values agree on every shape.
+The sequential order for the $m=107$ shape is checked edge by edge and gives $64$ covered vertices.
+The RIT margin is $4\cdot64-2(107-4)=50$.
+The $9{,}814$ shapes with four or five corners and $|X_1|=3$ have size at most $15$.
+For each shape the verifier computes $Y$ and $\nu_U$ exactly and checks $4(|Y|+\nu_U)\ge|X|$.
+The minimum slack is $0$.
+This proves the claim.
+\end{proof}
+
+We next test the unlooped part of the combined inequality of Proposition \ref{prop:boxenginechecks} as a standalone bound.
+
+\begin{proposition}\label{prop:uboundrefuted}
+Let $U_+$ be the set of vertices in $U$ that have an unlooped box partner, and let $\nu_U$ be the matching number of the graph on $U$ with the unlooped box edges.
+The inequality $|U_+|\le4\nu_U$ is false.
+Let $X$ be the lower union of the four corners $(1,0,5)$, $(0,1,5)$, $(2,0,3)$ and $(0,2,3)$.
+Then $|X|=26$, $|L|=6$, $|U|=15$, and $|U_+|=5>4\nu_U=4$.
+The combined inequality $|X|\le4(|Y|+\nu_U)$ still holds for this shape.
+\end{proposition}
+
+\begin{proof}
+The four given corners are pairwise incomparable, so the shape is a divset with exactly $|X|=26$ points.
+The looped and unlooped vertex counts are $|L|=6$ and $|U|=15$.
+The graph on $U$ has a component $K_{1,4}$ with centre $(0,0,3)$ and leaves $(1,0,2)$, $(0,1,2)$, $(2,0,0)$ and $(0,2,0)$.
+Hence $\nu_U=1$ and $|U_+|=5$.
+This gives $|U_+|=5>4\nu_U=4$.
+For this shape $|Y|=7$, so $4(|Y|+\nu_U)=4(7+1)=32\ge26$.
+Direct computation checks all listed vertices and edges.
+This proves the claim.
+\end{proof}
+
+Hence the combined inequality of Proposition \ref{prop:boxenginechecks} cannot be replaced by its unlooped part. Proposition \ref{prop:uboundrefuted} shows the difference.
+
+We next classify the three-corner equality cases in all sizes.
+
+\begin{theorem}\label{thm:c3equality}
+Let $X\subset\mathbb N^3$ be a finite nonempty divset with $|X_1|=3$ and exactly three maximal monomials $w_1,w_2,w_3$.
+Then $M(X)=0$ if and only if, after a coordinate permutation, $X=P_{\mathbf d}$ for some $\mathbf d\in\mathbb N^3$.
+\end{theorem}
+
+\begin{proof}
+Let $V=X\setminus\{0,w_1,w_2,w_3\}$.
+This set is exactly the vertex set of $G(X)$, so $|V|=m-4$.
+Let $L\subseteq V$ be the looped vertices and let $U=V\setminus L$.
+Put $B_i=[0,w_i]$.
+On $B_i$ the complement involution $\rho_i(u)=w_i-u$ pairs every vertex $u\in V\cap B_i$ with $\rho_i(u)\in V$.
+A fixed point satisfies $2u=w_i$ and is a loop.
+Otherwise $\{u,\rho_i(u)\}$ is a true edge of $G(X)$.
+Let $H$ be the simple graph on $V$ formed by all non-fixed pairs from the three involutions.
+Then $\Delta(H)\le3$, and every $u\in U$ has positive degree in $H$, because each box containing $u$ gives a distinct non-fixed edge.
+
+Let $L'\subseteq L$ be the looped vertices that are non-isolated in $H$, and put $V'=U\sqcup L'$.
+Let $H'=H[V']$.
+Then $H'$ has no isolated vertices and $\Delta(H')\le3$.
+Let $\nu$ be the size of a maximum matching of $H'$.
+The uncovered set $I$ of a maximum matching is independent.
+Each matched edge has at most $\Delta-1=2$ uncovered neighbours, because three uncovered neighbours at one endpoint give an augmenting path of length three.
+Hence $|V'|=2\nu+|I|\le4\nu$.
+Using the matching edges of $H'$ and loops at the remaining looped vertices covers at least
+\[
+|L|-|L'|+2\nu\ge |L|-|L'|+\frac{|V'|}{2}
+=\frac{|V|}{2}+\frac{|L|-|L'|}{2}. \tag{4.1}
+\]
+Suppose that $M(X)=0$.
+Then $\mathrm{vm}(G(X))=|V|/2$, so equality holds throughout (4.1).
+Hence $L'=L$.
+Thus $H$ has no isolated vertices, and a maximum matching of $H$ has size $|V|/4$.
+Equality in the degree argument forces $H$ to be a disjoint union of copies of $K_{1,3}$.
+Indeed, let $M$ be a maximum matching of $H$ with $|M|=\nu$.
+Then $|I|=|V|-2\nu=2\nu$.
+Every matched edge has at most two uncovered neighbours.
+Two uncovered neighbours attached to opposite endpoints give an augmenting path of length three.
+Counting forces every matched edge to have two uncovered neighbours attached to one centre.
+That centre then has degree three, and the other endpoint has no uncovered neighbour.
+The other endpoint cannot be adjacent to a centre, because every centre already has degree three.
+An edge between two non-centres in different matched pairs would give an augmenting path from a leaf of one pair to a leaf of the other.
+Thus every component is $K_{1,3}$.
+In particular every vertex of $H$ has degree $1$ or $3$.
+
+For $u\in V$ put
+\[
+c(u)=\#\{i:u\in B_i\},\qquad
+f(u)=\begin{cases}1,&2u=w_i\text{ for some }i,\\0,&\text{otherwise}.\end{cases}
+\]
+The complement involutions give $\deg_H(u)=c(u)-f(u)$.
+The box pairs are distinct because the corners are distinct.
+Since $c(u)\in\{1,2,3\}$ and $\deg_H(u)\in\{1,3\}$, the possibilities are $c(u)=1,f(u)=0$ (a leaf), $c(u)=2,f(u)=1$ (a leaf), and $c(u)=3,f(u)=0$ (a centre).
+In particular no nonzero point of $C=B_{\mathbf d}$, where $\mathbf d=w_1\wedge w_2\wedge w_3$, is a fixed point.
+
+We show that there is no fixed point in $V$.
+Suppose that $2u=w_i$ for some $u\in V$.
+Then $c(u)=2$.
+Say that $u\in B_i\cap B_j$ and $u\notin B_k$.
+The box-$j$ involution gives the edge from the leaf $u$ to $v=w_j-u\in C\setminus\{0\}$, because the unique neighbour of a leaf must be a centre.
+Choose a coordinate $s$ with $u_s>d_s$.
+Then $w_{i,s}=2u_s>d_s$ and $w_{j,s}=u_s+v_s>d_s$, hence $w_{k,s}=d_s$.
+Consider $x_0=(d_s+1)e_s$.
+Then $x_0\le u$, $x_0\in B_i\cap B_j$, and $x_0\notin B_k$ because $x_{0,s}>d_s=w_{k,s}$.
+Also $x_0$ is nonzero and not a corner: a corner at most $u$ would be comparable with $w_i=2u$.
+Thus $c(x_0)=2$, so $f(x_0)=1$ and $2x_0=w_\ell$ for some corner $\ell$.
+Since $x_0\le u$, we have $2x_0\le2u=w_i$.
+Incomparability of distinct corners forces $\ell=i$, so $x_0=u$.
+Hence $u=(d_s+1)e_s$ and $w_i=2(d_s+1)e_s$.
+Since $\mathbf d\le w_i$, we get $d_t=0$ for $t\ne s$.
+Now $w_{j,s}=u_s+v_s\le(d_s+1)+d_s=2d_s+1<2d_s+2=w_{i,s}$, and $w_{j,t}=u_t+v_t=v_t\le d_t=0=w_{i,t}$ for $t\ne s$.
+Hence $w_j\le w_i$, which contradicts corner incomparability.
+Therefore $f(u)=0$ for all $u\in V$.
+
+Consequently there are no vertices with $c=2$.
+For every $u\in(B_i\setminus C)\cap V$ we have $c(u)=1$, so $u$ is a leaf.
+Its box-$i$ partner $w_i-u$ is a centre in $C\setminus\{0\}$.
+Conversely every $v\in C\setminus\{0\}$ gives $w_i-v\in(B_i\setminus C)\cap V$: it is nonzero, nonmaximal and not in $C$, because two centres cannot be adjacent and fixed points were excluded.
+Adding the corner $w_i$ for $v=0$ gives $B_i\setminus C=\{w_i-v:v\in C\}$.
+The sets $C$ and $w_i-C$ are disjoint: an intersection point with $v\ne0,w_i$ would be an edge between two centres, and $w_i\notin C$.
+Hence
+\[
+B_i=C\ \sqcup\ (w_i-C),\qquad |B_i|=2|C|=2D. \tag{4.2}
+\]
+
+Now fix $i$ and a coordinate $s$ with $w_{i,s}>d_s$.
+The point $x=(d_s+1)e_s$ belongs to $B_i\setminus C$, so by (4.2) it equals $w_i-v$ for some $v\in C$.
+For $t\ne s$ we have $x_t=0$, so $v_t=w_{i,t}-x_t\le d_t$.
+Since $d_t\le w_{i,t}$, we get $w_{i,t}=d_t$.
+Thus $w_i$ exceeds $\mathbf d$ in exactly one coordinate.
+Two corners cannot exceed $\mathbf d$ in the same coordinate, because then they would be comparable.
+After permuting coordinates we have $w_i=\mathbf d+a_ie_i$ with $a_i\ge1$ for $i=1,2,3$.
+Finally (4.2) gives
+\[
+(d_i+a_i+1)\prod_{t\ne i}(d_t+1)=|B_i|=2D=2\prod_{t=1}^3(d_t+1),
+\]
+so $d_i+a_i+1=2(d_i+1)$ and $a_i=d_i+1=p_i$.
+Hence $w_i=2\mathbf d+e_i$ and $X=\bigcup_i[0,2\mathbf d+e_i]=P_{\mathbf d}$.
+The converse is the exact invariant computation of Theorem \ref{thm:pdfamily}, which gives $\mathrm{vm}(P_{\mathbf d})=2D-2$ and $M(P_{\mathbf d})=0$.
+This proves the claim.
+\end{proof}
+
+We next prove a sufficient injection test for the family $P_{\mathbf d}$.
+
+\begin{theorem}\label{thm:coprimepair}
+Let $\mathbf d=(d_1,d_2,d_3)$ and $p_i=d_i+1$.
+If two numbers $p_i,p_j$ are coprime, then $P_{\mathbf d}$ admits an injective linear map $\mathbb Z^3\to\mathbb Z/4p_1p_2p_3$.
+\end{theorem}
+
+\begin{proof}
+Permute coordinates so that the coprime pair is $p_1=x$, $p_3=y$, and put $p_2=R$.
+Let $g=xy$ and $m=4gR$.
+Choose $t\in\{0,\ldots,y-1\}$ such that $B:=2R+1+4Rt$ is coprime to $y$.
+Such a $t$ exists.
+For each prime $q\mid y$, if $q\mid R$ then $B\equiv1\pmod q$.
+If $q\nmid R$ and $q$ is odd, then $4R$ is invertible modulo $q$, and all but one residue class of $t$ modulo $q$ work.
+For $q=2$, the number $B$ is odd.
+The Chinese remainder theorem over the primes dividing $y$ gives a residue class modulo $\operatorname{rad}(y)\le y$.
+Label the coordinates $(i,j,k)$ for dimensions $(x,R,y)$ and define
+\[
+\varphi(i,j,k)=y\,i+2xy\,j+x(2R+1+4Rt)\,k\pmod m.
+\]
+The block shifts $x e_1$, $R e_2$, $y e_3$ change $\varphi$ by $g$, $2gR=m/2$, and $gB=2gR+g+4gRt\equiv m/2+g\pmod m$.
+Put $S=\varphi(C)$.
+Then $\varphi(P_{\mathbf d})=S+H$ where $H=\{0,g,m/2,m/2+g\}$.
+
+Modulo $g=xy$ we have $\varphi(i,j,k)\equiv yi+xBk\pmod{xy}$.
+Suppose that $y\Delta i+xB\Delta k\equiv0\pmod{xy}$ with $|\Delta i|<x$ and $|\Delta k|<y$.
+Reduction modulo $x$ gives $y\Delta i\equiv0\pmod x$, hence $\Delta i=0$ since $\gcd(x,y)=1$.
+Then $B\Delta k\equiv0\pmod y$, and $\gcd(B,y)=1$ gives $\Delta k=0$.
+Thus $(i,k)\mapsto\varphi(i,j,k)\bmod g$ is a bijection from the $xy=g$ pairs to $\mathbb Z/g$.
+
+Fix a residue $r\bmod g$ and its unique pair $(i,k)$.
+The $R$ values $j=0,\ldots,R-1$ give $R$ distinct residues in the fibre $r+g\mathbb Z/m$.
+In the quotient $\mathbb Z/(4R)$ their offsets are $q_0+2j$.
+Modulo $2R$, the set $\{q_0+2j\}$ is exactly the parity class $q_0\bmod2$.
+The four elements of $H$ give offsets $\{0,1,2R,2R+1\}$.
+Adding $\{0,1\}$ covers every residue of $\mathbb Z/(2R)$ exactly once from each parity class.
+Adding $\{0,2R\}$ lifts to all $4R$ residues modulo $4R$.
+Hence each fibre is tiled exactly, so $S+H=\mathbb Z/m$ with trivial overlap.
+Thus $\varphi$ is bijective.
+This proves the claim.
+\end{proof}
+
+We next record the refutation of the earlier injection test and the revised test.
+
+\begin{proposition}\label{prop:Pcriterion}
+The earlier test for $P_{\mathbf d}$ claimed an injection when some $p_i=1$, or when $\mathbf p$ is neither constant nor all even.
+This test is false at $\mathbf p=(3,3,6)$ with $m=216$.
+The revised test that some pair $p_i,p_j$ is coprime matches the exact search on all $35$ sorted triples $2\le p_1\le p_2\le p_3\le6$, and seven exact non-injection certificates are recorded.
+Necessity of a coprime pair is open.
+\end{proposition}
+
+\begin{proof}
+The size is $|P_{\mathbf d}|=4D=4p_1p_2p_3$.
+For $\mathbf p=(3,3,6)$ the shape has size $216$ and is neither constant nor all even, and no $p_i$ equals $1$.
+The exact negatives also include $\mathbf p=(3,6,6)$, $(3,3,9)$, $(3,6,9)$, $(5,5,10)$, $(6,10,15)$ and $(6,14,21)$ of sizes $432$, $324$, $648$, $1000$, $3600$ and $7056$.
+The last two have $\gcd(p_1,p_2,p_3)=1$ but no coprime pair.
+The exact search tests every linear map modulo $m$.
+A map is injective if and only if $a\,dx+b\,dy+c\,dz\not\equiv0\pmod m$ for every nonzero difference $(dx,dy,dz)\in X-X$.
+After reduction one may take $a$ equal to a proper divisor of $m$.
+For each admissible pair $(a,b)$, every difference with $dz=0$ gives a linear congruence in $b$, and every other difference forbids the solutions $c$ of $dz\cdot c\equiv-(a\,dx+b\,dy)\pmod m$.
+If all admissible $c$ are forbidden, the search gives an exact certificate of non-injectivity.
+The seven listed triples return such certificates.
+On the $35$ sorted triples $2\le p_1\le p_2\le p_3\le6$ the exact search agrees with the coprime-pair test in every case.
+Sufficiency of a coprime pair is Theorem \ref{thm:coprimepair}.
+This proves the claim.
+\end{proof}
+
+We next record an independent exact check of Theorem \ref{thm:c3equality} through size $80$.
+
+\begin{proposition}\label{prop:c3wall80}
+An independent exact scan of all unordered triples of pairwise incomparable corners with $|X|\le80$ and $|X_1|=3$ finds $162$ unresolved shapes.
+Of these, $152$ are labelled $P_{\mathbf d}$ and $10$ have directly verified strict matching certificates covering at least $\lceil(m-4)/2\rceil+1$ vertices.
+Every equality shape is labelled $P_{\mathbf d}$, matching the count $152$ of all labelled $P_{\mathbf d}$ with $4D\le80$.
+The equality-size payload has SHA-256 $\mathtt{377c01bd\ldots 8bce625d}$.
+\end{proposition}
+
+\begin{proof}
+The scan enumerates $1{,}083$ candidate corners and $14{,}302{,}226$ triples.
+It keeps $7{,}214{,}756$ even-size full shapes.
+A shape is discarded only when a directly checked box or greedy matching covers strictly more than $(m-4)/2$ vertices.
+The remaining $162$ shapes are verified by direct matching certificates or by the labels $P_{\mathbf d}$.
+The ten strict certificates cover at least $(m-4)/2+1$ vertices.
+This confirms Theorem \ref{thm:c3equality} in this range.
+This proves the claim.
+\end{proof}
+
+We next extend the corner-bound wall of Theorem \ref{thm:cornerbound2page} through size $40$.
+
+\begin{proposition}\label{prop:cornerwall40}
+The exact corner-bound wall covers all $885{,}638{,}397$ downsets with $|X_1|=3$ and $|X|\le40$.
+Exactly $3{,}833{,}050$ of them have $C(X)>\lfloor2\sqrt m-1\rfloor$.
+None of these high-corner shapes admits a linear residue injection modulo $m$.
+\end{proposition}
+
+\begin{proof}
+The exact C++ enumeration generates every nonempty three-variable downset of size at most $40$.
+At each size the totals equal the plane-partition numbers of MacMahon.
+The enumeration filters $|X_1|=3$ and counts the corners.
+For every high-corner shape it tests residue injectivity modulo $m$.
+The test first solves the linear first-moment equation and the quadratic second-moment equation.
+These are necessary conditions for an injection.
+Every surviving triple is then checked by full residue enumeration.
+The counts are zero injective shapes for every size up to $40$.
+The output hash is $\mathtt{19ecb979\ldots 5ecc5}$.
+This extends the earlier wall through size $30$ to size $40$.
+This proves the claim.
+\end{proof}
+
+We next prove a saturation lemma for the boundary simplex.
+
+\begin{lemma}\label{lem:saturation}
+Let $d\ge2$ and $M\ge|B_d|$.
+Let $\varphi(i,j,k)=ai+bj+ck\bmod M$ be injective on $B_d$.
+If $a+b+c\equiv0\pmod M$, then every interior point $u\in S_d\setminus B_d$ has $\varphi(u)\in\varphi(B_d)$.
+\end{lemma}
+
+\begin{proof}
+Write $u=(i,j,k)$ with $i,j,k\ge1$.
+Let $t=\min(i,j,k)\ge1$ and put $w=u-t(1,1,1)$.
+Then $w\ge0$, at least one coordinate of $w$ is zero, and $|w|=|u|-3t\le d$.
+Hence $w\in B_d$.
+Moreover $\varphi(w)=\varphi(u)-t(a+b+c)\equiv\varphi(u)\pmod M$.
+Thus $\varphi(u)=\varphi(w)\in\varphi(B_d)$.
+This proves the claim.
+\end{proof}
+
+We next state the exact simplex-boundary theorem.
+
+\begin{theorem}\label{thm:simplexboundary}
+For every $2\le d\le13$, no downset $X$ with $B_d\subseteq X\subseteq S_d$ admits an injective linear map $\mathbb Z^3\to\mathbb Z/|X|$ modulo $|X|$.
+\end{theorem}
+
+\begin{proof}
+The proof is an exact verification over all pairs $(d,M)$ with $2\le d\le13$ and $|B_d|\le M\le|S_d|$.
+There are $1{,}013$ such records.
+At $M=|B_d|$, we enumerate all primitive triples $(a,b,c)$ modulo $M$ up to scaling by a unit.
+Every primitive triple has a unit entry, unless all three entries are nonunits; the latter case is enumerated separately.
+We scale the first unit entry to $1$ and check injectivity on $B_d$.
+The result is no injective triple for every $d=2,\ldots,13$.
+
+At $M>|B_d|$, an injective map on $X$ of size $M$ is surjective modulo $M$, so its triple $(a,b,c)$ is primitive.
+Lemma \ref{lem:saturation} shows that only triples with $a+b+c\not\equiv0\pmod M$ can leave free residues.
+We enumerate all primitive such triples that are injective on $B_d$.
+The verifier skips triples with a zero or repeated coefficient; such a triple fails injectivity on the basis vectors of $B_d$.
+For each triple we count the distinct free residues in $\mathbb Z/M\setminus\varphi(B_d)$ attained by interior points of $S_d$.
+If the maximum over all injective boundary maps is strictly less than $M-|B_d|$, then no set of $M-|B_d|$ interior points can fill the free residues.
+Hence no $X$ with $B_d\subseteq X\subseteq S_d$ and $|X|=M$ is injective.
+The verifier checks this strict inequality in every record.
+For $d\le11$ all injective boundary maps satisfy $a+b+c\equiv0\pmod M$, so Lemma \ref{lem:saturation} settles every $M>|B_d|$.
+For $d=12$ one has $|B_{12}|=235$ and $|S_{12}|=455$.
+The largest number of distinct free interior residues is $55$, while the smallest number needed is $210$ at $M=445,453$.
+For $d=13$ one has $|B_{13}|=274$ and $|S_{13}|=560$.
+The maximum is $66$, while the smallest number needed is $286$.
+No record fails.
+The output hash is $\mathtt{7a108157\ldots 1e65ce}$.
+This proves the claim.
+\end{proof}
+
+We next prove the prime obstruction for the boundary simplex.
+
+\begin{theorem}\label{thm:primeobstruction}
+Let $d\ge2$ and suppose that a prime $p\ge7$ divides $m_d=(3d^2+3d+2)/2$.
+Then $B_d$ admits no injective linear map modulo $m_d$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $\varphi(i,j,k)=ai+bj+ck\bmod m_d$ is injective.
+Since $|B_d|=m_d$, it is bijective.
+Let $p\mid m_d$ with $p\ge7$.
+Modulo $p$, every residue occurs $m_d/p$ times.
+For $k=1,2,3$ we have $k<p-1$, so $\sum_{u\in B_d}\varphi(u)^k\equiv0\pmod p$.
+Put $e_1=a+b+c$, $e_2=ab+ac+bc$ and $e_3=abc$.
+Expanding the first three moments gives, modulo $p$,
+\[
+\begin{aligned}
+S_1e_1&=0,\\
+S_2e_1^2+C_2e_2&=0,\\
+S_3e_1^3+C_3e_1e_2+C_4e_3&=0,
+\end{aligned}
+\]
+where $C_2=2(S_{xy}-S_2)=-\frac{d(d+1)(d^2+d+2)}4$ and $C_4=3(S_3-3S_{21})=\frac{d(d+1)(2d+1)(3d^2+3d+14)}{40}$.
+Let $P=3d^2+3d+2$.
+Since $p\ge7$ is odd, $p\mid m_d$ if and only if $p\mid P$.
+All denominators $6,4,40$ are units modulo $p$.
+The identities
+\[
+P(0)=2,\quad P(-1)=2,\quad 4P-3(2d+1)^2=5,\quad
+P-3(d^2+d+1)=-1,
+\]
+\[
+P-3(d^2+d+2)=-4,\quad (3d^2+3d+14)-P=12
+\]
+show that $p$ divides none of the numerators of $S_1,S_2,C_2,C_4$.
+Indeed, a prime $p\mid P$ that divides $d$, $d+1$, $2d+1$, $d^2+d+1$, $d^2+d+2$ or $3d^2+3d+14$ would force $p\mid2,5,1,4$ or $12$.
+This is impossible for $p\ge7$.
+Thus $S_1,S_2,C_2,C_4\not\equiv0\pmod p$.
+The triangular system gives $e_1=e_2=e_3=0\pmod p$.
+Then $a,b,c$ are the roots of $t^3-e_1t^2+e_2t-e_3=t^3$ in $\mathbb F_p$.
+Hence $a=b=c=0\pmod p$, which contradicts $\gcd(a,b,c,m_d)=1$.
+This proves the claim.
+\end{proof}
+
+We next record the moment formulas and the reduction to an exponential equation.
+
+\begin{proposition}\label{prop:momentreduction}
+For $d\ge1$,
+\[
+\begin{gathered}
+S_1=\sum_{B_d}x=\frac{d(d+1)(2d+1)}6,\qquad
+S_2=\sum_{B_d}x^2=\frac{d(d+1)(d^2+d+1)}6,\\
+S_{xy}=\sum_{B_d}xy=\frac{d(d-1)(d+1)(d+2)}{24},\\
+S_3=\sum_{B_d}x^3=\frac{d(d+1)(2d+1)(3d^2+3d+4)}{60},\\
+S_{21}=\sum_{B_d}x^2y=\frac{d(d-1)(d+1)(d+2)(2d+1)}{120},\qquad
+\sum_{B_d}xyz=0.
+\end{gathered}
+\]
+If $B_d$ admits an injective linear map modulo $m_d$, then $m_d=2^a5^b$ and $3(2d+1)^2+5=2^A5^B$ with $A=a+3\ge3$ and $B=b\ge0$.
+The branch $B\ge1$ has only $d=2$, and $B_2$ is non-injective.
+In the branch $B=0$ the equation is $3(2d+1)^2+5=2^A$.
+The exact search $3\le A\le300$ gives only $A=3,5,9$, that is $d=0,1,6$.
+For $d\ge2$ only $d=6$ remains, and $B_6$ is non-injective.
+\end{proposition}
+
+\begin{proof}
+The moment sums are exact polynomial identities. They are verified by direct summation and finite differences.
+
+Now suppose that $B_d$ has an injective linear map modulo $m_d$.
+Theorem \ref{thm:primeobstruction} shows that $m_d$ has no prime factor at least $7$.
+Since $3d^2+3d+2\equiv2\pmod3$, the number $m_d\equiv1\pmod3$ is not divisible by $3$.
+Hence $m_d=2^a5^b$.
+Put $t=2d+1$.
+Then $3t^2+5=8m_d=2^A5^B$ with $A=a+3\ge3$ and $B=b\ge0$.
+
+We solve the branch $B\ge1$.
+Reduction modulo $5$ gives $5\mid t$.
+Write $t=5u$.
+Then $15u^2+1=2^A5^{B-1}$.
+Reduction modulo $5$ forces $B=1$, so $15u^2+1=2^A$.
+Modulo $5$ gives $1\equiv2^A$, hence $A=4q$ with $q\ge1$.
+Put $Z=2^{A/2}=4^q$.
+Then $Z^2-15u^2=1$.
+The positive solutions are generated by the fundamental unit $4+\sqrt{15}$.
+Thus $Z_{n+1}=8Z_n-Z_{n-1}$ with $Z_0=1$ and $Z_1=4$.
+Modulo $8$ we have $Z_{n+1}\equiv-Z_{n-1}$.
+So $Z_n$ is odd for even $n$, and $Z_n\equiv4\pmod8$ for odd $n$.
+Hence $v_2(Z_n)=2$ for odd $n$.
+Since $Z=4^q$ is even with $v_2(Z)=2q$, we get $2q=2$, $q=1$, $A=4$, and $Z=4$.
+Monotonicity gives $n=1$, $u=1$, $t=5$, $d=2$ and $m_d=10$.
+The exact check shows that $B_2$ has no injection.
+
+In the branch $B=0$ we get the equation $3t^2+5=2^A$.
+Modulo $3$ forces $A$ odd.
+The exact search $3\le A\le300$ finds only $A=3,5,9$, that is $t=1,3,13$ and $d=0,1,6$.
+For $d\ge2$ only $d=6$ remains, and $B_6$ has no injection by exact check.
+A global proof that $3t^2+5=2^A$ has no more solutions is open.
+Note that $p=5$ is an exceptional prime for the moment method: when $d\equiv2\pmod5$, the modulo $5$ system up to degree $4$ has $24$ triples of pairwise distinct nonzero residues.
+This proves the claim.
+\end{proof}
+
 \section{Checks and open problems}
 \label{sec:checks}
 
@@ -1228,27 +1781,43 @@ Every finite assertion is checked with exact integer arithmetic, and the exact c
 
 The checker suite contains the following parts. % claim-ok: plan sentence for the checks
 It checks the univariate chains up to $m=200$ and the two-variable controls for Proposition \ref{prop:reduction}.
-It checks the book formulas for $r\le120$, the Hall inequalities for $r\le500$, and the exact matching numbers for $r\le10$; it also checks all $100$ rectangular parameter triples with $2\le r_1,r_2\le6$ and $2\le c\le5$.
+It checks the book formulas for $r\le120$ and the Hall inequalities for $r\le500$.
+It checks the exact matching numbers for $r\le10$ and all $100$ rectangular parameter triples with $2\le r_1,r_2\le6$ and $2\le c\le5$.
 It verifies the simplex obstruction for $d=2,3,4,5$ by exhaustive residue search.
 It verifies the wild family $Y_d$ and its moment identities for odd $d\le29$.
 It checks the cycle-boundary inequality on the divsets of the boxes.
 It checks the corner-bounded theorem on the degree-$\le4$ scan and on the boxes.
 It runs the exhaustive size-$\le20$ scan and verifies the wild data hash and the $m=19$ to $m=20$ completion wall.
-It checks the second campaign: the two-page corner census through size $30$ and the boxes, the sharp families for $r\le120$, the $c=4,5$ exhaustive scan of $422{,}119$ shapes, the cylinder matching certificates, the equality family $P_{\mathbf d}$, the $14$ minimal wild orbits and $2{,}348$ certificates, the RIT$_m$ window reduction and the exhaustive wall of $3{,}010{,}856$ shapes.
-It checks the third campaign: the 2D sum-graph matching theorem on all $11{,}731$ 2D downsets of size at most $26$, exact matching numbers for all $1{,}596$ downsets of size at most $18$, the strong middle-layer bound on the same list, the dilation lifting lemma for $t\in\{1,2,3,4\}$, the even-cylinder data, the $m=107$ LB2-geo counterexample and its exact even-dilation polynomial family, and the extended wall of $37{,}801{,}061$ shapes through size $32$.
+It checks the second campaign.
+It checks the two-page corner census through size $30$, the boxes and the sharp families for $r\le120$.
+It checks the $c=4,5$ exhaustive scan of $422{,}119$ shapes and the cylinder matching certificates.
+It checks the equality family $P_{\mathbf d}$, the $14$ minimal wild orbits and $2{,}348$ certificates, the RIT$_m$ window reduction and the wall of $3{,}010{,}856$ shapes.
+It checks the third campaign.
+It checks the 2D sum-graph matching theorem on all $11{,}731$ 2D downsets of size at most $26$ and the strong middle-layer bound on the same list.
+It checks exact matching numbers for all $1{,}596$ downsets of size at most $18$ and the dilation lifting lemma for $t\in\{1,2,3,4\}$.
+It checks the even-cylinder data, the $m=107$ LB2-geo counterexample and its exact even-dilation polynomial family.
+It checks the extended wall of $37{,}801{,}061$ shapes through size $32$.
+It checks the fourth campaign.
+It checks the row-reflection matching on all $4{,}507$ two-dimensional downsets of size at most $22$.
+It checks the box engine on $16{,}992$ three-variable downsets of size at most $15$ and $1{,}596$ two-dimensional downsets of size at most $18$.
+It checks the sequential matching certificate for the $m=107$ shape and the equality wall through size $80$.
+It checks the corner wall through size $40$ and the $1{,}013$ simplex-boundary records for $2\le d\le13$.
+It checks the moment formulas and the exact injection search for $P_{\mathbf d}$.
 It runs the degree-$\le4$ Python scan and the degree-$\le3$ Lean check.
-It checks the corner bound on all residue-injective shapes through $m=17$ and the two-corner refutation at $m=14$.
+It checks the corner bound on all residue-injective shapes through $m=40$ and the two-corner refutation at $m=14$.
 It re-runs the matching formulas and the intermediate counterexamples.
+A partial Lean 4 layer proves the two-box complement matching inequality and the minimal-wild deletion lemma with standard axioms only. Its exact finite LB2 cross-check covers $360$ shapes and $2{,}418$ pairs.
 
 We list the open problems.
 The general RIT and RIT$_m$ statements for three-variable downsets remain open. % claim-ok: open problem of this paper
-The corner bound for arbitrary three-dimensional-supported residue-injective shapes remains open; it is proved for two-page support and checked through size $30$. Injection-free tameness for $c=4,5$ is open beyond size $23$. The inequality LB2-geo is false by Proposition \ref{prop:lb2refuted}, so injection-free RIT for four and for five maximal monomials remains open. The equality classification beyond finite boxes and the full injection criterion for $P_{\mathbf d}$ are open.
-So does the corner bound $C\le\lfloor2\sqrt m-1\rfloor$ for residue-injective shapes beyond $m=17$.
-Injection-free tameness is open for a general downset with $4$ or $5$ maximal monomials.
-The classification of equality cases and of residue-injective shapes beyond finite boxes is open.
+The corner bound for arbitrary three-dimensional-supported residue-injective shapes remains open; it is proved for two-page support and checked through size $40$ (Proposition \ref{prop:cornerwall40}).
+Injection-free tameness for $c=4,5$ is open beyond size $23$; the case $c=4$ of LB2-geo is open, while LB2-geo is false for $c=5$ by Proposition \ref{prop:lb2refuted}.
+General box-matching sufficiency and the general injection-free RIT for four and five maximal monomials remain open.
+The necessity of a coprime pair in the injection test for $P_{\mathbf d}$ is open.
+The equality classification for four or more maximal monomials is open.
 The finite-minimal-wild containment holds through size $32$; the global finite-minimal-wild conjecture remains open.
-The four-variable case and higher dimensions are open.
-The analytic layer of this paper is not yet formalized in Lean; the degree-$\le3$ finite Lean check uses compiled evaluation.
+The branch $3t^2+5=2^A$ of the boundary simplex obstruction, the four-variable case and higher dimensions are open.
+A partial Lean 4 layer proves the two-box matching inequality and the minimal-wild deletion lemma; the rest of the analytic layer is not yet formalized.
 The conjecture of Wilf itself remains open. % claim-ok: open problems of this paper
 
 \paragraph*{Acknowledgements.}
