@@ -23757,10 +23757,10 @@
    "id": "conj_etame_rit_n3b_L2",
    "kind": "conjecture",
    "lean": "research/etame-rit-n3b/m2_cyl/verify_cyl.py",
-   "name": "Middle-layer lemma L2: vm(G_2(Y)) >= n/2 for every finite 2D downset Y",
+   "name": "Lemma L2 (resolved in n3c): gamma(Y)>=floor(n/2)+1 for every nonempty 2D downset Y",
    "refs": [],
-   "statement": "Open: for every nonempty finite 2D downset Y of size n, the loopy graph G_2(Y) on vertex set Y (loop at y iff 2y in Y, true edge {y,z} iff y+z in Y) has vm >= n/2. Verified exactly for all 1,596 2D downsets of size <=18 (min 2 gamma-n =1); the unlooped subgraph need not be bipartite: Y=(6,6,4,3) has unlooped triangle (0,3),(1,2),(2,0).",
-   "status": "open"
+   "statement": "RESOLVED in etame-rit-n3c: for every nonempty finite 2D downset Y of size n, gamma(Y)=vm(G_2(Y))>=floor(n/2)+1. Row-reflection proof gives gamma>=E(Y)=sum_{2i<r} lambda_{2i}>=n/2; strong form via 2D matching theorem vm(G(X))>=floor(|X|/2)-1 plus the corner edge {0,c}. Verified on 4,507 downsets n<=22 and 1,596 n<=18 (min 2gamma-n=1).",
+   "status": "proved"
   },
   {
    "depends_on": [
@@ -23820,10 +23820,10 @@
    "id": "conj_etame_rit_n3b_LB2_geo",
    "kind": "conjecture",
    "lean": "research/etame-rit-n3b/m8_c45/verify_lb2_and_targets.py",
-   "name": "LB2-geo: for c=4,5 some ordered pair of corners has LB2(i,j)>=ceil((m-4)/2)",
+   "name": "LB2-geo for c=4,5 (refuted in n3c): c=5 m=107 counterexample and infinite even-dilation family",
    "refs": [],
-   "statement": "Open: for every divset X in N^3 with |X1|=3 and c in {4,5} maximal monomials there exist distinct corners w_i,w_j with LB2(i,j)>=ceil((m-4)/2) (equivalently max LB2>=...). Verified exhaustively for all c=4,5 shapes |X|<=18 (49,679 shapes, min LB2-need 0), scaled staircases t<=30, five-permutation families N<=30, and 400 deterministic random antichains (coords<=15); for |X|<=23 RIT is certified directly without it.",
-   "status": "open"
+   "statement": "REFUTED in etame-rit-n3c: for c=5, corners [(0,9,1),(2,1,5),(3,3,2),(3,6,0),(8,1,1)] give |X|=107, |X1|=3, max_{i!=j} LB2(i,j)=51 < 52=ceil((m-4)/2). Infinite even-dilation family from base antichain [(5,4,9),(5,9,4),(6,11,2),(9,5,5),(14,3,4)] fails for all s>=2. The m=107 shape is tame (matching coverage 64, margin 50); c=4 LB2-geo remains open.",
+   "status": "refuted"
   },
   {
    "depends_on": [
@@ -23922,146 +23922,141 @@
    "status": "open"
   },
   {
-   "id": "thm_tb13_q5_L39_excluded",
-   "kind": "theorem",
-   "status": "proved",
-   "name": "Cell (q,|L|)=(5,39) excluded: every minimal-depth q=5 counterexample has |L|>=40",
-   "statement": "Exact chain (m3, research/topheavy-beyond-13/m3_q5_L39): 17,931,541 necessary-condition rows SHA 7734698c0db893452f20e4cffe2eb43e98af8c3be47f1fcb8931412c818bee75; 209,522 keys = 205,271 exact Fraction LP Farkas certificates (bad=0) + 4,251 survivor keys; 71,262 LP-survivor rows; sharp partition 23,238 certificates + 48,024 feasible; width partition 8,812 certificates + 39,212 width-feasible search rows, width-fail empty; W in [-56,-1], p_q in {0:38310,1:902}. Complete exact search over 26,372 chunks / 39,212 rows in 26,372/26,372 chunks: 9,381,021,753 nodes, leaves=valid=found=0, canonical complete SHA 91dc52ea13630ceabc37ab6706553c75bcbbfa6c69cf2bb2c6b3ae1a7074f781. Baseline prior wall 629 chunks/13,469 rows/6,505,200,560 nodes SHA 214b2db5...; extension 25,743 chunks/rows/2,875,821,193 nodes. Independent combined check Q5_L39_COMPLETE_SEARCH_INDEPENDENT_CHECK_PASSED; copied verifier D3_Q5_L39_VERIFY_PASSED. Combined with accepted q=5 |L|<=38 exclusions, every minimal-depth q=5 counterexample has |L|>=40; q=5 |L|>=40 open.",
    "depends_on": [
     "check_tb12_recovered_walls",
     "lem_level_freezing_exact_search"
    ],
+   "id": "thm_tb13_q5_L39_excluded",
+   "kind": "theorem",
+   "lean": "research/topheavy-beyond-13/m3_q5_L39/scripts/verify_d3.py",
+   "name": "Cell (q,|L|)=(5,39) excluded: every minimal-depth q=5 counterexample has |L|>=40",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/m3_q5_L39/scripts/verify_d3.py"
+   "statement": "Exact chain (m3, research/topheavy-beyond-13/m3_q5_L39): 17,931,541 necessary-condition rows SHA 7734698c0db893452f20e4cffe2eb43e98af8c3be47f1fcb8931412c818bee75; 209,522 keys = 205,271 exact Fraction LP Farkas certificates (bad=0) + 4,251 survivor keys; 71,262 LP-survivor rows; sharp partition 23,238 certificates + 48,024 feasible; width partition 8,812 certificates + 39,212 width-feasible search rows, width-fail empty; W in [-56,-1], p_q in {0:38310,1:902}. Complete exact search over 26,372 chunks / 39,212 rows in 26,372/26,372 chunks: 9,381,021,753 nodes, leaves=valid=found=0, canonical complete SHA 91dc52ea13630ceabc37ab6706553c75bcbbfa6c69cf2bb2c6b3ae1a7074f781. Baseline prior wall 629 chunks/13,469 rows/6,505,200,560 nodes SHA 214b2db5...; extension 25,743 chunks/rows/2,875,821,193 nodes. Independent combined check Q5_L39_COMPLETE_SEARCH_INDEPENDENT_CHECK_PASSED; copied verifier D3_Q5_L39_VERIFY_PASSED. Combined with accepted q=5 |L|<=38 exclusions, every minimal-depth q=5 counterexample has |L|>=40; q=5 |L|>=40 open.",
+   "status": "proved"
   },
   {
-   "id": "check_tb13_q5_L39_verification",
-   "kind": "example",
-   "status": "checked",
-   "name": "Coordinator verification of the complete (5,39) exclusion (m3 copy + independent check)",
-   "statement": "Coordinator copied .ultramath/smy29yzus/m3 to research/topheavy-beyond-13/m3_q5_L39 (verify_sharp.py input root redirected to read-only prior package and LOCAL_PINS verify_sharp.py hash updated to 59012501...; source pin e6b23507... retained). Run: bash run_all.sh --saved-only -> D3_Q5_L39_VERIFY_PASSED, D3_RUN_ALL_PASSED (log results/verification/topheavy-beyond-13-m3-saved-only.out). Independent combined-chunk check over all 26,372 inputs and outputs: combined 26,372 chunks / 39,212 rows / 9,381,021,753 nodes / canonical 91dc52ea... -> Q5_L39_COMPLETE_SEARCH_INDEPENDENT_CHECK_PASSED (research/topheavy-beyond-13/q5_L39_combined_check.log).",
    "depends_on": [
     "thm_tb13_q5_L39_excluded"
    ],
+   "id": "check_tb13_q5_L39_verification",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-13/run_all.sh",
+   "name": "Coordinator verification of the complete (5,39) exclusion (m3 copy + independent check)",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/run_all.sh"
+   "statement": "Coordinator copied .ultramath/smy29yzus/m3 to research/topheavy-beyond-13/m3_q5_L39 (verify_sharp.py input root redirected to read-only prior package and LOCAL_PINS verify_sharp.py hash updated to 59012501...; source pin e6b23507... retained). Run: bash run_all.sh --saved-only -> D3_Q5_L39_VERIFY_PASSED, D3_RUN_ALL_PASSED (log results/verification/topheavy-beyond-13-m3-saved-only.out). Independent combined-chunk check over all 26,372 inputs and outputs: combined 26,372 chunks / 39,212 rows / 9,381,021,753 nodes / canonical 91dc52ea... -> Q5_L39_COMPLETE_SEARCH_INDEPENDENT_CHECK_PASSED (research/topheavy-beyond-13/q5_L39_combined_check.log).",
+   "status": "checked"
   },
   {
-   "id": "thm_tb12_q6_L42_excluded_audited",
-   "kind": "theorem",
-   "status": "proved",
-   "name": "Cell (q,|L|)=(6,42) excluded, independently audited: every minimal-depth q=6 counterexample has |L|>=43",
-   "statement": "Accepted beyond-XII theorem thm_tb12_q6_L42_excluded independently re-audited by m6/a4 (research/topheavy-beyond-13/m6_q6_L42_audit): all 20,073,441 necessary-condition rows independently re-derived bad=0 (SHA 63140b379505f2504c4be3b283984383600d595dbdaafeaa223ad8965159e031); all 329,917 LP + 75,117 sharp + 15,065 width exact Fraction certificates re-verified bad=0 by both saved and independent verifiers; exact key/row/chunk partitions and hashes audited; complete search 88,664 rows / 926,330,914 nodes / leaves=valid=found=0 / canonical 26274477a0c21541c677c8c4c322f0eb536d851ab3a685fada17d690abf2569c; enumerator/pruned-unpruned/split/sample/1,009-row/negative controls pass; package SHA256SUMS 18 entries OK; logs AUDIT_INDEP_PASSED (132.3 s) and D4_Q6_L42_INDEP_ALL_CHECKS_PASSED. Combined with accepted q=6 |L|<=41 exclusions, every minimal-depth q=6 counterexample has |L|>=43.",
    "depends_on": [
     "thm_tb12_q6_L42_excluded"
    ],
+   "id": "thm_tb12_q6_L42_excluded_audited",
+   "kind": "theorem",
+   "lean": "research/topheavy-beyond-13/m6_q6_L42_audit/run_all.sh",
+   "name": "Cell (q,|L|)=(6,42) excluded, independently audited: every minimal-depth q=6 counterexample has |L|>=43",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/m6_q6_L42_audit/run_all.sh"
+   "statement": "Accepted beyond-XII theorem thm_tb12_q6_L42_excluded independently re-audited by m6/a4 (research/topheavy-beyond-13/m6_q6_L42_audit): all 20,073,441 necessary-condition rows independently re-derived bad=0 (SHA 63140b379505f2504c4be3b283984383600d595dbdaafeaa223ad8965159e031); all 329,917 LP + 75,117 sharp + 15,065 width exact Fraction certificates re-verified bad=0 by both saved and independent verifiers; exact key/row/chunk partitions and hashes audited; complete search 88,664 rows / 926,330,914 nodes / leaves=valid=found=0 / canonical 26274477a0c21541c677c8c4c322f0eb536d851ab3a685fada17d690abf2569c; enumerator/pruned-unpruned/split/sample/1,009-row/negative controls pass; package SHA256SUMS 18 entries OK; logs AUDIT_INDEP_PASSED (132.3 s) and D4_Q6_L42_INDEP_ALL_CHECKS_PASSED. Combined with accepted q=6 |L|<=41 exclusions, every minimal-depth q=6 counterexample has |L|>=43.",
+   "status": "proved"
   },
   {
-   "id": "thm_tb13_typeI_q4_n16_excluded",
-   "kind": "theorem",
-   "status": "proved",
-   "name": "Type-I q=4, n=16 excluded: all 82 residual rows obstructed; type-I q=4 excluded for n<=16",
-   "statement": "Package research/topheavy-beyond-13/m4_typeI_K7 (m4/d6, accepted after repair). Input 82 residual screen rows SHA 8762fda6b02fe808c487ae91209c642e4fa8e23c3eaaf5c74793aefc440cc060. Exact obstruction proves 172 non-positive configurations: 156 single_shave, 11 structural_r1r2, 3 m0zero_p4_collision, 1 m0zero_p3_saturation, 1 m0zero_p1_saturation (row 10112; m0=0 classification in REPORT.md: r=#{u in Delta:2u<tau}, p>0 gives C(r+1,2)<=p, m0=0 forces pair sums into D2 with |D2|=a<=3, r=1 => p<=a, r=2 => a=3 D2={2a,a+b,2b} unique extra a,2b-a so p in {3,4}; row 10112 p=a=1 has |A21|>=181>180 forcing a v with all 91 pair sums in window, M<=386, diameter<=109, |A3|>=453>328 triple-sum integers). VERIFY_SHAVE82 PASSED, VERIFY_N16 PASSED, POSCONTROL_SHAVE total_semigroups=20066 checked_q4_m_gt_3rho=11712 failures=0, STAGE1_TYPEI_PASSED, M4_ALL_CHECKS_PASSED. So type-I q=4 is excluded for n<=16; n>=17 open.",
    "depends_on": [
     "check_tb12_typeI_n16",
     "thm_tb11_q4_L_ge_40"
    ],
+   "id": "thm_tb13_typeI_q4_n16_excluded",
+   "kind": "theorem",
+   "lean": "research/topheavy-beyond-13/m4_typeI_K7/scripts/verify_shave82.py",
+   "name": "Type-I q=4, n=16 excluded: all 82 residual rows obstructed; type-I q=4 excluded for n<=16",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/m4_typeI_K7/scripts/verify_shave82.py"
+   "statement": "Package research/topheavy-beyond-13/m4_typeI_K7 (m4/d6, accepted after repair). Input 82 residual screen rows SHA 8762fda6b02fe808c487ae91209c642e4fa8e23c3eaaf5c74793aefc440cc060. Exact obstruction proves 172 non-positive configurations: 156 single_shave, 11 structural_r1r2, 3 m0zero_p4_collision, 1 m0zero_p3_saturation, 1 m0zero_p1_saturation (row 10112; m0=0 classification in REPORT.md: r=#{u in Delta:2u<tau}, p>0 gives C(r+1,2)<=p, m0=0 forces pair sums into D2 with |D2|=a<=3, r=1 => p<=a, r=2 => a=3 D2={2a,a+b,2b} unique extra a,2b-a so p in {3,4}; row 10112 p=a=1 has |A21|>=181>180 forcing a v with all 91 pair sums in window, M<=386, diameter<=109, |A3|>=453>328 triple-sum integers). VERIFY_SHAVE82 PASSED, VERIFY_N16 PASSED, POSCONTROL_SHAVE total_semigroups=20066 checked_q4_m_gt_3rho=11712 failures=0, STAGE1_TYPEI_PASSED, M4_ALL_CHECKS_PASSED. So type-I q=4 is excluded for n<=16; n>=17 open.",
+   "status": "proved"
   },
   {
-   "id": "check_tb13_K7_p4_36_wall",
-   "kind": "example",
-   "status": "checked",
-   "name": "K=7 four near-miss signatures: p4=6..36 complete found=0; residual p4>=37 open",
-   "statement": "Package research/topheavy-beyond-13/m4_typeI_K7/k7_ext: accepted p4=6..25 regression verifier reproduces 560 cases / 439,353,165 nodes leaves=found=0 (p4=5 28-case control 13,105,080 nodes; pruning log byte-identical control). Extended exact search p4=26..36 with same engine SHA 60496f7e... and records SHA 9546ee5c...: cases 224, nodes 473,502,451, per-p4 nodes 26:34,176,613 27:35,727,303 28:37,366,593 29:39,053,918 30:40,819,670 31:42,665,000 32:44,586,028 33:46,566,482 34:48,662,534 35:50,818,981 36:53,059,329. Total p4=6..36 complete 868 cases, 912,855,616 nodes, leaves=found=0; K7_P4_EXT_6_36_VERIFY_PASSED; K7_EXT_ALL_CHECKS_PASSED. Residual p4>=37 open/unbounded; not an all-p4 exclusion.",
    "depends_on": [
     "check_tb12_K7_p4_6_25_wall"
    ],
+   "id": "check_tb13_K7_p4_36_wall",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-13/m4_typeI_K7/k7_ext/scripts/verify_p4_ext_6_36.py",
+   "name": "K=7 four near-miss signatures: p4=6..36 complete found=0; residual p4>=37 open",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/m4_typeI_K7/k7_ext/scripts/verify_p4_ext_6_36.py"
+   "statement": "Package research/topheavy-beyond-13/m4_typeI_K7/k7_ext: accepted p4=6..25 regression verifier reproduces 560 cases / 439,353,165 nodes leaves=found=0 (p4=5 28-case control 13,105,080 nodes; pruning log byte-identical control). Extended exact search p4=26..36 with same engine SHA 60496f7e... and records SHA 9546ee5c...: cases 224, nodes 473,502,451, per-p4 nodes 26:34,176,613 27:35,727,303 28:37,366,593 29:39,053,918 30:40,819,670 31:42,665,000 32:44,586,028 33:46,566,482 34:48,662,534 35:50,818,981 36:53,059,329. Total p4=6..36 complete 868 cases, 912,855,616 nodes, leaves=found=0; K7_P4_EXT_6_36_VERIFY_PASSED; K7_EXT_ALL_CHECKS_PASSED. Residual p4>=37 open/unbounded; not an all-p4 exclusion.",
+   "status": "checked"
   },
   {
-   "id": "check_tb13_uniform_macaulay_inequalities",
-   "kind": "example",
-   "status": "checked",
-   "name": "Uniform closed-form Macaulay inequalities I3/I4/I5 with exact symbolic duals (m1, coordinator-verified)",
-   "statement": "Package research/topheavy-beyond-13/m1_uniform_inequalities (member m1 ended without Ultramath submission; coordinator ran src/verify_all.py -> M1_UNIFORM_INEQUALITIES_PASSED). Exact symbolic Farkas duals from accepted coarse Hilbert-Macaulay LP prove: I3 for all q>=4: 3(alpha3-p3) <= (A-1)alpha2 + (2A+1)p2 + 3 C(A+1,2) + 3 C(p2+1,2); I4 for q>=5 interior and q=4 top-level: 4(alpha4-p4) <= (A-1)(alpha3-p3)+4 M4 (4 alpha_q for q=4); I5 for q>=6 interior and q=5 top-level: 5(alpha5-p5) <= (A-1)(alpha4-p4)+5 M5 (5 alpha_q for q=5), with exact integer capacity sums M4 (8 types) and M5 (18 types) defined in REPORT.md and src/inequalities.py/lp_dual.py. Controls: box 106,985 valid Kunz vectors (106,978 q>=2, 50,578 top-heavy q>=4), box SHA c7fefe2663b20cd48a96533373f5a3281ff751cbd7a398530c3fc37de7f7fc00; 190,068 exact dual checks dual_bad=0; random seed 20261225 6,000 trials / 5,679 semigroups / 4,448 q>=4 zero violations; zero violations on all nine LP-survivor/sharp-feasible/width-feasible subset files; boundary/tamper controls exact. Exact early pruning on full row lists: q4 L40 rows 13,221,060, union violations 4,902,726 (I3 459,352, I4 4,898,638), survive 8,318,334, viol SHA c390770cabae9de72cc8630633473daf7cc6c8b906911ab020b8fa9381e94836; q5 L39 rows 17,931,541, union 6,429,404 (I3 1,330,222, I4 701,839, I5 6,403,027), survive 11,502,137, viol SHA e871786decc41c14e4c7fc82accc9c0b0b83b263e0300c403566556d00654337; q6 L42 rows 20,073,441, union 2,180,887 (I3 1,343,709, I4 983,024, I5 686,194), survive 17,892,554, viol SHA 00e1420ab83decaa15605cb50c137d08341e251faf7763b7f9b822d928c77f06. Early filters only, not cell exclusions; no Lean formalisation.",
    "depends_on": [
     "thm_m6_hilbert_macaulay_lp_obstruction"
    ],
+   "id": "check_tb13_uniform_macaulay_inequalities",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-13/m1_uniform_inequalities/src/verify_all.py",
+   "name": "Uniform closed-form Macaulay inequalities I3/I4/I5 with exact symbolic duals (m1, coordinator-verified)",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/m1_uniform_inequalities/src/verify_all.py"
+   "statement": "Package research/topheavy-beyond-13/m1_uniform_inequalities (member m1 ended without Ultramath submission; coordinator ran src/verify_all.py -> M1_UNIFORM_INEQUALITIES_PASSED). Exact symbolic Farkas duals from accepted coarse Hilbert-Macaulay LP prove: I3 for all q>=4: 3(alpha3-p3) <= (A-1)alpha2 + (2A+1)p2 + 3 C(A+1,2) + 3 C(p2+1,2); I4 for q>=5 interior and q=4 top-level: 4(alpha4-p4) <= (A-1)(alpha3-p3)+4 M4 (4 alpha_q for q=4); I5 for q>=6 interior and q=5 top-level: 5(alpha5-p5) <= (A-1)(alpha4-p4)+5 M5 (5 alpha_q for q=5), with exact integer capacity sums M4 (8 types) and M5 (18 types) defined in REPORT.md and src/inequalities.py/lp_dual.py. Controls: box 106,985 valid Kunz vectors (106,978 q>=2, 50,578 top-heavy q>=4), box SHA c7fefe2663b20cd48a96533373f5a3281ff751cbd7a398530c3fc37de7f7fc00; 190,068 exact dual checks dual_bad=0; random seed 20261225 6,000 trials / 5,679 semigroups / 4,448 q>=4 zero violations; zero violations on all nine LP-survivor/sharp-feasible/width-feasible subset files; boundary/tamper controls exact. Exact early pruning on full row lists: q4 L40 rows 13,221,060, union violations 4,902,726 (I3 459,352, I4 4,898,638), survive 8,318,334, viol SHA c390770cabae9de72cc8630633473daf7cc6c8b906911ab020b8fa9381e94836; q5 L39 rows 17,931,541, union 6,429,404 (I3 1,330,222, I4 701,839, I5 6,403,027), survive 11,502,137, viol SHA e871786decc41c14e4c7fc82accc9c0b0b83b263e0300c403566556d00654337; q6 L42 rows 20,073,441, union 2,180,887 (I3 1,343,709, I4 983,024, I5 686,194), survive 17,892,554, viol SHA 00e1420ab83decaa15605cb50c137d08341e251faf7763b7f9b822d928c77f06. Early filters only, not cell exclusions; no Lean formalisation.",
+   "status": "checked"
   },
   {
-   "id": "check_tb13_K12_nonforced_wall",
-   "kind": "example",
-   "status": "checked",
-   "name": "K=12 non-forced updated exact wall: 279,078/348,219 completed, 69,141 residual",
-   "statement": "Package research/topheavy-beyond-13/m7_K12_nonforced (m7/d5 stopped active). Baseline accepted wall 267,455/348,219, residual 80,764, nodes 58,924,788, canonical 153a6f19..., residual keys 5a0029a3..., capped recorded 14,791. Six exact runs added 11,623 keys (run01 cap1000 +871; run02 cap150 +2,286; run03 +1,708; run04 +2,158; run05 +2,669; run06 +1,931). Current verified wall via myaudit/verify_k12n_wall.py --mode updated --pins myaudit/pins_updated.json: completed=279,078 residual=69,141 nodes=60,394,208 leaves=0 found=0 capped_in_outputs=0, canonical case-order SHA 699631c4576a65a3997e01a8a2e0c38fe42e0dd133f95abe81ccaaddb18868b0, residual keys SHA f651c96ddfd06b04922ce48f8ee5a25f9ef95e0e8964099d3d65899b02a83ff1, capped_recorded=47,123 cap_hist {150:31601,200:11931,300:2860,1000:731}, baseline byte prefix all 32 shards True. Not an exclusion.",
    "depends_on": [
     "check_tb12_K12_nonforced_wall"
    ],
+   "id": "check_tb13_K12_nonforced_wall",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-13/m7_K12_nonforced/K12_nonforced_resume/myaudit/verify_k12n_wall.py",
+   "name": "K=12 non-forced updated exact wall: 279,078/348,219 completed, 69,141 residual",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/m7_K12_nonforced/K12_nonforced_resume/myaudit/verify_k12n_wall.py"
+   "statement": "Package research/topheavy-beyond-13/m7_K12_nonforced (m7/d5 stopped active). Baseline accepted wall 267,455/348,219, residual 80,764, nodes 58,924,788, canonical 153a6f19..., residual keys 5a0029a3..., capped recorded 14,791. Six exact runs added 11,623 keys (run01 cap1000 +871; run02 cap150 +2,286; run03 +1,708; run04 +2,158; run05 +2,669; run06 +1,931). Current verified wall via myaudit/verify_k12n_wall.py --mode updated --pins myaudit/pins_updated.json: completed=279,078 residual=69,141 nodes=60,394,208 leaves=0 found=0 capped_in_outputs=0, canonical case-order SHA 699631c4576a65a3997e01a8a2e0c38fe42e0dd133f95abe81ccaaddb18868b0, residual keys SHA f651c96ddfd06b04922ce48f8ee5a25f9ef95e0e8964099d3d65899b02a83ff1, capped_recorded=47,123 cap_hist {150:31601,200:11931,300:2860,1000:731}, baseline byte prefix all 32 shards True. Not an exclusion.",
+   "status": "checked"
   },
   {
+   "depends_on": [
+    "check_tb12_recovered_walls"
+   ],
    "id": "check_tb13_K12_forced_wall",
    "kind": "example",
-   "status": "checked",
+   "lean": "research/topheavy-beyond-13/K12_forced_update/verify_k12_forced_update.py",
    "name": "K=12 forced-both updated exact wall: 106,675/116,858 completed, 10,183 residual",
+   "refs": [],
    "statement": "research/topheavy-beyond-13/K12_forced_update/verify_k12_forced_update.py pins engine/data/cases hashes and validates every CASE12 line of .ultramath/smy1s4cae/m8/K12_forced outputs: unique_completed=106,675/116,858, residual=10,183, nodes=75,898,331, leaves=found=capped=duplicates=foreign=0, 0/48 complete shards (48 partial), canonical case-order SHA 8f200f7717421ec27ba9b278958d61b299e1c5b40464b0ddb36c7054a3b6471a. Prior stored m8 report is an old beyond-XI snapshot; current outputs verified. Not an exclusion.",
+   "status": "checked"
+  },
+  {
    "depends_on": [
     "check_tb12_recovered_walls"
    ],
-   "refs": [],
-   "lean": "research/topheavy-beyond-13/K12_forced_update/verify_k12_forced_update.py"
-  },
-  {
    "id": "check_tb13_q10_m38_wall",
    "kind": "example",
-   "status": "checked",
+   "lean": "research/topheavy-beyond-13/m5_q10_m38/verify_d1.py",
    "name": "Direct Kunz (q,m)=(10,38) updated exact wall: 307 shards completed, prefix 305/390",
-   "statement": "Package research/topheavy-beyond-13/m5_q10_m38 (m5/d1 stopped active). Row list 194,586,675 rows in 390 shards SHA 7fe73ed5...; verify_rows PASS all 390. Baseline beyond-XII wall prefix 223/390, 111,500,000 rows, 11,448,121,728 nodes, canonical d8e34413..., manifest ea041b33..., residual 167 shards/83,086,675 rows. Extension ext_logs has 84 new valid DONE logs (shards 223..304,306,308; 42,000,000 rows, 8,446,801,784 nodes, zero leaves/valid/found). Combined wall via verify_d1.py --fast --write-cert (cert_final_wall.json, VERIFY_D1_SAVED_AUDIT_PASS_PARTIAL_WALL): completed shards 307/390, rows 153,500,000, nodes 19,894,923,512, canonical completed-log SHA 747d01fe..., manifest 57a20918...; contiguous prefix 305/390, rows 152,500,000, nodes 19,650,015,197, canonical 60383401..., manifest 5a3fd457...; extras [306,308]; residual after prefix 85 shards/42,086,675 rows. Stored resume_last_summary.txt is stale at 297 shards. Not an exclusion.",
-   "depends_on": [
-    "check_tb12_recovered_walls"
-   ],
    "refs": [],
-   "lean": "research/topheavy-beyond-13/m5_q10_m38/verify_d1.py"
+   "statement": "Package research/topheavy-beyond-13/m5_q10_m38 (m5/d1 stopped active). Row list 194,586,675 rows in 390 shards SHA 7fe73ed5...; verify_rows PASS all 390. Baseline beyond-XII wall prefix 223/390, 111,500,000 rows, 11,448,121,728 nodes, canonical d8e34413..., manifest ea041b33..., residual 167 shards/83,086,675 rows. Extension ext_logs has 84 new valid DONE logs (shards 223..304,306,308; 42,000,000 rows, 8,446,801,784 nodes, zero leaves/valid/found). Combined wall via verify_d1.py --fast --write-cert (cert_final_wall.json, VERIFY_D1_SAVED_AUDIT_PASS_PARTIAL_WALL): completed shards 307/390, rows 153,500,000, nodes 19,894,923,512, canonical completed-log SHA 747d01fe..., manifest 57a20918...; contiguous prefix 305/390, rows 152,500,000, nodes 19,650,015,197, canonical 60383401..., manifest 5a3fd457...; extras [306,308]; residual after prefix 85 shards/42,086,675 rows. Stored resume_last_summary.txt is stale at 297 shards. Not an exclusion.",
+   "status": "checked"
   },
   {
-   "id": "thm_tb13_q4_L40_excluded",
-   "kind": "theorem",
-   "status": "proved",
-   "name": "Cell (q,|L|)=(4,40) excluded: every minimal-depth q=4 counterexample has |L|>=41",
-   "statement": "Complete exact search over all 3,343 width-feasible rows (reduction chain research/topheavy-beyond-12/D_q4_L40 re-audited by m8: 13,221,060 rows SHA af914bddbb51a99c2c60022a96bc0593ad731000d9c3c9d1d9478e913f3785a2; 98,651 LP + 6,066 sharp + 4,723 width exact Fraction certificates bad=0; 3,343 width-feasible rows SHA db08f59d061acdc242390f70e2aa5ccd40e53ebc2d571ab58a20c6e2fc9685bb; width-fail empty; pq=0 W in [-35,-1]; controls 6,948+500 row-equal). Residual rows 0..39: all completed; row 23 nodes 272,886,119; row 28 (m=117,rho=67,alpha=(1,8,17),p=(8,0),rstar=49) completed by exact 49-branch decomposition: branches 1..24 nodes=1; branches 25..49 nodes sum 3,216,434,425, leaves=valid=found=0; decomposition exactness validated against full row logs on rows 5,12,22 (7,321,196 / 13,963,858 / 22,899,078 nodes). Final complete state: 3,343/3,343 rows, 84/84 shards, total nodes 20,729,644,137 (shard 00 stitched 5,345,865,829 + shards 01..83 15,383,778,308), leaves=valid=found=0, canonical row SHA 32a22f1ad773bad936097fac21fa8d76670954afb3227d55d49db1432ee32482, canonical full-log SHA 8dfd442dd65c2de42c52fab286570ee31f476e0fe08176c41cfc5581939a3676. Verified by Q4_L40_COMPLETE_SEARCH (q4_L40_complete/verify_q4_l40.py) and D8_Q4_L40_VERIFY_PASSED COMPLETE_EXCLUSION (m8 verify_d8.py --skip-slow). Combined with accepted q=4 |L|<=39 exclusions, every minimal-depth q=4 counterexample has |L|>=41; q=4 |L|>=41 open.",
    "depends_on": [
     "check_tb12_q4_L40_wall",
     "lem_level_freezing_exact_search"
    ],
+   "id": "thm_tb13_q4_L40_excluded",
+   "kind": "theorem",
+   "lean": "research/topheavy-beyond-13/q4_L40_complete/verify_q4_l40.py",
+   "name": "Cell (q,|L|)=(4,40) excluded: every minimal-depth q=4 counterexample has |L|>=41",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/q4_L40_complete/verify_q4_l40.py"
+   "statement": "Complete exact search over all 3,343 width-feasible rows (reduction chain research/topheavy-beyond-12/D_q4_L40 re-audited by m8: 13,221,060 rows SHA af914bddbb51a99c2c60022a96bc0593ad731000d9c3c9d1d9478e913f3785a2; 98,651 LP + 6,066 sharp + 4,723 width exact Fraction certificates bad=0; 3,343 width-feasible rows SHA db08f59d061acdc242390f70e2aa5ccd40e53ebc2d571ab58a20c6e2fc9685bb; width-fail empty; pq=0 W in [-35,-1]; controls 6,948+500 row-equal). Residual rows 0..39: all completed; row 23 nodes 272,886,119; row 28 (m=117,rho=67,alpha=(1,8,17),p=(8,0),rstar=49) completed by exact 49-branch decomposition: branches 1..24 nodes=1; branches 25..49 nodes sum 3,216,434,425, leaves=valid=found=0; decomposition exactness validated against full row logs on rows 5,12,22 (7,321,196 / 13,963,858 / 22,899,078 nodes). Final complete state: 3,343/3,343 rows, 84/84 shards, total nodes 20,729,644,137 (shard 00 stitched 5,345,865,829 + shards 01..83 15,383,778,308), leaves=valid=found=0, canonical row SHA 32a22f1ad773bad936097fac21fa8d76670954afb3227d55d49db1432ee32482, canonical full-log SHA 8dfd442dd65c2de42c52fab286570ee31f476e0fe08176c41cfc5581939a3676. Verified by Q4_L40_COMPLETE_SEARCH (q4_L40_complete/verify_q4_l40.py) and D8_Q4_L40_VERIFY_PASSED COMPLETE_EXCLUSION (m8 verify_d8.py --skip-slow). Combined with accepted q=4 |L|<=39 exclusions, every minimal-depth q=4 counterexample has |L|>=41; q=4 |L|>=41 open.",
+   "status": "proved"
   },
   {
-   "id": "check_tb13_q4_L40_complete_search",
-   "kind": "example",
-   "status": "checked",
-   "name": "Coordinator verification of the complete (4,40) search (row 28 branch decomposition + two verifiers)",
-   "statement": "Row 28 branches 1..49 complete via research/topheavy-beyond-13/m8_q4_L40_K12/run_row28_branches.py (build/search_q4_branch); each branch JSON row=28 r=rstar=49, zero leaves/valid/found; nodes sum 3,216,434,425 equals assembled row_028.log nodes=3216434425. verify_q4_l40.py pins input/binary/source SHA (db08f59d..., 70b2f5a4..., 105dba48...), parses all 83 shard logs plus all 40 residual row logs, verifies 3,343-row coverage, zero leaves/valid/found, every 49-branch record and node sum, emits Q4_L40_COMPLETE_SEARCH rows=3343 nodes=20729644137 canonical_row_sha256=32a22f1a... canonical_full_log_sha256=8dfd442d... (results/search_certificate_complete.json). Copied m8 verify_d8.py (saved-shard loop patched to skip stitched shard_00_0_40.log; validated in complete step) --skip-slow emits D8_Q4_L40_VERIFY_PASSED COMPLETE_EXCLUSION canonical_sha256=8dfd442d....",
    "depends_on": [
     "thm_tb13_q4_L40_excluded"
    ],
+   "id": "check_tb13_q4_L40_complete_search",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-13/q4_L40_complete/verify_q4_l40.py",
+   "name": "Coordinator verification of the complete (4,40) search (row 28 branch decomposition + two verifiers)",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/q4_L40_complete/verify_q4_l40.py"
+   "statement": "Row 28 branches 1..49 complete via research/topheavy-beyond-13/m8_q4_L40_K12/run_row28_branches.py (build/search_q4_branch); each branch JSON row=28 r=rstar=49, zero leaves/valid/found; nodes sum 3,216,434,425 equals assembled row_028.log nodes=3216434425. verify_q4_l40.py pins input/binary/source SHA (db08f59d..., 70b2f5a4..., 105dba48...), parses all 83 shard logs plus all 40 residual row logs, verifies 3,343-row coverage, zero leaves/valid/found, every 49-branch record and node sum, emits Q4_L40_COMPLETE_SEARCH rows=3343 nodes=20729644137 canonical_row_sha256=32a22f1a... canonical_full_log_sha256=8dfd442d... (results/search_certificate_complete.json). Copied m8 verify_d8.py (saved-shard loop patched to skip stitched shard_00_0_40.log; validated in complete step) --skip-slow emits D8_Q4_L40_VERIFY_PASSED COMPLETE_EXCLUSION canonical_sha256=8dfd442d....",
+   "status": "checked"
   },
   {
-   "id": "check_tb13_integration",
-   "kind": "example",
-   "status": "checked",
-   "name": "Beyond-XIII integration: top-level run_all.sh passes all saved exact verifiers",
-   "statement": "research/topheavy-beyond-13/run_all.sh --saved-only runs: component manifests m1(14 entries, regenerated after stale upstream manifest)/m2/m4/m6 and pinned m6 saved logs; K12 forced verifier (106,675/116,858, canonical 8f200f77...); m1 verify_all.py (M1_UNIFORM_INEQUALITIES_PASSED); m2 verify_all.py (D2_M39_Q789_VERIFY_ALL_PASS); m3 run_all.sh --saved-only (D3_Q5_L39_VERIFY_PASSED, D3_RUN_ALL_PASSED); m4 run_all.sh (M4_ALL_CHECKS_PASSED); m6 saved audit checks (manifest, AUDIT_INDEP_PASSED, D4_Q6_L42_INDEP_ALL_CHECKS_PASSED; --full reruns full m6 audit); m5 verify_d1.py --fast (VERIFY_D1_SAVED_AUDIT_PASS_PARTIAL_WALL, completed_shards=307); m7 verify_k12n_wall.py updated pins (completed=279,078, canonical 699631c4...); q4 verify_q4_l40.py (Q4_L40_COMPLETE_SEARCH, 20,729,644,137 nodes, canonical row 32a22f1a..., full log 8dfd442d...); m8 verify_d8.py --skip-slow (D8_Q4_L40_VERIFY_PASSED COMPLETE_EXCLUSION). Final line BEYOND13_RUN_ALL_PASSED (saved-only). Log saved under results/verification/topheavy-beyond-13-run_all_saved_only.out.",
    "depends_on": [
     "thm_tb13_q5_L39_excluded",
     "check_tb13_q5_L39_verification",
@@ -24076,8 +24071,205 @@
     "check_tb13_q4_L40_complete_search",
     "check_tb12_integration"
    ],
+   "id": "check_tb13_integration",
+   "kind": "example",
+   "lean": "research/topheavy-beyond-13/run_all.sh",
+   "name": "Beyond-XIII integration: top-level run_all.sh passes all saved exact verifiers",
    "refs": [],
-   "lean": "research/topheavy-beyond-13/run_all.sh"
+   "statement": "research/topheavy-beyond-13/run_all.sh --saved-only runs: component manifests m1(14 entries, regenerated after stale upstream manifest)/m2/m4/m6 and pinned m6 saved logs; K12 forced verifier (106,675/116,858, canonical 8f200f77...); m1 verify_all.py (M1_UNIFORM_INEQUALITIES_PASSED); m2 verify_all.py (D2_M39_Q789_VERIFY_ALL_PASS); m3 run_all.sh --saved-only (D3_Q5_L39_VERIFY_PASSED, D3_RUN_ALL_PASSED); m4 run_all.sh (M4_ALL_CHECKS_PASSED); m6 saved audit checks (manifest, AUDIT_INDEP_PASSED, D4_Q6_L42_INDEP_ALL_CHECKS_PASSED; --full reruns full m6 audit); m5 verify_d1.py --fast (VERIFY_D1_SAVED_AUDIT_PASS_PARTIAL_WALL, completed_shards=307); m7 verify_k12n_wall.py updated pins (completed=279,078, canonical 699631c4...); q4 verify_q4_l40.py (Q4_L40_COMPLETE_SEARCH, 20,729,644,137 nodes, canonical row 32a22f1a..., full log 8dfd442d...); m8 verify_d8.py --skip-slow (D8_Q4_L40_VERIFY_PASSED COMPLETE_EXCLUSION). Final line BEYOND13_RUN_ALL_PASSED (saved-only). Log saved under results/verification/topheavy-beyond-13-run_all_saved_only.out.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3"
+   ],
+   "id": "thm_etame_rit_n3c_L2_row_reflection",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3c/m7_l2/verify_l2.py",
+   "name": "Lemma L2 via row-reflection matching: gamma(Y) >= sum_{2i<r} lambda_{2i} >= n/2",
+   "refs": [],
+   "statement": "For every nonempty finite 2D downset Y with row lengths lambda_0>=...>=lambda_{r-1}>=1 and n=sum lambda_i, let E(Y)=sum_{2i<r} lambda_{2i}. For each i with 2i<r pair the prefix of row i of length lambda_{2i} by j -> lambda_{2i}-1-j; both endpoints are in Y (lambda_i>=lambda_{2i}), the sum is (2i,lambda_{2i}-1) in row 2i, and fixed points give loops. Disjoint rows give gamma(Y)>=E(Y). Odd rows are dominated by preceding even rows, so n-E<=E and E>=n/2. Exact verifier checks 4,507 2D downsets n<=22 (1,596 through n=18), minimum 2E-n=0; at Y=(6,6,4,3), E=10>=19/2.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_rit_n3b_2D_sumgraph_cylinders",
+    "conj_etame_rit_n3b_L2",
+    "prop_etame_rit_n3b_RITm_wall_m26"
+   ],
+   "id": "thm_etame_rit_n3c_2D_matching_even_cylinders",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3c/m6_2d_matching/verify_all.py",
+   "name": "2D matching theorem vm(G(X))>=floor(|X|/2)-1, strong L2 gamma>=floor(n/2)+1, injection-free even cylinders",
+   "refs": [],
+   "statement": "Theorem 1.2: every nonempty finite 2D downset X satisfies vm(G(X))>=floor(|X|/2)-1. Proof: row matching covers R=lambda_0-2+sum_{i=1}^{floor((h-1)/2)} lambda_{2i}; Lemma 1.1 gives 2R-(m-3)=sum(lambda_{2i}-lambda_{2i+1})+lambda_{2k}-1 (h odd) or sum(lambda_{2i}-lambda_{2i+1})-1 (h even); transpose covers the other case; common failure forces X=D_2(Y) with lambda_{2i}=lambda_{2i+1}=2 nu_i; dilation lifting Lemma 1.3 gives vm(G(D_t(Y)))>=t^2 vm(G(Y))+2t^2-2 (block lift of true edges and loops plus disjoint B_0/B_c corner gadget covering 2t^2-2). Strong induction proves Theorem 1.2. Theorem 1.3: adding the uncovered corner edge {0,c} in G_2(Y) gives gamma(Y)>=floor(n/2)+1 for every nonempty 2D downset Y. Theorem 1.4: for X=Y x [0,2h] with |X1|=3, layer pairing and the n3b inputs beta(Y)>=floor(n/2)+1, nu(B')>=beta-1 give vm(G(X))>=2h beta-2+gamma >= (2h+1)q-2 with q=floor(n/2)+1, hence M(X)>=2(2h+1)(2q-n) = 8h+4 (n even) or 4h+2 (n odd). Sharp at Y=(2,1) h=1,2 and even-n bound attained at Y=(3,1),(2,1,1). Consequence: 2 vm>=m-3 for |X1|=2, so RIT_m for |X1|<=2 is unconditional.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_c45_two_box_matching",
+    "conj_etame_rit_n3b_LB2_geo"
+   ],
+   "id": "prop_etame_rit_n3c_LB2_geo_refuted",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3c/m8_lb2_refutation/verify_refutation.py",
+   "name": "LB2-geo for c=4,5 is false: c=5 m=107 counterexample and infinite even-dilation family",
+   "refs": [],
+   "statement": "For c=5, X=union [0,w_i] with corners w0=(0,9,1), w1=(2,1,5), w2=(3,3,2), w3=(3,6,0), w4=(8,1,1): |X|=107, |X1|=3, c=5, |V|=101, |L|=17, |U|=84; exact LB2 table on all 20 ordered pairs has max 51 while ceil((m-4)/2)=52, deficit 2*51-103=-1. Both explicit set definition and exact box inclusion-exclusion agree. Shape is tame: a verified greedy matching covers 57 (margin >=22), sequential box matching covers 64 (margin 50). Infinite even-dilation family: base corners [(5,4,9),(5,9,4),(6,11,2),(9,5,5),(14,3,4)], m(2s)=3816 s^3+968 s^2+68 s+1; for every ordered pair the deficit polynomial 2 LB2_ij(2s)-(m(2s)-4) has all negative coefficients in u=s-2, so fail for all s>=2; at s=2 m=34537, max LB2=17158, deficit -217.",
+   "status": "refuted"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_Pd_equality",
+    "thm_etame_RIT_n3_corner_le_3"
+   ],
+   "id": "thm_etame_rit_n3c_c3_equality_classification",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3c/m5_target4/verify_c3_wall.py",
+   "name": "Complete c=3 equality classification: M(X)=0 with |X1|=3 and three corners iff X is a coordinate permutation of P_d",
+   "refs": [],
+   "statement": "Let X subset N^3 be a divset with |X1|=3 and exactly three maximal monomials w1,w2,w3. Then M(X)=0 iff after coordinate permutation X=P_d for some d in N^3. Proof: V=X\\{0,w1,w2,w3} is the vertex set; the three box complement involutions form H with Delta(H)<=3 and no isolated U-vertex; equality in the degree-bounded matching bound (L'=L, maximum matching |V|/4, H disjoint union of K_{1,3}) forces deg_H(u)=c(u)-f(u) in {1,3} with c(u)=#boxes containing u and f=1 if 2u is a corner. If 2u=w_i then c(u)=2, and x0=(d_s+1)e_s in B_u\\C with x0 notin B_k has c=2, f=1, 2x0=w_i, so u=x0; then w_j<=w_i contradicts incomparability, hence no fixed points. Thus no c=2, B_i=C disjoint-union (w_i-C), |B_i|=2D, each w_i=d+a_i e_i in one distinct excess coordinate, and d_i+a_i+1=2(d_i+1) gives a_i=p_i, X=P_d. Converse known. Independent exact c=3 wall through m=80: 162 unresolved, 152 labelled P_d equality, 10 strict matching certificates.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_Pd_equality"
+   ],
+   "id": "thm_etame_rit_n3c_Pd_coprime_injection",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3c/m5_target4/verify_P_injection.py",
+   "name": "P_p admits a linear residue injection mod 4 p1 p2 p3 whenever some pair p_i,p_j is coprime",
+   "refs": [],
+   "statement": "Let p=(x,R,y) with gcd(x,y)=1 after permutation, g=xy, m=4gR. Choose t in [0,y-1] with B=2R+1+4Rt coprime to y (CRT over primes q|y; q=2 handled since B is odd). Define phi(i,j,k)=y i+2xy j+xB k mod m. Block shifts x e1, R e2, y e3 change phi by g, m/2, m/2+g, so image is S+H with S=phi(C), H={0,g,m/2,m/2+g}. Mod g, phi=yi+xBk is a bijection of the (x,y)-box (gcd(x,y)=1, gcd(B,y)=1). Each fibre r+gZ/m: j=0..R-1 gives q0+2j mod 4R (all residues of parity q0 mod 2 mod 2R); adding H offsets {0,1,2R,2R+1} tiles all 4R residues. Hence phi is bijective. Verified on all 307 coprime-pair triples in {1..7}^3, 1219 (1,k,L) controls, and (10,14,15) map (420,15,854).",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3c_Pd_coprime_injection",
+    "prop_etame_rit_n3b_Pd_injectivity_tests"
+   ],
+   "id": "prop_etame_rit_n3c_Pd_parity_refuted",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3c/m5_target4/verify_P_injection.py",
+   "name": "P_p injection exact wall: old parity/constant criterion refuted at (3,3,6); coprime-pair criterion verified 2<=p_i<=6",
+   "refs": [],
+   "statement": "Exact exhaustive search (a normalized to gcd(a,m) by unit scaling, necessary axis-order filters, exact linear congruence marking of c) gives NONE for (3,3,6) (m=216, neither all-even nor constant, refuting the n3b parity/constant conjecture), plus (3,6,6),(3,3,9),(3,6,9),(5,5,10),(6,10,15),(6,14,21) (last two gcd(p)=1 but no coprime pair). It matches 'some pair coprime' on all 35 sorted triples 2<=p1<=p2<=p3<=6 (20 FOUND, 15 NONE). Revised conjecture: P_p injective iff some pair p_i,p_j is coprime; sufficiency proved, necessity open.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "prop_etame_rit_n3b_RITm_wall_m26",
+    "prop_etame_rit_n3b_minimal_wild_delete"
+   ],
+   "id": "prop_etame_rit_n3c_wall_m32",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3c/m4_wall32/verify_scan.py",
+   "name": "Exhaustive RIT/RIT_m wall through |X|<=32: 37,801,061 shapes, 111,314 wild, 0 violations, minimal-14 containment",
+   "refs": [],
+   "statement": "Exact C++ enumeration of all 37,801,061 nonempty three-variable downsets of size <=32 (per-size MacMahon totals matched): 37,669,699 have |X1|=3. Every one satisfies RIT injection-free and RIT_m for all M>=|X|. Wild census 111,314: sizes 13:3,17:126,18:45,19:118,20:28,21:525,22:153,23:775,24:171,25:2853,26:798,27:4029,28:909,29:27444,30:12141,31:43796,32:17400; |M| hist 2:74767,4:30177,6:4902,8:1468; window length t=1 for 111,313, t=2 only Delta_3; 111,315 exact injection window checks, 0 violations. All 111,314 wild shapes contain one of the 14 minimal wild patterns (T3-free 684). m<=26 dump matches published m7 dump; |X1|=3 counts m<=30 match corner_ext.out.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_c45_two_box_matching"
+   ],
+   "id": "thm_etame_rit_n3c_sequential_box_matching",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3c/m3_box_engine/verify.py",
+   "name": "Lemma S: sequential multi-box corner-reflection matching covers >= LB2(i,j) when ordered (w_i,w_j) first",
+   "refs": [],
+   "statement": "For a divset X with corners w_1..w_c and any corner ordering pi, scan corners; for current w add every unordered non-fixed pair {u,w-u} (u in B_w\\{0,w}) with both endpoints unused and at least one in U; then loop all unused L. Result is a valid matching in G(X) covering LBS(pi)=|L|+#U-endpoints. If pi starts w_i,w_j then LBS(pi)>=LB2(i,j): step w_i covers all U cap B_{w_i}; each E(i,j)-counted pair lies outside B_{w_i}, both endpoints unused, pairs disjoint under rho_{w_j}; later corners only add disjoint positive-gain pairs. For the m=107 LB2 counterexample the order ((2,1,5),(0,9,1),(3,3,2),(3,6,0),(8,1,1)) covers 64 vertices (margin 50).",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3c_sequential_box_matching"
+   ],
+   "id": "prop_etame_rit_n3c_box_sufficiency_finite",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3c/m3_box_engine/verify.py",
+   "name": "Box-matching sufficiency finite range (m<=15 in 3D, n<=18 in 2D) and m=26 counterexample to |U_+|<=4 nu_U",
+   "refs": [],
+   "statement": "Exact subset-DP upper bound versus directly verified box-reflection matching lower bound: vm(G(X)) equals the box-reflection matching value for all 16,992 nonempty 3-variable downsets |X|<=15 and all 1,596 2D downsets n<=18 (0 mismatches; min 2gamma-n=1 in 2D). All 9,814 c in {4,5}, |X1|=3 shapes |X|<=15 satisfy m<=4(|Y|+nu_U) with min slack 0. The standalone bound |U_+|<=4 nu_U is false at m=26 with corners [(1,0,5),(0,1,5),(2,0,3),(0,2,3)]: |L|=6, |U|=15, |U_0|=10, U-U box graph has K_{1,4} centered (0,0,3), so |U_+|=5>4.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "conj_etame_RIT_n3_corner_bound",
+    "prop_etame_rit_n3b_corner_wall_m30"
+   ],
+   "id": "thm_etame_rit_n3c_corner_wall_m40",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3c/m2_corner/verify_corner_m40.cpp",
+   "name": "Corner-bound exact wall through |X|<=40: all 3,833,050 high-corner |X1|=3 shapes non-injective",
+   "refs": [],
+   "statement": "Exact OpenMP enumeration of all 885,638,397 three-variable downsets with |X1|=3 and |X|<=40 (per-size MacMahon totals matched for m<=40). For every shape with C>floor(2sqrt(m)-1) (3,833,050 shapes) no linear residue injection mod m exists; tested by exhaustive first-moment solution (necessary), second-moment filter, full residue check. New sizes: m=31..40 high counts 8902,23480,60267,141253,320132,69414,164697,377572,825507,1753863; high_inj=0 for every m<=40.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "conj_etame_RIT_n3_corner_bound"
+   ],
+   "id": "thm_etame_rit_n3c_simplex_boundary_d13",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3c/m2_corner/verify_simplex_boundary.cpp",
+   "name": "Exact simplex-boundary theorem d=2..13: no downset B_d subseteq X subseteq S_d is residue-injective mod |X|",
+   "refs": [],
+   "statement": "For d>=2 let B_d={u in N^3: |u|<=d, u1u2u3=0}, S_d={u:|u|<=d}, m_d=(3d^2+3d+2)/2, C(B_d)=3d, 4m_d<(3d+1)^2. Saturation lemma: if phi is injective on B_d mod M and a+b+c=0 mod M, then every interior point u has phi(u)=phi(u-t(1,1,1)) in phi(B_d). Exact verifier for all 2<=d<=13 and all M in [|B_d|,|S_d|] (1013 records): M=|B_d| exhaustive primitive triples give inj=0; M>|B_d| all primitive injective boundary maps with a+b+c!=0 are enumerated and max distinct free interior residues < M-|B_d| (for d<=11 no such maps; d=12 max 55 vs min needed 210; d=13 max 66 vs 286). Hence no downset between B_d and S_d injects mod |X|.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3c_simplex_boundary_d13"
+   ],
+   "id": "thm_etame_rit_n3c_boundary_moment_obstruction",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3c/m2_corner/verify_moment_boundary.py",
+   "name": "Analytic moment obstruction: B_d non-injective mod m_d whenever m_d has a prime factor p>=7",
+   "refs": [],
+   "statement": "Let p>=7 divide m_d=(3d^2+3d+2)/2 and suppose phi=ai+bj+ck is injective on B_d mod m_d. Mod p the power sums of phi over B_d for k=1,2,3 vanish. Expanding with moments S1=d(d+1)(2d+1)/6, S2=d(d+1)(d^2+d+1)/6, Sxy=d(d-1)(d+1)(d+2)/24, S3=d(d+1)(2d+1)(3d^2+3d+4)/60, S21=d(d-1)(d+1)(d+2)(2d+1)/120 gives S1 e1=0, S2 e1^2+C2 e2=0 (C2=-d(d+1)(d^2+d+2)/4), S3 e1^3+C3 e1e2+C4 e3=0 (C4=d(d+1)(2d+1)(3d^2+3d+14)/40). Six polynomial identities show S1,S2,C2,C4 nonzero mod p, hence e1=e2=e3=0, a=b=c=0 mod p, contradicting gcd(a,b,c,m_d)=1. Since m_d=1 mod 3, injectivity forces m_d=2^a 5^b, i.e. 3t^2+5=2^A 5^B (t=2d+1). Branch B>=1 solved by Pell Z^2-15u^2=1, unique d=2; branch B=0 is 3t^2+5=2^A, search A<=300 leaves only d=6 (m=64) checked non-injective; global solution of 3t^2+5=2^A open.",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "thm_etame_rit_n3b_lean_m6",
+    "prop_etame_rit_n3b_minimal_wild_delete"
+   ],
+   "id": "prop_etame_rit_n3c_lean_partial",
+   "kind": "proposition",
+   "lean": "research/etame-rit-n3c/m1_lean_partial/work/LB2.lean:LB2_bound",
+   "name": "Salvaged Lean 4 partial layer: LB2_bound, vm_ge_box, minimalWild deletion lemmas, standard axioms",
+   "refs": [],
+   "statement": "Lean 4.37.0 files in research/etame-rit-n3c/m1_lean_partial prove, with #print axioms exactly [propext, Classical.choice, Quot.sound] and no sorry/admit/native_decide: LB2_bound and vm_ge_box (two-box and single-box complement matching inequalities) over the verbatim n3b base RITBase.lean, plus minimalWild_deletion, minimalWild_margin_ge_neg_two, minimalWild_margin_eq_neg_two and minWild_corner_deg_ge_two. 16 standard-axiom theorem reports; exact LB2 finite cross-check 360 shapes/2418 pairs passes.",
+   "status": "checked"
+  },
+  {
+   "depends_on": [
+    "conj_etame_rit_n3b_open",
+    "thm_etame_rit_n3c_corner_wall_m40",
+    "prop_etame_rit_n3c_LB2_geo_refuted",
+    "prop_etame_rit_n3c_Pd_parity_refuted"
+   ],
+   "id": "conj_etame_rit_n3c_open",
+   "kind": "conjecture",
+   "lean": "research/etame-rit-n3c/run_all.sh",
+   "name": "Open problems after etame-rit-n3c",
+   "refs": [],
+   "statement": "Still open: general RIT/RIT_m for 3-variable downsets (no counterexample through |X|=32); general 3D-supported corner bound C(X)<=floor(2sqrt m-1) (wall through m=40, simplex boundary d<=13, boundary moment obstruction for m_d with prime>=7, Ramanujan-Nagell branch 3t^2+5=2^A open); injection-free RIT for c=4,5 (LB2-geo refuted at c=5; c=4 LB2-geo open; general BMS open); necessity of the coprime-pair criterion for P_p (sufficiency proved); full Lean formalization of the n3c analytic layer.",
+   "status": "open"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3"
+   ],
+   "id": "check_etame_rit_n3c_package",
+   "kind": "example",
+   "lean": "research/etame-rit-n3c/run_all.sh",
+   "name": "Single-command reproduction package for etame-rit-n3c",
+   "refs": [],
+   "statement": "bash research/etame-rit-n3c/run_all.sh runs every integrated exact verifier package (m7 L2, m6 2D matching/even cylinders, m8 LB2-geo refutation, m5 Target 4 P_d injection and c=3 classification, m4 extended wall m<=32, m3 box-matching engine, m1 salvaged Lean partial, m2 3D corner wall m<=40 and simplex boundary d<=13) and checks MANIFEST.sha256; exact integer arithmetic only in every certificate assertion; prints ALL ETAME-RIT-N3C CHECKS PASSED.",
+   "status": "checked"
   }
  ]
 }
