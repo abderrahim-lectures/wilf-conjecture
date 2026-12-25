@@ -23439,14 +23439,18 @@
     "thm_etame_RIT_n3_partial_reduction",
     "thm_etame_RIT_n3_book_families",
     "thm_etame_RIT_n3_size_le_20",
-    "thm_etame_RIT_n3_cyclic_obstructions"
+    "thm_etame_RIT_n3_cyclic_obstructions",
+    "thm_etame_RIT_n3_corner_le_3",
+    "thm_etame_RIT_n3_Yd_family",
+    "thm_etame_RIT_n3_degree_le_4",
+    "thm_etame_RIT_n3_matching_formulas"
    ],
    "id": "conj_etame_RIT_n3_open",
    "kind": "conjecture",
    "lean": "research/etame-rit-n3/run_all.sh",
    "name": "RIT/RIT_m for all 3-variable (and general n-variable) downsets remain open",
    "refs": [],
-   "statement": "Open. RIT (and RIT_m) for general 3-variable residue-injective downsets is not proved and no counterexample is known. Proved for |X_1|<=2, books and rectangular books; exact checks: all 3-variable downsets of size <=20 (198,832 total; 320 wild all non-injective mod |X|), the 4x4x3 box (24,696 downsets, 52 wild all non-injective, m5 package), three-page unions and T-section book lifts (m8 package), and the simplex obstruction. A proof or counterexample for n=3 settles (star) for embedding dimension 4.",
+   "statement": "Open. RIT (and RIT_m) for general 3-variable residue-injective downsets is not proved and no counterexample is known. Proved for |X_1|<=2, books and rectangular books; exact checks: all 3-variable downsets of size <=20 (198,832 total; 320 wild all non-injective mod |X|), the 4x4x3 box (24,696 downsets, 52 wild all non-injective, m5 package), three-page unions and T-section book lifts (m8 package), the simplex obstruction, and RIT for c<=3 corners without injection. A proof or counterexample for n=3 settles (star) for embedding dimension 4. Exhaustive boxes now include size<=20, degree<=4 (161,421), 4x4x3, 4x4x4, 5x3x3, 5x4x3; general RIT and c=4,5 uncertified analytically remain open.",
    "status": "open"
   },
   {
@@ -23511,6 +23515,31 @@
    "refs": [],
    "statement": "Exhaustive exact Python: all 161,421 3-variable downsets of maximal degree <=4 (161,413 D>0); 12,521 wild; 2,241 canonical S3 orbits (2,235 |X1|=3 + 6 |X1|=2); every canonical wild rep fails injection mod |X| and for m=|X|..|X|+ceil(-margin/vm)-1, hence RIT_m for all m>=|X|; d4_wild_canon.txt SHA-256 372f6f53ac98322a6c44ca87a81f70d09fedf47594d32514748e4b1d4fa98e91. Lean 4 RIT3.lean via native_decide proves RIT/RIT_m for all 2497 degree<=3 shapes, counts 1,8,95,2497, 182 wild all non-injective, and brute 2^19 subset enumeration completeness. Exact finite checks.",
    "status": "checked"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3"
+   ],
+   "id": "thm_etame_RIT_n3_corner_le_3",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3/m3_slice/verify_package.py",
+   "name": "RIT without injection for |X1|=3 and at most 3 maximal monomials (m3)",
+   "refs": [],
+   "statement": "For a 3-variable downset X with |X1|=3 and c<=3 maximal monomials, 2 vm(G(X)) >= |V(G(X))|=m-1-c >= m-4=D(X), hence 4 vm >= 2D: RIT holds with no residue-injection hypothesis. Proof: non-vertices are exactly the maximal monomials; the c box-complement involutions u->w-u over maximal w give a graph H on V with max degree <=c in which every unlooped vertex has positive degree; a maximum matching in a graph of max degree Delta has size >= |V|/(Delta+1), and for c<=3 the weighted loops-plus-matching bound gives >=|V|/2. Corollary: c<=5 is RIT-tame in the degree<=4 and three scanned boxes (all wild there have c>=6).",
+   "status": "proved"
+  },
+  {
+   "depends_on": [
+    "def_etame_RIT_n3",
+    "thm_etame_RIT_n3_corner_le_3"
+   ],
+   "id": "thm_etame_RIT_n3_matching_formulas",
+   "kind": "theorem",
+   "lean": "research/etame-rit-n3/m4_match/src/verify_families.py",
+   "name": "Exact matching formulas for boxes and the full simplex; counterexamples to intermediate bounds (m4)",
+   "refs": [],
+   "statement": "Boxes [0,a]x[0,b]x[0,c] have |V|=m-2 and vm=m-2 (complement involution to the corner; fixed points loops), RIT margins 0,m,2m for k=1,2,3. For the full simplex Delta_D, with h=floor(D/2) and L=C(h+3,3)-1 looped vertices, vm=2L-C(h+2,2) for D=2h even and vm=2L for D=2h+1 odd: unlooped vertices (degree>D/2) are independent and all allowed looped vertices match to distinct unlooped vertices of degree D-s. Delta_D is wild for all D>=3 and vm/|V| -> 1/4. Explicit counterexamples: vm>=D/2 fails m13 and Delta_D; vm>=|V|/2 fails Delta_7 (V=83,vm=38); delta<=|L| fails m6; 2delta<=|U| fails m8; vm>=2|L| fails B_3; delta<=corners fails m12 and two-box X_R (t=2, delta 11..89 for R=3..9). Exact D<=4: 12494 k=3 wild all fail injection mod |X| and satisfy RIT_m with delta=m0-|X| in 1..24 (zero violations).",
+   "status": "proved"
   }
  ]
 }
