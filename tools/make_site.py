@@ -800,11 +800,9 @@ table.tbl td .katex{font-size:0.96em}
 .cellstate.yes{color:var(--ok)}.cellstate.no{color:var(--warn)}.cellstate.part{color:var(--muted)}
 a.cite{font-size:0.92em;white-space:nowrap}
 a.plink{white-space:nowrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid2 > *{min-width:0}
 .preview{border:1px solid var(--line);background:var(--surface);padding:6px;margin:18px 0}
 .preview img{display:block;width:100%;height:auto}
-@media(max-width:900px){.hero{padding:56px 0 44px}.grid2{grid-template-columns:1fr}}
+@media(max-width:900px){.hero{padding:56px 0 44px}}
 @media(max-width:640px){.wrap{padding:0 18px}.navlinks{gap:10px;font-size:11.5px}.hero{padding:44px 0 36px}section{padding:40px 0}h1{font-size:30px}}
 """
 
@@ -1044,10 +1042,10 @@ def main():
     <h2>Progress</h2>
     <p class="sec-sub">Where the bounds stand and how far the verification reaches. The bar shows the status of every node of the axiom path.</p>
     __STATUSBAR__
-    <div class="grid2">
-      <div><h3>Depth map</h3>__PROGRESS_TABLE__</div>
-      <div><h3>Verified ranges</h3>__RANGES_TABLE__</div>
-    </div>
+    <h3>Depth map</h3>
+    __PROGRESS_TABLE__
+    <h3>Verified ranges</h3>
+    __RANGES_TABLE__
     <h3>Latest gains</h3>
     <ul class="progress-list">__MILESTONES__</ul>
   </div>
