@@ -30,6 +30,9 @@ def lem_rsg := NumericalSemigroup.Paper6Constraints.lem_rsg
 def lem_sc := NumericalSemigroup.Paper6Constraints.lem_sc
 
 def prop_ordinaryfail := BacherOrdinaryFail.Paper6Bacher.paper6_prop_ordinaryfail
+-- Unconditional `prop:strongfail` (all three witnesses, including `(14,4)`).
+def prop_strongfail := Paper6StrongFail.paper6_prop_strongfail
+-- Kept for compatibility: the `(14,4)`-conditional assembly.
 def prop_strongfail_of_14 := Paper6StrongFail.paper6_prop_strongfail_of_14
 
 def lem_q8lp := NumericalSemigroup.Paper6Q8Final.lem_q8lp_of_certificate

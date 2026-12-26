@@ -1,14 +1,15 @@
 import NumericalSemigroup.Paper6Audit
 import NumericalSemigroup.Paper6Corrected
 import NumericalSemigroup.Paper5StrongFail
+import NumericalSemigroup.Paper6StrongFail14
 
 /-!
 # Paper 6: `prop:strongfail`
 
 The `(12,5)` and `(20,3)` strong failures are the witnesses already
-formalized in `Paper5StrongFail`.  The remaining `(14,4)` witness is
-handled in `Paper6StrongFail14.lean`; here we package the two known
-components and the assembly lemma.
+formalized in `Paper5StrongFail`.  The `(14,4)` witness is proved
+structurally in `Paper6StrongFail14`.  This module packages all three
+components and proves the unconditional statement.
 -/
 
 open NumericalSemigroup
@@ -34,5 +35,11 @@ lemma strongfail20 : Paper6Audit.StrongFailConcentratedAt 20 3 := by
 theorem paper6_prop_strongfail_of_14 (h14 : Paper6Audit.StrongFailConcentratedAt 14 4) :
     Paper6Audit.Statement_prop_strongfail :=
   ⟨strongfail12, h14, strongfail20⟩
+
+/-- **Proposition `prop:strongfail`** unconditional: concentrated strong
+failures at `(12,5)`, `(14,4)` and `(20,3)`. -/
+theorem paper6_prop_strongfail : Paper6Audit.Statement_prop_strongfail :=
+  -- Feed the structural `(14,4)` witness into the three-component assembly.
+  paper6_prop_strongfail_of_14 Paper6StrongFail14.strongFailConcentratedAt_14_4
 
 end Paper6StrongFail
