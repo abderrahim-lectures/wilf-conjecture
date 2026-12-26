@@ -28,6 +28,7 @@ FORMALIZATION_STATUS = {
     "wilf-etame-matching": ("done", "done (47/47)", "all 47 labels delivered in 39 modules: 35 own and 12 supporting lemmas; 28 own and 11 lemmas unconditional, 7 own and 1 lemma conditional only on explicit bridge hypotheses or the recalled RecEliahouDivset record; 3,734 declarations"),
     "wilf-etame-rit-n3": ("done", "done (61/61)", "all 61 labels delivered in 52 modules: 49 own and 12 lemmas; 23 own and all 12 lemmas unconditional (lem:degreematching corrected), 25 own conditional only on explicit bridge hypotheses and 1 own on the recalled TwoVarRITOnP3; 4,884 declarations"),
     "wilf-corrected-concentrated-bound": ("done", "done (12/12)", "all 12 labels delivered in 32 modules: 10 unconditional and 2 conditional only on the explicit finite bridge Q8LPCertificate checked by verify_q8lp.py, including the structural (14,4) strong-failure witness in Paper6StrongFail14; 1,959 declarations"),
+    "wilf-near-miss-truncation": ("done", "done (15/15)", "all 15 labels delivered in 4 modules: 11 own labels and 3 recalled results unconditional, and thm:topheavy conditional only on the explicit recalled RecQ3W0Nonneg depth-three bound; 215 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
