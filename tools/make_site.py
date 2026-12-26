@@ -27,7 +27,7 @@ FORMALIZATION_STATUS = {
     "wilf-universal-genus": ("partial", "partial (12/20)", "12 fully proved, 8 partial with recalled-input hypotheses and exact certificate bridges"),
     "wilf-etame-matching": ("done", "done (47/47)", "all 47 labels delivered in 39 modules: 35 own and 12 supporting lemmas; 28 own and 11 lemmas unconditional, 7 own and 1 lemma conditional only on explicit bridge hypotheses or the recalled RecEliahouDivset record; 3,734 declarations"),
     "wilf-etame-rit-n3": ("done", "done (61/61)", "all 61 labels delivered in 52 modules: 49 own and 12 lemmas; 23 own and all 12 lemmas unconditional (lem:degreematching corrected), 25 own conditional only on explicit bridge hypotheses and 1 own on the recalled TwoVarRITOnP3; 4,884 declarations"),
-    "wilf-corrected-concentrated-bound": ("partial", "partial (11/12)", "11 of 12 labels delivered in 31 modules: 9 labels unconditional, 2 conditional only on the explicit finite bridge Q8LPCertificate checked by verify_q8lp.py; prop:strongfail partial: (12,5) and (20,3) proved, (14,4) not yet proved in Lean; 1,622 declarations"),
+    "wilf-corrected-concentrated-bound": ("done", "done (12/12)", "all 12 labels delivered in 32 modules: 10 unconditional and 2 conditional only on the explicit finite bridge Q8LPCertificate checked by verify_q8lp.py, including the structural (14,4) strong-failure witness in Paper6StrongFail14; 1,959 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
