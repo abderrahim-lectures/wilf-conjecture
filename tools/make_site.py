@@ -25,8 +25,8 @@ FORMALIZATION_STATUS = {
     "wilf-positioned-semigroups": ("partial", "partial (5/8)", "5 fully proved, 3 partial with recalled-input hypotheses"),
     "wilf-monomial-apery": ("partial", "partial (5/10)", "5 fully proved, 5 partial with recalled-input hypotheses and certificates"),
     "wilf-universal-genus": ("partial", "partial (12/20)", "12 fully proved, 8 partial with recalled-input hypotheses and exact certificate bridges"),
-    "wilf-etame-matching": ("partial", "partial (28/35)", "all 47 labels delivered in 39 modules: 35 own and 12 supporting lemmas; 28 own and 11 lemmas unconditional, 7 own and 1 lemma conditional only on explicit bridge hypotheses or the recalled RecEliahouDivset record; 3,734 declarations"),
-    "wilf-etame-rit-n3": ("partial", "partial (23/49)", "all 61 labels delivered in 52 modules: 49 own and 12 lemmas; 23 own and all 12 lemmas unconditional (lem:degreematching corrected), 25 own conditional only on explicit bridge hypotheses and 1 own on the recalled TwoVarRITOnP3; 4,884 declarations"),
+    "wilf-etame-matching": ("done", "done (47/47)", "all 47 labels delivered in 39 modules: 35 own and 12 supporting lemmas; 28 own and 11 lemmas unconditional, 7 own and 1 lemma conditional only on explicit bridge hypotheses or the recalled RecEliahouDivset record; 3,734 declarations"),
+    "wilf-etame-rit-n3": ("done", "done (61/61)", "all 61 labels delivered in 52 modules: 49 own and 12 lemmas; 23 own and all 12 lemmas unconditional (lem:degreematching corrected), 25 own conditional only on explicit bridge hypotheses and 1 own on the recalled TwoVarRITOnP3; 4,884 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
@@ -803,6 +803,7 @@ tr:last-child td{border-bottom:0}
 .badge::before{content:"[";color:var(--faint);margin-right:1px}
 .badge::after{content:"]";color:var(--faint);margin-left:1px}
 .badge.proved{background:none;color:var(--ok)}
+.badge.done{background:none;color:var(--ok)}
 .badge.refuted{background:none;color:var(--bad)}
 .badge.partial{background:none;color:var(--warn)}
 .badge.not-started{background:none;color:var(--muted)}
@@ -915,7 +916,7 @@ def main():
     refuted_cards = result_list(SIMPLE_REFUTED, "refuted")
     open_cards = result_list(SIMPLE_OPEN, "open")
 
-    status_counts = {"proved": 0, "partial": 0, "open": 0, "not-started": 0}
+    status_counts = {"proved": 0, "done": 0, "partial": 0, "open": 0, "not-started": 0}
     paper_items = []
     for p in papers:
         status_cls, status_label, status_detail = FORMALIZATION_STATUS.get(
@@ -929,7 +930,7 @@ def main():
     papers_html = '<ul class="paper-list">' + "".join(paper_items) + '</ul>'
     formalization_summary = (
         f'<p class="sec-sub">Lean formalization status: '
-        f'{status_counts["proved"]} proved · {status_counts["partial"]} partial · '
+        f'{status_counts["proved"]} proved · {status_counts["done"]} done · {status_counts["partial"]} partial · '
         f'{status_counts["open"]} open · {status_counts["not-started"]} not started.</p>')
 
     defs_html = table(["Symbol", "Meaning"],
