@@ -3,11 +3,12 @@ import NumericalSemigroup.GeneralTruncation
 import NumericalSemigroup.TopLayerGeneral
 
 /-!
-# Paper 11: exact depth-eleven/twelve arithmetic
+# Paper 11: strict residual depths and profile `(4,6,0,...)`
 
-This module proves the finite arithmetic used by `lem:slack12` and
-`thm:strictq1112`.  All `Bq` values are obtained from the existing finite
-minimum, not asserted as certificate data.
+This module proves the finite arithmetic, the finite-threshold defect bounds,
+the unconditional Slack range `7 ≤ n ≤ 10`, the low-`P_3` lambda bound, and
+the residual assemblies of `lem:slack12`, `thm:strictq1112`, and
+`prop:profile460`.  Every remaining LP or multiset input is an explicit `Prop`.
 -/
 
 open scoped BigOperators
@@ -1469,6 +1470,64 @@ def Lambda103Bound : Prop :=
     (profileP3 S < 11 ∨ 1 ≤ S.p 3) →
     GeneralProfileBands.gLam S 10 3 ≤ (3525 / 3536 : ℚ)
 
+
+/-- Exact multiset-count bound still needed in the positive-`p_3` case. -/
+def Band103CountBound : Prop :=
+  ∀ S : NS, S.q = 12 → S.p 11 = 0 → S.Pleft.card = 11 → 1 ≤ S.p 3 →
+    gBand S 3 10 ≤
+      Nat.choose (10 - S.p 3 + 9) 10 + S.p 3 * Nat.choose (10 - S.p 3 + 8) 9
+
+/-- The explicit list `(p_1,p_2)=(10,1),(9,2),...,(1,10)` of the ten
+support-`{1,2}` profiles with `n=11`. -/
+def support12Profiles : List (ℕ × ℕ) :=
+  [(10, 1), (9, 2), (8, 3), (7, 4), (6, 5), (5, 6), (4, 7), (3, 8), (2, 9), (1, 10)]
+
+/-- The support-`{1,2}` list has exactly ten entries. -/
+theorem support12Profiles_length : support12Profiles.length = 10 := by decide
+
+/-- Membership in the explicit list is exactly `p_1+p_2=11` with both
+profile entries positive. -/
+theorem mem_support12Profiles_iff {a b : ℕ} :
+    (a, b) ∈ support12Profiles ↔ a + b = 11 ∧ 1 ≤ a ∧ 1 ≤ b := by
+  constructor
+  · intro h
+    simp [support12Profiles] at h
+    omega
+  · rintro ⟨hab, ha, hb⟩
+    have hblt : b < 11 := by linarith
+    interval_cases b <;> simp [support12Profiles] at * <;> assumption
+
+/-- Exact ratio bound obtained from the multiset count, for every `1≤b≤10`. -/
+theorem lambdaCount_ratio_le (b : ℕ) (hb1 : 1 ≤ b) (hb10 : b ≤ 10) :
+    ((Nat.choose (10 - b + 9) 10 + b * Nat.choose (10 - b + 8) 9 : ℕ) : ℚ) /
+      (gB 11 10 : ℚ) ≤ (14 / 19 : ℚ) := by
+  have hden : gB 11 10 = 92378 := by norm_num [gB, Nat.choose]
+  rw [hden]
+  interval_cases b <;> norm_num [Nat.choose]
+
+/-- The multiset-count bound implies the positive-`p_3` lambda bound. -/
+theorem lambda103PositiveP3Bound_of_count (h : Band103CountBound) :
+    Lambda103PositiveP3Bound := by
+  intro S hq hp11 hn hp3
+  have hc := h S hq hp11 hn hp3
+  rw [gLam_def (by norm_num : (3 : ℕ) ≠ 0), hn]
+  have hden : (0 : ℚ) < (gB 11 10 : ℚ) := by
+    norm_num [gB, Nat.choose]
+  have hcQ : ((gBand S 3 10 : ℕ) : ℚ) ≤
+      ((Nat.choose (10 - S.p 3 + 9) 10 +
+        S.p 3 * Nat.choose (10 - S.p 3 + 8) 9 : ℕ) : ℚ) := by
+    exact_mod_cast hc
+  have hdiv := div_le_div_of_nonneg_right hcQ (le_of_lt hden)
+  have hp310 : S.p 3 ≤ 10 := by
+    have hle := profileP3_le_card S (by omega)
+    rw [hn] at hle
+    unfold profileP3 at hle
+    have hp1 := p_one_pos (S := S)
+    omega
+  have hratio := lambdaCount_ratio_le (S.p 3) hp3 hp310
+  have hreq : (14 / 19 : ℚ) ≤ (3525 / 3536 : ℚ) := by norm_num
+  exact hdiv.trans (hratio.trans hreq)
+
 /-- Combine the two profile cases into `Lambda103Bound`. -/
 theorem lambda103Bound_of_cases (hlow : Lambda103LowP3Bound)
     (hhigh : Lambda103PositiveP3Bound) : Lambda103Bound := by
@@ -1627,7 +1686,7 @@ theorem thm_strictq1112 (hcert : StrictQ1112ResidualCertificates)
         by_cases hcond : profileP3 S < 11 ∨ 1 ≤ S.p 3
         · have hR := hcert.slack11 S hTq hlast hn hcond
           exact strict_q12_of_strict_q11_at_11 S hTq hlast hn h11 hR
-        · push_neg at hcond
+        · push Not at hcond
           have hP3le := profileP3_le_card S (by omega)
           rw [hn] at hP3le
           have hP3 : profileP3 S = 11 := by omega
@@ -1674,5 +1733,8 @@ theorem thm_strictq1112 (hcert : StrictQ1112ResidualCertificates)
 #print axioms NumericalSemigroup.Paper11.lambda103_le_nine_div_19_of_low_P3
 #print axioms NumericalSemigroup.Paper11.lambda103LowP3Bound
 #print axioms NumericalSemigroup.Paper11.lambda103Bound_of_cases
+#print axioms NumericalSemigroup.Paper11.mem_support12Profiles_iff
+#print axioms NumericalSemigroup.Paper11.lambdaCount_ratio_le
+#print axioms NumericalSemigroup.Paper11.lambda103PositiveP3Bound_of_count
 
 end NumericalSemigroup.Paper11
