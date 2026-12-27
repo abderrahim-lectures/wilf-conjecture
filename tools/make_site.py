@@ -32,6 +32,7 @@ FORMALIZATION_STATUS = {
     "wilf-corrected-general-profiles": ("done", "done (27/27)", "all 27 labels have declarations in 20 modules; 21 unconditional, with the recorded ranges for prop:45, lem:bands, lem:bandmac and lem:lambda; six retain explicit certificate or recalled inputs; 1,094 declarations"),
     "wilf-topheavy-sparse": ("done", "done (33/33)", "all 33 labels delivered in 26 modules: 23 own results (21 unconditional, 2 with explicit finite or recalled inputs) and 10 recalled wrappers, plus the compact witness ex:witness; thm:mixed/cor:mixedinv and thm:twoblock/cor:twoblockinv take the explicit raw finite-set hypotheses MixedInput and TwoBlockInput; 2,208 declarations"),
     "wilf-depth4-regionb": ("done", "done (27/27)", "all 27 own labels (7 theorems, 9 propositions, 9 corollaries, 2 lemmas) and 16 recalled wrappers delivered in 50 modules: 20 own labels unconditional and 5 with explicit finite-box or recalled inputs; the finite predicates K3BoxCheck, K4AllBoxCheck and K5CleanBoxCheck are checked by verify_boxes10.py; 3,003 declarations"),
+    "wilf-strict-band-sparse": ("done", "done (24/24)", "all 24 own labels (7 theorems, 3 propositions, 5 corollaries, 9 lemmas) and 29 recalled wrappers delivered in 17 modules: 18 own labels unconditional and 6 with explicit finite or recalled inputs; the finite predicates are checked by seven exact checkers under research/formalization-paper11; 1,863 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
