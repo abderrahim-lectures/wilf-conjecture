@@ -30,6 +30,7 @@ FORMALIZATION_STATUS = {
     "wilf-corrected-concentrated-bound": ("done", "done (12/12)", "all 12 labels delivered in 32 modules: 10 unconditional and 2 conditional only on the explicit finite bridge Q8LPCertificate checked by verify_q8lp.py, including the structural (14,4) strong-failure witness in Paper6StrongFail14; 1,959 declarations"),
     "wilf-near-miss-truncation": ("done", "done (15/15)", "all 15 labels delivered in 4 modules: 11 own labels and 3 recalled results unconditional, and thm:topheavy conditional only on the explicit recalled RecQ3W0Nonneg depth-three bound; 215 declarations"),
     "wilf-corrected-general-profiles": ("done", "done (27/27)", "all 27 labels have declarations in 20 modules; 21 unconditional, with the recorded ranges for prop:45, lem:bands, lem:bandmac and lem:lambda; six retain explicit certificate or recalled inputs; 1,094 declarations"),
+    "wilf-topheavy-sparse": ("done", "done (33/33)", "all 33 labels delivered in 26 modules: 23 own results (21 unconditional, 2 with explicit finite or recalled inputs) and 10 recalled wrappers, plus the compact witness ex:witness; thm:mixed/cor:mixedinv and thm:twoblock/cor:twoblockinv take the explicit raw finite-set hypotheses MixedInput and TwoBlockInput; 2,208 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
