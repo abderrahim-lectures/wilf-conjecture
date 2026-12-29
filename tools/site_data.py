@@ -29,6 +29,7 @@ FORMALIZATION_STATUS = {
     "wilf-strict-band-sparse": ("done", "done (24/24)", "all 24 own labels (7 theorems, 3 propositions, 5 corollaries, 9 lemmas) and 29 recalled wrappers delivered in 21 modules: 18 own labels unconditional and 6 with explicit finite or recalled inputs; the finite LP model and seven exact checkers are under research/formalization-paper11; 2,530 declarations"),
     "wilf-depth10-threshold": ("done", "done (101/101)", "all 101 labels delivered in 49 modules: 51 unconditional and 50 conditional on explicit finite, recalled or analytic inputs; 4,908 declarations"),
     "wilf-sparse-q40": ("done", "done (24/24)", "all 24 labels delivered in 8 modules: 15 own (4 theorems, 3 propositions, 3 corollaries, 5 lemmas) and 9 recalled wrappers; 10 own and 5 recalled labels unconditional, 5 own and 4 recalled conditional on explicit finite predicates or recalled inputs; 723 declarations"),
+    "wilf-general-q4": ("done", "done (8/8)", "all 8 labels delivered in 5 modules: 4 own labels (1 theorem, 1 corollary, 2 lemmas) and 4 recalled labels; all 4 own labels and 3 recalled wrappers unconditional, and conj:42 stated as a definition; 89 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"

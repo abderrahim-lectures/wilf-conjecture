@@ -11393,7 +11393,12 @@
       "page": 3,
       "slug": "wilf-general-q4",
       "pdf": "wilf-general-q4-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper14.lem_macaulay",
+          "url": "code/source/lean/NumericalSemigroup/Paper14Macaulay.lean.html#decl-587862bcb5b11dcae16d"
+        }
+      ],
       "fallback": "code/wilf-general-q4/"
     },
     {
