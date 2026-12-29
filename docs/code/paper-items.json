@@ -16771,7 +16771,12 @@
       "page": 4,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.prop_q26",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Finite.lean.html#decl-e992d7553a862c8c9679"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16781,7 +16786,12 @@
       "page": 5,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.prop_failuretable",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Finite.lean.html#decl-21b019ed3c9ff6415dd8"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16791,7 +16801,12 @@
       "page": 5,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.thm_families",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Families.lean.html#decl-40398b644513af66ef83"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16801,7 +16816,12 @@
       "page": 6,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.lem_pairsumbound",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-0947d14713317f7c6ecd"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16811,7 +16831,12 @@
       "page": 6,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.cor_large",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-11ff6f3ea47bbd73d0c4"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16821,7 +16846,12 @@
       "page": 6,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.rem_four",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-992d162ebad1483965f3"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16831,7 +16861,12 @@
       "page": 6,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.lem_selfpair",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-752f3a8a0559ee161956"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16841,7 +16876,12 @@
       "page": 6,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.cor_selfpair",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-e55c26c559cf720ba3c7"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16851,7 +16891,12 @@
       "page": 7,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.lem_cycle",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-06200ae4e39bbc852a86"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16861,7 +16906,12 @@
       "page": 7,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.lem_drop",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-8569f0fd7f5f21ff2fb4"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16871,7 +16921,12 @@
       "page": 8,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.lem_dropzero",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Residue.lean.html#decl-94b146f8ee531e33d1f2"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16891,7 +16946,12 @@
       "page": 8,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.thm_sparse40",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Sparse.lean.html#decl-2eef8c0b1e1794dd5a0c"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16901,7 +16961,12 @@
       "page": 9,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.cor_consequence",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Sparse.lean.html#decl-dc58ec2d0d2d9553e699"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16911,7 +16976,12 @@
       "page": 9,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.rem_compare_arith",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Sparse.lean.html#decl-89cce73458e9b515abc2"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16921,7 +16991,12 @@
       "page": 9,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.thm_case1",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Case1.lean.html#decl-f87f5635a22fbaa0206f"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
@@ -16931,7 +17006,12 @@
       "page": 10,
       "slug": "wilf-sparse-q40",
       "pdf": "wilf-sparse-q40-v3.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper13.thm_case2",
+          "url": "code/source/lean/NumericalSemigroup/Paper13Case2.lean.html#decl-9351631f401fa8609b78"
+        }
+      ],
       "fallback": "code/wilf-sparse-q40/"
     },
     {
