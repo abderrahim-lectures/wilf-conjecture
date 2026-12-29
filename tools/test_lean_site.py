@@ -455,6 +455,13 @@ class LeanSiteTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             _render_lean_field("lean/X.lean:NoSuch", FakeParser(), "node")
 
+    def test_generator_has_no_workspace_paths(self):
+        for name in ("lean_metadata.py", "lean_parser.py", "lean_html.py", "lean_notes.py",
+                     "paper_docs.py", "lean_code.py", "proof_pages.py", "check_source_pages.py"):
+            text = (TOOLS / name).read_text(encoding="utf-8")
+            self.assertNotIn("/tmp/", text, name)
+            self.assertNotIn("/home/", text, name)
+
     def test_seo_metadata_canonical_urls_and_wilf_idea(self):
         pages = sorted((REPO / "docs" / "code").glob("**/*.html")) + \
             sorted((REPO / "docs" / "proofs").glob("**/*.html"))

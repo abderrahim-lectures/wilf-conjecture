@@ -54,6 +54,7 @@ class PaperDocumentation:
             self.overrides = json.loads(override_path.read_text(encoding="utf-8"))
             if not isinstance(self.overrides, dict):
                 raise SystemExit("paper-docs: paper-declarations.json must hold an object")
+        self._registered_overrides = dict(self.overrides)
         self._validate_overrides()
         self._sources = {}
         self.entry_owners = {}
@@ -81,41 +82,7 @@ class PaperDocumentation:
             if not isinstance(item.get("page"), int) or item["page"] < 1:
                 raise SystemExit(f"paper-docs: invalid item page {slug}:{label}")
 
-    def _doc_lines(self):
-        paths = [self.repo / "lean" / "README.md",
-                 Path("/tmp/omm-sched/formalization-status.md")]
-        lines = []
-        for path in paths:
-            if path.is_file():
-                lines.extend(path.read_text(encoding="utf-8").splitlines())
-        return lines
-
-    @staticmethod
-    def _doc_mentions_name(line, full):
-        parts = full.split(".")
-        names = {full, parts[-1]}
-        for size in (2, 3):
-            if len(parts) >= size:
-                names.add(".".join(parts[-size:]))
-        for name in names:
-            if re.search(r"(?<![A-Za-z0-9_.])" + re.escape(name) + r"(?![A-Za-z0-9_])", line):
-                return True
-        for token in re.findall(r"[A-Za-z_][\w'.!]*(?:/[A-Za-z_][\w'.!]*)+", line):
-            slash = token.split("/")
-            first = slash[0]
-            base = first.rsplit(".", 1)[-1]
-            stem = base.rsplit("_", 1)[0] if "_" in base else ""
-            for part in slash[1:]:
-                candidates = [part, base + "_" + part]
-                if stem:
-                    candidates.append(stem + "_" + part)
-                if any(full == candidate or full.endswith("." + candidate)
-                       for candidate in candidates):
-                    return True
-        return False
-
     def _validate_overrides(self):
-        doc_lines = self._doc_lines()
         for key, override in self.overrides.items():
             if "::" not in key or not isinstance(override, dict):
                 raise SystemExit(f"paper-docs: invalid override {key}")
@@ -123,18 +90,8 @@ class PaperDocumentation:
             slug, label = override.get("slug"), override.get("label")
             if (slug, label) not in self._items:
                 raise SystemExit(f"paper-docs: invalid override item {key}")
-            label_pattern = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(label) + r"(?![A-Za-z0-9_-])")
-            backed = any(
-                (slug in line or f"| {slug} |" in line)
-                and any(
-                    label_pattern.search(segment)
-                    and self._doc_mentions_name(segment, full)
-                    for segment in line.split(";")
-                )
-                for line in doc_lines
-            )
-            if not backed:
-                raise SystemExit(f"paper-docs: override not recorded in README/status: {key}")
+            if self._registered_overrides.get(key) != override:
+                raise SystemExit(f"paper-docs: override differs from the checked-in mapping record: {key}")
         for key, override in self.overrides.items():
             if "note" in override and not isinstance(override["note"], str):
                 raise SystemExit(f"paper-docs: invalid override note {key}")

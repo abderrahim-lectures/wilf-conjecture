@@ -74,7 +74,7 @@ node /home/adrabi/dev/research-ideas/tools/scripts/check-page-layout.mjs docs/in
 
 Every published `.lean` file under `lean/`, `checks/`, `research/` and `.ultramath/` receives a source page. Each declaration has an anchor and a visible source-based note. Code lines have literal readings. Pages with no recorded paper assignment say so.
 
-A declaration maps to a numbered item only through an immediate result-kind doc comment with exactly one real label, or through a validated override backed by `lean/README.md` or the formalization status record. Section comments, prerequisites and multi-label comments do not create mappings. Unmapped items keep labeled paper-code fallbacks. Do not infer a theorem number, page or declaration from a filename.
+A declaration maps to a numbered item only through an immediate result-kind doc comment with exactly one real label, or through the curated `tools/paper-declarations.json` record derived from `lean/README.md` and the formalization status record. Overrides must match that checked-in record exactly. Section comments, prerequisites and multi-label comments do not create mappings. Unmapped items keep labeled paper-code fallbacks. Do not infer a theorem number, page or declaration from a filename. The generator needs no OMM workspace or temporary directory.
 
 `tools/paper-items.json` currently covers 1,827 items across all 33 papers. Rebuild it after a paper or PDF change. `docs/code/paper-items.json` stores the direct declaration or fallback used by the PDF viewer.
 

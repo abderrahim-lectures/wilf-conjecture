@@ -36,9 +36,8 @@ DECL_RE = re.compile(
 IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)\s*(?:--.*)?$")
 EXTERNAL_IMPORTS = ("Mathlib", "TauCeti", "Init", "Lean", "Std", "Batteries")
 
-# Entry-module records from lean/README.md ("Formalized paper modules") and
-# /tmp/omm-sched/formalization-status.md ("files" column). Exact lists use
-# repo-relative paths; patterns are recorded globs, never guessed from names.
+# Entry-module records from lean/README.md and the curated formalization-status
+# mapping record. Exact lists use repo-relative paths and recorded globs.
 PAPER_ENTRY_RECORDS = {
     "wilf-depth4-concentrated": {
         "exact": ["lean/NumericalSemigroup/Depth4Concentrated.lean"],
