@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1213
+EXPECTED_MODULE_COUNT = 1221
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -259,6 +259,16 @@ PAPER_ENTRY_RECORDS = {
                 "Paper11LPSemantic", "Paper11Remarks", "Paper11Residual",
                 "Paper11ResidualReduced", "Paper11Restriction", "Paper11Sparse2",
                 "Paper11Strict", "Paper11TopLayer",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-sparse-q40": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper13Case1", "Paper13Case2", "Paper13Core", "Paper13DP",
+                "Paper13Families", "Paper13Finite", "Paper13Residue", "Paper13Sparse",
             )
         ],
         "source": "lean/README.md",
