@@ -1,0 +1,482 @@
+{
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.ell": {
+    "source": "formalization-status.md",
+    "text": "| wilf-positioned-semigroups | `lean/NumericalSemigroup/Paper29Core.lean`, `Paper29Positioned.lean`, `Paper29Ap.lean`, `Paper29Affine.lean`, `Paper29Families.lean`, `Paper29Finite.lean`, `Paper29Windows.lean`, `Paper29Statements.lean`, `Paper29TauCeti.lean` | 8 own theorem/proposition/corollary (5 / 3 / 0) + 2 own lemmas (2 / 0 / 0) | `def:notation`: `NS.ell`, `NS.secondTypeGaps`, `NS.d`, `NS.type`, `NS.Agp`, `NS.eps`, `NS.delta`, dictionary identities"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.secondTypeGaps": {
+    "source": "formalization-status.md",
+    "text": "| wilf-positioned-semigroups | `lean/NumericalSemigroup/Paper29Core.lean`, `Paper29Positioned.lean`, `Paper29Ap.lean`, `Paper29Affine.lean`, `Paper29Families.lean`, `Paper29Finite.lean`, `Paper29Windows.lean`, `Paper29Statements.lean`, `Paper29TauCeti.lean` | 8 own theorem/proposition/corollary (5 / 3 / 0) + 2 own lemmas (2 / 0 / 0) | `def:notation`: `NS.ell`, `NS.secondTypeGaps`, `NS.d`, `NS.type`, `NS.Agp`, `NS.eps`, `NS.delta`, dictionary identities"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.d": {
+    "source": "formalization-status.md",
+    "text": "| wilf-positioned-semigroups | `lean/NumericalSemigroup/Paper29Core.lean`, `Paper29Positioned.lean`, `Paper29Ap.lean`, `Paper29Affine.lean`, `Paper29Families.lean`, `Paper29Finite.lean`, `Paper29Windows.lean`, `Paper29Statements.lean`, `Paper29TauCeti.lean` | 8 own theorem/proposition/corollary (5 / 3 / 0) + 2 own lemmas (2 / 0 / 0) | `def:notation`: `NS.ell`, `NS.secondTypeGaps`, `NS.d`, `NS.type`, `NS.Agp`, `NS.eps`, `NS.delta`, dictionary identities"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.type": {
+    "source": "formalization-status.md",
+    "text": "| wilf-positioned-semigroups | `lean/NumericalSemigroup/Paper29Core.lean`, `Paper29Positioned.lean`, `Paper29Ap.lean`, `Paper29Affine.lean`, `Paper29Families.lean`, `Paper29Finite.lean`, `Paper29Windows.lean`, `Paper29Statements.lean`, `Paper29TauCeti.lean` | 8 own theorem/proposition/corollary (5 / 3 / 0) + 2 own lemmas (2 / 0 / 0) | `def:notation`: `NS.ell`, `NS.secondTypeGaps`, `NS.d`, `NS.type`, `NS.Agp`, `NS.eps`, `NS.delta`, dictionary identities"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.Agp": {
+    "source": "formalization-status.md",
+    "text": "| wilf-positioned-semigroups | `lean/NumericalSemigroup/Paper29Core.lean`, `Paper29Positioned.lean`, `Paper29Ap.lean`, `Paper29Affine.lean`, `Paper29Families.lean`, `Paper29Finite.lean`, `Paper29Windows.lean`, `Paper29Statements.lean`, `Paper29TauCeti.lean` | 8 own theorem/proposition/corollary (5 / 3 / 0) + 2 own lemmas (2 / 0 / 0) | `def:notation`: `NS.ell`, `NS.secondTypeGaps`, `NS.d`, `NS.type`, `NS.Agp`, `NS.eps`, `NS.delta`, dictionary identities"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.eps": {
+    "source": "formalization-status.md",
+    "text": "| wilf-positioned-semigroups | `lean/NumericalSemigroup/Paper29Core.lean`, `Paper29Positioned.lean`, `Paper29Ap.lean`, `Paper29Affine.lean`, `Paper29Families.lean`, `Paper29Finite.lean`, `Paper29Windows.lean`, `Paper29Statements.lean`, `Paper29TauCeti.lean` | 8 own theorem/proposition/corollary (5 / 3 / 0) + 2 own lemmas (2 / 0 / 0) | `def:notation`: `NS.ell`, `NS.secondTypeGaps`, `NS.d`, `NS.type`, `NS.Agp`, `NS.eps`, `NS.delta`, dictionary identities"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.delta": {
+    "source": "formalization-status.md",
+    "text": "| wilf-positioned-semigroups | `lean/NumericalSemigroup/Paper29Core.lean`, `Paper29Positioned.lean`, `Paper29Ap.lean`, `Paper29Affine.lean`, `Paper29Families.lean`, `Paper29Finite.lean`, `Paper29Windows.lean`, `Paper29Statements.lean`, `Paper29TauCeti.lean` | 8 own theorem/proposition/corollary (5 / 3 / 0) + 2 own lemmas (2 / 0 / 0) | `def:notation`: `NS.ell`, `NS.secondTypeGaps`, `NS.d`, `NS.type`, `NS.Agp`, `NS.eps`, `NS.delta`, dictionary identities"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.IsKPositioned": {
+    "source": "formalization-status.md",
+    "text": "`def:source-positioned`: `NS.IsKPositioned/IsPositioned/IsAlmostPositioned`"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.IsPositioned": {
+    "source": "formalization-status.md",
+    "text": "`def:source-positioned`: `NS.IsKPositioned/IsPositioned/IsAlmostPositioned`"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.IsAlmostPositioned": {
+    "source": "formalization-status.md",
+    "text": "`def:source-positioned`: `NS.IsKPositioned/IsPositioned/IsAlmostPositioned`"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.rec_lemma2": {
+    "source": "formalization-status.md",
+    "text": "`rec:lemma2` `NS.rec_lemma2`"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.rec_lemma34": {
+    "source": "formalization-status.md",
+    "text": "`rec:lemma34` `NS.rec_lemma34`"
+  },
+  "lean/NumericalSemigroup/Paper29Statements.lean::NumericalSemigroup.NS.rec_prop37": {
+    "source": "formalization-status.md",
+    "text": "`rec:prop37` `NS.rec_prop37`"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.rec_lemma38_elementary": {
+    "source": "formalization-status.md",
+    "text": "`rec:lemma38` `NS.rec_lemma38_elementary`, explicit hyp `NS.Lemma38e23`"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.Lemma38e23": {
+    "source": "formalization-status.md",
+    "text": "`rec:lemma38` `NS.rec_lemma38_elementary`, explicit hyp `NS.Lemma38e23`"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.SvorayBound": {
+    "source": "formalization-status.md",
+    "text": "`rec:svoray` explicit hyp `NS.SvorayBound`"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.shift_criterion": {
+    "source": "formalization-status.md",
+    "text": "`lem:shift-criterion` `NS.shift_criterion`"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.positioned_wilf": {
+    "source": "formalization-status.md",
+    "text": "`thm:positioned-wilf` `NS.positioned_wilf` (+ `positioned_d_le_two_ell`)"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.positioned_bound": {
+    "source": "formalization-status.md",
+    "text": "`cor:positioned-bound` `NS.positioned_bound`"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_ap_criterion_i": {
+    "source": "formalization-status.md",
+    "text": "`prop:ap-criterion` `Paper29Ap.prop_ap_criterion_i/ii/iii`"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_ap_criterion_ii": {
+    "source": "formalization-status.md",
+    "text": "`prop:ap-criterion` `Paper29Ap.prop_ap_criterion_i/ii/iii`"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_ap_criterion_iii": {
+    "source": "formalization-status.md",
+    "text": "`prop:ap-criterion` `Paper29Ap.prop_ap_criterion_i/ii/iii`"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_i": {
+    "source": "formalization-status.md",
+    "text": "`prop:d2ell-wilf` `Paper29Ap.prop_d2ell_wilf_i/ii_ge4/ii/iii`"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_ii_ge4": {
+    "source": "formalization-status.md",
+    "text": "`prop:d2ell-wilf` `Paper29Ap.prop_d2ell_wilf_i/ii_ge4/ii/iii`"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_ii": {
+    "source": "formalization-status.md",
+    "text": "`prop:d2ell-wilf` `Paper29Ap.prop_d2ell_wilf_i/ii_ge4/ii/iii`"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_iii": {
+    "source": "formalization-status.md",
+    "text": "`prop:d2ell-wilf` `Paper29Ap.prop_d2ell_wilf_i/ii_ge4/ii/iii`"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.left_equals_m": {
+    "source": "formalization-status.md",
+    "text": "`lem:left-equals-m` `NS.left_equals_m`"
+  },
+  "lean/NumericalSemigroup/Paper29Families.lean::NumericalSemigroup.NS.no_affine_bound": {
+    "source": "formalization-status.md",
+    "text": "`thm:no-affine-bound` `NS.no_affine_bound` (+int)"
+  },
+  "lean/NumericalSemigroup/Paper29Families.lean::NumericalSemigroup.NS.prop_affine_families": {
+    "source": "formalization-status.md",
+    "text": "`prop:affine-families` `NS.prop_affine_families`"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_threshold": {
+    "source": "formalization-status.md",
+    "text": "`prop:affine-threshold` `NS.affine_threshold`"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_i": {
+    "source": "formalization-status.md",
+    "text": "`cor:affine-windows` `NS.affine_windows_i/ii`, `NS.affine_windows_iii_unconditional`, `NS.affine_windows_iv_unconditional`, `NS.affine_windows_c1eq6_*`, canonical `NS.paper_cor_affine_windows_iii/iv` | `bash research/formalization-paper29/verify.sh` | exit 0"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_ii": {
+    "source": "formalization-status.md",
+    "text": "`cor:affine-windows` `NS.affine_windows_i/ii`, `NS.affine_windows_iii_unconditional`, `NS.affine_windows_iv_unconditional`, `NS.affine_windows_c1eq6_*`, canonical `NS.paper_cor_affine_windows_iii/iv` | `bash research/formalization-paper29/verify.sh` | exit 0"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_iii_unconditional": {
+    "source": "formalization-status.md",
+    "text": "`cor:affine-windows` `NS.affine_windows_i/ii`, `NS.affine_windows_iii_unconditional`, `NS.affine_windows_iv_unconditional`, `NS.affine_windows_c1eq6_*`, canonical `NS.paper_cor_affine_windows_iii/iv` | `bash research/formalization-paper29/verify.sh` | exit 0"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_iv_unconditional": {
+    "source": "formalization-status.md",
+    "text": "`cor:affine-windows` `NS.affine_windows_i/ii`, `NS.affine_windows_iii_unconditional`, `NS.affine_windows_iv_unconditional`, `NS.affine_windows_c1eq6_*`, canonical `NS.paper_cor_affine_windows_iii/iv` | `bash research/formalization-paper29/verify.sh` | exit 0"
+  },
+  "lean/NumericalSemigroup/Paper29Statements.lean::NumericalSemigroup.NS.paper_cor_affine_windows_iii": {
+    "source": "formalization-status.md",
+    "text": "`cor:affine-windows` `NS.affine_windows_i/ii`, `NS.affine_windows_iii_unconditional`, `NS.affine_windows_iv_unconditional`, `NS.affine_windows_c1eq6_*`, canonical `NS.paper_cor_affine_windows_iii/iv` | `bash research/formalization-paper29/verify.sh` | exit 0"
+  },
+  "lean/NumericalSemigroup/Paper29Statements.lean::NumericalSemigroup.NS.paper_cor_affine_windows_iv": {
+    "source": "formalization-status.md",
+    "text": "`cor:affine-windows` `NS.affine_windows_i/ii`, `NS.affine_windows_iii_unconditional`, `NS.affine_windows_iv_unconditional`, `NS.affine_windows_c1eq6_*`, canonical `NS.paper_cor_affine_windows_iii/iv` | `bash research/formalization-paper29/verify.sh` | exit 0"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.m": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.F": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.c": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.L": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.ell": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.P": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.e": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.q": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.rho": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.p": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.p_q": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.d_q": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.W": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.W0": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.A_eq_P_inter_L": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.beta": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.I_eq_badIdeal": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.mem_cumulative_ideal_iff_paper": {
+    "source": "formalization-status.md",
+    "text": "| wilf-monomial-apery | `lean/NumericalSemigroup/Paper30*.lean` (29 modules: `Paper30Notation`, `Paper30Core`, `Paper30Length`, `Paper30Colon*`, `Paper30Compressed`, `Paper30Cover`, `Paper30OneVar`, `Paper30Kunz*`, `Paper30Census*`, `Paper30LowerBoundWalls`, `Paper30FormalWalls`, `Paper30Recalled`, `Paper30S4*`) | 10 own results (5 / 5 / 0) | `def:notation`: `Paper30Notation.m`, `F`, `c`, `L`, `ell`, `P`, `e`, `q`, `rho`, `p`, `p_q`, `d_q`, `W`, `W0`, `A_eq_P_inter_L`, `beta`, `I_eq_badIdeal`, `mem_cumulative_ideal_iff_paper`"
+  },
+  "lean/NumericalSemigroup/Paper30Length.lean::NumericalSemigroup.Paper30.thm_qw_length": {
+    "source": "formalization-status.md",
+    "text": "`thm:qw-length`: `Paper30.thm_qw_length`"
+  },
+  "lean/NumericalSemigroup/Paper30Length.lean::NumericalSemigroup.Paper30.cor_qw_dq": {
+    "source": "formalization-status.md",
+    "text": "`cor:qw-dq`: `Paper30.cor_qw_dq`"
+  },
+  "lean/NumericalSemigroup/Paper30ColonWall.lean::NumericalSemigroup.Paper30ColonWall.prop_colon_wall": {
+    "source": "formalization-status.md",
+    "text": "`prop:colon-wall`: `Paper30ColonWall.prop_colon_wall` (+ `witness_m4`, `witness_m5`)"
+  },
+  "lean/NumericalSemigroup/Paper30ColonWitness.lean::NumericalSemigroup.Paper30ColonWall.witness_m4": {
+    "source": "formalization-status.md",
+    "text": "`prop:colon-wall`: `Paper30ColonWall.prop_colon_wall` (+ `witness_m4`, `witness_m5`)"
+  },
+  "lean/NumericalSemigroup/Paper30ColonWitness.lean::NumericalSemigroup.Paper30ColonWall.witness_m5": {
+    "source": "formalization-status.md",
+    "text": "`prop:colon-wall`: `Paper30ColonWall.prop_colon_wall` (+ `witness_m4`, `witness_m5`)"
+  },
+  "lean/NumericalSemigroup/Paper30Cover.lean::NumericalSemigroup.Paper30.prop_polynomial_cover": {
+    "source": "formalization-status.md",
+    "text": "`prop:polynomial-cover`: `Paper30.prop_polynomial_cover`"
+  },
+  "lean/NumericalSemigroup/Paper30Cover.lean::NumericalSemigroup.Paper30.cor_cover_bound": {
+    "source": "formalization-status.md",
+    "text": "`cor:cover-bound`: `Paper30.cor_cover_bound`"
+  },
+  "lean/NumericalSemigroup/Paper30Compressed.lean::NumericalSemigroup.Paper30.prop_compressed_model": {
+    "source": "formalization-status.md",
+    "text": "`prop:compressed-model`: `Paper30.prop_compressed_model`"
+  },
+  "lean/NumericalSemigroup/Paper30CensusMain.lean::NumericalSemigroup.Paper30.CensusData.prop_d1_census": {
+    "source": "formalization-status.md",
+    "text": "`prop:d1-census`: `Paper30.CensusData.prop_d1_census`"
+  },
+  "lean/NumericalSemigroup/Paper30LowerBoundWalls.lean::NumericalSemigroup.Paper30Walls.lower_bound_walls": {
+    "source": "formalization-status.md",
+    "text": "`prop:lower-bound-walls`: `Paper30Walls.lower_bound_walls`"
+  },
+  "lean/NumericalSemigroup/Paper30CensusMain.lean::NumericalSemigroup.Paper30.CensusData.prop_census_walls": {
+    "source": "formalization-status.md",
+    "text": "`prop:census-walls`: `Paper30.CensusData.prop_census_walls` + `Paper30Walls.q2_restricted_scan`"
+  },
+  "lean/NumericalSemigroup/Paper30CensusWalls.lean::NumericalSemigroup.Paper30Walls.q2_restricted_scan": {
+    "source": "formalization-status.md",
+    "text": "`prop:census-walls`: `Paper30.CensusData.prop_census_walls` + `Paper30Walls.q2_restricted_scan`"
+  },
+  "lean/NumericalSemigroup/Paper30FormalWalls.lean::Paper30FormalWalls.prop_formal_walls": {
+    "source": "formalization-status.md",
+    "text": "`prop:formal-walls`: `Paper30FormalWalls.prop_formal_walls`"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.thm_universal_counting": {
+    "source": "formalization-status.md",
+    "text": "| wilf-universal-genus | `lean/NumericalSemigroup/Paper31Core.lean`, `Paper31Bound.lean`, `Paper31Counterexample.lean`, `Paper31Census.lean`, `Paper31Families.lean`, `Paper31Frontier.lean`, `Paper31Measurements.lean`, `Paper31LP.lean` | 20 own results (12 fully / 8 partial / 0 not yet) | `thm:universal-counting`: `Paper31.thm_universal_counting` (+`universal_counting_ineq`, `universal_counting_equality_iff`)"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.universal_counting_ineq": {
+    "source": "formalization-status.md",
+    "text": "| wilf-universal-genus | `lean/NumericalSemigroup/Paper31Core.lean`, `Paper31Bound.lean`, `Paper31Counterexample.lean`, `Paper31Census.lean`, `Paper31Families.lean`, `Paper31Frontier.lean`, `Paper31Measurements.lean`, `Paper31LP.lean` | 20 own results (12 fully / 8 partial / 0 not yet) | `thm:universal-counting`: `Paper31.thm_universal_counting` (+`universal_counting_ineq`, `universal_counting_equality_iff`)"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.universal_counting_equality_iff": {
+    "source": "formalization-status.md",
+    "text": "| wilf-universal-genus | `lean/NumericalSemigroup/Paper31Core.lean`, `Paper31Bound.lean`, `Paper31Counterexample.lean`, `Paper31Census.lean`, `Paper31Families.lean`, `Paper31Frontier.lean`, `Paper31Measurements.lean`, `Paper31LP.lean` | 20 own results (12 fully / 8 partial / 0 not yet) | `thm:universal-counting`: `Paper31.thm_universal_counting` (+`universal_counting_ineq`, `universal_counting_equality_iff`)"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.cor_series_form": {
+    "source": "formalization-status.md",
+    "text": "`cor:series-form`: `Paper31.cor_series_form`"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.lem_source_middle_comparison": {
+    "source": "formalization-status.md",
+    "text": "`lem:source-middle-comparison`: `Paper31.lem_source_middle_comparison`"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.prop_boundary_cases": {
+    "source": "formalization-status.md",
+    "text": "`prop:boundary-cases`: `Paper31.prop_boundary_cases` (+`prop_boundary_cases_fractional`)"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.prop_boundary_cases_fractional": {
+    "source": "formalization-status.md",
+    "text": "`prop:boundary-cases`: `Paper31.prop_boundary_cases` (+`prop_boundary_cases_fractional`)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_counterexample_bound": {
+    "source": "formalization-status.md",
+    "text": "`thm:counterexample-bound`: `Paper31.thm_counterexample_bound` (+`counterexample_invariants_and_bound`, floor lemmas)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.counterexample_invariants_and_bound": {
+    "source": "formalization-status.md",
+    "text": "`thm:counterexample-bound`: `Paper31.thm_counterexample_bound` (+`counterexample_invariants_and_bound`, floor lemmas)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_counterexample_interval": {
+    "source": "formalization-status.md",
+    "text": "`prop:counterexample-interval`: `Paper31.prop_counterexample_interval`"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_counterexample_first_values": {
+    "source": "formalization-status.md",
+    "text": "`prop:counterexample-first-values`: `Paper31.prop_counterexample_first_values`"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_formal_vacuity": {
+    "source": "formalization-status.md",
+    "text": "`prop:formal-vacuity`: `Paper31.prop_formal_vacuity` (+`prop_formal_vacuity_q2_counterexample`, cells/completion)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_formal_vacuity_q2_counterexample": {
+    "source": "formalization-status.md",
+    "text": "`prop:formal-vacuity`: `Paper31.prop_formal_vacuity` (+`prop_formal_vacuity_q2_counterexample`, cells/completion)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_negative_locus_redundancy": {
+    "source": "formalization-status.md",
+    "text": "`thm:negative-locus-redundancy`: `Paper31.thm_negative_locus_redundancy` (+`negative_locus_sharp_n2`)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.negative_locus_sharp_n2": {
+    "source": "formalization-status.md",
+    "text": "`thm:negative-locus-redundancy`: `Paper31.thm_negative_locus_redundancy` (+`negative_locus_sharp_n2`)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_search_redundancy": {
+    "source": "formalization-status.md",
+    "text": "`thm:search-redundancy`: `Paper31.thm_search_redundancy` (+`search_redundancy_sharp_Wpos`)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.search_redundancy_sharp_Wpos": {
+    "source": "formalization-status.md",
+    "text": "`thm:search-redundancy`: `Paper31.thm_search_redundancy` (+`search_redundancy_sharp_Wpos`)"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_integer_vacuity": {
+    "source": "formalization-status.md",
+    "text": "`thm:integer-vacuity`: `Paper31.thm_integer_vacuity` (+sharpness)"
+  },
+  "lean/NumericalSemigroup/Paper31Census.lean::NumericalSemigroup.Paper31.Census.prop_genus_census": {
+    "source": "formalization-status.md",
+    "text": "`prop:genus-census`: `NumericalSemigroup.Paper31.Census.prop_genus_census`"
+  },
+  "lean/NumericalSemigroup/Paper31Census.lean::NumericalSemigroup.Paper31.Census.prop_source_fractional_census": {
+    "source": "formalization-status.md",
+    "text": "`prop:source-fractional-census`: `Census.prop_source_fractional_census` (+`not_fractional_equality_only_two_three`)"
+  },
+  "lean/NumericalSemigroup/Paper31Census.lean::NumericalSemigroup.Paper31.Census.not_fractional_equality_only_two_three": {
+    "source": "formalization-status.md",
+    "text": "`prop:source-fractional-census`: `Census.prop_source_fractional_census` (+`not_fractional_equality_only_two_three`)"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.prop_named_families": {
+    "source": "formalization-status.md",
+    "text": "`prop:named-families`: `NumericalSemigroup.Paper31.Families.prop_named_families` (+`named_families_transfer`)"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.named_families_transfer": {
+    "source": "formalization-status.md",
+    "text": "`prop:named-families`: `NumericalSemigroup.Paper31.Families.prop_named_families` (+`named_families_transfer`)"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.prop_parametric_families": {
+    "source": "formalization-status.md",
+    "text": "`prop:parametric-families`: `Families.prop_parametric_families` (+`ef_instance_transfer`, `depth5_instance_transfer`)"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.ef_instance_transfer": {
+    "source": "formalization-status.md",
+    "text": "`prop:parametric-families`: `Families.prop_parametric_families` (+`ef_instance_transfer`, `depth5_instance_transfer`)"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.depth5_instance_transfer": {
+    "source": "formalization-status.md",
+    "text": "`prop:parametric-families`: `Families.prop_parametric_families` (+`ef_instance_transfer`, `depth5_instance_transfer`)"
+  },
+  "lean/NumericalSemigroup/Paper31Frontier.lean::NumericalSemigroup.Paper31Frontier.prop_frontier_lists": {
+    "source": "formalization-status.md",
+    "text": "`prop:frontier-lists`: `NumericalSemigroup.Paper31Frontier.prop_frontier_lists` (+`_q4`..`_q7`)"
+  },
+  "lean/NumericalSemigroup/Paper31Measurements.lean::Paper31Measurements.prop_zero_pruning_cells": {
+    "source": "formalization-status.md",
+    "text": "`prop:zero-pruning-cells`: `Paper31Measurements.prop_zero_pruning_cells`"
+  },
+  "lean/NumericalSemigroup/Paper31Measurements.lean::Paper31Measurements.prop_k12_measurements": {
+    "source": "formalization-status.md",
+    "text": "`prop:k12-measurements`: `Paper31Measurements.prop_k12_measurements`"
+  },
+  "lean/NumericalSemigroup/Paper31Measurements.lean::Paper31Measurements.prop_completion_measurements": {
+    "source": "formalization-status.md",
+    "text": "`prop:completion-measurements`: `Paper31Measurements.prop_completion_measurements`"
+  },
+  "lean/NumericalSemigroup/Paper31LP.lean::Paper31LP.prop_lp_integration": {
+    "source": "formalization-status.md",
+    "text": "`prop:lp-integration`: `Paper31LP.prop_lp_integration`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.m": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.F": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.c": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.L": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.ell": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.P": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.e": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.n": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.g": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.q": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.rho": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.p": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.p_q": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.d_q": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.W": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.W0": {
+    "source": "formalization-status.md",
+    "text": "`def:notation`: `Paper31.m F c L ell P e n g q rho p p_q d_q W W0`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow": {
+    "source": "formalization-status.md",
+    "text": "`def:formal-row`: `Paper31.FormalRow`, `IsFormalRow`, `FormalRow.c/dQ/slack/W0/W`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.c": {
+    "source": "formalization-status.md",
+    "text": "`def:formal-row`: `Paper31.FormalRow`, `IsFormalRow`, `FormalRow.c/dQ/slack/W0/W`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.dQ": {
+    "source": "formalization-status.md",
+    "text": "`def:formal-row`: `Paper31.FormalRow`, `IsFormalRow`, `FormalRow.c/dQ/slack/W0/W`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.slack": {
+    "source": "formalization-status.md",
+    "text": "`def:formal-row`: `Paper31.FormalRow`, `IsFormalRow`, `FormalRow.c/dQ/slack/W0/W`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.W0": {
+    "source": "formalization-status.md",
+    "text": "`def:formal-row`: `Paper31.FormalRow`, `IsFormalRow`, `FormalRow.c/dQ/slack/W0/W`"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.W": {
+    "source": "formalization-status.md",
+    "text": "`def:formal-row`: `Paper31.FormalRow`, `IsFormalRow`, `FormalRow.c/dQ/slack/W0/W`"
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.ell": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.secondTypeGaps": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.d": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.type": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.Agp": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.eps": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.delta": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.IsKPositioned": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:source-positioned"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.IsPositioned": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:source-positioned"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.IsAlmostPositioned": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "def:source-positioned"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.rec_lemma2": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "rec:lemma2"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.rec_lemma34": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "rec:lemma34"
+  },
+  "lean/NumericalSemigroup/Paper29Statements.lean::NumericalSemigroup.NS.rec_prop37": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "rec:prop37"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.rec_lemma38_elementary": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "rec:lemma38"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.Lemma38e23": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "rec:lemma38"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.SvorayBound": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "rec:svoray"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.shift_criterion": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "lem:shift-criterion"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.positioned_wilf": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "thm:positioned-wilf"
+  },
+  "lean/NumericalSemigroup/Paper29Positioned.lean::NumericalSemigroup.NS.positioned_bound": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "cor:positioned-bound"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_ap_criterion_i": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:ap-criterion"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_ap_criterion_ii": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:ap-criterion"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_ap_criterion_iii": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:ap-criterion"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_i": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:d2ell-wilf"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_ii_ge4": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:d2ell-wilf"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_ii": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:d2ell-wilf"
+  },
+  "lean/NumericalSemigroup/Paper29Ap.lean::NumericalSemigroup.Paper29Ap.prop_d2ell_wilf_iii": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:d2ell-wilf"
+  },
+  "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.left_equals_m": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "lem:left-equals-m"
+  },
+  "lean/NumericalSemigroup/Paper29Families.lean::NumericalSemigroup.NS.no_affine_bound": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "thm:no-affine-bound"
+  },
+  "lean/NumericalSemigroup/Paper29Families.lean::NumericalSemigroup.NS.prop_affine_families": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:affine-families"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_threshold": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "prop:affine-threshold"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_i": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "cor:affine-windows"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_ii": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "cor:affine-windows"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_iii_unconditional": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "cor:affine-windows"
+  },
+  "lean/NumericalSemigroup/Paper29Affine.lean::NumericalSemigroup.NS.affine_windows_iv_unconditional": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "cor:affine-windows"
+  },
+  "lean/NumericalSemigroup/Paper29Statements.lean::NumericalSemigroup.NS.paper_cor_affine_windows_iii": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "cor:affine-windows"
+  },
+  "lean/NumericalSemigroup/Paper29Statements.lean::NumericalSemigroup.NS.paper_cor_affine_windows_iv": {
+    "slug": "wilf-positioned-semigroups",
+    "label": "cor:affine-windows"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.m": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.F": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.c": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.L": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.ell": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.P": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.e": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.q": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.rho": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.p": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.p_q": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.d_q": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.W": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.W0": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.A_eq_P_inter_L": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.beta": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.I_eq_badIdeal": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Notation.lean::NumericalSemigroup.Paper30Notation.mem_cumulative_ideal_iff_paper": {
+    "slug": "wilf-monomial-apery",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper30Length.lean::NumericalSemigroup.Paper30.thm_qw_length": {
+    "slug": "wilf-monomial-apery",
+    "label": "thm:qw-length"
+  },
+  "lean/NumericalSemigroup/Paper30Length.lean::NumericalSemigroup.Paper30.cor_qw_dq": {
+    "slug": "wilf-monomial-apery",
+    "label": "cor:qw-dq"
+  },
+  "lean/NumericalSemigroup/Paper30ColonWall.lean::NumericalSemigroup.Paper30ColonWall.prop_colon_wall": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:colon-wall"
+  },
+  "lean/NumericalSemigroup/Paper30ColonWitness.lean::NumericalSemigroup.Paper30ColonWall.witness_m4": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:colon-wall"
+  },
+  "lean/NumericalSemigroup/Paper30ColonWitness.lean::NumericalSemigroup.Paper30ColonWall.witness_m5": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:colon-wall"
+  },
+  "lean/NumericalSemigroup/Paper30Cover.lean::NumericalSemigroup.Paper30.prop_polynomial_cover": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:polynomial-cover"
+  },
+  "lean/NumericalSemigroup/Paper30Cover.lean::NumericalSemigroup.Paper30.cor_cover_bound": {
+    "slug": "wilf-monomial-apery",
+    "label": "cor:cover-bound"
+  },
+  "lean/NumericalSemigroup/Paper30Compressed.lean::NumericalSemigroup.Paper30.prop_compressed_model": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:compressed-model"
+  },
+  "lean/NumericalSemigroup/Paper30CensusMain.lean::NumericalSemigroup.Paper30.CensusData.prop_d1_census": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:d1-census"
+  },
+  "lean/NumericalSemigroup/Paper30LowerBoundWalls.lean::NumericalSemigroup.Paper30Walls.lower_bound_walls": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:lower-bound-walls"
+  },
+  "lean/NumericalSemigroup/Paper30CensusMain.lean::NumericalSemigroup.Paper30.CensusData.prop_census_walls": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:census-walls"
+  },
+  "lean/NumericalSemigroup/Paper30CensusWalls.lean::NumericalSemigroup.Paper30Walls.q2_restricted_scan": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:census-walls"
+  },
+  "lean/NumericalSemigroup/Paper30FormalWalls.lean::Paper30FormalWalls.prop_formal_walls": {
+    "slug": "wilf-monomial-apery",
+    "label": "prop:formal-walls"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.thm_universal_counting": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:universal-counting"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.universal_counting_ineq": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:universal-counting"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.universal_counting_equality_iff": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:universal-counting"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.cor_series_form": {
+    "slug": "wilf-universal-genus",
+    "label": "cor:series-form"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.lem_source_middle_comparison": {
+    "slug": "wilf-universal-genus",
+    "label": "lem:source-middle-comparison"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.prop_boundary_cases": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:boundary-cases"
+  },
+  "lean/NumericalSemigroup/Paper31Bound.lean::NumericalSemigroup.Paper31.prop_boundary_cases_fractional": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:boundary-cases"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_counterexample_bound": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:counterexample-bound"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.counterexample_invariants_and_bound": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:counterexample-bound"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_counterexample_interval": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:counterexample-interval"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_counterexample_first_values": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:counterexample-first-values"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_formal_vacuity": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:formal-vacuity"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.prop_formal_vacuity_q2_counterexample": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:formal-vacuity"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_negative_locus_redundancy": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:negative-locus-redundancy"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.negative_locus_sharp_n2": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:negative-locus-redundancy"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_search_redundancy": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:search-redundancy"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.search_redundancy_sharp_Wpos": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:search-redundancy"
+  },
+  "lean/NumericalSemigroup/Paper31Counterexample.lean::NumericalSemigroup.Paper31.thm_integer_vacuity": {
+    "slug": "wilf-universal-genus",
+    "label": "thm:integer-vacuity"
+  },
+  "lean/NumericalSemigroup/Paper31Census.lean::NumericalSemigroup.Paper31.Census.prop_genus_census": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:genus-census"
+  },
+  "lean/NumericalSemigroup/Paper31Census.lean::NumericalSemigroup.Paper31.Census.prop_source_fractional_census": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:source-fractional-census"
+  },
+  "lean/NumericalSemigroup/Paper31Census.lean::NumericalSemigroup.Paper31.Census.not_fractional_equality_only_two_three": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:source-fractional-census"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.prop_named_families": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:named-families"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.named_families_transfer": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:named-families"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.prop_parametric_families": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:parametric-families"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.ef_instance_transfer": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:parametric-families"
+  },
+  "lean/NumericalSemigroup/Paper31Families.lean::NumericalSemigroup.Paper31.Families.depth5_instance_transfer": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:parametric-families"
+  },
+  "lean/NumericalSemigroup/Paper31Frontier.lean::NumericalSemigroup.Paper31Frontier.prop_frontier_lists": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:frontier-lists"
+  },
+  "lean/NumericalSemigroup/Paper31Measurements.lean::Paper31Measurements.prop_zero_pruning_cells": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:zero-pruning-cells"
+  },
+  "lean/NumericalSemigroup/Paper31Measurements.lean::Paper31Measurements.prop_k12_measurements": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:k12-measurements"
+  },
+  "lean/NumericalSemigroup/Paper31Measurements.lean::Paper31Measurements.prop_completion_measurements": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:completion-measurements"
+  },
+  "lean/NumericalSemigroup/Paper31LP.lean::Paper31LP.prop_lp_integration": {
+    "slug": "wilf-universal-genus",
+    "label": "prop:lp-integration"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.m": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.F": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.c": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.L": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.ell": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.P": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.e": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.n": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.g": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.q": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.rho": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.p": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.p_q": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.d_q": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.W": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.W0": {
+    "slug": "wilf-universal-genus",
+    "label": "def:notation"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow": {
+    "slug": "wilf-universal-genus",
+    "label": "def:formal-row"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.c": {
+    "slug": "wilf-universal-genus",
+    "label": "def:formal-row"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.dQ": {
+    "slug": "wilf-universal-genus",
+    "label": "def:formal-row"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.slack": {
+    "slug": "wilf-universal-genus",
+    "label": "def:formal-row"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.W0": {
+    "slug": "wilf-universal-genus",
+    "label": "def:formal-row"
+  },
+  "lean/NumericalSemigroup/Paper31Core.lean::NumericalSemigroup.Paper31.FormalRow.W": {
+    "slug": "wilf-universal-genus",
+    "label": "def:formal-row"
+  }
+}

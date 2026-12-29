@@ -3,7 +3,7 @@
 # Called by the wilf-omm-scheduler after each new result or paper.
 set -euo pipefail
 
-REPO="/home/adrabi/dev/wilf-conjecture"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RESEARCH_IDEAS="${RESEARCH_IDEAS:-/home/adrabi/dev/research-ideas}"
 OMM_CONFIG_DIR="${OPENMATHOS_CONFIG_DIR:-/tmp/omos-wilf}"
 AX_DIR="${AX_DIR:-/tmp/omm-ax}"
@@ -65,13 +65,15 @@ fi
 mkdir -p "$REPO/docs/pdf"
 cp -f "$REPO"/pdf/*.pdf "$REPO/docs/pdf/"
 
-# 3. Rebuild the landing page (content lists live in tools/make_site.py).
+# 3. Rebuild the homepage, Lean sources, proof pages and sitemap.
 python3 -I "$REPO/tools/make_site.py"
+python3 -I "$REPO/tools/check_source_pages.py"
+python3 -I "$REPO/tools/build_paper_items.py"
 
 # 4. Commit and push only when something changed.
 cd "$REPO"
 if [ -n "$(git status --porcelain)" ]; then
-  git add README.md axiom-path.json axiom-path.html docs/index.html docs/axiom-path.html docs/robots.txt docs/sitemap.xml docs/pdf tools/make_site.py tools/update_site.sh tools/vendor/katex.min.js
+  git add README.md axiom-path.json axiom-path.html docs tools paper pdf DEVELOPMENT.md
   git -c user.name='Abderrahim Adrabi' \
       -c user.email='184391033+abderrahim-lectures@users.noreply.github.com' \
       commit -m "wilf-conjecture: update GitHub Pages content, progress and axiom path"

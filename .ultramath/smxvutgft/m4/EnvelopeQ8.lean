@@ -9,7 +9,7 @@ The variable is `t = n-q`.  `N q=[q,1]` therefore evaluates to n.
 `Bpoly q r` is q! * binomial(n+r-2,r), written as the scaled falling
 product n(n-1)(n+1)...(n+r-2).  `objectPoly` and `phiPoly` mirror the
 activation objective in report.md.  Every polynomial identity below is
-checked computationally by native_decide; no floating point or `sorry` occurs.
+checked computationally by decide; no floating point or `sorry` occurs.
 -/
 namespace EnvelopePoly
 
@@ -286,10 +286,10 @@ def coeffs : Nat → Poly
 
 theorem poly_identity (i : Nat) (hi : i < count) :
     psub (objectivePoly 8 (pathOfId i)) (phiPoly 8) = coeffs i := by
-  native_decide +revert
+  decide +revert
 
 lemma coeff_nonneg (i : Nat) (hi : i < count) : ∀ c ∈ coeffs i, 0 ≤ c := by
-  native_decide +revert
+  decide +revert
 
 /-- For the generated activation table `i`, the q!-scaled Phi gap is
 nonnegative for every integer n≥q. -/
@@ -300,7 +300,7 @@ theorem source_ge_phi (i : Nat) (hi : i < count) (n : Int) (hn : 8 ≤ n) :
   have he := congrArg (eval (n-8)) hp
   rw [eval_psub] at he
   have hnneg := eval_nonneg ht (coeffs i) (coeff_nonneg i hi)
-  omega
+  exact le_of_sub_nonneg (he.symm ▸ hnneg)
 
 end Q8
 
