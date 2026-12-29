@@ -597,7 +597,12 @@
       "page": 19,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.thm_constantterm",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6ConstantTerm.lean.html#decl-bfdbf66760fe58d55dfb"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -607,7 +612,12 @@
       "page": 19,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.thm_unitaryseries",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6Unitary.lean.html#decl-403ebd87fcb1943deafb"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -617,7 +627,16 @@
       "page": 19,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.cor_unitarymobius_coeff",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6Unitary.lean.html#decl-fd52ae110ccd9e98f867"
+        },
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.cor_unitarymobius_new_gap",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6Unitary.lean.html#decl-8f644c7e3d816545c2f9"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -637,7 +656,12 @@
       "page": 20,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.thm_n2structure",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6N2.lean.html#decl-aae8109c1f609acf1bf1"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -647,7 +671,12 @@
       "page": 20,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.lem_n2initial",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6N2.lean.html#decl-0749fa384d2abdf1c5fd"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -657,7 +686,12 @@
       "page": 20,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.cor_n2mobius",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6N2.lean.html#decl-3b4994b44f2026607a4c"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -667,7 +701,12 @@
       "page": 21,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.cor_c1n2",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6N2.lean.html#decl-f8eb9c4060f4a2970447"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -677,7 +716,12 @@
       "page": 21,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Unitary.prop_nonmonotone",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6Nonmonotone.lean.html#decl-a2ab101d14eea21ed7b8"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
@@ -707,7 +751,12 @@
       "page": 23,
       "slug": "wilf-apery-incidence-algebra",
       "pdf": "wilf-apery-incidence-algebra-v2.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper16.Depth3.thm_q3param",
+          "url": "code/source/lean/NumericalSemigroup/Paper16M6Depth3.lean.html#decl-075725c799669b6031ec"
+        }
+      ],
       "fallback": "code/wilf-apery-incidence-algebra/"
     },
     {
