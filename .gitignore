@@ -10,3 +10,7 @@ paper/build/
 .lake/
 
 .lake
+
+# Python bytecode
+__pycache__/
+*.pyc
