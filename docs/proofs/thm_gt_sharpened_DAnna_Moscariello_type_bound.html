@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#080c0a">
+<title>thm_gt_sharpened_DAnna_Moscariello_type_bound — Sharpened D&#x27;Anna-Moscariello type bound t &lt;= (e-2)(|L|-q+1)+1 — Lean proof chain | Wilf&#x27;s conjecture</title><meta name="description" content="Ordered proof chain for thm_gt_sharpened_DAnna_Moscariello_type_bound: 5 steps in dependency-first order with exact statements, statuses and local Lean source links.">
+<link rel="canonical" href="https://abderrahim-lectures.github.io/wilf-conjecture/proofs/thm_gt_sharpened_DAnna_Moscariello_type_bound.html"><meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://abderrahim-lectures.github.io/wilf-conjecture/proofs/thm_gt_sharpened_DAnna_Moscariello_type_bound.html", "url": "https://abderrahim-lectures.github.io/wilf-conjecture/proofs/thm_gt_sharpened_DAnna_Moscariello_type_bound.html", "name": "thm_gt_sharpened_DAnna_Moscariello_type_bound — Sharpened D'Anna-Moscariello type bound t <= (e-2)(|L|-q+1)+1 — Lean proof chain | Wilf's conjecture", "description": "Ordered proof chain for thm_gt_sharpened_DAnna_Moscariello_type_bound: 5 steps in dependency-first order with exact statements, statuses and local Lean source links.", "isPartOf": {"@id": "https://abderrahim-lectures.github.io/wilf-conjecture/#website"}, "breadcrumb": {"@id": "https://abderrahim-lectures.github.io/wilf-conjecture/proofs/thm_gt_sharpened_DAnna_Moscariello_type_bound.html#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://abderrahim-lectures.github.io/wilf-conjecture/proofs/thm_gt_sharpened_DAnna_Moscariello_type_bound.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abderrahim-lectures.github.io/wilf-conjecture/"}, {"@type": "ListItem", "position": 2, "name": "Proof chains", "item": "https://abderrahim-lectures.github.io/wilf-conjecture/proofs/"}, {"@type": "ListItem", "position": 3, "name": "thm_gt_sharpened_DAnna_Moscariello_type_bound", "item": "https://abderrahim-lectures.github.io/wilf-conjecture/proofs/thm_gt_sharpened_DAnna_Moscariello_type_bound.html"}]}]}</script>
+<style>
+:root{
+  --bg:#fbfdfb;--bg-2:#f4f8f5;--surface:#ffffff;--ink:#26332d;--ink-strong:#0d1a14;
+  --muted:#5d6e65;--faint:#8a9a92;--line:#e0e8e3;--line-2:#c8d6ce;
+  --accent:#1a6b43;--accent-2:#1d5db3;--ok:#1b7a45;--bad:#b42318;--open:#1d5db3;--ref:#6b3fc6;--warn:#a15c07;
+  --bg-glow:rgba(26,107,67,.06);--nav-bg:rgba(251,253,251,.92);--sel-bg:rgba(26,107,67,.18);--code-bg:#eef3ef;--bib-bg:#f4f8f5;
+  --mono:"JetBrains Mono","IBM Plex Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#080c0a;--bg-2:#0b110e;--surface:#0e1512;--ink:#c8d6ce;--ink-strong:#f0f7f3;
+  --muted:#7f9087;--faint:#52635a;--line:#1a2721;--line-2:#26372f;
+  --accent:#7ee787;--accent-2:#79c0ff;--ok:#7ee787;--bad:#ff7b72;--open:#79c0ff;--ref:#d2a8ff;--warn:#e3b341;
+  --bg-glow:rgba(126,231,135,.07);--nav-bg:rgba(8,12,10,.86);--sel-bg:rgba(126,231,135,.25);--code-bg:#101815;--bib-bg:#050807;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+body{margin:0;font:14.5px/1.72 var(--mono);background:var(--bg);background-image:radial-gradient(1000px 500px at 50% -180px,var(--bg-glow),transparent 65%);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel-bg);color:var(--ink-strong)}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:7px;font-weight:650;color:var(--ink-strong);white-space:nowrap;letter-spacing:-.01em}
+.brand .prompt{color:var(--accent)}
+.brand-dim{color:var(--muted);font-weight:400}
+.navlinks{margin-left:auto;display:flex;gap:15px;align-items:center;font-size:12px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{color:var(--muted);font-weight:500}
+.navlinks a:hover{color:var(--accent);text-decoration:none}
+.navlinks a.gh{color:var(--accent-2);border-left:1px solid var(--line-2);padding-left:12px}
+.theme-toggle{border:0;background:none;color:var(--accent-2);font:inherit;font-size:12px;cursor:pointer;padding:0;border-left:1px solid var(--line-2);padding-left:12px}
+.theme-toggle:hover{color:var(--accent)}
+.hero{padding:82px 0 56px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"// ";color:var(--faint)}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;letter-spacing:-.04em;margin:18px 0 18px;max-width:940px;color:var(--ink-strong);font-weight:600}
+h1::before{content:"$ ";color:var(--accent);font-weight:400}
+.hero p.sub{font-size:16px;line-height:1.65;color:var(--muted);max-width:820px;margin:0 0 20px}
+.authors{font-size:13px;font-weight:600;color:var(--ink)}
+.authors div{margin:2px 0}
+.authors span{color:var(--muted);font-weight:400}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;background:none;color:var(--accent);font-weight:600;font-size:12.5px;box-shadow:none}
+.btn::before{content:"[";color:var(--faint);margin-right:1px}
+.btn::after{content:"]";color:var(--faint);margin-left:1px}
+.btn:hover{color:var(--ink-strong);text-decoration:none}
+.btn.primary{color:var(--accent)}
+.status-list{list-style:disc;padding-left:20px;margin:34px 0 0;max-width:900px;font-size:13.5px;color:var(--muted)}
+.status-list li{margin:0 0 5px}
+.status-list li::marker{color:var(--accent)}
+.status-list strong{color:var(--ink-strong);font-weight:600}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(21px,2.5vw,28px);letter-spacing:-.025em;line-height:1.2;margin:0 0 10px;color:var(--ink-strong);font-weight:600}
+h2::before{content:"# ";color:var(--accent);font-weight:400}
+h3{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h3::before{content:"› ";color:var(--accent)}
+.sec-sub{color:var(--muted);max-width:800px;margin:0 0 24px;font-size:13.5px;line-height:1.65}
+.prose{max-width:900px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.prose p{margin:0 0 14px}
+.math-display{overflow-x:auto;margin:8px 0}
+.table-wrap{overflow-x:auto;overflow-y:hidden;margin:14px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;background:transparent;font-size:13px}
+table.tbl{min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:transparent;font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom-color:var(--line-2)}
+td{color:var(--ink)}
+td:first-child{color:var(--ink-strong)}
+tr:last-child td{border-bottom:0}
+.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line-2)}
+.timeline li{position:relative;padding:0 0 22px 24px;scroll-margin-top:74px}
+.timeline li:before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;border-radius:0;background:var(--accent)}
+.tl-head{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tl-date{font:500 11.5px var(--mono);color:var(--accent);letter-spacing:.02em}
+.tl-title{font-weight:600;color:var(--ink-strong)}
+.tl-text{color:var(--muted);font-size:13.5px;line-height:1.7}
+.tl-pdf{font-size:12px;white-space:nowrap;color:var(--accent-2)}
+.prose p,.prose li,.tl-text,.res-lead,.res-body,.conc-stmt,.conc-ours,.ref-cite,.ref-simple,td,th{overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.katex{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.res-lead .katex,.res-body .katex,.res-list .katex,.conc-list .katex,.conc-stmt .katex,.conc-ours .katex,.tl-text .katex,.ref-cite .katex,.ref-simple .katex,.bullet-list .katex,.prose p .katex{display:inline-block}
+.res-list,.conc-list,.bullet-list,.tl-text{min-width:0;max-width:100%}
+.res-jump{list-style:disc;padding-left:20px;margin:0 0 18px;font-size:12.5px;font-weight:500}
+.res-jump li{margin:0 0 4px}
+.res-jump li::marker{color:var(--accent)}
+.res-jump a{color:var(--accent-2)}
+.res-jump b{color:var(--ink-strong);font-weight:600}
+.res-heading{display:flex;align-items:center;gap:8px;margin:24px 0 9px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.res-heading::before{content:""}
+.res-dot{width:7px;height:7px;border-radius:0;flex:none}
+.res-heading.proved .res-dot{background:var(--ok)}
+.res-heading.refuted .res-dot{background:var(--bad)}
+.res-heading.open .res-dot{background:var(--open)}
+.res-list.open li::marker{color:var(--open)}
+.res-heading.open .res-dot{background:var(--open)}
+.res-count{margin-left:auto;font:500 11px var(--mono);color:var(--faint);letter-spacing:0}
+.res-list{list-style:disc;padding-left:20px;margin:0}
+.res-list li{margin:0 0 9px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.res-list.proved li::marker{color:var(--ok)}
+.res-list.refuted li::marker{color:var(--bad)}
+.res-list.open li::marker{color:var(--open)}
+.res-lead{font-weight:600;color:var(--ink-strong)}
+.res-body{color:var(--ink)}
+.conc-list{list-style:disc;padding-left:20px;margin:0}
+.conc-list li{margin:0 0 12px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.conc-list li::marker{color:var(--faint)}
+.badge{font-size:11px;font-weight:600;padding:0;border-radius:0;background:none;color:var(--open)}
+.badge::before{content:"[";color:var(--faint);margin-right:1px}
+.badge::after{content:"]";color:var(--faint);margin-left:1px}
+.badge.proved{background:none;color:var(--ok)}
+.badge.done{background:none;color:var(--ok)}
+.badge.refuted{background:none;color:var(--bad)}
+.badge.partial{background:none;color:var(--warn)}
+.badge.not-started{background:none;color:var(--muted)}
+.conc-who{color:var(--muted);font-size:12.5px}
+.conc-stmt{font-weight:600;color:var(--ink-strong)}
+.conc-ours{color:var(--muted);font-size:12.5px}
+.conc-label{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-right:5px}
+.progress-list{list-style:disc;padding-left:20px;margin:0 0 18px}
+.progress-list li{margin:0 0 8px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.progress-list li::marker{color:var(--accent)}
+.progress-list strong{color:var(--ink-strong);font-weight:600}
+.bullet-list{list-style:disc;padding-left:20px;margin:0 0 20px}
+.bullet-list li{margin-bottom:8px;font-size:13.8px;color:var(--ink);line-height:1.7}
+.bullet-list li::marker{color:var(--accent)}
+.bullet-list strong{color:var(--ink-strong);font-weight:600}
+.paper-list{list-style:disc;padding-left:20px;margin:0 0 18px}.paper-list li{margin:0 0 10px;font-size:13.8px;color:var(--ink);line-height:1.65}.paper-list li::marker{color:var(--accent)}.paper-list strong{color:var(--ink-strong);font-weight:600}
+#pdf-dialog{display:flex;flex-direction:column;width:min(1100px,96vw);height:90vh;max-width:96vw;max-height:94vh;padding:0;border:1px solid var(--line-2);background:var(--bg);color:var(--ink)}
+#pdf-dialog:not([open]){display:none}
+#pdf-dialog::backdrop{background:rgba(0,0,0,.72)}
+.pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.pdf-head strong{color:var(--ink-strong);overflow-wrap:anywhere}
+.pdf-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+#pdf-close,#pdf-clear{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+#pdf-clear:disabled{color:var(--faint);cursor:wait}
+#pdf-storage-status{color:var(--muted);font-size:11px}
+#pdf-frame{display:block;flex:1;min-height:0;width:100%;height:auto;border:0;background:#fff}
+code{overflow-wrap:anywhere;color:var(--ink-strong);background:var(--code-bg);padding:1px 4px;border-radius:2px}
+.refs{list-style:none;margin:0;padding:0}
+.ref-item{border-bottom:1px solid var(--line);padding:12px 0;scroll-margin-top:74px}
+.ref-num{font:500 11.5px var(--mono);color:var(--faint);margin-right:4px}
+.ref-cite{font-size:13.8px;color:var(--ink)}
+.ref-simple{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.65}
+pre.bib{position:relative;background:var(--bib-bg);color:var(--ink);border:1px solid var(--line-2);border-radius:0;padding:18px;overflow-x:auto;font:12px/1.65 var(--mono)}
+pre.bib code{white-space:pre;background:none;padding:0;color:inherit}
+.copy{position:absolute;right:10px;top:10px;background:transparent;color:var(--muted);border:1px solid var(--line-2);border-radius:0;padding:3px 8px;font:11px var(--mono);cursor:pointer}
+.copy:hover{color:var(--accent);border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.omm b{color:var(--ink)}
+.statusbar{display:flex;height:14px;border-radius:0;overflow:hidden;border:1px solid var(--line-2);background:var(--surface);margin:12px 0 9px}
+.statusbar span{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:0;margin-right:5px}
+table.defs td:first-child{white-space:nowrap;font-weight:600;width:120px}
+table.tbl td .katex{font-size:0.96em}
+.cellstate{font-weight:600;font-size:12.5px}
+.cellstate.yes{color:var(--ok)}.cellstate.no{color:var(--warn)}.cellstate.part{color:var(--muted)}
+a.cite{font-size:0.92em;white-space:nowrap}
+a.plink{white-space:nowrap}
+@media(max-width:900px){.hero{padding:56px 0 44px}}
+@media(max-width:640px){.wrap{padding:0 18px}.navlinks{gap:10px;font-size:11.5px}.hero{padding:44px 0 36px}section{padding:40px 0}h1{font-size:30px}#pdf-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh}.pdf-head{align-items:flex-start;flex-direction:column}.pdf-actions{width:100%;justify-content:space-between}}
+
+.breadcrumbs{font-size:12px;margin:18px 0;color:var(--muted)}
+.breadcrumbs a{color:var(--accent)}
+.module-list{list-style:disc;padding-left:22px}
+.module-list li{margin:5px 0;overflow-wrap:anywhere}
+pre.source-code{max-width:100%;overflow-x:auto;white-space:pre;tab-size:4;padding:12px 0;background:var(--code-bg);border:1px solid var(--line)}
+pre.source-code code{white-space:pre;overflow-wrap:normal;background:none;padding:0}
+.code-line{display:block;min-height:1.45em}
+.line-number{display:inline-block;width:4.5em;padding:0 12px 0 0;text-align:right;color:var(--faint);user-select:none}
+.line-text{white-space:pre}
+.decl-anchor{display:inline-block;width:0;height:0;overflow:hidden}
+.paper-item-links,.supporting-declaration{float:right;margin-left:2em;font-size:11px;white-space:nowrap}
+.paper-item-link{color:var(--accent-2)}
+.supporting-declaration{color:var(--faint)}
+.paper-doc-summary{color:var(--muted);font-size:12px;max-width:850px}
+.declaration-note,.lean-reading{color:var(--muted);font-size:11px}
+.lean-reading{color:var(--faint)}
+.paper-idea{color:var(--ink);max-width:900px}
+.item-list{list-style:disc;padding-left:22px}
+.item-list li{margin:9px 0;overflow-wrap:anywhere}
+.item-fallback{color:var(--muted);font-size:12px}
+.proof-steps{list-style:decimal;padding-left:24px}
+.proof-steps li{margin:18px 0;padding-left:4px}
+.proof-step-head{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.proof-kind{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.proof-lean,.proof-source{margin:8px 0;overflow-wrap:anywhere;color:var(--muted);font-size:12px}
+.proof-task,.proof-question,.proof-scope{color:var(--muted)}
+.proof-empty{color:var(--muted)}
+.target-step{border-left:2px solid var(--accent);padding-left:12px}
+</style></head><body><nav><div class="wrap"><a class="brand" href="../index.html"><span class="prompt">❯</span> wilf <span class="brand-dim">/ proof chain</span></a>
+<div class="navlinks"><a href="./">All proof chains</a><a href="../code/index.html">All sources</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button></div></div></nav>
+<main class="proof-page"><section><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="https://abderrahim-lectures.github.io/wilf-conjecture/">Home</a> / <a href="https://abderrahim-lectures.github.io/wilf-conjecture/proofs/">Proof chains</a> / <a href="https://abderrahim-lectures.github.io/wilf-conjecture/proofs/thm_gt_sharpened_DAnna_Moscariello_type_bound.html">thm_gt_sharpened_DAnna_Moscariello_type_bound</a></nav>
+<span class="eyebrow">theorem · proved · dependency order</span>
+<h1>Sharpened D&#x27;Anna-Moscariello type bound t &lt;= (e-2)(|L|-q+1)+1</h1>
+<p class="paper-idea"><strong>The idea.</strong> Wilf's conjecture asks whether every numerical semigroup satisfies W(S)=e(S)|L(S)|-c(S)>=0.</p>
+<p class="paper-doc-summary">Target node <code>thm_gt_sharpened_DAnna_Moscariello_type_bound</code> with 4 dependencies. Dependencies come before the target; shared dependencies appear once.</p>
+<ol class="proof-steps"><li id="step-ax_nat" class="proof-step"><div class="proof-step-head"><span class="proof-kind">axiom</span> <strong>Natural numbers and addition (Mathlib)</strong> <span class="badge proved">proved</span></div><p>$\mathbb N$ with addition is Mathlib&#x27;s additive monoid (Nat, AddCommMonoid). The base axioms are Mathlib&#x27;s (propext, Classical.choice, Quot.sound); they are used, not restated.</p><div class="proof-lean"><code>Mathlib.Data.Nat.Basic</code></div></li><li id="step-def_wilf" class="proof-step"><div class="proof-step-head"><span class="proof-kind">definition</span> <strong>Wilf&#x27;s conjecture</strong> <span class="badge proved">proved</span></div><p>A numerical semigroup is an additive submonoid of $\mathbb N$ with finite complement (TauCeti: AddSubmonoid.IsNumericalSemigroup), with multiplicity and conductor as in TauCeti. $P$ primitives, $e=|P|$, $L=S\cap[0,c)$, $n=|L|$, $W(S)=e\,n-c$. Wilf&#x27;s conjecture: $W(S)\ge0$.</p><div class="proof-lean"><code>TauCeti/NumberTheory/NumericalSemigroup/Basic.lean:AddSubmonoid.IsNumericalSemigroup</code></div></li><li id="step-def_depth" class="proof-step"><div class="proof-step-head"><span class="proof-kind">definition</span> <strong>Depth, intervals and profile</strong> <span class="badge proved">proved</span></div><p>$q=\lceil c/m\rceil$, $\rho=qm-c$, $I_j=[jm-\rho,(j+1)m-\rho)$, $S_j=S\cap I_j$, $P_j=P\cap S_j$, $p_j=|P_j|$, profile $(p_1,\dots,p_{q-1})$, $D=(S^*+S^*)\cap[c,c+m)$; built on TauCeti&#x27;s numericalConductor and numericalMultiplicity.</p><div class="proof-lean"><code>TauCeti/NumberTheory/NumericalSemigroup/Basic.lean:AddSubmonoid.numericalConductor</code></div></li><li id="step-def_apery" class="proof-step"><div class="proof-step-head"><span class="proof-kind">definition</span> <strong>Apery set and levels</strong> <span class="badge proved">proved</span></div><p>$X=\Ap(S,m)$ is TauCeti&#x27;s aperySet, $X_j=X\cap S_j$, $\alpha_j=|X_j|$ ($j\le q-1$), $\alpha_q=|X_q\setminus P|$, $d_q=|D\cap I_q|$.</p><div class="proof-lean"><code>TauCeti/NumberTheory/NumericalSemigroup/Apery.lean:AddSubmonoid.aperySet</code></div></li><li id="step-thm_gt_sharpened_DAnna_Moscariello_type_bound" class="proof-step target-step"><div class="proof-step-head"><span class="proof-kind">theorem</span> <strong>Sharpened D&#x27;Anna-Moscariello type bound t &lt;= (e-2)(|L|-q+1)+1</strong> <span class="badge proved">proved</span> <span class="badge">target</span></div><p>For every numerical semigroup S != N: t(S) &lt;= (e(S)-2)(|L(S)|-q(S)+1)+1, improving D&#x27;Anna-Moscariello 2023 Theorem 3 (+2 to +1). If no pseudo-Frobenius number equals lambda*g2-g1 then t &lt;= (e-2)(|L|-q+1). Equality holds for every T_{m,k}, 2&lt;=m, k&gt;=1. Proof in results/graph-type.md Theorem 7; exact checks on 50,160 Kunz-box semigroups and 66 T_{m,k} in research/graph-type/members/m5/verify.py.</p><div class="proof-lean"><code>research/graph-type/members/m5/verify.py</code></div></li></ol>
+<p><a class="btn" href="./">All proof chains</a></p>
+</div></section></main><script>(function () {
+  var root = document.documentElement, key = 'wilf-theme';
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    var b = document.querySelector('.theme-toggle');
+    if (b) b.textContent = 'theme: ' + t;
+  }
+  var saved = 'light';
+  try { saved = localStorage.getItem(key) || 'light'; } catch (e) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.theme-toggle')) return;
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(t);
+    try { localStorage.setItem(key, t); } catch (err) {}
+  });
+})();</script></body></html>

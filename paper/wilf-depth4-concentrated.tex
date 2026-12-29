@@ -223,6 +223,7 @@ The equality $u+v=\alpha_3+\mathrm{ov}_3$ is the definition of $\mathrm{ov}_3$.
 When the overlap vanishes, this is the target bound.
 
 \begin{corollary}
+\label{cor:zero-overlap}
 Let $k\ge4$ and assume that $\mathrm{ov}_3=0$ (for instance $2X_1\cap I_3=\emptyset$ or $3X_1\cap I_3=\emptyset$, as in the Eliahou--Fromentin zone). Then \eqref{eq:T} holds, that is, $W_0(S)-\rho\ge-\binom k3$.
 \end{corollary}
 
@@ -352,6 +353,7 @@ At the $k=13$ extremal tuple of Proposition \ref{prop:enum}, the value $\mathrm{
 We also record the machine check.
 
 \begin{remark}
+\label{rem:native-check}
 The Hilbert function formula of Lemma \ref{lem:hilbertcum} and the inequalities of Lemma \ref{lem:three} and Theorem \ref{thm:C} were checked by exact monomial counting on 1941 numerical semigroups with $q(S)=4$ and profile $(k,0,0)$. The multiplicities are at most $80$. The values of $k$ are at most $17$. Of these semigroups, $256$ have $\mathrm{ov}_3>0$ and $82$ have $\mathrm{ov}_4>0$. The check is a native Lean 4 program, and all cases pass.
 \end{remark}
 
@@ -383,6 +385,7 @@ b+d=78^{\langle2\rangle}=\binom{14}3,\qquad e=56^{\langle3\rangle}=\binom94 .
 The enumeration follows the Macaulay raises: for fixed $a,b,c$ the slack is decreasing in $d$ and $e$, so it is enough to take $d=(a+c)^{\langle2\rangle}-b$ and $e=b^{\langle3\rangle}$. We reproduced the check for $k\le12$ independently in Lean (native code, 0.03 seconds).
 
 \begin{corollary}
+\label{cor:small-k}
 Let $S$ be a numerical semigroup with $q(S)=4$ and profile $(k,0,0)$ with $4\le k\le12$. Then
 \[
 W_0(S)-\rho(S)\ge-\binom k3 .
@@ -416,12 +419,10 @@ Kliem, J., Stump, C.: A new face iterator for polyhedra and for more general fin
 Eliahou, S., Fromentin, J.: Near-misses in Wilf's conjecture. Semigroup Forum 98, 285--298 (2019). arXiv:1710.03623.
 
 
-\bibitem[Adrabi and Fahid(2026a)]{WilfN2}
-% ours: earlier paper of the series
+\bibitem[Adrabi and Fahid(2026a)]{WilfN2} % ours: earlier paper of the series
 Adrabi, A., Fahid, B.: No near-misses with two left primitives: $W_0(S)\ge0$ for $|P\cap L|=2$ at every depth. Preprint (2026).
 
-\bibitem[Adrabi and Fahid(2026b)]{WilfCorrectedConcentratedBound}
-% ours: earlier paper of the series
+\bibitem[Adrabi and Fahid(2026b)]{WilfCorrectedConcentratedBound} % ours: earlier paper of the series
 Adrabi, A., Fahid, B.: The $\Phi_q$ bound at depth eight and a corrected concentrated bound at every depth. Preprint (2026).
 
 \end{thebibliography}

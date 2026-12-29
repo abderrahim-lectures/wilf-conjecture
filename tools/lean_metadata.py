@@ -1,0 +1,299 @@
+"""Lean source paths, recorded paper entry modules and shared parsing rules."""
+import re
+from pathlib import Path
+
+SITE_URL = "https://abderrahim-lectures.github.io/wilf-conjecture/"
+REPOSITORY_URL = "https://github.com/abderrahim-lectures/wilf-conjecture"
+WILF_IDEA = (
+    "Wilf's conjecture asks whether every numerical semigroup satisfies "
+    "W(S)=e(S)|L(S)|-c(S)>=0."
+)
+SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
+EXCLUDED_DIRS = {".git", ".lake"}
+EXPECTED_MODULE_COUNT = 1164
+EXPECTED_PAPER_COUNT = 33
+EXPECTED_ITEM_COUNT = 1827
+EXPECTED_NODE_COUNT = 1802
+EXPECTED_LEAN_NODE_COUNT = 1543
+
+REAL_LABEL_PREFIXES = {"thm", "lem", "prop", "cor", "def", "ex", "rem", "rec", "conj"}
+RESULT_KINDS = {
+    "theorem", "lemma", "proposition", "corollary", "definition",
+    "example", "remark", "conjecture",
+}
+LABEL_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:thm|lem|prop|cor|def|ex|rem|rec|conj):[A-Za-z0-9_-]+"
+)
+KIND_START_RE = re.compile(
+    r"^(?:Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Conjecture)(?:\s|$)",
+    re.I,
+)
+DECL_RE = re.compile(
+    r"^\s*(?:@\[.*\]\s+)?(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*"
+    r"(?P<kind>theorem|lemma|def|abbrev|instance|example|structure|inductive|class|opaque|axiom|constant)\b"
+    r"(?:\s+\([^)]*\))?\s*(?P<name>«[^»]+»|[\w'!?.]+)?"
+)
+IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)\s*(?:--.*)?$")
+EXTERNAL_IMPORTS = ("Mathlib", "TauCeti", "Init", "Lean", "Std", "Batteries")
+
+# Entry-module records from lean/README.md ("Formalized paper modules") and
+# /tmp/omm-sched/formalization-status.md ("files" column). Exact lists use
+# repo-relative paths; patterns are recorded globs, never guessed from names.
+PAPER_ENTRY_RECORDS = {
+    "wilf-depth4-concentrated": {
+        "exact": ["lean/NumericalSemigroup/Depth4Concentrated.lean"],
+        "source": "lean/README.md",
+    },
+    "wilf-depth4-examples": {
+        "exact": ["lean/NumericalSemigroup/EF43.lean"],
+        "source": "lean/README.md",
+    },
+    "wilf-depth5": {
+        "exact": ["lean/NumericalSemigroup/Depth5Formal.lean"],
+        "source": "lean/README.md",
+    },
+    "wilf-n2": {
+        "exact": ["lean/NumericalSemigroup/N2Paper4.lean"],
+        "source": "lean/README.md",
+    },
+    "wilf-general-profiles": {
+        "patterns": [
+            "lean/NumericalSemigroup/Paper5*.lean",
+            "lean/NumericalSemigroup/Q6*.lean",
+            "lean/NumericalSemigroup/Q7*.lean",
+            "lean/NumericalSemigroup/M3*.lean",
+            "lean/NumericalSemigroup/M4*.lean",
+            "lean/NumericalSemigroup/GeneralProfile*.lean",
+            "lean/Q7Block_*.lean",
+            "lean/Q7Assembly.lean",
+            "lean/Q7Coverage.lean",
+            "lean/Q7Checker.lean",
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-cross-domain-obstructions": {
+        "patterns": [
+            "lean/NumericalSemigroup/Paper28*.lean",
+            "lean/Paper28Support/**/*.lean",
+        ],
+        "source": "lean/README.md, formalization-status.md",
+    },
+    "wilf-positioned-semigroups": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper29Core", "Paper29Positioned", "Paper29Ap", "Paper29Affine",
+                "Paper29Families", "Paper29Finite", "Paper29Windows",
+                "Paper29Statements", "Paper29TauCeti",
+            )
+        ],
+        "source": "formalization-status.md",
+    },
+    "wilf-monomial-apery": {
+        "patterns": ["lean/NumericalSemigroup/Paper30*.lean"],
+        "source": "lean/README.md, formalization-status.md",
+    },
+    "wilf-universal-genus": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper31Core", "Paper31Bound", "Paper31Counterexample",
+                "Paper31Census", "Paper31Families", "Paper31Frontier",
+                "Paper31Measurements", "Paper31LP",
+            )
+        ],
+        "source": "formalization-status.md",
+    },
+    "wilf-etame-matching": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper32Audit", "Paper32AuditDivset", "Paper32AuditDivsetDefs",
+                "Paper32AuditMore", "Paper32BipFlow", "Paper32Bridge",
+                "Paper32BridgeVM", "Paper32Capping", "Paper32Core",
+                "Paper32Critical", "Paper32Divset", "Paper32DivsetData",
+                "Paper32DivsetEasy", "Paper32EasyCore", "Paper32FamiliesAux",
+                "Paper32FamiliesB", "Paper32FamiliesBase",
+                "Paper32FamiliesCriteria", "Paper32FamiliesE3",
+                "Paper32FamiliesMain", "Paper32FamiliesPseudo",
+                "Paper32FamiliesQ2", "Paper32FamiliesSmall",
+                "Paper32FamiliesSummary", "Paper32FamiliesTwoGen",
+                "Paper32Graph", "Paper32GraphBridge", "Paper32GraphClass",
+                "Paper32GraphDefs", "Paper32Kill", "Paper32KunzRealize",
+                "Paper32Persistent", "Paper32Residue", "Paper32TypedLower",
+                "Paper32TypedWall", "Paper32ValueCerts", "Paper32ValueDefs",
+                "Paper32ValueWalls", "Paper32ValueWallsFinal",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-etame-rit-n3": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper33Base", "Paper33BookSemigroup", "Paper33Books",
+                "Paper33C3Equality", "Paper33Corner", "Paper33CornerTwoPage",
+                "Paper33Cylinders", "Paper33CylindersA", "Paper33CylindersB",
+                "Paper33CylindersC", "Paper33CylindersD", "Paper33CylindersE",
+                "Paper33CylindersFinal", "Paper33Equality",
+                "Paper33FiniteClaims", "Paper33FiniteClaims2",
+                "Paper33FiniteClaims3", "Paper33FiniteDefs", "Paper33FivePow",
+                "Paper33FourthCoreBox", "Paper33FourthCoreDefs",
+                "Paper33FourthCoreFinal", "Paper33FourthCoreMoments",
+                "Paper33FourthCorePell", "Paper33FourthCoreSimplex",
+                "Paper33LB2", "Paper33LB2Dilation", "Paper33LB2Theorem",
+                "Paper33MarginExact", "Paper33MinimalAndWindow", "Paper33PFam",
+                "Paper33PFamMatching", "Paper33Reduction",
+                "Paper33SimplexMinkowski", "Paper33SimplexRitm",
+                "Paper33SimplexRitmFinal", "Paper33SimplexVolume",
+                "Paper33TwoD", "Paper33TwoDArith", "Paper33TwoDBase",
+                "Paper33TwoDCor", "Paper33TwoDDilation", "Paper33TwoDL2",
+                "Paper33TwoDMatching", "Paper33TwoDMatchingPrep",
+                "Paper33TwoDRowMatch", "Paper33TwoDStrong", "Paper33Wild",
+                "Paper33WildFamily", "Paper33WildFamilyFinal",
+                "Paper33WitnessClaims", "Paper33Yd",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-corrected-concentrated-bound": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper6Audit", "Paper6Bacher", "Paper6BacherWitnesses",
+                "Paper6Constraints", "Paper6ConstraintsRem",
+                "Paper6ConstraintsRS", "Paper6ConstraintsRSG",
+                "Paper6ConstraintsS1", "Paper6ConstraintsSC", "Paper6Corrected",
+                "Paper6Depth8", "Paper6Labels", "Paper6Q8BigM",
+                "Paper6Q8BigM2", "Paper6Q8BigM3", "Paper6Q8Bridge",
+                "Paper6Q8CellBridge", "Paper6Q8Cells", "Paper6Q8Coverage",
+                "Paper6Q8Feasible", "Paper6Q8Final", "Paper6Q8LP",
+                "Paper6Q8Model", "Paper6Q8Reduction", "Paper6Q8Strata",
+                "Paper6Q8Types", "Paper6StrongFail", "Paper6StrongFail14",
+                "BacherCore", "BacherCount", "BacherLevels", "BacherSemigroup",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-near-miss-truncation": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper7Core", "Paper7Identities", "Paper7Truncation",
+                "Paper7GapJ",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-corrected-general-profiles": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper8Band", "Paper8Depth9", "Paper8Equality", "Paper8Free",
+                "Paper8FreeCor", "Paper8Generated", "Paper8Q12Data",
+                "Paper8Q12Dq", "Paper8Q12DqChunks", "Paper8Q12L",
+                "Paper8Q12Lookup", "Paper8Q12Rho3074", "Paper8Q12Small",
+                "Paper8Q20Rho278", "Paper8Q9Bridge", "Paper8Q9LP",
+                "Paper8Q9Semantic", "Paper8Recalled", "Paper8Sharp",
+                "Paper8Witnesses",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-topheavy-sparse": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper9BlockConstruction", "Paper9BlockInvariants",
+                "Paper9BlockLayers", "Paper9BlockMoments", "Paper9Bottleneck",
+                "Paper9Capacity", "Paper9Core", "Paper9Criterion",
+                "Paper9Deficit", "Paper9Depth4", "Paper9Depth4Bridge",
+                "Paper9Inequality", "Paper9LevelPair", "Paper9LevelPair2",
+                "Paper9Mixed", "Paper9ProfileBottleneck", "Paper9Profiles",
+                "Paper9Sparse", "Paper9SparseBridge", "Paper9SparseCert",
+                "Paper9SparseConsequence", "Paper9TwoBlockFamily",
+                "Paper9TwoBlockPositivity", "Paper9Window", "Paper9Witness",
+                "Paper9WitnessData",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-depth4-regionb": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper10Apersummand", "Paper10Boxes", "Paper10Bridge",
+                "Paper10CleanAssembly", "Paper10CleanBridge",
+                "Paper10CleanInv", "Paper10CleanInvariants", "Paper10CleanK2",
+                "Paper10CleanRegion", "Paper10CleanSharp",
+                "Paper10CleanSharpCore", "Paper10CleanStrata", "Paper10Core",
+                "Paper10Identities", "Paper10IntervalGap",
+                "Paper10IntervalGapCore", "Paper10IntervalGapZero",
+                "Paper10K3", "Paper10K4", "Paper10K4WitnessData",
+                "Paper10K4Witnesses", "Paper10K5Arithmetic", "Paper10K5Clean",
+                "Paper10K5Data_m108_15_33", "Paper10K5Data_m116_15_34",
+                "Paper10K5Data_m144_15_35", "Paper10K5Data_m89_15_31",
+                "Paper10K5Data_m98_14_30", "Paper10K5Data_m98_15_32",
+                "Paper10K5Region", "Paper10K5Sem_m108_15_33",
+                "Paper10K5Sem_m116_15_34", "Paper10K5Sem_m144_15_35",
+                "Paper10K5Sem_m89_15_31", "Paper10K5Sem_m98_14_30",
+                "Paper10K5Sem_m98_15_32", "Paper10K5WitnessCommon",
+                "Paper10K5Witnesses", "Paper10N3Assembly", "Paper10N3Complete",
+                "Paper10Naive", "Paper10NaiveAssembly",
+                "Paper10NaiveWitnessData", "Paper10Profile120",
+                "Paper10Profile120Core", "Paper10Profile120Witnesses",
+                "Paper10Profile210", "Paper10Q2", "Paper10RegionB",
+                "Paper10Theorems",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-strict-band-sparse": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper11Arithmetic", "Paper11BandMin", "Paper11BandMinStrict",
+                "Paper11Boolean", "Paper11Concentrated", "Paper11Core",
+                "Paper11FullMac", "Paper11FullMacAssembly",
+                "Paper11FullMacBounds", "Paper11FullMacLayerCake",
+                "Paper11LP", "Paper11LPCore", "Paper11LPResidualReduced",
+                "Paper11LPSemantic", "Paper11Remarks", "Paper11Residual",
+                "Paper11ResidualReduced", "Paper11Restriction", "Paper11Sparse2",
+                "Paper11Strict", "Paper11TopLayer",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+}
+
+
+def published_lean_files(repo):
+    """Return sorted repo-relative lean paths in the published source set."""
+    root = Path(repo)
+    files = []
+    for top in SOURCE_ROOTS:
+        base = root / top
+        if not base.exists():
+            continue
+        for path in base.rglob("*.lean"):
+            parts = set(path.relative_to(root).parts)
+            if parts & EXCLUDED_DIRS:
+                continue
+            files.append(path.relative_to(root).as_posix())
+    return sorted(files)
+
+
+def recorded_entries(repo, slug):
+    """Expand one paper's recorded entry modules, or None when no record exists."""
+    record = PAPER_ENTRY_RECORDS.get(slug)
+    if record is None:
+        return None
+    root = Path(repo)
+    entries = set(record.get("exact", []))
+    for pattern in record.get("patterns", []):
+        entries.update(path.relative_to(root).as_posix() for path in root.glob(pattern))
+    return sorted(entries)
+
+
+def paper_display_name(slug):
+    return slug.replace("-", " ").title()
