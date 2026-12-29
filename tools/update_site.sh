@@ -69,6 +69,9 @@ cp -f "$REPO"/pdf/*.pdf "$REPO/docs/pdf/"
 python3 -I "$REPO/tools/make_site.py"
 python3 -I "$REPO/tools/check_source_pages.py"
 python3 -I "$REPO/tools/build_paper_items.py"
+PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/home/adrabi/.cache/ms-playwright}" \
+  "${PLAYWRIGHT_PYTHON:-/home/adrabi/dev/research-ideas/tools/graph-env/.venv/bin/python}" \
+  -I -B "$REPO/tools/test_site_browser.py" SiteBrowserTest.test_supporting_declaration_text_does_not_overlap_code
 
 # 4. Commit and push only when something changed.
 cd "$REPO"

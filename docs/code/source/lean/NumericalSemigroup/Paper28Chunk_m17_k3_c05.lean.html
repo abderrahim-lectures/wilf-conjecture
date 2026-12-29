@@ -176,11 +176,12 @@ pre.source-code code{white-space:pre;overflow-wrap:normal;background:none;paddin
 .line-number{display:inline-block;width:4.5em;padding:0 12px 0 0;text-align:right;color:var(--faint);user-select:none}
 .line-text{white-space:pre}
 .decl-anchor{display:inline-block;width:0;height:0;overflow:hidden}
-.paper-item-links,.supporting-declaration{float:right;margin-left:2em;font-size:11px;white-space:nowrap}
+.declaration-annotation{display:block;margin-left:2em;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.paper-item-links,.supporting-declaration{display:inline;float:none;margin-left:0;font-size:11px;white-space:normal;overflow-wrap:anywhere}
 .paper-item-link{color:var(--accent-2)}
 .supporting-declaration{color:var(--faint)}
 .paper-doc-summary{color:var(--muted);font-size:12px;max-width:850px}
-.declaration-note,.lean-reading{color:var(--muted);font-size:11px}
+.declaration-note,.lean-reading{color:var(--muted);font-size:11px;white-space:normal;overflow-wrap:anywhere}
 .lean-reading{color:var(--faint)}
 .paper-idea{color:var(--ink);max-width:900px}
 .item-list{list-style:disc;padding-left:22px}
@@ -203,7 +204,7 @@ pre.source-code code{white-space:pre;overflow-wrap:normal;background:none;paddin
 <p><a href="https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/lean/NumericalSemigroup/Paper28Chunk_m17_k3_c05.lean" target="_blank" rel="noopener">View this file on GitHub</a></p>
 <h2>Papers using this module</h2><ul class="module-list"><li><a class="paper-link" href="../../../wilf-cross-domain-obstructions/index.html">Wilf Cross Domain Obstructions</a></li></ul>
 <p class="paper-doc-summary">0 declarations link to numbered paper items and PDF pages. 1 supporting declarations have no one-to-one numbered item recorded.</p>
-<pre id="code" class="source-code" aria-label="Lean source code"><code><span class="code-line" id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><span class="line-text">import NumericalSemigroup.Paper28TwoLevelCensusBase</span> — <span class="lean-reading">Import NumericalSemigroup.Paper28TwoLevelCensusBase.</span></span><span class="code-line" id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><span class="line-text">set_option maxRecDepth 100000</span> — <span class="lean-reading">Set a Lean option.</span></span><span class="code-line" id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><span class="line-text">open WilfCrossDomainCensus</span> — <span class="lean-reading">Make names from these namespaces available.</span></span><span class="code-line" id="L4"><span class="decl-anchor" id="decl-b529f9b1b78ba0121b1e"></span><a class="line-number" href="#L4" aria-label="Line 4">4</a><span class="line-text">theorem chunk_m17_k3_c05 : chunkResult 17 3 5 = (1900, 291) := by decide</span><span class="supporting-declaration">supporting declaration</span> — <span class="declaration-note">Theorem chunk_m17_k3_c05. The displayed Lean declaration gives its exact statement and proof.</span></span></code></pre>
+<pre id="code" class="source-code" aria-label="Lean source code"><code><span class="code-line" id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><span class="line-text">import NumericalSemigroup.Paper28TwoLevelCensusBase</span><span class="declaration-annotation"> — <span class="lean-reading">Import NumericalSemigroup.Paper28TwoLevelCensusBase.</span></span></span><span class="code-line" id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><span class="line-text">set_option maxRecDepth 100000</span><span class="declaration-annotation"> — <span class="lean-reading">Set a Lean option.</span></span></span><span class="code-line" id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><span class="line-text">open WilfCrossDomainCensus</span><span class="declaration-annotation"> — <span class="lean-reading">Make names from these namespaces available.</span></span></span><span class="code-line" id="L4"><span class="decl-anchor" id="decl-b529f9b1b78ba0121b1e"></span><a class="line-number" href="#L4" aria-label="Line 4">4</a><span class="line-text">theorem chunk_m17_k3_c05 : chunkResult 17 3 5 = (1900, 291) := by decide</span><span class="declaration-annotation"><span class="supporting-declaration">supporting declaration</span> — <span class="declaration-note">Theorem chunk_m17_k3_c05. The displayed Lean declaration gives its exact statement and proof.</span></span></span></code></pre>
 </div></section></main><script>(function () {
   var root = document.documentElement, key = 'wilf-theme';
   function apply(t) {

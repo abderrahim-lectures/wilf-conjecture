@@ -671,6 +671,36 @@ class SiteBrowserTest(unittest.TestCase):
             page.locator("#pdf-close").click()
         self.assertEqual(errors, [])
         context.close()
+    def test_supporting_declaration_text_does_not_overlap_code(self):
+        for label, viewport in VIEWPORTS:
+            with self.subTest(viewport=label):
+                context = self.browser.new_context(viewport=viewport)
+                page, errors = self.new_page(context)
+                page.goto(self.base + "/code/source/lean/NumericalSemigroup/Paper6Corrected.lean.html")
+                overlaps = page.evaluate(
+                    "() => { const collides = (a, b) => !(a.right <= b.left || b.right <= a.left || "
+                    "a.bottom <= b.top || b.bottom <= a.top); "
+                    "const rects = element => { const range = document.createRange(); "
+                    "range.selectNodeContents(element); return [...range.getClientRects()]; }; "
+                    "const labels = [...document.querySelectorAll('.supporting-declaration,.paper-item-links,.declaration-note,.lean-reading')];"
+                    " const others = [...document.querySelectorAll('.line-text,.declaration-note,.lean-reading,.line-number,.paper-item-links,.supporting-declaration')];"
+                    " return labels.flatMap(label => rects(label).flatMap(rect => "
+                    "others.filter(other => other !== label && rects(other).some(otherRect => collides(rect, otherRect)))"
+                    ".map(other => ({line: label.closest('.code-line').id, label: rect.toJSON(),"
+                    " otherClass: other.className})))); }"
+                )
+                outside = page.evaluate(
+                    "() => { const bounds = document.querySelector('pre.source-code').getBoundingClientRect(); "
+                    "const labels = [...document.querySelectorAll('.supporting-declaration,.paper-item-links,.declaration-note,.lean-reading')];"
+                    "return labels.flatMap(element => { const range = document.createRange(); "
+                    "range.selectNodeContents(element); return [...range.getClientRects()]"
+                    ".filter(rect => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)"
+                    ".map(rect => ({line: element.closest('.code-line').id, className: element.className})); }); }"
+                )
+                self.assertEqual(overlaps, [])
+                self.assertEqual(outside, [])
+                self.assertEqual(errors, [])
+                context.close()
 
 
 if __name__ == "__main__":

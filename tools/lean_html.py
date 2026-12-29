@@ -53,11 +53,12 @@ pre.source-code code{{white-space:pre;overflow-wrap:normal;background:none;paddi
 .line-number{{display:inline-block;width:4.5em;padding:0 12px 0 0;text-align:right;color:var(--faint);user-select:none}}
 .line-text{{white-space:pre}}
 .decl-anchor{{display:inline-block;width:0;height:0;overflow:hidden}}
-.paper-item-links,.supporting-declaration{{float:right;margin-left:2em;font-size:11px;white-space:nowrap}}
+.declaration-annotation{{display:block;margin-left:2em;font-size:11px;white-space:normal;overflow-wrap:anywhere}}
+.paper-item-links,.supporting-declaration{{display:inline;float:none;margin-left:0;font-size:11px;white-space:normal;overflow-wrap:anywhere}}
 .paper-item-link{{color:var(--accent-2)}}
 .supporting-declaration{{color:var(--faint)}}
 .paper-doc-summary{{color:var(--muted);font-size:12px;max-width:850px}}
-.declaration-note,.lean-reading{{color:var(--muted);font-size:11px}}
+.declaration-note,.lean-reading{{color:var(--muted);font-size:11px;white-space:normal;overflow-wrap:anywhere}}
 .lean-reading{{color:var(--faint)}}
 .paper-idea{{color:var(--ink);max-width:900px}}
 .item-list{{list-style:disc;padding-left:22px}}
