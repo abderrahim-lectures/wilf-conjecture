@@ -17703,7 +17703,12 @@
       "page": 3,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_boundary",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-93e0b8129d20aaf39c46"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17713,7 +17718,12 @@
       "page": 4,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_empty",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Finite.lean.html#decl-f08560601f23c6b185f8"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17763,7 +17773,12 @@
       "page": 7,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.TruncChain.lem_truncchain",
+          "url": "code/source/lean/NumericalSemigroup/Paper15TruncChain.lean.html#decl-4694c2ebdb4507e3daef"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17773,7 +17788,12 @@
       "page": 7,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.TruncChain.lem_truncchainW",
+          "url": "code/source/lean/NumericalSemigroup/Paper15TruncChain.lean.html#decl-3269e23c74b63f5700e2"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17783,7 +17803,16 @@
       "page": 8,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.TruncChain.cor_truncchain",
+          "url": "code/source/lean/NumericalSemigroup/Paper15TruncChain.lean.html#decl-f2cbab0dd3dd63fb0ae4"
+        },
+        {
+          "name": "NumericalSemigroup.Paper15.TruncChain.cor_truncchain_last",
+          "url": "code/source/lean/NumericalSemigroup/Paper15TruncChain.lean.html#decl-17a8512b3fec1be6033c"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17913,7 +17942,12 @@
       "page": 9,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_N1N3",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Conditions.lean.html#decl-688e4e3b4b740a907c5d"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17923,7 +17957,12 @@
       "page": 10,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_N4",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Conditions.lean.html#decl-f0c44b2fdbbdeea379f3"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17933,7 +17972,16 @@
       "page": 10,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_N5",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Capacity.lean.html#decl-73f0125aac591ca8a794"
+        },
+        {
+          "name": "NumericalSemigroup.Paper15.FrontierCapacity.prop_N5",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierCapacity.lean.html#decl-46022eb8166caafb3cad"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17953,7 +18001,12 @@
       "page": 11,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_enumeration",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Finite.lean.html#decl-b50cf1ff275e9e45f1a8"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17963,7 +18016,12 @@
       "page": 12,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.lem_searchcomplete",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Search.lean.html#decl-870daa8824a82babb62b"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17973,7 +18031,12 @@
       "page": 12,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_searchoutcome",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Finite.lean.html#decl-30c731650330ba62c2c8"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -17983,7 +18046,12 @@
       "page": 13,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.cor_noN",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Finite.lean.html#decl-a2342f6c53bcce1fe018"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18043,7 +18111,12 @@
       "page": 16,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_extfrontier",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-6aa2fa2d49b41d7e802c"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18113,7 +18186,12 @@
       "page": 19,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_lpfrontier",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-221c4126a907cb662000"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18173,7 +18251,12 @@
       "page": 20,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_nextcells",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-d77a140fe912c546b4e0"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18183,7 +18266,12 @@
       "page": 21,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_cell635",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-ff1c7df4bfab6530f449"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18193,7 +18281,12 @@
       "page": 21,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_frontiers36",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-49c385da4ecd3c3356bd"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18203,7 +18296,12 @@
       "page": 22,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_frontier56v13",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-ab65cbb0f76cd1bf84cb"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18213,7 +18311,12 @@
       "page": 22,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_frontierfront",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-c70ee78bff2fb5b0bbd5"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18223,7 +18326,12 @@
       "page": 23,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_frontier432",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-f03f7eeedc7e5af8c3a6"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18243,7 +18351,12 @@
       "page": 24,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_cell538",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-7debfa089d7802f2bdd9"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18653,7 +18766,12 @@
       "page": 41,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-f9b57d6cb2dc2f41d6f9"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18663,7 +18781,12 @@
       "page": 42,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch32",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-79b34973264b49885346"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18673,7 +18796,12 @@
       "page": 42,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch33",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-61bf95351165919e7b9f"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18683,7 +18811,12 @@
       "page": 43,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch35",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-b62cca691c54c05c311b"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18693,7 +18826,12 @@
       "page": 43,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch37",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-e79a39e191a491937f4a"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18703,7 +18841,12 @@
       "page": 44,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch38",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-965f0c68dd16095e062c"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18713,7 +18856,12 @@
       "page": 45,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch1037",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-1112d27929ec23ae7885"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18723,7 +18871,12 @@
       "page": 45,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_frontier710",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Frontier710.lean.html#decl-bdc7a1e505a294289e6a"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18733,7 +18886,12 @@
       "page": 45,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_frontier710v12",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Frontier710.lean.html#decl-419c0123ce42e2362266"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18823,7 +18981,12 @@
       "page": 48,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_sigmalp",
+          "url": "code/source/lean/NumericalSemigroup/Paper15SigmaLP.lean.html#decl-21c474a8c7c7c231523c"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18833,7 +18996,12 @@
       "page": 49,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_sigmalpexclude",
+          "url": "code/source/lean/NumericalSemigroup/Paper15SigmaLP.lean.html#decl-dea4cbb3762d4a4c4843"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18843,7 +19011,12 @@
       "page": 49,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_additive",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Additive.lean.html#decl-fa0aca0d1a80df82356a"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18853,7 +19026,16 @@
       "page": 50,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.cor_additiveexclude",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Additive.lean.html#decl-02ada1898bc7d6d044c0"
+        },
+        {
+          "name": "NumericalSemigroup.Paper15.cor_additiveexclude_sigma",
+          "url": "code/source/lean/NumericalSemigroup/Paper15AdditiveExclude.lean.html#decl-cfb1bdc66646729ba35d"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18863,7 +19045,12 @@
       "page": 50,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_const3family",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Const3.lean.html#decl-f99e2782dfc5a0ffc647"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18873,7 +19060,12 @@
       "page": 51,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.cor_const3optimal",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Const3.lean.html#decl-ffe712cd89aad92ce51e"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18883,7 +19075,12 @@
       "page": 51,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.IsLevelOneConcentrated",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Wneg.lean.html#decl-efc4d586b3026d3b2e49"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18893,7 +19090,12 @@
       "page": 51,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_Wfakeid",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Wneg.lean.html#decl-4c8c1200b8320055cc49"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18903,7 +19105,12 @@
       "page": 51,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_const3weak",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Const3.lean.html#decl-df35dfed5c661cfe712e"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18913,7 +19120,12 @@
       "page": 52,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_const3ratio",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Const3.lean.html#decl-d8ed663357d88a2178d9"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18923,7 +19135,12 @@
       "page": 52,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.cor_const3weakoptimal",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Const3.lean.html#decl-4a9542340da393c89010"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18943,7 +19160,12 @@
       "page": 53,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_Wnegidentity",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Wneg.lean.html#decl-e29593a76de2a1fd22a5"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18953,7 +19175,12 @@
       "page": 53,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_Wnegquad",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Wneg.lean.html#decl-24fe63c32443338c7b6e"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18963,7 +19190,12 @@
       "page": 53,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_Wnegpq",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Wneg.lean.html#decl-27199b8b555db6ea32fd"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18973,7 +19205,12 @@
       "page": 54,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.cor_Wnegm",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Wneg.lean.html#decl-e9c20470961803e02ed9"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -18983,7 +19220,12 @@
       "page": 54,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_Wneghigh",
+          "url": "code/source/lean/NumericalSemigroup/Paper15WnegHigh.lean.html#decl-0ed87dd442659a614c46"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19003,7 +19245,12 @@
       "page": 54,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.cor_Wnegq4",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Wneg.lean.html#decl-02cb77cf293ef5cd1ec4"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19013,7 +19260,12 @@
       "page": 55,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.def_lpfamily",
+          "url": "code/source/lean/NumericalSemigroup/Paper15LPFamily.lean.html#decl-441b2ade0c0b4f442778"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19023,7 +19275,12 @@
       "page": 55,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_lpfamily",
+          "url": "code/source/lean/NumericalSemigroup/Paper15LPFamilyFeasible.lean.html#decl-ce8c2db1669f17fbea7b"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19043,7 +19300,12 @@
       "page": 56,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_nonreal",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Nonreal.lean.html#decl-3d2132de462797ea19e3"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19053,7 +19315,12 @@
       "page": 56,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.lem_absorption",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Obstruction.lean.html#decl-53f40f369cb3ca2f9ebf"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19063,7 +19330,12 @@
       "page": 57,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.lem_level3",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Obstruction.lean.html#decl-a86faa681d4444afd559"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19073,7 +19345,12 @@
       "page": 57,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_level3capacity",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Level3Capacity.lean.html#decl-248cd85ab9e649282e4e"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19103,7 +19380,12 @@
       "page": 58,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.lem_bbj",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Perfect.lean.html#decl-6d81487769233d30da10"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19113,7 +19395,12 @@
       "page": 58,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_perfectbasis",
+          "url": "code/source/lean/NumericalSemigroup/Paper15PerfectBasis.lean.html#decl-98c546ace4a0fe0c3153"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19123,7 +19410,12 @@
       "page": 59,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_perfectpq",
+          "url": "code/source/lean/NumericalSemigroup/Paper15PerfectBasis.lean.html#decl-c260ce60f79b23e8a831"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19133,7 +19425,12 @@
       "page": 59,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_q4frontier",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-488d8068059c57fceead"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19143,7 +19440,12 @@
       "page": 59,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_q4L40",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-faff316309387ec6a079"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19203,7 +19505,12 @@
       "page": 61,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_cell642",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-50e84d53acf77eecc633"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19213,7 +19520,12 @@
       "page": 62,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_directsearch39",
+          "url": "code/source/lean/NumericalSemigroup/Paper15Direct.lean.html#decl-e343654f3fa14794adf3"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19243,7 +19555,12 @@
       "page": 63,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_frontierwalls12",
+          "url": "code/source/lean/NumericalSemigroup/Paper15WallsAudit.lean.html#decl-1f4d1aba04f4fc2e4b51"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19253,7 +19570,12 @@
       "page": 63,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.prop_topheavyaudit",
+          "url": "code/source/lean/NumericalSemigroup/Paper15WallsAudit.lean.html#decl-d7b442fba74829d02a09"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19263,7 +19585,12 @@
       "page": 64,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_cell440",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-7cee2c8275bb1c81cd61"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
@@ -19273,7 +19600,12 @@
       "page": 64,
       "slug": "wilf-topheavy-boundary",
       "pdf": "wilf-topheavy-boundary-v23.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper15.thm_cell539",
+          "url": "code/source/lean/NumericalSemigroup/Paper15FrontierTheorems.lean.html#decl-3c2958b0c00fdeaf209b"
+        }
+      ],
       "fallback": "code/wilf-topheavy-boundary/"
     },
     {
