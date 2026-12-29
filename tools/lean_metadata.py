@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1208
+EXPECTED_MODULE_COUNT = 1213
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -267,17 +267,19 @@ PAPER_ENTRY_RECORDS = {
         "exact": [
             f"lean/NumericalSemigroup/{name}.lean"
             for name in (
-                "Paper12AllQ", "Paper12BoolAsymptotics", "Paper12BoolBoundary", "Paper12BoolBridge",
-                "Paper12BoolClass", "Paper12BoolClassA", "Paper12BoolData", "Paper12BoolMaxM",
-                "Paper12BoolPackage", "Paper12BoolSmallN", "Paper12BoolSmallN4", "Paper12BoolSmallNUncond",
-                "Paper12BoolT", "Paper12BoolTable", "Paper12BoolTableData", "Paper12BoolTableFinal",
-                "Paper12BoolThreshold", "Paper12Boolean", "Paper12Boundary", "Paper12BoundaryGapB",
-                "Paper12Cap", "Paper12Chain", "Paper12Core", "Paper12Deep",
+                "Paper12AllQ", "Paper12BoolAsympEstimate", "Paper12BoolAsymptotics", "Paper12BoolBoundary",
+                "Paper12BoolBridge", "Paper12BoolClass", "Paper12BoolClassA", "Paper12BoolData",
+                "Paper12BoolMaxM", "Paper12BoolMaxW", "Paper12BoolPackage", "Paper12BoolSmallN",
+                "Paper12BoolSmallN4", "Paper12BoolSmallNUncond", "Paper12BoolT", "Paper12BoolTable",
+                "Paper12BoolTableData", "Paper12BoolTableFinal", "Paper12BoolThreshold", "Paper12Boolean",
+                "Paper12Boundary", "Paper12BoundaryGapB", "Paper12BoundaryII", "Paper12Cap",
+                "Paper12Chain", "Paper12Core", "Paper12Deep", "Paper12DeepSound",
                 "Paper12Depth1012", "Paper12Depth1315", "Paper12Farey", "Paper12HighLevel",
                 "Paper12Margin", "Paper12MarginLiteral", "Paper12Profile", "Paper12Recalled",
                 "Paper12Rhobound", "Paper12RhoboundCombined", "Paper12RhoboundII", "Paper12SupportCore",
-                "Paper12SupportFarey", "Paper12SupportMinima", "Paper12SupportRecycledWitnesses", "Paper12SupportWitnesses",
-                "Paper12ThresholdData", "Paper12TopLayer", "Paper12TypeWindow", "Paper12Window",
+                "Paper12SupportFarey", "Paper12SupportMinima", "Paper12SupportRecycledWitnesses",
+                "Paper12SupportWitnesses", "Paper12ThresholdCompact", "Paper12ThresholdData", "Paper12TopLayer",
+                "Paper12TypeWindow", "Paper12Window",
             )
         ],
         "source": "lean/README.md",
