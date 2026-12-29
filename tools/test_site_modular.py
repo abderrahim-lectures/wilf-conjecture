@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -79,6 +80,17 @@ class SiteModularTest(unittest.TestCase):
 
     def meta(self):
         return dict(re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]*)">', self.html))
+
+    def test_main_builds_lean_pages_before_publication(self):
+        calls = []
+        with mock.patch.object(make_site, "build_all", side_effect=lambda _repo: calls.append("lean")), \
+                mock.patch.object(make_site, "write_outputs", side_effect=lambda *_args: calls.append("publish")):
+            make_site.main()
+        self.assertEqual(calls, ["lean", "publish"])
+
+    def test_paper_source_links_use_published_github_files(self):
+        self.assertNotIn('href="paper/', self.html)
+        self.assertEqual(self.html.count("https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/paper/"), 33)
 
     def test_shim_exports(self):
         for name in PUBLIC_FUNCTIONS:

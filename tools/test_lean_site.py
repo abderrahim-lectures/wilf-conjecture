@@ -264,10 +264,9 @@ class LeanSiteTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             bad_slug._validate_overrides()
         bad_doc = PaperDocumentation(REPO)
-        bad_doc.overrides = {
-            "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.ell":
-                {"slug": "wilf-positioned-semigroups", "label": "lem:shift-criterion"}
-        }
+        bad_doc.overrides[
+            "lean/NumericalSemigroup/Paper29Core.lean::NumericalSemigroup.NS.ell"
+        ]["label"] = "lem:shift-criterion"
         with self.assertRaises(SystemExit):
             bad_doc._validate_overrides()
         missing_decl = PaperDocumentation(REPO)
@@ -377,6 +376,7 @@ class LeanSiteTest(unittest.TestCase):
         self.assertEqual(len(self.manifest["pages"]), 1802)
         self.assertEqual(self.manifest["cycles"], [])
         self.assertEqual(self.manifest["missing_declaration_anchors"], [])
+        self.assertEqual(self.manifest["unresolved_local_refs"], [])
         index_text = (REPO / "docs" / "proofs" / "index.html").read_text(encoding="utf-8")
         index_links = set(re.findall(r'href="([^"]+)"', index_text))
         source_cache = {}
@@ -454,10 +454,17 @@ class LeanSiteTest(unittest.TestCase):
 
         with self.assertRaises(SystemExit):
             _render_lean_field("lean/X.lean:NoSuch", FakeParser(), "node")
+        _markup, _refs, unresolved = _render_lean_field("NoSuch.lean:foo;bar", FakeParser(), "node")
+        self.assertEqual([entry["raw"] for entry in unresolved], ["NoSuch.lean:foo", "bar"])
+        class AmbiguousParser:
+            sources = {"a/X.lean": {"declarations": {}}, "b/X.lean": {"declarations": {}}}
+        _markup, _refs, unresolved = _render_lean_field("X.lean:foo", AmbiguousParser(), "node")
+        self.assertEqual([entry["raw"] for entry in unresolved], ["X.lean:foo"])
 
     def test_generator_has_no_workspace_paths(self):
-        for name in ("lean_metadata.py", "lean_parser.py", "lean_html.py", "lean_notes.py",
-                     "paper_docs.py", "lean_code.py", "proof_pages.py", "check_source_pages.py"):
+        for name in ("make_site.py", "publish.py", "home_page.py", "site_assets.py", "pdf_assets.py",
+                     "build_paper_items.py", "lean_metadata.py", "lean_parser.py", "lean_html.py",
+                     "lean_notes.py", "paper_docs.py", "lean_code.py", "proof_pages.py", "check_source_pages.py"):
             text = (TOOLS / name).read_text(encoding="utf-8")
             self.assertNotIn("/tmp/", text, name)
             self.assertNotIn("/home/", text, name)
@@ -493,8 +500,11 @@ class LeanSiteTest(unittest.TestCase):
             descriptions.append(description)
             metadata = schemas(text)
             types = {item.get("@type") for item in metadata}
-            self.assertIn("WebPage", types, rel)
+            self.assertTrue(types & {"WebPage", "CollectionPage"}, rel)
             self.assertIn("BreadcrumbList", types, rel)
+            if rel == "code/index.html" or (rel.startswith("code/") and rel.endswith("/index.html")
+                                             and not rel.startswith("code/source/")):
+                self.assertIn("CollectionPage", types, rel)
             if rel.startswith("code/source/"):
                 self.assertEqual(len(re.findall(r"<h1>.*?</h1>", text, re.S)), 1, rel)
                 code = [item for item in metadata if item.get("@type") == "SoftwareSourceCode"]

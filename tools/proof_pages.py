@@ -98,15 +98,18 @@ def _render_lean_field(lean_text, parser, node_id):
     rendered = []
     local_refs = []
     unresolved = []
+    unresolved_file = None
     for segment in [part.strip() for part in lean_text.split(";") if part.strip()]:
         match = re.match(r"^([^\s;]+\.lean):(.*)$", segment)
         if match:
             path, rest = match.group(1), match.group(2).strip()
+            unresolved_file = None
             file_rel = _resolve_file(path, current, sources)
             if file_rel is None:
                 rendered.append(esc(segment))
-                if "/" in path and not path.startswith(("Mathlib", "TauCeti", "Init", "Lean", "Std", "Batteries")):
+                if not path.startswith(("Mathlib", "TauCeti", "Init", "Lean", "Std", "Batteries")):
                     unresolved.append({"node": node_id, "path": path, "raw": segment})
+                    unresolved_file = path
                 current = None
                 prefix = ""
                 continue
@@ -153,6 +156,10 @@ def _render_lean_field(lean_text, parser, node_id):
                 "anchor": anchor,
                 "url": f"code/source/{current}.html#{anchor}",
             })
+            continue
+        if unresolved_file and re.fullmatch(r"[A-Za-z_][\w'.!]*", segment):
+            unresolved.append({"node": node_id, "path": unresolved_file, "raw": segment})
+            rendered.append(esc(segment))
             continue
         rendered.append(esc(segment))
     return "; ".join(rendered), local_refs, unresolved

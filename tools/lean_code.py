@@ -222,7 +222,7 @@ class LeanCodeSite(LeanSourceIndex):
             for index, relative in enumerate(files, 1)
         ]
         schemas = [
-            {"@type": "WebPage", "@id": canonical, "url": canonical, "name": title,
+            {"@type": "CollectionPage", "@id": canonical, "url": canonical, "name": title,
              "description": description, "isPartOf": {"@id": SITE_URL + "#website"},
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(files),
                             "itemListElement": module_items},
@@ -300,7 +300,7 @@ class LeanCodeSite(LeanSourceIndex):
         )
         crumbs = [("Home", SITE_URL), ("All Lean sources", canonical)]
         schemas = [
-            {"@type": "WebPage", "@id": canonical, "url": canonical, "name": title,
+            {"@type": "CollectionPage", "@id": canonical, "url": canonical, "name": title,
              "description": description, "isPartOf": {"@id": SITE_URL + "#website"},
              "breadcrumb": {"@id": canonical + "#breadcrumb"}},
             schema_breadcrumbs(crumbs),

@@ -181,7 +181,8 @@ def build_page(papers, stats, cache):
             f'data-title="{esc(plain)}" aria-label="Open PDF: {esc(plain)}">PDF</a> · '
             f'<a class="lean-code-link" href="code/{esc(p["slug"])}/" '
             f'aria-label="Read Lean code: {esc(plain)}">Lean code</a> · '
-            f'<a href="paper/{esc(p["slug"])}.tex">source</a></li>')
+            f'<a href="https://github.com/abderrahim-lectures/wilf-conjecture/blob/main/paper/{esc(p["slug"])}.tex" '
+            f'target="_blank" rel="noopener" aria-label="Read LaTeX source: {esc(plain)}">source</a></li>')
     papers_html = '<ul class="paper-list">' + "".join(paper_items) + '</ul>'
     formalization_summary = (
         f'<p class="sec-sub">Lean formalization status: '

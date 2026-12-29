@@ -54,7 +54,10 @@ class PaperDocumentation:
             self.overrides = json.loads(override_path.read_text(encoding="utf-8"))
             if not isinstance(self.overrides, dict):
                 raise SystemExit("paper-docs: paper-declarations.json must hold an object")
-        self._registered_overrides = dict(self.overrides)
+        evidence_path = self.repo / "tools" / "formalization-evidence.json"
+        self.evidence = json.loads(evidence_path.read_text(encoding="utf-8")) if evidence_path.is_file() else {}
+        if not isinstance(self.evidence, dict):
+            raise SystemExit("paper-docs: formalization-evidence.json must hold an object")
         self._validate_overrides()
         self._sources = {}
         self.entry_owners = {}
@@ -82,6 +85,29 @@ class PaperDocumentation:
             if not isinstance(item.get("page"), int) or item["page"] < 1:
                 raise SystemExit(f"paper-docs: invalid item page {slug}:{label}")
 
+    @staticmethod
+    def _doc_mentions_name(line, full):
+        parts = full.split(".")
+        names = {full, parts[-1]}
+        for size in (2, 3):
+            if len(parts) >= size:
+                names.add(".".join(parts[-size:]))
+        for name in names:
+            if re.search(r"(?<![A-Za-z0-9_.])" + re.escape(name) + r"(?![A-Za-z0-9_])", line):
+                return True
+        for token in re.findall(r"[A-Za-z_][\w'.!]*(?:/[A-Za-z_][\w'.!]*)+", line):
+            slash = token.split("/")
+            base = slash[0].rsplit(".", 1)[-1]
+            stem = base.rsplit("_", 1)[0] if "_" in base else ""
+            for part in slash[1:]:
+                candidates = [part, base + "_" + part]
+                if stem:
+                    candidates.append(stem + "_" + part)
+                if any(full == candidate or full.endswith("." + candidate)
+                       for candidate in candidates):
+                    return True
+        return False
+
     def _validate_overrides(self):
         for key, override in self.overrides.items():
             if "::" not in key or not isinstance(override, dict):
@@ -90,8 +116,12 @@ class PaperDocumentation:
             slug, label = override.get("slug"), override.get("label")
             if (slug, label) not in self._items:
                 raise SystemExit(f"paper-docs: invalid override item {key}")
-            if self._registered_overrides.get(key) != override:
-                raise SystemExit(f"paper-docs: override differs from the checked-in mapping record: {key}")
+            evidence = self.evidence.get(key)
+            if not isinstance(evidence, dict) or not isinstance(evidence.get("text"), str):
+                raise SystemExit(f"paper-docs: no independent evidence for {key}")
+            pattern = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(label) + r"(?![A-Za-z0-9_-])")
+            if not pattern.search(evidence["text"]) or not self._doc_mentions_name(evidence["text"], full):
+                raise SystemExit(f"paper-docs: evidence does not support {key}")
         for key, override in self.overrides.items():
             if "note" in override and not isinstance(override["note"], str):
                 raise SystemExit(f"paper-docs: invalid override note {key}")
