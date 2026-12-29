@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1226
+EXPECTED_MODULE_COUNT = 1291
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -279,6 +279,25 @@ PAPER_ENTRY_RECORDS = {
             for name in (
                 "Paper14Concentrated", "Paper14Core", "Paper14Hilbert",
                 "Paper14Macaulay", "Paper14PaperRoute",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-topheavy-boundary": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper15", "Paper15Additive", "Paper15AdditiveBounds", "Paper15AdditiveExclude", "Paper15AdditiveSemantics", "Paper15Admissibility",
+                "Paper15Capacity", "Paper15ClassificationBridges", "Paper15ConcentratedAll", "Paper15ConcentratedLemmas", "Paper15Conditions", "Paper15Const3",
+                "Paper15Const3Construction", "Paper15Core", "Paper15Direct", "Paper15Finite", "Paper15Formal", "Paper15Freezing",
+                "Paper15Frontier", "Paper15Frontier710", "Paper15FrontierCapacity", "Paper15FrontierTheorems", "Paper15GeneralKReduction", "Paper15Golomb",
+                "Paper15K4NoNearMiss", "Paper15K4OffsetCounterexample", "Paper15K4Witness", "Paper15K4WitnessData", "Paper15K7Translation", "Paper15K9Reduction",
+                "Paper15LP", "Paper15LPArithmetic", "Paper15LPBridges", "Paper15LPFamily", "Paper15LPFamilyFeasible", "Paper15LPFeasible",
+                "Paper15LPSemantic", "Paper15Level3Capacity", "Paper15Nonreal", "Paper15Obstruction", "Paper15Perfect", "Paper15PerfectBasis",
+                "Paper15Recalled", "Paper15Rows", "Paper15Saturation", "Paper15Search", "Paper15SharpCap", "Paper15SigmaLP",
+                "Paper15Signatures", "Paper15TopLevel", "Paper15Translation", "Paper15TruncChain", "Paper15TypeCapacity", "Paper15TypeIBridge",
+                "Paper15TypeICombinatorics", "Paper15TypeICore", "Paper15TypeIGreedy", "Paper15TypeITripleBound", "Paper15TypeIWindow", "Paper15Uniform",
+                "Paper15WallBridges", "Paper15WallsAudit", "Paper15WeakConstruction", "Paper15Wneg", "Paper15WnegHigh",
             )
         ],
         "source": "lean/README.md",
