@@ -680,14 +680,25 @@ class SiteBrowserTest(unittest.TestCase):
                 overlaps = page.evaluate(
                     "() => { const collides = (a, b) => !(a.right <= b.left || b.right <= a.left || "
                     "a.bottom <= b.top || b.bottom <= a.top); "
-                    "const labels = [...document.querySelectorAll('.supporting-declaration,.paper-item-links')];"
-                    " const others = [...document.querySelectorAll('.line-text,.declaration-note,.lean-reading,.line-number,.paper-item-links')];"
-                    " return labels.flatMap(label => { const rect = label.getBoundingClientRect();"
-                    " return others.filter(other => other !== label && collides(rect, other.getBoundingClientRect()))"
+                    "const rects = element => { const range = document.createRange(); "
+                    "range.selectNodeContents(element); return [...range.getClientRects()]; }; "
+                    "const labels = [...document.querySelectorAll('.supporting-declaration,.paper-item-links,.declaration-note,.lean-reading')];"
+                    " const others = [...document.querySelectorAll('.line-text,.declaration-note,.lean-reading,.line-number,.paper-item-links,.supporting-declaration')];"
+                    " return labels.flatMap(label => rects(label).flatMap(rect => "
+                    "others.filter(other => other !== label && rects(other).some(otherRect => collides(rect, otherRect)))"
                     ".map(other => ({line: label.closest('.code-line').id, label: rect.toJSON(),"
-                    " otherClass: other.className, other: other.getBoundingClientRect().toJSON()})); }); }"
+                    " otherClass: other.className})))); }"
+                )
+                outside = page.evaluate(
+                    "() => { const bounds = document.querySelector('pre.source-code').getBoundingClientRect(); "
+                    "const labels = [...document.querySelectorAll('.supporting-declaration,.paper-item-links,.declaration-note,.lean-reading')];"
+                    "return labels.flatMap(element => { const range = document.createRange(); "
+                    "range.selectNodeContents(element); return [...range.getClientRects()]"
+                    ".filter(rect => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)"
+                    ".map(rect => ({line: element.closest('.code-line').id, className: element.className})); }); }"
                 )
                 self.assertEqual(overlaps, [])
+                self.assertEqual(outside, [])
                 self.assertEqual(errors, [])
                 context.close()
 

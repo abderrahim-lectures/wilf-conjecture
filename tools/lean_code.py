@@ -116,7 +116,8 @@ class LeanCodeSite(LeanSourceIndex):
         note = self.documentation.note_for(relative, full, items)
         note_html = f' — <span class="declaration-note">{esc(note)}</span>'
         if not items:
-            return '<span class="supporting-declaration">supporting declaration</span>' + note_html, False
+            label = '<span class="supporting-declaration">supporting declaration</span>'
+            return f'<span class="declaration-annotation">{label}{note_html}</span>', False
         links = []
         for item in items:
             href = self.documentation.pdf_href(relative, item)
@@ -126,7 +127,8 @@ class LeanCodeSite(LeanSourceIndex):
                 f'aria-label="{esc(full)} corresponds to {esc(text)}" '
                 f'title="{esc(item["slug"])} · {esc(item["label"])}">{esc(text)}</a>'
             )
-        return '<span class="paper-item-links">Paper: ' + " · ".join(links) + "</span>" + note_html, True
+        label = '<span class="paper-item-links">Paper: ' + " · ".join(links) + "</span>"
+        return f'<span class="declaration-annotation">{label}{note_html}</span>', True
 
     def _source_url(self, relative):
         return SITE_URL + "code/source/" + relative + ".html"
@@ -168,7 +170,8 @@ class LeanCodeSite(LeanSourceIndex):
                 f'<span class="decl-anchor" id="{anchor}"></span>' for anchor in anchors[number]
             )
             reading = reading_for_line(code_lines[number - 1])
-            reading_html = f' — <span class="lean-reading">{esc(reading)}</span>' if reading else ""
+            reading_html = (f'<span class="declaration-annotation"> — '
+                            f'<span class="lean-reading">{esc(reading)}</span></span>') if reading else ""
             lines.append(
                 f'<span class="code-line" id="L{number}">{marker}'
                 f'<a class="line-number" href="#L{number}" aria-label="Line {number}">{number}</a>'
