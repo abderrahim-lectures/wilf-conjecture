@@ -8082,7 +8082,12 @@
       "page": 47,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolClassM.lem_boolmaxW",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolMaxW.lean.html#decl-b2b3ba19b92b18acd9ad"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
