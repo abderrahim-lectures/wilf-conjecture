@@ -7034,7 +7034,16 @@
       "page": 5,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12Depth1012.lem_deletion",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Depth1012.lean.html#decl-8917e93f2b5d32d288a3"
+        },
+        {
+          "name": "NumericalSemigroup.Paper12.lem_deletion",
+          "url": "code/source/lean/NumericalSemigroup/Paper12TopLayer.lean.html#decl-211fa7d1f9f532bdcfca"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7044,7 +7053,16 @@
       "page": 6,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12Depth1012.lem_transferbounds",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Depth1012.lean.html#decl-1af6293a714c1572e870"
+        },
+        {
+          "name": "NumericalSemigroup.Paper12.lem_transferbounds",
+          "url": "code/source/lean/NumericalSemigroup/Paper12TopLayer.lean.html#decl-293ffeebad35089f6736"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7054,7 +7072,16 @@
       "page": 6,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12Depth1012.thm_toplayer",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Depth1012.lean.html#decl-ab4f968207182339a9cd"
+        },
+        {
+          "name": "NumericalSemigroup.Paper12.thm_toplayer",
+          "url": "code/source/lean/NumericalSemigroup/Paper12TopLayer.lean.html#decl-1c96d7682e5ecc263686"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7124,7 +7151,16 @@
       "page": 10,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12Depth1012.lem_window",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Depth1012.lean.html#decl-8aefb311799a6783c024"
+        },
+        {
+          "name": "NumericalSemigroup.Paper12.lem_window",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Window.lean.html#decl-649fa8b2003c75a56ad8"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7194,7 +7230,12 @@
       "page": 13,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.TypeWindow.thm_typewindow",
+          "url": "code/source/lean/NumericalSemigroup/Paper12TypeWindow.lean.html#decl-76b96fee44ce45d87643"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7204,7 +7245,12 @@
       "page": 14,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.TypeWindow.thm_domination",
+          "url": "code/source/lean/NumericalSemigroup/Paper12TypeWindow.lean.html#decl-f55af42c78a3896e81f2"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7224,7 +7270,12 @@
       "page": 14,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.thm_highlevel",
+          "url": "code/source/lean/NumericalSemigroup/Paper12HighLevel.lean.html#decl-962443dbf5eaac12d337"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7314,7 +7365,20 @@
       "page": 17,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_rhobound_i",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Rhobound.lean.html#decl-e9024077bfa82433c8bf"
+        },
+        {
+          "name": "NumericalSemigroup.Paper12.lem_rhobound",
+          "url": "code/source/lean/NumericalSemigroup/Paper12RhoboundCombined.lean.html#decl-5c4817c65a0f772f3dbf"
+        },
+        {
+          "name": "NumericalSemigroup.Paper12.lem_rhobound_ii",
+          "url": "code/source/lean/NumericalSemigroup/Paper12RhoboundII.lean.html#decl-34fc92300e91e6fc4bf1"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7384,7 +7448,12 @@
       "page": 21,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12GapB.lem_boundaryvalues",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoundaryGapB.lean.html#decl-cc2ef1b42356e201c703"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7414,7 +7483,12 @@
       "page": 22,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.thm_qboundary",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boundary.lean.html#decl-6ce47f8b2403fa14fd24"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7444,7 +7518,12 @@
       "page": 23,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.CapArray",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Cap.lean.html#decl-8a0b90edf6e48b620bbc"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7454,7 +7533,12 @@
       "page": 23,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_capsound",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Cap.lean.html#decl-6c06ce467e1147c40db6"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7464,7 +7548,12 @@
       "page": 23,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_capdefect",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Cap.lean.html#decl-ffda40cbd453d2f0d831"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7474,7 +7563,12 @@
       "page": 24,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.CapCertificate",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Cap.lean.html#decl-583573c7eb1385a942ed"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7484,7 +7578,12 @@
       "page": 24,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_capcert",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Cap.lean.html#decl-397bc3ea2c7dd134d8e6"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7684,7 +7783,16 @@
       "page": 32,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_chain_order_and_caps",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Cap.lean.html#decl-4577aeb50bdb529ccc63"
+        },
+        {
+          "name": "NumericalSemigroup.Paper12.lem_chain",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Chain.lean.html#decl-1b95736f5dd464d6b101"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7694,7 +7802,12 @@
       "page": 33,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.thm_chainbound",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Cap.lean.html#decl-e96a05856ae4d44d6dc5"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7714,7 +7827,12 @@
       "page": 34,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.thm_margin",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Margin.lean.html#decl-6fbc0ffca0aca6f90baa"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7844,7 +7962,12 @@
       "page": 44,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_boolident",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-6eb2cb94a97257809409"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7854,7 +7977,12 @@
       "page": 44,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_boolmaxF",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-dbbf40407550c3c284fd"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7864,7 +7992,12 @@
       "page": 45,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_boolminB",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-6b5f19cf7ed810028950"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7874,7 +8007,12 @@
       "page": 45,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_booldeltaQ",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-f96097e44aefb0b7de11"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7884,7 +8022,12 @@
       "page": 45,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolClassA.thm_boolinterval",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolClassA.lean.html#decl-a2bff51675050f73aca9"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7894,7 +8037,12 @@
       "page": 46,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.thm_boollarge",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-fa90a5da0187a6f30280"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7904,7 +8052,12 @@
       "page": 46,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_boolreduce",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-035f0f6b0522a4f24c1d"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7914,7 +8067,12 @@
       "page": 46,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolClassM.lem_boolmaxM",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolMaxM.lean.html#decl-91134f0baa2afa7dec65"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7934,7 +8092,12 @@
       "page": 48,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolThreshold.thm_boolthreshold",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolThreshold.lean.html#decl-6c65f7712a3abfcdabb8"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7964,7 +8127,12 @@
       "page": 49,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.thm_boolnq",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-fca9c3499cebdade6eb7"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7974,7 +8142,12 @@
       "page": 49,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolClassA.thm_boolnq1",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolClassA.lean.html#decl-4fe8c02f8be3814798f0"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -7984,7 +8157,12 @@
       "page": 49,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.thm_booln2",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-b93b324ffc407c6849ff"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -8004,7 +8182,12 @@
       "page": 51,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolSmallN.thm_boolsmalln",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolSmallNUncond.lean.html#decl-42a34873cc13a1a4a326"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -8014,7 +8197,12 @@
       "page": 51,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolClassA.lem_boolT",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolT.lean.html#decl-96c0d3065a97f2904f7e"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -8024,7 +8212,12 @@
       "page": 52,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12.lem_boolS",
+          "url": "code/source/lean/NumericalSemigroup/Paper12Boolean.lean.html#decl-68d4e4b0feea5017b2fd"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -8034,7 +8227,12 @@
       "page": 53,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolClass.thm_boolclass",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolClass.lean.html#decl-3cba220063e2093e7946"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
@@ -8054,7 +8252,12 @@
       "page": 54,
       "slug": "wilf-depth10-threshold",
       "pdf": "wilf-depth10-threshold-v20.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper12BoolClass.cor_boolstrip",
+          "url": "code/source/lean/NumericalSemigroup/Paper12BoolClass.lean.html#decl-8cbee0ef67c28364a52a"
+        }
+      ],
       "fallback": "code/wilf-depth10-threshold/"
     },
     {
