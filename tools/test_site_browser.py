@@ -671,6 +671,25 @@ class SiteBrowserTest(unittest.TestCase):
             page.locator("#pdf-close").click()
         self.assertEqual(errors, [])
         context.close()
+    def test_supporting_declaration_text_does_not_overlap_code(self):
+        for label, viewport in VIEWPORTS:
+            with self.subTest(viewport=label):
+                context = self.browser.new_context(viewport=viewport)
+                page, errors = self.new_page(context)
+                page.goto(self.base + "/code/source/lean/NumericalSemigroup/Paper6Corrected.lean.html")
+                overlaps = page.evaluate(
+                    "() => { const collides = (a, b) => !(a.right <= b.left || b.right <= a.left || "
+                    "a.bottom <= b.top || b.bottom <= a.top); "
+                    "const labels = [...document.querySelectorAll('.supporting-declaration,.paper-item-links')];"
+                    " const others = [...document.querySelectorAll('.line-text,.declaration-note,.lean-reading,.line-number,.paper-item-links')];"
+                    " return labels.flatMap(label => { const rect = label.getBoundingClientRect();"
+                    " return others.filter(other => other !== label && collides(rect, other.getBoundingClientRect()))"
+                    ".map(other => ({line: label.closest('.code-line').id, label: rect.toJSON(),"
+                    " otherClass: other.className, other: other.getBoundingClientRect().toJSON()})); }); }"
+                )
+                self.assertEqual(overlaps, [])
+                self.assertEqual(errors, [])
+                context.close()
 
 
 if __name__ == "__main__":
