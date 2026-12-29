@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1291
+EXPECTED_MODULE_COUNT = 1358
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -298,6 +298,26 @@ PAPER_ENTRY_RECORDS = {
                 "Paper15Signatures", "Paper15TopLevel", "Paper15Translation", "Paper15TruncChain", "Paper15TypeCapacity", "Paper15TypeIBridge",
                 "Paper15TypeICombinatorics", "Paper15TypeICore", "Paper15TypeIGreedy", "Paper15TypeITripleBound", "Paper15TypeIWindow", "Paper15Uniform",
                 "Paper15WallBridges", "Paper15WallsAudit", "Paper15WeakConstruction", "Paper15Wneg", "Paper15WnegHigh",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-apery-incidence-algebra": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper16Bridge", "Paper16Core", "Paper16DepthTwoDict", "Paper16DepthTwoGeneral", "Paper16DepthTwoLabels", "Paper16FamilyLabels",
+                "Paper16FamilyLabels2", "Paper16General", "Paper16GraphBounds", "Paper16GraphLabels", "Paper16GraphSimple", "Paper16Hall",
+                "Paper16HeightLabel", "Paper16HeightTwo", "Paper16HeightTwoGeneral", "Paper16Labels", "Paper16M1Adjoined", "Paper16M1FinitePoset",
+                "Paper16M2AperyHilbert", "Paper16M2AperyMatrix", "Paper16M2AperyMobius", "Paper16M2AperyPoset", "Paper16M2IncidenceOrderIso", "Paper16M3EliahouGraph",
+                "Paper16M3IndexCounting", "Paper16M3SchurPair", "Paper16M3TypeOne", "Paper16M4AperyPoset", "Paper16M4Chain", "Paper16M4DepthTwoCore",
+                "Paper16M4DepthTwoMobius", "Paper16M4DepthTwoNS", "Paper16M4DepthTwoW0", "Paper16M4Family", "Paper16M4FamilyCount", "Paper16M4Witnesses",
+                "Paper16M5AperyMoments", "Paper16M5Convexity", "Paper16M5Counterexamples", "Paper16M5Gaps", "Paper16M5MomentExpansion", "Paper16M5Moments",
+                "Paper16M5MuBound", "Paper16M5VerticesBase", "Paper16M6ConstantTerm", "Paper16M6Depth3", "Paper16M6N2", "Paper16M6Nonmonotone",
+                "Paper16M6Q3Counterexample", "Paper16M6Unitary", "Paper16M7CycleRankRefuted", "Paper16M7MobiusSequence", "Paper16M7Realisability", "Paper16M7Unbounded",
+                "Paper16M8Finite", "Paper16Marashdeh", "Paper16Maximal", "Paper16Minimal", "Paper16MobiusCore", "Paper16MomentLabels",
+                "Paper16MuBoundLabel", "Paper16Poset", "Paper16QEquiv", "Paper16Recalled", "Paper16Sec6", "Paper16Structure",
+                "Paper16Vertices",
             )
         ],
         "source": "lean/README.md",
