@@ -5527,7 +5527,12 @@
       "page": 4,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_kliem",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-da985a24a8c33ad17f03"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5537,7 +5542,12 @@
       "page": 4,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_sparseall",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-67cd42da4d3c387d0d5e"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5547,7 +5557,12 @@
       "page": 4,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_eliahou",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-6f67d287905e0c7a228a"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5557,7 +5572,12 @@
       "page": 4,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_svorayn4",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-b4dd51368537f8b33382"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5567,7 +5587,12 @@
       "page": 5,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_charging",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Carry.lean.html#decl-709611bc5bdae0283571"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5577,7 +5602,12 @@
       "page": 5,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_largedir",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Carry.lean.html#decl-225354ba6cc6066f6254"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5587,7 +5617,12 @@
       "page": 5,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_carrycharging",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Carry.lean.html#decl-0db7f058f335bef27adf"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5617,7 +5652,24 @@
       "page": 6,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_deficitidentity",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-fd40cf62173d4142c0c4"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.lem_deficitidentity_bound",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-693c3c847bd59d2e4dd1"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.lem_deficitidentity_eta",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-e84969d0cfcd5f1cc496"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21M2.lem_deficitidentity",
+          "url": "code/source/lean/NumericalSemigroup/Paper21M2Algebra.lean.html#decl-179a9560aedacb39be3b"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5627,7 +5679,16 @@
       "page": 6,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21M2.lem_partner",
+          "url": "code/source/lean/NumericalSemigroup/Paper21M2Partner.lean.html#decl-8aee8897b88ad3d3b0c3"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.lem_partner",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-79663d8811fdfdd2e768"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5637,7 +5698,12 @@
       "page": 7,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_casebound",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-5a1d20e50c7ce1a2ea3c"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5657,7 +5723,12 @@
       "page": 7,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_extension",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-8c91c4ab153be5e78992"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5677,7 +5748,12 @@
       "page": 8,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.cor_domcor",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-0adbbdd16f008c41dcff"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5687,7 +5763,12 @@
       "page": 8,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21M2.lem_selfpair",
+          "url": "code/source/lean/NumericalSemigroup/Paper21M2Algebra.lean.html#decl-0ea7a09df90fd37538b3"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5697,7 +5778,16 @@
       "page": 8,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21M2.lem_involution",
+          "url": "code/source/lean/NumericalSemigroup/Paper21M2Algebra.lean.html#decl-269768fd668274668ee5"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.lem_involution",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-3ca7f5e80dbca6ce2b63"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5707,7 +5797,12 @@
       "page": 8,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_sourcepair",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-12d5ca3afb68f8544357"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5717,7 +5812,12 @@
       "page": 9,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_order3",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-72a5dc5ae8e3f1d556c7"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5727,7 +5827,12 @@
       "page": 9,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_sparse3q7",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-2d6cf5c4826b6dfc8f07"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5737,7 +5842,12 @@
       "page": 11,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_sparse3q17",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-783fee12d032ed6bd432"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5747,7 +5857,12 @@
       "page": 12,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_sparse3q26",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-3fe39afa6565577d20be"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5757,7 +5872,12 @@
       "page": 13,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_t8independent",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-d0e00f80480957c28016"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5767,7 +5887,12 @@
       "page": 13,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_parity",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-0c6aa78c1b45d1485670"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5777,7 +5902,12 @@
       "page": 14,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_cyclebound",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-a94ff78cffdd8af959a3"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5787,7 +5917,12 @@
       "page": 14,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_k2dhkill",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-5cbbf6a9a239d579155a"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5797,7 +5932,12 @@
       "page": 14,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_unifsparse",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-3ace8e4cbe1d6113296e"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5807,7 +5947,12 @@
       "page": 14,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_sparse3q34",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-e8c373863fad7c450d5d"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5817,7 +5962,12 @@
       "page": 16,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_t35order3",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-f49a8aaef84f5ef4e545"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5827,7 +5977,12 @@
       "page": 16,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_t35involution",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-b11d8475fad843b270b1"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5837,7 +5992,12 @@
       "page": 16,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_t35oddset",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-466019987da8485e2fdb"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5847,7 +6007,12 @@
       "page": 17,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_sparse3q35",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-e9502b6132d70b62ef9f"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5857,7 +6022,12 @@
       "page": 18,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_concentratedn3",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-a2c4511fddb80c7550ef"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5867,7 +6037,12 @@
       "page": 19,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.cor_n3boundary",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-f092b3639a93ca38d83c"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5877,7 +6052,12 @@
       "page": 19,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_decomp",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-de80852f146ce1368f0b"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5887,7 +6067,12 @@
       "page": 19,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_finitereduction",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-b3f5429a9ad1aa25c607"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5897,7 +6082,12 @@
       "page": 20,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_families",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-36f3c160e3d22aba2c53"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5907,7 +6097,12 @@
       "page": 22,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_cistodrop",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-451bcf33a02bec4f8716"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5917,7 +6112,12 @@
       "page": 24,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_cistoHltm",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-3023d399c59edc8e0cc8"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5927,7 +6127,12 @@
       "page": 24,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_cistoW",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-5b9fc2d7059033edeb9c"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5937,7 +6142,12 @@
       "page": 24,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.cor_cistoEquality",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-ac2a6a5b139534cd0363"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5947,7 +6157,12 @@
       "page": 24,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_cistoSmallGen",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-7b80a60721612d982822"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5957,7 +6172,12 @@
       "page": 25,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.rem_cistoCorrection",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Concentrated.lean.html#decl-289d1cb85c4d3150a091"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5967,7 +6187,12 @@
       "page": 25,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_multbound",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-03b96ea4bd5d3ead5c5c"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5987,7 +6212,12 @@
       "page": 26,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_duality",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-3202d919adbb8833dc99"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -5997,7 +6227,12 @@
       "page": 26,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_reflection",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-0aa4c9e93799b5c4bc63"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6007,7 +6242,12 @@
       "page": 26,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.cor_dualityW",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-e7d396e5ffdf5203207b"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6037,7 +6277,12 @@
       "page": 27,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.rem_refutations",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-cb5f34491ac8b6835c24"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6047,7 +6292,12 @@
       "page": 27,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_conj4proved",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-65e34b88ff950d4c52e7"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6057,7 +6307,12 @@
       "page": 28,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_eq61families",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-20bf1ebbf2fef5f34311"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6067,7 +6322,12 @@
       "page": 28,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pfbound",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Core.lean.html#decl-2db6a661b74457d05388"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6077,7 +6337,12 @@
       "page": 28,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pfsmall",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-513bcf8572cf5b071272"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6087,7 +6352,12 @@
       "page": 29,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_aSbound",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-f97d125e11f4edccfc39"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6097,7 +6367,12 @@
       "page": 29,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_aStype",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-6663c53c0adfcc7863c6"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6107,7 +6382,12 @@
       "page": 29,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.cor_aSnonSymmetric",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-730fa36d5b3c121bef8f"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6127,7 +6407,12 @@
       "page": 30,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_aSwilf",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-8a7d93ad9e499ab0b769"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6137,7 +6422,12 @@
       "page": 30,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_asEquality",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Duality.lean.html#decl-6ba23bd59d39cf52479d"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6147,7 +6437,12 @@
       "page": 30,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_capacities",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-82ba342947836038b36a"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6157,7 +6452,12 @@
       "page": 31,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_refinedmatch",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-d71e9bc04c4ee78b2bf6"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6167,7 +6467,12 @@
       "page": 31,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pqcriterion",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-0f2c5a3a2c054e71f69f"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6177,7 +6482,12 @@
       "page": 32,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_topheavydelta",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-47956c884eedabaf21cf"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6187,7 +6497,12 @@
       "page": 32,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pq1frontier",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-a1a771866f7e64b83842"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6197,7 +6512,12 @@
       "page": 33,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pq9frontier46",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-978d64b68cce8fd6e1be"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6207,7 +6527,12 @@
       "page": 34,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pq9frontier48",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-d3e6a65a85e4ad7c155d"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6217,7 +6542,12 @@
       "page": 34,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pq9frontier50",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-a2da00c3428ccca82d9e"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6227,7 +6557,12 @@
       "page": 35,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_nonreal",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-9844d074dd9a0ef712b4"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6237,7 +6572,12 @@
       "page": 35,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_kdc",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-a14dc335ec3e641f4eaa"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6247,7 +6587,12 @@
       "page": 36,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_region",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-d86e6a0102a7c43ca7fe"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6257,7 +6602,12 @@
       "page": 36,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_selector",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-a772ab08005c2f18d2b5"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6267,7 +6617,12 @@
       "page": 37,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_pq9frontier52",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-9443ca0ff10929472967"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6277,7 +6632,12 @@
       "page": 37,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_levelclosure",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-e465632b254d680746a8"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6287,7 +6647,12 @@
       "page": 37,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_cumkneser",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-3e6a1356f6853745dc4f"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6297,7 +6662,12 @@
       "page": 37,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_reflectiondual",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-3f635d29d91eefda3348"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6307,7 +6677,12 @@
       "page": 38,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_barriers",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-3f431fb4c1a0104de34d"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6317,7 +6692,12 @@
       "page": 38,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_pq9filter43",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-029e878e798132fd630c"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6327,7 +6707,12 @@
       "page": 39,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_pq9filter44",
+          "url": "code/source/lean/NumericalSemigroup/Paper21PQ1.lean.html#decl-0524018facb012330464"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6337,7 +6722,12 @@
       "page": 39,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_kSlashLq2",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-e05f6d7a95d0bd472469"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6347,7 +6737,12 @@
       "page": 39,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_kSlashLq3",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-21716b975c469d37bb84"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6357,7 +6752,12 @@
       "page": 39,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_kSlashLsharp",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-38405eb5b316fbc9b10a"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6367,7 +6767,12 @@
       "page": 40,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_localLI",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-4d7cb2bfece15d01989a"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6377,7 +6782,12 @@
       "page": 40,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_ballot34",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-1e86d8b6d416ef8b0d2e"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6387,7 +6797,12 @@
       "page": 41,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_aggrefute",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-7e21a3b63ac35c169be5"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6397,7 +6812,12 @@
       "page": 41,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_kbhall",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-3918a02510a0f8cb98de"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6407,7 +6827,12 @@
       "page": 41,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_hrank3",
+          "url": "code/source/lean/NumericalSemigroup/Paper21KLE.lean.html#decl-ea1c6284819050fbf15d"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6417,7 +6842,12 @@
       "page": 42,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_sparse3q36",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-367469eadbc37e18301b"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6427,7 +6857,12 @@
       "page": 42,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_q9L54",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-f09c9c917d19435808e5"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6437,7 +6872,12 @@
       "page": 43,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.rem_cd7erratum",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-89ce8c73dbffebcf8581"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6447,7 +6887,12 @@
       "page": 43,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.rem_cd7lean",
+          "url": "code/source/lean/NumericalSemigroup/Paper21Sparse.lean.html#decl-1592f26794927d811b2b"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6497,7 +6942,12 @@
       "page": 44,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_lsg_branch",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-742499920143005d4897"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6507,7 +6957,16 @@
       "page": 44,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_profile_forcing",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-e1b38f16add243ab54f5"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.ProfileForcingStatement",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-0c6cf24b1a6242e7dc8b"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6517,7 +6976,16 @@
       "page": 44,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_lsg_boundary",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-75ecae1c64a07990a35b"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.LsgBoundaryStatement",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-92be0ed2a5dc29db888c"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6527,7 +6995,16 @@
       "page": 45,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_lsg_residual",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-40c4bb80b3157cfb6e9a"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.LsgResidualStatement",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-f73af20b1ed3b7376126"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6537,7 +7014,16 @@
       "page": 45,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_lsg_threshold",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-2479ebc7c9d655e15cd5"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.LsgThresholdStatement",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-2e215f86eb40ccf2850c"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6547,7 +7033,16 @@
       "page": 45,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_lsg_equality",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-e72e0f6b85a17f968f9c"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.LsgEqualityStatement",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-8114bcfb5c1e2b0d20da"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6557,7 +7052,12 @@
       "page": 46,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.rem_lsg_checks",
+          "url": "code/source/lean/NumericalSemigroup/Paper21LSG.lean.html#decl-9c98d4ffa62254b5510f"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6627,7 +7127,12 @@
       "page": 47,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_ae2g_identities",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-99cc9633f118f8b86649"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6637,7 +7142,12 @@
       "page": 47,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.prop_ae2g_boundary",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-1a00728f152e2de09370"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6647,7 +7157,12 @@
       "page": 47,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.cor_ae2g_boundary_T",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-14747391c6f12d44aab1"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6657,7 +7172,12 @@
       "page": 48,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_ae2g_transfer_Sprime",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-bc03ac4ede0559b6a907"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6667,7 +7187,12 @@
       "page": 48,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_ae2g_transfer_T",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-ffc5ef9360e1271fe0d5"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6677,7 +7202,12 @@
       "page": 49,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.lem_ae2g_transfer_boundary",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-b0ea632a9a0c3fcbde18"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6687,7 +7217,12 @@
       "page": 49,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_ae2g_W0",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-1de65c0b0a5dcb19d321"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6697,7 +7232,12 @@
       "page": 49,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.thm_ae2g_equality",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-517b140164eb1dc090bb"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {
@@ -6717,7 +7257,16 @@
       "page": 50,
       "slug": "wilf-counterexample-obstructions",
       "pdf": "wilf-counterexample-obstructions-v14.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper21.rem_ae2g_open",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-c6959ddfea3b94d22b01"
+        },
+        {
+          "name": "NumericalSemigroup.Paper21.AE2GOpenRecord",
+          "url": "code/source/lean/NumericalSemigroup/Paper21AE2G.lean.html#decl-13233b4b97c9352a0215"
+        }
+      ],
       "fallback": "code/wilf-counterexample-obstructions/"
     },
     {

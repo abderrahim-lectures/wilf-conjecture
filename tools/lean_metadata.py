@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1439
+EXPECTED_MODULE_COUNT = 1451
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -346,6 +346,17 @@ PAPER_ENTRY_RECORDS = {
             for name in (
                 "Paper20Core", "Paper20Dominance", "Paper20Errata", "Paper20Mid", "Paper20Nonreal",
                 "Paper20PQ1", "Paper20Recalled", "Paper20Statements",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-counterexample-obstructions": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper21AE2G", "Paper21Carry", "Paper21Concentrated", "Paper21Core",
+                "Paper21Duality", "Paper21KLE", "Paper21LSG", "Paper21M2Algebra",
+                "Paper21M2Partner", "Paper21PQ1", "Paper21Recalled", "Paper21Sparse",
             )
         ],
         "source": "lean/README.md",
