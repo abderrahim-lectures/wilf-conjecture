@@ -13147,7 +13147,12 @@
       "page": 15,
       "slug": "wilf-homology-resolutions",
       "pdf": "wilf-homology-resolutions-v5.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper17M8.thm_compressed_hilbert",
+          "url": "code/source/lean/NumericalSemigroup/Paper17M8.lean.html#decl-1ffdfb5558771707a7e4"
+        }
+      ],
       "fallback": "code/wilf-homology-resolutions/"
     },
     {
@@ -13167,7 +13172,16 @@
       "page": 16,
       "slug": "wilf-homology-resolutions",
       "pdf": "wilf-homology-resolutions-v5.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper17M8.thm_h1h2_compressed_iff",
+          "url": "code/source/lean/NumericalSemigroup/Paper17M8.lean.html#decl-12e83ddece2f7d9f2dbd"
+        },
+        {
+          "name": "NumericalSemigroup.Paper17M8.W0_sub_rho_eq_Phi_of_H1",
+          "url": "code/source/lean/NumericalSemigroup/Paper17M8.lean.html#decl-486dd5eaa5a5e7349b9a"
+        }
+      ],
       "fallback": "code/wilf-homology-resolutions/"
     },
     {
@@ -13177,7 +13191,12 @@
       "page": 16,
       "slug": "wilf-homology-resolutions",
       "pdf": "wilf-homology-resolutions-v5.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper17M8.thm_shifted",
+          "url": "code/source/lean/NumericalSemigroup/Paper17M8.lean.html#decl-ad58b44c7fd2fa9f68ce"
+        }
+      ],
       "fallback": "code/wilf-homology-resolutions/"
     },
     {
@@ -13187,7 +13206,12 @@
       "page": 16,
       "slug": "wilf-homology-resolutions",
       "pdf": "wilf-homology-resolutions-v5.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper17M8.cor_existence",
+          "url": "code/source/lean/NumericalSemigroup/Paper17M8.lean.html#decl-694f8d3d8ce0be77a9f2"
+        }
+      ],
       "fallback": "code/wilf-homology-resolutions/"
     },
     {

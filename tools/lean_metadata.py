@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1370
+EXPECTED_MODULE_COUNT = 1386
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -298,6 +298,18 @@ PAPER_ENTRY_RECORDS = {
                 "Paper15Signatures", "Paper15TopLevel", "Paper15Translation", "Paper15TruncChain", "Paper15TypeCapacity", "Paper15TypeIBridge",
                 "Paper15TypeICombinatorics", "Paper15TypeICore", "Paper15TypeIGreedy", "Paper15TypeITripleBound", "Paper15TypeIWindow", "Paper15Uniform",
                 "Paper15WallBridges", "Paper15WallsAudit", "Paper15WeakConstruction", "Paper15Wneg", "Paper15WnegHigh",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-homology-resolutions": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper17CMExtra", "Paper17CMFamily", "Paper17Cone", "Paper17Core", "Paper17D8",
+                "Paper17Dup", "Paper17EF", "Paper17Hilbert", "Paper17Identities", "Paper17M1",
+                "Paper17M8", "Paper17Q2", "Paper17Remaining", "Paper17TangentCone", "Paper17Tgee",
+                "Paper17TwoGen",
             )
         ],
         "source": "lean/README.md",
