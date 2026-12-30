@@ -11700,7 +11700,12 @@
       "page": 6,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper19.Sec6.thm_hightype",
+          "url": "code/source/lean/NumericalSemigroup/Paper19Section6M2.lean.html#decl-cbb973988963b5c25be6"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11720,7 +11725,16 @@
       "page": 7,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.thm_pfrec",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-86ac6f75255e592e8685"
+        },
+        {
+          "name": "Paper19Section3.treeEdge_PF_eq",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-31bc3b8fc9702723afb7"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11730,7 +11744,12 @@
       "page": 7,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.treeEdge_eliahouEdges_eq",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-a667478f1a116ce9401e"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11740,7 +11759,12 @@
       "page": 8,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.cor_graphrec",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-f51af81c63364ac2ade6"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11750,7 +11774,12 @@
       "page": 8,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.treeEdge_newvertices",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-445e66f3f6a66066f364"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11760,7 +11789,12 @@
       "page": 8,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.thm_w0transfer",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-7c6cd07194880e37927d"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11770,7 +11804,12 @@
       "page": 8,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.cor_w0drop",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-5a0803cb91227489b255"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11780,7 +11819,12 @@
       "page": 9,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.thm_dichotomy",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-91a6a90e7ac89559f822"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -11790,7 +11834,12 @@
       "page": 9,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper19Section3.thm_typedrop",
+          "url": "code/source/lean/NumericalSemigroup/Paper19TreeDynamics.lean.html#decl-737b58737671c2ebfab3"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -12030,7 +12079,12 @@
       "page": 16,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper19.Sec6.prop_residuebound",
+          "url": "code/source/lean/NumericalSemigroup/Paper19Section6M2.lean.html#decl-f4e7486e58e899ef0a29"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -12040,7 +12094,12 @@
       "page": 17,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper19.Sec6.thm_K5all",
+          "url": "code/source/lean/NumericalSemigroup/Paper19Section6M2.lean.html#decl-7ff10d8b00534fff5ff8"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -12050,7 +12109,12 @@
       "page": 17,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper19.Sec6.thm_K6",
+          "url": "code/source/lean/NumericalSemigroup/Paper19Section6M2.lean.html#decl-d1c4a13f2536cd8335e7"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -12060,7 +12124,12 @@
       "page": 17,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper19.Sec6.thm_K7",
+          "url": "code/source/lean/NumericalSemigroup/Paper19Section6M2.lean.html#decl-cccea3cf8ef373708b67"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {
@@ -12080,7 +12149,16 @@
       "page": 18,
       "slug": "wilf-graph-type",
       "pdf": "wilf-graph-type-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper19.Sec6.thm_K8",
+          "url": "code/source/lean/NumericalSemigroup/Paper19Section6M2.lean.html#decl-4748b4e5639e640340aa"
+        },
+        {
+          "name": "NumericalSemigroup.Paper19.Sec6.thm_K8_of_census",
+          "url": "code/source/lean/NumericalSemigroup/Paper19Section6M2.lean.html#decl-7be318594a02d77e3976"
+        }
+      ],
       "fallback": "code/wilf-graph-type/"
     },
     {

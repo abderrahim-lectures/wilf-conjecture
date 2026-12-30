@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1410
+EXPECTED_MODULE_COUNT = 1431
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -323,6 +323,19 @@ PAPER_ENTRY_RECORDS = {
                 "Paper18Open", "Paper18Q6", "Paper18Q6Witnesses", "Paper18Screens", "Paper18Signature",
                 "Paper18Small", "Paper18StrongOffsets", "Paper18Sumset", "Paper18Support12Finite", "Paper18SupportN3",
                 "Paper18Topfill", "Paper18TypeII", "Paper18Wrappers", "Paper18Wrappers2",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-graph-type": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper19Basic", "Paper19Core", "Paper19Errata", "Paper19GraphStructure", "Paper19Open1",
+                "Paper19Open2", "Paper19Ordered", "Paper19OrderedBase", "Paper19PFBound", "Paper19Sec9Concrete",
+                "Paper19Section2", "Paper19Section4", "Paper19Section45M3", "Paper19Section6M2", "Paper19Slack",
+                "Paper19StrictType", "Paper19Sumset", "Paper19SumsetLabels", "Paper19TopRun", "Paper19TreeDynamics",
+                "Paper19TypeBound",
             )
         ],
         "source": "lean/README.md",
