@@ -31,7 +31,7 @@ FORMALIZATION_STATUS = {
     "wilf-sparse-q40": ("done", "done (24/24)", "all 24 labels delivered in 8 modules: 15 own (4 theorems, 3 propositions, 3 corollaries, 5 lemmas) and 9 recalled wrappers; 10 own and 5 recalled labels unconditional, 5 own and 4 recalled conditional on explicit finite predicates or recalled inputs; 723 declarations"),
     "wilf-general-q4": ("done", "done (8/8)", "all 8 labels delivered in 5 modules: 4 own labels (1 theorem, 1 corollary, 2 lemmas) and 4 recalled labels; all 4 own labels and 3 recalled wrappers unconditional, and conj:42 stated as a definition; 89 declarations"),
     "wilf-topheavy-boundary": ("done", "done (145/145)", "all 145 labels delivered in 65 modules: 125 own (59 theorems, 24 propositions, 9 corollaries, 33 lemmas) and 20 recalled wrappers, plus 3 definitions; 48 own labels unconditional and 70 conditional on explicit finite/certificate predicates, 2 recalled-input lemmas, 1 amended to 4 <= q, 3 model-level lemmas; 4,441 declarations"),
-    "wilf-apery-incidence-algebra": ("partial", "partial (60/81)", "first pass: 60 of 81 labels delivered in 67 modules: 55 own (53 proved, the explicit family thm:depth2mu, and conj:nearmisssign as a Prop) and 5 recalled wrappers; 6 partial, 2 refuted as printed, 13 missing; 2,428 declarations"),
+    "wilf-apery-incidence-algebra": ("partial", "partial (80/81)", "second pass: 80 of 81 labels have declarations in 77 modules: 75 own (70 proved, the explicit family thm:depth2mu, thm:factorization with the recorded diagonal erratum, 2 refuted as printed, and conj:nearmisssign as a Prop) and 5 recalled wrappers; 0 partial, 1 missing (thm:realposets); 3,295 declarations"),
 }
 
 SEO_TITLE = "Wilf's conjecture: bounds, counterexamples and Lean checks"
