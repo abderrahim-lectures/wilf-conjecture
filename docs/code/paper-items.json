@@ -3419,7 +3419,12 @@
       "page": 5,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_feasible",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Core.lean.html#decl-8b3e505493327aba72d0"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3429,7 +3434,12 @@
       "page": 6,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.prop_dominancefails",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Dominance.lean.html#decl-ebc9d1570eee1d83f69b"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3439,7 +3449,12 @@
       "page": 7,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_sparseall",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-8d5d80ed41fc19115e79"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3449,7 +3464,12 @@
       "page": 7,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.cor_sparselower",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-bf439e94ec8871bf7341"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3459,7 +3479,12 @@
       "page": 7,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_partition",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-311d6174c00ed746737a"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3469,7 +3494,12 @@
       "page": 8,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_boundary2q18",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-7d38aefafa9e46c29409"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3479,7 +3509,12 @@
       "page": 9,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_boundary2q13",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-efcd1201d7785a0a03c2"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3489,7 +3524,12 @@
       "page": 9,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_completion2q25",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-da007e8414e0bc557902"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3499,7 +3539,12 @@
       "page": 9,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_closure3",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Dominance.lean.html#decl-da06ba6de8574f093963"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3509,7 +3554,12 @@
       "page": 9,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_order3",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-1ff3fa30873f1eb9c4df"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3579,7 +3629,12 @@
       "page": 11,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_dom3q6",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-646dc3d24e7949b39438"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3599,7 +3654,12 @@
       "page": 14,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.rem_valleylevel",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-1c0e7cd67f35e8aa9154"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3609,7 +3669,12 @@
       "page": 14,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_cosetcycle",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-e80b09f28a9f35c55d6f"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3619,7 +3684,12 @@
       "page": 15,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_closureclosed",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-40793dc1c6fc259d8447"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3629,7 +3699,12 @@
       "page": 15,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_dom7q7",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-59bc4935c1cf35891e3f"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3649,7 +3724,12 @@
       "page": 18,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_domq41",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-128b4de67676e90345c2"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3659,7 +3739,12 @@
       "page": 18,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_domq42_50",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-5b495626d7dd4d0bb17d"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3669,7 +3754,12 @@
       "page": 18,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_smallq45",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-f0e715cfa776f96fdb30"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3689,7 +3779,12 @@
       "page": 19,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_smallq69",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-dd3fba98f8e018eac47e"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3699,7 +3794,12 @@
       "page": 19,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_frontier1018",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-e4307ed3db6d9ca5fdf4"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3709,7 +3809,12 @@
       "page": 20,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_smallnext",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-3122e74c46b4235963ee"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3719,7 +3824,12 @@
       "page": 20,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_smallq59",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-1e274e811d48b2143a10"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3729,7 +3839,12 @@
       "page": 21,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_smallv8",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-ea24d821b7e2288a0f66"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3739,7 +3854,12 @@
       "page": 21,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_smallv9",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-98cccaba5aebc4bfc179"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3749,7 +3869,12 @@
       "page": 21,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_completionlayers18",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-9fa76ceaade4080d8145"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3759,7 +3884,12 @@
       "page": 22,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.rem_completionnew33",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-cb842cef5627413eee07"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3779,7 +3909,12 @@
       "page": 22,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.cor_frontier",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-f1e45c08f56a3a291b2c"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3789,7 +3924,12 @@
       "page": 23,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_k2doubling",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Mid.lean.html#decl-fbb637d6029019d9872b"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3799,7 +3939,12 @@
       "page": 23,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_k2top",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-02ed0dbdaae3a681097b"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3809,7 +3954,12 @@
       "page": 23,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_p3torsion",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-78e60da509dbd9331d8c"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3819,7 +3969,12 @@
       "page": 24,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_mid2q44",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Mid.lean.html#decl-b70d103fb2e74dafd6c3"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3839,7 +3994,12 @@
       "page": 25,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_mid2q47",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Mid.lean.html#decl-e4f14af1facfcd41c165"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3849,7 +4009,12 @@
       "page": 25,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_mid2q51",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Mid.lean.html#decl-736425c77392c723a1be"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3859,7 +4024,12 @@
       "page": 26,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_mid2q52",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Mid.lean.html#decl-25fe77a9235e3c26c214"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3879,7 +4049,12 @@
       "page": 26,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_resdoubling",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-9d2be4f05854447f0e4a"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3889,7 +4064,12 @@
       "page": 27,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_resdoublezero",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-b1f48175f842d0d860e9"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3899,7 +4079,12 @@
       "page": 27,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_largeC",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-2d63bf9f6fc2ec91e0b6"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3959,7 +4144,12 @@
       "page": 29,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.D_le_Ppos_add_alpha_q",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Core.lean.html#decl-70ba7adf67bef4fb35d8"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3979,7 +4169,12 @@
       "page": 29,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_pq1frontier",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-aeeeb86e526d84f87df8"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -3999,7 +4194,12 @@
       "page": 30,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.rem_pq1formal",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-188e5d03e4205fd08ca3"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -4019,7 +4219,12 @@
       "page": 31,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.thm_nonrealisable",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Nonreal.lean.html#decl-104928d910ec191b3e36"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -4029,7 +4234,12 @@
       "page": 32,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.lem_multisetbasis",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Nonreal.lean.html#decl-7ecd0ded3681ade349b1"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -4039,7 +4249,12 @@
       "page": 33,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.rem_nonrealP",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Nonreal.lean.html#decl-1bd19fc25960d4999a9c"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {
@@ -4049,7 +4264,12 @@
       "page": 36,
       "slug": "wilf-completion-frontier",
       "pdf": "wilf-completion-frontier-v11.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper20.rem_completionopen421",
+          "url": "code/source/lean/NumericalSemigroup/Paper20Statements.lean.html#decl-dfaee46e0164568d72bb"
+        }
+      ],
       "fallback": "code/wilf-completion-frontier/"
     },
     {

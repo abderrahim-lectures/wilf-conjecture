@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1431
+EXPECTED_MODULE_COUNT = 1439
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -336,6 +336,16 @@ PAPER_ENTRY_RECORDS = {
                 "Paper19Section2", "Paper19Section4", "Paper19Section45M3", "Paper19Section6M2", "Paper19Slack",
                 "Paper19StrictType", "Paper19Sumset", "Paper19SumsetLabels", "Paper19TopRun", "Paper19TreeDynamics",
                 "Paper19TypeBound",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-completion-frontier": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper20Core", "Paper20Dominance", "Paper20Errata", "Paper20Mid", "Paper20Nonreal",
+                "Paper20PQ1", "Paper20Recalled", "Paper20Statements",
             )
         ],
         "source": "lean/README.md",
