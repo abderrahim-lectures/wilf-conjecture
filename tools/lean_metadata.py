@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1368
+EXPECTED_MODULE_COUNT = 1370
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -317,8 +317,9 @@ PAPER_ENTRY_RECORDS = {
                 "Paper16M6Depth3", "Paper16M6N2", "Paper16M6Nonmonotone", "Paper16M6Q3Counterexample", "Paper16M6Unitary", "Paper16M7CycleRankRefuted",
                 "Paper16M7Grow", "Paper16M7MobiusSequence", "Paper16M7Realisability", "Paper16M7Unbounded", "Paper16M8Finite", "Paper16Marashdeh",
                 "Paper16Maximal", "Paper16Minimal", "Paper16MobiusCore", "Paper16MomentLabels", "Paper16MuBoundLabel", "Paper16Poset",
-                "Paper16QEquiv", "Paper16QuadraticRank", "Paper16Recalled", "Paper16Sec6", "Paper16SmallExtras", "Paper16Structure",
-                "Paper16TwoGen", "Paper16TwoGenRank", "Paper16TwoGenRankGeneral", "Paper16Vertices", "Paper16W2FaceGradedVertices",
+                "Paper16QEquiv", "Paper16QuadraticRank", "Paper16RealPosetTables", "Paper16RealPosets", "Paper16Recalled", "Paper16Sec6",
+                "Paper16SmallExtras", "Paper16Structure", "Paper16TwoGen", "Paper16TwoGenRank", "Paper16TwoGenRankGeneral", "Paper16Vertices",
+                "Paper16W2FaceGradedVertices",
             )
         ],
         "source": "lean/README.md",
