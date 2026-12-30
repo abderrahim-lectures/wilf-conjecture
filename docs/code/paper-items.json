@@ -866,7 +866,12 @@
       "page": 3,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.thm_carrykunz",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Core.lean.html#decl-ffc356b1b05484f00f7d"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -876,7 +881,12 @@
       "page": 3,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.cor_kunz",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Core.lean.html#decl-7c9354a004114f399f40"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -886,7 +896,12 @@
       "page": 4,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.thm_carry",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Core.lean.html#decl-1a19ee5e16743f04153e"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -906,7 +921,12 @@
       "page": 4,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.lem_sumset",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Wrappers.lean.html#decl-aae014e62291f91fcfa9"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -916,7 +936,12 @@
       "page": 5,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.thm_kneser",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Kneser.lean.html#decl-e85ef0917e3b3e9cc693"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -926,7 +951,12 @@
       "page": 5,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.cor_kneserscreen",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Screens.lean.html#decl-9c660484d39ba2df1ea4"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -936,7 +966,12 @@
       "page": 5,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.lem_kneserfalse",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Wrappers.lean.html#decl-b73e6b650f29585a9b20"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -946,7 +981,12 @@
       "page": 5,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.cor_prime",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Wrappers.lean.html#decl-e82eac41b7fb55f2e218"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -956,7 +996,16 @@
       "page": 6,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.cor_dichotomy",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Wrappers.lean.html#decl-638564896fa1bab64fc7"
+        },
+        {
+          "name": "NumericalSemigroup.Paper18Combinatorics.card_levelCut_dichotomy",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Combinatorics.lean.html#decl-0093b28b5fc0f93f2f4d"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1006,7 +1055,12 @@
       "page": 7,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.thm_profilecarry",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Wrappers.lean.html#decl-6674bc3737f55f196347"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1026,7 +1080,12 @@
       "page": 7,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Paper18.TypeII.thm_typeii",
+          "url": "code/source/lean/NumericalSemigroup/Paper18TypeII.lean.html#decl-fdaa44de3f4c9892dcf2"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1076,7 +1135,12 @@
       "page": 10,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.SharpCapacity.prop_sharpcapacity",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Screens.lean.html#decl-6292217ca891343eef37"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1086,7 +1150,12 @@
       "page": 10,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.prop_correction",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Screens.lean.html#decl-35debaef461f07df2a97"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1096,7 +1165,12 @@
       "page": 10,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.thm_extremalsumset",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Sumset.lean.html#decl-09838af44bacbbdb3efb"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1106,7 +1180,12 @@
       "page": 11,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.cor_knesercut",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Sumset.lean.html#decl-cbf236928401d16eeb8e"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1116,7 +1195,12 @@
       "page": 11,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18.prop_wrapbound",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Sumset.lean.html#decl-123584315e27c470ebdc"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1146,7 +1230,16 @@
       "page": 12,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18Combinatorics.inMonoid_generatorNormalForm",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Combinatorics.lean.html#decl-bad686fbbcf625947ded"
+        },
+        {
+          "name": "NumericalSemigroup.Paper18Combinatorics.mem_closure_generatorNormalForm",
+          "url": "code/source/lean/NumericalSemigroup/Paper18Combinatorics.lean.html#decl-4f2accc97ac223b20f59"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1156,7 +1249,12 @@
       "page": 12,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18FamilyInjectivity.family_injective_nat",
+          "url": "code/source/lean/NumericalSemigroup/Paper18FamilyInjectivity.lean.html#decl-1a80c0258c645a4a2ccb"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {
@@ -1196,7 +1294,12 @@
       "page": 14,
       "slug": "wilf-apery-realisability",
       "pdf": "wilf-apery-realisability-v7.pdf",
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "NumericalSemigroup.Paper18StrongOffsets.strongOffset_valueSumDistinct",
+          "url": "code/source/lean/NumericalSemigroup/Paper18StrongOffsets.lean.html#decl-45ffde29582e5725e449"
+        }
+      ],
       "fallback": "code/wilf-apery-realisability/"
     },
     {

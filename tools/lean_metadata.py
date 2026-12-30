@@ -10,7 +10,7 @@ WILF_IDEA = (
 )
 SOURCE_ROOTS = ("lean", "checks", "research", ".ultramath")
 EXCLUDED_DIRS = {".git", ".lake"}
-EXPECTED_MODULE_COUNT = 1386
+EXPECTED_MODULE_COUNT = 1410
 EXPECTED_PAPER_COUNT = 33
 EXPECTED_ITEM_COUNT = 1827
 EXPECTED_NODE_COUNT = 1802
@@ -310,6 +310,19 @@ PAPER_ENTRY_RECORDS = {
                 "Paper17Dup", "Paper17EF", "Paper17Hilbert", "Paper17Identities", "Paper17M1",
                 "Paper17M8", "Paper17Q2", "Paper17Remaining", "Paper17TangentCone", "Paper17Tgee",
                 "Paper17TwoGen",
+            )
+        ],
+        "source": "lean/README.md",
+    },
+    "wilf-apery-realisability": {
+        "exact": [
+            f"lean/NumericalSemigroup/{name}.lean"
+            for name in (
+                "Paper18AperyConstruct", "Paper18CarryCore", "Paper18Cells51", "Paper18Collision", "Paper18Combinatorics",
+                "Paper18Core", "Paper18FamilyInjectivity", "Paper18Farey", "Paper18Identities", "Paper18Kneser",
+                "Paper18Open", "Paper18Q6", "Paper18Q6Witnesses", "Paper18Screens", "Paper18Signature",
+                "Paper18Small", "Paper18StrongOffsets", "Paper18Sumset", "Paper18Support12Finite", "Paper18SupportN3",
+                "Paper18Topfill", "Paper18TypeII", "Paper18Wrappers", "Paper18Wrappers2",
             )
         ],
         "source": "lean/README.md",
