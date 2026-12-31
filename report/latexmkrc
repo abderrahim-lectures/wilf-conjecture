@@ -4,4 +4,4 @@ $bibtex_use = 0;
 @default_files = ('wilf-conjecture-report.tex');
 $clean_ext = 'aux log out toc bbl blg bcf run.xml';
 $out_dir = 'build';
-$jobname = 'wilf-conjecture-report-v2';
+$jobname = 'wilf-conjecture-report-v3';

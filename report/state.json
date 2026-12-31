@@ -1,17 +1,17 @@
 {
  "programme": "wilf-conjecture",
  "title": "Wilf's conjecture: program report",
- "slug": "wilf-conjecture-programme-report",
+ "slug": "wilf-conjecture-program-report",
  "authors": [
   "Abderrahim Adrabi",
   "Brahim Fahid"
  ],
  "abstract_plain": "This report records the state of the program on Wilf's conjecture and its progress. The program consists of 33 self-contained papers. This version lists 26 proved entries, 33 refuted or corrected entries and 10 still open entries in simple terms, 10 conjectures of other authors with their state, the progress at every depth, the Lean formalization status (4 proved, 13 done, 10 partial, 6 not started), and 33 references. The axiom path has 1802 nodes: proved 1030, checked 623, cited 61, refuted 52, open 35, missing 1. The program website https://abderrahim-lectures.github.io/wilf-conjecture/ holds the live version of this content.",
- "version": 2,
- "content_sha256": "d03c4692cd3ffb6f31fbf0adb241565fb6eb097baea59a0c6be71ad52e573483",
+ "version": 3,
+ "content_sha256": "68fc6c356d70847c841b3155105433b776fdb1b1e11a0a639ef849ea439a8258",
  "date": "2026-12-31",
  "tex": "report/wilf-conjecture-report.tex",
- "pdf": "pdf/wilf-conjecture-report-v2.pdf",
+ "pdf": "pdf/wilf-conjecture-report-v3.pdf",
  "history": [
   {
    "version": 1,
@@ -22,8 +22,13 @@
    "version": 2,
    "date": "2026-12-31",
    "sha256": "d03c4692cd3ffb6f31fbf0adb241565fb6eb097baea59a0c6be71ad52e573483"
+  },
+  {
+   "version": 3,
+   "date": "2026-12-31",
+   "sha256": "68fc6c356d70847c841b3155105433b776fdb1b1e11a0a639ef849ea439a8258"
   }
  ],
  "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.wilf-conjecture-programme-report",
- "published_version": 2
+ "published_version": 3
 }
