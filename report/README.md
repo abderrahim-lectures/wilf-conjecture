@@ -1,7 +1,7 @@
-# Programme report
+# Program report
 
-The LaTeX source, PDF and version state of the programme report.  The report
-mirrors the public programme page: it is generated from the same site data and
+The LaTeX source, PDF and version state of the program report.  The report
+mirrors the public program page: it is generated from the same site data and
 states the same versions, counts and claims.
 
 - `../tools/make_report.py` builds `wilf-conjecture-report.tex` from the site data.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild the programme report, compile its PDF and publish a new alphaXiv
-# version when the programme content changed.
+# Rebuild the program report, compile its PDF and publish a new alphaXiv
+# version when the program content changed.
 # Usage: bash tools/update_report.sh [--publish] [--push]
 #   --publish  upload a new version to alphaXiv (new_version_of the previous URL)
 #   --push     commit report/, pdf/ and docs/pdf/ and push to origin main
@@ -39,7 +39,7 @@ if [ "$PUSH" = 1 ]; then
     ver="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' report/state.json)"
     git -c user.name='Abderrahim Adrabi' \
         -c user.email='184391033+abderrahim-lectures@users.noreply.github.com' \
-        commit -m "report: programme report v$ver"
+        commit -m "report: program report v$ver"
     if ! git push origin main; then
       git fetch origin
       git merge --no-edit origin/main
