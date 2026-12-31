@@ -73,10 +73,13 @@ PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/home/adrabi/.cache/ms-pla
   "${PLAYWRIGHT_PYTHON:-/home/adrabi/dev/research-ideas/tools/graph-env/.venv/bin/python}" \
   -I -B "$REPO/tools/test_site_browser.py" SiteBrowserTest.test_supporting_declaration_text_does_not_overlap_code
 
+# 3b. Refresh the programme report; publish a new alphaXiv version when it changed.
+bash "$REPO/tools/update_report.sh" --publish || echo "update_site: programme report update failed" >&2
+
 # 4. Commit and push only when something changed.
 cd "$REPO"
 if [ -n "$(git status --porcelain)" ]; then
-  git add README.md axiom-path.json axiom-path.html docs tools paper pdf DEVELOPMENT.md
+  git add README.md axiom-path.json axiom-path.html docs tools paper pdf DEVELOPMENT.md report
   git -c user.name='Abderrahim Adrabi' \
       -c user.email='184391033+abderrahim-lectures@users.noreply.github.com' \
       commit -m "wilf-conjecture: update GitHub Pages content, progress and axiom path"
