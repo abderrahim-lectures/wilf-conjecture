@@ -452,7 +452,7 @@ def document(title: str, author_tex: str, affil_tex: str, abstract_tex: str, bod
         + head
         + "\\title{" + title + "}\n"
         + "\\author{" + author_tex + "}\n"
-        + "\\date{Programme report, version \\reportversion, compiled \\reportdate}\n"
+        + "\\date{Program report, version \\reportversion, compiled \\reportdate}\n"
         + "\\begin{document}\n\\maketitle\n"
         + "\\begin{center}\\small\n" + affil_tex + "\\\\\n"
         + "\\url{" + website + "}\\quad \\url{" + source + "}\n\\end{center}\n"

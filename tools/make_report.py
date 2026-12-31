@@ -25,7 +25,7 @@ from home_page import build_papers, load_axiom_stats  # noqa: E402
 
 KEY = "wilf-conjecture"
 REPORT_TITLE = "Wilf's conjecture: program report"
-REPORT_SLUG = "wilf-conjecture-programme-report"
+REPORT_SLUG = "wilf-conjecture-program-report"
 AUTHORS = ["Abderrahim Adrabi", "Brahim Fahid"]
 SOURCE_URL = "https://github.com/abderrahim-lectures/wilf-conjecture"
 REFS = {r["key"] for r in D.REFERENCES}

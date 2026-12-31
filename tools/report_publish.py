@@ -111,8 +111,7 @@ def _publish(repo: Path, state: dict, key: str) -> str:
     }
     if state.get("alphaxiv_url"):
         payload["new_version_of"] = state["alphaxiv_url"]
-    else:
-        payload["url_slug"] = state["slug"]
+    payload["url_slug"] = state["slug"]
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                        "params": {"name": "publish_paper", "arguments": payload}}).encode()
     req = urllib.request.Request(
@@ -221,9 +220,11 @@ def _document(doc: dict, version: int, date_str: str | None = None) -> str:
     import report_tex as T
 
     date_tex = (date_str or date.today().isoformat()).replace("-", "/")
-    return T.document(
+    tex = T.document(
         title=doc["title"], author_tex=doc["author_tex"], affil_tex=doc["affil_tex"],
         abstract_tex=doc["abstract_tex"], body_tex=doc["body_tex"],
         website=doc["website"], source=doc["source"],
         version=version, date=date_tex,
         pdf_title=doc["pdf_title"], pdf_author=doc["pdf_author"])
+    T.assert_us_english(tex)
+    return tex

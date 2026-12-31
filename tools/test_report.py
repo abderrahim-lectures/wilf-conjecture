@@ -69,6 +69,12 @@ class ReportDocumentTest(unittest.TestCase):
         for bad in ("chat-", "results/scripts", "ledger/", "project record", "/home/adrabi"):
             self.assertNotIn(bad, body)
 
+    def test_document_template_english(self):
+        doc = M.build_document()
+        tex = P._document(doc, 1, "2026/12/31")
+        self.assertIn("\\date{Program report, version \\reportversion, compiled \\reportdate}", tex)
+        T.assert_us_english(tex)
+
 
 if __name__ == "__main__":
     unittest.main()
