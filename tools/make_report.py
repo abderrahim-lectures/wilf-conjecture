@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the LaTeX programme report for the Wilf's conjecture programme.
+"""Build the LaTeX program report for the Wilf's conjecture program.
 
 Reads the same site data as the public page (tools/site_data.py and the paper
 files) and writes report/wilf-conjecture-report.tex.  Run with --update to
@@ -24,7 +24,7 @@ import site_data as D  # noqa: E402
 from home_page import build_papers, load_axiom_stats  # noqa: E402
 
 KEY = "wilf-conjecture"
-REPORT_TITLE = "Wilf's conjecture: programme report"
+REPORT_TITLE = "Wilf's conjecture: program report"
 REPORT_SLUG = "wilf-conjecture-programme-report"
 AUTHORS = ["Abderrahim Adrabi", "Brahim Fahid"]
 SOURCE_URL = "https://github.com/abderrahim-lectures/wilf-conjecture"
@@ -45,8 +45,8 @@ def _abstract(papers: list[dict], stats: dict) -> str:
     statuses = ", ".join(f"{k} {by[k]}" for k in
                          ("proved", "checked", "cited", "refuted", "open", "missing") if by.get(k))
     return (
-        f"This report records the state of the programme on Wilf's conjecture and its progress. "
-        f"The programme consists of {len(papers)} self-contained papers. "
+        f"This report records the state of the program on Wilf's conjecture and its progress. "
+        f"The program consists of {len(papers)} self-contained papers. "
         f"This version lists {len(D.SIMPLE_PROVED)} proved entries, {len(D.SIMPLE_REFUTED)} refuted "
         f"or corrected entries and {len(D.SIMPLE_OPEN)} still open entries in simple terms, "
         f"{len(D.CONJECTURES)} conjectures of other authors with their state, the progress at every "
@@ -54,7 +54,7 @@ def _abstract(papers: list[dict], stats: dict) -> str:
         f"{formal['partial']} partial, {formal['not-started']} not started), and "
         f"{len(D.REFERENCES)} references. "
         f"The axiom path has {stats['n_nodes']} nodes: {statuses}. "
-        f"The programme website {D.SITE_URL} holds the live version of this content."
+        f"The program website {D.SITE_URL} holds the live version of this content."
     )
 
 
@@ -66,7 +66,7 @@ def _problem() -> str:
     return "\n".join([
         r"\section{The problem and notation}",
         r"\noindent The conjecture, the symbols used throughout the series, and the formal core "
-        r"of the programme.",
+        r"of the program.",
         "",
         _r(D.IDEA),
         "",
@@ -208,7 +208,7 @@ def _lean(papers: list[dict], stats: dict) -> str:
     return "\n".join([
         r"\section{Lean checks and computations}",
         r"\noindent The repository holds native Lean 4 checks with no Mathlib and the Lean 4 + "
-        r"Mathlib files of the programme.",
+        r"Mathlib files of the program.",
         "",
         f"The repository has {stats['n_lean_files']} Lean files under lean/, and "
         f"{stats['n_lean']} statements in the axiom path carry a Lean reference. "
@@ -248,7 +248,7 @@ def _cite() -> str:
         r"\end{lstlisting}",
         "",
         r"\noindent This report is version \reportversion, compiled \reportdate. "
-        r"It mirrors the programme page at \url{" + D.SITE_URL + r"}.",
+        r"It mirrors the program page at \url{" + D.SITE_URL + r"}.",
     ])
 
 
@@ -263,6 +263,8 @@ def build_document() -> dict:
         _progress(stats), _lean(papers, stats), _references(), _cite(),
     ])
     abstract = _abstract(papers, stats)
+    T.assert_us_english(abstract)
+    T.assert_us_english(body)
     return {
         "title": REPORT_TITLE,
         "slug": REPORT_SLUG,

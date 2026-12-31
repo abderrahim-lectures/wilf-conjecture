@@ -40,11 +40,19 @@ class ReportTexTest(unittest.TestCase):
         self.assertNotIn("results/scripts", T.strip_internal("`bash results/scripts/x.sh`"))
         self.assertNotIn("project record", T.strip_internal("the project record"))
 
+    def test_us_english(self):
+        self.assertEqual(T.us_english("The programme centre is realisable"),
+                         "The program center is realizable")
+        with self.assertRaises(ValueError):
+            T.assert_us_english("the programme")
+        doc = M.build_document()
+        T.assert_us_english(doc["abstract_tex"] + doc["body_tex"])
+
 
 class ReportDocumentTest(unittest.TestCase):
     def test_sections_present(self):
         doc = M.build_document()
-        self.assertEqual(doc["title"], "Wilf's conjecture: programme report")
+        self.assertEqual(doc["title"], "Wilf's conjecture: program report")
         for name in ("The problem and notation", "Papers", "Timeline of discoveries",
                      "Results in simple terms", "Conjectures of other authors and their state",
                      "Progress", "Lean checks and computations", "References", "Cite this work"):

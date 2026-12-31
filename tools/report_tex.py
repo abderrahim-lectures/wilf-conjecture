@@ -15,6 +15,135 @@ ACCENT_RE = re.compile(r"\\(['`^\"~=.]|[uvHckr])(?:\{([A-Za-z])\}|([A-Za-z]))")
 # Break points inside a code span: after punctuation and inside camelCase words.
 BREAK_RE = re.compile(r"([/._,:-])|(?<=[a-z0-9])(?=[A-Z])")
 
+
+# American English: the report uses US spelling.  Each rule keeps a leading
+# capital of the matched word.  The stems cover the -ise/-isation family.
+_US_SPELLING_RAW = [
+    (r"programme(s?)", r"program\1"),
+    (r"analogue(s?)", r"analog\1"),
+    (r"centre(d|s)?", r"center\1"),
+    (r"labell(ed|ing)", r"label\1"),
+    (r"neighbour(ing|hood|hoods)?", r"neighbor\1"),
+    (r"behaviour(s|al)?", r"behavior\1"),
+    (r"colour(s|ed|ing|ful|less)?", r"color\1"),
+    (r"favour(s|ed|ing|ite|ites|able|ably)?", r"favor\1"),
+    (r"honour(s|ed|ing|able)?", r"honor\1"),
+    (r"labour(s|ed|ing)?", r"labor\1"),
+    (r"rumour(s)?", r"rumor\1"),
+    (r"humour(s)?", r"humor\1"),
+    (r"flavour(s|ed|ing)?", r"flavor\1"),
+    (r"armour(s|ed)?", r"armor\1"),
+    (r"endeavour(s|ed|ing)?", r"endeavor\1"),
+    (r"harbour(s|ed)?", r"harbor\1"),
+    (r"tumour(s)?", r"tumor\1"),
+    (r"vapour(s)?", r"vapor\1"),
+    (r"odour(s)?", r"odor\1"),
+    (r"vigour(s)?", r"vigor\1"),
+    (r"demeanour(s)?", r"demeanor\1"),
+    (r"splendour(s)?", r"splendor\1"),
+    (r"valour", r"valor"),
+    (r"fervour", r"fervor"),
+    (r"defence(s)?", r"defense\1"),
+    (r"offence(s)?", r"offense\1"),
+    (r"pretence(s)?", r"pretense\1"),
+    (r"licence(s)?", r"license\1"),
+    (r"judgement(s)?", r"judgment\1"),
+    (r"grey(er|est|ish)?", r"gray\1"),
+    (r"whilst", r"while"),
+    (r"amongst", r"among"),
+    (r"towards", r"toward"),
+    (r"fulfil(l)?(s|ed|ing|ment|ments)?", r"fulfill\2"),
+    (r"enrol(l)?(s|ed|ing|ment|ments)?", r"enroll\2"),
+    (r"skilful", r"skillful"),
+    (r"wilful", r"willful"),
+    (r"modell(ed|ing)", r"model\1"),
+    (r"travel(l)ed", r"traveled"),
+    (r"travel(l)ing", r"traveling"),
+    (r"cancel(l)ed", r"canceled"),
+    (r"cancel(l)ing", r"canceling"),
+    (r"counsell(ed|ing)", r"counsel\1"),
+    (r"signall(ed|ing)", r"signal\1"),
+    (r"levell(ed|ing)", r"level\1"),
+    (r"fuell(ed|ing)", r"fuel\1"),
+    (r"analys(e|ed|ing|er|ers)", r"analyz\1"),
+]
+_US_STEMS = (
+    "real", "organ", "recogn", "minim", "maxim", "optim", "summar", "formal",
+    "normal", "emphas", "categor", "special", "util", "stabil", "initial",
+    "standard", "priorit", "synchron", "diagonal", "orthogonal", "trivial",
+    "polar", "factor", "parameter", "linear", "discret", "symmetr",
+    "antisymmetr", "marginal", "central", "local", "global", "homogen",
+    "canonical", "modular", "character", "general", "parametr", "apolog",
+    "critic", "visual", "verbal", "axiomat", "digit",
+)
+
+
+def _compile_us_rules():
+    rules = [(re.compile(r"\b" + pat + r"\b", re.I), repl) for pat, repl in _US_SPELLING_RAW]
+    for stem in _US_STEMS:
+        rules.append((re.compile(r"\b" + stem + r"is(e|es|ed|ing|ation|ations|able|ability|er|ers)\b", re.I),
+                      stem + r"iz\1"))
+    return rules
+
+
+_US_RULES = _compile_us_rules()
+
+
+def us_english(text: str) -> str:
+    """Rewrite British spellings as American English, keeping a leading capital."""
+    for pat, repl in _US_RULES:
+        def substitute(m, repl=repl):
+            word = m.group(0)
+            word_new = m.expand(repl)
+            if word.isupper() and len(word) > 1:
+                word_new = word_new.upper()
+            elif word[0].isupper():
+                word_new = word_new[0].upper() + word_new[1:]
+            return word_new
+        text = pat.sub(substitute, text)
+    return text
+
+
+def strip_verbatim(tex: str) -> str:
+    """Return the prose of a LaTeX document: code spans, URLs and listings removed."""
+    out: list[str] = []
+    i, n = 0, len(tex)
+    while i < n:
+        if tex.startswith("\\begin{lstlisting}", i):
+            j = tex.find("\\end{lstlisting}", i)
+            i = n if j < 0 else j + len("\\end{lstlisting}")
+            continue
+        cmd = next((c for c in ("\\texttt", "\\url", "\\href") if tex.startswith(c + "{", i)), None)
+        if cmd is None:
+            out.append(tex[i])
+            i += 1
+            continue
+        i += len(cmd)
+        for _ in range(2 if cmd == "\\href" else 1):
+            if i < n and tex[i] == "{":
+                depth = 0
+                while i < n:
+                    if tex[i] == "{":
+                        depth += 1
+                    elif tex[i] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            i += 1
+                            break
+                    i += 1
+        out.append(" X ")
+    return "".join(out)
+
+
+def assert_us_english(tex: str) -> None:
+    """Raise when the report prose still contains a British spelling."""
+    prose = strip_verbatim(tex)
+    if us_english(prose) == prose:
+        return
+    words = sorted({w for w in re.findall(r"[A-Za-z][A-Za-z-]*", prose) if us_english(w) != w})
+    raise ValueError("British spelling in the report prose (use American English): "
+                     + ", ".join(words[:12]))
+
 _COMBINING = {
     "'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308", "~": "\u0303",
     "=": "\u0304", ".": "\u0307", "u": "\u0306", "v": "\u030c", "H": "\u030b",
@@ -123,14 +252,16 @@ def strip_internal(text: str) -> str:
     text = re.sub(r"\s*`chat-[0-9a-f]+`", "", text)
     text = re.sub(r"`bash results/scripts/[^`]+`", "the local Lean build", text)
     text = re.sub(r"`results/scripts/[^`]+`", "the local Lean build", text)
-    text = re.sub(r"`ledger/[^`]+`", "the programme ledger", text)
-    text = text.replace("the project record", "the programme records")
+    text = re.sub(r"`ledger/[^`]+`", "the program ledger", text)
+    text = text.replace("the project record", "the program records")
     return text
 
 
-def escape_text(text: str) -> str:
+def escape_text(text: str, us: bool = True) -> str:
     """Escape plain text for LaTeX, including the unicode the data carries."""
     text = latex_accents_to_unicode(text)
+    if us:
+        text = us_english(text)
     return "".join(char_latex(c) for c in text)
 
 
@@ -176,7 +307,8 @@ def render_mixed(text: str, refs=None) -> str:
             raw = "".join(plain)
             if code:
                 marked = BREAK_RE.sub(lambda m: (m.group(1) or "") + "\x91", raw)
-                chunk = "\\allowbreak{}".join(escape_text(p) for p in marked.split("\x91"))
+                chunk = "\\allowbreak{}".join(escape_text(p, us=False)
+                                            for p in marked.split("\x91"))
             else:
                 chunk = escape_text(raw)
             out.append(chunk)
@@ -315,8 +447,8 @@ def document(title: str, author_tex: str, affil_tex: str, abstract_tex: str, bod
             .replace("__PDFTITLE__", pdf_title)
             .replace("__PDFAUTHOR__", pdf_author))
     return (
-        "% Programme report: generated by tools/make_report.py from tools/site_data.py\n"
-        f"% Version: v{version} ({date}) - programme report\n"
+        "% Program report: generated by tools/make_report.py from tools/site_data.py\n"
+        f"% Version: v{version} ({date}) - program report\n"
         + head
         + "\\title{" + title + "}\n"
         + "\\author{" + author_tex + "}\n"
